@@ -20,10 +20,12 @@ function button(label,action){
   node.type='button';node.onclick=action;
   return node;
 }
+let storedProgress, readable=true;
 function load(){
   try{
-    const data=JSON.parse(localStorage.getItem(storageKey));
-    if(!data)return;
+    storedProgress=localStorage.getItem(storageKey);
+    if(storedProgress===null)return;
+    const data=JSON.parse(storedProgress);
     const valid=p=>p && typeof p.name==='string' && zones.some(z=>z.id===p.zone)
       && Array.isArray(p.filter) && p.filter.every(k=>Object.hasOwn(types,k))
       && [1,2,3,5].includes(p.limit) && ['explore','permanent','focus'].includes(p.mode)
@@ -33,10 +35,22 @@ function load(){
     // Upgrade alpha.2 preferences without resetting journal entries.
     profiles=data.profiles.map(p=>({...p,scope:p.scope==='act'?'act':'zone',sort:p.sort==='near'?'near':'priority'}));
     if(Number.isInteger(data.active)&&profiles[data.active])active=data.active;
-  }catch{message('No se pudo recuperar el progreso local. Comprueba el almacenamiento del navegador.');}
+  }catch{
+    readable=false;
+    message('No se pudo recuperar el progreso local. Se conserva la copia anterior. Los cambios solo durarán esta sesión.');
+  }
 }
 function save(){
-  try{localStorage.setItem(storageKey,JSON.stringify({profiles,active}));}
+  if(!readable)return;
+  try{
+    if(localStorage.getItem(storageKey)!==storedProgress){
+      message('El progreso ha cambiado en otra ventana. Estos cambios no se han guardado. Recarga para ver la última copia.');
+      return;
+    }
+    const encoded=JSON.stringify({profiles,active});
+    localStorage.setItem(storageKey,encoded);
+    storedProgress=encoded;
+  }
   catch{message('Sin almacenamiento local. El progreso solo durará esta sesión.');}
 }
 function update(fields){
@@ -327,8 +341,13 @@ $('form').onsubmit=e=>{
   const mode=e.target.elements.mode.value;
   $('menu').close();
   if(mode==='exit')return leave();
-  update({mode,limit:Number($('limit').value),target:$('target').value,sort:$('sort').value,scope:$('scope').value,
-    filter:controls.filter(el=>el.checked).map(el=>el.value)});
+  if(mode==='focus')return update({mode,target:$('target').value});
+  const settings={mode,limit:Number($('limit').value),sort:$('sort').value};
+  if(mode==='explore'){
+    settings.scope=$('scope').value;
+    settings.filter=controls.filter(el=>el.checked).map(el=>el.value);
+  }
+  update(settings);
 };
 document.addEventListener('keydown',e=>{
   if(e.key==='F8'&&!e.repeat&&!globalKey){e.preventDefault();options();}
@@ -397,14 +416,17 @@ if(invoke){
   document.querySelectorAll('.web').forEach(el=>el.hidden=true);
   window.addEventListener('aeon-menu',options);
   $('start').onclick=async()=>{
+    const token=++epoch;
     $('start').disabled=true;
     try{
       if(await invoke('choose_log')){
+        // The native picker may finish after a manual zone or profile change.
+        if(token!==epoch)return await stop();
         follow=true;$('stop').disabled=false;
         $('logState').textContent='Esperando el próximo cambio de zona…';
-        poll(++epoch);
+        poll(token);
       }
-    }catch{$('logState').textContent='No se pudo abrir Client.txt.';}
+    }catch{if(token===epoch)$('logState').textContent='No se pudo abrir Client.txt.';}
     $('start').disabled=follow;
   };
   $('stop').onclick=stop;

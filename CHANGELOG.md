@@ -1,5 +1,11 @@
 # CHANGELOG · AEON POE2 PathFinder
 
+## Sin publicar · EN DESARROLLO
+
+- La guía conserva la copia local si no puede leerla o detecta cambios desde otra ventana. Avisa cuando las modificaciones quedan sin guardar.
+- Cambiar de perfil o zona durante la selección del registro invalida la respuesta tardía. El lector se libera si se había abierto.
+- Aplicar un destino temporal en F8 conserva las preferencias de exploración desactivadas.
+
 ## 0.1.0-alpha.3 · 2026-12-15
 
 **Alfa en desarrollo. Pendiente de validación con el juego.** [Estado y siguientes pasos](docs/estado.md) · [Prueba de Windows](docs/prueba-windows.md)
