@@ -13,7 +13,7 @@ const Act1 = (() => {
     ['cemetery','Cementerio de los eternos','Cemetery of the Eternals','Explora los dos laterales. El orden de las tumbas puede variar entre instancias.', 'hunt','tomb','mausoleum'],
     ['tomb','Tumba de la consorte','Tomb of the Consort','Explora primero los corredores centrales hacia el fondo. Vuelve al cementerio con el fragmento.', 'cemetery'],
     ['mausoleum','Mausoleo del pretor','Mausoleum of the Praetor','Busca la rueda del suelo. Prueba a continuar desde la entrada atravesando esa referencia.', 'cemetery'],
-    ['hunt','Terrenos de caza','Hunting Grounds','Las huellas de sangre pueden llevar al cuervo. Las señales del camino apuntan a las granjas. Para Villafrey explora más allá del ritual central.', 'frey','farms'],
+    ['hunt','Terrenos de caza','Hunting Grounds','Las huellas de sangre pueden llevar al cuervo. Las señales del camino apuntan a las granjas. Para Villafrey explora más allá del ritual central.', 'farms','frey'],
     ['frey','Villafrey','Freythorn','Si encuentras primero el gran altar, fíjate en los remolinos oscuros que sugieren dónde quedan rituales.', 'hunt'],
     ['farms','Tierras de cultivo de Ogham','Ogham Farmlands','Busca carros que cierren el camino cerca de la casa de Una. Revisa la caja en el interior.', 'village'],
     ['village','Pueblo de Ogham','Ogham Village','Localiza la señal del yunque para encontrar el paso estrecho hacia el taller.', 'walls'],

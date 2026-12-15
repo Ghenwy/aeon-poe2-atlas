@@ -44,6 +44,15 @@ fn hotkey(app:tauri::AppHandle, enabled:bool)->Result<(),String>{
         .map_err(|_|"F8 no disponible. Usa el botón del panel.".into())
 }
 
+// CI starts a clean desktop process with --smoke-test. A zero exit requires
+// the embedded guide to have rendered its initial cards and called the IPC.
+#[tauri::command]
+fn guide_ready(app:tauri::AppHandle) {
+    if std::env::args().nth(1).as_deref() == Some("--smoke-test") {
+        app.exit(0);
+    }
+}
+
 fn main() {
     tauri::Builder::default()
         .manage(Reader::default())
@@ -57,6 +66,6 @@ fn main() {
                 }
             }
         }).build())
-        .invoke_handler(tauri::generate_handler![choose_log,stop_log,poll_log,pin,hotkey])
+        .invoke_handler(tauri::generate_handler![choose_log,stop_log,poll_log,pin,hotkey,guide_ready])
         .run(tauri::generate_context!()).expect("Error al iniciar AEON POE2 PathFinder");
 }

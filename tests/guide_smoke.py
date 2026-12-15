@@ -43,8 +43,16 @@ with sync_playwright() as p:
         assert page.inner_text("#total")=="0 / 5"
         if area=="unknown":
             assert page.is_disabled("#forward")
+    page.select_option("#zone","tangle")
+    page.select_option("#evidence","0")
+    assert page.inner_text("#needle")=="↑ N"
+    page.screenshot(path=shots/"bearing.jpg",quality=86,full_page=True)
+    page.select_option("#zone","hunt")
+    assert page.is_hidden("#advice")
+    assert "Tierras de cultivo" in page.inner_text("#forward")
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=shots/"mobile.jpg",quality=80,full_page=True)
     page.click("#options")
     assert page.is_visible("#menu")
     assert not errors and not web,(errors,web)

@@ -64,3 +64,19 @@ test('a blocked boss is not recommended',()=>{
   const s={...defaults(),zone:'frey',status:{altars:'done',spirit:'locked'}};
   assert.deepEqual(suggest(s),[]);
 });
+test('returning from Freythorn advances toward farms without looping',()=>{
+  const s={...defaults(),zone:'frey',status:{spirit:'done',altars:'done'}};
+  assert.equal(forward(s).to,'hunt');
+  s.zone='hunt';
+  assert.equal(forward(s).to,'farms');
+  assert.ok(!suggest(s).some(step=>step.task.zone==='frey'));
+});
+test('unknown or nondirectional landmarks never create an arrow',()=>{
+  const {recommend}=require('../src/landmarks');
+  assert.equal(recommend('tangle',-1),null);
+  assert.equal(recommend('wood',0).direction,null);
+  assert.equal(recommend('hunt',1).direction,null);
+  assert.equal(recommend('walls',1).direction,'NO');
+  assert.equal(recommend('farms',0).direction,'SO');
+  assert.equal(recommend('tangle',1).direction,'S');
+});

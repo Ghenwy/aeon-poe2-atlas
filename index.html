@@ -31,6 +31,12 @@
       <div class="row"><span class="kicker" id="zoneInfo"></span><span id="source"></span></div>
       <h2 id="title"></h2>
       <p id="clue"></p>
+      <div id="landmarks" hidden>
+        <label id="question" for="evidence"></label>
+        <select id="evidence"></select>
+        <div id="advice" hidden><span id="needle"></span><span id="adviceText"></span></div>
+        <small>Pista orientativa del mapa. Se borra al cambiar de zona.</small>
+      </div>
       <div class="row rule"><h3 id="heading"></h3><small id="count"></small></div>
       <div id="routes" aria-live="polite"></div>
       <div class="row foot"><button id="forward">Siguiente mapa →</button><button id="allTasks">Objetivos de la zona</button></div>
@@ -83,5 +89,5 @@
 <input id="alias" required maxlength="40" placeholder="Alias y liga" aria-label="Alias y liga">
 <div class="row foot"><button type="button" id="abort">Cancelar</button><button class="gold">Crear perfil</button></div>
 </form></dialog>
-<script src="src/act1.js"></script><script src="src/campaign.js"></script><script src="src/guide.js"></script>
+<script src="src/act1.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/guide.js"></script>
 </body></html>

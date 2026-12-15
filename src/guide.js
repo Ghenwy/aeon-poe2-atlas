@@ -46,7 +46,29 @@ function setStatus(id,value){
   current().status[id]=value;
   save();render();
 }
+// A visible cue belongs to a visit, never to a character or saved profile.
+let cueZone=null;
+function preview(){
+  const item=Landmarks.recommend(cueZone,Number($('evidence').value));
+  $('advice').hidden=!item;
+  $('needle').textContent=({N:'↑ N',S:'↓ S',NO:'↖ NO',NE:'↗ NE',SO:'↙ SO'})[item?.direction]||'◇';
+  $('adviceText').textContent=item?.detail||'';
+}
+function showClues(zone){
+  const data=Landmarks.cues[zone];
+  $('landmarks').hidden=!data;
+  if(cueZone===zone)return;
+  cueZone=zone;
+  $('evidence').replaceChildren(new Option('Selecciona una pista…','-1'));
+  if(data){
+    $('question').textContent=data.question;
+    data.choices.forEach(([title],i)=>$('evidence').add(new Option(title,String(i))));
+  }
+  preview();
+}
+$('evidence').onchange=preview;
 function visit(id){
+  cueZone=null;
   unavailable=false;
   if(follow)stop();
   $('source').textContent='Selección manual';
@@ -66,6 +88,7 @@ function render(){
   $('profile').replaceChildren(...profiles.map((p,i)=>new Option(p.name,String(i))));
   $('profile').value=String(active);
   $('zone').value=s.zone;
+  showClues(unavailable?null:s.zone);
   $('zoneInfo').textContent='Acto I  /  '+zone.en;
   $('title').textContent=zone.es;
   $('clue').textContent=zone.clue;
@@ -155,7 +178,7 @@ $('allTasks').onclick=openJournal;
 $('zone').onchange=e=>visit(e.target.value);
 $('profile').onchange=e=>{
   if(follow)stop();
-  unavailable=false;active=Number(e.target.value);
+  cueZone=null;unavailable=false;active=Number(e.target.value);
   $('source').textContent='Selección manual'; save();render();
 };
 $('new').onclick=()=>$('create').showModal();
@@ -215,6 +238,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='F8'&&!e.repeat&&!globalKey){e.preventDefault();options();}
 });
 function scene(id){
+  cueZone=null;
   unavailable=!id;
   for(const d of document.querySelectorAll('dialog[open]'))d.close();
   if(!id){
@@ -243,6 +267,7 @@ async function stop(){
   $('stop').disabled=true;
   $('start').disabled=false;
   $('logState').textContent='Desconectado';
+  $('source').textContent='Selección manual';
   try{await invoke('stop_log');}catch{ $('logState').textContent='No se pudo liberar el registro. Cierra la aplicación.'; }
 }
 async function poll(token){
@@ -262,6 +287,13 @@ async function poll(token){
 }
 if(invoke){
   $('native').hidden=false;
+  // Navigation away from this document ends polling. Do not leave a global shortcut registered.
+  document.querySelector('a[href="lab.html"]').hidden=true;
+  document.querySelector('.brand').removeAttribute('href');
+  window.addEventListener('pagehide',()=>{
+    if(follow)stop();
+    if(globalKey)invoke('hotkey',{enabled:false}).catch(()=>{});
+  });
   document.querySelectorAll('.web').forEach(el=>el.hidden=true);
   window.addEventListener('aeon-menu',options);
   $('start').onclick=async()=>{
@@ -290,3 +322,6 @@ if(invoke){
 for(const z of zones)$('zone').add(new Option(z.es,z.id));
 for(const g of goals)$('target').add(new Option(g.title,g.id));
 load();$('source').textContent='Selección manual';render();
+if(invoke && $('title').textContent && $('routes').childElementCount && $('perks').childElementCount===5){
+  invoke('guide_ready').catch(()=>message('No se pudo comunicar con el contenedor de escritorio.'));
+}
