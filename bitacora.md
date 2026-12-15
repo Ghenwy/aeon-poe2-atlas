@@ -21,3 +21,7 @@ Entradas cronológicas. Conservar los bloqueos y añadir su resolución en una e
 **Decisiones.** Integrar la alfa sobre el commit inicial del mantenedor y conservar su licencia MIT. El historial preliminar, las notas internas y la utilidad de creación de repositorios privados se mantienen fuera del árbol público.
 
 **Validación.** Repetir la batería del núcleo sobre el árbol público y comprobar el estado de GitHub Actions tras publicar. La validación nativa requiere pruebas independientes.
+
+## 2026-12-15 · Primera ejecución de CI
+
+Verificados los 18 archivos publicados en main, revisión 729f937. Windows y Ubuntu superaron la batería del núcleo. La [prueba de interfaz](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49562599849) falló antes de abrir el navegador. Playwright 1.55 no admite Ubuntu 26.04. Se fija Ubuntu 24.04 solo para el trabajo de interfaz, se actualizan las acciones a v6 y se conserva la matriz del núcleo. Verificar los cuatro trabajos tras el cambio.

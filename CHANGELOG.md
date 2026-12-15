@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- Fijada la prueba de Chromium en Ubuntu 24.04 para mantener compatibilidad con Playwright 1.55.
+
 Próximo incremento propuesto: validar lectura de escenas reales y la integración de ventana en Windows.
 
 ## 0.1.0-alpha.1 · 2026-12-15
