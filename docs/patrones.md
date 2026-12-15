@@ -64,3 +64,33 @@ Ambas observaciones quedan excluidas de la evaluación. No se guardan las captur
 ## Contrato de la revisión 1
 
 La consulta empieza vacía si la zona activa carece de ficha. Se conserva el diario del acto I. No hay escritura de observaciones del Atlas, sincronización entre actos ni reconocimiento automático del mapa. Una entrada nueva borra el paso confirmado. Cambiar de ficha, cerrar, recibir una escena o reiniciar descarta la consulta. La edad mide la observación manual más antigua de la consulta desde la última selección de orientación. El motor filtra hipótesis de primer tramo, no calcula caminos sobre terreno oculto. Los ocho sectores son relativos a la pantalla. No hay calibración isométrica comprobada. Un tramo abierto exige confirmación explícita. El rechazo manual retira la flecha. El campo disabled permite retirar una ficha en una nueva compilación. Queda pendiente la migración y verificación de paquetes externos.
+
+## Ampliación del 16-12-2026 · 30 fichas y conexiones
+
+El lector de escritorio compara nombres ES/EN completos. Rechaza coincidencias ambiguas. En las zonas II–VI muestra la ficha, sin adjudicar tareas o progreso del acto I. Se admiten tildes omitidas, apóstrofo tipográfico y artículo inglés opcional. Se identifican nombres de zona, no distribuciones. Ver [consentimiento y límites de la primera lectura](escritorio.md).
+
+La consulta «Conexiones del acto» recorre un grafo parcial por número de cambios de zona. Las 30 fichas permiten 126 pares dirigidos entre fichas distintas del mismo acto. Se incluyen cuatro nodos de paso sin ficha propia. Se muestran avisos para la puerta del Cementerio, los viajes de caravana, el puerto y los rescates de Oriana. La secuencia indica conexiones físicas de referencia. No se conoce el desbloqueo efectivo, la instancia ni el coste del portal. Consultar otro destino oculta la sugerencia direccional local. No se traslada la flecha a un objetivo distinto.
+
+### Revisión focal de Act Decoder
+
+Sobre el [inventario anterior](act-decoder-audit.csv) se cotejaron a tamaño completo diez láminas más del [mismo corte](https://github.com/Lailloken/Exile-UI/tree/9685d0110fa518f7a38b09dee959810c57f9d43a/img/GUI/act-decoder/zones%202). Los 20 grupos I–IV con alguna ficha reúnen 144 archivos. Esa cifra mide la extensión de las series relacionadas, no el número de variantes implementadas. Quedan 41 grupos g sin ficha y las 19 series p fuera del catálogo activo.
+
+| Láminas | Observación y regla propia que se prueba |
+|---|---|
+| g1_5 1, 1_7 y 1_7_1 | El perfil de la orilla junto al transportador y la apertura del camino aportan más que un icono aislado. Una sola continuación no permite fijar tres posiciones. Si tras la vuelta faltan altares, revisar el río interior. |
+| g1_11 1 | Objetivos separados en el borde y referencias interiores. Distinguir poste, sangre y desvío de Villafrey. |
+| g1_13_1 2_2 y 2_3 | Cruces parecidos con distinta prolongación del camino. La intersección por sí sola no identifica la cabaña. Si se ven casa larga y carros, suspender la flecha de avance y comprobar el laúd. Al retomar, pedir paso abierto de nuevo. |
+| g2_4_2 1_1 | Dos recintos con alternativas de conexión. Contrastar el puente en V y la silueta de alas antes de recomendar inspeccionar una puerta. |
+| g3_2_1 2 | Varios ramales antiguos. La [ficha de zona](https://poe2db.tw/sp/Infested_Barrens) y la guía de campaña no enumeran las mismas salidas. Se excluyen del grafo las conexiones dudosas con Azak y Matlan. |
+| g4_4_1 1 y g4_4_2 1 | Las pruebas, el desvío y el final de cada zona deben distinguirse. Contar salas y reconocer el cruce antes de elegir. No inferir el lado de la salida por la forma global. |
+
+### Contraste por acto
+
+- I, siete fichas. [Mobalytics I](https://mobalytics.gg/poe-2/guides/campaign-layout-act-1), [bosque](https://poe2db.tw/sp/The_Grelwood), [Cementerio](https://poe2db.tw/sp/Cemetery_of_the_Eternals) y [Terrenos](https://poe2db.tw/sp/Hunting_Grounds). Se añaden bosque, Valle rojo, Terrenos y granjas. La guía incluye el Enredo como paso sin ficha de Atlas.
+- II, cinco. [Mobalytics II](https://mobalytics.gg/poe-2/guides/campaign-layout-act-2), [caravana](https://poe2db.tw/sp/The_Ardura_Caravan), [Keth](https://poe2db.tw/sp/Keth) y [ciudad perdida](https://poe2db.tw/sp/The_Lost_City). Los controles junto a edificios curvos son una pista de búsqueda, no una confirmación.
+- III, cuatro. [Mobalytics III](https://mobalytics.gg/poe-2/guides/campaign-layout-act-3), [Ruinas](https://poe2db.tw/sp/Jungle_Ruins) y [Humedales](https://poe2db.tw/sp/Chimeral_Wetlands). El ángulo de una puerta no determina el muro que se debe seguir desde el inicio.
+- IV, cuatro. [Mobalytics IV](https://mobalytics.gg/poe-2/guides/campaign-layout-act-4), [puerto](https://poe2db.tw/sp/Kingsmarch), [Ojo](https://poe2db.tw/sp/Eye_of_Hinekora) y [Salones](https://poe2db.tw/sp/Halls_of_the_Dead). Confirmar en campo las tres salas, la bifurcación y los tótems.
+- V, cinco. [RaidDEx](https://raiddex.com/en/path-of-exile-2/guides/act-5), [barriadas](https://poe2db.tw/sp/Slums_of_Theopolis), [cisternas](https://poe2db.tw/sp/The_Cisterns) y [tumbas](https://poe2db.tw/sp/The_Hallowed_Tombs). Añadidos el control de la rueda y el desvío de la cripta.
+- VI, cinco. [PoE2 Forge](https://poe2forge.com/guides/path-of-exile-2-act-6-walkthrough/) y [Terreno corrupto](https://poe2db.tw/sp/Corrupted_Expanse). Se añaden los tres sueños de rescate con referencias de entorno. No se deduce el estado de la misión de una visita.
+
+Próximos contrastes con mayor variedad de pistas aún sin ficha, Pueblo de Ogham, Murallas, Pasaje de la traidora, Santuarios enterrados y Prisión abandonada. Comprobar el parche y reunir contraejemplos antes de convertir trazados en rumbos.

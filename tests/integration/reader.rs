@@ -7,7 +7,11 @@ use std::path::Path;
 
 fn main() -> io::Result<()> {
     let path = std::env::args().nth(1).expect("synthetic input required");
-    let mut tail = log::Tail::open(Path::new(&path))?;
+    let mut tail = if std::env::args().nth(2).as_deref()==Some("--recent") {
+        log::Tail::recent(Path::new(&path))?
+    } else {
+        log::Tail::open(Path::new(&path))?
+    };
     for request in io::stdin().lock().lines() {
         assert_eq!(request?, "poll");
         let (reset, scene) = tail.poll()?;

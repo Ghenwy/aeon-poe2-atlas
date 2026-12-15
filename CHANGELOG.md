@@ -2,6 +2,9 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- Activada por defecto la fijación de escritorio con preferencia reversible. Conexión a Steam en un clic, reconexión al inicio y última escena del registro activo. El modo de una sesión conserva el comportamiento anterior.
+- El Atlas crece a 30 fichas. Identificación de sus nombres ES/EN, consulta de conexiones por acto y descarte del rumbo hacia el pueblo al investigar el laúd.
+
 - Atlas I–VI en la cabecera normal y compacta. Consulta manual de 14 zonas, hipótesis de rumbo en cinco, descarte, antigüedad y esquema de una visita al Cementerio. Las observaciones desaparecen al cerrar y no escriben en el diario.
 - Inventario reproducible de Act Decoder, pruebas de consulta aislada en Chromium y WebView2 y comprobación de contradicciones. El lector y los objetivos de campaña siguen limitados al piloto del acto I.
 

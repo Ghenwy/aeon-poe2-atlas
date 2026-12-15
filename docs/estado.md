@@ -32,21 +32,21 @@ Esta tabla describe el alcance demostrado. Un requisito con prototipo conserva l
 
 | RF | Estado y evidencia actual | Qué falta |
 |---|---|---|
-| 001 | Manual y escenas sintéticas ES/EN. Lector optativo | Registros reales, portal, ciudad, regreso, refugio y cambio de personaje |
-| 002 | Diario del acto I y 14 fichas de consulta I–VI | Datos externos versionados, procedencia por objetivo, actualización independiente |
+| 001 | Reconexión consentida, última escena y seguimiento con datos sintéticos I–VI | Registros reales, portal, ciudad, regreso, refugio y cambio de personaje |
+| 002 | Diario del acto I y 30 fichas de consulta I–VI | Datos externos versionados, procedencia por objetivo, actualización independiente |
 | 003 | Explorador prioriza espíritu, incluye filtros y tres filas iniciales | Completar catálogo, eventos variables y revisión por parche |
 | 004 | Seis estados manuales, desconocido por defecto y progreso local | Recuperación y persistencia nativa a largo plazo |
 | 005 | F8 local, aplicar, cancelar y restablecer. Atajo global optativo | Foco, conflictos y uso real en ventanas de juego |
 | 006 | Un destino permanece activo al seguir su ruta. Salida directa con aviso | Retorno a puntos seleccionados y rutas con portales |
 | 007 | 1, 2, 3 o 5 sugerencias con detalle y cambios de zona | Cercanía dentro del mapa, confianza y referencias por fila |
-| 008 | Tres zonas en la guía anterior y cinco con rumbo de ensayo en el Atlas, con edad de consulta | Calibración, llegada y contraste en partida |
+| 008 | Tres zonas en la guía anterior y seis con rumbo de ensayo en el Atlas, con edad de consulta | Calibración, llegada y contraste en partida |
 | 009 | Vado ficticio interactivo y esquema propio de una visita al Cementerio | Comparar e invalidar variantes reales |
 | 010 | Aplazado. Ninguna captura | Revisión normativa y técnica independiente antes de valorar captura manual |
 | 011 | Referencias reversibles y reinicio en consulta de campaña | Ampliar casos de ambigüedad y medir en campo |
 | 012 | Dos criterios de exploración en Vastiri con abstención ante discrepancia | Validar contra instancias reservadas y desconocidas |
 | 013 | Pista con destino visible y descarte manual recuperable | Explicar qué observaciones invalidan cada hipótesis |
 | 014 | El vado pide una segunda referencia cuando hay ambigüedad | Elegir las pistas más útiles en mapas reales |
-| 015 | Dependencias, desvíos y orden por transiciones. Caminos exactos en el laboratorio pequeño | Optimización en grafos verificados con retrocesos y costes relativos |
+| 015 | Dependencias del acto I y rutas de conexión independientes en los seis actos | Optimización en grafos verificados con retrocesos y costes relativos |
 | 016 | Aviso manual ante permanentes al avanzar, incluso con filtros | Comprobar todos los accesos al salir del acto en una partida |
 | 017 | Perfiles separados, alias, preferencias y progreso | Clase y liga como campos propios, migraciones y copia de seguridad |
 | 018 | Pistas y descartes se limpian al cambiar de visita o reiniciar | Distinguir una vuelta de una instancia nueva del mismo nombre |

@@ -16,7 +16,7 @@ function setupAtlas(currentZone){
     $('atlasArrow').hidden=!result.arrow;
     $('atlasArrow').textContent=result.arrow||'';
     $('atlasStatus').textContent={
-      trial:'Primer tramo · hipótesis',manual:'Sin rumbo confirmado',rejected:'Descartada',
+      detour:'Comprueba el desvío',trial:'Primer tramo · hipótesis',manual:'Sin rumbo confirmado',rejected:'Descartada',
       conflict:'Pistas contradictorias',invalid:'Dato incompatible',unsupported:'Sin cobertura'
     }[result.state];
     $('atlasText').textContent=result.text;
@@ -37,6 +37,16 @@ function setupAtlas(currentZone){
     selected=PatternCatalog.find(item=>item.id===zone.value);
     card.hidden=!selected;
     if(!selected)return;
+    const routes=Navigation.connections(PatternCatalog,selected.id);
+    const destination=$('atlasDestination');
+    $('atlasLinks').open=false;
+    $('atlasLinks').hidden=!routes.length;
+    destination.replaceChildren(new Option('Elige un destino…',''),...routes.map(r=>new Option(r.name,r.id)));
+    destination.onchange=()=>{
+      const route=routes.find(item=>item.id===destination.value);
+      $('atlasSteps').textContent=route?['Desde aquí',...route.steps].join(' → ')+' '+route.warnings.join(' '):'';
+    };
+    destination.onchange();
     $('atlasGoal').textContent=selected.goal;
     $('atlasSource').textContent='En prueba · v'+selected.revision+' · '+selected.source;
     $('cemeteryExample').hidden=selected.id!=='cemetery';
@@ -55,7 +65,7 @@ function setupAtlas(currentZone){
         label.append(text,control);
       }
       control.onchange=()=>{
-        if(key==='entry'||key==='edge'){
+        if(key==='entry'||key==='edge'||(selected.detour&&check)){
           delete observations.open;
           inputs.querySelector('[name=open]').value='';
           firstSeen=null;
@@ -86,8 +96,9 @@ function setupAtlas(currentZone){
     if($('cemeteryExample').open)$('cemeteryExample').scrollIntoView({block:'nearest'});
   };
   $('openAtlas').onclick=()=>{
-    act.value='1';
-    list(currentZone());
+    const id=currentZone();
+    act.value=String(PatternCatalog.find(item=>!item.disabled&&item.id===id)?.act||1);
+    list(id);
     dialog.showModal();
     dialog.scrollTop=0;
     clearInterval(ticker);

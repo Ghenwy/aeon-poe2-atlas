@@ -15,6 +15,13 @@
   <nav><a href="lab.html">Laboratorio de rutas</a><a class="web" href="https://github.com/Ghenwy/aeon-poe2-pathfinder">GitHub ↗</a><button id="openAtlas">Atlas I–VI</button><button id="compact" aria-pressed="false">Compactar</button></nav>
 </header>
 <main>
+  <div id="playControls" hidden>
+    <div class="row">
+      <label><input id="pin" type="checkbox" checked> Siempre visible</label>
+      <button id="autoZone" class="gold">Activar zona automática</button>
+    </div>
+    <small id="liveState" role="status">Comprobando conexión…</small>
+  </div>
   <div class="hero">
     <div class="kicker">Path of Exile 2 &nbsp; / &nbsp; Acto I</div>
     <h1>PathFinder</h1>
@@ -95,9 +102,10 @@
       <label>Consultar última escena <input type="file" id="file" accept=".txt"></label>
     </div>
     <div id="native" hidden>
-      <p>En escritorio se leen solo nuevas entradas hasta desconectar o cerrar la aplicación. Elige tu personaje manualmente.</p>
-      <button id="start">Seleccionar Client.txt</button> <button id="stop" disabled>Desconectar</button>
-      <label><input type="checkbox" id="pin"> Siempre visible</label>
+      <p>Zona automática recuerda en este equipo la ruta que elijas. Al abrir busca la última escena en los 256 KiB finales de un registro activo en los últimos 15 minutos. Puede ser de otra sesión. Comprueba el personaje y la zona. La alternativa de una sola sesión espera al siguiente cambio.</p>
+      <button id="otherLog">Elegir otro Client.txt y recordar</button>
+      <button id="start">Solo cambios nuevos · Esta sesión</button> <button id="stop" disabled>Desconectar</button>
+      <button id="forgetLog" hidden>Olvidar Client.txt</button>
       <label><input type="checkbox" id="hotkey"> F8 global</label>
     </div>
     <p id="logState" role="status">Desconectado</p>
@@ -118,6 +126,12 @@
       <div><b id="atlasStatus"></b><p id="atlasText"></p></div>
     </div>
     <div id="atlasInputs"></div>
+    <details id="atlasLinks">
+      <summary>Conexiones del acto</summary>
+      <label>Consultar destino <select id="atlasDestination"></select></label>
+      <p id="atlasSteps" role="status"></p>
+      <small>Secuencia de zonas. Comprueba los accesos en tu misión. Cierra las conexiones para volver a la pista local.</small>
+    </details>
     <details id="cemeteryExample" hidden>
       <summary>Ejemplo de una visita · sin escala</summary>
       <svg viewBox="0 0 270 146" role="img" aria-label="En una visita el Mausoleo quedaba arriba y la Tumba a la derecha del transportador. No representa tu posición.">

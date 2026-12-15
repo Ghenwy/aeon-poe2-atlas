@@ -37,7 +37,7 @@ def exercise(browser, simulator, reader):
     page.add_init_script("""window.reads = 0;
       window.__TAURI__ = {core:{invoke:async cmd=>{
         if(cmd==='choose_log') return true;
-        if(cmd==='guide_ready' || cmd==='stop_log') return false;
+        if(['guide_ready','stop_log','pin','resume_log','steam_available'].includes(cmd)) return false;
         if(cmd!=='poll_log') throw Error(cmd);
         const row = await window.readTail();
         window.reads++;
@@ -88,6 +88,11 @@ def main():
                 simulator.stdout.readline()
                 path = Path(simulator.stdout.readline().strip())
                 prompt(simulator)
+                sample = Path(folder) / "Client.txt"
+                sample.write_text("[SCENE] Set Source [Tomb of the Consort]\n", encoding="utf-8")
+                first = sp.run([str(exe), str(sample), "--recent"], input="poll\npoll\n",
+                               timeout=5, check=True, stdout=sp.PIPE, encoding="utf-8", cwd=ROOT)
+                assert first.stdout.splitlines() == ["false\tTomb of the Consort", "false\t"]
                 with sp.Popen([str(exe), str(path)], **pipes) as reader:
                     try:
                         exercise(browser, simulator, reader)

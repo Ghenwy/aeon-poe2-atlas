@@ -35,3 +35,11 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 | 008, 011–014 | Rueda con entrada SO y paso abierto sugiere NE. Al cerrar el paso no hay flecha. Vastiri exige dos referencias compatibles | PASA Node, Chromium y WebView2 oculto | Rumbo verdadero y utilidad de cada pista antes de revelar el mapa |
 | 009, 018 | Cementerio con control aislado, acceso rotulado, esquema y descarte | PASA en prueba de interfaz, sin flecha automática | Variantes y reentradas reales |
 | 004, 017 | Consultar I–VI, cerrar, recargar y cambiar a Duelista | PASA en ambas interfaces, almacenamiento intacto | Uso prolongado en partida |
+
+## Arranque y ampliación I–VI · 16-12-2026
+
+| RF | Esperado | Resultado local | Pendiente |
+|---|---|---|---|
+| 001, 018 | La primera conexión autorizada recupera una escena completa. El siguiente inicio reconecta. Olvidar desactiva la lectura | PASA Rust, puente y live.py con instalación ficticia. Se ignoran fragmentos, chat y archivo antiguo. Escena desconocida sin ruta | Portal y reentrada en una partida real, historial reciente de otro personaje, formatos por parche |
+| 004, 005 | Fijación inicial activada y elección persistente | PASA estilo nativo WS_EX_TOPMOST en tres procesos ocultos. PASA contador intacto | Uso real con ventana sin bordes y foco al interactuar. No se ensayó F8 global |
+| 002, 008, 015 | 30 nombres ES/EN, rechazo de duplicados, 126 pares de conexión, laúd interrumpe el rumbo | PASA Node, consulta en Chromium y WebView2. Seis actos con eventos sintéticos | Completar aristas, puertas, actos y calibración con evidencia independiente |

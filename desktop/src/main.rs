@@ -7,21 +7,97 @@ use tauri_plugin_global_shortcut::{Code,GlobalShortcutExt,Shortcut,ShortcutState
 type Reader=Mutex<Option<log::Tail>>;
 
 #[tauri::command]
-async fn choose_log(reader: State<'_, Reader>) -> Result<bool,String> {
-    let Some(handle)=rfd::AsyncFileDialog::new().set_title("Selecciona Client.txt")
-        .add_filter("Client.txt",&["txt"]).pick_file().await else {return Ok(false)};
-    let path=handle.path();
-    if !path.file_name().is_some_and(|s|s.eq_ignore_ascii_case("Client.txt")){
+async fn choose_log(app:tauri::AppHandle, reader: State<'_, Reader>, automatic:bool) -> Result<bool,String> {
+    let mut picker=rfd::AsyncFileDialog::new().set_title("Selecciona Client.txt")
+        .add_filter("Client.txt",&["txt"]).set_file_name("Client.txt");
+    if let Some(dir)=steam_logs() { picker=picker.set_directory(dir); }
+    let Some(handle)=picker.pick_file().await else {return Ok(false)};
+    attach(&app,reader,handle.path(),automatic)
+}
+
+fn attach(app:&tauri::AppHandle,reader:State<'_,Reader>,path:&std::path::Path,automatic:bool)->Result<bool,String>{
+    if !valid_log(path){
         return Err("Selecciona únicamente Client.txt".into());
     }
-    let tail=log::Tail::open(path).map_err(|_|"No se ha podido abrir el registro")?;
-    *reader.lock().map_err(|_|"Registro ocupado")?=Some(tail);
+    let tail=if automatic {log::Tail::recent(path)} else {log::Tail::open(path)}
+        .map_err(|_|"No se ha podido abrir el registro")?;
+    let mut guard=reader.lock().map_err(|_|"Registro ocupado")?;
+    if automatic {
+        let file=preference(app)?;
+        std::fs::create_dir_all(file.parent().ok_or("Sin carpeta")?).map_err(|_|"Sin carpeta")?;
+        std::fs::write(file,path.to_str().ok_or("Ruta incompatible")?).map_err(|_|"Sin permiso")?;
+    }
+    *guard=Some(tail);
+    Ok(true)
+}
+
+fn steam_logs() -> Option<std::path::PathBuf> {
+    let root=if cfg!(debug_assertions) && std::env::args().nth(1).as_deref()==Some("--test-hidden"){
+        std::env::var_os("WEBVIEW2_USER_DATA_FOLDER")?
+    } else {
+        std::env::var_os("ProgramFiles(x86)")?
+    };
+    let folder=std::path::PathBuf::from(root)
+        .join("Steam/steamapps/common/Path of Exile 2/logs");
+    folder.is_dir().then_some(folder)
+}
+
+#[tauri::command]
+fn steam_available()->bool{
+    steam_logs().is_some_and(|dir|dir.join("Client.txt").is_file())
+}
+
+#[tauri::command]
+fn use_steam(app:tauri::AppHandle,reader:State<'_,Reader>)->Result<bool,String>{
+    let path=steam_logs().ok_or("Steam no disponible")?.join("Client.txt");
+    attach(&app,reader,&path,true)
+}
+
+fn valid_log(path:&std::path::Path)->bool{
+    path.is_absolute() && !path.to_string_lossy().starts_with("//") &&
+        !path.to_string_lossy().starts_with(r"\\") &&
+        path.file_name().is_some_and(|s|s.eq_ignore_ascii_case("Client.txt"))
+}
+
+// Native picker or explicit Steam selection only. No path crosses IPC.
+fn preference(app:&tauri::AppHandle)->Result<std::path::PathBuf,String>{
+    if cfg!(debug_assertions) {
+        if let Some(dir)=std::env::var_os("WEBVIEW2_USER_DATA_FOLDER"){
+            return Ok(std::path::PathBuf::from(dir).join("aeon-client.path"));
+        }
+        if guide_ready() || std::env::args().nth(1).as_deref()==Some("--test-hidden"){
+            return Err("Falta perfil de ensayo".into());
+        }
+    }
+    Ok(app.path().app_local_data_dir().map_err(|_|"Sin carpeta")?.join("aeon-client.path"))
+}
+
+#[tauri::command]
+fn resume_log(app:tauri::AppHandle,reader:State<'_,Reader>)->Result<bool,String>{
+    let mut guard=reader.lock().map_err(|_|"Registro ocupado")?;
+    let file=preference(&app)?;
+    let saved=match std::fs::read_to_string(file){
+        Ok(value)=>value,
+        Err(e) if e.kind()==std::io::ErrorKind::NotFound=>return Ok(false),
+        Err(_)=>return Err("Preferencia no disponible".into()),
+    };
+    let path=std::path::Path::new(&saved);
+    if !valid_log(path){return Err("Ruta incompatible".into());}
+    *guard=Some(log::Tail::recent(path).map_err(|_|"Registro no disponible")?);
     Ok(true)
 }
 
 #[tauri::command]
-fn stop_log(reader: State<'_,Reader>) -> Result<(),String>{
-    *reader.lock().map_err(|_|"Registro ocupado")?=None;
+fn stop_log(app:tauri::AppHandle, reader: State<'_,Reader>, forget:bool) -> Result<(),String>{
+    let mut guard=reader.lock().map_err(|_|"Registro ocupado")?;
+    *guard=None;
+    if forget {
+        match std::fs::remove_file(preference(&app)?){
+            Ok(())=>(),
+            Err(e) if e.kind()==std::io::ErrorKind::NotFound=>(),
+            Err(_)=>return Err("No se pudo olvidar el registro".into()),
+        }
+    }
     Ok(())
 }
 
@@ -105,6 +181,6 @@ fn main() {
                 }
             }
         }).build())
-        .invoke_handler(tauri::generate_handler![choose_log,stop_log,poll_log,pin,hotkey,panel_size,guide_ready,smoke_complete])
+        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,pin,hotkey,panel_size,guide_ready,smoke_complete])
         .run(context).expect("Error al iniciar AEON POE2 PathFinder");
 }

@@ -1,5 +1,9 @@
 # AEON POE2 PathFinder · Relevo local
 
+**Candidato vigente, 16-12-2026.** Usar `local/live/debug/aeon-pathfinder.exe` en esta máquina. El corte local/atlas es anterior. Cabecera con fijación predeterminada y **Usar Client.txt de Steam**. La autorización se da en la aplicación una vez y es revocable. El Atlas tiene 30 fichas de los seis actos. El diario queda en el acto I. Consultar [arranque](docs/escritorio.md), [matriz](tests/MATRIZ.md) y [bitácora](bitacora.md). Próximo paso, contrastar en partida la fijación al recuperar el foco del juego, el nombre de la zona actual, el siguiente cruce y la reconexión sin compartir registros.
+
+## Corte anterior
+
 **Actualización del 16-12-2026.** [Atlas de 14 fichas I–VI](docs/patrones.md) en rama local. Ver [evidencia y límites](tests/MATRIZ.md). El candidato de Windows se compiló en `local/atlas/debug/aeon-pathfinder.exe` porque la versión previa seguía abierta. No confundir la ventana antigua con esta revisión. El jugador ya comprobó la fijación y la pérdida de foco al interactuar. El lector estaba desconectado. Las capturas del Cementerio y la Tumba son casos de diseño. Priorizar la prueba del Mausoleo con mapa parcial, el acceso a la fijación y la reducción de interrupciones. No pedir mapas enteros.
 
 **EN DESARROLLO · 0.1.0-alpha.3 · 15-12-2026.** La meta es acompañar al jugador en escritorio durante todos los actos, hasta la 1.0. El primer acto es un piloto parcial. El MVP y la prueba de Windows son pasos intermedios.

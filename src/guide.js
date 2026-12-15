@@ -5,7 +5,7 @@ const {statuses,defaults,forward,warnings,suggest}=Campaign;
 const invoke=window.__TAURI__?.core?.invoke;
 const storageKey='aeon-campaign-act1-v1';
 let profiles=[{name:'Bruja',...defaults()},{name:'Duelista',...defaults()}];
-let active=0, unavailable=false;
+let active=0, unavailable=false, detected=null;
 let follow=false, epoch=0, timer, globalKey=false;
 const current=()=>profiles[active];
 const message=text=>{$('alert').textContent=text;$('alert').hidden=!text;};
@@ -128,6 +128,7 @@ $('resetCue').onclick=()=>{
   $('evidence').focus();
 };
 function manualSource(){
+  detected=null;
   if(follow)stop();
   else {
     epoch++;
@@ -154,6 +155,7 @@ function render(){
   const s=current(),zone=atlas[s.zone];
   $('profile').replaceChildren(...profiles.map((p,i)=>new Option(p.name,String(i))));
   $('profile').value=String(active);
+  $('zone').querySelector('[data-detected]')?.remove();
   $('zone').value=s.zone;
   showClues(unavailable?null:s.zone);
   $('zoneInfo').textContent='Acto I  /  '+zone.en;
@@ -210,15 +212,27 @@ function render(){
     $('count').textContent='';
     $('tasks').replaceChildren();
   }
+  if(detected){
+    const option=new Option(detected.name,'');
+    option.dataset.detected='true';
+    option.disabled=true;
+    $('zone').prepend(option);
+    $('zone').selectedIndex=0;
+    $('title').textContent=detected.name;
+    $('zoneInfo').textContent='Acto '+detected.act+' / '+detected.en;
+    $('clue').textContent='';
+    $('heading').textContent=detected.goal;
+  }
   $('forward').disabled=unavailable;
   $('apply').disabled=unavailable;
   $('options').disabled=unavailable;
   $('allTasks').disabled=unavailable;
   if(!rows.length){
-    const text=unavailable?'Sin ruta hasta identificar la zona.':
+    const text=detected?detected.hint:unavailable?'Sin ruta hasta identificar la zona.':
       s.mode==='focus'?'Estado del destino · '+statuses[s.status[s.target]||'unknown']+'. Elige otro destino en Navegación.':
       'Sin recomendaciones activas. Revisa los filtros y los estados en el cuaderno.';
     $('routes').append(element('p',text));
+    if(detected)$('routes').append(button('Ver referencias de la zona',()=>$('openAtlas').click()));
   }
   const done=critical.filter(g=>s.status[g.id]==='done').length;
   $('total').textContent=done+' / '+critical.length;
@@ -303,7 +317,7 @@ function setCompact(compact){
   return resizeQueue;
 }
 $('compact').onclick=()=>setCompact(!document.body.classList.contains('compact'));
-setupAtlas(()=>unavailable?null:current().zone);
+setupAtlas(()=>detected?.id||(unavailable?null:current().zone));
 const controls=Object.entries(types).map(([id,text])=>{
   const label=element('label'),input=element('input');
   input.type='checkbox';input.value=id;
@@ -354,10 +368,18 @@ $('form').onsubmit=e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='F8'&&!e.repeat&&!globalKey){e.preventDefault();options();}
 });
-function scene(id){
+function scene(id,name){
+  detected=id?null:Navigation.identify(PatternCatalog,name);
+  if(detected?.act===1){id=detected.id;detected=null;}
   cueZone=null;
   unavailable=!id;
   for(const d of document.querySelectorAll('dialog[open]'))d.close();
+  if(detected){
+    $('source').textContent='Acto '+detected.act+' · Atlas';
+    $('logState').textContent=detected.name+' · Siguiendo cambios';
+    render();
+    return;
+  }
   if(!id){
     $('source').textContent='Sin coincidencia · última zona manual o conocida';
     $('logState').textContent='Sin zona compatible. Selecciona una manualmente.';
@@ -383,25 +405,57 @@ $('file').onchange=async e=>{
     if(token===epoch)scene(Campaign.replay(sample));
   }catch{if(token===epoch)$('logState').textContent='No se pudo leer el archivo.';}
 };
-async function stop(){
-  follow=false;epoch++;clearTimeout(timer);
-  $('stop').disabled=true;
-  $('start').disabled=false;
+let remembered=false,connecting=false,initial=false,steam=false;
+function connectionState(){
+  $('autoZone').disabled=connecting;
+  $('otherLog').disabled=$('start').disabled=connecting||follow||remembered;
+  $('stop').disabled=!follow;
+  $('forgetLog').hidden=!remembered;
+  $('autoZone').textContent=follow?(remembered?'Desactivar automático':'Desconectar'):
+    remembered?'Reconectar':steam?'Usar Client.txt de Steam':'Activar zona automática';
+  $('liveState').textContent=connecting?'Conectando…':follow?$('logState').textContent:
+    remembered?'En pausa · Reconecta o usa «Olvidar Client.txt» en los ajustes.':
+    steam?'Zona automática · Actívala una vez para recordar el registro de Steam y leer la última escena al abrir.':
+    'Elige Client.txt una vez. AEON recordará su ruta y buscará la última zona al abrir.';
+}
+async function stop(forget=false){
+  follow=false;initial=false;epoch++;clearTimeout(timer);
   $('logState').textContent='Desconectado';
+  if(detected){
+    detected=null;unavailable=false;render();
+  }
   $('source').textContent='Selección manual';
-  try{await invoke('stop_log');}catch{ $('logState').textContent='No se pudo liberar el registro. Cierra la aplicación.'; }
+  connecting=true;connectionState();
+  try{
+    await invoke('stop_log',{forget});
+    if(forget)remembered=false;
+  }catch{message('No se pudo desconectar u olvidar el registro. Revisa los permisos antes de reiniciar.');}
+  finally{connecting=false;connectionState();}
 }
 async function poll(token){
   if(!follow||token!==epoch)return;
   try{
     const [reset,name]=await invoke('poll_log');
     if(token!==epoch)return;
-    if(name)scene(Campaign.resolve(name));
-    else if(reset)scene(null);
+    const snapshot=initial;
+    initial=false;
+    if(name){
+      scene(Campaign.resolve(name),name);
+      if(snapshot&&(!unavailable||detected)){
+        $('source').textContent='Última escena · comprueba la zona';
+        $('logState').textContent='Última escena · '+(detected?.name||atlas[current().zone].es)+' · Siguiendo cambios';
+      }
+      connectionState();
+    }else if(reset||snapshot){
+      scene(null);
+      $('logState').textContent='Conectado · Esperando una escena nueva…';
+      connectionState();
+    }
   }catch{
     if(token===epoch){
       scene(null);
       $('logState').textContent='Registro no disponible. Reintentando…';
+      connectionState();
     }
   }
   if(token===epoch)timer=setTimeout(()=>poll(token),600);
@@ -412,34 +466,59 @@ if(invoke){
   document.querySelector('a[href="lab.html"]').hidden=true;
   document.querySelector('.brand').removeAttribute('href');
   window.addEventListener('pagehide',()=>{
-    if(follow)stop();
+    if(follow)stop(false);
     if(globalKey)invoke('hotkey',{enabled:false}).catch(()=>{});
   });
   document.querySelectorAll('.web').forEach(el=>el.hidden=true);
   window.addEventListener('aeon-menu',options);
-  $('start').onclick=async()=>{
+  $('playControls').hidden=false;
+  async function connect(resume,automatic,useSteam=false){
+    if(connecting||follow)return;
     const token=++epoch;
-    $('start').disabled=true;
+    connecting=true;connectionState();
     try{
-      if(await invoke('choose_log')){
-        // The native picker may finish after a manual zone or profile change.
-        if(token!==epoch)return await stop();
-        follow=true;$('stop').disabled=false;
-        $('logState').textContent='Esperando el próximo cambio de zona…';
-        poll(token);
-      }
-    }catch{if(token===epoch)$('logState').textContent='No se pudo abrir Client.txt.';}
-    $('start').disabled=follow;
-  };
-  $('stop').onclick=stop;
-  for(const id of ['pin','hotkey'])$(id).onchange=async e=>{
+      const ok=resume?await invoke('resume_log'):useSteam?await invoke('use_steam'):await invoke('choose_log',{automatic});
+      if(!ok)return;
+      remembered=automatic;
+      if(token!==epoch)return await stop(automatic&&!resume);
+      follow=true;initial=automatic;
+      $('logState').textContent=automatic?'Buscando la última escena…':'Esperando el próximo cambio de zona…';
+      poll(token);
+    }catch{
+      if(resume)remembered=true;
+      if(token!==epoch)return;
+      message('No se pudo abrir Client.txt. Si cambió de carpeta, olvídalo y vuelve a elegirlo.');
+    }finally{connecting=false;connectionState();}
+  }
+  $('autoZone').onclick=()=>follow?stop(true):connect(remembered,true,steam);
+  $('otherLog').onclick=()=>connect(false,true);
+  $('start').onclick=()=>connect(false,false);
+  $('stop').onclick=$('forgetLog').onclick=()=>stop(true);
+  async function setPin(enabled){
+    const pin=$('pin');
+    pin.disabled=true;
+    try{
+      await invoke('pin',{enabled});
+      pin.checked=enabled;
+      try{localStorage.setItem('aeon-pin',String(enabled));}
+      catch{message('No se pudo recordar la fijación para el próximo inicio.');}
+    }catch{pin.checked=!enabled;message('No se pudo ajustar «Siempre visible».');}
+    finally{pin.disabled=false;}
+  }
+  $('pin').onchange=e=>setPin(e.target.checked);
+  let pinned=true;
+  try{pinned=localStorage.getItem('aeon-pin')!=='false';}catch{}
+  setPin(pinned);
+  invoke('steam_available').then(available=>{steam=available;connectionState();}).catch(()=>{});
+  connect(true,true);
+  $('hotkey').onchange=async e=>{
     const enabled=e.target.checked;
     try{
-      await invoke(id,{enabled});
-      if(id==='hotkey')globalKey=enabled;
+      await invoke('hotkey',{enabled});
+      globalKey=enabled;
     }catch{
       $(id).checked=!enabled;
-      $('logState').textContent='No disponible. Utiliza el botón de navegación.';
+      message('F8 global no disponible. Utiliza el botón de navegación.');
     }
   };
 }

@@ -7,7 +7,7 @@
 
 ## Qué se puede probar
 
-La app abre una ventana independiente de Tauri 2 con la guía incorporada. Puedes estrecharla, compactar la vista y fijarla sobre otras ventanas. El panel se puede mover con la barra de título. Es interactivo y puede tomar el foco. No se ha probado todavía en pantalla completa, con cambios de DPI, en varios monitores ni junto al juego. No hay transparencia del escritorio ni paso de clics al juego.
+La app abre una ventana independiente de Tauri 2 con la guía incorporada. Puedes estrecharla, compactar la vista y fijarla sobre otras ventanas. El panel se puede mover con la barra de título. Es interactivo y puede tomar el foco. En la versión anterior se observó en una partida que el panel fijado permanecía visible. Faltan pruebas del nuevo arranque en partida, pantalla exclusiva, DPI y varios monitores. No hay transparencia del escritorio ni paso de clics al juego.
 
 En [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml) selecciona una ejecución de este repositorio para la revisión que quieras verificar. GitHub puede requerir sesión para descargar los artefactos temporales. Los ejecutables son de desarrollo sin firmar. El [paquete de ensayo de Windows x64](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606/artifacts/16893614608) de la revisión `09fdf1f` incluye el ejecutable, el simulador, la guía, la licencia, Cargo.lock y la revisión con el SHA-256. Si caduca, abre el [historial de compilaciones](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml) y elige el artefacto pathfinder-dev-Windows-X64 de la revisión que quieras comprobar. No hay instalador. WebView2 debe estar disponible. En Mac se compila un binario de prueba para Apple Silicon, sin paquete .app ni notarización.
 
@@ -16,7 +16,7 @@ En [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-pathfinder/
 ### Primera prueba sin abrir el juego
 
 1. Elige **+ Perfil** y crea un alias de prueba. Desde el ZIP extraído, ejecuta `node replay.mjs` o, desde la raíz del código fuente, `node tools/replay.mjs` en una terminal con Node 22.16 o posterior.
-2. En la aplicación, abre **Detectar zona desde Client.txt** y selecciona el archivo temporal cuya ruta imprimió la terminal. La escena anterior a la selección debe ignorarse.
+2. En la aplicación, abre **Detectar zona desde Client.txt** y usa **Solo cambios nuevos · Esta sesión**. Selecciona el archivo temporal cuya ruta imprimió la terminal. La escena anterior a la selección debe ignorarse.
 3. Pulsa Intro una vez por paso y deja que se actualice la pantalla. Comprueba Terrenos de caza, ningún cambio por el mensaje simulado, Villafrey, zona sin identificar y El enredo sombrío. El contador de recompensas debe seguir a cero.
 4. Desconecta en la aplicación y pulsa Intro en la terminal para eliminar la prueba. El programa de prueba genera su propio directorio temporal y no acepta rutas de usuario.
 
@@ -24,9 +24,11 @@ En [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-pathfinder/
 
 - Activa la ventana sin bordes del juego. Empieza con el botón **Navegación** y comprueba que puedes devolver el foco al juego.
 - Selecciona tu perfil manualmente. El lector no distingue qué personaje escribe en el archivo. No mezcles personajes ni ligas.
-- Abre el panel de registro y selecciona el archivo del cliente que estás ejecutando, normalmente `logs/Client.txt` bajo la instalación. Al conectarse parte del final. Cambia de zona para probarlo. Si tu instalación utiliza otro formato, continúa en manual.
-- **Siempre visible** y **F8 global** son optativos. F8 global solicita el foco de la ventana al pulsarlo. Desactívalo si entra en conflicto con otra aplicación. El botón siempre está disponible en una zona reconocida.
-- Cambiar de perfil o seleccionar otra zona manualmente detiene el seguimiento. Cierra la aplicación al terminar. Los ajustes de lectura no se reactivan automáticamente.
+- **Siempre visible** viene activado. La preferencia se guarda en el dispositivo. F8 global sigue siendo optativo y solicita el foco. La fijación de una ventana no evita que reciba el foco al hacer clic.
+- Si AEON encuentra el archivo en la biblioteca estándar de Steam de Windows, pulsa **Usar Client.txt de Steam**. Esa pulsación autoriza guardar la ruta y leer el registro. Si está en otra biblioteca o usas el cliente independiente, selecciona **Activar zona automática** o **Elegir otro Client.txt y recordar**. El selector sugiere la carpeta logs de Steam si existe. No hay búsqueda en otros discos.
+- El modo automático conserva la ruta en `aeon-client.path` en los datos locales de la aplicación. La primera lectura busca una escena completa en los 256 KiB finales si se ha escrito en el archivo durante los últimos 15 minutos. La edad corresponde al archivo. La última escena puede ser anterior o de otro personaje. AEON la etiqueta como última escena y espera cambios. Sin escena reconocible no ofrece una ruta anterior como actual.
+- Cambiar de perfil o seleccionar otra zona manualmente pausa el seguimiento. **Reconectar** o volver a abrir reanuda el modo automático. **Desactivar automático**, **Desconectar** u **Olvidar Client.txt** eliminan la preferencia. Para leer únicamente líneas futuras sin guardar la ruta, usa **Solo cambios nuevos · Esta sesión**.
+- Las zonas reconocidas de los actos II–VI muestran la ficha del Atlas y sus conexiones. No activan tareas del acto I. Para recuperar el diario se puede volver al acto I o elegir una zona manualmente.
 - Ante un problema anota versión, idioma, zona de origen y destino, comportamiento esperado y observado. No envíes Client.txt ni identificadores de cuenta.
 
 El lector observa nuevas líneas cada 600 ms, con un máximo de 256 KiB por lectura y 4 KiB por línea. Usa una pequeña muestra de continuidad en memoria para detectar rotaciones. Se entrega a la interfaz el último nombre de escena válido del lote. Las líneas parciales se completan en la siguiente lectura. Rotaciones con contenido idéntico en el punto de control o cambios en el formato del cliente pueden pasar inadvertidos. Ninguna visita da por cobrada una recompensa.
