@@ -1,54 +1,87 @@
 <!doctype html>
 <html lang="es">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
-<title>AEON POE2 PathFinder · Laboratorio</title>
-<style>
-*{box-sizing:border-box}body{background:radial-gradient(ellipse at top left,#153032,transparent 70%),#090f14;color:#e9f0e9;font:15px/1.5 system-ui;margin:0}main{max-width:1210px;margin:auto;padding:4vw 3vw}header,.between,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1,h2,p{margin:0}h1,h2{font:normal clamp(26px,3.4vw,46px) Georgia,serif}h2{font-size:26px}
-small,.label{color:#9cbbb6} .label{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#dbbb81}
-button,select{background:#1c3035;color:#eef2e8;border:1px solid #3c555a;border-radius:7px;font:inherit;padding:9px 13px;cursor:pointer}
-button:hover,select:hover{border-color:#f3d192}.gold{background:#ebce95;color:#1d2726;font-weight:650}
-.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:30px 0 16px}
-section,aside,dialog{background:#101e23;border:1px solid #33464a;border-radius:14px;padding:22px}
-section{background:linear-gradient(150deg,#182a2b,#0f1a21)}svg{display:block;width:100%;margin:10px auto}text{font:16px system-ui;fill:#c0d3ce;paint-order:stroke;stroke:#142426;stroke-width:5px}
-svg g[role]{cursor:pointer}svg g[role]:hover circle,svg g:focus circle{stroke:white;stroke-width:4}
-.route{display:flex;align-items:center;gap:13px;padding:16px 0;border-bottom:1px solid #2a3b40}
-.arrow{font-size:28px;min-width:34px}.route b,.route small{display:block}.route button{margin-left:auto;font-size:12px}
-aside h2{margin:6px 0 12px}#notice{margin-top:20px;color:#e4c48e;font-size:14px}#unknown{color:#a5bdb9;margin-top:12px;font-size:13px}
-footer{color:#9bb2b1;font-size:13px}dialog{max-width:min(550px,95vw);color:inherit;background:#122429f7;max-height:92vh}
-dialog::backdrop{background:#03080bbb;backdrop-filter:blur(4px)}fieldset{border:1px solid #3a5256;margin:15px 0;border-radius:8px}legend{color:#ebce95}label{display:inline-block;margin:5px}input{accent-color:#e4c48e}#filters label{width:45%}#filters button{font-size:13px;padding:4px 10px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:20px 12px}section,aside{padding:14px}#filters label{width:95%}}
-</style>
-<main>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'">
+<title>AEON POE2 PathFinder · Guía del acto 1</title>
+<meta name="description" content="Sigue los desvíos del acto 1 de Path of Exile 2, encuentra los +30 de espíritu de Villafrey y revisa los cinco permanentes.">
+<link rel="stylesheet" href="src/guide.css">
+</head>
+<body>
 <header>
-<div><div class="label">AEON POE2 · Laboratorio 01</div><h1>PathFinder</h1></div>
-<div class="between"><select id="player" aria-label="Personaje"><option>Bruja</option><option>Duelista</option></select>
-<button id="open" class="gold">F8 · Navegación</button></div></header>
-<div class="layout">
-<section><div class="between"><h2>Valle del eco</h2><span class="label">Zona ficticia</span></div>
-<svg id="map" viewBox="0 0 730 455" aria-label="Mapa de prueba interactivo"></svg>
-<div class="between"><label>Posición <select id="position"></select></label><small>Selecciona un punto para simular el avance.</small></div></section>
-<aside><div id="badge" class="label"></div><h2 id="modeName"></h2>
-<small>Rumbo desde tu posición hasta el primer cruce o destino de cada ruta.</small>
-<div id="routes" aria-live="polite"></div>
-<p id="notice"></p><p id="unknown"></p>
-</aside></div>
-<section><div class="between"><b id="progress"></b><button id="reset">Reiniciar personaje</button></div>
-<div id="done"></div><small id="storage">Progreso manual guardado solo en este navegador.</small></section>
-<footer><span>0.1.0-alpha.1 · Sin conexión a PoE 2 · Datos simulados</span><span>El trazo dorado indica la primera ruta.</span></footer>
+  <a class="brand" href="./index.html"><span aria-hidden="true">✧</span> AEON <em> / </em> POE2</a>
+  <nav><a href="lab.html">Laboratorio de rutas</a><a class="web" href="https://github.com/Ghenwy/aeon-poe2-pathfinder">GitHub ↗</a><button id="compact">Compactar</button></nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="kicker">Path of Exile 2 &nbsp; / &nbsp; Acto I</div>
+    <h1>PathFinder</h1>
+    <p>Que no se te quede el espíritu en Villafrey.</p>
+  </div>
+  <div class="bar">
+    <label>Personaje <select id="profile"></select></label>
+    <button id="new">+ Perfil</button>
+    <label class="zone">Zona <select id="zone"></select></label>
+    <button class="gold" id="options"><kbd>F8</kbd> Navegación</button>
+  </div>
+  <p id="alert" role="status" hidden></p>
+  <div class="columns">
+    <section>
+      <div class="row"><span class="kicker" id="zoneInfo"></span><span id="source"></span></div>
+      <h2 id="title"></h2>
+      <p id="clue"></p>
+      <div class="row rule"><h3 id="heading"></h3><small id="count"></small></div>
+      <div id="routes" aria-live="polite"></div>
+      <div class="row foot"><button id="forward">Siguiente mapa →</button><button id="allTasks">Objetivos de la zona</button></div>
+    </section>
+    <aside>
+      <div class="row"><div class="kicker">Permanentes · Acto I</div><b id="total"></b></div>
+      <progress id="meter" max="5" value="0" aria-label="Recompensas confirmadas"></progress>
+      <div id="perks"></div>
+      <small>Selecciona una recompensa para trazar su recorrido. Marca «Completado» solo cuando hayas recibido la mejora.</small>
+    </aside>
+  </div>
+  <details id="journal"><summary>Cuaderno de zona · Cambiar estados y corregir marcas</summary><div id="tasks"></div></details>
+  <details id="log"><summary>Detectar zona desde Client.txt · Opcional</summary>
+    <p>Elige el registro local del juego. Solo usamos el nombre de escena. La lectura no completa objetivos, no sube datos y no guarda líneas de chat.</p>
+    <div class="web">
+      <p>En navegador se consulta una vez el último tramo del archivo (256 KiB). No hay seguimiento en directo.</p>
+      <label>Consultar última escena <input type="file" id="file" accept=".txt"></label>
+    </div>
+    <div id="native" hidden>
+      <p>En escritorio se leen solo nuevas entradas hasta desconectar o cerrar la aplicación. Elige tu personaje manualmente.</p>
+      <button id="start">Seleccionar Client.txt</button> <button id="stop" disabled>Desconectar</button>
+      <label><input type="checkbox" id="pin"> Siempre visible</label>
+      <label><input type="checkbox" id="hotkey"> F8 global</label>
+    </div>
+    <p id="logState" role="status">Desconectado</p>
+  </details>
+  <footer>Guía comunitaria · 0.1.0-alpha.2 · Datos de campaña, sin coordenadas de tu partida.<br>El progreso se guarda en este dispositivo. Proyecto independiente de Grinding Gear Games.</footer>
 </main>
-<dialog id="panel"><form id="config">
-<div class="between"><h2>Centro de navegación</h2><button type="button" id="cancel">Cerrar</button></div>
-<fieldset><legend>Destino</legend><div id="modes"></div><select id="target" aria-label="Objetivo concreto"></select></fieldset>
-<fieldset id="filters"><legend>Objetivos del explorador</legend><div id="checks"></div>
-<button type="button" id="all">Todos</button> <button type="button" id="none">Ninguno</button></fieldset>
-<div class="between"><label>Orden <select id="sort"><option value="route">Ruta con espíritu primero</option><option value="near">Proximidad</option><option value="priority">Importancia</option></select></label>
-<label>Visibles <select id="limit"><option>1</option><option>2</option><option>3</option><option>5</option></select></label></div>
-<p id="warning" role="alert"></p>
-<div class="between"><button type="button" id="defaults">Restablecer filtros</button><button class="gold" id="apply">Aplicar ruta</button></div>
+<dialog id="menu">
+<form id="form">
+  <div class="row"><h2>Navegación</h2><button type="button" id="close" aria-label="Cerrar">✕</button></div>
+  <fieldset><legend>Prioridad</legend>
+    <label><input type="radio" name="mode" value="explore"> Explorador</label>
+    <label><input type="radio" name="mode" value="permanent"> Permanentes</label>
+    <label><input type="radio" name="mode" value="focus"> Destino concreto</label>
+    <label><input type="radio" name="mode" value="exit"> Siguiente mapa</label>
+    <select id="target" aria-label="Objetivo"></select>
+  </fieldset>
+  <fieldset id="filters"><legend>Mostrar en explorador</legend><div id="types"></div>
+    <button type="button" id="all">Todo</button> <button type="button" id="none">Nada</button>
+  </fieldset>
+  <div class="row"><label>Destinos <select id="limit"><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+  <button class="gold" id="apply">Aplicar</button></div>
+</form>
+</dialog>
+<dialog id="warning"><h2>Antes de avanzar</h2><p id="unclaimed"></p>
+<div class="row"><button id="back">Volver</button><button id="prioritize">Ver permanentes</button><button class="gold" id="leave">Continuar</button></div></dialog>
+<dialog id="create"><form id="profileForm">
+<h2>Nuevo personaje</h2><p>Usa un alias local, por ejemplo «Bruja · Liga 1».</p>
+<input id="alias" required maxlength="40" placeholder="Alias y liga" aria-label="Alias y liga">
+<div class="row foot"><button type="button" id="abort">Cancelar</button><button class="gold">Crear perfil</button></div>
 </form></dialog>
-<dialog id="leave"><h2>Exploración incompleta</h2><p id="missing"></p><br><div class="between">
-<button id="back">Seguir explorando</button><button id="proceed" class="gold">Ir a la salida igualmente</button></div></dialog>
-<script src="src/engine.js"></script><script src="src/fixture.js"></script><script src="src/app.js"></script>
-</html>
+<script src="src/act1.js"></script><script src="src/campaign.js"></script><script src="src/guide.js"></script>
+</body></html>

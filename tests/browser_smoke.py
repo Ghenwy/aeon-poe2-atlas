@@ -9,7 +9,7 @@ with sync_playwright() as runtime:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("request", lambda r: web.append(r.url) if r.url.startswith(("http:", "https:")) else None)
     page.set_default_timeout(2500)
-    page.goto((Path(__file__).resolve().parents[1] / "index.html").as_uri())
+    page.goto((Path(__file__).resolve().parents[1] / "lab.html").as_uri())
     assert page.locator(".route").count() == 3, errors
     assert page.locator(".route b").first.inner_text() == "Espíritu"
     page.keyboard.press("F8")

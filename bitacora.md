@@ -29,3 +29,7 @@ Verificados los 18 archivos publicados en main, revisión 729f937. Windows y Ubu
 ## 2026-12-15 · Ensayo de escritorio
 
 **Objetivo.** Desacoplar el lector del registro del juego y compilar el contenedor Tauri en CI. El lector solo empieza tras seleccionar Client.txt y omite la sesión previa. Se ensayan UTF-8 dividido, rotación, truncado y rechazo de chat. El acceso a la ventana y el atajo F8 se activan a petición. Falta conectarlos a la vista de campaña y comprobarlos en el juego.
+
+## 2026-12-15 · Guía del acto I
+
+En c42563e se compilaron ambos ejecutables de desarrollo y pasaron los ensayos del lector sintético. El nuevo panel conecta la guía a las funciones nativas. Se mantienen separados el laboratorio geométrico y el recorrido documentado. La batería local de 20 pruebas detectó que se elegía una tumba como salida después de abrir la puerta del cementerio. Corregida la conexión y repetida la batería sin fallos. Pendiente la prueba de navegador de la guía y la verificación en partida.
