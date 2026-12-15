@@ -133,3 +133,11 @@ header .alpha{margin-right:auto}
   .compact #options{font-size:0}
   .compact #options kbd{font-size:14px;padding:0 6px}
 }
+#field input,#field select,#localReport{color:var(--text);background:#0d1718;border:1px solid #495b58;border-radius:4px;padding:7px 10px}
+#field input{max-width:130px}
+#field label{display:grid;gap:3px;font-size:13px;color:var(--muted)}
+#field .actions{align-items:end}
+#trialClue{color:var(--gold)}
+#trialStats{margin:12px 0}
+#localReport{width:100%;display:block;margin-top:12px}
+#reviewTrials{font-size:13px}

@@ -53,11 +53,13 @@ function setStatus(id,value){
 // A visible cue belongs to a visit, never to a character or saved profile.
 let cueZone=null;
 const rejected=new Set();
+const fieldPanel=createFieldPanel(preview);
 function preview(){
   const s=current();
   const index=Number($('evidence').value);
   const route=s.mode==='explore'?null:(suggest(s)[0]?.route||[]);
   const item=Landmarks.guidance(cueZone,index,{discarded:rejected.has(index),route});
+  fieldPanel.show(cueZone,item,index);
   $('advice').hidden=!item;
   $('rose').toggleAttribute('hidden',!item?.direction);
   $('pointer').removeAttribute('transform');
@@ -90,6 +92,7 @@ function showClues(zone){
   if(cueZone!==zone || !zone){
     cueZone=zone;
     rejected.clear();
+    fieldPanel.reset();
     $('evidence').replaceChildren(new Option('Selecciona una pista…','-1'));
     if(data){
       $('question').textContent=data.question;
