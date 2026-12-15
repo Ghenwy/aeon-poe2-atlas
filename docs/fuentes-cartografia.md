@@ -1,5 +1,7 @@
 # Investigación de patrones de campaña · 16-12-2026
 
+**Actualización**. La [auditoría posterior](patrones.md) amplía el inventario inicial con verificación de los 331 archivos, lectura visual por grupos y 14 fichas de consulta. Los límites de lectura descritos más abajo corresponden al primer corte.
+
 Antes de pedir recorridos, buscar qué referencia predice el siguiente paso, rastrear su origen y anotar qué la refutaría. El jugador contrasta hipótesis concretas mientras juega. La campaña debe funcionar con exploración parcial. Ver [PRD](PRD.md), [antecedentes](investigacion.md) y [atlas](atlas.md).
 
 ## Act Decoder de Exile-UI
