@@ -1,6 +1,6 @@
 # Investigación inicial · 2026-12-15
 
-> Estado histórico de alpha.1. Para los avances de alpha.2 consulta [atlas](atlas.md), [escritorio](escritorio.md) y [bitácora](../bitacora.md).
+> Estado histórico de alpha.1. Para los avances posteriores consulta el [estado actual](estado.md), el [atlas](atlas.md), [escritorio](escritorio.md) y [bitácora](../bitacora.md).
 
 ## Fuentes inspeccionadas
 
@@ -12,7 +12,7 @@ Revisión focal de los módulos enlazados, sin importar activos, dependencias ni
 | [PoE2Overlay, log.rs](https://github.com/maluramichael/poe2overlay/blob/07b241f30f0c0b3b47959030e08c314731f3cc2e/src/log.rs) · MIT | Distingue mensajes de escena y recompensa, conserva posición de lectura y fragmentos incompletos. | Probar primero el marcador SCENE. Ignorar líneas de generación. Validar con registros ES/EN antes de inferir objetivos. |
 | [ExileCompass, campaignEdges.ts](https://github.com/juddisjudd/exilecompass/blob/78c5392073fdb085d288b9d01e60ccfd8792154c/src/lib/campaignEdges.ts) · AGPL-3.0 | Distingue escena y diálogo, normaliza entradas y limita retrocesos en núcleos de campaña. | Separar zona observada, avance permanente y visita temporal. Evitar almacenar diálogos y chat. Referencia funcional exclusivamente. |
 
-[Política de aplicaciones de GGG](https://www.pathofexile.com/developer/docs) consultada el 15-12-2026. Requiere conocimiento del usuario al acceder a pantalla, portapapeles o registros. Lectura de pantalla o portapapeles limitada a una por pulsación manual. Esto no certifica las recomendaciones. Antes de distribuir funciones visuales confirmar el diseño con GGG, documentar respuesta y volver a revisar términos. La alfa no accede a ninguna de estas fuentes reales.
+[Política de aplicaciones de GGG](https://www.pathofexile.com/developer/docs) consultada el 15-12-2026. Requiere conocimiento del usuario al acceder a pantalla, portapapeles o registros. Lectura de pantalla o portapapeles limitada a una por pulsación manual. Esto no certifica las recomendaciones. Antes de distribuir funciones visuales confirmar el diseño con GGG, documentar respuesta y volver a revisar términos. El primer laboratorio de alpha.1 no leía registros. Desde alpha.2 el usuario puede seleccionar voluntariamente un registro local. La pantalla y el portapapeles siguen fuera de la aplicación.
 
 ## Experimento A · Ruta
 
@@ -20,7 +20,7 @@ Valle del eco es un grafo inventado, ocho posiciones y un encuentro sin coordena
 
 ## Experimento B · Ambigüedad
 
-En tests/patterns.test.js un puente y un río se representan como vectores desde la entrada. Una pista conserva dos rumbos opuestos. Con la segunda queda una coincidencia reflejada. Si ambas variantes comparten el primer tramo, basta el consenso. El algoritmo experimental exige correspondencias conocidas y tolerancia de 0,1 unidades. No reconoce imágenes ni escala. No está conectado al panel. No inferir precisión real de estas pruebas.
+En tests/patterns.test.js un puente y un río se representan como vectores desde la entrada. Una pista conserva dos rumbos opuestos. Con la segunda queda una coincidencia reflejada. Si ambas variantes comparten el primer tramo, basta el consenso. El algoritmo experimental exige correspondencias conocidas y tolerancia de 0,1 unidades. No reconoce imágenes ni escala. En alpha.1 no estaba conectado al panel. En alpha.3 puede reproducirse en el vado de los espejos, dentro del laboratorio. No inferir precisión real de estas pruebas.
 
 ## Arquitectura y siguiente trabajo
 
@@ -33,3 +33,10 @@ El prototipo HTML, CSS y JS sin dependencias permite probar reglas antes de comp
 5. Medir cinco zonas antes de elegir OpenCV o ampliar la cobertura. Si las pistas no permiten separar variantes mantener consulta manual. Falta inventariar cobertura de Act-Decoder 1.0 y revisar licencias por activo.
 
 La primera validación se realizó en Linux con Node 24. La aplicación nativa, la prueba de campo, la certificación del método y la auditoría exhaustiva siguen abiertas.
+
+
+## Resultado hasta alpha.3
+
+Se eligió Tauri 2 y una interfaz local en JavaScript compartida con la web. El contenedor usa [WebviewWindow](https://docs.rs/tauri/2.13.1/tauri/webview/struct.WebviewWindow.html) para leer el tamaño interior, convertirlo a unidades lógicas y restaurarlo después de compactar. Quedan pendientes los cambios de monitor y escala en el equipo objetivo. No hay dependencia de visión ni de un servicio remoto.
+
+La comparación de variantes se ensaya con [geometría sintética](../src/patterns.js) y [pruebas](../tests/patterns.test.js). El consenso solo se refiere al paso inmediato. Cuando el puente está al sur, dos reflejos ofrecen rumbos incompatibles. Cuando solo se sabe que el río queda al este, ambos dibujos permiten avanzar en esa dirección. Una pareja incompatible retira la sugerencia. Los ángulos y relaciones del vado son parte del ejercicio. La campaña utiliza sus propias [pistas editoriales](atlas.md).

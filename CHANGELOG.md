@@ -1,5 +1,18 @@
 # CHANGELOG · AEON POE2 PathFinder
 
+## 0.1.0-alpha.3 · 2026-12-15
+
+**Alfa en desarrollo. Pendiente de validación con el juego.** [Estado y siguientes pasos](docs/estado.md) · [Prueba de Windows](docs/prueba-windows.md)
+
+- Aviso de desarrollo antes de la portada del README y en la guía, el laboratorio y la presentación en inglés. Nuevas capturas y matriz de los 20 requisitos.
+- F8 permite buscar por zona y desvíos o en todo el acto, priorizar espíritu u ordenar por cambios de zona y restablecer ajustes. Se conservan los perfiles de alpha.2.
+- Brújula con salida identificada, descarte recuperable de pistas y reinicio por visita. Se retiran rumbos de salida incompatibles con el destino concreto o el primer paso de permanentes.
+- Panel compacto con detalles desplegables, tamaño nativo de 400 × 580 y restauración. El ensayo de Windows comprueba ambos tamaños.
+- Cuaderno de campo opcional, separado del progreso y agrupado por zona y parche. Se distinguen aciertos de rumbo, referencias útiles y visitas sin pista.
+- Laboratorio del vado con ocho orientaciones ficticias, zoom, rotación, reflejo, consenso y gestión de contradicciones.
+- Corregidos pasos bloqueados, el estado del lector al seleccionar otra zona y la interpretación de una línea de chat cortada al principio de la muestra web.
+- Paquete Windows temporal con simulador, guía, revisión y huella del ejecutable. La versión de desarrollo sigue sin firma ni instalador.
+
 ## 0.1.0-alpha.2 · 2026-12-15
 
 - Nueva guía del acto I, con 16 zonas, 23 objetivos, cinco permanentes y orientación basada en 12 pistas. Publicación en GitHub Pages. Se mantiene el laboratorio independiente.
@@ -7,7 +20,6 @@
 - Contenedor Tauri con F8 global y ventana siempre visible opcionales, compilación Windows y macOS, prueba de arranque WebView2 y ensayo de Client.txt sintético.
 - Corregidos los avances desde el cementerio y el regreso de Villafrey. Nueva documentación para jugadores, capturas y formulario de correcciones.
 - El destino concreto permanece seleccionado al recorrer las zonas intermedias y sus requisitos previos.
-
 - Fijada la prueba de Chromium en Ubuntu 24.04 para mantener compatibilidad con Playwright 1.55.
 
 Pendiente de partida real: comprobar formato de escenas, foco, rendimiento y pistas de orientación.

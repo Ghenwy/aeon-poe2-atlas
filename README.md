@@ -1,5 +1,5 @@
 > [!WARNING]
-> **EN DESARROLLO · Alfa experimental**
+> **EN DESARROLLO · 0.1.0-alpha.3**
 >
 > Puedes probar el demostrador del acto I. Tú eliges la zona y confirmas las recompensas. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Las pistas pueden fallar en tu instancia.
 
@@ -13,15 +13,17 @@
 
 Guía de exploración para *Path of Exile 2* · Acto I · Español con nombres de zona en inglés
 
-[**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-pathfinder/)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-pathfinder/issues/new?template=mapa.yml)
+[**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-pathfinder/)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html)　·　[Estado y plan](docs/estado.md)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-pathfinder/issues/new?template=mapa.yml)
 
-![Versión](https://img.shields.io/badge/alpha-0.1.0--alpha.2-553872) ![Cobertura](https://img.shields.io/badge/Acto_I-16_zonas-20534e) ![Objetivos](https://img.shields.io/badge/23_objetivos-5_permanentes-a87c39) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
+![Versión](https://img.shields.io/badge/alpha-0.1.0--alpha.3-553872) ![Cobertura](https://img.shields.io/badge/Acto_I-16_zonas-20534e) ![Objetivos](https://img.shields.io/badge/23_objetivos-5_permanentes-a87c39) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
 
 </div>
 
 El cartel de los **Terrenos de caza** te lleva a las granjas. Si vas con una bruja de esbirros, antes te interesa el otro camino. Desvíate a **Villafrey**, limpia los tres altares menores y vuelve al grande. Cuando derrotes al rey de las nieblas, **consume el cráneo**. Ese último paso es el que debes confirmar en la guía.
 
 PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visitar antes de salir. Puedes usar la guía en el móvil mientras juegas, sin cuenta ni instalación.
+
+**¿Vienes a probar la versión de Windows?** Empieza por la [prueba guiada](docs/prueba-windows.md). El [estado del proyecto](docs/estado.md) separa lo que está implementado de lo que falta validar en una partida.
 
 ## Haz la primera ruta en un minuto
 
@@ -52,7 +54,9 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 
 **Elige lo que quieres encontrar**
 
-Pulsa <kbd>F8</kbd> o **Navegación**. Elige exploración completa, permanentes, un destino o el siguiente mapa. Puedes filtrar categorías y ver 1, 2, 3 o 5 sugerencias.
+Pulsa <kbd>F8</kbd> o **Navegación**. Elige Explorador, permanentes, un destino o el siguiente mapa. Puedes filtrar categorías y ver 1, 2, 3 o 5 sugerencias.
+
+En **Todo el acto I** puedes recuperar objetivos que dejaste atrás. Con **Menos cambios de zona** se ordenan por los pasos entre mapas. Si dos están en la misma zona, se mantiene la prioridad de la guía.
 
 <a href="docs/previews/navigation.jpg"><img src="docs/previews/navigation.jpg" alt="Menú F8 con casillas de espíritu, pasivas, historia y jefes"></a>
 
@@ -61,15 +65,23 @@ Pulsa <kbd>F8</kbd> o **Navegación**. Elige exploración completa, permanentes,
 
 **Prueba una pista de orientación**
 
-Selecciona **El enredo sombrío** e indica por qué borde entraste. Si llegaste por abajo, la guía te propondrá explorar al norte. Cambia la entrada y comprueba cómo cambia el rumbo.
+Selecciona **El enredo sombrío** e indica por qué borde entraste. Si llegaste por abajo, la guía te propondrá explorar al norte. Pulsa **No coincide** si la pista falla. **Nueva instancia** borra las pistas de la visita y conserva tus recompensas.
 
-<a href="docs/previews/bearing.jpg"><img src="docs/previews/bearing.jpg" alt="Una entrada por el borde inferior sugiere buscar la salida al norte"></a>
+<a href="docs/previews/bearing.jpg"><img src="docs/previews/compact.jpg" width="320" alt="Panel compacto con brújula. Una entrada por el borde inferior sugiere buscar el paso al cementerio al norte"></a>
 
 </td>
 </tr>
 </table>
 
 Hay pistas interactivas en cinco zonas. En tres de ellas se propone una dirección a partir de tu observación. Si buscas flechas para varios destinos y caminos calculados entre cruces, prueba el [Valle del eco](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html). **Ese mapa es ficticio**. La campaña usa referencias de la comunidad y no calcula tu posición exacta.
+
+## ¿Qué pasa si el mapa se ha girado?
+
+[Entra en el vado de los espejos](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants). Marca **Puente → Sur**. Quedan dos mapas con salidas distintas y la guía espera otra pista. Añade **Río → Este** para identificar un mapa. Quita ahora la pista del puente. Siguen siendo posibles dos mapas, pero en ambos el primer tramo va al este.
+
+<a href="https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants"><img src="docs/previews/variants.jpg" width="100%" alt="Dos variantes ficticias que comparten el primer tramo hacia el río, aunque la salida final cambia de lado"></a>
+
+Este ejercicio usa ocho orientaciones de un dibujo inventado. Falta comprobar con mapas reales si hay referencias suficientes para aplicar esta técnica durante la campaña.
 
 ## Qué puedes probar en esta alfa
 
@@ -84,12 +96,14 @@ Hay pistas interactivas en cinco zonas. En tres de ellas se propone una direcci�
 
 ## ¿Tu mapa salió distinto?
 
+En las cinco zonas con pistas puedes abrir **Pruebas de campo** y anotar la salida que viste, si la referencia te sirvió o si no la encontraste. Los resultados se quedan en este dispositivo. [Cómo comprobar una pista](docs/atlas.md).
+
 Las instancias cambian y los parches también. [Cuéntanos qué encontraste](https://github.com/Ghenwy/aeon-poe2-pathfinder/issues/new?template=mapa.yml) indicando zona, parche, referencia visible y resultado. **No adjuntes tu Client.txt**. Si añades una captura, recorta el chat y los nombres.
 
 <details>
 <summary><strong>Desarrollo, fuentes y pruebas</strong></summary>
 
-Con Node.js 22.16 o superior, desde la raíz del repositorio:
+Con Node.js 22.16 o superior, ejecuta estos comandos desde la raíz del repositorio.
 
 ```sh
 node --test
@@ -98,6 +112,7 @@ node tools/prepare.mjs
 
 Abre `site/index.html`. Para probar en Chromium instala Playwright para Python y su navegador. Ejecuta `python tests/browser_smoke.py` y `python tests/guide_smoke.py`.
 
+- [Estado de los veinte requisitos](docs/estado.md) · [Primera prueba en Windows](docs/prueba-windows.md)
 - [Cómo se comprueban las rutas y las recompensas](docs/atlas.md)
 - [Compilación y pruebas de escritorio](docs/escritorio.md) · [Publicación web](docs/publicacion.md)
 - [PRD](docs/PRD.md) · [Investigación](docs/investigacion.md) · [Bitácora](bitacora.md) · [Cambios](CHANGELOG.md)

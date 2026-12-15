@@ -1,16 +1,21 @@
-# Escritorio experimental · 0.1.0-alpha.2
+# Escritorio experimental · 0.1.0-alpha.3
 
 [Guía en el navegador](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Volver al proyecto](../README.md)
+
+> [!WARNING]
+> **En desarrollo.** La prueba con el cliente real de PoE 2 está pendiente. [Lista para la primera sesión en Windows](prueba-windows.md) · [Estado del proyecto](estado.md)
 
 ## Qué se puede probar
 
 La app abre una ventana independiente de Tauri 2 con la guía incorporada. Puedes estrecharla, compactar la vista y fijarla sobre otras ventanas. El panel se puede mover con la barra de título. Es interactivo y puede tomar el foco. No se ha probado todavía en pantalla completa, con cambios de DPI, en varios monitores ni junto al juego. No hay transparencia del escritorio ni paso de clics al juego.
 
-En [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml) selecciona una ejecución de este repositorio para la revisión que quieras verificar. GitHub puede requerir sesión para descargar los artefactos temporales. Los ejecutables son de desarrollo sin firmar. El artefacto de Windows x64 contiene `target/debug/aeon-pathfinder.exe` y el archivo de dependencias. No es un instalador. WebView2 debe estar disponible. En Mac se compila un binario de prueba para Apple Silicon, sin paquete .app ni notarización.
+En [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml) selecciona una ejecución de este repositorio para la revisión que quieras verificar. GitHub puede requerir sesión para descargar los artefactos temporales. Los ejecutables son de desarrollo sin firmar. El [paquete de ensayo de Windows x64](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606/artifacts/16893614608) de la revisión `09fdf1f` incluye el ejecutable, el simulador, la guía, la licencia, Cargo.lock y la revisión con el SHA-256. Si caduca, abre el [historial de compilaciones](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml) y elige el artefacto pathfinder-dev-Windows-X64 de la revisión que quieras comprobar. No hay instalador. WebView2 debe estar disponible. En Mac se compila un binario de prueba para Apple Silicon, sin paquete .app ni notarización.
+
+**Compactar** solicita un área interior de 400 × 580 unidades lógicas y conserva el tamaño anterior para **Expandir**. En una ventana maximizada o en pantalla completa solo cambia el contenido. El botón **Pista** despliega el detalle de cada objetivo. **Objetivos de la zona** expande la guía y abre el cuaderno. El tamaño de la ventana y la escala del juego son independientes.
 
 ### Primera prueba sin abrir el juego
 
-1. Elige **+ Perfil** y crea un alias de prueba. Desde la raíz del código fuente, ejecuta `node tools/replay.mjs` en una terminal con Node 22.16 o posterior.
+1. Elige **+ Perfil** y crea un alias de prueba. Desde el ZIP extraído, ejecuta `node replay.mjs` o, desde la raíz del código fuente, `node tools/replay.mjs` en una terminal con Node 22.16 o posterior.
 2. En la aplicación, abre **Detectar zona desde Client.txt** y selecciona el archivo temporal cuya ruta imprimió la terminal. La escena anterior a la selección debe ignorarse.
 3. Pulsa Intro una vez por paso y deja que se actualice la pantalla. Comprueba Terrenos de caza, ningún cambio por el mensaje simulado, Villafrey, zona sin identificar y El enredo sombrío. El contador de recompensas debe seguir a cero.
 4. Desconecta en la aplicación y pulsa Intro en la terminal para eliminar la prueba. El programa de prueba genera su propio directorio temporal y no acepta rutas de usuario.
@@ -37,7 +42,7 @@ cargo build --locked --manifest-path desktop/Cargo.toml
 cargo run --locked --manifest-path desktop/Cargo.toml
 ```
 
-En Windows, `python tests/desktop_smoke.py` arranca el ejecutable con `--smoke-test`. El proceso debe recibir una confirmación del frontend tras cargar la zona, las recomendaciones y las cinco fichas. No prueba los permisos del juego, el foco global ni el selector de archivos.
+En Windows, `python tests/desktop_smoke.py` arranca el ejecutable con `--smoke-test`. El proceso debe recibir una confirmación del frontend tras cargar la zona, las recomendaciones y las cinco fichas. Debe reducir y restaurar el área interior, esperando a que WebView2 confirme las dimensiones de ambos estados. No prueba los permisos del juego, el foco global ni el selector de archivos.
 
 ## Qué medir al llegar a Windows
 

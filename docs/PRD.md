@@ -1,6 +1,6 @@
 # AEON POE2 PathFinder · PRD 1.0.0
 
-15 de diciembre de 2026 · Windows 11 x64 prioritario, macOS previsto. Referencia de campaña PoE 2 1.0. Este documento consolida los requisitos del encargo. El CHANGELOG establece lo que ya está implementado.
+15 de diciembre de 2026 · Windows 11 x64 prioritario, macOS previsto. Referencia de campaña PoE 2 1.0. Este documento consolida los requisitos del encargo. El [estado de la alfa](estado.md) relaciona los 20 requisitos con la evidencia y la siguiente prueba. El [CHANGELOG](../CHANGELOG.md) recoge los cambios de cada versión.
 
 ## Resultado esperado
 
@@ -8,7 +8,7 @@ Al salir de una zona, el jugador sabrá qué ha completado, qué queda, cuál es
 
 ## Alcance y decisiones
 
-Proyecto público, implementación original, sin fork, crédito a referencias y revisión separada de derechos sobre activos. Código bajo licencia MIT. Revisar por separado las licencias de datos y activos. Offline después de instalar datos, sin cuentas obligatorias, telemetría, servicios residentes externos, IA, modelos, entrenamiento, APIs de inferencia ni consumo de tokens. Estadística, grafos y visión clásica permitidos. Los registros y las capturas permanecen en el dispositivo. No usar memoria interna, semillas, paquetes de red, inyección, modificaciones, entradas sintéticas, captura periódica ni GPS continuo. Mercado, tasación, builds, filtros, consolas, móvil y nube fuera del alcance. No presentar una probabilidad o un destino aleatorio como hecho confirmado.
+Proyecto público, implementación original, sin fork, crédito a referencias y revisión separada de derechos sobre activos. Código bajo licencia MIT. Revisar por separado las licencias de datos y activos. Offline después de instalar datos, sin cuentas obligatorias, telemetría, servicios residentes externos, IA, modelos, entrenamiento, APIs de inferencia ni consumo de tokens. Estadística, grafos y visión clásica permitidos. Los registros y las capturas permanecen en el dispositivo. No usar memoria interna, semillas, paquetes de red, inyección, modificaciones, entradas sintéticas, captura periódica ni GPS continuo. Quedan fuera del alcance el mercado, la tasación, las builds, los filtros de objetos, las consolas, una aplicación móvil nativa y la sincronización en la nube. La demo web admite pantallas móviles. No presentar una probabilidad o un destino aleatorio como hecho confirmado.
 
 ## Contrato funcional y aceptación
 

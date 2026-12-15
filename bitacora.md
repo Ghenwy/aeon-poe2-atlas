@@ -53,3 +53,19 @@ Corregido el cambio de modo al seguir enlaces de una ruta de varias zonas. El bo
 ## 2026-12-15 · Estado público de la alfa
 
 El aviso de desarrollo encabeza las dos presentaciones del proyecto, antes del enlace a la demo. Verificados el enlace público, el README y las 22 pruebas del núcleo. Los ensayos sin cliente acreditan el comportamiento del prototipo en condiciones controladas. Siguen pendientes la partida real, la precisión por instancia y el instalador.
+
+## 2026-12-15 · 0.1.0-alpha.3 · Brújula, visitas y cierre antes del PC
+
+**Objetivo.** Comunicar el estado de desarrollo, probar la orientación y dejar preparada la primera sesión en Windows sin depender de una compilación local.
+
+**Avances.** Aviso publicado en [1786ff0](https://github.com/Ghenwy/aeon-poe2-pathfinder/commit/1786ff01d81dc9ab3cba340754215f7d292fa7ae). Se añadió tamaño compacto reversible, F8 con alcance y orden, descarte de pistas por visita, cuaderno de campo local y ocho orientaciones del vado. El [estado](docs/estado.md) relaciona las pruebas y los pendientes con los veinte requisitos. El PRD conserva los criterios originales y aclara el límite de la web móvil.
+
+**Decisiones.** Contar cambios de zona hasta el primer paso y mantener espíritu como prioridad inicial. Reservar el consenso geométrico para el laboratorio. El cuaderno distingue acierto direccional, utilidad de una referencia y falta de pista. Las anotaciones no modifican el catálogo. Limitar esta entrega a preparación y verificación sin cliente.
+
+**Problemas encontrados.** La [primera comprobación del aviso](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49570544569) falló por las mayúsculas del tema. Se corrigió para comprobar visibilidad y texto sin depender del estilo. Al revisar las capturas se detectó el nombre de una consulta anterior tras cambiar manualmente de zona. Se limpia el estado y se ignoran las consultas tardías. Se añadió una regresión para una muestra que empezaba en medio de un mensaje simulado.
+
+**Evidencia.** En [57aa3c4](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49571818201), 32 pruebas del núcleo en Linux y Windows, incluidas 368 rutas simuladas. Chromium superó los dos recorridos, la vista compacta y el cuaderno. Se revisaron las capturas de la interfaz con perfiles ficticios. El [trabajo de Windows](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49571818249/job/152639108120) compiló, probó el lector y verificó el ciclo de tamaño en WebView2. La [revisión inicial del compacto](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49569801982) compiló en macOS. La compilación de la revisión del paquete en macOS seguía en cola al preparar esta entrada.
+
+**Paquete.** [Windows x64 de 09fdf1f](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606/artifacts/16893614608). ZIP de seis archivos comprobado tras descargarlo de Actions. SHA-256 del ejecutable `169C3C89BAB4C3DF983B316D59E93E588D37B9E8AC18DD39F32AFDFCD860C6DA`. El simulador produjo los cinco pasos y eliminó el archivo y el directorio temporales al finalizar. La prueba conjunta con el selector del escritorio queda pendiente. [Pages](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572319546) desplegó el árbol estático 9f1293d.
+
+**Bloqueos y próxima sesión.** Sin datos de instancias reales, calibración, foco en juego ni mediciones de FPS. Seguir [prueba-windows.md](docs/prueba-windows.md) en orden. Empezar con el simulador, después probar manual, registro, F8 y portal. Corregir incidencias antes de ampliar mapas. Sin captura ni automatización.
