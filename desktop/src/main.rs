@@ -84,6 +84,14 @@ fn smoke_complete(app: tauri::AppHandle, success: bool) {
 }
 
 fn main() {
+    let mut context = tauri::generate_context!();
+    // Isolated debug E2E can exercise WebView2 without interrupting a player.
+    if cfg!(debug_assertions) && std::env::args().nth(1).as_deref() == Some("--test-hidden") {
+        for window in &mut context.config_mut().app.windows {
+            window.focus = false;
+            window.visible = false;
+        }
+    }
     tauri::Builder::default()
         .manage(Reader::default())
         .manage(PanelSize::default())
@@ -98,5 +106,5 @@ fn main() {
             }
         }).build())
         .invoke_handler(tauri::generate_handler![choose_log,stop_log,poll_log,pin,hotkey,panel_size,guide_ready,smoke_complete])
-        .run(tauri::generate_context!()).expect("Error al iniciar AEON POE2 PathFinder");
+        .run(context).expect("Error al iniciar AEON POE2 PathFinder");
 }

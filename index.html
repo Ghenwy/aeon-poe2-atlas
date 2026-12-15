@@ -12,7 +12,7 @@
 <header>
   <a class="brand" href="./index.html"><span aria-hidden="true">✧</span> AEON <em> / </em> POE2</a>
   <span class="alpha">Alfa · En desarrollo</span>
-  <nav><a href="lab.html">Laboratorio de rutas</a><a class="web" href="https://github.com/Ghenwy/aeon-poe2-pathfinder">GitHub ↗</a><button id="compact" aria-pressed="false">Compactar</button></nav>
+  <nav><a href="lab.html">Laboratorio de rutas</a><a class="web" href="https://github.com/Ghenwy/aeon-poe2-pathfinder">GitHub ↗</a><button id="openAtlas">Atlas I–VI</button><button id="compact" aria-pressed="false">Compactar</button></nav>
 </header>
 <main>
   <div class="hero">
@@ -104,6 +104,40 @@
   </details>
   <footer><a class="web" href="lab.html#variants">Laboratorio · Comparar ocho variantes de un mapa ficticio ↗</a><br>Guía comunitaria · 0.1.0-alpha.3 · Datos de campaña, sin coordenadas de tu partida.<br>El progreso se guarda en este dispositivo. Proyecto independiente de Grinding Gear Games.</footer>
 </main>
+<dialog id="navigator" aria-labelledby="atlasTitle">
+  <div class="row"><h3 id="atlasTitle">Atlas de campaña</h3><button id="closeAtlas">Cerrar</button></div>
+  <small>Consulta manual · No modifica tu progreso</small>
+  <div class="atlasSelect">
+    <select id="atlasAct" aria-label="Acto del atlas"></select>
+    <select id="atlasZone" aria-label="Zona del atlas"></select>
+  </div>
+  <div id="atlasCard" hidden>
+    <div class="kicker" id="atlasGoal"></div>
+    <div id="atlasResult" role="status">
+      <strong id="atlasArrow" hidden></strong>
+      <div><b id="atlasStatus"></b><p id="atlasText"></p></div>
+    </div>
+    <div id="atlasInputs"></div>
+    <details id="cemeteryExample" hidden>
+      <summary>Ejemplo de una visita · sin escala</summary>
+      <svg viewBox="0 0 270 146" role="img" aria-label="En una visita el Mausoleo quedaba arriba y la Tumba a la derecha del transportador. No representa tu posición.">
+        <g fill="none" stroke="#546963" stroke-dasharray="2 5">
+          <path d="M56 18V134M10 105H260"/>
+          <circle cx="56" cy="105" r="36"/>
+        </g>
+        <g fill="#e2bf84">
+          <path d="M71 21l6 6-6 6-6-6Z M218 113l6 6-6 6-6-6Z"/>
+          <text x="84" y="31">Mausoleo</text><text x="198" y="98">Tumba</text>
+        </g>
+        <g fill="#8bd0bb"><circle cx="56" cy="105" r="5"/><text x="12" y="129">Transportador</text></g>
+        <g stroke="#c7d4da"><path d="M43 48h8m-4-4v8M125 39h8m-4-4v8M66 34h8m-4-4v8M205 114h8m-4-4v8M47 109h8m-4-4v8"/></g>
+      </svg>
+      <small>Las cruces son controles. Hay varios sin entrada. La disposición cambia entre visitas.</small>
+    </details>
+    <div class="row"><button id="atlasReset">Nueva instancia</button><small id="atlasAge"></small></div>
+    <small id="atlasSource"></small>
+  </div>
+</dialog>
 <dialog id="menu">
 <form id="form">
   <div class="row"><h2>Navegación</h2><button type="button" id="close" aria-label="Cerrar">✕</button></div>
@@ -135,5 +169,6 @@
 <input id="alias" required maxlength="40" placeholder="Alias y liga" aria-label="Alias y liga">
 <div class="row foot"><button type="button" id="abort">Cancelar</button><button class="gold">Crear perfil</button></div>
 </form></dialog>
+<script src="src/navigation.js"></script><script src="src/catalog.js"></script><script src="src/atlas-panel.js"></script>
 <script src="src/act1.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script><script src="src/guide.js"></script>
 </body></html>

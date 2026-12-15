@@ -13,13 +13,14 @@ EXE = ROOT / "desktop/target/debug/aeon-pathfinder.exe"
 
 
 @contextmanager
-def desktop(runtime, folder):
+def desktop(runtime, folder, *, hidden=False, executable=EXE):
     # WebView2 chooses a local debugging port for this test instance only.
     env = dict(os.environ, WEBVIEW2_USER_DATA_FOLDER=folder,
                WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS="--remote-debugging-port=0")
     port_file = Path(folder) / "EBWebView/DevToolsActivePort"
     port_file.unlink(missing_ok=True)
-    with sp.Popen([str(EXE)], env=env) as process:
+    args = [str(executable)] + (["--test-hidden"] if hidden else [])
+    with sp.Popen(args, env=env) as process:
         try:
             deadline = time.monotonic() + 15
             while not port_file.exists() or not port_file.stat().st_size:
@@ -103,8 +104,9 @@ def temporary_profile():
             try:
                 profile.cleanup()
                 break
-            except PermissionError:
-                if time.monotonic() >= deadline:
+            except OSError as error:
+                # WebView2 can still flush files (directory not empty, WinError 145).
+                if error.winerror not in (5, 32, 145) or time.monotonic() >= deadline:
                     raise
                 time.sleep(0.1)
 

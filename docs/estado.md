@@ -1,8 +1,8 @@
 # AEON POE2 PathFinder · Punto de reanudación
 
-**15 de diciembre de 2026 · 0.1.0-alpha.3 · EN DESARROLLO.** Primera validación local en Windows 11 x64. Próximo paso, uso manual con el cliente real. [Relevo](../HANDOFF.md) · [Plan hasta 1.0](ROADMAP.md) · [Pruebas por requisito](../tests/MATRIZ.md).
+**16 de diciembre de 2026 · 0.1.0-alpha.3 · EN DESARROLLO.** [Relevo](../HANDOFF.md) · [Plan hasta 1.0](ROADMAP.md) · [Pruebas por requisito](../tests/MATRIZ.md).
 
-La aplicación de escritorio debe acompañar al jugador durante todos los actos. La web es un demostrador. La tabla describe el corte de partida y la matriz añade los resultados locales. El EXE debug ha superado arranque, tamaño, F8 local con foco, persistencia entre procesos y selección de un registro ficticio con cinco pasos. Sin veredicto humano, medición de rendimiento ni prueba con el cliente.
+El jugador confirmó en el corte anterior que la ventana fijada permite jugar y que hacer clic en ella quita el foco a PoE 2. La fijación resultó difícil de encontrar. El nuevo [Atlas I–VI](patrones.md) pasó pruebas con WebView2 oculto y perfil temporal. Su precisión y ergonomía en partida siguen sin medir. La guía de objetivos permanece en el acto I. La web es un demostrador.
 
 [Demo del acto I](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Laboratorio](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants) · [Requisitos](PRD.md) · [Historial](../bitacora.md) · [Versiones](../CHANGELOG.md)
 
@@ -33,17 +33,17 @@ Esta tabla describe el alcance demostrado. Un requisito con prototipo conserva l
 | RF | Estado y evidencia actual | Qué falta |
 |---|---|---|
 | 001 | Manual y escenas sintéticas ES/EN. Lector optativo | Registros reales, portal, ciudad, regreso, refugio y cambio de personaje |
-| 002 | Catálogo estático del acto I | Datos externos versionados, procedencia por objetivo, actualización independiente |
+| 002 | Diario del acto I y 14 fichas de consulta I–VI | Datos externos versionados, procedencia por objetivo, actualización independiente |
 | 003 | Explorador prioriza espíritu, incluye filtros y tres filas iniciales | Completar catálogo, eventos variables y revisión por parche |
 | 004 | Seis estados manuales, desconocido por defecto y progreso local | Recuperación y persistencia nativa a largo plazo |
 | 005 | F8 local, aplicar, cancelar y restablecer. Atajo global optativo | Foco, conflictos y uso real en ventanas de juego |
 | 006 | Un destino permanece activo al seguir su ruta. Salida directa con aviso | Retorno a puntos seleccionados y rutas con portales |
 | 007 | 1, 2, 3 o 5 sugerencias con detalle y cambios de zona | Cercanía dentro del mapa, confianza y referencias por fila |
-| 008 | Tres zonas con rumbo aproximado hacia una salida concreta | Calibración en pantalla, antigüedad, primer tramo y llegada |
-| 009 | Ocho esquemas SVG del vado con zoom, giro y reflejo | Variantes originales verificadas de zonas reales |
+| 008 | Tres zonas en la guía anterior y cinco con rumbo de ensayo en el Atlas, con edad de consulta | Calibración, llegada y contraste en partida |
+| 009 | Vado ficticio interactivo y esquema propio de una visita al Cementerio | Comparar e invalidar variantes reales |
 | 010 | Aplazado. Ninguna captura | Revisión normativa y técnica independiente antes de valorar captura manual |
-| 011 | Combinación de dos referencias en el laboratorio | Evidencia parcial acumulada y reversible en campaña |
-| 012 | Consenso de primer tramo, incluida abstención en el laboratorio | Validar contra instancias reservadas y desconocidas |
+| 011 | Referencias reversibles y reinicio en consulta de campaña | Ampliar casos de ambigüedad y medir en campo |
+| 012 | Dos criterios de exploración en Vastiri con abstención ante discrepancia | Validar contra instancias reservadas y desconocidas |
 | 013 | Pista con destino visible y descarte manual recuperable | Explicar qué observaciones invalidan cada hipótesis |
 | 014 | El vado pide una segunda referencia cuando hay ambigüedad | Elegir las pistas más útiles en mapas reales |
 | 015 | Dependencias, desvíos y orden por transiciones. Caminos exactos en el laboratorio pequeño | Optimización en grafos verificados con retrocesos y costes relativos |
@@ -51,7 +51,7 @@ Esta tabla describe el alcance demostrado. Un requisito con prototipo conserva l
 | 017 | Perfiles separados, alias, preferencias y progreso | Clase y liga como campos propios, migraciones y copia de seguridad |
 | 018 | Pistas y descartes se limpian al cambiar de visita o reiniciar | Distinguir una vuelta de una instancia nueva del mismo nombre |
 | 019 | Pruebas locales voluntarias separadas por zona y parche | Muestreo independiente, resolución, idioma y revisión de calidad |
-| 020 | Versiones de aplicación y comprobación del sitio estático | Integridad, reversión y desactivación por versión de catálogo |
+| 020 | Revisión y desactivación por ficha en código | Integridad, reversión y desactivación por paquete externo |
 
 ## Qué se ha comprobado
 

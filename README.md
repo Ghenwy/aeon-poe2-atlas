@@ -27,6 +27,10 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 
 **¿Vienes a probar la versión de Windows?** Empieza por la [prueba guiada](docs/prueba-windows.md). El [estado del proyecto](docs/estado.md) separa lo que está implementado de lo que falta validar en una partida.
 
+## Atlas I–VI en la compilación local
+
+Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una de las [14 zonas de prueba](docs/patrones.md). Por ejemplo, en el Mausoleo sitúa la entrada de la zona respecto a la rueda de cuatro salidas. Solo confirma el primer paso si lo ves abierto. Si se corta, cambia a «Está cerrado». Para otra visita pulsa **Nueva instancia**. Cerrar borra estas pistas. La consulta deja intactos el personaje, la zona activa y las recompensas.
+
 ## Haz la primera ruta en un minuto
 
 1. [Entra en la guía](https://ghenwy.github.io/aeon-poe2-pathfinder/). El perfil **Bruja** empieza en Terrenos de caza.

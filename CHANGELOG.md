@@ -2,6 +2,9 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- Atlas I–VI en la cabecera normal y compacta. Consulta manual de 14 zonas, hipótesis de rumbo en cinco, descarte, antigüedad y esquema de una visita al Cementerio. Las observaciones desaparecen al cerrar y no escriben en el diario.
+- Inventario reproducible de Act Decoder, pruebas de consulta aislada en Chromium y WebView2 y comprobación de contradicciones. El lector y los objetivos de campaña siguen limitados al piloto del acto I.
+
 - La guía conserva la copia local si no puede leerla o detecta cambios desde otra ventana. Avisa cuando las modificaciones quedan sin guardar.
 - Cambiar de perfil o zona durante la selección del registro invalida la respuesta tardía. El lector se libera si se había abierto.
 - Aplicar un destino temporal en F8 conserva las preferencias de exploración desactivadas.

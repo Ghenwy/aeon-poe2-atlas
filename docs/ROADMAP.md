@@ -4,13 +4,13 @@
 
 | Hito | Situación | Depende de | Evidencia exigida para aceptar |
 |---|---|---|---|
-| 0.1 Investigación | Parcial. Referentes y prototipos, sin campo | Parche e instancias reales | Revisar fuentes y licencias, contrastar hipótesis y documentar decisión de viabilidad con datos |
+| 0.1 Investigación | Parcial. 331 archivos verificados y observaciones de diseño | Parche e instancias reservadas | Revisar fuentes y licencias, contrastar hipótesis y documentar decisión de viabilidad con datos |
 | 0.2 Aplicación | Parcial. Ventana, F8 local y perfiles probados en este PC | 0.1, cliente, foco | Registro ES/EN, portal, vuelta, recuperación, DPI, F8 global sin interferencia y persistencia de personajes en Windows |
 | 0.3 Explorador | Parcial. Grafo editorial del acto I | 0.2 y catálogo contrastado | Cinco zonas recorridas, categorías y permanentes verificados, cero omisiones críticas o confirmaciones falsas |
-| 0.4 Cartografía | Parcial. Pistas editoriales y un modelo ficticio | 0.3 e instancias de diseño | Variantes SVG propias, elección y orientación manual, descarte y abstención comprobados |
+| 0.4 Cartografía | Parcial. Atlas manual y esquema exterior del Cementerio | 0.3 e instancias de diseño | Variantes SVG propias, elección y orientación manual, descarte y abstención comprobados |
 | 0.5 MVP | Parcial. Rutas simuladas | 0.3–0.4 | Multidestino útil sin capturas, costes y requisitos contrastados con recorridos y observación humana |
 | 0.6 Visión | Bloqueada por revisión técnica y normativa | 0.5 y nueva decisión expresa | Solo si procede, análisis puntual consentido con geometría independiente, descarte, privacidad y P95. Mantener alternativa manual |
-| 0.7 Memoria | Parcial. Visitas manuales y consenso solo en laboratorio | 0.4–0.5, evidencia manual disponible | Contradicciones, reinicio, pistas reversibles, primer tramo compartido y conservación de recompensas con pruebas de campo |
+| 0.7 Memoria | Parcial. Consulta reversible y acuerdo de referencias en Vastiri | 0.4–0.5, evidencia manual disponible | Contradicciones, reinicio, pistas reversibles, primer tramo compartido y conservación de recompensas con pruebas de campo |
 | 0.8 Evaluación | Pendiente | 0.5 y 0.7, instrumentación y muestra reservada | Reproducir regresiones, medir precisión, cobertura, utilidad y rendimiento según PRD. Separar versión manual y experimento si lo hay |
 | 0.9 Cobertura | Pendiente salvo piloto | Inventario por versión, RF-002/020 y 0.8 | Todos los actos, enlaces entre ellos, ES/EN, actualizaciones reversibles, parches, accesibilidad y regresiones por acto |
 | 1.0 Distribución | Pendiente | Hitos anteriores, decisión documentada sobre 0.6 y autorización de entrega | Instalación, actualización y recuperación probadas, créditos, soporte, privacidad, licencias y pruebas nativas en sistemas anunciados |
@@ -18,7 +18,8 @@
 ## Extensión a toda la campaña
 
 - Acto I parcial. 16 zonas, 23 objetivos, cinco permanentes, 12 referencias en cinco zonas y rumbos hacia salidas en tres. Los cinco mapas con pistas difieren de los cinco candidatos del PRD. Acordar la muestra antes de medir. No extrapolar al resto del acto.
-- Actos II, III y posteriores, incluidos tramos de transición que existan en el parche objetivo, pendientes de inventariar. Confirmar el contenido y nombres en el cliente antes de fijar el número de actos. Mantener un registro por acto y parche con pendientes explícitos.
+- El [Atlas manual](patrones.md) inicia I–VI con 3, 3, 2, 2, 2 y 2 fichas respectivas. Solo hay hipótesis direccionales para Mausoleo, Vastiri, Ciénaga, Ruinas e Isla del clan. V y VI tienen decisiones de ruta sin flecha. Pendientes el inventario completo por parche, enlaces, lectura de escenas y progreso II–VI. Las series p de Act Decoder quedan en investigación.
+- Próximo bloque local, contrastar la rueda y las alternativas laterales con observaciones previas a la decisión, mejorar la visibilidad de «Siempre visible» y reducir la necesidad de hacer clic mientras se juega. Comparar después las referencias en Valle de los titanes y Ruinas de la jungla. No conceder recompensas por observar un rótulo.
 - Antes de duplicar código, separar catálogo y progreso con identificadores estables, migración de la alfa y copia recuperable. Verificar cada cambio con nombres ES/EN, enlaces de ida y vuelta, puertas, desvíos, recompensas, fin de acto y selección manual. Probar también el retorno a un acto anterior con otro personaje. Repetir campo por parche sin mezclar instancias.
 - Reservar al menos diez instancias por zona de evaluación, sin reutilizar las de diseño. Registrar denominadores e intervalos. Objetivos del PRD de identificación ≥99 %, rumbo de confianza alta ≥85 %, cobertura ≥70 % y reducción de tiempo ≥20 %. Cincuenta instancias solo orientan viabilidad.
 - Comparar juego solo, normal, compacto y F8 en intervalos iguales alternados, al menos tres veces. Medir inicio ≤3 s, F8 ≤150 ms, zona ≤1 s, CPU en reposo <1 %, RAM ≤200 MB y pérdida media de FPS <1 %. Separar build debug de optimizada. Anotar 1 % bajo, tiempos de fotograma y VRAM. Si el ruido impide decidir, mantener abierto.

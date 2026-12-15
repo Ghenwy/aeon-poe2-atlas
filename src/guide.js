@@ -303,6 +303,7 @@ function setCompact(compact){
   return resizeQueue;
 }
 $('compact').onclick=()=>setCompact(!document.body.classList.contains('compact'));
+setupAtlas(()=>unavailable?null:current().zone);
 const controls=Object.entries(types).map(([id,text])=>{
   const label=element('label'),input=element('input');
   input.type='checkbox';input.value=id;
@@ -316,6 +317,7 @@ function sync(){
   $('sort').disabled=$('limit').disabled=mode==='focus'||mode==='exit';
 }
 function options(){
+  if($('navigator').open)return $('navigator').close();
   if(unavailable)return;
   if($('warning').open||$('create').open)return;
   if($('menu').open)return $('menu').close();

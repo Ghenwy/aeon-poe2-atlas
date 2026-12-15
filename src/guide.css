@@ -141,3 +141,27 @@ header .alpha{margin-right:auto}
 #trialStats{margin:12px 0}
 #localReport{width:100%;display:block;margin-top:12px}
 #reviewTrials{font-size:13px}
+#openAtlas{font-size:13px;color:var(--gold);border-color:#95764c;padding:5px 9px}
+.compact nav{gap:6px}
+#navigator{padding:16px;overflow-wrap:anywhere;font-size:14px}
+#navigator button,#navigator select{font-size:13px;padding:6px 8px}
+.atlasSelect{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;margin:12px 0}
+.atlasSelect select{width:100%;min-width:0}
+#atlasResult:not([hidden]){display:flex;align-items:center;gap:12px;border-left:3px solid var(--gold);background:#091516;padding:10px;margin:9px 0}
+#atlasResult[data-state=trial]{border-color:var(--mint)}
+#atlasResult[data-state=conflict]{border-color:#e48e70}
+#atlasArrow{font-size:38px;color:var(--mint);line-height:1}
+#atlasText{margin:3px 0 0;color:#d2dfdb}
+#atlasInputs label{display:flex;gap:7px;align-items:center;justify-content:flex-start;padding:7px 0}
+#atlasInputs select{flex-shrink:0;max-width:49%}
+@media(max-width:375px){
+  #navigator{padding:11px;width:97%}
+  #navigator select{font-size:12px;padding:6px 3px}
+  .atlasSelect{gap:4px}
+}
+#atlasInputs input{margin:0;width:16px;height:16px;flex-shrink:0}
+#atlasInputs label:last-child{color:var(--gold);border-top:1px solid var(--edge);margin-top:5px}
+#atlasSource{display:block;margin-top:10px;font-size:12px}
+#cemeteryExample{padding:8px 10px;margin:4px 0 10px}
+#cemeteryExample svg{display:block;width:100%;max-width:300px;margin:auto;font:13px system-ui}
+@media(max-width:365px){.compact header{gap:4px}.compact header .alpha{letter-spacing:0;padding:4px}}

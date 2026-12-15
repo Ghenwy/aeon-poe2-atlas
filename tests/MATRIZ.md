@@ -26,3 +26,12 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 | 018 | Conservar pista tras escena desconocida | Se retiran flecha y rutas, manual restaura controles y conserva 1/5 | R unknown_scene_then_manual + F guía | PASA | Vuelta a instancia ambigua del mismo nombre |
 | 019 | Contar ausencia como acierto o fingir guardado | Separar parche, sin alias, deshacer, impedir doble alta y avisar al fallar | U field + F guía + R field_storage_failure | PASA | Muestreo independiente y cambios de esquema |
 | 020 | Activar actualizaciones dañadas | Rechazo de paquete alterado, reversión sin perder progreso | Integración de catálogo pendiente | BLOQUEADA | Esquema externo, integridad, copia y reversión |
+
+## Evidencia incremental del Atlas · 16-12-2026
+
+| RF | Escenario | Resultado local | Pendiente |
+|---|---|---|---|
+| 002, 020 | Inventario, referencias y enumeración de estados por zona | PASA Node, 331 referencias verificadas y 14 fichas consultables | Parche, integridad del futuro paquete y migración |
+| 008, 011–014 | Rueda con entrada SO y paso abierto sugiere NE. Al cerrar el paso no hay flecha. Vastiri exige dos referencias compatibles | PASA Node, Chromium y WebView2 oculto | Rumbo verdadero y utilidad de cada pista antes de revelar el mapa |
+| 009, 018 | Cementerio con control aislado, acceso rotulado, esquema y descarte | PASA en prueba de interfaz, sin flecha automática | Variantes y reentradas reales |
+| 004, 017 | Consultar I–VI, cerrar, recargar y cambiar a Duelista | PASA en ambas interfaces, almacenamiento intacto | Uso prolongado en partida |
