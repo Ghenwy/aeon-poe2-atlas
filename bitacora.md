@@ -37,3 +37,11 @@ En c42563e se compilaron ambos ejecutables de desarrollo y pasaron los ensayos d
 ## 2026-12-15 · Orientación manual
 
 El recorrido tras Villafrey vuelve a Terrenos de caza y continúa hacia las granjas. Añadidas 12 opciones de pista en cinco zonas, con rumbo aproximado solo en tres de ellas. Se descartan las pistas al cambiar de visita. 22 pruebas del núcleo en local. La guía ya se ha probado en Chromium sobre un registro ficticio. Se añade un ensayo del arranque de WebView2 que necesita que la interfaz responda al proceso nativo.
+
+## 2026-12-15 · 0.1.0-alpha.2 · Web y escritorio
+
+**Web.** La primera consulta de Pages devolvió 404. Se publicó un árbol estático dedicado en gh-pages. [Despliegue correcto](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49566559860) y [11 archivos idénticos al paquete](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49566746364). En [Chromium](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49566432897) se probaron F8, permanentes, perfiles, consulta de escenas EN/ES, ausencia de datos, cambio de pista y anchura móvil. El README usa capturas de esa ejecución.
+
+**Nativo.** En [190a81b](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49566432822) Windows x64 compiló con Cargo.lock, superó las pruebas de registro y arrancó el ejecutable hasta recibir confirmación de la vista de campaña por IPC en WebView2. macOS ARM64 compiló en [727f218](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49565881613). Validar cada revisión por separado. El núcleo pasó 22 pruebas en Windows y Linux. La versión del juego no se ejecutó en CI.
+
+**Próxima sesión.** Empezar con tools/replay.mjs y el [protocolo de escritorio](docs/escritorio.md). Quedan pendientes las instancias reales, formato del registro español, atajo y foco durante juego, mediciones y revisión normativa antes de avanzar hacia visión. La guía no asigna coordenadas a los patrones reales.

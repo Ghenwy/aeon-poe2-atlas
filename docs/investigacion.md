@@ -1,5 +1,7 @@
 # Investigación inicial · 2026-12-15
 
+> Estado histórico de alpha.1. Para los avances de alpha.2 consulta [atlas](atlas.md), [escritorio](escritorio.md) y [bitácora](../bitacora.md).
+
 ## Fuentes inspeccionadas
 
 Revisión focal de los módulos enlazados, sin importar activos, dependencias ni código. No se han ejecutado los programas externos. Revisar los textos de licencia de nuevo antes de distribuir cualquier material ajeno.

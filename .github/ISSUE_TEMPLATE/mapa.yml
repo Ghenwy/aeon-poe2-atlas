@@ -1,0 +1,31 @@
+name: Corregir una ruta o una recompensa
+description: Comparte una pista de una instancia de PoE 2 sin incluir datos privados.
+title: "[Acto I] "
+body:
+  - type: markdown
+    attributes:
+      value: No adjuntes Client.txt. Oculta chat y nombres en cualquier captura.
+  - type: input
+    id: zone
+    attributes:
+      label: Zona y parche del juego
+      placeholder: El enredo sombrío · 1.0
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: ¿Qué pista viste y dónde terminaste?
+      description: Indica la entrada, la sugerencia y el resultado. Distingue una sola instancia de un patrón que hayas repetido.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Dónde lo viste
+      options:
+        - Web
+        - Móvil
+        - Escritorio Windows
+        - Escritorio macOS
+        - Laboratorio ficticio
