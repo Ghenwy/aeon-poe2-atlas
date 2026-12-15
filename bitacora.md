@@ -49,3 +49,7 @@ El recorrido tras Villafrey vuelve a Terrenos de caza y continúa hacia las gran
 ## 2026-12-15 · Conservar el destino
 
 Corregido el cambio de modo al seguir enlaces de una ruta de varias zonas. El botón de avanzar por la ruta conserva el objetivo y el encabezado lo identifica. Al confirmar la recompensa se recupera la exploración. El selector de zona sigue permitiendo abandonar la ruta. Caso de regresión en Chromium desde La orilla del río hasta el desvío por El valle rojo con el rey de las nieblas como destino.
+
+## 2026-12-15 · Estado público de la alfa
+
+El aviso de desarrollo encabeza las dos presentaciones del proyecto, antes del enlace a la demo. Verificados el enlace público, el README y las 22 pruebas del núcleo. Los ensayos sin cliente acreditan el comportamiento del prototipo en condiciones controladas. Siguen pendientes la partida real, la precisión por instancia y el instalador.

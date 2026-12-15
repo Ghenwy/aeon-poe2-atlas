@@ -1,3 +1,8 @@
+> [!WARNING]
+> **EN DESARROLLO · Alfa experimental**
+>
+> Puedes probar el demostrador del acto I. Tú eliges la zona y confirmas las recompensas. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Las pistas pueden fallar en tu instancia.
+
 <div align="center">
 
 <a href="https://ghenwy.github.io/aeon-poe2-pathfinder/"><img src="assets/atlas.jpg" alt="Un exiliado ante el paso hacia Ogham. Abrir la guía del acto I" width="100%"></a>
@@ -8,7 +13,7 @@
 
 Guía de exploración para *Path of Exile 2* · Acto I · Español con nombres de zona en inglés
 
-[**🧭 Abrir la guía**](https://ghenwy.github.io/aeon-poe2-pathfinder/)　·　[**Probar las flechas**](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-pathfinder/issues/new?template=mapa.yml)
+[**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-pathfinder/)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-pathfinder/issues/new?template=mapa.yml)
 
 ![Versión](https://img.shields.io/badge/alpha-0.1.0--alpha.2-553872) ![Cobertura](https://img.shields.io/badge/Acto_I-16_zonas-20534e) ![Objetivos](https://img.shields.io/badge/23_objetivos-5_permanentes-a87c39) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
 
@@ -66,7 +71,7 @@ Selecciona **El enredo sombrío** e indica por qué borde entraste. Si llegaste 
 
 Hay pistas interactivas en cinco zonas. En tres de ellas se propone una dirección a partir de tu observación. Si buscas flechas para varios destinos y caminos calculados entre cruces, prueba el [Valle del eco](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html). **Ese mapa es ficticio**. La campaña usa referencias de la comunidad y no calcula tu posición exacta.
 
-## Elige cómo jugar
+## Qué puedes probar en esta alfa
 
 | | Qué puedes hacer hoy |
 |---|---|
@@ -75,7 +80,7 @@ Hay pistas interactivas en cinco zonas. En tres de ellas se propone una direcci�
 | [Escritorio experimental](docs/escritorio.md) | Ventana Tauri, modo compacto, opción de mantenerla visible, F8 global opcional y seguimiento de nuevas escenas de `Client.txt`. Windows es la prioridad. macOS está en pruebas. |
 
 > [!IMPORTANT]
-> La aplicación de escritorio está en desarrollo. Falta probarla con el cliente real de PoE 2. El seguimiento de escenas no confirma recompensas ni interpreta el minimapa. No hay lectura de memoria, captura continua, automatización de acciones ni IA en ejecución.
+> En escritorio se han ensayado registros simulados. El seguimiento de escenas no confirma recompensas ni interpreta el minimapa. No hay lectura de memoria, captura continua, automatización de acciones ni IA en ejecución.
 
 ## ¿Tu mapa salió distinto?
 
