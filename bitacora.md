@@ -1,0 +1,23 @@
+# Bitácora · AEON POE2 PathFinder
+
+Entradas cronológicas. Conservar los bloqueos y añadir su resolución en una entrada posterior. Para cada sesión anotar fecha, versión o revisión, objetivo, avances, comprobaciones, decisiones, bloqueos y próximo paso.
+
+## 2026-12-15 · 0.1.0-alpha.1 · Inicio
+
+**Objetivo.** Preparar el repositorio, conservar la definición del producto y demostrar rutas y orientación sin juego.
+
+**Avances.** Inicializado Git en main. Revisados los módulos enlazados en docs/investigacion.md. Creado el demostrador del Valle del eco con progreso manual y un ensayo independiente de geometría. Registrados los veinte requisitos, prioridades y criterios de aceptación.
+
+**Decisiones.** Windows primero. Preservar macOS mediante adaptadores y pruebas de núcleo. Usar un demostrador web local antes de elegir la interfaz nativa. Priorizar espíritu en la ruta predeterminada. Abstenerse ante posiciones desconocidas y rumbos contradictorios.
+
+**Evidencia.** Node 24 en Linux, 14 pruebas superadas con node --test. Se ha validado la lógica sintética y la sintaxis de los scripts. No se ha medido rendimiento ni precisión en el juego.
+
+**Bloqueos abiertos.** El ejecutable local de Chromium está ausente y el navegador remoto no accedió al servidor de prueba. Prueba visual pendiente. Sin Windows, macOS, cliente, registros reales, Rust ni roles New Wave nativos en este entorno. Pendientes revisión de derechos cartográficos y confirmación de funciones visuales.
+
+**Próximo paso.** Verificar la publicación, lanzar la matriz de CI, ejecutar la prueba de F8 y recopilar marcadores de escena anonimizados en Windows. Mantener RF-001 abierto hasta validar portales y retornos. Mantener el modo sin captura.
+
+## 2026-12-15 · Preparación de la primera publicación pública
+
+**Decisiones.** Integrar la alfa sobre el commit inicial del mantenedor y conservar su licencia MIT. El historial preliminar, las notas internas y la utilidad de creación de repositorios privados se mantienen fuera del árbol público.
+
+**Validación.** Repetir la batería del núcleo sobre el árbol público y comprobar el estado de GitHub Actions tras publicar. La validación nativa requiere pruebas independientes.
