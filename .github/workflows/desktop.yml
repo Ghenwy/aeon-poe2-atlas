@@ -7,6 +7,9 @@ on:
       - 'src/**'
       - 'assets/**'
       - 'tools/prepare.mjs'
+      - 'tools/replay.mjs'
+      - 'docs/prueba-windows.md'
+      - 'tests/desktop_smoke.py'
       - '*.html'
       - '.github/workflows/desktop.yml'
 permissions:
@@ -47,10 +50,26 @@ jobs:
       - run: cargo build --locked --manifest-path desktop/Cargo.toml
       - if: runner.os == 'Windows'
         run: python tests/desktop_smoke.py
+      - name: Assemble the Windows test kit
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path kit | Out-Null
+          Copy-Item -Path desktop/target/debug/aeon-pathfinder.exe, desktop/Cargo.lock, docs/prueba-windows.md, tools/replay.mjs, LICENSE -Destination kit
+          $hash = (Get-FileHash kit/aeon-pathfinder.exe -Algorithm SHA256).Hash
+          @("Commit $env:GITHUB_SHA", "SHA256 aeon-pathfinder.exe $hash") | Set-Content -Path kit/revision.txt -Encoding utf8
+          Write-Output "Windows kit SHA256 $hash"
       - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: pathfinder-dev-${{ runner.os }}-${{ runner.arch }}
+          if-no-files-found: error
+          path: kit/
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
         with:
           name: pathfinder-dev-${{ runner.os }}-${{ runner.arch }}
           if-no-files-found: error
           path: |
-            desktop/target/debug/aeon-pathfinder${{ runner.os == 'Windows' && '.exe' || '' }}
+            desktop/target/debug/aeon-pathfinder
             desktop/Cargo.lock
