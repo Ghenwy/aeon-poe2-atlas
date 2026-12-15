@@ -11,7 +11,9 @@
 
 **¿Vas camino de Ogham y aún te faltan los 30 de espíritu?**
 
-Guía de exploración para *Path of Exile 2* · Acto I · Español con nombres de zona en inglés
+Aplicación de escritorio para explorar la campaña de *Path of Exile 2* · Piloto parcial del acto I · Español con nombres de zona en inglés
+
+[Escritorio Windows](docs/escritorio.md) · [Hoja de ruta de toda la campaña](docs/ROADMAP.md) · [Pruebas locales](tests/README.md)
 
 [**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-pathfinder/)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html)　·　[Estado y plan](docs/estado.md)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-pathfinder/issues/new?template=mapa.yml)
 
@@ -44,7 +46,7 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 | +2 pasivas de conjunto de armas | Tierras de cultivo de Ogham · Ogham Farmlands | Devolviste el laúd a Una |
 | +20 de vida máxima | Mansión de Ogham · Ogham Manor | Revisaste la mejora de Cirio antes de bajar al conde |
 
-¿Ya venías con un personaje del acceso anticipado? Deja **Sin confirmar** en lo que no recuerdes. En el **Cuaderno de zona** puedes corregir cualquier marca. El progreso se guarda por navegador y dispositivo, sin sincronización con tu cuenta de juego.
+¿Ya venías con un personaje del acceso anticipado? Deja **Sin confirmar** en lo que no recuerdes. En el **Cuaderno de zona** puedes corregir cualquier marca. El progreso es local, sin sincronización con tu cuenta de juego. Usa una sola ventana para editarlo. Si aparece un aviso de conflicto, apunta tus cambios antes de recargar la última copia. Si la copia es ilegible, la aplicación la conserva y los cambios nuevos solo duran esa sesión.
 
 ## ¿En qué dirección voy?
 

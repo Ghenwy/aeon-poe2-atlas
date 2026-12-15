@@ -1,6 +1,8 @@
 # AEON POE2 PathFinder · Punto de reanudación
 
-**15 de diciembre de 2026 · 0.1.0-alpha.3 · En desarrollo.** Próxima sesión en un PC con Windows 11 x64. Empezar por la [prueba guiada](prueba-windows.md). No se ha medido aún una partida de Path of Exile 2.
+**15 de diciembre de 2026 · 0.1.0-alpha.3 · EN DESARROLLO.** Primera validación local en Windows 11 x64. Próximo paso, uso manual con el cliente real. [Relevo](../HANDOFF.md) · [Plan hasta 1.0](ROADMAP.md) · [Pruebas por requisito](../tests/MATRIZ.md).
+
+La aplicación de escritorio debe acompañar al jugador durante todos los actos. La web es un demostrador. La tabla describe el corte de partida y la matriz añade los resultados locales. El EXE debug ha superado arranque, tamaño, F8 local con foco, persistencia entre procesos y selección de un registro ficticio con cinco pasos. Sin veredicto humano, medición de rendimiento ni prueba con el cliente.
 
 [Demo del acto I](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Laboratorio](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants) · [Requisitos](PRD.md) · [Historial](../bitacora.md) · [Versiones](../CHANGELOG.md)
 
@@ -61,7 +63,7 @@ Esta tabla describe el alcance demostrado. Un requisito con prototipo conserva l
 
 ## Decisiones para la siguiente sesión
 
-1. **Arranque y simulador.** Ejecutar la [lista de Windows](prueba-windows.md) sin juego. Si falla la carga, el tamaño o alguna de las cinco escenas, aislarlo antes de abrir PoE 2.
+1. **Arranque y simulador.** Repetir [pruebas locales](../tests/README.md) al cambiar el ejecutable. El selector automatizado usa un fichero temporal propio. El intento manual del simulador se adelantó a la conexión y no cuenta como evidencia.
 2. **Cliente real.** Con el lector desconectado, probar el panel manual. Activar después el lector, la fijación y el atajo de uno en uno. Comprobar ES/EN, portal y retorno sin confirmar recompensas por accidente. Si cambia el progreso por observar una escena, detener la prueba y priorizar la corrección.
 3. **Orientación.** Probar primero El enredo sombrío. Registrar la entrada y hacia dónde se encontró la salida, incluidos los fallos y las visitas sin pista. Medir por separado qué tan útiles son las referencias descriptivas. Ver el [protocolo del atlas](atlas.md).
 4. **Rendimiento.** Comparar la misma escena sin aplicación, con ventana normal, compacta y con F8 abierto. Alternar el orden, repetir al menos tres veces y conservar FPS medios, mínimos del 1 %, tiempos de fotograma, CPU, RAM y VRAM. Metas del PRD por comprobar en Windows, entre ellas F8 ≤150 ms, zona ≤1 s y pérdida media de FPS inferior al 1 %.
