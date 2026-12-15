@@ -109,7 +109,7 @@ header .alpha{margin-right:auto}
 .compact #options,.compact .bar select{font-size:13px;padding:6px 4px}
 .compact #options{align-self:end}
 .compact #options kbd{margin:0;padding:0;border:0}
-.compact #new,.compact .hint,.compact #zoneInfo,.compact .step p:not(.visible){display:none}
+.compact #new,.compact #landmarks .hint,.compact #zoneInfo,.compact .step p:not(.visible){display:none}
 .compact .detailButton{display:inline-block}
 .compact section{padding:12px}
 .compact #source{font-size:11px}

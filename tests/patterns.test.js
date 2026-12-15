@@ -26,3 +26,32 @@ test('sin observaciones, sin coincidencia o con contradicción no hay flecha',()
   assert.equal(infer([base],[bridge,{...bridge,y:-1}]).status,'UNKNOWN_LAYOUT');
   assert.equal(infer([{...base,mirrors:[false]}],[bridge,river]).arrow,null);
 });
+const {compare,transform}=require('../src/patterns');
+test('el vado mantiene ocho hipótesis sin pistas y evita elegir por el jugador',()=>{
+  const r=compare('','');
+  assert.equal(r.matches.length,8);
+  assert.equal(r.arrow,null);
+  assert.equal(new Set(r.matches.map(m=>JSON.stringify(m.landmarks))).size,8);
+});
+test('el paso sugerido es el primer tramo transitable, incluso con dos reflejos',()=>{
+  const arrows={N:'↑',E:'→',S:'↓',O:'←'};
+  for(const [side,arrow] of Object.entries(arrows)){
+    assert.equal(compare(side,'').arrow,null);
+    const result=compare('',side);
+    assert.equal(result.matches.length,2);
+    assert.equal(result.arrow,arrow);
+    for(const other of Object.keys(arrows)){
+      const r=compare(other,side);
+      const compatible=['N','S'].includes(side)!==['N','S'].includes(other);
+      assert.equal(r.matches.length,compatible?1:0);
+      assert.equal(r.arrow,compatible?arrow:null);
+      assert.equal(r.status,compatible?'CONSENSUS':'CONTRADICTORY_DATA');
+    }
+  }
+});
+test('reflejar y girar no modifica la geometría original',()=>{
+  const p={x:1,y:3};
+  assert.deepEqual(transform(p,1,true),{x:-3,y:-1});
+  assert.deepEqual(transform(transform(p,0,true),0,true),p);
+  assert.deepEqual(transform(p,4,false),p);
+});

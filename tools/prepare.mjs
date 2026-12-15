@@ -7,7 +7,7 @@ const native=process.argv.includes('--native');
 const out=native?'dist':'site';
 rmSync(out,{recursive:true,force:true});
 for(const name of ['','/src','/assets']) mkdirSync(out+name,{recursive:true});
-for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/guide.js','src/guide.css','src/app.js','src/engine.js','src/fixture.js','assets/atlas.jpg']) {
+for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/guide.js','src/guide.css','src/app.js','src/patterns.js','src/ford.js','src/engine.js','src/fixture.js','assets/atlas.jpg']) {
   let data=readFileSync(name);
   if (native && name.endsWith('.html')) data=data.toString().replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/i,'');
   writeFileSync(out+'/'+name,data);

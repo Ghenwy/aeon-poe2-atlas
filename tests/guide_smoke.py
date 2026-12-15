@@ -35,7 +35,7 @@ with sync_playwright() as p:
     page.select_option("#profile",label="Duelista")
     assert page.inner_text("#total")=="0 / 5"
     page.click("#new")
-    page.fill("#alias","Explorador de prueba")
+    page.fill("#alias","Bruja · Liga")
     page.click("#profileForm button.gold")
     assert page.inner_text("#title")=="La orilla del río"
     # Keep a distant target when following the next step through several zones.
@@ -54,7 +54,13 @@ with sync_playwright() as p:
         assert page.inner_text("#total")=="0 / 5"
         if area=="unknown":
             assert page.is_disabled("#forward")
+    suffix=b"[SCENE] Set Source [Freythorn]\n"
+    fake=b"[INFO Client 1] #mock: "+suffix+b" "*(262144-len(suffix))
+    page.set_input_files("#file",{"name":"Client.txt","mimeType":"text/plain","buffer":fake})
+    page.get_by_role("heading",name="Zona sin identificar",exact=True).wait_for()
     page.select_option("#zone","tangle")
+    assert page.inner_text("#logState")=="Desconectado"
+    page.click("#log summary")
     page.select_option("#evidence","0")
     assert page.inner_text("#needle")=="↑ N"
     page.screenshot(path=shots/"bearing.jpg",quality=86,full_page=True)

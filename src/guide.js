@@ -110,11 +110,18 @@ $('resetCue').onclick=()=>{
   showClues(current().zone);
   $('evidence').focus();
 };
+function manualSource(){
+  if(follow)stop();
+  else {
+    epoch++;
+    $('logState').textContent='Desconectado';
+  }
+  $('source').textContent='Selección manual';
+}
 function visit(id,keepRoute=false){
   cueZone=null;
   unavailable=false;
-  if(follow)stop();
-  $('source').textContent='Selección manual';
+  manualSource();
   $('journal').open=false;
   update({zone:id,mode:keepRoute?current().mode:'explore'});
 }
@@ -241,9 +248,9 @@ $('forward').onclick=leave;
 $('allTasks').onclick=openJournal;
 $('zone').onchange=e=>visit(e.target.value);
 $('profile').onchange=e=>{
-  if(follow)stop();
+  manualSource();
   cueZone=null;unavailable=false;active=Number(e.target.value);
-  $('source').textContent='Selección manual'; save();render();
+  save();render();
 };
 $('new').onclick=()=>$('create').showModal();
 $('abort').onclick=()=>$('create').close();
@@ -254,9 +261,8 @@ $('profileForm').onsubmit=e=>{
     $('alias').setCustomValidity('Elige un alias nuevo para el personaje y la liga.');
     $('alias').reportValidity();return;
   }
-  if(follow)stop();
+  manualSource();
   cueZone=null;unavailable=false;profiles.push({name,...defaults(),zone:'bank'});active=profiles.length-1;
-  $('source').textContent='Selección manual';
   $('create').close();$('alias').value='';save();render();
 };
 $('alias').oninput=()=>$('alias').setCustomValidity('');
@@ -343,11 +349,15 @@ $('file').onchange=async e=>{
   const f=e.target.files[0];
   if(!f)return;
   e.target.value='';
+  const token=++epoch;
   if(f.name.toLowerCase()!=='client.txt'){$('logState').textContent='Elige Client.txt';return;}
   try{
-    const text=await f.slice(Math.max(0,f.size-262144)).text();
-    scene(Campaign.replay(text));
-  }catch{$('logState').textContent='No se pudo leer el archivo.';}
+    const start=Math.max(0,f.size-262144);
+    const text=await f.slice(start).text();
+    // If the sample starts inside a chat line, a suffix could look like a scene.
+    const sample=start?text.slice(text.indexOf('\n')===-1?text.length:text.indexOf('\n')+1):text;
+    if(token===epoch)scene(Campaign.replay(sample));
+  }catch{if(token===epoch)$('logState').textContent='No se pudo leer el archivo.';}
 };
 async function stop(){
   follow=false;epoch++;clearTimeout(timer);
