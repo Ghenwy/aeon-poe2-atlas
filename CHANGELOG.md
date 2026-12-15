@@ -6,6 +6,7 @@
 - Registro opcional de última escena en navegador y de escenas nuevas en escritorio. Estados manuales y perfiles locales. Se ignoran los mensajes de chat en las pruebas.
 - Contenedor Tauri con F8 global y ventana siempre visible opcionales, compilación Windows y macOS, prueba de arranque WebView2 y ensayo de Client.txt sintético.
 - Corregidos los avances desde el cementerio y el regreso de Villafrey. Nueva documentación para jugadores, capturas y formulario de correcciones.
+- El destino concreto permanece seleccionado al recorrer las zonas intermedias y sus requisitos previos.
 
 - Fijada la prueba de Chromium en Ubuntu 24.04 para mantener compatibilidad con Playwright 1.55.
 

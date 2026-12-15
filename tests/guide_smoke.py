@@ -36,6 +36,15 @@ with sync_playwright() as p:
     page.fill("#alias","Explorador de prueba")
     page.click("#profileForm button.gold")
     assert page.inner_text("#title")=="La orilla del río"
+    # Keep a distant target when following the next step through several zones.
+    page.locator(".perk").first.click()
+    for zone in ["town","clear","wood","red"]:
+        page.locator(".step button").first.click()
+        assert page.input_value("#zone")==zone
+        assert "El rey de las nieblas" in page.inner_text("#heading")
+    page.locator(".step button").first.click()
+    assert "árbol de las almas" in page.inner_text("#routes")
+    page.select_option("#zone","hunt")
     page.click("#log summary")
     for area,title in [("The Grelwood","El bosque singular"),("unknown","Zona sin identificar"),("Villafrey","Villafrey")]:
         page.set_input_files("#file",{"name":"Client.txt","mimeType":"text/plain","buffer":f"[SCENE] Set Source [{area}]\r\n".encode()})
