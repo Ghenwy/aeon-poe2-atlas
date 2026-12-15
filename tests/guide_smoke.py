@@ -14,7 +14,7 @@ with sync_playwright() as p:
     page.on("request",lambda req:web.append(req.url) if req.url.startswith("http") else None)
     page.goto((root/"site"/"index.html").as_uri())
     assert page.inner_text("#title")=="Terrenos de caza",errors
-    assert "En desarrollo" in page.inner_text(".alpha")
+    assert page.is_visible(".alpha") and "en desarrollo" in page.inner_text(".alpha").casefold()
     assert "Espíritu primero" in page.inner_text("#routeOrder")
     assert page.locator(".step").count()==3
     assert "Villafrey" in page.locator(".step").first.inner_text()
