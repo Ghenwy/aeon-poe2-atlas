@@ -30,6 +30,9 @@ jobs:
           name: AEON-POE2-PathFinder-web
           path: site
           if-no-files-found: error
+      - name: Compare published files against this revision
+        if: github.ref != 'refs/heads/main'
+        run: node tools/check-pages.mjs
       - id: status
         name: Check Pages source
         env:
@@ -37,12 +40,18 @@ jobs:
         run: |
           mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type' || true)
           echo "Pages source = $mode"
-          if [ "$mode" = "workflow" ]; then
+          if [ "$mode" = "legacy" ]; then
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"
+            echo 'La fuente de publicación es gh-pages. Se comprueba el sitio publicado.'
+          elif [ "$mode" = "workflow" ]; then
             echo 'enabled=true' >> "$GITHUB_OUTPUT"
           else
             echo 'enabled=false' >> "$GITHUB_OUTPUT"
             echo "::warning::Selecciona GitHub Actions en Settings > Pages > Source y vuelve a ejecutar este flujo sobre main."
           fi
+      - name: Verify branch deployment
+        if: github.ref == 'refs/heads/main' && steps.status.outputs.enabled == 'false'
+        run: node tools/check-pages.mjs
       - if: github.ref == 'refs/heads/main' && steps.status.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
