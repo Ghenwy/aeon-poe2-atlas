@@ -25,3 +25,7 @@ Entradas cronológicas. Conservar los bloqueos y añadir su resolución en una e
 ## 2026-12-15 · Primera ejecución de CI
 
 Verificados los 18 archivos publicados en main, revisión 729f937. Windows y Ubuntu superaron la batería del núcleo. La [prueba de interfaz](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49562599849) falló antes de abrir el navegador. Playwright 1.55 no admite Ubuntu 26.04. Se fija Ubuntu 24.04 solo para el trabajo de interfaz, se actualizan las acciones a v6 y se conserva la matriz del núcleo. Verificar los cuatro trabajos tras el cambio.
+
+## 2026-12-15 · Ensayo de escritorio
+
+**Objetivo.** Desacoplar el lector del registro del juego y compilar el contenedor Tauri en CI. El lector solo empieza tras seleccionar Client.txt y omite la sesión previa. Se ensayan UTF-8 dividido, rotación, truncado y rechazo de chat. El acceso a la ventana y el atajo F8 se activan a petición. Falta conectarlos a la vista de campaña y comprobarlos en el juego.
