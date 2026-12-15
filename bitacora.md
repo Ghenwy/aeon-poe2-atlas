@@ -94,3 +94,33 @@ Resuelta la cola de macOS para el paquete de ensayo. En la revisión 09fdf1f, [3
 **Experiencia.** [E2E Windows](tests/e2e/windows.py) automatizado sobre ejecutable local. El primer F8 sin asegurar foco no abrió el panel. El cierre y la limpieza requirieron desconectar Playwright y esperar el desbloqueo del perfil. Con foco comprobado pasaron F8 local, cancelación, orden, restablecer, recorrido del README, 0/5 tras altares, 1/5 tras confirmación, reinicio y Duelista independiente. Falta prueba manual de esa ruta. Sin veredicto Last User. No se validaron F8 global, rendimiento, cliente, cartografía o Mac.
 
 **Continuidad.** [Matriz](tests/MATRIZ.md) y [hoja de ruta](docs/ROADMAP.md) hasta 1.0 para todos los actos. Siguiente paso, guía manual en Steam, foco y legibilidad antes de activar opciones. Sin incremento de versión, push, Actions ni publicación. Para volver a comparar, usar copia limpia de e856305 y el [protocolo](tests/README.md), sin borrar perfiles.
+
+## 2026-12-15 · Primer contraste de campaña en español · d7fb41d
+
+Fuente visual aportada por el jugador, sin conservar imagen ni chat. El cliente muestra Cementerio de los eternos, el enlace a El enredo sombrío y la misión Lamentos entre lápidas, que pide buscar la Tumba de la consorte y el Mausoleo. Steam figuraba en inglés en el manifiesto, pero la interfaz observada está en español. Modo de pantalla y parche sin confirmar.
+
+Contraste independiente en Node con Campaign.resolve, defaults y suggest, sin historial. El nombre resuelve a cemetery y se ofrecen Asinia por tomb y Draven por mausoleum, sin rumbo cardinal ni cambios de progreso. Coinciden los dos destinos con el texto de misión. El orden, la ubicación de cada acceso y el estado del personaje no se deducen de la imagen. No acredita lectura automática ni superposición. Siguiente paso, comparar el panel manual en el EXE con el cliente y comprobar retorno del foco.
+
+## 2026-12-16 · Fijación en Windows · d7fb41d
+
+El jugador necesitó indicaciones para localizar Siempre visible dentro del desplegable del registro. La captura aportada muestra fijación marcada, F8 global apagado y lector desconectado. Consulta de solo lectura al sistema sobre AEON, WS_EX_TOPMOST activo, ventana sin minimizar y DPI 96. Falta observar visibilidad, obstrucción y foco al volver al cliente. Mejora propuesta para RF-005, mostrar un control de fijación con estado reconocible en la cabecera normal y compacta, independiente del registro. Verificar que se encuentra sin ayuda y que se puede desactivar.
+
+## 2026-12-16 · Compacto sobre PoE 2 · d7fb41d
+
+Observación del jugador mediante captura, sin archivar imagen ni chat. AEON visible a la izquierda en selección manual del Cementerio de los eternos. En esta escena deja libres personaje, minimapa, misiones y barras, pero oculta parte del terreno y el contenido inferior exige desplazamiento. Asinia y Draven concuerdan con los dos destinos de la misión. El contador 0/1 solo mide la tarea local de la puerta, mientras las filas muestran requisitos de otras zonas. El texto «Para obtener La puerta y Lachlann» confunde requisito y recompensa. Propuesta de aceptación del compacto, distinguir la puerta y sus dos requisitos de un vistazo, sin inferir su estado ni mostrar un rumbo inventado. Pendiente comprobar retorno de foco por observación del jugador antes de probar F8 global.
+
+## 2026-12-16 · Foco en partida y límite de orientación · d7fb41d
+
+RF-005 parcial. El jugador confirma que puede jugar con la guía fijada. Al pulsar AEON pierde el foco de PoE 2 y necesita otro clic en el cliente para recuperarlo. FALLA el criterio de uso pasivo. No equivale a una medición de FPS. El host solo fija la ventana y solicita foco al procesar F8 global. El cierre del diálogo no lo devuelve. F8 global todavía sin ensayo en partida.
+
+RF-008 abierto. El jugador observa ausencia de flechas. Landmarks.guidance para cemetery devuelve null. No hay observaciones direccionales para las tumbas ni seguimiento de posición. Mantener la abstención y explicar que se conoce el destino pero falta el rumbo. Próximo control, modo pasivo reversible con paso de clics y vía segura de recuperación antes de probarlo con el juego. Separar el ensayo del foco de la investigación de referencias.
+
+## 2026-12-16 · Cementerio con exploración parcial · RF-008/009/011–014/018
+
+Dos vistas TAB facilitadas por el jugador, sin guardar imágenes ni chat. Al inicio se distinguen transportador, Lachlann, punto de control y conexión con El enredo sombrío. Tras explorar, esas referencias aparecen desplazadas juntas hacia abajo a la izquierda y se ve más trazado. Son dos momentos del recorrido, no dos muestras independientes. Comparar posiciones relativas al transportador y conexiones transitables. No interpretar el borde de exploración como pared ni una tumba aún invisible como ausente. Falta comprobar qué relaciones se mantienen o distinguen variantes entre instancias. No hay rumbo demostrado a ninguna tumba.
+
+Criterio para el piloto manual, aceptar observaciones parciales, conservar alternativas y mostrar un primer tramo solo por acuerdo de candidatos respaldados. Si falta evidencia, pedir la siguiente referencia discriminante. Validar después con la primera entrada identificada y su cruce previo sin exigir mapa completo. La comparación automática de imágenes sigue aplazada.
+
+## 2026-12-16 · Recuperación de patrones y fuentes
+
+Corregido el orden del trabajo. Investigar y contrastar antes de solicitar ejemplos de campo. [Inventario](docs/fuentes-cartografia.md) de Act Decoder, manual, rama de actualización y proyectos relacionados. Las tres láminas exteriores del cementerio son ejemplos no concluyentes. Se contrastaron Mobalytics, Definitiv Guide, PoE2DB, guías y repositorios derivados. La nueva vista del jugador acredita la entrada a la Tumba de la consorte cerca de un punto de control y la Proclamación de Asinia. Misma visita de diseño, sin guardar captura ni chat. No demuestra el rumbo a Draven. Próximo paso cartográfico, contrastar las familias de la Tumba y la rueda del Mausoleo con datos de versión y criterios de descarte, sin importar material ajeno. Sigue pendiente el ensayo de foco. Sin cambios de aplicación.

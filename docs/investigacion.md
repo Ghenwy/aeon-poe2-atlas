@@ -40,3 +40,7 @@ La primera validación se realizó en Linux con Node 24. La aplicación nativa, 
 Se eligió Tauri 2 y una interfaz local en JavaScript compartida con la web. El contenedor usa [WebviewWindow](https://docs.rs/tauri/2.13.1/tauri/webview/struct.WebviewWindow.html) para leer el tamaño interior, convertirlo a unidades lógicas y restaurarlo después de compactar. Quedan pendientes los cambios de monitor y escala en el equipo objetivo. No hay dependencia de visión ni de un servicio remoto.
 
 La comparación de variantes se ensaya con [geometría sintética](../src/patterns.js) y [pruebas](../tests/patterns.test.js). El consenso solo se refiere al paso inmediato. Cuando el puente está al sur, dos reflejos ofrecen rumbos incompatibles. Cuando solo se sabe que el río queda al este, ambos dibujos permiten avanzar en esa dirección. Una pareja incompatible retira la sugerencia. Los ángulos y relaciones del vado son parte del ejercicio. La campaña utiliza sus propias [pistas editoriales](atlas.md).
+
+## 16-12-2026 · Contraste de cartografía de campaña
+
+[Inventario por zona, procedencia e hipótesis para el cementerio y sus dos interiores](fuentes-cartografia.md). Consultar antes de solicitar muestras. Separar pistas predictivas de ejemplos y conservar la referencia al autor original cuando varios proyectos deriven de la misma investigación.
