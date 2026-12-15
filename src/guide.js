@@ -152,8 +152,7 @@ function render(){
   $('forward').textContent=unavailable?'Sin ruta':step.task?'Revisar paso · '+step.task.title:step.to?'Siguiente mapa → '+atlas[step.to].es:'Revisar fin del acto';
 }
 function openJournal(){
-  document.body.classList.remove('compact');
-  $('compact').textContent='Compactar';
+  if(document.body.classList.contains('compact')) setCompact(false);
   $('journal').open=true;
   $('journal').scrollIntoView({block:'nearest'});
 }
@@ -200,10 +199,26 @@ $('profileForm').onsubmit=e=>{
   $('create').close();$('alias').value='';save();render();
 };
 $('alias').oninput=()=>$('alias').setCustomValidity('');
-$('compact').onclick=()=>{
-  const compact=document.body.classList.toggle('compact');
+let resizeQueue=Promise.resolve();
+function setCompact(compact){
+  document.body.classList.toggle('compact',compact);
   $('compact').textContent=compact?'Expandir':'Compactar';
-};
+  $('compact').setAttribute('aria-pressed',String(compact));
+  if(!invoke)return;
+  // Queue quick toggles so a late resize never overwrites the restored size.
+  resizeQueue=resizeQueue.then(async()=>{
+    try{
+      const resized=await invoke('panel_size',{compact});
+      if(!resized && compact)message('Ventana maximizada. Se ha compactado el contenido.');
+      return resized;
+    }catch{
+      message('No se pudo ajustar la ventana. Puedes cambiar el tamaño a mano.');
+      return false;
+    }
+  });
+  return resizeQueue;
+}
+$('compact').onclick=()=>setCompact(!document.body.classList.contains('compact'));
 const controls=Object.entries(types).map(([id,text])=>{
   const label=element('label'),input=element('input');
   input.type='checkbox';input.value=id;
@@ -326,6 +341,23 @@ if(invoke){
 for(const z of zones)$('zone').add(new Option(z.es,z.id));
 for(const g of goals)$('target').add(new Option(g.title,g.id));
 load();$('source').textContent='Selección manual';render();
+// A development-only switch exercises the real WebView2 resize and restore path.
+async function desktopCheck(){
+  if(!await invoke('guide_ready'))return;
+  const waitForSize=(width,height)=>new Promise(resolve=>{
+    const start=performance.now();
+    function check(){
+      if(Math.abs(innerWidth-width)<=2 && Math.abs(innerHeight-height)<=2)resolve(true);
+      else if(performance.now()-start>5000)resolve(false);
+      else requestAnimationFrame(check);
+    }
+    check();
+  });
+  const original=[innerWidth,innerHeight];
+  const small=await setCompact(true) && await waitForSize(400,580);
+  const restored=await setCompact(false) && await waitForSize(...original);
+  await invoke('smoke_complete',{success:small && restored});
+}
 if(invoke && $('title').textContent && $('routes').childElementCount && $('perks').childElementCount===5){
-  invoke('guide_ready').catch(()=>message('No se pudo comunicar con el contenedor de escritorio.'));
+  desktopCheck().catch(()=>message('No se pudo comunicar con el contenedor de escritorio.'));
 }

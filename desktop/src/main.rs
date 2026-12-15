@@ -44,18 +44,49 @@ fn hotkey(app:tauri::AppHandle, enabled:bool)->Result<(),String>{
         .map_err(|_|"F8 no disponible. Usa el botón del panel.".into())
 }
 
-// CI starts a clean desktop process with --smoke-test. A zero exit requires
-// the embedded guide to have rendered its initial cards and called the IPC.
+// Retain only this window's previous logical size, never the game window.
+#[derive(Default)]
+struct PanelSize(Mutex<Option<tauri::LogicalSize<f64>>>);
+
 #[tauri::command]
-fn guide_ready(app:tauri::AppHandle) {
-    if std::env::args().nth(1).as_deref() == Some("--smoke-test") {
-        app.exit(0);
+async fn panel_size(window: WebviewWindow, state: State<'_, PanelSize>, compact: bool) -> Result<bool, String> {
+    let error = |_| "No se pudo ajustar la ventana".to_string();
+    let mut previous = state.0.lock().map_err(|_| "Ventana ocupada")?;
+    if window.is_maximized().map_err(error)? || window.is_fullscreen().map_err(error)? {
+        *previous = None;
+        return Ok(false);
+    }
+    if compact {
+        if previous.is_none() {
+            let scale = window.scale_factor().map_err(error)?;
+            let size = window.inner_size().map_err(error)?.to_logical::<f64>(scale);
+            window.set_size(tauri::LogicalSize::new(400.0, 580.0)).map_err(error)?;
+            *previous = Some(size);
+        }
+    } else if let Some(size) = *previous {
+        window.set_size(size).map_err(error)?;
+        *previous = None;
+    }
+    Ok(true)
+}
+
+#[tauri::command]
+fn guide_ready() -> bool {
+    std::env::args().nth(1).as_deref() == Some("--smoke-test")
+}
+
+// Only the isolated CI process exits in response to this command.
+#[tauri::command]
+fn smoke_complete(app: tauri::AppHandle, success: bool) {
+    if guide_ready() {
+        app.exit(if success { 0 } else { 1 });
     }
 }
 
 fn main() {
     tauri::Builder::default()
         .manage(Reader::default())
+        .manage(PanelSize::default())
         .plugin(tauri_plugin_global_shortcut::Builder::new().with_handler(|app,_,event|{
             if event.state()==ShortcutState::Pressed {
                 if let Some(window)=app.get_webview_window("main"){
@@ -66,6 +97,6 @@ fn main() {
                 }
             }
         }).build())
-        .invoke_handler(tauri::generate_handler![choose_log,stop_log,poll_log,pin,hotkey,guide_ready])
+        .invoke_handler(tauri::generate_handler![choose_log,stop_log,poll_log,pin,hotkey,panel_size,guide_ready,smoke_complete])
         .run(tauri::generate_context!()).expect("Error al iniciar AEON POE2 PathFinder");
 }
