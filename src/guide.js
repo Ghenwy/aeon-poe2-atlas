@@ -30,7 +30,8 @@ function load(){
       && goals.some(g=>g.id===p.target) && p.status && typeof p.status==='object'
       && !Array.isArray(p.status) && Object.values(p.status).every(k=>Object.hasOwn(statuses,k));
     if(!Array.isArray(data.profiles)||!data.profiles.length||!data.profiles.every(valid))throw Error();
-    profiles=data.profiles;
+    // Upgrade alpha.2 preferences without resetting journal entries.
+    profiles=data.profiles.map(p=>({...p,scope:p.scope==='act'?'act':'zone',sort:p.sort==='near'?'near':'priority'}));
     if(Number.isInteger(data.active)&&profiles[data.active])active=data.active;
   }catch{message('No se pudo recuperar el progreso local. Comprueba el almacenamiento del navegador.');}
 }
@@ -51,25 +52,64 @@ function setStatus(id,value){
 }
 // A visible cue belongs to a visit, never to a character or saved profile.
 let cueZone=null;
+const rejected=new Set();
 function preview(){
-  const item=Landmarks.recommend(cueZone,Number($('evidence').value));
+  const s=current();
+  const index=Number($('evidence').value);
+  const route=s.mode==='explore'?null:(suggest(s)[0]?.route||[]);
+  const item=Landmarks.guidance(cueZone,index,{discarded:rejected.has(index),route});
   $('advice').hidden=!item;
-  $('needle').textContent=({N:'↑ N',S:'↓ S',NO:'↖ NO',NE:'↗ NE',SO:'↙ SO'})[item?.direction]||'◇';
-  $('adviceText').textContent=item?.detail||'';
+  $('rose').toggleAttribute('hidden',!item?.direction);
+  $('pointer').removeAttribute('transform');
+  $('needle').textContent='';
+  $('adviceText').textContent='';
+  $('landmarkGoal').textContent='';
+  if(!item)return;
+  const target=atlas[item.destination]?.es||Act1.entries[item.destination].title;
+  $('landmarkGoal').textContent=(atlas[item.destination]?'Paso hacia ':'')+target;
+  $('rejectCue').hidden=item.state==='different';
+  $('rejectCue').textContent=item.state==='discarded'?'Recuperar pista':'No coincide';
+  if(item.state==='discarded'){
+    $('adviceText').textContent='Pista descartada para esta visita. Prueba otra referencia o reinicia al entrar en otra instancia.';
+    return;
+  }
+  if(item.state==='different'){
+    $('adviceText').textContent='Esta pista apunta a otra salida. No hay rumbo para el paso que has elegido.';
+    return;
+  }
+  if(item.direction){
+    const i=Landmarks.bearings.indexOf(item.direction);
+    $('pointer').setAttribute('transform','rotate('+(45*i)+' 60 60)');
+    $('needle').textContent=['↑','↗','→','↘','↓','↙','←','↖'][i]+' '+item.direction;
+  }
+  $('adviceText').textContent=item.detail;
 }
 function showClues(zone){
   const data=Landmarks.cues[zone];
   $('landmarks').hidden=!data;
-  if(cueZone===zone)return;
-  cueZone=zone;
-  $('evidence').replaceChildren(new Option('Selecciona una pista…','-1'));
-  if(data){
-    $('question').textContent=data.question;
-    data.choices.forEach(([title],i)=>$('evidence').add(new Option(title,String(i))));
+  if(cueZone!==zone || !zone){
+    cueZone=zone;
+    rejected.clear();
+    $('evidence').replaceChildren(new Option('Selecciona una pista…','-1'));
+    if(data){
+      $('question').textContent=data.question;
+      data.choices.forEach(([title],i)=>$('evidence').add(new Option(title,String(i))));
+    }
   }
   preview();
 }
 $('evidence').onchange=preview;
+$('rejectCue').onclick=()=>{
+  const index=Number($('evidence').value);
+  if(rejected.has(index))rejected.delete(index);
+  else rejected.add(index);
+  preview();
+};
+$('resetCue').onclick=()=>{
+  cueZone=null;
+  showClues(current().zone);
+  $('evidence').focus();
+};
 function visit(id,keepRoute=false){
   cueZone=null;
   unavailable=false;
@@ -105,19 +145,35 @@ function render(){
   $('heading').textContent={explore:'Ruta recomendada',permanent:'Permanentes pendientes',focus:'Destino elegido'}[s.mode];
   if(s.mode==='focus') $('heading').textContent='Destino · '+Act1.entries[s.target].title;
   const rows=unavailable?[]:suggest(s);
+  const scope=s.scope==='act'?'Todo el acto I':'Zona y desvíos';
+  $('routeOrder').textContent=unavailable||s.mode==='focus'?'':(s.mode==='explore'?scope+' · ':'')+
+    (s.sort==='near'?'Menos cambios de zona':'Espíritu primero');
   $('routes').replaceChildren();
   for(const [i,{task,route,goal,gate}] of rows.entries()){
     const row=element('div',null,'step');
     const body=element('div');
     const path=route.map(k=>atlas[k].es).join(' → ');
-    body.append(element('b',task.title),element('small',route.length===1?'En esta zona · '+types[task.type]:path));
+    const hops=route.length-1;
+    const distance=hops===1?'1 cambio de zona':hops+' cambios de zona';
+    body.append(element('b',task.title),element('small',hops?distance+' · '+path:'En esta zona · '+types[task.type]));
     if(task!==goal)body.append(element('small',(gate?'Comprueba el paso antes de ir a ':'Para obtener ')+(goal.reward||goal.title)));
-    body.append(element('p',task.detail));
+    const detail=element('p',task.detail);
+    detail.id='detail-'+task.id;
+    body.append(detail);
     const actions=element('div',null,'row');
     if(route.length>1)actions.append(button('Ver '+atlas[route[1]].es,()=>visit(route[1],true)));
     else if(s.status[task.id]==='locked'||s.status[task.id]==='skip')actions.append(button('Revisar estado',openJournal));
     else actions.append(button(task.reward?'Confirmar mejora':'Marcar hecho',()=>setStatus(task.id,'done')));
     if(task.reward)actions.append(element('small',task.reward));
+    const info=button('Pista',()=>{
+      const open=detail.classList.toggle('visible');
+      info.setAttribute('aria-expanded',String(open));
+      info.textContent=open?'Cerrar pista':'Pista';
+    });
+    info.className='detailButton';
+    info.setAttribute('aria-controls',detail.id);
+    info.setAttribute('aria-expanded','false');
+    actions.append(info);
     body.append(actions);
     row.append(element('div',String(i+1),'num'),body);
     $('routes').append(row);
@@ -134,7 +190,12 @@ function render(){
   $('apply').disabled=unavailable;
   $('options').disabled=unavailable;
   $('allTasks').disabled=unavailable;
-  if(!rows.length)$('routes').append(element('p','Sin recomendaciones activas. Revisa los filtros y los estados en el cuaderno.'));
+  if(!rows.length){
+    const text=unavailable?'Sin ruta hasta identificar la zona.':
+      s.mode==='focus'?'Estado del destino · '+statuses[s.status[s.target]||'unknown']+'. Elige otro destino en Navegación.':
+      'Sin recomendaciones activas. Revisa los filtros y los estados en el cuaderno.';
+    $('routes').append(element('p',text));
+  }
   const done=critical.filter(g=>s.status[g.id]==='done').length;
   $('total').textContent=done+' / '+critical.length;
   $('meter').value=done;
@@ -194,7 +255,7 @@ $('profileForm').onsubmit=e=>{
     $('alias').reportValidity();return;
   }
   if(follow)stop();
-  unavailable=false;profiles.push({name,...defaults(),zone:'bank'});active=profiles.length-1;
+  cueZone=null;unavailable=false;profiles.push({name,...defaults(),zone:'bank'});active=profiles.length-1;
   $('source').textContent='Selección manual';
   $('create').close();$('alias').value='';save();render();
 };
@@ -229,17 +290,24 @@ function sync(){
   const mode=$('form').elements.mode.value;
   $('target').hidden=mode!=='focus';
   $('filters').disabled=mode!=='explore';
+  $('sort').disabled=$('limit').disabled=mode==='focus'||mode==='exit';
 }
 function options(){
   if(unavailable)return;
   if($('warning').open||$('create').open)return;
   if($('menu').open)return $('menu').close();
-  const s=current();
-  $('form').elements.mode.value=s.mode;
-  $('target').value=s.target;$('limit').value=s.limit;
-  for(const el of controls)el.checked=s.filter.includes(el.value);
-  sync();$('menu').showModal();
+  $('context').textContent=current().name+' · '+atlas[current().zone].es+' · '+$('total').textContent+' mejoras';
+  fillOptions(current());
+  $('menu').showModal();
+  $('menu').scrollTop=0;
 }
+function fillOptions(s){
+  $('form').elements.mode.value=s.mode;
+  for(const key of ['target','limit','sort','scope'])$(key).value=s[key];
+  for(const el of controls)el.checked=s.filter.includes(el.value);
+  sync();
+}
+$('resetFilters').onclick=()=>fillOptions(defaults());
 $('options').onclick=options;
 $('close').onclick=()=>$('menu').close();
 $('all').onclick=()=>controls.forEach(el=>el.checked=true);
@@ -250,7 +318,7 @@ $('form').onsubmit=e=>{
   const mode=e.target.elements.mode.value;
   $('menu').close();
   if(mode==='exit')return leave();
-  update({mode,limit:Number($('limit').value),target:$('target').value,
+  update({mode,limit:Number($('limit').value),target:$('target').value,sort:$('sort').value,scope:$('scope').value,
     filter:controls.filter(el=>el.checked).map(el=>el.value)});
 };
 document.addEventListener('keydown',e=>{

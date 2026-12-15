@@ -80,3 +80,76 @@ test('unknown or nondirectional landmarks never create an arrow',()=>{
   assert.equal(recommend('farms',0).direction,'SO');
   assert.equal(recommend('tangle',1).direction,'S');
 });
+test('la proximidad compara transiciones y mantiene la prioridad en empates',()=>{
+  const s=defaults();
+  assert.equal(s.scope,'zone');
+  assert.equal(s.sort,'priority');
+  assert.equal(suggest(s)[0].goal.id,'spirit');
+  s.sort='near';
+  assert.deepEqual(suggest(s).map(r=>r.task.id),['crow','treant','altars']);
+  s.limit=2;
+  assert.deepEqual(suggest(s).map(r=>r.route.length),[1,1]);
+  assert.equal(warnings(s).length,2);
+  s.mode='permanent';
+  assert.deepEqual(suggest(s).map(r=>r.task.id),['crow','altars']);
+});
+test('revisar el acto completo conserva filtros, pasos previos y límites',()=>{
+  const s={...defaults(),zone:'bank',filter:['spirit']};
+  assert.deepEqual(suggest(s),[]);
+  s.scope='act';
+  const [first]=suggest(s);
+  assert.equal(first.goal.id,'spirit');
+  assert.equal(first.task.id,'obelisks');
+  s.filter=[];
+  assert.deepEqual(suggest(s),[]);
+  s.mode='focus';
+  assert.equal(suggest(s)[0].task.id,'obelisks');
+  s.mode='explore';s.filter=['passive','spirit'];
+  assert.equal(suggest(s).length,1);
+  s.zone='hunt';
+  assert.deepEqual(suggest(s).map(r=>r.task.id),['altars','crow','lute']);
+});
+test('un bloqueo no se disfraza de sugerencia y se puede revisar de forma explícita',()=>{
+  const s={...defaults(),filter:['spirit']};
+  for(const id of ['altars','spirit']){
+    s.status={[id]:'locked'};
+    assert.deepEqual(suggest(s),[]);
+    s.mode='focus';
+    assert.equal(suggest(s)[0].task.id,id);
+    s.mode='explore';
+  }
+});
+test('las doce pistas identifican destino y permiten descartar sin inventar rumbos',()=>{
+  const {cues,bearings,guidance}=require('../src/landmarks');
+  let count=0;
+  for(const [zone,data] of Object.entries(cues))for(const i of data.choices.keys()){
+    count++;
+    const item=guidance(zone,i);
+    assert.ok(atlas[item.destination] || entries[item.destination]);
+    assert.equal(guidance(zone,i,{discarded:true}).direction,null);
+    if(item.direction){
+      assert.ok(bearings.includes(item.direction));
+      assert.equal(item.destination,atlas[zone].next);
+      assert.equal(guidance(zone,i,{route:[zone]}).direction,null);
+      assert.equal(guidance(zone,i,{route:[zone,'hunt']}).direction,null);
+      assert.equal(guidance(zone,i,{route:[zone,item.destination]}).direction,item.direction);
+    }
+  }
+  assert.equal(count,12);
+  assert.equal(guidance('hunt',-1),null);
+  assert.equal(guidance('unknown',0),null);
+});
+test('todos los destinos se pueden recorrer desde las 16 zonas sin completar por visita',()=>{
+  for(const source of zones)for(const goal of goals){
+    const state={...defaults(),mode:'focus',zone:source.id,target:goal.id};
+    for(let step=0;step<60;step++){
+      const before=structuredClone(state);
+      const [row]=suggest(state);
+      assert.deepEqual(state,before);
+      if(!row)break;
+      if(row.route.length>1)state.zone=row.route[1];
+      else state.status[row.task.id]='done';
+    }
+    assert.equal(state.status[goal.id],'done',source.id+' → '+goal.id);
+  }
+});
