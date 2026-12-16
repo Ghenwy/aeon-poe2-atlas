@@ -33,6 +33,8 @@ La [brújula](brujula.md) precede ahora a la ampliación de contenido. Mantener 
 - Reservar al menos diez instancias por zona de evaluación, sin reutilizar las de diseño. Registrar denominadores e intervalos. Objetivos del PRD de identificación ≥99 %, rumbo de confianza alta ≥85 %, cobertura ≥70 % y reducción de tiempo ≥20 %. Cincuenta instancias solo orientan viabilidad.
 - Comparar juego solo, normal, compacto y F8 en intervalos iguales alternados, al menos tres veces. Medir inicio ≤3 s, F8 ≤150 ms, zona ≤1 s, CPU en reposo <1 %, RAM ≤200 MB y pérdida media de FPS <1 %. Separar build debug de optimizada. Anotar 1 % bajo, tiempos de fotograma y VRAM. Si el ruido impide decidir, mantener abierto.
 
+**Control previo de 0.5 y 0.8.** [Pruebas de sectores, giros y estabilidad](brujula.md#estabilidad-de-la-proyección) superadas en banco local. Falta contrastar la transitabilidad del primer paso con el jugador y medir cobertura por instancia. La repetición de una imagen no amplía la muestra independiente.
+
 ## Entregas por PR
 
 1. Correcciones de progreso, selector y preferencias con sus regresiones. Segundo bloque de pruebas de integración y escritorio, documentación y matriz. Revisión local antes de publicar.

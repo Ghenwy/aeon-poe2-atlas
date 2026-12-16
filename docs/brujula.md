@@ -35,6 +35,10 @@ En la [interfaz](../src/tab-panel.js) queda temporalmente un único conjunto de 
 
 Para puertas de la ruta visibles se estima el primer tramo con Dijkstra en rejillas de 3, 4, 5 y 6 px. Se penalizan zonas estrechas y se impiden atajos diagonales entre esquinas cerradas. Para exploración en el exterior se buscan aperturas hacia el límite revelado alejándose de la entrada. Si las cuatro escalas no coinciden en la acción y dirección, se retira el rumbo. Una puerta reconocida puede quedar como marcador. El acuerdo entre escalas de muestreo es una prueba de estabilidad y no satisface por sí solo el consenso entre variantes de RF-012. Las líneas detectadas son una aproximación. Un fondo, un hueco en el contorno o una oclusión pueden crear pasos falsos.
 
+La rejilla queda centrada en la cruz en cada escala. En terreno directo se comprueba la línea a la puerta, el tramo inicial que se mostraría al redondear a ocho sectores y la conexión desde su final hasta la puerta. Un tramo de aproximación nunca exige caminar detrás de una puerta próxima. «Aquí» requiere visibilidad y como máximo 20 px. Para los rodeos se comprueban 25 px por eje activo. Si no caben, solo se admite el tramo de 12 px cuando queda una única alternativa. Ninguna decisión de llegada marca el diario.
+
+El análisis puede compensar un desplazamiento aditivo común de los tres canales entre −12 y +12. Dos tonos de la cabecera deben dar el mismo valor único. Se usa una copia en memoria que se borra al salir. Esta prueba no cubre cambios de gamma, HDR, zoom ni resolución.
+
 ## Evidencia del piloto
 
 Cinco imágenes aportadas para diseño, cuatro del mismo exterior y una del interior. Dos imágenes adicionales sin TAB como controles negativos. Sin imágenes de jugadores en el repositorio. Los controles desplazados miden solapamiento accidental y no constituyen otras instancias.
@@ -42,13 +46,19 @@ Cinco imágenes aportadas para diseño, cuatro del mismo exterior y una del inte
 | Vista en orden de exploración | Resultado de la brújula | Contorno previo coincidente · mejor control |
 |---|---|---|
 | Inicio del Cementerio | ↑ Explorar el borde visible, sin identificar tumba | Primera vista |
-| Exterior parcial | ↖ Exploración, sin destino oculto | 113/119 · 23/119 |
-| Junto a la Tumba de la consorte | Aquí, sin flecha | 1896/2198 · 386/2198 |
-| Exterior con ambos accesos | ↓ Primer tramo estimado a la Tumba. Mausoleo visible sin flecha | 2493/2585 · 478/2585 |
+| Exterior parcial | ↖ Exploración, sin destino oculto | 113/117 · 22/117 |
+| Junto a la Tumba de la consorte | Aquí, sin flecha | 1878/2174 · 402/2174 |
+| Exterior con ambos accesos | ↓ Primer tramo estimado a la Tumba. Mausoleo visible sin flecha | 2516/2606 · 493/2606 |
 | Interior de la Tumba | Identifica posición y entrada al Cementerio. Sin localización de Asinia | Otra zona, se descarta la referencia |
 | Dos imágenes sin TAB o título incompatible | Sin rumbo | Sin comparación |
 
 El vector de la entrada exterior al acceso de la Tumba cambió de (623, 58) a (622, 58) px entre dos vistas. El resultado apoya el uso de referencias relativas en esta visita. Seleccionar únicamente a Draven retiró la propuesta de la Tumba. La incertidumbre del primer tramo al Mausoleo se conservó. Se validó la presentación en Chromium y WebView2 con perfil temporal. No se ha comprobado si las flechas se podían seguir en el terreno. **Cero instancias de evaluación independiente**.
+
+### Estabilidad de la proyección
+
+En la base 28500e6, 146 de 360 orientaciones de campo libre a 250 px caían en otro sector por el orden de desempate. Se corrigen las 146 y se cubren otros 11 520 casos a ocho radios en cuatro rejillas. Se prueban obstáculos, desvíos rotados y reflejados, giros cortos, puertas fuera de campo y esquinas. Oráculo de campo libre por pendientes, independiente de la función de rumbo.
+
+[Repetición local](../tests/README.md) con 17 posiciones del contenido central por vista, incluyendo el control sin desplazamiento. Con la base variaba el resultado en 14 de 85 proyecciones. Con el cambio se conserva en las 85. En la Tumba se solicita expresamente el regreso al Cementerio para esta prueba. Se mantiene la decisión en 75 perturbaciones de brillo y se rechazan 30 controles sin TAB. Cada serie incluye el nivel original. Las variaciones se generan en memoria y comparten la misma geometría subyacente.
 
 ## Qué probar a continuación
 

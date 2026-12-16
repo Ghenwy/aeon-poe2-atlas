@@ -57,3 +57,9 @@ python tests/e2e/tab_map.py local/tab/debug/aeon-pathfinder.exe @casos
 Chromium a 340 px observa los recuentos agregados de comparación sin cambiar el resultado. WebView2 oculto usa el binario debug de esta revisión con perfil temporal, sin instrumentación del algoritmo. El segundo flujo simula una escena repetida y otra desconocida. El selector se alimenta directamente en la prueba. El diálogo del sistema con una persona, el foco y el desplazamiento del jugador no se evalúan. [Resultados y límites](../docs/brujula.md).
 
 Para salir del ensayo pulsar Quitar y cerrar el ejecutable experimental. Regenerar con `node tools/prepare.mjs --native` antes de compilar el escritorio habitual. Confirmar que dist/src no contiene tab-map.js, tab-panel.js ni tab-route.js. La generación web omite estos módulos incluso si se le pasa solo `--tab-lab`.
+
+## Control de estabilidad TAB
+
+Con la compilación local de ensayo y los mismos siete archivos de diseño, ejecutar `python tests/e2e/tab_map.py --stability @casos`. Primero exige el resultado esperado de cada caso. Después compara la decisión completa con la original en 17 posiciones del contenido central y 15 niveles de brillo. El interior se prueba también solicitando el regreso al Cementerio. Incluir dos negativos sin TAB. Los cambios se aplican a búferes temporales y se descartan. No se escribe ninguna imagen ni se usa el cliente del juego.
+
+El P95 por rango más próximo mide únicamente `TabRoute.analyze` en Chromium sobre las cinco vistas positivas y sus variaciones. Excluye selector, lectura, decodificación, interfaz y compositor. Para repetir la geometría sin imágenes basta con `node --test tests/compass.test.js tests/tab-map.test.js`.

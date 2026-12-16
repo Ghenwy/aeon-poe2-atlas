@@ -172,3 +172,29 @@ test('Register partial outlines against the entrance, veto a different shape and
   assert.equal(conflicting.state,'unaligned');
   assert.deepEqual(conflicting.routes,[]);
 });
+
+test('Calibrate a uniform brightness shift only with two consistent UI colors',()=>{
+  function sample(delta,second=delta){
+    const frame=drawing(),{width,data}=frame;
+    function put(x,y,rgb){
+      data.set([...rgb,255],4*(y*width+x));
+    }
+    for(let x=550;x<720;x++){
+      put(x,65,[135,85,22]);
+      put(x,67,[98+second-delta,60+second-delta,13+second-delta]);
+    }
+    for(let i=0;i<data.length;i+=4){
+      for(let j=0;j<3;j++)data[i+j]+=delta;
+    }
+    return frame;
+  }
+  for(const delta of [-12,-6,0,6,12]){
+    const frame=sample(delta);
+    const original=frame.data.slice();
+    assert.equal(TabRoute.analyze(frame,'cemetery',['tomb']).routes[0]?.arrow,'→');
+    assert.ok(original.every((value,i)=>value===frame.data[i]));
+  }
+  for(const malformed of [sample(-20),sample(16),sample(12,-5)]){
+    assert.deepEqual(TabRoute.analyze(malformed,'cemetery',['tomb']).routes,[]);
+  }
+});

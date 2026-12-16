@@ -65,3 +65,10 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 | 014 | Confundir una frontera con un objetivo | PASA. Dos salidas de exploración del exterior sin nombre de tumba | Medir ganancia y errores de exploración antes de revelar las puertas |
 | 004, 017 | Alterar el diario o trasladar la flecha de personaje | PASA. Almacenamiento sin cambios por el análisis, contador 0/5 y retirada al cambiar de perfil | Uso de larga duración |
 | 005, 008, 010 | Brújula útil durante una partida y sin perder foco. Activación única de análisis visual | NO EJECUTADA en partida. F9 y captura BLOQUEADAS. Sin lectura de pantalla | Revisar normativa y arquitectura, escala, acceso y costes antes de decidir |
+
+## Primer paso · 16-12-2026
+
+| RF | Riesgo y prueba | Resultado | Pendiente |
+|---|---|---|---|
+| 008 | Empate por orden de visita, puerta cercana, obstáculo al redondear. Barrido en suelo libre y ocho desvíos | PASA Node. 360/360 a 250 px y 11 520/11 520 a radios de 21 a 120 px. Pruebas independientes del cálculo del sector | Primer giro observado por el jugador |
+| 008, 010 | Inestabilidad de proyección o brillo. Repetir imágenes sin escribir archivos | PASA Chromium. 85/85 traslaciones y 105/105 niveles, incluidos 30 negativos. Núcleo de cálculo P95 184 ms, máximo 234 ms en 165 ejecuciones con las cinco vistas de diseño | Variantes independientes, resolución, gamma, tiempos completos en Windows y coste durante el juego |

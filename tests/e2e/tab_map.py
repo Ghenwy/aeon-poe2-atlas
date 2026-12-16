@@ -111,12 +111,34 @@ def revisit(page, folder, exterior):
     print("OK: repeated scene and unknown scene both clear the PNG bearing")
 
 
+def stability(page, files):
+    script = Path(__file__).with_name("tab_invariance.js").read_text(encoding="utf-8-sig")
+    picker = page.evaluate_handle("""() => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        return input;
+    }""").as_element()
+    timings = []
+    moved = levels = 0
+    for i, file in enumerate(files):
+        picker.set_input_files(file)
+        probe = picker.evaluate(script, i)
+        moved += probe["shifts"]
+        levels += probe["levels"]
+        if i < 5:
+            timings.extend(probe["times"])
+    assert moved == 85 and levels == 15 * len(files)
+    timings.sort()
+    print(f"Stable shifts {moved}, brightness {levels}. TAB core only, "
+          f"n={len(timings)}, P95={timings[-(len(timings)//20+1)]} ms, max={max(timings)} ms")
+
+
 if __name__ == "__main__":
     if len(sys.argv) not in (7, 9):
         raise SystemExit("Required: executable (or --dist), start, partial, door, exterior, interior")
     files = [Path(f).resolve(strict=True) for f in sys.argv[2:]]
     with sync_playwright() as runtime:
-        if sys.argv[1] == "--dist":
+        if sys.argv[1] in ("--dist", "--stability"):
             browser = runtime.chromium.launch()
             page = browser.new_page(viewport={"width": 340, "height": 580})
             page.goto((Path(__file__).resolve().parents[2] / "dist/index.html").as_uri())
@@ -135,6 +157,8 @@ if __name__ == "__main__":
             counts = page.evaluate("window.alignment")
             print("Common field / aligned / strongest displaced control", counts)
             assert len(counts) == 3 and all(matched > control for _, matched, control in counts)
+            if sys.argv[1] == "--stability":
+                stability(page, files)
             browser.close()
         else:
             exe = Path(sys.argv[1]).resolve(strict=True)

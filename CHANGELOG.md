@@ -2,6 +2,8 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- Brújula TAB con orientación corregida en campo abierto y al acercarse a una puerta. La rejilla se desplaza con la cruz. Se toleran pequeños desfases uniformes de brillo cuando dos colores de la interfaz los confirman.
+
 - [Brújula experimental en Windows](docs/brujula.md) para imágenes TAB elegidas de una en una en Cementerio y Tumba. Reconoce referencias, compara contornos y distingue exploración, primer tramo estimado, llegada e incertidumbre. Se limpia al cambiar de visita. Solo en la compilación local de ensayo, sin captura de pantalla ni F9.
 
 - Brújula de primer tramo en el panel de juego. Selector visual de referencias, confirmación de paso y antigüedad. Permite llevar un rumbo compatible del Atlas a la guía de la visita activa.

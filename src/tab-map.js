@@ -115,9 +115,40 @@ const TabMap=(()=>{
     return {anchors,doors:found};
   }
 
-  function read({data,width:w,height:h}){
+  // Match two distinct tones from the same UI palette. A scene highlight,
+  // a different gamma curve or a weak match must not change the thresholds.
+  function brightness(data,w){
+    const high=new Uint16Array(25),low=new Uint16Array(25);
+    for(let y=0;y<120;y++){
+      for(let p=4*((y+1)*w-360);p<4*(y+1)*w;p+=4){
+        const r=data[p],g=data[p+1],b=data[p+2];
+        if(r-g===50&&g-b===63&&Math.abs(r-135)<=12)high[r-135+12]++;
+        if(r-g===38&&g-b===47&&Math.abs(r-98)<=12)low[r-98+12]++;
+      }
+    }
+    let shift;
+    for(let i=0;i<high.length;i++){
+      if(high[i]<150||low[i]<60)continue;
+      if(shift!==undefined)return 0;
+      shift=i-12;
+    }
+    return shift||0;
+  }
+  function inspect({data,width:w,height:h},visit){
     if(!Number.isInteger(w)||!Number.isInteger(h)||w<480||h<320||w*h>9000000||
-       data?.length!==4*w*h)return {state:'invalid'};
+       data?.length!==4*w*h)return visit({state:'invalid'});
+    const shift=brightness(data,w);
+    const pixels=shift?new Uint8ClampedArray(data):data;
+    try{
+      if(shift)for(let i=0;i<pixels.length;i+=4){
+        pixels[i]-=shift;pixels[i+1]-=shift;pixels[i+2]-=shift;
+      }
+      return visit(recognize(pixels,w,h),{data:pixels,width:w,height:h});
+    }finally{
+      if(shift)pixels.fill(0);
+    }
+  }
+  function recognize(data,w,h){
     const zone=title(data,w,h);
     if(!zone)return {state:'unsupported'};
     const player=locate(data,w,h);
@@ -134,6 +165,6 @@ const TabMap=(()=>{
     }
     return {state:'located',zone,player,entry,doors};
   }
-  return {read};
+  return {inspect,read:frame=>inspect(frame,obs=>obs)};
 })();
 if(typeof module!=='undefined')module.exports=TabMap;

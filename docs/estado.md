@@ -6,7 +6,7 @@ En Windows con PoE 2, el jugador confirmó que AEON identificó la zona inicial 
 
 [Demo del acto I](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Laboratorio](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants) · [Requisitos](PRD.md) · [Historial](../bitacora.md) · [Versiones](../CHANGELOG.md)
 
-**Prioridad actual.** [Brújula con mapa parcial](brujula.md), primer giro útil sin pedirle al jugador que resuelva la orientación. Ensayo aislado en Windows con cinco PNG de diseño, tres comparaciones sucesivas del exterior y dos controles negativos adicionales. Se han probado la estimación y la abstención. La captura puntual sigue aplazada. Cero recorridos reservados para medir el acierto.
+**Prioridad actual.** [Brújula con mapa parcial](brujula.md), primer giro útil sin pedirle al jugador que resuelva la orientación. Ensayo aislado en Windows con cinco PNG de diseño, tres comparaciones sucesivas del exterior y dos controles negativos adicionales. La estimación y la abstención se conservan al desplazar las cinco vistas de diseño y variar su brillo. La captura puntual sigue aplazada. Cero recorridos reservados para medir el acierto.
 
 ## Qué problema intentamos resolver
 

@@ -3,18 +3,24 @@
 const TabRoute=(()=>{
   const {bearing}=typeof module==='undefined'?Pathfinder:require('./engine');
   const directions=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
-  const cell=({step,cols},{x,y})=>Math.floor(y/step)*cols+Math.floor(x/step);
+  function cell({step,cols,rows,x0=0,y0=0},{x,y}){
+    const u=Math.floor((x-x0)/step),v=Math.floor((y-y0)/step);
+    return u>=0&&u<cols&&v>=0&&v<rows?v*cols+u:-1;
+  }
   const point=({cols},index)=>({x:index%cols,y:Math.floor(index/cols)});
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   // 0 possible floor, 1 obstacle, 2 edge of revealed area, 3 unsupported.
-  function terrain({data,width,height},step=5){
-    const cols=Math.floor(width/step),rows=Math.floor(height/step),n=cols*rows;
+  function terrain({data,width,height},step=5,anchor){
+    // Put the observed cross in the same part of a cell even when the map pans.
+    const phase=v=>((v-Math.floor(step/2))%step+step)%step;
+    const x0=anchor?phase(anchor.x):0,y0=anchor?phase(anchor.y):0;
+    const cols=Math.floor((width-x0)/step),rows=Math.floor((height-y0)/step),n=cols*rows;
     const raw=new Uint8Array(n),cells=new Uint8Array(n);
     const left=Math.round(cols*.17),right=Math.floor(cols*.83);
     for(let y=1;y<rows-1;y++)for(let x=left;x<right;x++){
       let wall=0,edge=0;
       for(let v=0;v<step;v++){
-        let p=((y*step+v)*width+x*step)*4;
+        let p=((y0+y*step+v)*width+x0+x*step)*4;
         for(let u=0;u<step;u++,p+=4){
           const r=data[p],g=data[p+1],b=data[p+2];
           if(Math.abs(r-111)<=6&&Math.abs(g-112)<=6&&Math.abs(b-153)<=7)wall++;
@@ -36,7 +42,7 @@ const TabRoute=(()=>{
       }
     }
     for(let i=0;i<n;i++)if(!support[i])cells[i]=3;
-    return {cells,cols,rows,step};
+    return {cells,cols,rows,step,x0,y0};
   }
 
   // Never squeeze between two diagonal corners.
@@ -82,27 +88,69 @@ const TabRoute=(()=>{
     return bearing({x:0,y:0},best);
   }
 
-  function route(grid,start,door){
+  // Line of sight alone is insufficient. The displayed, quantized heading
+  // must also fit in the corridor for its first stretch.
+  function visibleSegment(grid,start,end){
+    const from=point(grid,start),to=point(grid,end);
+    const dx=Math.sign(to.x-from.x),dy=Math.sign(to.y-from.y);
+    const nx=Math.abs(to.x-from.x),ny=Math.abs(to.y-from.y);
+    let i=start,u=0,v=0;
+    while(u<nx||v<ny){
+      const cross=(1+u*2)*ny-(1+v*2)*nx;
+      const x=cross<=0?dx:0,y=cross>=0?dy:0;
+      i=next(grid,i,x,y);
+      if(i<0||grid.cells[i])return false;
+      if(x)u++;
+      if(y)v++;
+    }
+    return true;
+  }
+  function route(grid,start,door,player){
     const end=cell(grid,door);
+    if(grid.cells[end]!==0)return null;
+    const direct=visibleSegment(grid,start,end);
+    if(direct&&distance(player,door)<=20)return {state:'here',target:door.id,arrow:null};
+    if(direct){
+      const arrow=bearing(player,door);
+      const [x,y]=directions.find(([x,y])=>bearing({x:0,y:0},{x,y})===arrow);
+      // Never require extra floor behind a close door. A straight walk and the
+      // rounded first leg must both reach it without passing through a wall.
+      const along=((door.x-player.x)*x+(door.y-player.y)*y)/(x*x+y*y);
+      const steps=Math.min(Math.ceil(25/grid.step),Math.floor(along/grid.step));
+      let i=start;
+      for(let k=0;k<steps;k++){
+        i=next(grid,i,x,y);
+        if(i<0||grid.cells[i])break;
+      }
+      if(i>=0&&!grid.cells[i]&&visibleSegment(grid,i,end)){
+        return {state:'route',target:door.id,arrow};
+      }
+    }
     const dist=costs(grid,end,start);
     if(!Number.isFinite(dist[start]))return null;
-    if(distance(point(grid,start),point(grid,end))*grid.step<=20&&dist[start]*grid.step<=300){
-      return {state:'here',target:door.id,arrow:null};
-    }
-    const options=[];
-    for(const [x,y] of directions){
-      let i=start,cost=0;
-      for(let k=1;k<=Math.ceil(25/grid.step);k++){
-        const j=next(grid,i,x,y);
-        if(j<0||grid.cells[j])break;
-        cost+=x&&y?14:10;
-        i=j;
-        if(i===end||k*grid.step>=25){
-          if(dist[i]<dist[start]&&dist[i]+cost<=dist[start]+15)options.push({x,y,score:dist[i]+cost});
+    function candidates(length){
+      const options=[];
+      for(const [x,y] of directions){
+        let i=start,cost=0;
+        for(let k=1;k<=Math.ceil(length/grid.step);k++){
+          const j=next(grid,i,x,y);
+          if(j<0||grid.cells[j])break;
+          cost+=x&&y?14:10;
+          i=j;
+          if(i!==end&&k*grid.step<length)continue;
+          if(dist[i]<dist[start]&&dist[i]+cost<=dist[start]+15){
+            options.push({x,y,score:dist[i]+cost});
+          }
           break;
         }
       }
+      return options;
     }
+    const full=candidates(25);
+    // A close turn is still usable if there is just one way out. Never break
+    // ties between opposing routes by reducing the look-ahead distance.
+    const options=full.length?full:candidates(12);
+    if(!full.length&&options.length!==1)return null;
     const arrow=choose(options);
     if(!arrow)return null;
     return {state:'route',target:door.id,arrow,cost:dist[start]};
@@ -110,6 +158,7 @@ const TabRoute=(()=>{
 
   // Only for a not-yet-revealed destination. A blue boundary is not a door.
   function explore(grid,start,entry){
+    if(!entry||cell(grid,entry)<0)return null;
     const origin=point(grid,start),back=point(grid,cell(grid,entry));
     const dx=origin.x-back.x,dy=origin.y-back.y;
     // Sample a fan so a single gap between unrelated pixels cannot win.
@@ -156,7 +205,7 @@ const TabRoute=(()=>{
     const valid=[...new Set(targets.filter(id=>wanted.includes(id)))];
     if(!valid.length)return [];
     const visible=valid.map(id=>obs.doors.find(d=>d.id===id)).filter(Boolean);
-    if(visible.length)return visible.map(d=>route(grid,start,d)).filter(Boolean);
+    if(visible.length)return visible.map(d=>route(grid,start,d,obs.player)).filter(Boolean);
     if(obs.zone!=='cemetery')return [];
     return [explore(grid,start,obs.entry)].filter(Boolean);
   }
@@ -175,14 +224,14 @@ const TabRoute=(()=>{
   }
   // Match only the previous observation within this visit. A translation
   // follows the entry, never the player. Keep no pixels or inferred targets.
-  function register({cells,step,cols,rows},{zone,entry},previous){
+  function register({cells,step,cols,rows,x0=0,y0=0},{zone,entry},previous){
     let walls=0;
     for(const v of cells)if(v===1)walls++;
     const stride=Math.ceil(walls/4096),points=[];
     let index=0;
     for(let i=0;i<cells.length;i++){
       if(cells[i]!==1||index++%stride)continue;
-      const x=step*(i%cols)-entry.x,y=step*Math.floor(i/cols)-entry.y;
+      const x=x0+step*(i%cols)-entry.x,y=y0+step*Math.floor(i/cols)-entry.y;
       // Do not reward matching the entry symbol against itself.
       if(x*x+y*y>85*85)points.push(x,y);
     }
@@ -193,8 +242,8 @@ const TabRoute=(()=>{
     const hits=shifts.map(()=>0);
     let count=0;
     for(let i=0;i<previous.points.length;i+=2){
-      const x=Math.round((entry.x+previous.points[i])/step);
-      const y=Math.round((entry.y+previous.points[i+1])/step);
+      const x=Math.round((entry.x+previous.points[i]-x0)/step);
+      const y=Math.round((entry.y+previous.points[i+1]-y0)/step);
       // The true translation and four deliberately wrong ones need the same field of view.
       if(x<cols*.17+offset+2||x>cols*.83-offset-2||y<offset+2||y>=rows-offset-2)continue;
       count++;
@@ -213,14 +262,16 @@ const TabRoute=(()=>{
   }
   function analyze(frame,zone,targets,previous){
     const reader=typeof module==='undefined'?TabMap:require('./tab-map');
-    const obs=reader.read(frame);
+    return reader.inspect(frame,(obs,view)=>project(view,obs,zone,targets,previous));
+  }
+  function project(frame,obs,zone,targets,previous){
     if(obs.zone&&obs.zone!==zone)return {state:'mismatch',routes:[]};
     if(obs.state!=='located')return {state:obs.state,routes:[]};
     const visible=[...new Set(targets.filter(id=>obs.doors.some(d=>d.id===id)))];
-    const base=terrain(frame,3);
+    const base=terrain(frame,3,obs.player);
     const registration=register(base,obs,previous);
     if(registration.state==='conflict')return {state:'unaligned',routes:[],registration};
-    const plans=targets.length?[3,4,5,6].map(step=>plan(step===3?base:terrain(frame,step),obs,targets)):[];
+    const plans=targets.length?[3,4,5,6].map(step=>plan(step===3?base:terrain(frame,step,obs.player),obs,targets)):[];
     const routes=consensus(plans,visible);
     return {state:routes[0]?.state||'located',routes,entry:obs.entry.id,registration};
   }

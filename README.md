@@ -33,7 +33,7 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 
 ## Atlas I–VI en la compilación local
 
-**Brújula con mapa parcial · Ensayo local de Windows.** La [compilación experimental](docs/brujula.md) permite elegir **Analizar PNG** en el Cementerio y la Tumba de la consorte. Usa una imagen ya guardada con TAB en español. Estima el siguiente tramo o marca el acceso sin flecha si hay dudas. No captura la pantalla. La indicación corresponde a la imagen. Precisión en otras instancias sin medir.
+**Brújula con mapa parcial · Ensayo local de Windows.** La [compilación experimental](docs/brujula.md) permite elegir **Analizar PNG** en el Cementerio y la Tumba de la consorte. Usa una imagen ya guardada con TAB en español. Estima el primer giro en ocho direcciones, distingue la llegada y conserva el acceso sin flecha si hay dudas. No captura la pantalla. La indicación corresponde a la imagen. Precisión en otras instancias sin medir.
 
 En la compilación habitual, el **Mausoleo del pretor** muestra una brújula cuando toca buscar a Draven. En la rueda, toca el sector donde queda la entrada de la zona. Si el primer paso propuesto está libre, pulsa **Abierto**. La flecha indica un tramo de prueba relativo a la pantalla. **Reiniciar** lo retira. No necesitas abrir el Atlas. En el Cementerio exterior aún no hay un rumbo fiable hacia cada tumba.
 
