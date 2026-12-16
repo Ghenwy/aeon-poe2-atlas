@@ -2,6 +2,8 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- [Brújula experimental en Windows](docs/brujula.md) para imágenes TAB elegidas de una en una en Cementerio y Tumba. Reconoce referencias, compara contornos y distingue exploración, primer tramo estimado, llegada e incertidumbre. Se limpia al cambiar de visita. Solo en la compilación local de ensayo, sin captura de pantalla ni F9.
+
 - Brújula de primer tramo en el panel de juego. Selector visual de referencias, confirmación de paso y antigüedad. Permite llevar un rumbo compatible del Atlas a la guía de la visita activa.
 - Activada por defecto la fijación de escritorio con preferencia reversible. Conexión a Steam en un clic, reconexión al inicio y última escena del registro activo. El modo de una sesión conserva el comportamiento anterior.
 - El Atlas crece a 30 fichas. Identificación de sus nombres ES/EN, consulta de conexiones por acto y descarte del rumbo hacia el pueblo al investigar el laúd.

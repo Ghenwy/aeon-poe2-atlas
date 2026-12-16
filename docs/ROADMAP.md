@@ -1,19 +1,28 @@
 # Hoja de ruta viva a 1.0 · EN DESARROLLO
 
-15-12-2026 · La entrega es una aplicación de escritorio para jugar toda la campaña de PoE 2. Windows 11 es prioritario. macOS exige validación nativa propia. La interfaz web compartida sirve de demostrador y de banco de pruebas. Alpha.3 identifica la iteración, ningún hito está aceptado. Ver [PRD](PRD.md), [matriz de riesgos](../tests/MATRIZ.md) y [relevo](../HANDOFF.md).
+16-12-2026 · La entrega es una aplicación de escritorio para jugar toda la campaña de PoE 2. Windows 11 es prioritario. macOS exige validación nativa propia. La interfaz web compartida sirve de demostrador y de banco de pruebas. Alpha.3 identifica la iteración, ningún hito está aceptado. Ver [PRD](PRD.md), [matriz de riesgos](../tests/MATRIZ.md) y [relevo](../HANDOFF.md).
 
 | Hito | Situación | Depende de | Evidencia exigida para aceptar |
 |---|---|---|---|
-| 0.1 Investigación | Parcial. 331 archivos verificados y observaciones de diseño | Parche e instancias reservadas | Revisar fuentes y licencias, contrastar hipótesis y documentar decisión de viabilidad con datos |
+| 0.1 Investigación | Parcial. 331 archivos, 80 grupos, tres series estudiadas en detalle y muestras de diseño | Parche e instancias reservadas | Revisar fuentes y licencias, contrastar hipótesis y documentar decisión de viabilidad con datos |
 | 0.2 Aplicación | Parcial. Ventana, F8 local y perfiles en este PC. Fijación y cambio al Cementerio observados en partida | 0.1, cliente, foco | Registro ES/EN, portal, vuelta, recuperación, DPI, F8 global sin interferencia y persistencia de personajes en Windows |
 | 0.3 Explorador | Parcial. Grafo editorial del acto I | 0.2 y catálogo contrastado | Cinco zonas recorridas, categorías y permanentes verificados, cero omisiones críticas o confirmaciones falsas |
 | 0.4 Cartografía | Parcial. Atlas manual, brújula en la guía y esquema exterior del Cementerio | 0.3 e instancias de diseño | Variantes SVG propias, elección y orientación manual, descarte y abstención comprobados |
 | 0.5 MVP | Parcial. Rutas simuladas | 0.3–0.4 | Multidestino útil sin capturas, costes y requisitos contrastados con recorridos y observación humana |
-| 0.6 Visión | Bloqueada por revisión técnica y normativa | 0.5 y nueva decisión expresa | Solo si procede, análisis puntual consentido con geometría independiente, descarte, privacidad y P95. Mantener alternativa manual |
-| 0.7 Memoria | Parcial. Consulta reversible y acuerdo de referencias en Vastiri | 0.4–0.5, evidencia manual disponible | Contradicciones, reinicio, pistas reversibles, primer tramo compartido y conservación de recompensas con pruebas de campo |
+| 0.6 Visión | Captura bloqueada por revisión técnica y normativa. Ensayo aislado con PNG voluntario | 0.5 y nueva decisión expresa | Solo si procede, análisis puntual consentido con geometría independiente, descarte, privacidad y P95. Mantener alternativa manual |
+| 0.7 Memoria | Parcial. Referencias en Vastiri y comparación de dos contornos en laboratorio | 0.4–0.5, evidencia manual disponible | Contradicciones, reinicio, pistas reversibles, primer tramo compartido y conservación de recompensas con pruebas de campo |
 | 0.8 Evaluación | Pendiente | 0.5 y 0.7, instrumentación y muestra reservada | Reproducir regresiones, medir precisión, cobertura, utilidad y rendimiento según PRD. Separar versión manual y experimento si lo hay |
 | 0.9 Cobertura | Pendiente salvo piloto | Inventario por versión, RF-002/020 y 0.8 | Todos los actos, enlaces entre ellos, ES/EN, actualizaciones reversibles, parches, accesibilidad y regresiones por acto |
 | 1.0 Distribución | Pendiente | Hitos anteriores, decisión documentada sobre 0.6 y autorización de entrega | Instalación, actualización y recuperación probadas, créditos, soporte, privacidad, licencias y pruebas nativas en sistemas anunciados |
+
+## Prioridad de producto · Orientarse en el primer cruce
+
+La [brújula](brujula.md) precede ahora a la ampliación de contenido. Mantener el contrato de los diez hitos. Ninguna prueba con una imagen ya elegida habilita captura, acredita utilidad en partida ni cierra el MVP manual.
+
+1. RF-001, 007, 008 y 018. Conservar la escena consentida y comprobar posición, entrada, contorno parcial y primer tramo sin pedir una dirección al jugador. El ensayo del Cementerio tiene tres alineaciones de una misma visita y ningún recorrido independiente. Verificar otra instancia y escala. Ante una escena desconocida o un paso incompatible retirar el rumbo.
+2. RF-009, 011–014. Comparar la rueda del Mausoleo y un recorrido lateral **antes** de descubrir la sala. Preparar esquemas propios, contraste de orientación, caso ambiguo y recuperación ante contradicción. Comprobar qué primer giro comparten las variantes. Evaluar por separado anticipación y camino a un marcador ya visible.
+3. RF-005, 015–017. Repetir con tres propuestas, comprobar prioridades y advertencia de salida. Probar vista pasiva, recuperación de controles y foco en Windows. Al jugador le corresponde decidir si resulta útil mientras juega. Mantener F9 aplazado y la vía manual operativa.
+4. Si el primer tramo supera el contraste, extender por familias de referencias, con procedencia y parche. Medir cobertura y errores por acto. Aceptar la campaña completa solo al cumplir el inventario y los criterios de 0.9.
 
 ## Extensión a toda la campaña
 

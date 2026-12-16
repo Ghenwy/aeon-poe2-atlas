@@ -1,0 +1,105 @@
+'use strict';
+// A separate, opt-in desktop build. The input only accepts a manually chosen local file.
+function createTabCompass(){
+  const panel=$('tabCompass'),arrow=$('tabArrow'),result=$('tabResult');
+  let ticket=0,timer,previous;
+  function clear(keepOutline=false){
+    if(!keepOutline)previous=null;
+    ticket++;
+    clearInterval(timer);
+    panel.dataset.state='idle';
+    arrow.hidden=true;
+    arrow.textContent='';
+    arrow.removeAttribute('aria-label');
+    $('tabAge').textContent='';
+    $('tabClear').hidden=true;
+    $('tabExtras').replaceChildren();
+    $('tabTarget').textContent='Brújula de prueba';
+    $('tabMessage').textContent='Elige un PNG con TAB abierto en español.';
+  }
+  function show({state,routes=[],entry,registration}){
+    if(state!=='unaligned')previous=registration?.outline;
+    const first=routes[0];
+    const label=route=>route.target?atlas[route.target].es:'Explorar el borde visible';
+    panel.dataset.state=state;
+    $('tabClear').hidden=false;
+    const descriptions={
+      unaligned:'Las vistas no encajan. Pulsa Quitar si cambió el mapa o la escala.',
+      mismatch:'El mapa pertenece a otra zona.',
+      invalid:'Elige un PNG válido de hasta 9 megapíxeles y 20 MB.',
+      unsupported:'No reconozco el título o la escala del mapa.',
+      unclear:'Falta la cruz, la entrada o el transportador.',
+      conflict:'Los marcadores se contradicen.',
+      located:entry?'Entrada · '+atlas[entry].es:'',
+      explore:'Queda mapa por descubrir',
+      route:'Primer tramo estimado',
+      marker:'Acceso visible · tramo incierto',
+      here:'Aquí · junto al acceso'
+    };
+    $('tabTarget').textContent=first?label(first):entry?'Posición en la imagen':'Sin rumbo';
+    $('tabMessage').textContent=descriptions[state]+(registration?.state==='aligned'?' · Contornos compatibles':'');
+    if(first?.arrow){
+      arrow.textContent=first.arrow;
+      const side=Object.keys(Navigation.compass).find(k=>Navigation.compass[k]===first.arrow);
+      arrow.setAttribute('aria-label','Dirección de prueba '+side);
+      arrow.hidden=false;
+    }
+    for(const route of routes.slice(1)){
+      const row=element('div');
+      row.append(element('b',route.arrow||'◇'),element('span',label(route)),element('small',descriptions[route.state]));
+      $('tabExtras').append(row);
+    }
+    if(entry){
+      const start=Date.now();
+      const age=()=>$('tabAge').textContent='Análisis de hace '+Math.floor((Date.now()-start)/1000)+' s';
+      age();timer=setInterval(age,1000);
+    }
+    result.scrollIntoView({block:'nearest'});
+  }
+  async function analyze(file,zone,targets,id){
+    let bitmap,canvas,pixels;
+    try{
+      const head=new DataView(await file.slice(0,24).arrayBuffer());
+      if(id!==ticket)return;
+      if(file.size>20*1024*1024||head.byteLength!==24||head.getUint32(0)!==0x89504e47||
+         head.getUint32(4)!==0x0d0a1a0a||head.getUint32(8)!==13||head.getUint32(12)!==0x49484452)throw Error();
+      const width=head.getUint32(16),height=head.getUint32(20);
+      if(width<480||height<320||width*height>9000000||width>5120||height>2880)throw Error();
+      bitmap=await createImageBitmap(file,{colorSpaceConversion:'none'});
+      if(id!==ticket)return;
+      if(bitmap.width!==width||bitmap.height!==height)throw Error();
+      canvas=new OffscreenCanvas(width,height);
+      const context=canvas.getContext('2d',{willReadFrequently:true});
+      context.drawImage(bitmap,0,0);
+      pixels=context.getImageData(0,0,width,height);
+      show(TabRoute.analyze(pixels,zone,targets,previous));
+    }catch{
+      if(id===ticket)show({state:'invalid'});
+    }finally{
+      pixels?.data.fill(0);
+      if(canvas)canvas.width=0;
+      bitmap?.close();
+    }
+  }
+  $('tabClear').onclick=()=>clear();
+  return {visit(zone,rows){
+    clear();
+    panel.hidden=zone!=='cemetery'&&zone!=='tomb';
+    // A selector opened in a previous visit must never supply the next visit.
+    const old=$('tabFile'),picker=old.cloneNode(false);
+    old.replaceWith(picker);
+    if(panel.hidden)return;
+    const targets=rows.map(r=>r.route[1]).filter(Boolean);
+    $('tabOpen').onclick=()=>{clear(true);picker.click();};
+    picker.oncancel=()=>{if(picker.isConnected)clear();};
+    picker.onchange=()=>{
+      const file=picker.files[0];
+      picker.value='';
+      if(!file||!picker.isConnected)return;
+      clear(true);
+      panel.dataset.state='reading';
+      $('tabMessage').textContent='Analizando el mapa…';
+      analyze(file,zone,targets,ticket);
+    };
+  }};
+}

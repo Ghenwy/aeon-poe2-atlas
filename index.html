@@ -38,6 +38,22 @@
     <section>
       <div class="row"><span class="kicker" id="zoneInfo"></span><span id="source"></span></div>
       <h2 id="title"></h2>
+      <div id="tabCompass" hidden>
+        <div class="row"><small class="kicker">Mapa TAB · PNG local</small><small id="tabAge"></small></div>
+        <div id="tabResult" role="status">
+          <div class="tabLead">
+            <strong id="tabArrow" role="img" hidden></strong>
+            <div><b id="tabTarget"></b><small id="tabMessage"></small></div>
+          </div>
+          <div id="tabExtras"></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="gold" id="tabOpen">Analizar PNG</button>
+          <button type="button" id="tabClear" hidden>Quitar</button>
+          <input type="file" id="tabFile" accept="image/png" hidden>
+          <small>Solo la imagen elegida</small>
+        </div>
+      </div>
       <div id="gameCompass" hidden>
         <div id="bearingPad" role="group" aria-labelledby="bearingQuestion"></div>
         <strong id="gameArrow" role="img" hidden></strong>

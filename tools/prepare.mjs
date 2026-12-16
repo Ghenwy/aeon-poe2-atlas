@@ -5,12 +5,18 @@ import {deflateSync,crc32} from 'node:zlib';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const native=process.argv.includes('--native');
 const out=native?'dist':'site';
+const tabLab=native&&process.argv.includes('--tab-lab');
+const extra=tabLab?['src/tab-map.js','src/tab-route.js','src/tab-panel.js']:[];
 rmSync(out,{recursive:true,force:true});
 for(const name of ['','/src','/assets']) mkdirSync(out+name,{recursive:true});
 for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/field.js','src/field-panel.js','src/guide.js','src/guide.css','src/app.js','src/patterns.js','src/ford.js','src/engine.js','src/fixture.js','assets/atlas.jpg',
-  'src/navigation.js','src/catalog.js','src/atlas-panel.js']) {
+  'src/navigation.js','src/catalog.js','src/atlas-panel.js',...extra]) {
   let data=readFileSync(name);
   if (native && name.endsWith('.html')) data=data.toString().replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/i,'');
+  if(tabLab&&name==='index.html'){
+    const scripts=['src/engine.js',...extra].map(src=>'<script src="'+src+'"></script>').join('');
+    data=data.replace('<script src="src/guide.js">',scripts+'<script src="src/guide.js">');
+  }
   writeFileSync(out+'/'+name,data);
 }
 if(native){

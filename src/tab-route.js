@@ -1,0 +1,229 @@
+'use strict';
+// A heading is the start of a path on the revealed TAB drawing, not a world bearing.
+const TabRoute=(()=>{
+  const {bearing}=typeof module==='undefined'?Pathfinder:require('./engine');
+  const directions=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+  const cell=({step,cols},{x,y})=>Math.floor(y/step)*cols+Math.floor(x/step);
+  const point=({cols},index)=>({x:index%cols,y:Math.floor(index/cols)});
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  // 0 possible floor, 1 obstacle, 2 edge of revealed area, 3 unsupported.
+  function terrain({data,width,height},step=5){
+    const cols=Math.floor(width/step),rows=Math.floor(height/step),n=cols*rows;
+    const raw=new Uint8Array(n),cells=new Uint8Array(n);
+    const left=Math.round(cols*.17),right=Math.floor(cols*.83);
+    for(let y=1;y<rows-1;y++)for(let x=left;x<right;x++){
+      let wall=0,edge=0;
+      for(let v=0;v<step;v++){
+        let p=((y*step+v)*width+x*step)*4;
+        for(let u=0;u<step;u++,p+=4){
+          const r=data[p],g=data[p+1],b=data[p+2];
+          if(Math.abs(r-111)<=6&&Math.abs(g-112)<=6&&Math.abs(b-153)<=7)wall++;
+          if(r>=10&&r<=58&&g>=96&&g<=142&&b>=142&&b<=181&&b-g>=30&&b-g<=53&&g-r>50)edge++;
+        }
+      }
+      raw[y*cols+x]=wall?1:edge>=2?2:0;
+    }
+    // Reject isolated speckles. Require nearby outlines, even on a full map.
+    const support=new Uint8Array(n);
+    const offsets=directions.map(([x,y])=>x+y*cols);
+    const span=Math.ceil(90/step);
+    for(let i=cols;i<n-cols;i++){
+      if(!raw[i]||!offsets.some(d=>raw[i+d]===raw[i]))continue;
+      cells[i]=raw[i];
+      const {x,y}=point({cols},i);
+      for(let j=Math.max(1,y-span);j<=Math.min(rows-2,y+span);j++){
+        support.fill(1,j*cols+Math.max(left,x-span),j*cols+Math.min(right,x+span+1));
+      }
+    }
+    for(let i=0;i<n;i++)if(!support[i])cells[i]=3;
+    return {cells,cols,rows,step};
+  }
+
+  // Never squeeze between two diagonal corners.
+  function next({cells,cols},i,dx,dy){
+    const j=i+dx+dy*cols;
+    if((i%cols)+dx<0||(i%cols)+dx>=cols||j<0||j>=cells.length)return -1;
+    if(dx&&dy&&(cells[i+dx]||cells[i+dy*cols]))return -1;
+    return j;
+  }
+
+  // Weighted Dijkstra from the visible door. Integer costs use a bucket queue.
+  function costs(grid,end,start){
+    const {cells,cols}=grid;
+    const dist=new Float64Array(cells.length).fill(Infinity);
+    if(cells[end]!==0)return dist;
+    dist[end]=0;
+    const buckets=[[end]];
+    for(let cost=0;cost<buckets.length;cost++){
+      if(!buckets[cost])continue;
+      for(const i of buckets[cost]){
+        if(cost!==dist[i])continue;
+        if(i===start)return dist;
+        for(const [x,y] of directions){
+          const j=next(grid,i,x,y);
+          if(j<0||cells[j])continue;
+          const tight=cells[j-1]||cells[j+1]||cells[j-cols]||cells[j+cols];
+          const candidate=cost+(x&&y?14:10)+(tight?6:0);
+          if(candidate>=dist[j])continue;
+          dist[j]=candidate;
+          (buckets[candidate]??=[]).push(j);
+        }
+      }
+    }
+    return dist;
+  }
+
+  function choose(options){
+    options.sort((a,b)=>a.score-b.score);
+    if(!options.length)return null;
+    const best=options[0];
+    // Two equally useful but divergent corridors are not one recommendation.
+    if(options.some(o=>o.score<=best.score+3&&o.x*best.x+o.y*best.y<=0))return null;
+    return bearing({x:0,y:0},best);
+  }
+
+  function route(grid,start,door){
+    const end=cell(grid,door);
+    const dist=costs(grid,end,start);
+    if(!Number.isFinite(dist[start]))return null;
+    if(distance(point(grid,start),point(grid,end))*grid.step<=20&&dist[start]*grid.step<=300){
+      return {state:'here',target:door.id,arrow:null};
+    }
+    const options=[];
+    for(const [x,y] of directions){
+      let i=start,cost=0;
+      for(let k=1;k<=Math.ceil(25/grid.step);k++){
+        const j=next(grid,i,x,y);
+        if(j<0||grid.cells[j])break;
+        cost+=x&&y?14:10;
+        i=j;
+        if(i===end||k*grid.step>=25){
+          if(dist[i]<dist[start]&&dist[i]+cost<=dist[start]+15)options.push({x,y,score:dist[i]+cost});
+          break;
+        }
+      }
+    }
+    const arrow=choose(options);
+    if(!arrow)return null;
+    return {state:'route',target:door.id,arrow,cost:dist[start]};
+  }
+
+  // Only for a not-yet-revealed destination. A blue boundary is not a door.
+  function explore(grid,start,entry){
+    const origin=point(grid,start),back=point(grid,cell(grid,entry));
+    const dx=origin.x-back.x,dy=origin.y-back.y;
+    // Sample a fan so a single gap between unrelated pixels cannot win.
+    function edgeAt(degrees){
+      const theta=degrees*Math.PI/180,x=Math.cos(theta),y=Math.sin(theta);
+      let i=start;
+      for(let pixels=1;pixels<=220;pixels++){
+        const a=origin.x+Math.round(x*pixels/grid.step),b=origin.y+Math.round(y*pixels/grid.step);
+        const j=b*grid.cols+a;
+        if(i===j)continue;
+        if(a<0||a>=grid.cols||b<0||b>=grid.rows)return null;
+        if(i%grid.cols!==a&&Math.floor(i/grid.cols)!==b&&
+          (grid.cells[b*grid.cols+i%grid.cols]||grid.cells[i-i%grid.cols+a]))return null;
+        i=j;
+        if(!grid.cells[i])continue;
+        return grid.cells[i]===2&&pixels>=25?pixels:null;
+      }
+      return null;
+    }
+    const options=[];
+    for(let d=0;d<360;d+=5){
+      const angle=d*Math.PI/180,x=Math.cos(angle),y=Math.sin(angle);
+      const forward=(dx*x+dy*y)/Math.hypot(dx,dy);
+      if(!(forward>.15))continue;
+      const length=edgeAt(d);
+      if(!length||!edgeAt(d-5)||!edgeAt(d+5))continue;
+      const side=directions[Math.round(d/45)%8];
+      let i=start;
+      for(let n=0;i>=0&&n*grid.step<25;n++){
+        i=next(grid,i,...side);
+        if(i>=0&&grid.cells[i])i=-1;
+      }
+      if(i>=0)options.push({x:side[0],y:side[1],score:length-75*forward});
+    }
+    const arrow=choose(options);
+    return arrow?{state:'explore',target:null,arrow}:null;
+  }
+
+  function plan(grid,obs,targets){
+    if(obs.state!=='located'||!['cemetery','tomb'].includes(obs.zone))return [];
+    const start=cell(grid,obs.player);
+    if(grid.cells[start]!==0)return [];
+    const wanted=obs.zone==='cemetery'?['tomb','mausoleum','tangle']:['cemetery'];
+    const valid=[...new Set(targets.filter(id=>wanted.includes(id)))];
+    if(!valid.length)return [];
+    const visible=valid.map(id=>obs.doors.find(d=>d.id===id)).filter(Boolean);
+    if(visible.length)return visible.map(d=>route(grid,start,d)).filter(Boolean);
+    if(obs.zone!=='cemetery')return [];
+    return [explore(grid,start,obs.entry)].filter(Boolean);
+  }
+  // Resolution changes can close a narrow gap or change the leading step.
+  // Never vote through a dissent or a grid which has no path.
+  function consensus(plans,visible){
+    const choices=[];
+    for(const id of visible.length?visible:[null]){
+      const group=plans.map(rows=>rows.find(r=>r.target===id));
+      const first=group[0];
+      if(first&&group.every(r=>r?.state===first.state&&r.arrow===first.arrow)){
+        choices.push({state:first.state,target:id,arrow:first.arrow});
+      }else if(id)choices.push({state:'marker',target:id,arrow:null});
+    }
+    return choices;
+  }
+  // Match only the previous observation within this visit. A translation
+  // follows the entry, never the player. Keep no pixels or inferred targets.
+  function register({cells,step,cols,rows},{zone,entry},previous){
+    let walls=0;
+    for(const v of cells)if(v===1)walls++;
+    const stride=Math.ceil(walls/4096),points=[];
+    let index=0;
+    for(let i=0;i<cells.length;i++){
+      if(cells[i]!==1||index++%stride)continue;
+      const x=step*(i%cols)-entry.x,y=step*Math.floor(i/cols)-entry.y;
+      // Do not reward matching the entry symbol against itself.
+      if(x*x+y*y>85*85)points.push(x,y);
+    }
+    const outline={zone,points:new Int16Array(points)};
+    if(previous?.zone!==zone)return {state:'single',outline};
+    const offset=Math.round(60/step);
+    const shifts=[0,offset,-offset,cols*offset,-cols*offset];
+    const hits=shifts.map(()=>0);
+    let count=0;
+    for(let i=0;i<previous.points.length;i+=2){
+      const x=Math.round((entry.x+previous.points[i])/step);
+      const y=Math.round((entry.y+previous.points[i+1])/step);
+      // The true translation and four deliberately wrong ones need the same field of view.
+      if(x<cols*.17+offset+2||x>cols*.83-offset-2||y<offset+2||y>=rows-offset-2)continue;
+      count++;
+      for(let j=0;j<shifts.length;j++){
+        const pos=y*cols+x+shifts[j];
+        for(let k=pos-cols;k<=pos+cols;k+=cols){
+          if(cells[k-1]===1||cells[k]===1||cells[k+1]===1){hits[j]++;break;}
+        }
+      }
+    }
+    const [matched,...controls]=hits,alternate=Math.max(...controls);
+    // Provisional rejection thresholds. Never use overlap to raise route confidence.
+    const state=count<80||points.length<160?'insufficient':
+      matched>=.6*count&&matched-alternate>=.25*count?'aligned':'conflict';
+    return {state,outline,count,matched,alternate};
+  }
+  function analyze(frame,zone,targets,previous){
+    const reader=typeof module==='undefined'?TabMap:require('./tab-map');
+    const obs=reader.read(frame);
+    if(obs.zone&&obs.zone!==zone)return {state:'mismatch',routes:[]};
+    if(obs.state!=='located')return {state:obs.state,routes:[]};
+    const visible=[...new Set(targets.filter(id=>obs.doors.some(d=>d.id===id)))];
+    const base=terrain(frame,3);
+    const registration=register(base,obs,previous);
+    if(registration.state==='conflict')return {state:'unaligned',routes:[],registration};
+    const plans=targets.length?[3,4,5,6].map(step=>plan(step===3?base:terrain(frame,step),obs,targets)):[];
+    const routes=consensus(plans,visible);
+    return {state:routes[0]?.state||'located',routes,entry:obs.entry.id,registration};
+  }
+  return {terrain,plan,consensus,register,analyze};
+})();
+if(typeof module!=='undefined')module.exports=TabRoute;

@@ -1,0 +1,139 @@
+'use strict';
+// Local TAB experiment. Only a supplied RGBA buffer, never a screen or game API.
+// The Spanish UI at the pilot scale has small, repeatable high-contrast labels.
+const TabMap=(()=>{
+  // Approximate ink per row over the lowercase band. No OCR, images or fonts.
+  const labels={
+    tangle:[61,44,51,41,39,52],
+    tomb:[71,49,54,50,47,67],
+    mausoleum:[67,48,60,49,45,64],
+    cemetery:[87,56,77,56,48,77],
+    waypoint:[52,35,36,37,36,46]
+  };
+  function difference(rows,reference){
+    return reference.reduce((sum,value,j)=>sum+Math.abs(value-rows[j]),0);
+  }
+  function title(data,w,h){
+    const rows=[];
+    for(let y=0;y<Math.min(120,h);y++){
+      let ink=0;
+      for(let p=4*((y+1)*w-360);p<4*(y+1)*w;p+=4){
+        if(data[p]>110&&data[p]<154&&data[p+1]>67&&data[p+1]<100&&data[p+2]<35)ink++;
+      }
+      rows.push(ink);
+    }
+    const band=rows.findIndex(n=>n>70);
+    if(band<0||band+12>rows.length)return null;
+    const counts=rows.slice(band,band+12);
+    if(difference(counts,[101,110,76,63,67,58,57,60,56,60,94,101])<=50)return 'cemetery';
+    if(difference(counts,[85,85,61,50,50,49,57,52,52,59,79,87])<=36)return 'tomb';
+    return null;
+  }
+
+  // The upper arms of the small amber X can remain visible even when the
+  // lower half is covered by a label. A second plausible X vetoes the result.
+  function locate(data,w,h){
+    let player=null;
+    for(let y=Math.floor(h*.34);y<h*.66;y++)for(let x=Math.floor(w*.40);x<w*.60;x++){
+      const p=4*(y*w+x);
+      if(data[p]<180||data[p]>220||data[p+1]<60||data[p+1]>100||data[p+2]>52)continue;
+      const left=p-8*w-8,right=p-8*w+12;
+      if(data[left]<230||data[right]<230||data[left+1]<170||data[right+1]<170||
+        data[left+2]>65||data[right+2]>95)continue;
+      let core=0;
+      for(let u=p-4*w-8;u<=p-4*w+8;u+=4){
+        if(data[u]>188&&data[u+1]>=65&&data[u+1]<145&&data[u+2]<55)core++;
+      }
+      if(core!==5)continue;
+      if(player&&Math.hypot(player.x-x,player.y-y)>3)return null;
+      player={x,y};
+    }
+    return player;
+  }
+
+  function markers(data,w,h){
+    const ink=new Uint8Array(w*h),doors=[],waypoints=[];
+    // Exclude the side panels and lower HUD from marker recognition.
+    const left=Math.round(w*.17),right=Math.round(w*.83),bottom=Math.floor(h*.91);
+    const orange=p=>data[p]>197&&data[p]<=226&&data[p+1]>75&&data[p+1]<=128&&data[p+2]>=30&&data[p+2]<=49;
+    function profile(x,y,radius){
+      const rows=[];
+      for(let d=0;d<6;d++){
+        let total=0;
+        for(let i=(y+d)*w+x-radius;i<=(y+d)*w+x+radius;i++)total+=ink[i];
+        rows.push(total);
+      }
+      return rows;
+    }
+    for(let y=15;y<bottom;y++){
+      let streak=0,sum=0;
+      for(let x=left;x<right;x++){
+        const i=y*w+x,p=4*i;
+        const r=data[p],g=data[p+1],b=data[p+2];
+        if(r>130&&g>130&&b>130&&Math.max(r,g,b)-Math.min(r,g,b)<7)ink[i]=1;
+        sum+=ink[i]-ink[i-77];
+        // Locate the text first, then require a separate blue symbol beneath it.
+        if(doors.length>40||waypoints.length>40)return {anchors:[],doors:[]};
+        if(sum===52&&ink[i]&&ink[i-76]){
+          const cx=x-39;
+          let blue=0;
+          for(let d=8;d<35;d++)for(let u=-10;u<=10;u++){
+            const q=4*((y+d)*w+cx+u);
+            if(data[q]>126&&data[q+2]>220&&data[q+2]-data[q+1]>=15&&data[q+2]-data[q]>28)blue++;
+          }
+          if(blue>=38)waypoints.push({x:cx,y});
+        }
+        streak=orange(p)?streak+1:0;
+        if(streak!==8)continue;
+        // A door is a solid orange component, distinct from a point or a portal.
+        const cx=x-3;
+        if(doors.some(d=>Math.abs(d.x-cx)<12&&Math.abs(d.y-y)<15))continue;
+        let area=0,sx=0,sy=0;
+        for(let dy=-9;dy<=13;dy++)for(let dx=-9;dx<=9;dx++){
+          if(!orange(4*(i-3+dy*w+dx)))continue;
+          area++;sx+=dx;sy+=dy;
+        }
+        if(area>=112&&area<=178)doors.push({x:cx+Math.round(sx/area),y:y+Math.round(sy/area)});
+      }
+    }
+    const anchors=waypoints.filter(pt=>difference(profile(pt.x,pt.y,39),labels.waypoint)<=3);
+    const found=[];
+    for(const door of doors){
+      const scores=['tangle','tomb','mausoleum','cemetery'].map(id=>{
+        let score=Infinity;
+        for(let d=11;d<=16;d++){
+          const counts=profile(door.x,door.y-d,id==='cemetery'?72:59);
+          score=Math.min(score,difference(counts,labels[id]));
+        }
+        return {id,score};
+      }).sort((a,b)=>a.score-b.score);
+      const best=scores[0];
+      if(best.score<=(best.id==='cemetery'?18:6)&&scores[1].score-best.score>=5){
+        found.push({...door,id:best.id});
+      }
+    }
+    return {anchors,doors:found};
+  }
+
+  function read({data,width:w,height:h}){
+    if(!Number.isInteger(w)||!Number.isInteger(h)||w<480||h<320||w*h>9000000||
+       data?.length!==4*w*h)return {state:'invalid'};
+    const zone=title(data,w,h);
+    if(!zone)return {state:'unsupported'};
+    const player=locate(data,w,h);
+    if(!player)return {state:'unclear',zone};
+    const {anchors,doors}=markers(data,w,h);
+    const entryId=zone==='cemetery'?'tangle':'cemetery';
+    const entry=doors.find(d=>d.id===entryId);
+    if(new Set(doors.map(d=>d.id)).size!==doors.length||
+      doors.some(d=>!(zone==='cemetery'?['tangle','tomb','mausoleum']:['cemetery']).includes(d.id))){
+      return {state:'conflict',zone};
+    }
+    if(!entry||anchors.length!==1||Math.hypot(entry.x-anchors[0].x,entry.y-anchors[0].y)>115){
+      return {state:'unclear',zone};
+    }
+    return {state:'located',zone,player,entry,doors};
+  }
+  return {read};
+})();
+if(typeof module!=='undefined')module.exports=TabMap;

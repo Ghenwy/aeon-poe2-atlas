@@ -1,0 +1,57 @@
+# AEON POE2 PathFinder · La brújula y el mapa parcial
+
+**En desarrollo · 16-12-2026.** [PRD y veinte requisitos](PRD.md) · [Plan a 1.0](ROADMAP.md) · [Investigación de fuentes](fuentes-cartografia.md) · [Patrones por acto](patrones.md) · [Pruebas](../tests/MATRIZ.md).
+
+## Qué debe conseguir el jugador
+
+AEON es una aplicación de escritorio que te guía para completar la campaña de Path of Exile 2. Al entrar en una zona quiero saber qué merece la pena recoger con este personaje. En un cruce necesito ver por dónde empezar a moverme sin perder el control del juego. Al salir quiero distinguir lo confirmado de lo que queda por comprobar y decidir si compensa volver.
+
+El concepto funcional v2 y el PRD de la conversación original coinciden en que **comparar el mapa y razonar el rumbo corresponde a AEON**. El jugador explora y decide. Clasificar una pista manualmente es una alternativa de uso y validación. El recorrido preferido evita pedir orientación al jugador para luego repetírsela. La aplicación debe funcionar localmente, sin IA en ejecución, telemetría, suscripción, cuenta obligatoria ni control de PoE 2.
+
+## Experiencia que buscamos
+
+1. **Entrar.** Tras la autorización revocable del lector, identificar la escena a partir de Client.txt. Cargar el perfil elegido, las conexiones y los objetivos de esa zona. Mantener la ventana visible por defecto. Un nombre de escena informa de la zona. La posición, la distribución y los premios requieren evidencia independiente.
+2. **Priorizar.** Exploración completa como opción inicial. Primero espíritu, pasivas, resistencias, vida, maná y otras mejoras permanentes. Después jefes opcionales, historia, secundarias, viaje rápido y ascendencia. Incluir eventos, cofres especiales, encuentros únicos y coleccionables. Dejar la salida para el final salvo que sea necesaria para otro objetivo. Distinguir existencia garantizada, opcional y dependiente de la generación.
+3. **Orientar.** Partir del mapa parcialmente revelado. Situar jugador, entrada, cruces, límites y símbolos. Normalizar referencias y contrastar variantes propias compatibles con el parche, incluidas las rotaciones o reflexiones justificadas. Conservar alternativas si faltan datos. Si coinciden en el primer tramo abierto, puede bastar para recomendarlo aun sin identificar toda la distribución.
+4. **Guiar.** Por defecto tres propuestas, una flecha principal grande y dos secundarias discretas cuando haya evidencia. Iconos y color por categoría, ocho sectores de pantalla, vigencia de la observación, referencia que cabría encontrar y distancia relativa solo si se puede estimar. Una flecha de exploración se distingue de una dirigida a una puerta. Cuando un destino está pendiente y su posición se desconoce, conservarlo en el plan. Si aparece una contradicción, retirar la dirección.
+5. **Recalcular bajo demanda.** Optimizar el conjunto teniendo en cuenta dependencias, agrupación, rodeos y coste de regresar. Separar el orden de objetivos de la geometría del siguiente movimiento. Un acceso al sureste puede exigir salir del cruce hacia abajo. Una observación antigua no se convierte en seguimiento en vivo.
+6. **Mantener el control.** Vista pasiva durante el juego, clics que lleguen al juego y edición recuperable mediante F8. En el centro semitransparente elegir exploración, proximidad, salida, permanentes, campaña, objetivo concreto o ruta personalizada. Poder cambiar categorías, orden y número de destinos (1, 2, 3 o 5), aplicar, cancelar o restablecer. F9 se propone para un análisis visual puntual y F10 para cambiar de destino. Las combinaciones y reasignaciones figuran en el PRD. Abrir F8 nunca solicita una imagen.
+7. **Salir con conocimiento.** Avisar de lo importante que falta y ofrecer seguir explorando, priorizar permanentes o salir. Cada personaje conserva su progreso y preferencias. A completado, pendiente, desconocido y bloqueado se suman omitido y no aplicable en RF-004. Un portal, un cambio de zona o estar junto a una puerta jamás acredita un premio.
+
+## Qué funciona hoy
+
+- **Jugador en Windows.** En el corte anterior confirmó zona de arranque, una transición al Cementerio y ventana encima al volver al juego. Al pulsar en AEON se pierde el foco de PoE. La ventana aún es interactiva. La campaña de objetivos es parcial del acto I y el [Atlas](patrones.md) tiene 30 fichas de consulta I–VI.
+- **Compilación habitual.** La brújula manual del Mausoleo usa la posición de la entrada respecto a la rueda y un paso que el jugador ve abierto. Falta validar en partida el primer giro y la alternativa lateral. El cambio automático de escena y el cálculo de ruta editorial no localizan al personaje dentro del mapa.
+- **Compilación local de ensayo.** En Cementerio de los eternos o Tumba de la consorte, **Analizar PNG** abre un selector para una sola imagen existente con TAB en español. AEON extrae las referencias y calcula el resultado sin pedir que el usuario indique el lado correcto. Se pueden comparar vistas sucesivas de la visita. **Quitar** descarta la referencia. La edad mide tiempo desde el análisis, no desde que se tomó el PNG. El fichero elegido puede ser antiguo. Este recorrido prueba el motor. Seleccionar archivos mientras se juega sigue siendo una fricción.
+- **Límite de 0.6.** Sin captura, F9, lectura del portapapeles, automatización, memoria del juego, semillas, inyección ni tráfico del cliente. El laboratorio se incluye únicamente al solicitarlo en la [preparación de escritorio](../tests/README.md). Cualquier lectura de pantalla requiere antes validación técnica y normativa específica, región consentida y un máximo de una observación por acción manual. Mantener siempre la opción manual. [Política de GGG](https://www.pathofexile.com/developer/docs).
+
+## Qué hace el ensayo con cada imagen
+
+[Reconocimiento](../src/tab-map.js) local por colores, componentes y perfiles de ocupación de los rótulos. Comprueba el título, una única cruz ámbar y una entrada compatible con el transportador. Separa puertas naranjas de un portal de vuelta. Los perfiles se ajustaron a los ejemplos de diseño y dependen de la escala, idioma y colores. Si la entrada ya queda fuera del cuadro, el método actual pierde su ancla.
+
+[Geometría](../src/tab-route.js) relativa a la entrada. Se comparan los contornos de dos vistas consecutivas en una rejilla de 3 px. Se omiten los 85 px más próximos a la entrada. Un punto coincide si en la vista posterior hay contorno a una celda o menos por eje. Se prueban cuatro traslaciones de control de 60 px en los ejes de pantalla con la misma región comparable. Umbrales de ensayo para el rechazo, pendientes de calibrar, de 80 puntos comunes en campo de visión, 60 % de coincidencias y 25 puntos de ventaja sobre el mejor control. Con escaso soporte solo se analiza la nueva vista. Si hay evidencia suficiente y las vistas discrepan, se retira la flecha. La comparación solo evalúa traslación a escala fija. No identifica una instancia de manera inequívoca.
+
+En la [interfaz](../src/tab-panel.js) queda temporalmente un único conjunto de hasta 4096 puntos relativos de pared. No se conserva la imagen, ruta del fichero, texto del chat, identificador del jugador ni historial de posiciones. Se limpia al quitar, cambiar perfil, recalcular la guía, recibir otra escena, incluso del mismo nombre, o cerrar. Ningún destino se traslada desde una vista anterior.
+
+Para puertas de la ruta visibles se estima el primer tramo con Dijkstra en rejillas de 3, 4, 5 y 6 px. Se penalizan zonas estrechas y se impiden atajos diagonales entre esquinas cerradas. Para exploración en el exterior se buscan aperturas hacia el límite revelado alejándose de la entrada. Si las cuatro escalas no coinciden en la acción y dirección, se retira el rumbo. Una puerta reconocida puede quedar como marcador. El acuerdo entre escalas de muestreo es una prueba de estabilidad y no satisface por sí solo el consenso entre variantes de RF-012. Las líneas detectadas son una aproximación. Un fondo, un hueco en el contorno o una oclusión pueden crear pasos falsos.
+
+## Evidencia del piloto
+
+Cinco imágenes aportadas para diseño, cuatro del mismo exterior y una del interior. Dos imágenes adicionales sin TAB como controles negativos. Sin imágenes de jugadores en el repositorio. Los controles desplazados miden solapamiento accidental y no constituyen otras instancias.
+
+| Vista en orden de exploración | Resultado de la brújula | Contorno previo coincidente · mejor control |
+|---|---|---|
+| Inicio del Cementerio | ↑ Explorar el borde visible, sin identificar tumba | Primera vista |
+| Exterior parcial | ↖ Exploración, sin destino oculto | 113/119 · 23/119 |
+| Junto a la Tumba de la consorte | Aquí, sin flecha | 1896/2198 · 386/2198 |
+| Exterior con ambos accesos | ↓ Primer tramo estimado a la Tumba. Mausoleo visible sin flecha | 2493/2585 · 478/2585 |
+| Interior de la Tumba | Identifica posición y entrada al Cementerio. Sin localización de Asinia | Otra zona, se descarta la referencia |
+| Dos imágenes sin TAB o título incompatible | Sin rumbo | Sin comparación |
+
+El vector de la entrada exterior al acceso de la Tumba cambió de (623, 58) a (622, 58) px entre dos vistas. El resultado apoya el uso de referencias relativas en esta visita. Seleccionar únicamente a Draven retiró la propuesta de la Tumba. La incertidumbre del primer tramo al Mausoleo se conservó. Se validó la presentación en Chromium y WebView2 con perfil temporal. No se ha comprobado si las flechas se podían seguir en el terreno. **Cero instancias de evaluación independiente**.
+
+## Qué probar a continuación
+
+Priorizar un cruce reconocible con el mapa parcial antes de ampliar el diario. Probar la hipótesis de la rueda del Mausoleo frente a un desvío lateral. El algoritmo tiene que extraer la referencia sin conocer la respuesta. Aislar una variante de diseño y un contraejemplo, declarar qué primer tramo propone, revelar después el resultado y registrar acierto, error o abstención. Repetir con otra instancia y escala. No pedir al jugador que explore mapas completos ni usar una vista posterior para resolver retrospectivamente la anterior.
+
+Para aceptar la función se debe comprobar por separado el éxito de la localización, la correspondencia de variantes, la transitabilidad del primer movimiento, la utilidad sin pérdida de foco y el rendimiento. Mantener separada por instancia completa la muestra reservada del PRD. Registrar únicamente resultados depurados y denominadores. La [hoja de ruta](ROADMAP.md) conserva los diez hitos hasta la distribución estable.

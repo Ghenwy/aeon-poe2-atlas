@@ -11,9 +11,9 @@
 
 **¿Vas camino de Ogham y aún te faltan los 30 de espíritu?**
 
-Aplicación de escritorio para explorar la campaña de *Path of Exile 2* · Piloto parcial del acto I · Español con nombres de zona en inglés
+Aplicación de navegación de escritorio para completar la campaña de *Path of Exile 2*. Su objetivo es señalar el primer tramo con el mapa parcial, priorizar las mejoras de tu personaje y avisarte de lo que queda al salir. Piloto parcial del acto I · Español con nombres de zona en inglés
 
-[Escritorio Windows](docs/escritorio.md) · [Hoja de ruta de toda la campaña](docs/ROADMAP.md) · [Pruebas locales](tests/README.md)
+[Qué hace la brújula](docs/brujula.md) · [Escritorio Windows](docs/escritorio.md) · [Hoja de ruta de toda la campaña](docs/ROADMAP.md) · [Pruebas locales](tests/README.md)
 
 [**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-pathfinder/)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html)　·　[Estado y plan](docs/estado.md)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-pathfinder/issues/new?template=mapa.yml)
 
@@ -33,7 +33,9 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 
 ## Atlas I–VI en la compilación local
 
-En el candidato local, el **Mausoleo del pretor** muestra una brújula cuando toca buscar a Draven. En la rueda, toca el sector donde queda la entrada de la zona. Si el primer paso propuesto está libre, pulsa **Abierto**. La flecha indica un tramo de prueba relativo a la pantalla. **Reiniciar** lo retira. No necesitas abrir el Atlas. En el Cementerio exterior aún no hay un rumbo fiable hacia cada tumba.
+**Brújula con mapa parcial · Ensayo local de Windows.** La [compilación experimental](docs/brujula.md) permite elegir **Analizar PNG** en el Cementerio y la Tumba de la consorte. Usa una imagen ya guardada con TAB en español. Estima el siguiente tramo o marca el acceso sin flecha si hay dudas. No captura la pantalla. La indicación corresponde a la imagen. Precisión en otras instancias sin medir.
+
+En la compilación habitual, el **Mausoleo del pretor** muestra una brújula cuando toca buscar a Draven. En la rueda, toca el sector donde queda la entrada de la zona. Si el primer paso propuesto está libre, pulsa **Abierto**. La flecha indica un tramo de prueba relativo a la pantalla. **Reiniciar** lo retira. No necesitas abrir el Atlas. En el Cementerio exterior aún no hay un rumbo fiable hacia cada tumba.
 
 Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una de las [30 zonas de prueba](docs/patrones.md). Por ejemplo, en el Mausoleo sitúa la entrada de la zona respecto a la rueda de cuatro salidas. Solo confirma el primer paso si lo ves abierto. Si se corta, cambia a «Está cerrado». Para otra visita pulsa **Nueva instancia**. Cerrar borra estas pistas. Si la zona y el objetivo son compatibles, **Mostrar flecha en la guía** traslada expresamente el rumbo de prueba al panel de juego. La consulta deja intactos el personaje, la zona activa y las recompensas.
 

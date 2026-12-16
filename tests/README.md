@@ -33,3 +33,27 @@ El E2E de windows.py usa dos procesos consecutivos de la compilación debug con 
 selector.py usa el mismo aislamiento. Envía el nombre de un archivo temporal a la única caja de edición del diálogo de selección del PID de prueba y lo verifica antes de aceptar. No usa teclado global. Comprueba los cinco pasos equivalentes al simulador con el lector y el transporte Tauri reales. Para chat observa 1,5 s sin cambio. La integración con replay.mjs controla además que haya una nueva lectura. No abrir el cliente durante estos ensayos.
 
 Para comprobar sensibilidad, copiar únicamente regression/campaign.py bajo tests/regression/ en una copia limpia de e856305, generar site/ y ejecutar el script. Se esperan cuatro fallos descritos en [la bitácora](../bitacora.md). Los comandos nuevos son locales y aún no están integrados en CI.
+
+## Brújula de ensayo con TAB · Solo bajo demanda
+
+La batería portable `node --test tests/tab-map.test.js` construye sus píxeles y rejillas sin activos privados. Incluye geometría desplazada, pasillo libre y cerrado, esquina, frontera, pasos incompatibles, doble cruz y ausencia de transportador. El modo normal de escritorio se genera con `--native`. Para el ensayo en Windows, con las dependencias ya disponibles, comprobar antes que dist/ sea regenerable y usar un destino propio.
+
+```powershell
+node tools/prepare.mjs --native --tab-lab
+cargo test --locked --offline --manifest-path desktop/Cargo.toml --target-dir local/tab
+cargo build --locked --offline --manifest-path desktop/Cargo.toml --target-dir local/tab
+python tests/e2e/atlas.py local/tab/debug/aeon-pathfinder.exe
+python tests/e2e/live.py local/tab/debug/aeon-pathfinder.exe
+```
+
+La reproducción opcional de diseño requiere cinco PNG locales ya aportados, en orden de inicio del Cementerio, avance parcial, acceso a Tumba, exterior con ambas puertas e interior de la Tumba. Opcionalmente añadir dos imágenes sin TAB. Los nombres siguientes son ilustrativos. No hay ficheros del jugador en Git. No usar con el cliente ni con su registro. Si no están disponibles las imágenes de diseño, marcar esta reproducción como no ejecutada. Una visita nueva requiere su propia referencia de evaluación.
+
+```powershell
+$casos = @('inicio.png','parcial.png','acceso.png','exterior.png','interior.png','sin-tab-1.png','sin-tab-2.png')
+python tests/e2e/tab_map.py --dist @casos
+python tests/e2e/tab_map.py local/tab/debug/aeon-pathfinder.exe @casos
+```
+
+Chromium a 340 px observa los recuentos agregados de comparación sin cambiar el resultado. WebView2 oculto usa el binario debug de esta revisión con perfil temporal, sin instrumentación del algoritmo. El segundo flujo simula una escena repetida y otra desconocida. El selector se alimenta directamente en la prueba. El diálogo del sistema con una persona, el foco y el desplazamiento del jugador no se evalúan. [Resultados y límites](../docs/brujula.md).
+
+Para salir del ensayo pulsar Quitar y cerrar el ejecutable experimental. Regenerar con `node tools/prepare.mjs --native` antes de compilar el escritorio habitual. Confirmar que dist/src no contiene tab-map.js, tab-panel.js ni tab-route.js. La generación web omite estos módulos incluso si se le pasa solo `--tab-lab`.

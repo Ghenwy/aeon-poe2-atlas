@@ -6,9 +6,11 @@ En Windows con PoE 2, el jugador confirmó que AEON identificó la zona inicial 
 
 [Demo del acto I](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Laboratorio](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants) · [Requisitos](PRD.md) · [Historial](../bitacora.md) · [Versiones](../CHANGELOG.md)
 
+**Prioridad actual.** [Brújula con mapa parcial](brujula.md), primer giro útil sin pedirle al jugador que resuelva la orientación. Ensayo aislado en Windows con cinco PNG de diseño, tres comparaciones sucesivas del exterior y dos controles negativos adicionales. Se han probado la estimación y la abstención. La captura puntual sigue aplazada. Cero recorridos reservados para medir el acierto.
+
 ## Qué problema intentamos resolver
 
-Que el jugador sepa qué deja atrás, qué conviene visitar primero y qué pista buscar aunque cambie la distribución. Explorador comienza con todas las categorías, tres propuestas y preferencia por espíritu. El jugador puede cambiar el plan en F8, escoger una sola meta o priorizar la salida. La confirmación de una mejora corresponde al jugador.
+Que el jugador vea hacia dónde empezar a moverse, qué conviene visitar primero y qué deja atrás aunque cambie la distribución. Explorador comienza con todas las categorías, tres propuestas y preferencia por espíritu. El jugador puede cambiar el plan en F8, escoger una sola meta o priorizar la salida. La confirmación de una mejora corresponde al jugador.
 
 La aplicación es independiente y local. Se revisaron otros proyectos como referencia funcional. El código y los esquemas de prueba son propios. No hay IA en ejecución, captura de pantalla, lectura de memoria, reconocimiento de semillas, tráfico del cliente ni control de entradas del juego. El lector de escenas es opcional. No hay integración con el mercado, builds ni tasación de objetos.
 
@@ -39,17 +41,17 @@ Esta tabla describe el alcance demostrado. Un requisito con prototipo conserva l
 | 005 | F8 local, aplicar, cancelar y restablecer. Atajo global optativo | Foco, conflictos y uso real en ventanas de juego |
 | 006 | Un destino permanece activo al seguir su ruta. Salida directa con aviso | Retorno a puntos seleccionados y rutas con portales |
 | 007 | 1, 2, 3 o 5 sugerencias con detalle y cambios de zona | Cercanía dentro del mapa, confianza y referencias por fila |
-| 008 | Tres zonas en la guía anterior y seis en el Atlas, con traslado de rumbo al panel y antigüedad | Calibración, llegada y contraste en partida |
+| 008 | Señales manuales y primer tramo, marcador sin rumbo y llegada en PNG de diseño | Calibrar primer giro y llegada en instancias reservadas |
 | 009 | Vado ficticio interactivo y esquema propio de una visita al Cementerio | Comparar e invalidar variantes reales |
-| 010 | Aplazado. Ninguna captura | Revisión normativa y técnica independiente antes de valorar captura manual |
+| 010 | Captura aplazada. Laboratorio opcional con PNG local ya guardado y una escala ES | Revisión normativa y técnica independiente, consentimiento, precisión y costes antes de valorar F9 |
 | 011 | Referencias reversibles y reinicio en consulta de campaña | Ampliar casos de ambigüedad y medir en campo |
-| 012 | Dos criterios de exploración en Vastiri con abstención ante discrepancia | Validar contra instancias reservadas y desconocidas |
+| 012 | Desacuerdo en Vastiri. En PNG se exige estabilidad en cuatro rejillas | Comprobar consenso entre variantes de zona y primer paso en instancias reservadas |
 | 013 | Pista con destino visible y descarte manual recuperable | Explicar qué observaciones invalidan cada hipótesis |
-| 014 | El vado pide una segunda referencia cuando hay ambigüedad | Elegir las pistas más útiles en mapas reales |
+| 014 | El vado pide otra referencia. Exploración hacia el borde revelado en dos imágenes del Cementerio | Contrastar utilidad de explorar ese sector con otros posibles |
 | 015 | Dependencias del acto I y rutas de conexión independientes en los seis actos | Optimización en grafos verificados con retrocesos y costes relativos |
 | 016 | Aviso manual ante permanentes al avanzar, incluso con filtros | Comprobar todos los accesos al salir del acto en una partida |
 | 017 | Perfiles separados, alias, preferencias y progreso | Clase y liga como campos propios, migraciones y copia de seguridad |
-| 018 | Pistas y descartes se limpian al cambiar de visita o reiniciar | Distinguir una vuelta de una instancia nueva del mismo nombre |
+| 018 | Se limpia el rumbo al cambiar de visita. Ensayo de alineación de contornos sucesivos por la entrada | Diferenciar reentrada, nueva instancia, falta de ancla y cambio de escala |
 | 019 | Pruebas locales voluntarias separadas por zona y parche | Muestreo independiente, resolución, idioma y revisión de calidad |
 | 020 | Revisión y desactivación por ficha en código | Integridad, reversión y desactivación por paquete externo |
 
@@ -62,6 +64,8 @@ Esta tabla describe el alcance demostrado. Un requisito con prototipo conserva l
 - Cero instancias reales evaluadas para precisión direccional. La prueba de 368 recorridos comprueba el grafo escrito a mano. No demuestra el acierto de las flechas, la cobertura de una liga ni la existencia de todas las rutas en el cliente actual.
 
 ## Decisiones para la siguiente sesión
+
+Prioridad a la [prueba del primer cruce](ROADMAP.md). Los apartados siguientes son comprobaciones complementarias al trabajo de la brújula.
 
 1. **Arranque y simulador.** Repetir [pruebas locales](../tests/README.md) al cambiar el ejecutable. El selector automatizado usa un fichero temporal propio. El intento manual del simulador se adelantó a la conexión y no cuenta como evidencia.
 2. **Cliente real.** Verificar la reconexión al abrir y probar el atajo global por separado. Comprobar ES/EN, portal y retorno sin confirmar recompensas por accidente. Si cambia el progreso por observar una escena, detener la prueba y priorizar la corrección.

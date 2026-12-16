@@ -4,7 +4,7 @@ El producto es la aplicación nativa para acompañar al jugador durante toda la 
 
 | Suite | Cuándo y qué debe detectar | Evidencia actual y límite |
 |---|---|---|
-| Unitaria | En cada cambio de reglas. Una observación opuesta debe retirar la flecha y dos variantes con primer tramo común deben conservarla | Node, incluidos patterns.test.js y campaign.test.js. Geometría ficticia. Rust junto a log.rs |
+| Unitaria | En cada cambio de reglas. Una observación opuesta debe retirar la flecha y dos variantes con primer tramo común deben conservarla | Node, incluidos patterns.test.js y campaign.test.js. Geometría ficticia y pruebas sintéticas de lectura TAB con y sin pared, segunda cruz, traslación y contradicción. Rust junto a log.rs |
 | Integración | Al cambiar registro, escena, perfiles o vista. Un chat o una escena desconocida jamás acredita una recompensa | integration/replay.py usa el fichero de replay.mjs y Tail real. Sustituye el selector y transporte Tauri con un puente de pruebas |
 | Regresión | Reproducir primero cada defecto en una copia limpia, conservar un negativo cercano, repetir tras el arreglo | regression/campaign.py, desvío de campaña en guide_smoke.py, chat en Rust y Node. Una implementación por riesgo y superficie |
 | Funcional | Al cambiar F8, orden, avisos, brújula o cuaderno. Ver resultado visible, cancelar, recargar y cambiar perfil | guide_smoke.py y browser_smoke.py en Chromium. Comprobar de nuevo en el host correspondiente |
@@ -13,6 +13,7 @@ El producto es la aplicación nativa para acompañar al jugador durante toda la 
 
 ## Reglas de decisión
 
+- Para el [laboratorio de brújula](../docs/brujula.md) empezar con la prueba sintética sin imágenes privadas. Reproducir después las observaciones locales en orden sin consultar imágenes futuras. Alternar puerta presente, frontera, marcador ambiguo, zona incorrecta y reentrada. Separar la coincidencia entre contornos de la precisión del rumbo. Ninguna observación de calibración ni recorte de su misma instancia sirve como evaluación independiente. Registrar también los rechazos y los fallos por escala.
 - Para RF-008 comparar rumbos de pantalla con una tabla independiente, probar paso cerrado, referencias contradictorias, destino ajeno y cambio de escena. La precisión se mide aparte, registrando la propuesta antes de descubrir la sala y conservando las abstenciones.
 - Para cada riesgo definir entrada controlada, acción, resultado independiente, fallo contrario y entorno. Registrar fecha, revisión, primer fallo y repetición. Usar PASA, FALLA, BLOQUEADA o NO EJECUTADA. La incertidumbre de una medición se explica aparte.
 - Cada caso nuevo debe distinguir un fallo concreto. Probarlo sobre la versión rota o una alteración aislada cuando proceda. Una espera usa una señal observable y un límite. No contabilizar reintentos como éxitos independientes.

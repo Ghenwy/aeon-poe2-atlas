@@ -152,6 +152,7 @@ function showStatus(g){
   return menu;
 }
 const gameCompass=createGameCompass();
+const tabCompass=typeof createTabCompass==='function'?createTabCompass():null;
 function render(){
   const s=current(),zone=atlas[s.zone];
   $('profile').replaceChildren(...profiles.map((p,i)=>new Option(p.name,String(i))));
@@ -173,6 +174,7 @@ function render(){
   $('heading').textContent={explore:'Ruta recomendada',permanent:'Permanentes pendientes',focus:'Destino elegido'}[s.mode];
   if(s.mode==='focus') $('heading').textContent='Destino · '+Act1.entries[s.target].title;
   const rows=unavailable?[]:suggest(s);
+  tabCompass?.visit(unavailable?null:s.zone,rows);
   const localCard=PatternCatalog.find(c=>c.id===s.zone&&c.act===1&&!c.disabled);
   const relevant=s.zone==='mausoleum'?rows.some(r=>r.task.id==='draven'):
     s.zone==='farms'&&(s.mode==='explore'||rows[0]?.route[1]==='village');

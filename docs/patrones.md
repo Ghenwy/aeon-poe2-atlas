@@ -17,7 +17,7 @@ El [script de investigación](../tools/audit_decoder.py) requiere red y Pillow (
 | Descendientes numéricos | 157 | La columna parent indica la relación de nombre dentro de la misma zona |
 | Especiales x | 27 | Seis carecen del prefijo inmediatamente anterior. Se dejan fuera del árbol numérico |
 
-Las tres primeras filas y las tres últimas son dos clasificaciones de los mismos archivos. Revisión visual en siete grupos de miniaturas, 48 × 6 + 43. Revisión individual a mayor detalle limitada a los ejemplos exteriores y las pistas iniciales de ambos interiores citados en [fuentes](fuentes-cartografia.md). No se han transcrito todos los caminos, probado las variantes ni importado dibujos, código, rutas o tablas de terceros al programa.
+Las tres primeras filas y las tres últimas son dos clasificaciones de los mismos archivos. Revisión visual en siete grupos de miniaturas, 48 × 6 + 43. La revisión individual se amplió a las tres series completas de Cementerio, Mausoleo y Tumba. Ver [selección de patrones y contraejemplos](#qué-comparar-antes-de-descubrir-el-destino). No se han transcrito todos los caminos, probado las variantes ni importado dibujos, código, rutas o tablas de terceros al programa.
 
 ## Clasificación visual para investigar
 
@@ -102,3 +102,30 @@ Sobre el [inventario anterior](act-decoder-audit.csv) se cotejaron a tamaño com
 - VI, cinco. [PoE2 Forge](https://poe2forge.com/guides/path-of-exile-2-act-6-walkthrough/) y [Terreno corrupto](https://poe2db.tw/sp/Corrupted_Expanse). Se añaden los tres sueños de rescate con referencias de entorno. No se deduce el estado de la misión de una visita.
 
 Próximos contrastes con mayor variedad de pistas aún sin ficha, Pueblo de Ogham, Murallas, Pasaje de la traidora, Santuarios enterrados y Prisión abandonada. Comprobar el parche y reunir contraejemplos antes de convertir trazados en rumbos.
+
+## Qué comparar antes de descubrir el destino
+
+Revisión de la brújula, 16-12-2026. Volvimos a comparar los 331 nombres de la auditoría con el manifiesto fijado. El repositorio conserva el [inventario](act-decoder-audit.csv), sin los JPEG. Para ordenar el trabajo, agrupar por `area`, separar las hojas especiales que empiezan por x y tomar como raíces las `sheet` formadas solo por dígitos. Contar una zona una sola vez si tiene alguna raíz blanca. En los demás casos separar todas las raíces naranjas de todas las oscuras. Es una clasificación editorial del [manual](https://github.com/Lailloken/Exile-UI/wiki/Act%E2%80%90Decoder), independiente del número de archivos derivados.
+
+| Serie | Grupos | Archivos | Alguna raíz blanca | Solo naranja en raíz | Solo oscura en raíz | Raíces | Descendientes | Especiales |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| g1 | 14 | 109 | 9 | 5 | 0 | 34 | 71 | 4 |
+| g2 | 17 | 83 | 8 | 9 | 0 | 32 | 49 | 2 |
+| g3 | 15 | 62 | 3 | 10 | 2 | 27 | 28 | 7 |
+| g4 | 15 | 47 | 2 | 13 | 0 | 32 | 9 | 6 |
+| p1–p3 | 19 | 30 | 0 | 19 | 0 | 22 | 0 | 8 |
+| Total | 80 | 331 | 22 | 56 | 2 | 147 | 157 | 27 |
+
+Primeras candidatas por señal discriminante, aún sin acreditar precisión. I contiene g1_2, 5, 6, 8, 9, 13_1, 13_2, 14 y 15. II contiene g2_1, 2, 4_1, 4_2, 4_3, 5_2, 6 y 8. III contiene g3_1, 3 y 11. IV contiene g4_5_1 y 11_2. En cada lista se conserva el prefijo del acto. Para V y VI hacen falta fuentes de geometría específicas. Una guía de campaña aporta conexiones y objetos, insuficientes para indicar un giro.
+
+### Examen individual de las 22 láminas de la bifurcación del acto I
+
+Se estudiaron a tamaño completo las siguientes tres series del [corte de Exile-UI](https://github.com/Lailloken/Exile-UI/blob/9685d0110fa518f7a38b09dee959810c57f9d43a/img/GUI/act-decoder/file-list%202.json). La coincidencia entre 22 grupos candidatos y 22 láminas de este examen es casual.
+
+| Serie y hojas | Qué observar con el mapa parcial | Qué impediría emitir la flecha |
+|---|---|---|
+| Cementerio g1_7, 1–3 | Tres ejemplos naranjas. Registrar la entrada, los límites revelados, los entrantes y la identidad de cada acceso. Con la cruz y la entrada basta para estudiar exploración | Cambia la posición relativa de las puertas. Ni la forma exterior ni un control o un libro aislado distinguen ambos interiores |
+| Mausoleo g1_8, 1, 1_1, 1_2, 2, 2_1, 3, 3_1, 3_2, 4, 4_1, 5, 5_1, 5_2, x y x_x | Cuatro raíces blancas y una oscura. Comparar la pared larga de las primeras salas, si el inicio toca uno o dos lados y si el cruce está en el interior. Registrar el primer ramal útil de la rueda y conservar la posibilidad lateral | Una salida enfrentada a la entrada puede terminar en un recinto o requerir otro primer giro. Si la rueda queda incompleta o los recorridos divergen, mantener alternativas |
+| Tumba g1_9, 1 y 1_1–1_3 | Una pista blanca y tres ejemplos naranjas. Alinear pasillo entre hileras de columnas, primer cruce y lado del entrante. Comparar sala interior y sala junto al borde | El mismo comienzo no identifica la sala de Asinia. La otra salida al Cementerio puede ser un portal de vuelta. Separar símbolo de retorno y entrada original |
+
+La [brújula de ensayo](brujula.md) emplea geometría visible propia. La incorporación de una familia de variantes exige declarar qué se vería antes del cruce, las transformaciones admisibles, una alternativa que comparta el inicio y una observación que la descarte. Contrastar el primer giro en una visita reservada antes de asignar confianza. No trazar rutas de juego a partir de las ilustraciones de un tercero.

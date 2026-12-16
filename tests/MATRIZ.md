@@ -52,3 +52,16 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 | 001, 018 | La primera conexión autorizada recupera una escena completa. El siguiente inicio reconecta. Olvidar desactiva la lectura | PASA Rust, puente y live.py con instalación ficticia. Se ignoran fragmentos, chat y archivo antiguo. Escena desconocida sin ruta | Portal y reentrada en una partida real, historial reciente de otro personaje, formatos por parche |
 | 004, 005 | Fijación inicial activada y elección persistente | PASA estilo nativo WS_EX_TOPMOST en tres procesos ocultos. PASA contador intacto | Uso real con ventana sin bordes y foco al interactuar. No se ensayó F8 global |
 | 002, 008, 015 | 30 nombres ES/EN, rechazo de duplicados, 126 pares de conexión, laúd interrumpe el rumbo | PASA Node, consulta en Chromium y WebView2. Seis actos con eventos sintéticos | Completar aristas, puertas, actos y calibración con evidencia independiente |
+
+## Brújula sobre un mapa parcial · 16-12-2026
+
+[Reproducción](README.md) · [Resultados de cada imagen](../docs/brujula.md). PASA se refiere a la conducta de la interfaz o del cálculo en el caso indicado. RF-010 sigue bloqueado para captura de pantalla.
+
+| RF | Riesgo y prueba | Resultado | Pendiente |
+|---|---|---|---|
+| 001, 008 | Aceptar cualquier imagen. Cinco PNG de diseño, dos sin TAB, cabecera inválida, interior con exterior activo, cruz duplicada | PASA Node, Chromium y WebView2. Se rechazan los casos incompatibles | Idiomas, interfaz, muestras sin entrada visible y escalas no usadas para ajustar |
+| 006–008 | Al dirigir a Draven dejar la flecha de Asinia. Sugerir atravesar una esquina o pared | PASA. El acceso dudoso queda sin rumbo. Las rejillas sintéticas fuerzan rodeo o abstención. «Aquí» junto a la Tumba | Comprobar el primer paso transitable y la llegada en el juego |
+| 011, 012, 018 | Dar por válida otra forma, forzar rumbo ante discrepancia o heredar la visita | PASA. Tres alineaciones de una misma visita frente a traslaciones de control. Una forma sintética incompatible veta el giro. Nueva escena del mismo nombre o desconocida y Quitar borran la referencia | Segunda instancia de la misma zona, giros, reflejos, escala, consenso entre variantes |
+| 014 | Confundir una frontera con un objetivo | PASA. Dos salidas de exploración del exterior sin nombre de tumba | Medir ganancia y errores de exploración antes de revelar las puertas |
+| 004, 017 | Alterar el diario o trasladar la flecha de personaje | PASA. Almacenamiento sin cambios por el análisis, contador 0/5 y retirada al cambiar de perfil | Uso de larga duración |
+| 005, 008, 010 | Brújula útil durante una partida y sin perder foco. Activación única de análisis visual | NO EJECUTADA en partida. F9 y captura BLOQUEADAS. Sin lectura de pantalla | Revisar normativa y arquitectura, escala, acceso y costes antes de decidir |
