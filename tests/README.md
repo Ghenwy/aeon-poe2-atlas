@@ -140,3 +140,18 @@ python tests/e2e/tomb_progress.py local/tab-mask.exe vista1.png vista2.png local
 ```
 
 El ensayo con el visor simulado exige ↗ y ↑, 14 vetos y el cambio manual de objetivo. La reproducción general F9 comprueba también que se borre una referencia perdida, se solicite una nueva pulsación y no quede un aviso de alineación permanente. WebView2 mide el consumo del paquete en dos muestras alternas y 20 repeticiones posteriores a las dos primeras. No incluye tecla, captura, transporte ni pintura. La utilidad durante la exploración requiere una evaluación distinta.
+
+## Cruces reproducibles sin el juego
+
+Con Node 22, Playwright y Chromium, desde la raíz y con la aplicación cerrada. La preparación reemplaza `dist/`. Usar la prueba sintética sin imágenes privadas ni permisos del escritorio.
+
+```powershell
+node --test tests/junction.test.js tests/survey.test.js
+node tools/prepare.mjs --native --tab-lab --f9
+python tests/e2e/junction.py --synthetic
+node tools/prepare.mjs --native
+```
+
+El tercer comando usa una máscara artificial y el adaptador simulado con el visor real en Chromium. Para cada una de las 38 escenas hay dos consultas al principio, un tramo común, un cruce con dos opciones y dos controles cerrando lados opuestos. Se desplaza el dibujo para mantener el transportador visible en el cruce. Las cuatro negativas adicionales cubren muro, franja excluida, referencia ausente y escena incompatible. Una zona desconocida no debe pedir otra lectura. Total de 232 peticiones de prueba. Se comprueban contador, descarte, ausencia de escrituras de progreso y retirada de la flecha. CI solo ejecuta datos sintéticos.
+
+Si ya se dispone del recorte de desarrollo de F9 ×19, con la interfaz de ensayo preparada y el adaptador compilado según [Ensayo local F9](#ensayo-local-f9), ejecutar `python tests/e2e/junction.py local/tab-mask.exe cruce.png`. Añadir la ruta de un ejecutable de ensayo como argumento final para la medición en WebView2 aislado. El recorte no forma parte del repositorio. La reproducción mide una posición observada y nueve virtuales sobre el mismo dibujo. [Protocolo de revisión independiente](last-user/README.md#evaluación-independiente-de-la-brújula).

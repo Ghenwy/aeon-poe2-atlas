@@ -18,6 +18,8 @@ function createTabCompass(manual){
     delete panel.dataset.notice;
     delete panel.dataset.reference;
     delete panel.dataset.mark;
+    delete panel.dataset.after;
+    delete panel.dataset.short;
     $('tabSource').textContent='Mapa TAB · PNG local';
     arrow.hidden=true;
     arrow.textContent='';
@@ -37,6 +39,10 @@ function createTabCompass(manual){
     const mark=sector(first);
     if(mark)panel.dataset.mark=mark;
     const label=route=>{
+      if(route.target==='junction'){
+        if(route.branches>1)return (route.short?'Paso corto':'Tramo común')+' · '+route.branches+' ramales';
+        return route.short?'Paso corto':'Sigue el pasillo';
+      }
       if(route.target==='passage')return route.short?'Paso corto':'Explorar el pasillo';
       if(route.target==='wheel')return 'Rueda · salida '+sideOf(side);
       if(route.target==='waypoint')return 'Transportador';
@@ -76,6 +82,11 @@ function createTabCompass(manual){
     const markerInfo=route=>sector(route)?'Marca al '+sector(route)+' · tramo incierto':descriptions[route.state];
     $('tabMessage').textContent=(mark?markerInfo(first):descriptions[state])+(registration?.state==='aligned'?' · Contornos compatibles':'');
     if(first?.arrow){
+      if(first.short)panel.dataset.short='true';
+      if(first.after){
+        panel.dataset.after=first.after;
+        $('tabMessage').textContent='Después '+first.after+' · '+$('tabMessage').textContent;
+      }
       arrow.textContent=first.arrow;
       arrow.setAttribute('aria-label','Primer giro de prueba '+sideOf(first.arrow));
       arrow.hidden=false;
@@ -142,7 +153,7 @@ function createTabCompass(manual){
       OneMap.use(data,frame=>{
         if(id!==ticket)return;
         const plan=returning||!pilot?TabRoute.survey(frame,activeZone,returning?'waypoint':'frontier'):
-          TabRoute.analyze(frame,activeZone,targets,previous);
+          TabRoute.analyze(frame,activeZone,targets,previous,explore);
         show(plan,true);
       });
     }catch(error){

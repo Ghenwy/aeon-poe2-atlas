@@ -111,3 +111,12 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 | 006, 008, 010, 012 | Regreso a un texto, una dirección arbitraria o una escena distinta | PASA ocho sectores en tres posiciones, exclusiones, etiquetas sin símbolos, activación voluntaria, seis escenas sintéticas, cambio de visita y progreso intacto | Comprobar el primer tramo en juego y las escalas no representadas |
 | 008, 010, 018 | Contrastar lectura, foco y utilidad durante el recorrido | FALLA v2 en la Tumba entera según el jugador. Hubo detección de zona y pulsaciones, rechazo de foco en el Cementerio y fallos de alineación en la Tumba. La v2 no planificaba avanzar dentro de la Tumba hacia Asinia | Contrastar con la siguiente versión y usar una prueba reservada |
 | 006, 007, 008, 012 | Interior con botín ante los rótulos y Asinia pendiente | PASA v3 en dos vistas de diseño, 14 vetos, ocho sectores por tres desplazamientos y reinicio tras desalineación. PASA el rechazo si falla una rejilla | FALLA la utilidad en una vista más extensa de la Tumba con F9 ×19. Falta navegar entre cruces y validar en partida |
+
+## 16-12-2026 · Primer giro y continuidad en v5
+
+| Requisitos | Comprobación | Resultado | Pendiente |
+|---|---|---|---|
+| RF-006, 008 y 012 | 38 escenas, 232 solicitudes sintéticas de principio, continuidad, ambigüedad y bloqueo. Visor y motor | PASA en Chromium | Utilidad antes del cruce en otras instancias |
+| RF-009 y 011 | Cruce de la Tumba, una posición observada, nueve proyectadas y cuatro negativas. Misma geometría en cuatro orientaciones sintéticas | PASA en banco. En la décima posición se retira la orientación | Nuevos contornos durante el desplazamiento real |
+| RF-010 y 018 | Un permiso, descarte, foco, caducidad y perfil de prueba aislado. P95 parcial del cruce 136,6 ms | PARCIAL | Latencia completa, exclusión de interferencias, condiciones y decisión de distribución |
+| RF-007, 013 y 014 | Separar exploración, puerta y elección del ramal | INCONCLUSO | [Revisión independiente](last-user/README.md#evaluación-independiente-de-la-brújula), cero instancias reservadas evaluadas |

@@ -1,8 +1,11 @@
 # CHANGELOG · AEON POE2 PathFinder
 
-## Sin publicar · EN DESARROLLO
+## Cambios desde alpha.3 · EN DESARROLLO
 
-- [F9 v3](docs/vision-puntual.md#avance-interior-con-v3) añade un primer movimiento de exploración hacia un pasillo cercano con Asinia pendiente. Distingue el paso corto, hace más visible el contador y descarta automáticamente la referencia que no encaja. Sigue fallando al navegar desde un cruce hasta una apertura lejana.
+- [F9 v5 de Windows](docs/vision-puntual.md#cruce-de-la-tumba-y-v5), solo en el ensayo local. Busca un primer tramo común hacia varias aperturas lejanas y anticipa un segundo giro cuando es inequívoco. Se detiene ante un cruce sin resolver y evita sugerir un nuevo ramal al llegar junto a una puerta.
+- [Prueba reproducible de seis actos](tests/README.md#cruces-reproducibles-sin-el-juego) con 38 escenas y 232 solicitudes sintéticas en el visor. Se mantiene abierta la evaluación de campo.
+
+- [F9 v3](docs/vision-puntual.md#avance-interior-con-v3) añade un primer movimiento de exploración hacia un pasillo cercano con Asinia pendiente. Distingue el paso corto, hace más visible el contador y descarta automáticamente la referencia que no encaja. La v3 falló al navegar desde un cruce hasta una apertura lejana.
 
 - En el ensayo local de F9, búsqueda de bordes visibles en escenas conocidas de los seis actos y regreso temporal al transportador. Aviso de activación visible en modo compacto. [El recorrido de la Tumba con v2 falló](docs/vision-puntual.md#campo-con-v2).
 

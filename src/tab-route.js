@@ -421,38 +421,74 @@ const TabRoute=(()=>{
   // chosen best paths. Every grid must have a path to the SAME measured
   // location and fit the entire candidate leg, with no corner cutting.
   function sharedLeg(grids,player,target){
-    const fields=[];
-    for(const grid of grids){
-      const start=cell(grid,player),end=cell(grid,target);
-      if(grid.cells[start]!==0||grid.cells[end]!==0)return null;
-      const dist=costs(grid,end,start);
-      if(!Number.isFinite(dist[start])||dist[start]*grid.step/10>2.2*distance(player,target))return null;
-      fields.push({grid,start,dist});
+    return commonStart(grids,player,[target],false);
+  }
+  function trial(grid,start,x,y,length){
+    let i=start,cost=0;
+    for(let k=0;k*grid.step<length;k++){
+      i=next(grid,i,x,y);
+      if(i<0||grid.cells[i])return null;
+      cost+=x&&y?14:10;
     }
-    for(const length of [25,12]){
-      const options=[];
-      for(const [x,y] of directions){
-        let score=0;
-        const feasible=fields.every(({grid,start,dist})=>{
-          let i=start,cost=0;
-          for(let k=0;k*grid.step<length;k++){
-            i=next(grid,i,x,y);
-            if(i<0||grid.cells[i])return false;
-            cost+=x&&y?14:10;
-          }
-          const extra=dist[i]+cost-dist[start];
-          if(dist[i]>=dist[start]||extra>15)return false;
-          score+=Math.max(0,extra)*grid.step/10;
+    return {i,cost};
+  }
+  function commonStart(grids,player,targets,exploring){
+    if(!grids.length||!targets.length)return null;
+    // Keep only sixteen trial movements. Discard each cost field before
+    // building the next, even when several endings share a junction.
+    let trials=[25,12].flatMap(length=>directions.map(([x,y])=>({
+      x,y,length,score:0,straight:true,
+      turns:exploring?directions.filter(([u,v])=>x*u+y*v>=0).map(([u,v])=>({u,v})):[]
+    })));
+    for(const grid of grids){
+      const start=cell(grid,player);
+      if(grid.cells[start]!==0)return null;
+      trials=trials.filter(t=>{
+        const leg=trial(grid,start,t.x,t.y,t.length);
+        if(!leg)return false;
+        Object.assign(t,leg);
+        t.turns=t.turns.filter(bend=>{
+          const later=trial(grid,t.i,bend.u,bend.v,20);
+          if(!later)return false;
+          Object.assign(bend,later);
           return true;
         });
-        if(feasible)options.push({x,y,score});
+        return true;
+      });
+      for(const target of targets){
+        const end=cell(grid,target);
+        if(!trials.length||grid.cells[end]!==0)return null;
+        const dist=costs(grid,end,start);
+        if(!Number.isFinite(dist[start])||dist[start]*grid.step/10>2.2*distance(player,target))return null;
+        trials=trials.filter(t=>{
+          const progress=dist[start]-dist[t.i],extra=t.cost-progress;
+          if(progress<=0)return false;
+          // A common exploration leg must make progress toward EVERY
+          // retained frontier. Measure its overhead in screen pixels so
+          // a fine grid and a coarse grid have the same maximum detour.
+          if(exploring?progress<t.cost/2||extra*grid.step>60:extra>15)t.straight=false;
+          t.turns=t.turns.filter(bend=>{
+            const total=t.cost+bend.cost,gain=dist[start]-dist[bend.i];
+            return dist[bend.i]<dist[t.i]&&gain>=.8*total&&(total-gain)*grid.step<=80;
+          });
+          // A short setup step around a corner needs one unambiguous,
+          // collision-free continuation with strong combined progress.
+          if(!t.straight&&(t.length!==12||!t.turns.length))return false;
+          t.score+=Math.max(0,extra)*grid.step/(10*targets.length);
+          return true;
+        });
       }
-      if(!options.length)continue;
-      if(length<25&&options.length!==1)return null;
-      const arrow=choose(options);
-      return arrow?{arrow,short:length<25}:null;
     }
-    return null;
+    const full=trials.filter(t=>t.length===25);
+    if(!full.length&&trials.length!==1)return null;
+    const arrow=choose(full.length?full:trials);
+    if(!arrow)return null;
+    const best=(full.length?full:trials)[0],turn=best.turns.length===1&&best.turns[0];
+    const after=turn&&bearing({x:0,y:0},{x:turn.u,y:turn.v});
+    if(!best.straight&&(!after||after===arrow))return null;
+    const result={arrow,short:!full.length};
+    if(after&&after!==arrow)result.after=after;
+    return result;
   }
   // A corridor can end at a narrow blue opening. Its two sides may be
   // separated by a caption. Group only adjacent pieces at a similar depth.
@@ -510,19 +546,54 @@ const TabRoute=(()=>{
     if(!options.length||options[1]&&options[1].score-options[0].score<18)return null;
     return options[0].position;
   }
+  // RF-012. Unknown branches can share the same first movement. Resolve
+  // only the prefix which is useful for all competitive, reachable ends.
+  function junction(grids,player){
+    const reader=typeof module==='undefined'?TabFrontier:require('./tab-frontier');
+    const base=grids[0],start=cell(base,player);
+    if(base.cells[start]!==0)return null;
+    let ends=reader.openings(base,player,costs(base,start,-1));
+    // A disconnected end is not a candidate destination. A connected
+    // end with a different first step still vetoes the common prefix.
+    for(const grid of grids.slice(1)){
+      if(!ends.length)return null;
+      const from=cell(grid,player);
+      if(grid.cells[from]!==0)return null;
+      const field=costs(grid,from,-1);
+      ends=ends.filter(p=>Number.isFinite(field[cell(grid,p)]));
+    }
+    if(!ends.length)return null;
+    const limit=ends[0].cost+Math.max(35,.3*ends[0].cost);
+    const alternatives=ends.filter(p=>p.cost<=limit);
+    if(alternatives.length>5)return null;
+    const leg=commonStart(grids,player,alternatives,true);
+    if(!leg)return null;
+    return {state:'probe',routes:[{target:'junction',state:'probe',...leg,branches:alternatives.length}]};
+  }
   function advance(frame,obs,base,level){
     // A portal is a reason to stop exploring, never proof of a kill.
     if(obs.doors.some(d=>d.id==='portal'))return null;
     const target=passage(base,obs.player,obs.entry||obs.directionOnly);
-    if(!target)return null;
     const grids=[base,...[4,5,6].map(step=>terrain(frame,step,obs.player,level))];
+    if(!target)return junction(grids,obs.player);
     const leg=sharedLeg(grids,obs.player,target);
     if(!leg)return null;
     return {state:'probe',routes:[{target:'passage',state:'probe',...leg}]};
   }
-  function analyze(frame,zone,targets,previous){
+  function analyze(frame,zone,targets,previous,exploring=false){
     const reader=typeof module==='undefined'?TabMap:require('./tab-map');
-    if(frame.mask)return project(frame,reader.masked(frame,zone),zone,targets,previous);
+    if(frame.mask){
+      const obs=reader.masked(frame,zone);
+      // Allow the common solver without a named entrance only on a fresh
+      // exploratory observation. Keep a return, a named door, a contradiction
+      // or a previous outline on its dedicated path. Never read a second frame.
+      if(exploring&&!previous&&obs.state==='unclear'&&obs.player&&!obs.doors.length&&
+         !obs.directionOnly&&(obs.anchors.length||obs.checkpoints.length)&&
+         ['asinia','draven','tomb','mausoleum'].includes(targets[0])&&frame.mask.some(bits=>bits&1)){
+        return survey(frame,zone,'frontier');
+      }
+      return project(frame,obs,zone,targets,previous);
+    }
     return reader.inspect(frame,(obs,view)=>project(view,obs,zone,targets,previous));
   }
   function project(frame,obs,zone,targets,previous){
@@ -624,14 +695,21 @@ const TabRoute=(()=>{
     if(obs.doors.some(d=>!allowed[zone]?.includes(d.id)))return blank('conflict');
     if(goal==='waypoint'&&!obs.waypoint)return blank('noWaypoint');
     const visible=goal==='waypoint'?['waypoint']:[];
-    const plans=[3,4,5,6].map(step=>{
-      const grid=terrain(frame,step,obs.player);
+    const grids=[3,4,5,6].map(step=>terrain(frame,step,obs.player));
+    const plans=grids.map(grid=>{
       const start=cell(grid,obs.player);
       if(grid.cells[start]!==0)return [];
       const leg=goal==='waypoint'?route(grid,start,obs.waypoint,obs.player):frontier(grid,start);
       return leg?[leg]:[];
     });
     const routes=consensus(plans,visible);
+    // All zones share this geometry pass. It never names a destination or
+    // displaces a local disagreement, a return request or a known portal.
+    if(goal==='frontier'&&plans.every(rows=>!rows.length)&&
+       !obs.doors.some(d=>d.id==='portal'||distance(d,obs.player)<=20)){
+      const leg=junction(grids,obs.player);
+      if(leg)return {...leg,source:'survey',marks:{}};
+    }
     const marks={};
     if(routes[0]?.state==='marker'&&distance(obs.player,obs.waypoint)>20){
       marks.waypoint=bearing(obs.player,obs.waypoint);

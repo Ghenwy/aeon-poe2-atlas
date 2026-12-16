@@ -31,9 +31,11 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 
 **Siempre visible** está activado de inicio. Lo puedes cambiar en la cabecera. Para seguir tu zona pulsa **Usar Client.txt de Steam** una vez. Si el juego está en otro sitio, abre el panel del registro y selecciona **Elegir otro Client.txt y recordar**. En los arranques siguientes AEON consulta la última escena del registro activo y sigue los cambios. Revisa el personaje y confirma que la última escena coincide con la partida. **Desactivar automático** olvida la ruta. [Detalles y límites](docs/escritorio.md).
 
-## Atlas I–VI en la compilación local
+## Atlas I–VI y brújula de escritorio
 
-**Brújula F9 · Solo edición experimental local de Windows.** Pulsa **Brújula F9 → Activar F9 y minimizar** y en PoE 2 abre TAB y pulsa F9. El visor muestra F9 ×1 al recibir la primera pulsación. Lee una vez la región central visible del juego en el monitor y descarta la imagen. Deja libre el mapa. Recupera el panel desde la barra de tareas para detenerla. La v3 ensaya [avance por un pasillo de la Tumba](docs/vision-puntual.md#avance-interior-con-v3), además de [regreso al transportador visible y exploración](docs/brujula.md#exploración-y-regreso-temporal-por-f9). [Cobertura, consentimiento y límites](docs/vision-puntual.md).
+**Brújula F9 · Solo edición experimental local de Windows.** Pulsa **Brújula F9 → Activar F9 y minimizar** y en PoE 2 abre TAB y pulsa F9. El visor muestra F9 ×1 al recibir la primera pulsación. Lee una vez la región central visible del juego en el monitor y descarta la imagen. Deja libre el mapa. Recupera el panel desde la barra de tareas para detenerla. La [v5](docs/vision-puntual.md#cruce-de-la-tumba-y-v5) puede señalar el tramo común de varios ramales. Sigue primero la flecha grande. Si aparece «Después», la pequeña anticipa el giro siguiente. Vuelve a pulsar F9 si cambia el mapa. Un rombo sin flecha indica que falta una dirección fiable. También puedes solicitar el [regreso al transportador visible](docs/brujula.md#exploración-y-regreso-temporal-por-f9).
+
+La prueba usa el mismo cruce sintético en 38 escenas de seis actos. El Atlas aporta 30 fichas y la guía de objetivos sigue limitada al acto I. Aún falta medir la utilidad en instancias nuevas. El ensayo no está en la demo ni en los ejecutables estándar de Actions. [Cobertura, consentimiento y límites](docs/vision-puntual.md).
 
 **Solo brújula · Windows local.** Con el rumbo a la vista pulsa **Solo brújula**. La guía se minimiza y el visor deja pasar los clics. Recupera el panel desde la barra de tareas o con **F8 global** si lo activaste. El visor retira la flecha a los 30 s o al cambiar de zona. [Cómo probarlo](docs/escritorio.md#solo-brújula-en-windows).
 
