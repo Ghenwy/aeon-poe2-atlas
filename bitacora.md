@@ -191,3 +191,9 @@ Se amplió la búsqueda de la cruz, se separaron puerta y portal de vuelta y se 
 67/67 Node, 3/3 Rust, 8/8 regresiones, guía, Atlas, navegador y reproducción simulada. Chromium y WebView2 oculto con perfil temporal, siete vistas de diseño y dos controles sin TAB. Mismo resultado en las 85 traslaciones y 105 niveles de la prueba de estabilidad de cinco vistas y dos controles, P95 de cálculo de 219 ms en 165 ejecuciones positivas. La ocultación del desenlace se probó solo en Chromium. [Instrucciones](tests/README.md#ensayo-de-la-rueda).
 
 LISTO_PARA_REVISION local. INCONCLUSO el uso de campo, sin nueva instancia ciega ni prueba de movimiento. Próximo bloque de foco y presentación pasiva. Volver a la compilación habitual sin --tab-lab para desactivar el ensayo. No se tocó el juego ni el perfil real. Sin captura, F9, push, Actions, publicación o coste.
+
+## 16-12-2026 · Solo brújula en Windows
+
+Petición del jugador tras perder el foco al clicar en AEON. [Visor de juego](docs/brujula.md#visor-pasivo--windows) separado del panel con entrada. Cierre al recuperar el panel, zona y giro por canal efímero, retiro en 30 segundos y modo manual secundario en el ensayo. Se corrigió el error al fallar F8 global.
+
+Corte local de Windows x64 con TAB, SHA-256 `8C9F51CFD0A72A9AC1D0E407D087655FD260D4368CFF7768A77CB1F7A4E248D1`. PASA Node 67, Rust 3, Chromium con ocho regresiones de campaña, Atlas, guía, laboratorio y simulador, WebView2 con perfil temporal, nueve PNG de diseño/controles, visor y consulta de punto Win32 con control negativo. Ver [matriz](tests/MATRIZ.md). LISTO_PARA_REVISION del banco local. INCONCLUSO en juego para foco, paso real de clics y primer movimiento. Próximo bloque, revisar la vía de análisis puntual autorizada por el jugador. Sin publicaciones.

@@ -5,15 +5,21 @@
 > [!WARNING]
 > **En desarrollo.** Primer cruce y fijación observados en partida. Falta validar la orientación. [Lista para la primera sesión en Windows](prueba-windows.md) · [Estado del proyecto](estado.md)
 
+## Solo brújula en Windows
+
+Con una indicación activa, pulsa **Solo brújula** en la cabecera. La guía se minimiza. El visor queda encima y deja pasar los clics sobre toda su superficie. Para editar, vuelve a abrir AEON desde la barra de tareas. También puedes usar **F8 global** si lo activaste y está disponible. Si cierras AEON se cierra el visor. El panel de edición sí recibe clics.
+
+El tiempo junto a la flecha cuenta desde el análisis o la primera referencia manual. La dirección representa un primer paso desde aquella posición. El visor la retira al cambiar de escena y a los 30 segundos, un límite preventivo aún por validar. Una imagen antigua se puede analizar pero su fecha real es desconocida. Vuelve a observar tras moverte. El icono de rombo indica que no hay rumbo. Con una zona reconocida y un objetivo pendiente puede aparecer el nombre sin flecha.
+
 ## Ensayo aislado de la brújula
 
-En la [compilación de ensayo con TAB](../tests/README.md) entra en **Cementerio de los eternos** o **Tumba de la consorte**. Pulsa **Analizar PNG** y elige una imagen que ya tengas con el mapa abierto en español. Deja visibles el título de la zona, la cruz, el transportador y la entrada. El resultado representa esa imagen. Puedes elegir otra vista de la misma visita. Pulsa **Quitar** si has cambiado de instancia o escala. Solo se ha ensayado una escala. Ningún objetivo se completa al reconocerlo.
+En la [compilación de ensayo con TAB](../tests/README.md) entra en **Cementerio de los eternos**, **Tumba de la consorte** o **Mausoleo del pretor**. Pulsa **Analizar PNG** y elige una imagen que ya tengas con el mapa abierto en español. Deja visibles el título de la zona, la cruz, el transportador y la entrada. El resultado representa esa imagen. En el Mausoleo puedes acudir a **Modo manual** si prefieres indicar la referencia de la rueda. Puedes elegir otra vista de la misma visita. Pulsa **Quitar** si has cambiado de instancia o escala. Solo se ha ensayado una escala. Ningún objetivo se completa al reconocerlo.
 
 Este selector es de laboratorio, no forma parte de la demo ni del paquete habitual. No se registra F9 ni se captura el juego. Ver [resultados y límites](brujula.md).
 
 ## Qué se puede probar
 
-La app abre una ventana independiente de Tauri 2 con la guía incorporada. Puedes estrecharla, compactar la vista y fijarla sobre otras ventanas. El panel se puede mover con la barra de título. Es interactivo y puede tomar el foco. Un jugador confirmó la zona presente, el cambio al Cementerio y la visibilidad al volver al juego. Faltan pruebas de reconexión en partida, pantalla exclusiva, DPI y varios monitores. No hay transparencia del escritorio ni paso de clics al juego.
+La app abre una ventana independiente de Tauri 2 con la guía incorporada. Puedes estrecharla, compactar la vista y fijarla sobre otras ventanas. El panel se puede mover con la barra de título. Es interactivo y puede tomar el foco. Un jugador confirmó la zona presente, el cambio al Cementerio y la visibilidad al volver al juego. Faltan pruebas de reconexión en partida, pantalla exclusiva, DPI y varios monitores. El visor pasivo está en la revisión local de Windows. Falta probar que los clics llegan a PoE 2 y que se recupera el panel de forma cómoda en partida.
 
 En [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml) selecciona una ejecución de este repositorio para la revisión que quieras verificar. GitHub puede requerir sesión para descargar los artefactos temporales. Los ejecutables son de desarrollo sin firmar. El [paquete de ensayo de Windows x64](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606/artifacts/16893614608) de la revisión `09fdf1f` incluye el ejecutable, el simulador, la guía, la licencia, Cargo.lock y la revisión con el SHA-256. Si caduca, abre el [historial de compilaciones](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml) y elige el artefacto pathfinder-dev-Windows-X64 de la revisión que quieras comprobar. No hay instalador. WebView2 debe estar disponible. En Mac se compila un binario de prueba para Apple Silicon, sin paquete .app ni notarización.
 

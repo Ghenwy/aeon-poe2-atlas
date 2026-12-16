@@ -24,6 +24,8 @@ def exercise(page, files):
         print(page.inner_text("#tabResult").replace("\n", " · "))
 
     # First verify that a stale manual cue cannot coexist with an analysis.
+    expect(page.locator("#bearingPad")).to_be_hidden()
+    page.click("#tabManual")
     page.click("#bearingPad [data-side=SO]")
     page.click("#passOpen")
     expect(page.locator("#gameArrow")).to_have_text("↗")
@@ -41,6 +43,8 @@ def exercise(page, files):
     submit(tomb, "mismatch")
     expect(page.locator("#tabArrow")).to_be_hidden()
     page.click("#tabClear")
+    expect(page.locator("#bearingPad")).to_be_hidden()
+    page.click("#tabManual")
     expect(page.locator("#bearingPad")).to_be_visible()
     expect(page.locator("#gameArrow")).to_be_hidden()
     # The user alone confirms the fragment, here via the regular journal UI.

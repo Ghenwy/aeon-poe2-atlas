@@ -97,6 +97,8 @@ def atlas(page):
     page.select_option("#zone", "mausoleum")
     page.click("#compact")
     before_bearing = page.evaluate("JSON.stringify(localStorage)")
+    if page.locator("#tabCompass").is_visible():
+        page.click("#tabManual")
     expect(page.locator("#bearingPad")).to_be_visible()
     for entry, arrow in zip(["N","NE","E","SE","S","SO","O","NO"], "↓↙←↖↑↗→↘"):
         page.click(f"#bearingPad [data-side={entry}]")

@@ -18,9 +18,13 @@
   <div id="playControls" hidden>
     <div class="row">
       <label><input id="pin" type="checkbox" checked> Siempre visible</label>
-      <button id="autoZone" class="gold">Activar zona automática</button>
+      <label title="Atajo para abrir el panel desde otra ventana"><input type="checkbox" id="hotkey"> F8 global</label>
+      <button type="button" id="playHud" hidden aria-pressed="false" title="Visor sin clics. Vuelve desde la barra de tareas o con F8 global si lo activaste.">Solo brújula</button>
     </div>
-    <small id="liveState" role="status">Comprobando conexión…</small>
+    <div class="playStatus">
+      <small id="liveState" role="status">Comprobando conexión…</small>
+      <button id="autoZone">Activar zona automática</button>
+    </div>
   </div>
   <div class="hero">
     <div class="kicker">Path of Exile 2 &nbsp; / &nbsp; Acto I</div>
@@ -51,6 +55,7 @@
           <button type="button" class="gold" id="tabOpen">Analizar PNG</button>
           <button type="button" id="tabClear" hidden>Quitar</button>
           <input type="file" id="tabFile" accept="image/png" hidden>
+          <button type="button" id="tabManual" hidden aria-controls="gameCompass" aria-expanded="false">Modo manual</button>
           <small>Solo la imagen elegida</small>
         </div>
       </div>
@@ -136,7 +141,6 @@
       <button id="otherLog">Elegir otro Client.txt y recordar</button>
       <button id="start">Solo cambios nuevos · Esta sesión</button> <button id="stop" disabled>Desconectar</button>
       <button id="forgetLog" hidden>Olvidar Client.txt</button>
-      <label><input type="checkbox" id="hotkey"> F8 global</label>
     </div>
     <p id="logState" role="status">Desconectado</p>
   </details>

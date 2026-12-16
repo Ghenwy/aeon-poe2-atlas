@@ -107,6 +107,7 @@ function showClues(zone){
     cueZone=zone;
     rejected.clear();
     fieldPanel.reset();
+    delete $('advice').dataset.at;
     $('evidence').replaceChildren(new Option('Selecciona una pista…','-1'));
     if(data){
       $('question').textContent=data.question;
@@ -115,7 +116,10 @@ function showClues(zone){
   }
   preview();
 }
-$('evidence').onchange=preview;
+$('evidence').onchange=()=>{
+  $('advice').dataset.at=String(Date.now());
+  preview();
+};
 $('rejectCue').onclick=()=>{
   const index=Number($('evidence').value);
   if(rejected.has(index))rejected.delete(index);
@@ -430,9 +434,9 @@ function connectionState(){
 async function stop(forget=false){
   follow=false;initial=false;epoch++;clearTimeout(timer);
   $('logState').textContent='Desconectado';
-  if(detected){
-    detected=null;unavailable=false;render();
-  }
+  cueZone=null;
+  if(detected){detected=null;unavailable=false;}
+  render();
   $('source').textContent='Selección manual';
   connecting=true;connectionState();
   try{
@@ -481,6 +485,7 @@ if(invoke){
   document.querySelectorAll('.web').forEach(el=>el.hidden=true);
   window.addEventListener('aeon-menu',options);
   $('playControls').hidden=false;
+  if(typeof setupPlayHud==='function')setupPlayHud();
   async function connect(resume,automatic,useSteam=false){
     if(connecting||follow)return;
     const token=++epoch;
@@ -521,14 +526,16 @@ if(invoke){
   invoke('steam_available').then(available=>{steam=available;connectionState();}).catch(()=>{});
   connect(true,true);
   $('hotkey').onchange=async e=>{
-    const enabled=e.target.checked;
+    const key=e.target,enabled=key.checked;
+    key.disabled=true;
     try{
       await invoke('hotkey',{enabled});
       globalKey=enabled;
     }catch{
-      $(id).checked=!enabled;
-      message('F8 global no disponible. Utiliza el botón de navegación.');
-    }
+      key.checked=globalKey;
+      message(enabled?'F8 global no disponible. Utiliza el botón de navegación.':
+        'F8 global sigue activo. Cierra AEON para liberarlo.');
+    }finally{key.disabled=false;}
   };
 }
 for(const z of zones)$('zone').add(new Option(z.es,z.id));

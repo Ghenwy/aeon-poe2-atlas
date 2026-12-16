@@ -6,6 +6,8 @@ En Windows con PoE 2, el jugador confirmó que AEON identificó la zona inicial 
 
 [Demo del acto I](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Laboratorio](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants) · [Requisitos](PRD.md) · [Historial](../bitacora.md) · [Versiones](../CHANGELOG.md)
 
+**Visor de Windows.** [Solo brújula](escritorio.md#solo-brújula-en-windows) en el código local. Paso de clics comprobado por consulta de destino Win32 fuera de pantalla, con contraprueba. Sigue pendiente la experiencia con PoE 2 y la restauración desde la barra de tareas o F8 global.
+
 **Prioridad actual.** [Brújula con mapa parcial](brujula.md), primer giro útil sin pedirle al jugador que resuelva la orientación. Ensayo aislado en Windows con siete PNG de diseño de tres zonas y dos controles negativos adicionales. [Rueda y portal](brujula.md#rueda-del-mausoleo-y-retorno) observados en la misma visita después de encontrar a Draven. La estimación y la abstención se conservan al desplazar las cinco vistas de diseño y variar su brillo. La captura puntual sigue aplazada. Cero recorridos reservados para medir el acierto.
 
 ## Qué problema intentamos resolver

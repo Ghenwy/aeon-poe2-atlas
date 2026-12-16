@@ -80,3 +80,10 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 | 008, 010, 013, 014 | Confundir pilares con rueda, salida con giro o falta de título con otra zona | PASA Node en 24 proyecciones y controles de geometría, Chromium y WebView2 en los dos recortes de una sola visita de diseño. ← hacia la salida SO en la segunda vista. En Chromium se repite ocultando el desenlace | Repetir a ciegas antes de Draven y contrastar el desvío lateral. Sin evaluación independiente |
 | 004, 015, 018 | El portal completa un paso o traslada un rumbo a otro perfil | PASA sin cambios de progreso por análisis. La confirmación explícita de un fragmento orienta hacia el otro. Cambio de personaje y título contradictorio borran la flecha | Otras instancias y portal usado en el cliente |
 | 008, 012 | Cuatro rejillas aceptan un falso atajo por el exterior | Detectado en diseño. Añadida exclusión del exterior. Se retira el rumbo a la entrada, se conserva ← al portal. Sin consenso de variantes probado | Huecos en paredes interiores, distancias, otras escalas y geometrías |
+
+## Visor pasivo · 16-12-2026
+
+| RF | Riesgo y prueba | Resultado | Pendiente |
+|---|---|---|---|
+| 005, 008 | Interceptar el ratón o el foco con Solo brújula | PASA WebView2 y consulta de destino Win32 fuera de pantalla en ventanas de prueba. Control negativo con y sin transparencia, sin inyección de eventos | Minimización, restauración por barra y F8 global, foco y clics con el juego. DPI variable y macOS |
+| 005, 008, 018 | Error de registro, sesión cruzada o rumbo antiguo | PASA Chromium con rechazo simulado de F8 y dos sesiones. WebView2 retira el giro tras 30 s simulados o cambio de zona. Segundo visor se cierra con la guía | Atajo global real con otro programa, tiempo de reacción con la ventana minimizada y utilidad de la caducidad |

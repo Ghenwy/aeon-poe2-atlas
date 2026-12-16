@@ -69,6 +69,8 @@ def exercise(runtime, folder, exe):
                 expect(page.locator("#atlasZone option:checked")).to_have_text(title)
                 page.click("#closeAtlas")
             if scene == "Mausoleo del pretor":
+                if page.locator("#tabCompass").is_visible():
+                    page.click("#tabManual")
                 page.click("#bearingPad [data-side=SO]")
                 page.click("#passOpen")
                 expect(page.locator("#gameArrow")).to_have_text("↗")

@@ -80,6 +80,7 @@ def exercise(page, files):
     page.select_option("#zone", "mausoleum")
     expect(page.locator("#tabCompass")).to_be_visible()
     expect(page.locator("#tabArrow")).to_be_hidden()
+    page.click("#tabManual")
     page.click("#bearingPad [data-side=SO]")
     page.click("#passOpen")
     expect(page.locator("#gameArrow")).to_have_text("↗")

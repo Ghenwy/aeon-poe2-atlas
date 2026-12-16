@@ -9,6 +9,10 @@ function createTabCompass(manual){
     ticket++;
     clearInterval(timer);
     panel.dataset.state='idle';
+    delete panel.dataset.manual;
+    $('tabManual').setAttribute('aria-expanded','false');
+    $('tabManual').textContent='Modo manual';
+    delete panel.dataset.at;
     $('tabSource').textContent='Mapa TAB · PNG local';
     arrow.hidden=true;
     arrow.textContent='';
@@ -62,6 +66,7 @@ function createTabCompass(manual){
     }
     if(entry){
       const start=Date.now();
+      panel.dataset.at=String(start);
       const age=()=>$('tabAge').textContent='Análisis de hace '+Math.floor((Date.now()-start)/1000)+' s';
       age();timer=setInterval(age,1000);
     }
@@ -93,6 +98,16 @@ function createTabCompass(manual){
     }
   }
   $('tabClear').onclick=()=>clear();
+  $('tabManual').onclick=()=>{
+    const open=panel.dataset.manual===undefined;
+    clear();
+    manual.reset();
+    if(open){
+      panel.dataset.manual='true';
+      $('tabManual').setAttribute('aria-expanded','true');
+      $('tabManual').textContent='Cerrar modo manual';
+    }
+  };
   return {visit(zone,rows){
     clear();
     panel.hidden=!['cemetery','tomb','mausoleum'].includes(zone);
@@ -104,7 +119,8 @@ function createTabCompass(manual){
     $('tabMessage').textContent=targets[0]==='draven'?'En el cruce, analiza una imagen con TAB abierto.':
       targets[0]==='cemetery'?'Regreso al Cementerio · elige una imagen con TAB abierto.':
       targets.length?'Elige un PNG con TAB abierto en español.':'Elige un PNG para situar la entrada y tu posición.';
-    $('tabOpen').onclick=()=>{clear(true);picker.click();};
+    $('tabManual').hidden=!targets.includes('draven');
+    $('tabOpen').onclick=()=>{clear(true);manual.reset();picker.click();};
     picker.oncancel=()=>{if(picker.isConnected)clear();};
     picker.onchange=()=>{
       const file=picker.files[0];

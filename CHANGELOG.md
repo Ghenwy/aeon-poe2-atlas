@@ -2,6 +2,8 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- **Solo brújula** en Windows. Visor semitransparente sin foco con caducidad de la flecha. Se recupera el panel desde la barra de tareas. F8 global se muestra en la cabecera y recupera su estado al fallar el registro. Las preguntas manuales del Mausoleo son opcionales en la edición TAB.
+
 - Brújula de ensayo para el Mausoleo. Busca la rueda en TAB, propone un primer giro de exploración y distingue el portal de vuelta de la entrada. Se filtran atajos por el exterior. Tras confirmar un fragmento, la guía retoma el paso del otro fragmento o la puerta del Cementerio.
 
 - Brújula TAB con orientación corregida en campo abierto y al acercarse a una puerta. La rejilla se desplaza con la cruz. Se toleran pequeños desfases uniformes de brillo cuando dos colores de la interfaz los confirman.

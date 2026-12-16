@@ -47,10 +47,16 @@ fieldset{border:1px solid var(--edge);border-radius:5px;margin:15px 0;min-width:
 #playControls{background:#122523;border:1px solid #405852;border-radius:6px;margin-bottom:9px;padding:7px 10px}
 #playControls .row{gap:5px}
 #playControls label{display:flex;align-items:center;gap:4px;font-size:13px;cursor:pointer}
-#pin{width:16px;height:16px;margin:0}
-#autoZone{font-size:13px;padding:5px 8px}
-#liveState{display:block;color:var(--mint);margin-top:4px;line-height:1.35}
-@media(max-width:400px){#playControls{padding:6px}#autoZone,#playControls label{font-size:12px}#autoZone{padding:5px}}
+#pin,#hotkey{width:16px;height:16px;margin:0}
+#autoZone,#playHud{font-size:13px;padding:5px 8px}
+#playHud{border-color:var(--gold);color:var(--gold);font-weight:600}
+#playHud::before{content:"◈";margin-right:5px}
+.playStatus{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid #ffffff20}
+#autoZone{color:var(--mint);max-width:48%;line-height:1.2}
+#liveState{display:block;color:var(--mint);line-height:1.35}
+.compact #liveState{font-size:12px}
+@media(min-width:660px){#playControls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}#playControls .row{gap:14px}.playStatus{flex:1;min-width:250px;gap:12px;padding:0 0 0 14px;margin:0;border-left:1px solid #ffffff20;border-top:0}}
+@media(max-width:400px){#playControls{padding:6px}#autoZone,#playHud,#playControls label{font-size:12px}#autoZone,#playHud{padding:5px}}
 .compact .hero,.compact aside,.compact footer,.compact nav a,.compact .brand,.compact #clue,.compact #journal{display:none}
 .compact .columns{display:block}.compact .bar{padding-top:0}
 [hidden]{display:none!important}
@@ -164,7 +170,9 @@ header .alpha{margin-right:auto}
 .tabLead{display:flex;align-items:center;gap:12px;padding:12px 0}
 #tabArrow{display:grid;place-items:center;flex:none;width:68px;height:68px;border:1px solid var(--tone);border-radius:50%;font:56px/1 "Segoe UI Symbol",sans-serif;color:var(--tone);background:radial-gradient(#253837,#0a1617)}
 #tabCompass:is([data-state="probe"],[data-state="explore"]) #tabArrow{border-style:dashed}
-#tabCompass:not([hidden]):not([data-state="idle"]) ~ #gameCompass{display:none}
+#tabCompass:not([hidden]):not([data-manual]) ~ #gameCompass{display:none}
+#tabCompass[data-manual] #tabResult,#tabCompass[data-manual] .row,#tabManual:not([hidden])~small{display:none}
+#tabCompass[data-manual] #tabManual{border-color:var(--gold);color:var(--gold)}
 #tabCompass .tabLead>div{min-width:0;overflow-wrap:anywhere}
 #tabTarget{font-size:17px;line-height:1.18}
 #tabMessage{display:block;color:var(--tone);margin-top:3px}

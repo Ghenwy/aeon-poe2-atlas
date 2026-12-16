@@ -75,3 +75,14 @@ python tests/e2e/mausoleum.py local/bearing/debug/aeon-pathfinder.exe @rueda
 ```
 
 Conservar como evidencia los recuentos, la abstención de la primera vista, el primer giro y la ausencia de cambios en el diario. El segundo flujo usa un perfil temporal. Solo el primero oculta regiones del mapa en memoria. Los ensayos de `tests/interior.test.js` y `tests/wheel.test.js` no necesitan imágenes privadas.
+
+## Visor pasivo
+
+Con la edición de ensayo TAB preparada y su ejecutable debug de Windows ejecutar
+
+```powershell
+python tests/e2e/play.py
+python tests/e2e/hud.py local/bearing/debug/aeon-pathfinder.exe rueda.png
+```
+
+El primer recorrido usa un puente de prueba en Chromium para simular una colisión al activar o liberar F8, el fallo al crear el visor y dos sesiones con rumbos diferentes. No registra teclas reales. El segundo usa las ventanas del proceso de ensayo en WebView2 y una escena sintética. Solo sobre ese proceso se solapan fuera del escritorio sus dos ventanas. Se comprueban los estilos Win32 y el destinatario del punto al retirar y reponer la transparencia a los clics. La prueba falla si cambia la ventana activa durante la consulta. A continuación avanza el reloj de la vista, comprueba cambio de escena, reapertura y salida sin proceso huérfano. No simula pulsaciones de sistema ni requiere abrir el juego. Sin los PNG privados dejar esta parte sin ejecutar.

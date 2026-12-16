@@ -5,7 +5,7 @@
 | Hito | Situación | Depende de | Evidencia exigida para aceptar |
 |---|---|---|---|
 | 0.1 Investigación | Parcial. 331 archivos, 80 grupos, tres series estudiadas en detalle y muestras de diseño | Parche e instancias reservadas | Revisar fuentes y licencias, contrastar hipótesis y documentar decisión de viabilidad con datos |
-| 0.2 Aplicación | Parcial. Ventana, F8 local y perfiles en este PC. Fijación y cambio al Cementerio observados en partida | 0.1, cliente, foco | Registro ES/EN, portal, vuelta, recuperación, DPI, F8 global sin interferencia y persistencia de personajes en Windows |
+| 0.2 Aplicación | Parcial. Ventana, F8 local y perfiles en este PC. Fijación y cambio al Cementerio observados en partida. Visor pasivo probado fuera de pantalla | 0.1, cliente, foco | Registro ES/EN, portal, vuelta, recuperación, DPI, F8 global sin interferencia y persistencia de personajes en Windows |
 | 0.3 Explorador | Parcial. Grafo editorial del acto I | 0.2 y catálogo contrastado | Cinco zonas recorridas, categorías y permanentes verificados, cero omisiones críticas o confirmaciones falsas |
 | 0.4 Cartografía | Parcial. Atlas manual, brújula en la guía y esquema exterior del Cementerio | 0.3 e instancias de diseño | Variantes SVG propias, elección y orientación manual, descarte y abstención comprobados |
 | 0.5 MVP | Parcial. Rutas simuladas | 0.3–0.4 | Multidestino útil sin capturas, costes y requisitos contrastados con recorridos y observación humana |
@@ -21,7 +21,7 @@ La [brújula](brujula.md) precede ahora a la ampliación de contenido. Mantener 
 
 1. RF-001, 007, 008 y 018. Conservar la escena consentida y comprobar posición, entrada, contorno parcial y primer tramo sin pedir una dirección al jugador. El ensayo del Cementerio tiene tres alineaciones de una misma visita y ningún recorrido independiente. Verificar otra instancia y escala. Ante una escena desconocida o un paso incompatible retirar el rumbo.
 2. RF-009, 011–014. [Rueda y retorno](brujula.md#rueda-del-mausoleo-y-retorno) probados con imágenes de una visita posterior al jefe. Comparar la rueda del Mausoleo y un recorrido lateral **antes** de descubrir la sala. Preparar esquemas propios, contraste de orientación, caso ambiguo y recuperación ante contradicción. Comprobar qué primer giro comparten las variantes. Evaluar por separado anticipación y camino a un marcador ya visible.
-3. RF-005, 015–017. Repetir con tres propuestas, comprobar prioridades y advertencia de salida. Probar vista pasiva, recuperación de controles y foco en Windows. Al jugador le corresponde decidir si resulta útil mientras juega. Mantener F9 aplazado y la vía manual operativa.
+3. RF-005, 015–017. Repetir con tres propuestas, comprobar prioridades y advertencia de salida. Verificar el visor pasivo en el juego y la vuelta a los controles. El ensayo Win32 ya distingue la ventana inferior del visor. Al jugador le corresponde decidir si resulta útil mientras juega. Mantener F9 aplazado y la vía manual operativa.
 4. Si el primer tramo supera el contraste, extender por familias de referencias, con procedencia y parche. Medir cobertura y errores por acto. Aceptar la campaña completa solo al cumplir el inventario y los criterios de 0.9.
 
 ## Extensión a toda la campaña

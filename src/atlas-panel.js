@@ -15,6 +15,7 @@ function createGameCompass(){
     arrow.textContent='';
     arrow.removeAttribute('aria-label');
     $('bearingAge').textContent='';
+    delete panel.dataset.at;
     // Ogham already has an entry selector in the campaign. Do not show two headings.
     const farms=card?.id==='farms';
     panel.hidden=!card||(farms&&!firstSeen);
@@ -34,6 +35,7 @@ function createGameCompass(){
       const side=Object.keys(Navigation.compass).find(k=>Navigation.compass[k]===result.arrow);
       arrow.setAttribute('aria-label','Rumbo de prueba '+side);
       message=side+' · Tramo de prueba';
+      panel.dataset.at=String(firstSeen);
       age();
       timer=setInterval(age,1000);
     }else if(question){
@@ -178,6 +180,8 @@ function setupAtlas(currentZone,gameCompass){
   $('atlasProject').onclick=()=>{
     if($('atlasLinks').open||!gameCompass.accepts(selected))return;
     if(!Navigation.evaluate(selected,observations).arrow)return;
+    const tab=$('tabCompass');
+    if(!tab.hidden&&!$('tabManual').hidden&&!tab.dataset.manual)$('tabManual').click();
     gameCompass.project(observations,firstSeen);
     dialog.close();
     $('gameCompass').scrollIntoView({block:'nearest'});

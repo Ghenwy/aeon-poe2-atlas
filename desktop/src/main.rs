@@ -1,4 +1,5 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
+mod hud;
 mod log;
 use std::sync::Mutex;
 use tauri::{Manager, State, WebviewWindow};
@@ -169,6 +170,7 @@ fn main() {
         }
     }
     tauri::Builder::default()
+        .on_window_event(hud::restore)
         .manage(Reader::default())
         .manage(PanelSize::default())
         .plugin(tauri_plugin_global_shortcut::Builder::new().with_handler(|app,_,event|{
@@ -181,6 +183,6 @@ fn main() {
                 }
             }
         }).build())
-        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,pin,hotkey,panel_size,guide_ready,smoke_complete])
+        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,guide_ready,smoke_complete])
         .run(context).expect("Error al iniciar AEON POE2 PathFinder");
 }
