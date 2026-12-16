@@ -63,3 +63,15 @@ Para salir del ensayo pulsar Quitar y cerrar el ejecutable experimental. Regener
 Con la compilación local de ensayo y los mismos siete archivos de diseño, ejecutar `python tests/e2e/tab_map.py --stability @casos`. Primero exige el resultado esperado de cada caso. Después compara la decisión completa con la original en 17 posiciones del contenido central y 15 niveles de brillo. El interior se prueba también solicitando el regreso al Cementerio. Incluir dos negativos sin TAB. Los cambios se aplican a búferes temporales y se descartan. No se escribe ninguna imagen ni se usa el cliente del juego.
 
 El P95 por rango más próximo mide únicamente `TabRoute.analyze` en Chromium sobre las cinco vistas positivas y sus variaciones. Excluye selector, lectura, decodificación, interfaz y compositor. Para repetir la geometría sin imágenes basta con `node --test tests/compass.test.js tests/tab-map.test.js`.
+
+## Ensayo de la rueda
+
+Generar el ensayo nativo con `node tools/prepare.mjs --native --tab-lab` y compilar en un destino local aparte. Con las dos imágenes de la misma visita al Mausoleo y una de la Tumba obtenidas voluntariamente y fuera del repositorio, ejecutar en este orden
+
+```powershell
+$rueda = @('recorte.png','rueda.png','tumba.png')
+python tests/e2e/mausoleum.py --dist @rueda
+python tests/e2e/mausoleum.py local/bearing/debug/aeon-pathfinder.exe @rueda
+```
+
+Conservar como evidencia los recuentos, la abstención de la primera vista, el primer giro y la ausencia de cambios en el diario. El segundo flujo usa un perfil temporal. Solo el primero oculta regiones del mapa en memoria. Los ensayos de `tests/interior.test.js` y `tests/wheel.test.js` no necesitan imágenes privadas.

@@ -153,3 +153,23 @@ test('todos los destinos se pueden recorrer desde las 16 zonas sin completar por
     assert.equal(state.status[goal.id],'done',source.id+' → '+goal.id);
   }
 });
+
+test('The confirmed fragment activates a return via the cemetery without completing its other steps',()=>{
+  for(const [zone,here,other] of [['tomb','asinia','draven'],['mausoleum','draven','asinia']]){
+    const s={...defaults(),zone};
+    assert.deepEqual(suggest(s).map(r=>r.task.id),[here]);
+    for(const state of ['skip','locked','na']){
+      s.status[here]=state;
+      assert.deepEqual(suggest(s),[]);
+    }
+    s.status[here]='done';
+    assert.deepEqual(suggest(s).map(r=>r.route),[[zone,'cemetery',entries[other].zone]]);
+    assert.equal(s.status[other],undefined);
+    assert.deepEqual(suggest({...s,filter:['spirit']}),[]);
+    assert.deepEqual(suggest({...s,mode:'focus',target:here}),[]);
+    s.status[other]='done';
+    assert.deepEqual(suggest(s).map(r=>r.route),[[zone,'cemetery']]);
+    s.status.gate='done';
+    assert.deepEqual(suggest(s),[]);
+  }
+});

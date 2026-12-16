@@ -1,13 +1,15 @@
 'use strict';
 // A separate, opt-in desktop build. The input only accepts a manually chosen local file.
-function createTabCompass(){
+function createTabCompass(manual){
   const panel=$('tabCompass'),arrow=$('tabArrow'),result=$('tabResult');
   let ticket=0,timer,previous;
+  const sideOf=arrow=>Object.keys(Navigation.compass).find(k=>Navigation.compass[k]===arrow);
   function clear(keepOutline=false){
     if(!keepOutline)previous=null;
     ticket++;
     clearInterval(timer);
     panel.dataset.state='idle';
+    $('tabSource').textContent='Mapa TAB · PNG local';
     arrow.hidden=true;
     arrow.textContent='';
     arrow.removeAttribute('aria-label');
@@ -17,10 +19,16 @@ function createTabCompass(){
     $('tabTarget').textContent='Brújula de prueba';
     $('tabMessage').textContent='Elige un PNG con TAB abierto en español.';
   }
-  function show({state,routes=[],entry,registration}){
+  function show({state,routes=[],entry,registration,side,source}){
     if(state!=='unaligned')previous=registration?.outline;
     const first=routes[0];
-    const label=route=>route.target?atlas[route.target].es:'Explorar el borde visible';
+    const label=route=>{
+      if(route.target==='wheel')return 'Rueda · salida '+sideOf(side);
+      if(route.target==='portal')return 'Portal al Cementerio';
+      if(route.target==='cemetery')return 'Entrada al Cementerio';
+      return route.target?atlas[route.target].es:'Explorar el borde visible';
+    };
+    if(source==='context')$('tabSource').textContent='Zona de la guía · TAB';
     panel.dataset.state=state;
     $('tabClear').hidden=false;
     const descriptions={
@@ -31,17 +39,20 @@ function createTabCompass(){
       unclear:'Falta la cruz, la entrada o el transportador.',
       conflict:'Los marcadores se contradicen.',
       located:entry?'Entrada · '+atlas[entry].es:'',
+      wheel:'Rueda visible · paso incierto',
+      mouth:'En la salida de la rueda · comprueba el siguiente tramo',
+      probe:'Prueba este primer giro. Si el paso se cierra, descarta el rumbo.',
       explore:'Queda mapa por descubrir',
       route:'Primer tramo estimado',
       marker:'Acceso visible · tramo incierto',
       here:'Aquí · junto al acceso'
     };
-    $('tabTarget').textContent=first?label(first):entry?'Posición en la imagen':'Sin rumbo';
+    $('tabTarget').textContent=first?label(first):state==='mouth'||state==='wheel'?
+      'Cruce del Mausoleo':entry?'Posición en la imagen':'Sin rumbo';
     $('tabMessage').textContent=descriptions[state]+(registration?.state==='aligned'?' · Contornos compatibles':'');
     if(first?.arrow){
       arrow.textContent=first.arrow;
-      const side=Object.keys(Navigation.compass).find(k=>Navigation.compass[k]===first.arrow);
-      arrow.setAttribute('aria-label','Dirección de prueba '+side);
+      arrow.setAttribute('aria-label','Primer giro de prueba '+sideOf(first.arrow));
       arrow.hidden=false;
     }
     for(const route of routes.slice(1)){
@@ -84,12 +95,15 @@ function createTabCompass(){
   $('tabClear').onclick=()=>clear();
   return {visit(zone,rows){
     clear();
-    panel.hidden=zone!=='cemetery'&&zone!=='tomb';
+    panel.hidden=!['cemetery','tomb','mausoleum'].includes(zone);
     // A selector opened in a previous visit must never supply the next visit.
     const old=$('tabFile'),picker=old.cloneNode(false);
     old.replaceWith(picker);
     if(panel.hidden)return;
-    const targets=rows.map(r=>r.route[1]).filter(Boolean);
+    const targets=rows.map(r=>r.route[1]||(zone==='mausoleum'&&r.task.id==='draven'?'draven':null)).filter(Boolean);
+    $('tabMessage').textContent=targets[0]==='draven'?'En el cruce, analiza una imagen con TAB abierto.':
+      targets[0]==='cemetery'?'Regreso al Cementerio · elige una imagen con TAB abierto.':
+      targets.length?'Elige un PNG con TAB abierto en español.':'Elige un PNG para situar la entrada y tu posición.';
     $('tabOpen').onclick=()=>{clear(true);picker.click();};
     picker.oncancel=()=>{if(picker.isConnected)clear();};
     picker.onchange=()=>{
@@ -97,6 +111,7 @@ function createTabCompass(){
       picker.value='';
       if(!file||!picker.isConnected)return;
       clear(true);
+      manual.reset();
       panel.dataset.state='reading';
       $('tabMessage').textContent='Analizando el mapa…';
       analyze(file,zone,targets,ticket);

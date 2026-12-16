@@ -2,6 +2,8 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- Brújula de ensayo para el Mausoleo. Busca la rueda en TAB, propone un primer giro de exploración y distingue el portal de vuelta de la entrada. Se filtran atajos por el exterior. Tras confirmar un fragmento, la guía retoma el paso del otro fragmento o la puerta del Cementerio.
+
 - Brújula TAB con orientación corregida en campo abierto y al acercarse a una puerta. La rejilla se desplaza con la cruz. Se toleran pequeños desfases uniformes de brillo cuando dos colores de la interfaz los confirman.
 
 - [Brújula experimental en Windows](docs/brujula.md) para imágenes TAB elegidas de una en una en Cementerio y Tumba. Reconoce referencias, compara contornos y distingue exploración, primer tramo estimado, llegada e incertidumbre. Se limpia al cambiar de visita. Solo en la compilación local de ensayo, sin captura de pantalla ni F9.

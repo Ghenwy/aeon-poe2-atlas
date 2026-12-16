@@ -72,3 +72,11 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 |---|---|---|---|
 | 008 | Empate por orden de visita, puerta cercana, obstáculo al redondear. Barrido en suelo libre y ocho desvíos | PASA Node. 360/360 a 250 px y 11 520/11 520 a radios de 21 a 120 px. Pruebas independientes del cálculo del sector | Primer giro observado por el jugador |
 | 008, 010 | Inestabilidad de proyección o brillo. Repetir imágenes sin escribir archivos | PASA Chromium. 85/85 traslaciones y 105/105 niveles, incluidos 30 negativos. Núcleo de cálculo P95 184 ms, máximo 234 ms en 165 ejecuciones con las cinco vistas de diseño | Variantes independientes, resolución, gamma, tiempos completos en Windows y coste durante el juego |
+
+## Rueda y regreso · 16-12-2026
+
+| RF | Riesgo y prueba | Resultado | Pendiente |
+|---|---|---|---|
+| 008, 010, 013, 014 | Confundir pilares con rueda, salida con giro o falta de título con otra zona | PASA Node en 24 proyecciones y controles de geometría, Chromium y WebView2 en los dos recortes de una sola visita de diseño. ← hacia la salida SO en la segunda vista. En Chromium se repite ocultando el desenlace | Repetir a ciegas antes de Draven y contrastar el desvío lateral. Sin evaluación independiente |
+| 004, 015, 018 | El portal completa un paso o traslada un rumbo a otro perfil | PASA sin cambios de progreso por análisis. La confirmación explícita de un fragmento orienta hacia el otro. Cambio de personaje y título contradictorio borran la flecha | Otras instancias y portal usado en el cliente |
+| 008, 012 | Cuatro rejillas aceptan un falso atajo por el exterior | Detectado en diseño. Añadida exclusión del exterior. Se retira el rumbo a la entrada, se conserva ← al portal. Sin consenso de variantes probado | Huecos en paredes interiores, distancias, otras escalas y geometrías |

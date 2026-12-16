@@ -163,7 +163,9 @@ header .alpha{margin-right:auto}
 #tabAge{font-size:11px;font-variant-numeric:tabular-nums}
 .tabLead{display:flex;align-items:center;gap:12px;padding:12px 0}
 #tabArrow{display:grid;place-items:center;flex:none;width:68px;height:68px;border:1px solid var(--tone);border-radius:50%;font:56px/1 "Segoe UI Symbol",sans-serif;color:var(--tone);background:radial-gradient(#253837,#0a1617)}
-#tabCompass[data-state="explore"] #tabArrow{border-style:dashed}
+#tabCompass:is([data-state="probe"],[data-state="explore"]) #tabArrow{border-style:dashed}
+#tabCompass:not([hidden]):not([data-state="idle"]) ~ #gameCompass{display:none}
+#tabCompass .tabLead>div{min-width:0;overflow-wrap:anywhere}
 #tabTarget{font-size:17px;line-height:1.18}
 #tabMessage{display:block;color:var(--tone);margin-top:3px}
 #tabExtras>div{display:grid;grid-template-columns:26px 1fr;align-items:center;padding:7px 0;border-top:1px solid var(--edge);font-size:14px}

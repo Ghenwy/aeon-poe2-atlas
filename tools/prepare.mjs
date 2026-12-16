@@ -6,7 +6,7 @@ process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const native=process.argv.includes('--native');
 const out=native?'dist':'site';
 const tabLab=native&&process.argv.includes('--tab-lab');
-const extra=tabLab?['src/tab-map.js','src/tab-route.js','src/tab-panel.js']:[];
+const extra=tabLab?['src/tab-map.js','src/tab-wheel.js','src/tab-route.js','src/tab-panel.js']:[];
 rmSync(out,{recursive:true,force:true});
 for(const name of ['','/src','/assets']) mkdirSync(out+name,{recursive:true});
 for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/field.js','src/field-panel.js','src/guide.js','src/guide.css','src/app.js','src/patterns.js','src/ford.js','src/engine.js','src/fixture.js','assets/atlas.jpg',

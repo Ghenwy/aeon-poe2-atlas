@@ -152,7 +152,7 @@ function showStatus(g){
   return menu;
 }
 const gameCompass=createGameCompass();
-const tabCompass=typeof createTabCompass==='function'?createTabCompass():null;
+const tabCompass=typeof createTabCompass==='function'?createTabCompass(gameCompass):null;
 function render(){
   const s=current(),zone=atlas[s.zone];
   $('profile').replaceChildren(...profiles.map((p,i)=>new Option(p.name,String(i))));

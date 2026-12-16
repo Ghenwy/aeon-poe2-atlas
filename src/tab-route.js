@@ -9,8 +9,78 @@ const TabRoute=(()=>{
   }
   const point=({cols},index)=>({x:index%cols,y:Math.floor(index/cols)});
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  // TAB opacity can change while UI labels keep their original colours.
+  // Estimate the dominant contour from the projected map, never from chat.
+  function wallLevel({data,width,height}){
+    const tones=new Uint32Array(164);
+    for(let y=16;y<height*.88;y+=2)for(let x=Math.round(width*.18);x<width*.82;x+=2){
+      const p=4*(y*width+x),r=data[p],g=data[p+1],b=data[p+2];
+      if(r>=88&&r<=160&&Math.abs(r-g)<=4&&Math.abs(1.37*r-b)<5)tones[r]++;
+    }
+    let peak=112,best=24;
+    for(let i=90;i<159;i++){
+      const count=tones[i]+tones[i-1]+tones[i+1];
+      if(count>best){best=count;peak=i;}
+    }
+    return peak;
+  }
+  // An isolated wall or a broken blue line must not turn the exterior into
+  // a shortcut. Close short gaps for an outside flood only. The original
+  // walls, fog and missing cells can only become more restrictive.
+  function excludeExterior({step,cells,cols,rows},start){
+    const n=cells.length,r=Math.ceil(24/step);
+    const mask=new Uint8Array(n),queue=new Int32Array(n);
+    function protect(i,radius){
+      const col=i%cols,row=Math.floor(i/cols);
+      const lo=Math.max(0,col-radius),hi=Math.min(cols,col+radius+1);
+      for(let y=Math.max(0,row-radius);y<=Math.min(rows-1,row+radius);y++){
+        mask.fill(1,y*cols+lo,y*cols+hi);
+      }
+    }
+    for(let i=0;i<n;i++)if(cells[i]===1||cells[i]===2)protect(i,r);
+    // A strip flanked by two visible walls can be an open-ended corridor.
+    // Shield it only from the outside flood. This never clears an obstacle.
+    function corridor(at,limit,stride){
+      let last=-Infinity;
+      for(let j=0;j<limit;j++,at+=stride){
+        if(cells[at]!==1)continue;
+        if((j-last)*step<=120){
+          for(let k=at-stride;k>at-(j-last)*stride;k-=stride)mask[k]=1;
+        }
+        last=j;
+      }
+    }
+    for(let i=0;i<rows;i++)corridor(i*cols,cols,1);
+    for(let i=0;i<cols;i++)corridor(i,rows,cols);
+    // Keep an open room around a positively located player in the same pass.
+    if(start>=0&&cells[start]===0)protect(start,2*r);
+    let end=0;
+    function reach(i,phase){
+      if(i<0||i>=n||mask[i]!==phase||cells[i]===1||cells[i]===2)return;
+      mask[i]=2;
+      queue[end++]=i;
+    }
+    for(let i=0;i<cols;i++){reach(i,0);reach(n-1-i,0);}
+    for(let i=0;i<n;i+=cols){reach(i,0);reach(i+cols-1,0);}
+    function spread(i,phase){
+      reach(i-cols,phase);reach(i+cols,phase);
+      if(i%cols>0)reach(i-1,phase);
+      if(i%cols+1<cols)reach(i+1,phase);
+    }
+    for(let j=0;j<end;j++)spread(queue[j],0);
+    // Restore the outside margin without stepping through a wall.
+    let first=0;
+    for(let k=0;k<r;k++){
+      const stop=end;
+      for(let j=first;j<stop;j++)spread(queue[j],1);
+      first=stop;
+    }
+    for(let j=0;j<end;j++)cells[queue[j]]=3;
+  }
   // 0 possible floor, 1 obstacle, 2 edge of revealed area, 3 unsupported.
-  function terrain({data,width,height},step=5,anchor){
+  function terrain(frame,step=5,anchor,level=wallLevel(frame)){
+    const {data,width,height}=frame;
+    const gain=level/112,red=111*gain,blue=153*gain;
     // Put the observed cross in the same part of a cell even when the map pans.
     const phase=v=>((v-Math.floor(step/2))%step+step)%step;
     const x0=anchor?phase(anchor.x):0,y0=anchor?phase(anchor.y):0;
@@ -23,8 +93,9 @@ const TabRoute=(()=>{
         let p=((y0+y*step+v)*width+x0+x*step)*4;
         for(let u=0;u<step;u++,p+=4){
           const r=data[p],g=data[p+1],b=data[p+2];
-          if(Math.abs(r-111)<=6&&Math.abs(g-112)<=6&&Math.abs(b-153)<=7)wall++;
-          if(r>=10&&r<=58&&g>=96&&g<=142&&b>=142&&b<=181&&b-g>=30&&b-g<=53&&g-r>50)edge++;
+          if(Math.abs(r-red)<=6*gain&&Math.abs(g-level)<=6*gain&&Math.abs(b-blue)<=7*gain)wall++;
+          if(r>=10*gain&&r<=58*gain&&g>=96*gain&&g<=142*gain&&b>=142*gain&&b<=181*gain&&
+             b-g>=30*gain&&b-g<=53*gain&&g-r>50*gain)edge++;
         }
       }
       raw[y*cols+x]=wall?1:edge>=2?2:0;
@@ -42,7 +113,9 @@ const TabRoute=(()=>{
       }
     }
     for(let i=0;i<n;i++)if(!support[i])cells[i]=3;
-    return {cells,cols,rows,step,x0,y0};
+    const grid={cells,cols,rows,step,x0,y0};
+    excludeExterior(grid,anchor?cell(grid,anchor):-1);
+    return grid;
   }
 
   // Never squeeze between two diagonal corners.
@@ -198,10 +271,10 @@ const TabRoute=(()=>{
   }
 
   function plan(grid,obs,targets){
-    if(obs.state!=='located'||!['cemetery','tomb'].includes(obs.zone))return [];
+    if(obs.state!=='located'||!['cemetery','tomb','mausoleum'].includes(obs.zone))return [];
     const start=cell(grid,obs.player);
     if(grid.cells[start]!==0)return [];
-    const wanted=obs.zone==='cemetery'?['tomb','mausoleum','tangle']:['cemetery'];
+    const wanted=obs.zone==='cemetery'?['tomb','mausoleum','tangle']:['cemetery','portal'];
     const valid=[...new Set(targets.filter(id=>wanted.includes(id)))];
     if(!valid.length)return [];
     const visible=valid.map(id=>obs.doors.find(d=>d.id===id)).filter(Boolean);
@@ -260,6 +333,32 @@ const TabRoute=(()=>{
       matched>=.6*count&&matched-alternate>=.25*count?'aligned':'conflict';
     return {state,outline,count,matched,alternate};
   }
+  // A local trial from the ring must not propose a long way round the map.
+  function probeWheel(frame,obs,base,level){
+    const reader=typeof module==='undefined'?TabWheel:require('./tab-wheel');
+    const wheel=reader.locate(base);
+    if(!wheel)return {state:'located',routes:[]};
+    const port=reader.exit(wheel,obs.player,obs.entry);
+    const unknown={state:'wheel',routes:[]};
+    if(!port)return unknown;
+    const door={...port,id:'wheel'};
+    const plans=[];
+    for(const step of [3,4,5,6]){
+      const grid=step===3?base:terrain(frame,step,obs.player,level);
+      const start=cell(grid,obs.player);
+      if(grid.cells[start]!==0)return unknown;
+      const path=route(grid,start,door,obs.player);
+      if(!path||path.cost*step/10>2.65*wheel.radius)return unknown;
+      plans.push([path]);
+    }
+    const [leg]=consensus(plans,['wheel']);
+    if(!leg.arrow)return leg.state==='here'?{state:'mouth',routes:[]}:unknown;
+    return {
+      state:'probe',
+      routes:[{target:'wheel',state:'probe',arrow:leg.arrow}],
+      side:bearing(wheel,port)
+    };
+  }
   function analyze(frame,zone,targets,previous){
     const reader=typeof module==='undefined'?TabMap:require('./tab-map');
     return reader.inspect(frame,(obs,view)=>project(view,obs,zone,targets,previous));
@@ -267,13 +366,28 @@ const TabRoute=(()=>{
   function project(frame,obs,zone,targets,previous){
     if(obs.zone&&obs.zone!==zone)return {state:'mismatch',routes:[]};
     if(obs.state!=='located')return {state:obs.state,routes:[]};
+    const source=obs.zone?'title':'context';
+    if(!obs.zone){
+      if(!['mausoleum','tomb'].includes(zone))return {state:'mismatch',routes:[]};
+      obs={...obs,zone};
+    }
+    // A portal is a second way back to the same zone, never proof of progress.
+    if(targets.includes('cemetery')&&obs.doors.some(d=>d.id==='portal'))targets=['portal',...targets];
     const visible=[...new Set(targets.filter(id=>obs.doors.some(d=>d.id===id)))];
-    const base=terrain(frame,3,obs.player);
+    const level=wallLevel(frame);
+    const base=terrain(frame,3,obs.player,level);
     const registration=register(base,obs,previous);
     if(registration.state==='conflict')return {state:'unaligned',routes:[],registration};
-    const plans=targets.length?[3,4,5,6].map(step=>plan(step===3?base:terrain(frame,step,obs.player),obs,targets)):[];
+    if(zone==='mausoleum'&&targets[0]==='draven'){
+      return {...probeWheel(frame,obs,base,level),source,entry:obs.entry.id,registration};
+    }
+    const plans=targets.length?[3,4,5,6].map(step=>plan(step===3?base:terrain(frame,step,obs.player,level),obs,targets)):[];
     const routes=consensus(plans,visible);
-    return {state:routes[0]?.state||'located',routes,entry:obs.entry.id,registration};
+    if(visible.includes('portal')){
+      const rank={here:0,route:1,marker:2};
+      routes.sort((a,b)=>rank[a.state]-rank[b.state]);
+    }
+    return {state:routes[0]?.state||'located',routes,source,entry:obs.entry.id,registration};
   }
   return {terrain,plan,consensus,register,analyze};
 })();
