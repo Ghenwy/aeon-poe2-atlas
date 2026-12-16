@@ -35,6 +35,9 @@ jobs:
           node-version: 22
       - run: node tools/prepare.mjs
       - run: python tests/guide_smoke.py
+      - run: python tests/e2e/atlas.py
+      - run: node tools/prepare.mjs --native --tab-lab --f9
+      - run: python tests/e2e/junction.py --synthetic
       - uses: actions/upload-artifact@v4
         if: always()
         with:

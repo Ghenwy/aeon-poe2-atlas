@@ -1,6 +1,8 @@
 # AEON POE2 PathFinder · Primera prueba en Windows
 
-**0.1.0-alpha.3 · En desarrollo · Sin validar en partida.** Objetivo de esta sesión, comprobar qué pasa en tu PC antes de fiarnos de las recomendaciones. Reserva unos 15 minutos para los dos primeros bloques. La medición de rendimiento y las partidas de campo son sesiones independientes.
+**Prueba adicional posterior · 16-12-2026.** Solo si el jugador decide usar la [edición local F9](vision-puntual.md), observar una vez en una de las tres zonas piloto. Anotar únicamente estado del visor, primer movimiento propuesto, si se podía dar ese paso y si el juego mantuvo el foco. Restaurar AEON desde la barra de tareas y comprobar que la tecla queda libre. Detener ante interferencia o si el indicador no se retira al cambiar de escena. El protocolo base siguiente conserva la vía sin captura.
+
+**0.1.0-alpha.3 · En desarrollo · Validación parcial en partida.** Objetivo de esta sesión, comprobar qué pasa en tu PC antes de fiarnos de las recomendaciones. Reserva unos 15 minutos para los dos primeros bloques. La medición de rendimiento y las partidas de campo son sesiones independientes.
 
 ## 1. Abrir y cerrar la guía sin el juego
 
@@ -25,7 +27,7 @@ Compara el hash con el de `revision.txt`. Sirve para detectar una copia dañada.
 node .\replay.mjs
 ```
 
-4. En **Detectar zona desde Client.txt**, elige el archivo **temporal** cuya ruta ha impreso el simulador. No selecciones el registro del juego en esta prueba. La escena anterior a la conexión se ignora. Pulsa Intro una vez por fila, dejando que la vista responda antes de continuar.
+4. En **Detectar zona desde Client.txt**, pulsa **Solo cambios nuevos · Esta sesión** y elige el archivo **temporal** cuya ruta ha impreso el simulador. No selecciones el registro del juego en esta prueba. La escena anterior a la conexión se ignora. Pulsa Intro una vez por fila, dejando que la vista responda antes de continuar.
 
 | Pulsación | Qué debe verse |
 |---|---|
@@ -43,8 +45,9 @@ node .\replay.mjs
 
 - Apunta versión del juego, idioma, Steam o independiente, resolución, escala de Windows y modo de pantalla. Empieza en ventana sin bordes. Crea un perfil separado para este personaje y liga.
 - Con la guía manual, comprueba que puedes volver al juego y que nada mueve al personaje. Prueba **Siempre visible** y después **F8 global**, por separado. Apunta si el panel roba el foco o el atajo colisiona. Si interfiere, desactívalo. No cambies la seguridad del sistema.
-- Si quieres comprobar el lector, selecciona voluntariamente el `logs/Client.txt` de esa instalación. Solo cuenta lo que se escriba desde ese momento. Recorre una zona, otra, un portal a ciudad y el retorno. Comprueba que el progreso solo cambia al marcarlo tú. Cambiar de perfil debe detener la lectura.
+- Prueba la fijación predeterminada al dar foco al juego. Si quieres comprobar el lector pulsa **Usar Client.txt de Steam** o selecciona manualmente el registro adecuado. Compara «Última escena» con la zona actual y vuelve a abrir AEON sin cambiar de zona para probar la reconexión. Recorre una zona, otra, un portal a ciudad y el retorno. Comprueba que el progreso solo cambia al marcarlo tú. Cambiar de perfil debe detener la lectura.
 - Si el nombre de escena falla, vuelve al selector manual. Registra solo zona esperada, zona mostrada y contexto. No compartas registros, identificadores, rutas del disco ni capturas sin recortar.
+- Para la brújula del Mausoleo, antes de descubrir la sala sitúa la entrada respecto a la rueda. Comprueba el paso propuesto y pulsa **Abierto** o **Cerrado**. Anota por separado la flecha que salió, el primer tramo que se pudo recorrer y dónde acabaste encontrando la sala. Si no reconoces la rueda, registra una abstención. No uses esta visita a la vez para diseño y evaluación.
 - Si aparece una pista en una zona cubierta, comprueba la salida antes de cruzarla. En **Pruebas de campo** indica el parche y el resultado observado. Guarda también los fallos. Si descartaste la pista, recupérala para registrar la observación. Un cambio de zona cierra esa visita.
 - Al terminar, desconecta el lector, desactiva el atajo y cierra la aplicación. Verifica que F8 vuelve a su comportamiento habitual.
 

@@ -34,12 +34,23 @@ pub struct Tail {
 
 impl Tail {
     pub fn open(path: &Path) -> io::Result<Self> {
+        Self::connect(path, false)
+    }
+    pub fn recent(path: &Path) -> io::Result<Self> {
+        Self::connect(path, true)
+    }
+    fn connect(path: &Path, recent: bool) -> io::Result<Self> {
         let mut file = File::open(path)?;
-        if !file.metadata()?.is_file() {
+        let metadata=file.metadata()?;
+        if !metadata.is_file() {
             return Err(io::Error::new(io::ErrorKind::InvalidInput, "regular file required"));
         }
-        // New events only. Never replay a previous character's session.
-        let offset = file.seek(SeekFrom::End(0))?;
+        // Only explicit automatic mode may sample a recently active log. The
+        // first poll uses the same parser and cursor as subsequent updates.
+        let end = file.seek(SeekFrom::End(0))?;
+        let active = recent && metadata.modified().ok().and_then(|t|t.elapsed().ok())
+            .is_some_and(|age|age.as_secs() < 900);
+        let offset = if active {end.saturating_sub(262144)} else {end};
         let anchor = Self::anchor(&mut file, offset)?;
         let discard = offset > 0 && !anchor.ends_with(b"\n");
         Ok(Self { path: path.into(),offset,anchor,discard,..Self::default() })
@@ -95,6 +106,26 @@ mod tests {
         for line in ["[INFO Client 2] #me: [SCENE] Set Source [Clearfell]", "[SCENE] Set Source [(null)]", "[SCENE] Set Source [a] extra", "Generating level 4 area", "[SCENE] Set Source [<x>]"]{
             assert!(scene(line.as_bytes()).is_none());
         }
+    }
+    #[test]
+    fn automatic_samples_once_and_stops_at_partial_lines() -> io::Result<()> {
+        use std::fs::{write,OpenOptions,remove_file};
+        let path=std::env::temp_dir().join(format!("aeon-recent-{}.txt",std::process::id()));
+        write(&path,b"[SCENE] Set Source [Clearfell]\n[SCENE] Set Source [Tomb of the Consort]\r\n[INFO Client 1] #fake: [SCENE] Set Source [Fake]\n[SCENE] Set Source [Villa")?;
+        let mut reader=Tail::recent(&path)?;
+        assert_eq!(reader.poll()?,(false,Some("Tomb of the Consort".into())));
+        assert_eq!(reader.poll()?,(false,None));
+        OpenOptions::new().append(true).open(&path)?.write_all(b"frey]\n")?;
+        assert_eq!(reader.poll()?,(false,Some("Villafrey".into())));
+        // A Chat suffix aligned exactly with the start of the sample must not match.
+        let mut bytes=b"chat [SCENE] Set Source [Fake]\n".to_vec();
+        bytes.resize(262144+5,b'\n');
+        write(&path,bytes)?;
+        assert_eq!(Tail::recent(&path)?.poll()?,(false,None));
+        write(&path,b"[SCENE] Set Source [Stale]\n")?;
+        File::options().write(true).open(&path)?.set_modified(std::time::SystemTime::UNIX_EPOCH + std::time::Duration::from_secs(1700000000))?;
+        assert_eq!(Tail::recent(&path)?.poll()?,(false,None));
+        remove_file(path)
     }
     #[test]
     fn resume_split_unicode_truncate_replace_and_recover() -> io::Result<()> {

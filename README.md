@@ -11,7 +11,9 @@
 
 **¿Vas camino de Ogham y aún te faltan los 30 de espíritu?**
 
-Guía de exploración para *Path of Exile 2* · Acto I · Español con nombres de zona en inglés
+Aplicación de navegación de escritorio para completar la campaña de *Path of Exile 2*. Su objetivo es señalar el primer tramo con el mapa parcial, priorizar las mejoras de tu personaje y avisarte de lo que queda al salir. Piloto parcial del acto I · Español con nombres de zona en inglés
+
+[Qué hace la brújula](docs/brujula.md) · [Escritorio Windows](docs/escritorio.md) · [Hoja de ruta de toda la campaña](docs/ROADMAP.md) · [Pruebas locales](tests/README.md)
 
 [**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-pathfinder/)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html)　·　[Estado y plan](docs/estado.md)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-pathfinder/issues/new?template=mapa.yml)
 
@@ -24,6 +26,24 @@ El cartel de los **Terrenos de caza** te lleva a las granjas. Si vas con una bru
 PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visitar antes de salir. Puedes usar la guía en el móvil mientras juegas, sin cuenta ni instalación.
 
 **¿Vienes a probar la versión de Windows?** Empieza por la [prueba guiada](docs/prueba-windows.md). El [estado del proyecto](docs/estado.md) separa lo que está implementado de lo que falta validar en una partida.
+
+## Al abrir el ejecutable local
+
+**Siempre visible** está activado de inicio. Lo puedes cambiar en la cabecera. Para seguir tu zona pulsa **Usar Client.txt de Steam** una vez. Si el juego está en otro sitio, abre el panel del registro y selecciona **Elegir otro Client.txt y recordar**. En los arranques siguientes AEON consulta la última escena del registro activo y sigue los cambios. Revisa el personaje y confirma que la última escena coincide con la partida. **Desactivar automático** olvida la ruta. [Detalles y límites](docs/escritorio.md).
+
+## Atlas I–VI y brújula de escritorio
+
+**Brújula F9 · Solo edición experimental local de Windows.** Pulsa **Brújula F9 → Activar F9 y minimizar** y en PoE 2 abre TAB y pulsa F9. El visor muestra F9 ×1 al recibir la primera pulsación. Lee una vez la región central visible del juego en el monitor y descarta la imagen. Deja libre el mapa. Recupera el panel desde la barra de tareas para detenerla. La [v5](docs/vision-puntual.md#cruce-de-la-tumba-y-v5) puede señalar el tramo común de varios ramales. Sigue primero la flecha grande. Si aparece «Después», la pequeña anticipa el giro siguiente. Vuelve a pulsar F9 si cambia el mapa. Un rombo sin flecha indica que falta una dirección fiable. También puedes solicitar el [regreso al transportador visible](docs/brujula.md#exploración-y-regreso-temporal-por-f9).
+
+La prueba usa el mismo cruce sintético en 38 escenas de seis actos. El Atlas aporta 30 fichas y la guía de objetivos sigue limitada al acto I. Aún falta medir la utilidad en instancias nuevas. El ensayo no está en la demo ni en los ejecutables estándar de Actions. [Cobertura, consentimiento y límites](docs/vision-puntual.md).
+
+**Solo brújula · Windows local.** Con el rumbo a la vista pulsa **Solo brújula**. La guía se minimiza y el visor deja pasar los clics. Recupera el panel desde la barra de tareas o con **F8 global** si lo activaste. El visor retira la flecha a los 30 s o al cambiar de zona. [Cómo probarlo](docs/escritorio.md#solo-brújula-en-windows).
+
+**Brújula con mapa parcial · Ensayo local de Windows.** La [compilación experimental](docs/brujula.md) permite elegir **Analizar PNG** en el Cementerio, la Tumba de la consorte y el Mausoleo del pretor. Usa una imagen ya guardada con TAB en español. Estima el primer giro en ocho direcciones, distingue la llegada y conserva el acceso sin flecha si hay dudas. El selector solo lee el fichero elegido. La indicación corresponde a la imagen. Precisión en otras instancias sin medir.
+
+En la compilación habitual, el **Mausoleo del pretor** muestra una brújula cuando toca buscar a Draven. En la rueda, toca el sector donde queda la entrada de la zona. Si el primer paso propuesto está libre, pulsa **Abierto**. La flecha indica un tramo de prueba relativo a la pantalla. **Reiniciar** lo retira. No necesitas abrir el Atlas. En el Cementerio exterior aún no hay un rumbo fiable hacia cada tumba.
+
+Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una de las [30 zonas de prueba](docs/patrones.md). Por ejemplo, en el Mausoleo sitúa la entrada de la zona respecto a la rueda de cuatro salidas. Solo confirma el primer paso si lo ves abierto. Si se corta, cambia a «Está cerrado». Para otra visita pulsa **Nueva instancia**. Cerrar borra estas pistas. Si la zona y el objetivo son compatibles, **Mostrar flecha en la guía** traslada expresamente el rumbo de prueba al panel de juego. La consulta deja intactos el personaje, la zona activa y las recompensas.
 
 ## Haz la primera ruta en un minuto
 
@@ -44,7 +64,7 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 | +2 pasivas de conjunto de armas | Tierras de cultivo de Ogham · Ogham Farmlands | Devolviste el laúd a Una |
 | +20 de vida máxima | Mansión de Ogham · Ogham Manor | Revisaste la mejora de Cirio antes de bajar al conde |
 
-¿Ya venías con un personaje del acceso anticipado? Deja **Sin confirmar** en lo que no recuerdes. En el **Cuaderno de zona** puedes corregir cualquier marca. El progreso se guarda por navegador y dispositivo, sin sincronización con tu cuenta de juego.
+¿Ya venías con un personaje del acceso anticipado? Deja **Sin confirmar** en lo que no recuerdes. En el **Cuaderno de zona** puedes corregir cualquier marca. El progreso es local, sin sincronización con tu cuenta de juego. Usa una sola ventana para editarlo. Si aparece un aviso de conflicto, apunta tus cambios antes de recargar la última copia. Si la copia es ilegible, la aplicación la conserva y los cambios nuevos solo duran esa sesión.
 
 ## ¿En qué dirección voy?
 
