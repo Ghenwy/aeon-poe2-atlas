@@ -106,3 +106,7 @@ python tests/e2e/hud.py local/bearing/release/aeon-pathfinder.exe rueda.png
 El primer recorrido de F9 inyecta por un puente local simulado las máscaras generadas con Rust a partir del mismo orden de imágenes de las pruebas anteriores. Comprueba el consentimiento, rechazo de reserva, controles sin TAB, entrada retrasada, cambio de escena, descarte, vuelta y mismo progreso. El segundo comprueba que la interfaz y la negativa a capturar en el perfil de ensayo llegan al ejecutable. El visor se evalúa aparte con la ventana de AEON. Ver [revisión y límites](../docs/vision-puntual.md).
 
 Para recuperar el paquete habitual, preparar con `node tools/prepare.mjs --native` y compilar sin la característica local-f9. Comprobar la ausencia de f9.js, tab-map.js y el botón en dist. La demo se prepara sin --native. Verificar que en site tampoco aparezcan el visor, f9.js ni el lector de mapas. Ninguna prueba automática sustituye la decisión y prueba de una pulsación física por el jugador.
+
+### Referencia parcial
+
+Ejecutar `node --test tests/align.test.js tests/compass.test.js` y la reproducción F9 anterior. Esta última reemplaza por exclusiones un cuadrado de radio 115 píxeles alrededor de cada entrada de diseño, sin modificar los originales. Requiere siete abstenciones sin referencia, cuatro correspondencias con vistas previas útiles y 17 rechazos. Se fuerza el identificador de zona incluso para contornos ajenos. El contorno de referencia debe seguir siendo el medido originalmente.

@@ -240,8 +240,13 @@ const TabRoute=(()=>{
 
   // Only for a not-yet-revealed destination. A blue boundary is not a door.
   function explore(grid,start,entry){
-    if(!entry||cell(grid,entry)<0)return null;
-    const origin=point(grid,start),back=point(grid,cell(grid,entry));
+    if(!entry||!entry.projected&&cell(grid,entry)<0)return null;
+    // The projected origin can lie outside the current view. It is a bearing
+    // reference only, never a traversable cell or an inferred visible door.
+    const origin=point(grid,start),back={
+      x:Math.floor((entry.x-(grid.x0||0))/grid.step),
+      y:Math.floor((entry.y-(grid.y0||0))/grid.step)
+    };
     const dx=origin.x-back.x,dy=origin.y-back.y;
     // Sample a fan so a single gap between unrelated pixels cannot win.
     function edgeAt(degrees){
@@ -375,19 +380,33 @@ const TabRoute=(()=>{
   }
   function project(frame,obs,zone,targets,previous){
     if(obs.zone&&obs.zone!==zone)return {state:'mismatch',routes:[]};
-    if(obs.state!=='located')return {state:obs.state,routes:[]};
-    const source=obs.zone&&!frame.mask?'title':'context';
+    const partial=obs.state==='unclear'&&obs.player&&obs.zone===zone&&previous?.zone===zone;
+    if(obs.state!=='located'&&!partial)return {state:obs.state,routes:[]};
+    const source=partial?'alignment':obs.zone&&!frame.mask?'title':'context';
     if(!obs.zone){
       if(!['mausoleum','tomb'].includes(zone))return {state:'mismatch',routes:[]};
       obs={...obs,zone};
     }
+    const level=wallLevel(frame);
+    const base=terrain(frame,3,obs.player,level);
+    if(partial){
+      const align=typeof module==='undefined'?TabAlign:require('./tab-align');
+      const pose=align.locate(base,previous);
+      if(!pose||obs.entry&&distance(obs.entry,pose)>6||
+         obs.anchors.some(p=>distance(p,pose)>115))return {state:'unaligned',routes:[]};
+      const entry=obs.entry||{id:zone==='cemetery'?'tangle':'cemetery',x:pose.x,y:pose.y,projected:true};
+      obs={...obs,state:'located',entry};
+    }
+    const registration=register(base,obs,previous);
+    if(registration.state==='conflict'||partial&&registration.state!=='aligned'){
+      return {state:'unaligned',routes:[]};
+    }
+    // Never chain estimates. Recheck each partial view against the last
+    // measured entrance. Keep only the markers of this observation.
+    if(partial)registration.outline=previous;
     // A portal is a second way back to the same zone, never proof of progress.
     if(targets.includes('cemetery')&&obs.doors.some(d=>d.id==='portal'))targets=['portal',...targets];
     const visible=[...new Set(targets.filter(id=>obs.doors.some(d=>d.id===id)))];
-    const level=wallLevel(frame);
-    const base=terrain(frame,3,obs.player,level);
-    const registration=register(base,obs,previous);
-    if(registration.state==='conflict')return {state:'unaligned',routes:[],registration};
     if(zone==='mausoleum'&&targets[0]==='draven'){
       return {...probeWheel(frame,obs,base,level),source,entry:obs.entry.id,registration};
     }

@@ -25,7 +25,9 @@ function setupPlayHud(){
       const at=Number(tab.dataset.at)||0;
       if(arrow){
         const route=kind==='route';
-        return {...base,at,arrow,title,state:route?'Estimación':'Explorar',tone:route?'route':'probe'};
+        const inferred=tab.dataset.reference==='alignment';
+        return {...base,at,arrow,title,state:inferred?'Contornos':route?'Estimación':'Explorar',
+          tone:route&&!inferred?'route':'probe'};
       }
       if(kind==='here')return {...base,at,title,tone:'route',state:'Aquí'};
       if(kind==='marker')return {...base,at,title,state:'Paso incierto'};

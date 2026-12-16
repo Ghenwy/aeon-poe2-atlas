@@ -42,6 +42,50 @@ window.once=id=>window.dispatchEvent(new CustomEvent('aeon-tab-once',{detail:id}
 """
 
 
+def registration(page, fixtures):
+    # Observations are sequential. The Mausoleum pair is a single instance.
+    expected = {(1, 2): ("here", None), (1, 3): ("route", "↓"),
+                (2, 3): ("route", "↓"), (5, 6): ("probe", "←")}
+    matched = rejected = 0
+    for i, zone in enumerate(["cemetery"] * 4 + ["tomb"] + ["mausoleum"] * 2):
+        without, views = page.evaluate("""([raw,zone])=>{
+            const packet=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));
+            return OneMap.use(packet.buffer,frame=>{
+              const obs=TabMap.masked(frame,zone);
+              const targets=zone==='mausoleum'?['draven']:zone==='tomb'?['cemetery']:['tomb','mausoleum'];
+              const now=TabRoute.analyze(frame,zone,targets);
+              const {x,y}=obs.entry;
+              // Replace the entrance and waypoint by excluded cells in memory.
+              for(let j=Math.max(0,y-115);j<=Math.min(frame.height-1,y+115);j++){
+                frame.mask.fill(4096,j*frame.width+x-115,j*frame.width+x+116);
+              }
+              const noRef=TabRoute.analyze(frame,zone,targets);
+              const views=[];
+              window.outlines??=[];
+              for(const saved of window.outlines){
+                const previous={...saved,zone}; // force a same-zone claim even for foreign rooms
+                const plan=TabRoute.analyze(frame,zone,targets,previous);
+                const sample=[plan.state,plan.source??null,plan.routes[0]?.arrow??null];
+                if(plan.registration?.outline!==previous&&plan.source==='alignment')throw Error('drift');
+                views.push(sample);
+              }
+              window.outlines.push(now.registration.outline);
+              return [noRef.state,views];
+            });
+        }""", [fixtures[i], zone])
+        assert without == "unclear" and len(views) == i
+        for j, (state, source, arrow) in enumerate(views):
+            if (j, i) in expected:
+                assert source == "alignment" and (state, arrow) == expected[j, i], (j, i, state, arrow)
+                matched += 1
+            else:
+                assert state == "unaligned" and not source and not arrow, (j, i, state, arrow)
+                rejected += 1
+    page.evaluate("delete window.outlines")
+    assert (matched, rejected) == (4, 17)
+    print("OK: 4 masked registrations, 17 rejections, 7 controls without a measured reference")
+
+
 def replay(context, encoder, files):
     page = context.new_page()
     errors = []
@@ -75,6 +119,8 @@ def replay(context, encoder, files):
     assert page.evaluate("test.reads===0&&test.opened===1")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     fixtures = [encode(encoder, image) for image in files]
+
+    registration(page, fixtures)
 
     def submit(index, state, arrow):
         count = page.evaluate("test.reads")

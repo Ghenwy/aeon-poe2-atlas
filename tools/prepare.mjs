@@ -8,7 +8,7 @@ const out=native?'dist':'site';
 const tabLab=native&&process.argv.includes('--tab-lab');
 const f9=tabLab&&process.argv.includes('--f9');
 const windows=native?['hud.html','src/hud.css','src/hud.js','src/play.js']:[];
-const extra=tabLab?['src/tab-map.js','src/tab-wheel.js','src/tab-route.js','src/tab-panel.js']:[];
+const extra=tabLab?['src/tab-map.js','src/tab-align.js','src/tab-wheel.js','src/tab-route.js','src/tab-panel.js']:[];
 if(f9)extra.push('src/f9.js');
 rmSync(out,{recursive:true,force:true});
 for(const name of ['','/src','/assets']) mkdirSync(out+name,{recursive:true});

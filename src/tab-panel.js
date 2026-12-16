@@ -14,6 +14,7 @@ function createTabCompass(manual){
     $('tabManual').textContent='Modo manual';
     delete panel.dataset.at;
     delete panel.dataset.notice;
+    delete panel.dataset.reference;
     $('tabSource').textContent='Mapa TAB · PNG local';
     arrow.hidden=true;
     arrow.textContent='';
@@ -33,9 +34,11 @@ function createTabCompass(manual){
       if(route.target==='cemetery')return 'Entrada al Cementerio';
       return route.target?atlas[route.target].es:'Explorar el borde visible';
     };
-    if(fromKey)$('tabSource').textContent='F9 · Zona de la guía';
+    if(source==='alignment')$('tabSource').textContent=(fromKey?'F9':'TAB')+' · Referencia por contornos';
+    else if(fromKey)$('tabSource').textContent='F9 · Zona de la guía';
     else if(source==='context')$('tabSource').textContent='Zona de la guía · TAB';
     panel.dataset.state=state;
+    panel.dataset.reference=source||'';
     $('tabClear').hidden=false;
     const descriptions={
       unaligned:'Las vistas no encajan. Pulsa Quitar si cambió el mapa o la escala.',
@@ -44,7 +47,7 @@ function createTabCompass(manual){
       unsupported:'No reconozco el título o la escala del mapa.',
       unclear:'Falta la cruz, la entrada o el transportador.',
       conflict:'Los marcadores se contradicen.',
-      located:entry?'Entrada · '+atlas[entry].es:'',
+      located:source==='alignment'?'Referencia estimada':entry?'Entrada · '+atlas[entry].es:'',
       wheel:'Rueda visible · paso incierto',
       mouth:'En la salida de la rueda · comprueba el siguiente tramo',
       probe:'Prueba este primer giro. Si el paso se cierra, descarta el rumbo.',

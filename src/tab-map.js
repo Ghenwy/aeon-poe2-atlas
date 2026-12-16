@@ -226,9 +226,12 @@ const TabMap=(()=>{
       doors.some(d=>!(zone==='cemetery'?['tangle','tomb','mausoleum']:['cemetery','portal']).includes(d.id))){
       return {state:'conflict',zone};
     }
-    if(!entry||anchors.length!==1||Math.hypot(entry.x-anchors[0].x,entry.y-anchors[0].y)>115){
-      return {state:'unclear',zone};
+    if(anchors.length>1||entry&&anchors.length&&Math.hypot(entry.x-anchors[0].x,entry.y-anchors[0].y)>115){
+      return {state:'conflict',zone};
     }
+    // A unique cross and a missing landmark may be checked against measured
+    // walls from this visit. A conflicting landmark cannot be overridden.
+    if(!entry||!anchors.length)return {state:'unclear',zone,player,doors,entry,anchors};
     return {state:'located',zone,player,entry,doors};
   }
   function masked({width,height,mask},context){
