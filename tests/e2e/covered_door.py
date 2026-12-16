@@ -37,7 +37,9 @@ def check(page, encoder, files):
     if len(files) == 5:
         # An additional cropped design view, taken with the v2 visor visible.
         offsets.append((9, 203))
-        expected.append(("marker", None))
+        # A tie between east and south on the coarsest grid. The same full
+        # eastward leg is walkable on all four. Cutting it below must veto it.
+        expected.append(("route", "→"))
         landmarks.append(("↙", None, None))
     for src, offset, decision, survey in zip(files, offsets, expected, landmarks, strict=True):
         result = page.evaluate("""raw=>OneMap.use(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer,
@@ -54,6 +56,11 @@ def check(page, encoder, files):
                      other.routes.some(r=>r.target==='tomb'),back.routes[0]?.arrow,
                      back.marks.waypoint,edge.routes[0]?.arrow,refs.checkpoints.length];
               if(!door)return row;
+              if(door.x-obs.player.x>600){
+                const {x,y}=obs.player;
+                for(let j=y-60;j<=y+60;j++)frame.mask[j*frame.width+x+9]=1;
+                if(run().routes[0]?.arrow==='→')throw Error('wall was ignored');
+              }
               // Knock out the intermediate label. A small orange block and a
               // distant matching string on their own must no longer qualify.
               for(let j=door.y-13;j<door.y-2;j++){

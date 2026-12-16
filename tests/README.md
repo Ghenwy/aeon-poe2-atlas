@@ -128,3 +128,15 @@ En la edición de laboratorio, repetir `tests/e2e/live.py` con un WebView2 ocult
 ### Exploración general y transportador
 
 Ejecutar `node --test tests/survey.test.js`. Los datos sintéticos de `tests/e2e/survey_case.js` no dibujan glifos reales. Se contrastan ocho rumbos en tres posiciones, paredes, exclusiones, ambigüedad, recortes e iconos ocultos. La reproducción F9 con nueve imágenes también recorre seis escenas simuladas, restauración de destino, contador, menú y medidas a 340 × 580. La prueba de puerta cubierta admite un quinto recorte opcional posterior con el visor de la v2. La observación añadida mide la geometría por separado del rechazo de foco. Sin los ficheros privados ejecutar las pruebas sintéticas e identificar la limitación.
+
+### Tumba con Asinia pendiente
+
+Preparar la edición F9 y el adaptador Rust según las instrucciones anteriores. Los nombres de los ficheros son ejemplos. Los dos recortes de diseño muestran el mismo tramo con rótulos de botín distintos. El último argumento del segundo ensayo abre WebView2 de prueba fuera de pantalla.
+
+```powershell
+node --test tests/passage.test.js
+python tests/e2e/tomb_progress.py local/tab-mask.exe vista1.png vista2.png
+python tests/e2e/tomb_progress.py local/tab-mask.exe vista1.png vista2.png local/bearing/release/aeon-pathfinder.exe
+```
+
+El ensayo con el visor simulado exige ↗ y ↑, 14 vetos y el cambio manual de objetivo. La reproducción general F9 comprueba también que se borre una referencia perdida, se solicite una nueva pulsación y no quede un aviso de alineación permanente. WebView2 mide el consumo del paquete en dos muestras alternas y 20 repeticiones posteriores a las dos primeras. No incluye tecla, captura, transporte ni pintura. La utilidad durante la exploración requiere una evaluación distinta.

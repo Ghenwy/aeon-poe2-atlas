@@ -29,12 +29,15 @@ function createTabCompass(manual){
     $('tabMessage').textContent='Elige un PNG con TAB abierto en español.';
   }
   function show({state,routes=[],marks={},entry,registration,side,source},fromKey=false){
-    if(state!=='unaligned')previous=registration?.outline;
+    // A failed HUD alignment must not trap the player in a loop. The next
+    // voluntary press starts fresh and never retries the current capture.
+    if(state!=='unaligned'||fromKey)previous=registration?.outline;
     const first=routes[0];
     const sector=route=>route?.state==='marker'&&marks[route.target]?sideOf(marks[route.target]):'';
     const mark=sector(first);
     if(mark)panel.dataset.mark=mark;
     const label=route=>{
+      if(route.target==='passage')return route.short?'Paso corto':'Explorar el pasillo';
       if(route.target==='wheel')return 'Rueda · salida '+sideOf(side);
       if(route.target==='waypoint')return 'Transportador';
       if(route.target==='portal')return 'Portal al Cementerio';
@@ -49,7 +52,7 @@ function createTabCompass(manual){
     panel.dataset.reference=source||'';
     $('tabClear').hidden=false;
     const descriptions={
-      unaligned:'Las vistas no encajan. Pulsa Quitar si cambió el mapa o la escala.',
+      unaligned:fromKey?'Referencia borrada. Abre TAB y pulsa F9.':'Las vistas no encajan. Pulsa Quitar si cambió el mapa o la escala.',
       mismatch:'El mapa pertenece a otra zona.',
       invalid:'Elige un PNG válido de hasta 9 megapíxeles y 20 MB.',
       unsupported:'No reconozco el título o la escala del mapa.',
@@ -171,8 +174,9 @@ function createTabCompass(manual){
     const old=$('tabFile'),picker=old.cloneNode(false);
     old.replaceWith(picker);
     if(!pilot)return;
-    targets=rows.map(r=>r.route[1]||(zone==='mausoleum'&&r.task.id==='draven'?'draven':null)).filter(Boolean);
-    $('tabMessage').textContent=targets[0]==='draven'?'En el cruce, analiza una imagen con TAB abierto.':
+    targets=rows.map(r=>r.route[1]||(['asinia','draven'].includes(r.task.id)?r.task.id:null)).filter(Boolean);
+    $('tabMessage').textContent=targets[0]==='asinia'?'Con TAB abierto, busca un pasillo por explorar.':
+      targets[0]==='draven'?'En el cruce, analiza una imagen con TAB abierto.':
       targets[0]==='cemetery'?'Regreso al Cementerio · elige una imagen con TAB abierto.':
       targets.length?'Elige un PNG con TAB abierto en español.':'Elige un PNG para situar la entrada y tu posición.';
     $('tabManual').hidden=!targets.includes('draven');

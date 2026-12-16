@@ -243,7 +243,8 @@ fn copy_once(source: HDC, crop: Crop, x: i32, y: i32) -> Result<Dib> {
 }
 
 pub fn read_map(expected: usize) -> Result<Vec<u8>> {
-    if expected == 0 || foreground() != Some(expected) { return Err("foreground"); }
+    if expected == 0 { return Err("foreground"); }
+    if foreground() != Some(expected) { return Err("changed"); }
     let hwnd = expected as HWND;
     let area = region(hwnd)?;
     let mut memory = {

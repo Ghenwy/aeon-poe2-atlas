@@ -2,6 +2,8 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- [F9 v3](docs/vision-puntual.md#avance-interior-con-v3) añade un primer movimiento de exploración hacia un pasillo cercano con Asinia pendiente. Distingue el paso corto, hace más visible el contador y descarta automáticamente la referencia que no encaja. Sigue fallando al navegar desde un cruce hasta una apertura lejana.
+
 - En el ensayo local de F9, búsqueda de bordes visibles en escenas conocidas de los seis actos y regreso temporal al transportador. Aviso de activación visible en modo compacto. [El recorrido de la Tumba con v2 falló](docs/vision-puntual.md#campo-con-v2).
 
 - F8 ofrece el Atlas fuera de la guía del acto I. Un rombo azul sitúa una puerta visible cuando falta un primer tramo fiable. Se retira al caducar la lectura.

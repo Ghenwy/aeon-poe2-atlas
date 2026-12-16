@@ -59,6 +59,7 @@ const TabMap=(()=>{
 
   function markers(data,w,h,mask){
     const ink=new Uint8Array(w*h),doors=[],waypoints=[],portalLabels=[],clipped=[],checks=[];
+    const partialWaypoints=[],partialNames=[];
     // Exclude the side panels and lower HUD from marker recognition.
     const left=Math.round(w*.17),right=Math.round(w*.83),bottom=Math.floor(h*.91);
     const orange=p=>mask?mask[p/4]&doorInk:data[p]>197&&data[p]<=226&&data[p+1]>75&&data[p+1]<=128&&data[p+2]>=30&&data[p+2]<=49;
@@ -117,6 +118,11 @@ const TabMap=(()=>{
             const symbol=Math.abs(dx)<=4&&dy>=10&&dy<=28&&blue<=96&&lines<=18&&last-first<=lines?
               {x:cx+dx,y:y+dy,id:'waypoint'}:null;
             waypoints.push({x:cx,y,symbol});
+          }else if(mask&&blue>=24&&lines>=5&&Math.abs(sx)<=4*blue&&last-first<=lines&&
+            mask[(y+last+4)*w+cx]===4096){
+            // Only a corroborator. An icon clipped by the exclusion is
+            // never a destination or an anchor for matching future frames.
+            partialWaypoints.push({x:cx,y});
           }
         }
         streak=orange(p)?streak+1:0;
@@ -195,6 +201,16 @@ const TabMap=(()=>{
       const best=scores[0];
       if(best.score<=(best.id==='cemetery'?18:6)&&scores[1].score-best.score>=5){
         found.push({...door,id:best.id});
+      }else if(mask){
+        // Loot can hide the first row of the Spanish Cemetery caption.
+        // The remaining five rows must match exactly above a full door.
+        for(let d=11;d<=16;d++){
+          const band=profile(door.x,door.y-d,72);
+          if(band[0]<25||band[0]>=labels.cemetery[0]||
+             difference(band.slice(1),labels.cemetery.slice(1))!==0)continue;
+          partialNames.push(door);
+          break;
+        }
       }
     }
     // A round red/gold return and a solid orange door have the same caption.
@@ -242,8 +258,12 @@ const TabMap=(()=>{
         found.push({id:'portal',x,y:y+13});
       }
     }
+    const clippedPins=partialWaypoints.filter(pt=>difference(profile(pt.x,pt.y,39),labels.waypoint)===0);
+    const pins=anchors.concat(clippedPins);
+    const interiorHint=partialNames.length===1&&pins.length===1&&
+      Math.hypot(partialNames[0].x-pins[0].x,partialNames[0].y-pins[0].y)<=115?partialNames[0]:null;
     ink.fill(0);
-    return {anchors,doors:found,checkpoints};
+    return {anchors,doors:found,checkpoints,interiorHint};
   }
 
   // Match two distinct tones from the same UI palette. A scene highlight,
@@ -284,7 +304,7 @@ const TabMap=(()=>{
     const zone=mask?context:title(data,w,h);
     const player=locate(data,w,h,mask);
     if(!player)return zone?{state:'unclear',zone}:{state:'unsupported'};
-    const {anchors,doors,overflow}=markers(data,w,h,mask);
+    const {anchors,doors,overflow,interiorHint,checkpoints}=markers(data,w,h,mask);
     if(overflow)return {state:'unclear',zone};
     const exterior=zone==='cemetery'||!zone&&doors.some(d=>d.id==='tangle');
     const entryId=exterior?'tangle':'cemetery';
@@ -300,7 +320,10 @@ const TabMap=(()=>{
     }
     // A unique cross and a missing landmark may be checked against measured
     // walls from this visit. A conflicting landmark cannot be overridden.
-    if(!entry||!anchors.length)return {state:'unclear',zone,player,doors,entry,anchors};
+    if(!entry||!anchors.length){
+      const directionOnly=mask&&!exterior&&!entry?interiorHint:null;
+      return {state:'unclear',zone,player,doors,entry,anchors,directionOnly,checkpoints};
+    }
     return {state:'located',zone,player,entry,doors};
   }
   function validMask({width,height,mask}){

@@ -33,6 +33,10 @@ window.__TAURI__={core:{invoke:async (command,options={})=>{
         if(test.failure)throw test.failure;
         if(!test.data)throw 'no_map';
         test.buffer=Uint8Array.from(atob(test.data),c=>c.charCodeAt(0));
+        if(test.hideAnchors){
+            const words=new Uint16Array(test.buffer.buffer);
+            for(let i=3;i<words.length;i+=2)words[i]&=~(1|64);
+        }
         if(test.delayed)await new Promise(r=>{test.finish=r;});
         return test.buffer.buffer;
     }
@@ -148,6 +152,15 @@ def replay(context, encoder, files):
     submit(3, "route", "↓")
     expect(hud.locator("#target")).to_contain_text("Tumba")
     expect(page.locator("#tabExtras")).to_contain_text("Marca al NO")
+    # An unalignable frame must retire its reference in the passive HUD.
+    # A second voluntary request with no walls cannot be "unaligned" again.
+    page.evaluate("test.hideAnchors=true")
+    submit(3, "unaligned", None)
+    expect(hud.locator("#state")).to_have_text("Mapa reiniciado")
+    submit(3, "unclear", None)
+    page.evaluate("test.hideAnchors=false")
+    submit(3, "route", "↓")
+    expect(page.locator("#tabMessage")).not_to_contain_text("Contornos compatibles")
     page.click("#options")
     page.check("[name=mode][value=focus]")
     page.select_option("#target", "draven")
@@ -170,7 +183,7 @@ def replay(context, encoder, files):
         expect(hud.locator("#target")).to_have_text("No veo el mapa TAB")
         expect(hud.locator("#state")).to_have_text("Sin lectura")
     for code, text in [("empty", "Imagen negra"), ("obscured", "Despeja el mapa"),
-                       ("copy", "No llegó la imagen")]:
+                       ("copy", "No llegó la imagen"), ("changed", "Cambió la ventana")]:
         page.evaluate("code=>{test.failure=code;}", code)
         submit(7, "refused", None)
         expect(hud.locator("#target")).to_have_text(text)

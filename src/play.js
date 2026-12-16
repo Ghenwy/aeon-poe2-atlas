@@ -48,7 +48,7 @@ function setupPlayHud(){
       if(scanning&&kind==='noWaypoint')return {...base,title:'No veo el transportador'};
       if(scanning&&kind==='surveyed')return {...base,state:'Te he situado',title:'Sin borde claro'};
       if(scanning&&kind==='conflict')return {...base,title:'Revisa la zona'};
-      if(scanning&&kind==='unaligned')return {...base,title:'Reinicia la referencia'};
+      if(scanning&&kind==='unaligned')return {...base,state:'Mapa reiniciado',title:'TAB abierto y F9'};
       if(kind==='wheel')return {...base,title:'Cruce sin paso claro'};
       if(kind==='mouth')return {...base,title:'Salida de la rueda',state:'Aquí',at};
       if(kind!=='located')return {...base,title:'Revisa el mapa'};
