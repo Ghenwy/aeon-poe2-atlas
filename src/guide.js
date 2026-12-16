@@ -237,7 +237,7 @@ function render(){
   }
   $('forward').disabled=unavailable;
   $('apply').disabled=unavailable;
-  $('options').disabled=unavailable;
+  $('options').title=unavailable?'Abrir Atlas · F8':'Centro de navegación · F8';
   $('allTasks').disabled=unavailable;
   if(!rows.length){
     const text=detected?detected.hint:unavailable?'Sin ruta hasta identificar la zona.':
@@ -344,8 +344,10 @@ function sync(){
 }
 function options(){
   if($('navigator').open)return $('navigator').close();
-  if(unavailable)return;
-  if($('warning').open||$('create').open)return;
+  if($('warning').open||$('create').open||$('oneConsent')?.open)return;
+  // Even an unknown scene can open the Atlas. Never show the previous
+  // character's Act I destination in a different act.
+  if(unavailable)return $('openAtlas').click();
   if($('menu').open)return $('menu').close();
   $('context').textContent=current().name+' · '+atlas[current().zone].es+' · '+$('total').textContent+' mejoras';
   fillOptions(current());
@@ -378,7 +380,9 @@ $('form').onsubmit=e=>{
   update(settings);
 };
 document.addEventListener('keydown',e=>{
-  if(e.key==='F8'&&!e.repeat&&!globalKey){e.preventDefault();options();}
+  if(e.key==='F8'&&!e.repeat&&!globalKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.metaKey){
+    e.preventDefault();options();
+  }
 });
 function scene(id,name){
   detected=id?null:Navigation.identify(PatternCatalog,name);

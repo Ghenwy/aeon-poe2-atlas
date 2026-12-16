@@ -100,6 +100,9 @@ def replay(context, encoder, files):
     expect(page.locator("#openOne")).to_be_in_viewport()
     page.click("#openOne")
     expect(consent).to_be_visible()
+    page.evaluate("window.dispatchEvent(new Event('aeon-menu'))")
+    expect(page.locator("#menu")).to_be_hidden()
+    expect(consent).to_be_visible()
     page.click("#cancelOne")
     page.evaluate("once(1)")
     assert page.evaluate("test.reads===0&&test.opened===0")
@@ -141,6 +144,24 @@ def replay(context, encoder, files):
     submit(2, "here", None)
     submit(3, "route", "↓")
     expect(hud.locator("#target")).to_contain_text("Tumba")
+    expect(page.locator("#tabExtras")).to_contain_text("Marca al NO")
+    page.click("#options")
+    page.check("[name=mode][value=focus]")
+    page.select_option("#target", "draven")
+    page.click("#apply")
+    submit(3, "marker", "Marca NO · Sin ruta")
+    expect(hud.locator("#mark")).to_have_attribute("visibility", "visible")
+    expect(hud.locator("#mark")).to_have_attribute("transform", "rotate(315 50 50)")
+    expect(hud.locator("#shaft")).to_have_attribute("visibility", "hidden")
+    expect(hud.locator("#target")).to_have_text("Mausoleo del pretor")
+    assert hud.evaluate("document.getElementById('state').getBoundingClientRect().height<20")
+    hud.evaluate("() => {window.now=Date.now; Date.now=()=>now()+31000;}")
+    expect(hud.locator("#mark")).to_have_attribute("visibility", "hidden")
+    expect(hud.locator("#dial")).to_have_attribute("aria-label", "Sin rumbo")
+    hud.evaluate("Date.now=window.now")
+    page.click("#options")
+    page.click("#resetFilters")
+    page.click("#apply")
     for index in (7, 8):
         submit(index, "refused", None)
         expect(hud.locator("#target")).to_have_text("No veo el mapa TAB")
@@ -187,6 +208,10 @@ def isolated(page):
     # This host explicitly refuses registration and capture, even if a page
     # asks directly. It still presents the same confirmation and fallback.
     expect(page.locator("#openOne")).to_be_visible()
+    assert page.evaluate("""async()=>{
+        try{await window.__TAURI__.core.invoke('hotkey',{enabled:false});return false;}
+        catch(e){return String(e).includes('aislado');}
+    }""")
     page.click("#compact")
     page.select_option("#zone", "mausoleum")
     page.click("#openOne")

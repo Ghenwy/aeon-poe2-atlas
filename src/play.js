@@ -31,7 +31,13 @@ function setupPlayHud(){
           tone:route&&!inferred?'route':'probe'};
       }
       if(kind==='here')return {...base,at,title,tone:'route',state:'Aquí'};
-      if(kind==='marker')return {...base,at,title,state:'Paso incierto'};
+      if(kind==='marker'){
+        const side=tab.dataset.mark;
+        if(side&&Object.hasOwn(Navigation.compass,side)){
+          return {...base,at,title,state:'Marca '+side+' · Sin ruta',tone:'marker',mark:Navigation.compass[side]};
+        }
+        return {...base,at,title,state:'Paso incierto'};
+      }
       if(kind==='reading')return {...base,title:'Analizando TAB'};
       if(scanning&&kind==='refused')return {...base,state:'Sin lectura',title:tab.dataset.notice};
       if(scanning&&kind==='located')return {...base,state:'Te he situado',title:

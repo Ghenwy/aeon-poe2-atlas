@@ -5,9 +5,10 @@ const channel=new BroadcastChannel('aeon-'+window.__AEON_HUD);
 const get=id=>document.getElementById(id);
 const directions='↑↗→↘↓↙←↖';
 let timer;
-function present({zone,title,state,tone,arrow,at,f9,presses}){
+function present({zone,title,state,tone,arrow,mark,at,f9,presses}){
   clearInterval(timer);
   const index=arrow?.length===1?directions.indexOf(arrow):-1;
+  const dot=mark?.length===1?directions.indexOf(mark):-1;
   get('zone').textContent=zone;
   function paint(){
     const elapsed=at?Math.floor((Date.now()-at)/1000):0;
@@ -20,8 +21,11 @@ function present({zone,title,state,tone,arrow,at,f9,presses}){
     get('elapsed').textContent=[key,!at||stale?'':elapsed+' s'].filter(Boolean).join(' · ');
     get('shaft').setAttribute('visibility',pointing?'visible':'hidden');
     get('shaft').setAttribute('transform','rotate('+(index*45)+' 50 50)');
-    get('rest').setAttribute('visibility',pointing?'hidden':'visible');
-    get('dial').setAttribute('aria-label',pointing?arrow:'Sin rumbo');
+    const marked=!stale&&!pointing&&tone==='marker'&&dot>=0;
+    get('mark').setAttribute('visibility',marked?'visible':'hidden');
+    get('mark').setAttribute('transform','rotate('+(dot*45)+' 50 50)');
+    get('rest').setAttribute('visibility',pointing||marked?'hidden':'visible');
+    get('dial').setAttribute('aria-label',pointing?arrow:marked?state:'Sin rumbo');
     if(stale)clearInterval(timer);
   }
   if(at)timer=setInterval(paint,1000);

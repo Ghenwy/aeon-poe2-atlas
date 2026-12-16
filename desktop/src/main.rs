@@ -118,6 +118,7 @@ fn pin(window: WebviewWindow, enabled:bool)->Result<(),String>{
 
 #[tauri::command]
 fn hotkey(app:tauri::AppHandle, enabled:bool)->Result<(),String>{
+    if hud::testing() { return Err("Sin atajos globales en el ensayo aislado".into()); }
     let key=Shortcut::new(None,Code::F8);
     if enabled {app.global_shortcut().register(key)} else {app.global_shortcut().unregister(key)}
         .map_err(|_|"F8 no disponible. Usa el botón del panel.".into())
@@ -179,12 +180,7 @@ fn main() {
         .manage(PanelSize::default())
         .plugin(tauri_plugin_global_shortcut::Builder::new().with_handler(|app,shortcut,event|{
             if *shortcut==Shortcut::new(None,Code::F8) && event.state()==ShortcutState::Pressed {
-                if let Some(window)=app.get_webview_window("main"){
-                    let _=window.unminimize();
-                    let _=window.show();
-                    let _=window.set_focus();
-                    let _=window.eval("window.dispatchEvent(new Event('aeon-menu'))");
-                }
+                hud::open_menu(app);
             }
         }).build())
         .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,guide_ready,smoke_complete])

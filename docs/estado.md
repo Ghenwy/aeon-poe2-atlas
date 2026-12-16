@@ -8,6 +8,8 @@ En Windows con PoE 2, el jugador confirmó que AEON identificó la zona inicial 
 
 **Visor de Windows.** [Solo brújula](escritorio.md#solo-brújula-en-windows) en el código local. Paso de clics comprobado por consulta de destino Win32 fuera de pantalla, con contraprueba. Sigue pendiente la experiencia con PoE 2 y la restauración desde la barra de tareas o F8 global.
 
+[Marca sin ruta y menú F8](brujula.md#marca-de-un-acceso-sin-ruta) en el código posterior a la edición F9 v2. El mensaje de apertura ya se contrasta en los seis actos con registro sintético.
+
 **Prioridad actual.** [Brújula con mapa parcial](brujula.md), primer giro útil sin pedirle al jugador que resuelva la orientación. Ensayo aislado en Windows con siete PNG de diseño de tres zonas, cuatro recortes de otro Cementerio y dos controles negativos. [Rueda y portal](brujula.md#rueda-del-mausoleo-y-retorno) observados en la misma visita después de encontrar a Draven. La estimación y la abstención se conservan al desplazar las cinco vistas de diseño y variar su brillo. [F9 puntual](vision-puntual.md) disponible solo en una edición local expresamente autorizada. En partida, visor y F9 recibida en el Cementerio, pero sin trazos suficientes en el primer binario. Segundo lector de región visible pendiente de validación. [Alineación por muros](brujula.md#referencia-por-contornos) en laboratorio. Cero recorridos reservados para medir el acierto.
 
 ## Qué problema intentamos resolver

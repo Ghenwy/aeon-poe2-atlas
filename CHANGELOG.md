@@ -2,6 +2,8 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- F8 ofrece el Atlas fuera de la guía del acto I. Un rombo azul sitúa una puerta visible cuando falta un primer tramo fiable. Se retira al caducar la lectura.
+
 - [Ensayo F9 v2](docs/vision-puntual.md#incidencia-en-el-cementerio). Recorte del área visible del juego en el monitor, contador y motivos de rechazo. Se reconoce la puerta de la Tumba bajo un rótulo de punto de control, aunque la ruta puede seguir siendo incierta.
 
 - Una vista parcial puede recuperar la referencia de entrada de la misma visita por coincidencia de muros. Los accesos y el suelo siempre se leen de la vista actual.

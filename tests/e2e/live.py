@@ -63,6 +63,23 @@ def exercise(runtime, folder, exe):
                 expect(page.locator("#passOpen")).to_be_hidden()
             if act != 1:
                 expect(page.locator(".step")).to_have_count(0)
+            # Exercise the menu message inside this WebView only. No global
+            # registration, synthetic system key, capture or game input.
+            before = page.evaluate("JSON.stringify(localStorage)")
+            for visible in (True, False):
+                page.evaluate("window.dispatchEvent(new Event('aeon-menu'))")
+                dialog = page.locator("#menu" if act == 1 else "#navigator")
+                if visible:
+                    expect(dialog).to_be_visible()
+                    if act != 1:
+                        expect(page.locator("#atlasAct")).to_have_value(str(act or 1))
+                        if act:
+                            expect(page.locator("#atlasZone option:checked")).to_have_text(title)
+                        else:
+                            expect(page.locator("#atlasZone")).to_have_value("")
+                else:
+                    expect(dialog).to_be_hidden()
+            assert page.evaluate("JSON.stringify(localStorage)") == before
             if act:
                 page.click("#openAtlas")
                 expect(page.locator("#atlasAct")).to_have_value(str(act))

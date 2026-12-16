@@ -120,3 +120,7 @@ python tests/e2e/covered_door.py local/compass-audit/tab-mask.exe entrada.png vi
 ```
 
 La prueba no necesita abrir el juego. Coloca las muestras aportadas en el formato de prueba de 2560 × 1440 sin interpolar píxeles. Las zonas restantes carecen de señal. Se exigen dos rutas y dos marcas sin giro, ausencia de promoción con destino distinto y rechazo al retirar el rótulo solapado. Los cuatro recortes no son instancias independientes. El caso sintético de `tests/tab-map.test.js` es portable sin ficheros privados.
+
+### Menú y marca
+
+En la edición de laboratorio, repetir `tests/e2e/live.py` con un WebView2 oculto de desarrollo. Verificar el mensaje interno de menú en los seis actos, zona desconocida, abrir y cerrar sin cambiar progreso. El perfil aislado no registra atajos globales. En `tests/e2e/f9.py --dist` la consulta exclusiva del Mausoleo en el Cementerio completo debe producir «Marca NO · Sin ruta» sin aguja. Comprobar el retiro con el reloj de prueba. En `tests/e2e/hud.py` se mantiene la separación entre ventanas y el cierre del visor.

@@ -10,6 +10,8 @@ main{
 }
 main[data-tone=route]{--accent:#8debd9}
 main[data-tone=probe]{--accent:#ffcf77}
+main[data-tone=marker]{--accent:#a1cfff}
+main[data-tone=marker] #state{letter-spacing:.3px}
 main[data-tone=expired]{--accent:#d8b8a0}
 svg{width:90px;flex-shrink:0}
 .copy{min-width:0;flex:1}

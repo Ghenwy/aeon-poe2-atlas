@@ -418,7 +418,15 @@ const TabRoute=(()=>{
       const rank={here:0,route:1,marker:2};
       routes.sort((a,b)=>rank[a.state]-rank[b.state]);
     }
-    return {state:routes[0]?.state||'located',routes,source,entry:obs.entry.id,registration};
+    // A visible mark and a walkable leg are separate facts. Only locate
+    // requested marks in the current drawing, never in the stored outline.
+    const marks={};
+    for(const row of routes){
+      if(row.state!=='marker')continue;
+      const door=obs.doors.find(d=>d.id===row.target);
+      if(door&&distance(door,obs.player)>20)marks[row.target]=bearing(obs.player,door);
+    }
+    return {state:routes[0]?.state||'located',routes,marks,source,entry:obs.entry.id,registration};
   }
   return {terrain,plan,consensus,register,analyze};
 })();

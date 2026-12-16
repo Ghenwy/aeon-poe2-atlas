@@ -15,6 +15,7 @@ function createTabCompass(manual){
     delete panel.dataset.at;
     delete panel.dataset.notice;
     delete panel.dataset.reference;
+    delete panel.dataset.mark;
     $('tabSource').textContent='Mapa TAB · PNG local';
     arrow.hidden=true;
     arrow.textContent='';
@@ -25,9 +26,12 @@ function createTabCompass(manual){
     $('tabTarget').textContent='Brújula de prueba';
     $('tabMessage').textContent='Elige un PNG con TAB abierto en español.';
   }
-  function show({state,routes=[],entry,registration,side,source},fromKey=false){
+  function show({state,routes=[],marks={},entry,registration,side,source},fromKey=false){
     if(state!=='unaligned')previous=registration?.outline;
     const first=routes[0];
+    const sector=route=>route?.state==='marker'&&marks[route.target]?sideOf(marks[route.target]):'';
+    const mark=sector(first);
+    if(mark)panel.dataset.mark=mark;
     const label=route=>{
       if(route.target==='wheel')return 'Rueda · salida '+sideOf(side);
       if(route.target==='portal')return 'Portal al Cementerio';
@@ -58,7 +62,8 @@ function createTabCompass(manual){
     };
     $('tabTarget').textContent=first?label(first):state==='mouth'||state==='wheel'?
       'Cruce del Mausoleo':entry?'Posición en la imagen':'Sin rumbo';
-    $('tabMessage').textContent=descriptions[state]+(registration?.state==='aligned'?' · Contornos compatibles':'');
+    const markerInfo=route=>sector(route)?'Marca al '+sector(route)+' · tramo incierto':descriptions[route.state];
+    $('tabMessage').textContent=(mark?markerInfo(first):descriptions[state])+(registration?.state==='aligned'?' · Contornos compatibles':'');
     if(first?.arrow){
       arrow.textContent=first.arrow;
       arrow.setAttribute('aria-label','Primer giro de prueba '+sideOf(first.arrow));
@@ -66,7 +71,7 @@ function createTabCompass(manual){
     }
     for(const route of routes.slice(1)){
       const row=element('div');
-      row.append(element('b',route.arrow||'◇'),element('span',label(route)),element('small',descriptions[route.state]));
+      row.append(element('b',route.arrow||'◇'),element('span',label(route)),element('small',markerInfo(route)));
       $('tabExtras').append(row);
     }
     if(entry){

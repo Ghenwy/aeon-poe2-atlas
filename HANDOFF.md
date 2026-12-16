@@ -8,6 +8,8 @@
 
 **Ensayo aislado de Windows.** `local/compass-audit/bearing-9404b59.exe` incorpora **Analizar PNG** en el Cementerio, la Tumba de la consorte y el Mausoleo. Requiere un fichero existente con TAB en español. Se corrigieron los empates en espacio abierto, la aproximación y los cambios de rejilla por desplazamiento. Se probaron vistas parciales consecutivas, «Aquí», dos accesos con distinto resultado, puerta incierta, cambio de personaje, imagen incompatible y reentrada. Son datos de diseño. Esa edición anterior carece de captura y F9. Sin validación del primer paso en partida. La ventana anterior puede seguir abierta. No sustituirla durante el juego ni editar el mismo perfil en dos procesos.
 
+**Código después de v2.** [Marca y menú](docs/brujula.md#marca-de-un-acceso-sin-ruta) verificados en pruebas aisladas. Sin incidencia resuelta por inferencia en el juego.
+
 **Continuidad de mapa.** El código local añade [referencia por contornos](docs/brujula.md#referencia-por-contornos) si una segunda observación pierde la entrada. No está en el primer binario F9.
 
 **Siguiente trabajo.** El detector [reconoce la rueda](docs/brujula.md#rueda-del-mausoleo-y-retorno) en una vista de diseño posterior a Draven. Contrastar la geometría parcial en otra instancia y una alternativa lateral antes de conocer la respuesta. Separar registro de zona, posición en una observación, patrón y camino transitable. Conservar la opción manual, aislar instancias reservadas y trabajar el foco. Actualizar [pruebas](tests/README.md), [referencias](docs/fuentes-cartografia.md) y [bitácora](bitacora.md) en cada relevo. Solo trabajo local sin gasto ni publicación.

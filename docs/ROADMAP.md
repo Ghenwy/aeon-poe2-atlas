@@ -5,7 +5,7 @@
 | Hito | Situación | Depende de | Evidencia exigida para aceptar |
 |---|---|---|---|
 | 0.1 Investigación | Parcial. 331 archivos, 80 grupos, tres series estudiadas en detalle y muestras de diseño | Parche e instancias reservadas | Revisar fuentes y licencias, contrastar hipótesis y documentar decisión de viabilidad con datos |
-| 0.2 Aplicación | Parcial. Ventana, F8 local y perfiles en este PC. Fijación y cambio al Cementerio observados en partida. Visor pasivo probado fuera de pantalla | 0.1, cliente, foco | Registro ES/EN, portal, vuelta, recuperación, DPI, F8 global sin interferencia y persistencia de personajes en Windows |
+| 0.2 Aplicación | Parcial. Ventana, F8 local, mensaje de menú I–VI y perfiles en este PC. Fijación y cambio al Cementerio observados en partida. Visor pasivo probado fuera de pantalla | 0.1, cliente, foco | Registro ES/EN, portal, vuelta, recuperación, DPI, F8 global sin interferencia y persistencia de personajes en Windows |
 | 0.3 Explorador | Parcial. Grafo editorial del acto I | 0.2 y catálogo contrastado | Cinco zonas recorridas, categorías y permanentes verificados, cero omisiones críticas o confirmaciones falsas |
 | 0.4 Cartografía | Parcial. Atlas manual, brújula en la guía y esquema exterior del Cementerio | 0.3 e instancias de diseño | Variantes SVG propias, elección y orientación manual, descarte y abstención comprobados |
 | 0.5 MVP | Parcial. Rutas simuladas | 0.3–0.4 | Multidestino útil sin capturas, costes y requisitos contrastados con recorridos y observación humana |

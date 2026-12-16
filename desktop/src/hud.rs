@@ -36,7 +36,31 @@ fn release(_app: &tauri::AppHandle) {
     crate::vision::stop(_app);
 }
 
+pub fn open_menu(app: &tauri::AppHandle) {
+    if testing() { return; }
+    if let Some(main) = app.get_webview_window("main") {
+        // Revoke the shortcut before attempting focus. A failed focus
+        // change must not leave the reader active behind a settings panel.
+        if let Some(hud) = app.get_webview_window(LABEL) {
+            release(app);
+            let _ = hud.destroy();
+            let _ = main.eval("window.dispatchEvent(new Event('aeon-edit'))");
+        }
+        let _ = main.unminimize();
+        let _ = main.show();
+        let _ = main.set_focus();
+        let _ = main.eval("window.dispatchEvent(new Event('aeon-menu'))");
+    }
+}
+
 pub fn restore(window: &tauri::Window, event: &tauri::WindowEvent) {
+    if window.label() == LABEL && matches!(event, tauri::WindowEvent::Destroyed) {
+        release(window.app_handle());
+        if let Some(main) = window.get_webview_window("main") {
+            let _ = main.eval("window.dispatchEvent(new Event('aeon-edit'))");
+        }
+        return;
+    }
     if window.label() != "main" {
         return;
     }

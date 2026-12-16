@@ -138,6 +138,8 @@ test('A synthetic TAB field needs a unique player, a paired entry and a traversa
   assert.equal(TabRoute.analyze(frame,'tomb',['cemetery']).state,'mismatch');
   assert.deepEqual(TabRoute.analyze(drawing({blocked:true}),'cemetery',['tomb']).routes,
     [{state:'marker',target:'tomb',arrow:null}]);
+  assert.deepEqual(TabRoute.analyze(drawing({blocked:true}),'cemetery',['tomb']).marks,{tomb:'→'});
+  assert.deepEqual(TabRoute.analyze(drawing({blocked:true}),'cemetery',['mausoleum']).marks,{});
   for(const adverse of [{secondX:true},{waypoint:false}]){
     const result=TabRoute.analyze(drawing(adverse),'cemetery',['tomb']);
     assert.equal(result.state,'unclear');
