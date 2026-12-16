@@ -3,11 +3,11 @@
 [Guía en el navegador](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Volver al proyecto](../README.md)
 
 > [!WARNING]
-> **En desarrollo.** La prueba con el cliente real de PoE 2 está pendiente. [Lista para la primera sesión en Windows](prueba-windows.md) · [Estado del proyecto](estado.md)
+> **En desarrollo.** Primer cruce y fijación observados en partida. Falta validar la orientación. [Lista para la primera sesión en Windows](prueba-windows.md) · [Estado del proyecto](estado.md)
 
 ## Qué se puede probar
 
-La app abre una ventana independiente de Tauri 2 con la guía incorporada. Puedes estrecharla, compactar la vista y fijarla sobre otras ventanas. El panel se puede mover con la barra de título. Es interactivo y puede tomar el foco. En la versión anterior se observó en una partida que el panel fijado permanecía visible. Faltan pruebas del nuevo arranque en partida, pantalla exclusiva, DPI y varios monitores. No hay transparencia del escritorio ni paso de clics al juego.
+La app abre una ventana independiente de Tauri 2 con la guía incorporada. Puedes estrecharla, compactar la vista y fijarla sobre otras ventanas. El panel se puede mover con la barra de título. Es interactivo y puede tomar el foco. Un jugador confirmó la zona presente, el cambio al Cementerio y la visibilidad al volver al juego. Faltan pruebas de reconexión en partida, pantalla exclusiva, DPI y varios monitores. No hay transparencia del escritorio ni paso de clics al juego.
 
 En [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml) selecciona una ejecución de este repositorio para la revisión que quieras verificar. GitHub puede requerir sesión para descargar los artefactos temporales. Los ejecutables son de desarrollo sin firmar. El [paquete de ensayo de Windows x64](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606/artifacts/16893614608) de la revisión `09fdf1f` incluye el ejecutable, el simulador, la guía, la licencia, Cargo.lock y la revisión con el SHA-256. Si caduca, abre el [historial de compilaciones](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml) y elige el artefacto pathfinder-dev-Windows-X64 de la revisión que quieras comprobar. No hay instalador. WebView2 debe estar disponible. En Mac se compila un binario de prueba para Apple Silicon, sin paquete .app ni notarización.
 

@@ -151,12 +151,14 @@ function showStatus(g){
   menu.onchange=()=>setStatus(g.id,menu.value);
   return menu;
 }
+const gameCompass=createGameCompass();
 function render(){
   const s=current(),zone=atlas[s.zone];
   $('profile').replaceChildren(...profiles.map((p,i)=>new Option(p.name,String(i))));
   $('profile').value=String(active);
   $('zone').querySelector('[data-detected]')?.remove();
   $('zone').value=s.zone;
+  const newVisit=cueZone===null;
   showClues(unavailable?null:s.zone);
   $('zoneInfo').textContent='Acto I  /  '+zone.en;
   $('title').textContent=zone.es;
@@ -171,6 +173,10 @@ function render(){
   $('heading').textContent={explore:'Ruta recomendada',permanent:'Permanentes pendientes',focus:'Destino elegido'}[s.mode];
   if(s.mode==='focus') $('heading').textContent='Destino · '+Act1.entries[s.target].title;
   const rows=unavailable?[]:suggest(s);
+  const localCard=PatternCatalog.find(c=>c.id===s.zone&&c.act===1&&!c.disabled);
+  const relevant=s.zone==='mausoleum'?rows.some(r=>r.task.id==='draven'):
+    s.zone==='farms'&&(s.mode==='explore'||rows[0]?.route[1]==='village');
+  gameCompass.visit(detected||(!unavailable&&relevant?localCard:null),newVisit);
   const scope=s.scope==='act'?'Todo el acto I':'Zona y desvíos';
   $('routeOrder').textContent=unavailable||s.mode==='focus'?'':(s.mode==='explore'?scope+' · ':'')+
     (s.sort==='near'?'Menos cambios de zona':'Espíritu primero');
@@ -317,7 +323,7 @@ function setCompact(compact){
   return resizeQueue;
 }
 $('compact').onclick=()=>setCompact(!document.body.classList.contains('compact'));
-setupAtlas(()=>detected?.id||(unavailable?null:current().zone));
+setupAtlas(()=>detected?.id||(unavailable?null:current().zone),gameCompass);
 const controls=Object.entries(types).map(([id,text])=>{
   const label=element('label'),input=element('input');
   input.type='checkbox';input.value=id;
@@ -374,6 +380,7 @@ function scene(id,name){
   cueZone=null;
   unavailable=!id;
   for(const d of document.querySelectorAll('dialog[open]'))d.close();
+  if(document.body.classList.contains('compact'))window.scrollTo(0,0);
   if(detected){
     $('source').textContent='Acto '+detected.act+' · Atlas';
     $('logState').textContent=detected.name+' · Siguiendo cambios';

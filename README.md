@@ -33,7 +33,9 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 
 ## Atlas I–VI en la compilación local
 
-Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una de las [30 zonas de prueba](docs/patrones.md). Por ejemplo, en el Mausoleo sitúa la entrada de la zona respecto a la rueda de cuatro salidas. Solo confirma el primer paso si lo ves abierto. Si se corta, cambia a «Está cerrado». Para otra visita pulsa **Nueva instancia**. Cerrar borra estas pistas. La consulta deja intactos el personaje, la zona activa y las recompensas.
+En el candidato local, el **Mausoleo del pretor** muestra una brújula cuando toca buscar a Draven. En la rueda, toca el sector donde queda la entrada de la zona. Si el primer paso propuesto está libre, pulsa **Abierto**. La flecha indica un tramo de prueba relativo a la pantalla. **Reiniciar** lo retira. No necesitas abrir el Atlas. En el Cementerio exterior aún no hay un rumbo fiable hacia cada tumba.
+
+Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una de las [30 zonas de prueba](docs/patrones.md). Por ejemplo, en el Mausoleo sitúa la entrada de la zona respecto a la rueda de cuatro salidas. Solo confirma el primer paso si lo ves abierto. Si se corta, cambia a «Está cerrado». Para otra visita pulsa **Nueva instancia**. Cerrar borra estas pistas. Si la zona y el objetivo son compatibles, **Mostrar flecha en la guía** traslada expresamente el rumbo de prueba al panel de juego. La consulta deja intactos el personaje, la zona activa y las recompensas.
 
 ## Haz la primera ruta en un minuto
 

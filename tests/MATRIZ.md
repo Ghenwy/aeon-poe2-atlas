@@ -6,7 +6,7 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 
 | RF | Riesgo y acción | Oráculo | Suite, entorno y evidencia | Resultado | Próxima condición |
 |---|---|---|---|---|---|
-| 001 | Interpretar chat o historial previo como escena | Inicio en orilla, caza dos veces, Villafrey, desconocida sin ruta, enredo. Siempre 0/5 | I + Rust log.rs + E selector.py | PASA | Cliente real, rotación, portal, ciudad, refugio y retorno ES/EN |
+| 001 | Interpretar chat o historial previo como escena | Inicio en orilla, caza dos veces, Villafrey, desconocida sin ruta, enredo. Siempre 0/5 | I + Rust log.rs + E selector.py | PASA | Reinicio en partida, rotación, portal, ciudad, refugio y retorno ES/EN |
 | 002 | Catálogo roto o nombres ambiguos | 16 zonas ES/EN accesibles, 23 claves y enlaces válidos | U campaign | PASA | Externalizar, versionar cada dato y validar cada acto |
 | 003 | Omitir espíritu al iniciar | Tres filas, altares antes del cráneo | U campaign + F guía | PASA | Clasificar variables y verificar contenido real |
 | 004 | Otra ventana o perfil incompatible borra progreso | Tras cambio obsoleto sigue 1/5, copia ilegible intacta | R stale_tab e incompatible_progress, E reinicio | PASA | Migración, caída y escrituras concurrentes reales |
@@ -26,6 +26,15 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 | 018 | Conservar pista tras escena desconocida | Se retiran flecha y rutas, manual restaura controles y conserva 1/5 | R unknown_scene_then_manual + F guía | PASA | Vuelta a instancia ambigua del mismo nombre |
 | 019 | Contar ausencia como acierto o fingir guardado | Separar parche, sin alias, deshacer, impedir doble alta y avisar al fallar | U field + F guía + R field_storage_failure | PASA | Muestreo independiente y cambios de esquema |
 | 020 | Activar actualizaciones dañadas | Rechazo de paquete alterado, reversión sin perder progreso | Integración de catálogo pendiente | BLOQUEADA | Esquema externo, integridad, copia y reversión |
+
+## Brújula y primer cruce real · 16-12-2026
+
+| RF | Entrada | Resultado y entorno | Falta |
+|---|---|---|---|
+| 001, 005 | Sesión real con la revisión anterior 8a0ef03 | L, el jugador confirma zona inicial sin precisar nombre, un paso al Cementerio y visibilidad al volver al juego | Reconexión, portal, foco al interactuar, tiempo y variación por parche |
+| 008, 012 | Rueda del Mausoleo, ocho posiciones de entrada con paso abierto y un cierre | PASA atlas.py, Chromium y WebView2 oculto. Ocho rumbos esperados y retirada ante bloqueo. La versión anterior carecía del selector | Calibración isométrica y acierto real |
+| 006, 018 | Atlas de otra zona, conexiones abiertas, proyección en granjas y reinicio | PASA atlas.py. Sin traslado a otro mapa ni doble indicador | Cambio de instancia sin señal de escena |
+| 001, 011, 018 | Tumba, Cementerio, Mausoleo con ↗, Vastiri con salida NE y borde NO | PASA live.py. Escenas sintéticas, flecha retirada, sin nueva propuesta ante desacuerdo y contador 0/5 | Contrastar instancias independientes |
 
 ## Evidencia incremental del Atlas · 16-12-2026
 

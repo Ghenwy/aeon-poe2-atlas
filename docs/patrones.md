@@ -65,6 +65,14 @@ Ambas observaciones quedan excluidas de la evaluación. No se guardan las captur
 
 La consulta empieza vacía si la zona activa carece de ficha. Se conserva el diario del acto I. No hay escritura de observaciones del Atlas, sincronización entre actos ni reconocimiento automático del mapa. Una entrada nueva borra el paso confirmado. Cambiar de ficha, cerrar, recibir una escena o reiniciar descarta la consulta. La edad mide la observación manual más antigua de la consulta desde la última selección de orientación. El motor filtra hipótesis de primer tramo, no calcula caminos sobre terreno oculto. Los ocho sectores son relativos a la pantalla. No hay calibración isométrica comprobada. Un tramo abierto exige confirmación explícita. El rechazo manual retira la flecha. El campo disabled permite retirar una ficha en una nueva compilación. Queda pendiente la migración y verificación de paquetes externos.
 
+## Brújula de la visita · RF-008, 011, 012 y 018
+
+El panel usa las hipótesis de Navigation.evaluate. En el Mausoleo se activa cuando la guía recomienda a Draven. En Vastiri, Ciénaga de arena, Ruinas de la jungla e Isla del clan se activa con la escena correspondiente. El selector sitúa la referencia en pantalla. El centro representa el origen de la comparación, por ejemplo la rueda. Elegir SO indica dónde queda la entrada respecto a la rueda. Si las hipótesis restantes comparten NE y se confirma que el primer paso está abierto, aparece ↗. El rumbo de prueba parte de la rueda y su antigüedad cuenta desde la observación. En Vastiri hacen falta dos referencias concordantes. Una contradicción o un paso cerrado dejan la brújula sin flecha.
+
+La consulta del Atlas ofrece **Mostrar flecha en la guía** solo con una propuesta compatible, fuera de las conexiones y para la zona activa. En las granjas se conserva el selector anterior y la proyección lo sustituye temporalmente para impedir dos indicaciones. Reiniciar, abrir otra consulta, cambiar de personaje o recibir otra escena retira la proyección. No se guarda en el diario. Cerrar el Atlas sin trasladarla descarta la consulta.
+
+No se extrapola la orientación exterior de las tumbas a partir de la entrada del Cementerio. El siguiente paso cartográfico es contrastar grafos parciales propios con referencias independientes y comparar el primer enlace transitable de cada hipótesis. Mantener la abstención si los enlaces difieren. El comparador geométrico del vado sigue siendo un ensayo del laboratorio. No hay lectura de imagen ni cálculo de la posición del personaje.
+
 ## Ampliación del 16-12-2026 · 30 fichas y conexiones
 
 El lector de escritorio compara nombres ES/EN completos. Rechaza coincidencias ambiguas. En las zonas II–VI muestra la ficha, sin adjudicar tareas o progreso del acto I. Se admiten tildes omitidas, apóstrofo tipográfico y artículo inglés opcional. Se identifican nombres de zona, no distribuciones. Ver [consentimiento y límites de la primera lectura](escritorio.md).

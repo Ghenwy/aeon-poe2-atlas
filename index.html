@@ -38,6 +38,20 @@
     <section>
       <div class="row"><span class="kicker" id="zoneInfo"></span><span id="source"></span></div>
       <h2 id="title"></h2>
+      <div id="gameCompass" hidden>
+        <div id="bearingPad" role="group" aria-labelledby="bearingQuestion"></div>
+        <strong id="gameArrow" role="img" hidden></strong>
+        <div>
+          <small id="bearingGoal"></small>
+          <b id="bearingQuestion" aria-live="polite"></b>
+          <small id="bearingAge"></small>
+          <div class="actions">
+            <button id="passOpen" class="gold">Abierto</button>
+            <button id="passClosed">Cerrado</button>
+            <button id="bearingReset">Reiniciar</button>
+          </div>
+        </div>
+      </div>
       <p id="clue"></p>
       <div id="landmarks" hidden>
         <label id="question" for="evidence"></label>
@@ -125,6 +139,7 @@
       <strong id="atlasArrow" hidden></strong>
       <div><b id="atlasStatus"></b><p id="atlasText"></p></div>
     </div>
+    <button id="atlasProject" class="gold" hidden>Mostrar flecha en la guía</button>
     <div id="atlasInputs"></div>
     <details id="atlasLinks">
       <summary>Conexiones del acto</summary>

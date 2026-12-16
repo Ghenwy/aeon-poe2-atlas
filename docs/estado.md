@@ -2,7 +2,7 @@
 
 **16 de diciembre de 2026 · 0.1.0-alpha.3 · EN DESARROLLO.** [Relevo](../HANDOFF.md) · [Plan hasta 1.0](ROADMAP.md) · [Pruebas por requisito](../tests/MATRIZ.md).
 
-El jugador confirmó en el corte anterior que la ventana fijada permite jugar y que hacer clic en ella quita el foco a PoE 2. La fijación resultó difícil de encontrar. El nuevo [Atlas I–VI](patrones.md) pasó pruebas con WebView2 oculto y perfil temporal. Su precisión y ergonomía en partida siguen sin medir. La guía de objetivos permanece en el acto I. La web es un demostrador.
+En Windows con PoE 2, el jugador confirmó que AEON identificó la zona inicial y el cambio al Cementerio y que siguió visible al volver al juego. Sin datos de latencia ni prueba de reinicio en partida. El jugador confirmó en el corte anterior que la ventana fijada permite jugar y que hacer clic en ella quita el foco a PoE 2. La fijación resultó difícil de encontrar. El nuevo [Atlas I–VI](patrones.md) pasó pruebas con WebView2 oculto y perfil temporal. Su precisión y ergonomía en partida siguen sin medir. La guía de objetivos permanece en el acto I. La web es un demostrador.
 
 [Demo del acto I](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Laboratorio](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants) · [Requisitos](PRD.md) · [Historial](../bitacora.md) · [Versiones](../CHANGELOG.md)
 
@@ -24,7 +24,7 @@ La aplicación es independiente y local. Se revisaron otros proyectos como refer
 
 - **Campaña.** 16 zonas, 23 objetivos seleccionados y cinco recompensas permanentes. Las conexiones forman un grafo parcial. La lista se ajusta a requisitos de historia, preferencias y estados. Una ruta lejana puede empezar con un desvío. Los números de proximidad cuentan cambios de zona hasta el siguiente paso posible.
 - **Laboratorio.** El Valle del eco prueba caminos entre cruces. El vado de los espejos prueba hasta ocho orientaciones de un único esquema, con rotación y reflejo. Ambos son ficticios. No suministran posiciones a la campaña.
-- **Escritorio.** Ventana Tauri 2 que comparte la guía. En Windows se ha probado la carga en WebView2, el ajuste de tamaño y la restauración. La ventana sigue siendo interactiva. Falta validar foco, permisos y convivencia con el cliente. En Mac se ha compilado el binario de desarrollo para Apple Silicon.
+- **Escritorio.** Ventana Tauri 2 que comparte la guía. En Windows se ha probado la carga en WebView2, el ajuste de tamaño y la restauración. La ventana sigue siendo interactiva. Falta validar la devolución del foco tras interactuar, permisos y convivencia prolongada con el cliente. En Mac se ha compilado el binario de desarrollo para Apple Silicon.
 
 ## Revisión de los veinte requisitos
 
@@ -32,14 +32,14 @@ Esta tabla describe el alcance demostrado. Un requisito con prototipo conserva l
 
 | RF | Estado y evidencia actual | Qué falta |
 |---|---|---|
-| 001 | Reconexión consentida, última escena y seguimiento con datos sintéticos I–VI | Registros reales, portal, ciudad, regreso, refugio y cambio de personaje |
+| 001 | Reconexión consentida, última escena y seguimiento con datos sintéticos I–VI. Una zona inicial y un cruce real al Cementerio | Reinicio en partida, portal, ciudad, regreso, refugio y cambio de personaje |
 | 002 | Diario del acto I y 30 fichas de consulta I–VI | Datos externos versionados, procedencia por objetivo, actualización independiente |
 | 003 | Explorador prioriza espíritu, incluye filtros y tres filas iniciales | Completar catálogo, eventos variables y revisión por parche |
 | 004 | Seis estados manuales, desconocido por defecto y progreso local | Recuperación y persistencia nativa a largo plazo |
 | 005 | F8 local, aplicar, cancelar y restablecer. Atajo global optativo | Foco, conflictos y uso real en ventanas de juego |
 | 006 | Un destino permanece activo al seguir su ruta. Salida directa con aviso | Retorno a puntos seleccionados y rutas con portales |
 | 007 | 1, 2, 3 o 5 sugerencias con detalle y cambios de zona | Cercanía dentro del mapa, confianza y referencias por fila |
-| 008 | Tres zonas en la guía anterior y seis con rumbo de ensayo en el Atlas, con edad de consulta | Calibración, llegada y contraste en partida |
+| 008 | Tres zonas en la guía anterior y seis en el Atlas, con traslado de rumbo al panel y antigüedad | Calibración, llegada y contraste en partida |
 | 009 | Vado ficticio interactivo y esquema propio de una visita al Cementerio | Comparar e invalidar variantes reales |
 | 010 | Aplazado. Ninguna captura | Revisión normativa y técnica independiente antes de valorar captura manual |
 | 011 | Referencias reversibles y reinicio en consulta de campaña | Ampliar casos de ambigüedad y medir en campo |
@@ -59,13 +59,13 @@ Esta tabla describe el alcance demostrado. Un requisito con prototipo conserva l
 - [Escritorio](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606). Pruebas de extracción y continuidad del registro sintético, compilación Windows x64 y cambio de tamaño real de la ventana en CI. [Paquete de ensayo](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606/artifacts/16893614608) para Windows x64 con guía de prueba y simulador.
 - En [macOS ARM64](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606/job/152640642263) se han superado las dos pruebas del lector y la compilación. Quedan pendientes el arranque de la interfaz en Mac y la sesión en un equipo real.
 - [GitHub Pages](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49573117173/job/152643740975). Los 15 archivos servidos coinciden byte a byte con el paquete de la guía.
-- Cero instancias reales evaluadas. La prueba de 368 recorridos comprueba el grafo escrito a mano. No demuestra el acierto de las flechas, la cobertura de una liga ni la existencia de todas las rutas en el cliente actual.
+- Cero instancias reales evaluadas para precisión direccional. La prueba de 368 recorridos comprueba el grafo escrito a mano. No demuestra el acierto de las flechas, la cobertura de una liga ni la existencia de todas las rutas en el cliente actual.
 
 ## Decisiones para la siguiente sesión
 
 1. **Arranque y simulador.** Repetir [pruebas locales](../tests/README.md) al cambiar el ejecutable. El selector automatizado usa un fichero temporal propio. El intento manual del simulador se adelantó a la conexión y no cuenta como evidencia.
-2. **Cliente real.** Con el lector desconectado, probar el panel manual. Activar después el lector, la fijación y el atajo de uno en uno. Comprobar ES/EN, portal y retorno sin confirmar recompensas por accidente. Si cambia el progreso por observar una escena, detener la prueba y priorizar la corrección.
-3. **Orientación.** Probar primero El enredo sombrío. Registrar la entrada y hacia dónde se encontró la salida, incluidos los fallos y las visitas sin pista. Medir por separado qué tan útiles son las referencias descriptivas. Ver el [protocolo del atlas](atlas.md).
+2. **Cliente real.** Verificar la reconexión al abrir y probar el atajo global por separado. Comprobar ES/EN, portal y retorno sin confirmar recompensas por accidente. Si cambia el progreso por observar una escena, detener la prueba y priorizar la corrección.
+3. **Orientación.** Contrastar el primer tramo desde la rueda del Mausoleo y después la salida de El enredo sombrío. Registrar la entrada y hacia dónde se encontró la salida, incluidos los fallos y las visitas sin pista. Medir por separado qué tan útiles son las referencias descriptivas. Ver el [protocolo del atlas](atlas.md).
 4. **Rendimiento.** Comparar la misma escena sin aplicación, con ventana normal, compacta y con F8 abierto. Alternar el orden, repetir al menos tres veces y conservar FPS medios, mínimos del 1 %, tiempos de fotograma, CPU, RAM y VRAM. Metas del PRD por comprobar en Windows, entre ellas F8 ≤150 ms, zona ≤1 s y pérdida media de FPS inferior al 1 %.
 5. **Priorizar con datos.** Corregir primero errores de detección, foco y falsas recomendaciones. Después decidir si hay evidencia suficiente para dibujar variantes propias. Separar las instancias de desarrollo de las reservadas para evaluación. No convertir resultados del laboratorio en promesas de precisión.
 

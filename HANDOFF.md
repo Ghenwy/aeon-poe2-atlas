@@ -1,6 +1,8 @@
 # AEON POE2 PathFinder · Relevo local
 
-**Candidato vigente, 16-12-2026.** Usar `local/live/debug/aeon-pathfinder.exe` en esta máquina. El corte local/atlas es anterior. Cabecera con fijación predeterminada y **Usar Client.txt de Steam**. La autorización se da en la aplicación una vez y es revocable. El Atlas tiene 30 fichas de los seis actos. El diario queda en el acto I. Consultar [arranque](docs/escritorio.md), [matriz](tests/MATRIZ.md) y [bitácora](bitacora.md). Próximo paso, contrastar en partida la fijación al recuperar el foco del juego, el nombre de la zona actual, el siguiente cruce y la reconexión sin compartir registros.
+**Candidato vigente, 16-12-2026.** Usar `local/field/debug/aeon-pathfinder.exe` para la brújula. El corte local/live se conserva como referencia. El jugador confirmó en ese corte la zona actual, el cambio al Cementerio y la fijación al volver a PoE 2. Cabecera con fijación predeterminada y **Usar Client.txt de Steam**. La autorización se da en la aplicación una vez y es revocable. El Atlas tiene 30 fichas de los seis actos. El diario queda en el acto I. Consultar [arranque](docs/escritorio.md), [matriz](tests/MATRIZ.md) y [bitácora](bitacora.md). Próximo paso, contrastar el primer tramo desde la rueda del Mausoleo antes de ver la sala. Observar aparte la reconexión al abrir. No interrumpir una sesión activa ni pedir mapas completos.
+
+**Prioridad del jugador.** La navegación se expresa con una flecha visible durante el juego. Revisar RF-007 a 014, 018 y [cómo se calcula el tramo](docs/patrones.md). El registro identifica la zona. La brújula actual depende de referencias manuales. Falta comparar geometría parcial de variantes reales, calibrar el primer paso y reducir la pérdida de foco. El reconocimiento por imagen sigue condicionado a 0.6. No convertir una visita del Cementerio en un rumbo universal. El enlace compartido solo se pudo leer en parte. El PRD es el contrato.
 
 ## Corte anterior
 

@@ -39,7 +39,10 @@ def exercise(runtime, folder, exe):
         expect(page.locator("#title")).to_have_text("Tumba de la consorte")
         assert Path(selection.read_text(encoding="utf-8")) == path
         expect(page.locator("#liveState")).to_contain_text("Última escena")
+        page.click("#compact")
+        expect(page.locator("#gameArrow")).to_be_hidden()
         for scene, title, act in [
+            ("Cemetery of the Eternals", "Cementerio de los eternos", 1),
             ("Mausoleo del pretor", "Mausoleo del pretor", 1),
             ("The Vastiri Outskirts", "Alrededores del Vastiri", 2),
             ("Yermo infestado", "Yermo infestado", 3),
@@ -52,6 +55,12 @@ def exercise(runtime, folder, exe):
                 file.write(f"[SCENE] Set Source [{scene}]\n")
             expect(page.locator("#title")).to_have_text(title)
             expect(page.locator("#total")).to_have_text("0 / 5")
+            expect(page.locator("#gameArrow")).to_be_hidden()
+            if act == 2:
+                page.click("#bearingPad [data-side=NE]")
+                page.click("#bearingPad [data-side=NO]")
+                expect(page.locator("#gameArrow")).to_be_hidden()
+                expect(page.locator("#passOpen")).to_be_hidden()
             if act != 1:
                 expect(page.locator(".step")).to_have_count(0)
             if act:
@@ -59,6 +68,11 @@ def exercise(runtime, folder, exe):
                 expect(page.locator("#atlasAct")).to_have_value(str(act))
                 expect(page.locator("#atlasZone option:checked")).to_have_text(title)
                 page.click("#closeAtlas")
+            if scene == "Mausoleo del pretor":
+                page.click("#bearingPad [data-side=SO]")
+                page.click("#passOpen")
+                expect(page.locator("#gameArrow")).to_have_text("↗")
+                expect(page.locator("#gameArrow")).to_be_in_viewport()
         page.uncheck("#pin")
         expect(page.locator("#pin")).to_be_enabled()
         check_topmost(pid, False)
