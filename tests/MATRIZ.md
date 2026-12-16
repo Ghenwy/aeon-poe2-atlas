@@ -15,7 +15,7 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 | 007 | Orden engañoso en empate | Dos locales, cuervo antes de ritual | U campaign + E | PASA | Calibrar proximidad y confianza en mapa |
 | 008 | Mostrar flecha inaplicable | Inferior da N al cementerio, Ervig retira flecha | F guía | PASA | Pantalla real, antigüedad y llegada |
 | 009 | Giro altera modelo | Ocho orientaciones, zoom y reflejo del vado sin mutar origen | U patterns + F laboratorio | PASA | Variantes propias, desplazamiento y descarte reales |
-| 010 | Captura sin revisión previa | Mantener solo uso manual hasta decisión técnica y normativa | L, sin captura | BLOQUEADA | Revisar normas, consentimiento y viabilidad antes de implementar |
+| 010 | Captura indebida o repetida | F9 local optativo. Una lectura máxima, recorte, descarte, cancelación y negativa | Rust, Node y WebView2 aislado | PARCIAL | Prueba del jugador con cliente en primer plano y evaluación independiente. Distribución bloqueada |
 | 011 | Descartar hipótesis irreversiblemente | Contradicción sin flecha, limpiar devuelve ocho | F laboratorio | PASA | Acumular evidencias débiles por visita real |
 | 012 | Inventar dirección ante ambigüedad | Puente S sin flecha, río E solo con dos candidatos y flecha E | U patterns + F laboratorio | PASA | Instancias reservadas y desconocidos |
 | 013 | Pista sin referente | Identifica cementerio y explica salida distinta | F guía | PASA | Explicitar invalidación para cada referencia |
@@ -55,7 +55,7 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 
 ## Brújula sobre un mapa parcial · 16-12-2026
 
-[Reproducción](README.md) · [Resultados de cada imagen](../docs/brujula.md). PASA se refiere a la conducta de la interfaz o del cálculo en el caso indicado. RF-010 sigue bloqueado para captura de pantalla.
+[Reproducción](README.md) · [Resultados de cada imagen](../docs/brujula.md). PASA se refiere a la conducta de la interfaz o del cálculo en el caso indicado. El corte inicial no incluye captura. Ver el ensayo separado de F9 al final.
 
 | RF | Riesgo y prueba | Resultado | Pendiente |
 |---|---|---|---|
@@ -64,7 +64,7 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 | 011, 012, 018 | Dar por válida otra forma, forzar rumbo ante discrepancia o heredar la visita | PASA. Tres alineaciones de una misma visita frente a traslaciones de control. Una forma sintética incompatible veta el giro. Nueva escena del mismo nombre o desconocida y Quitar borran la referencia | Segunda instancia de la misma zona, giros, reflejos, escala, consenso entre variantes |
 | 014 | Confundir una frontera con un objetivo | PASA. Dos salidas de exploración del exterior sin nombre de tumba | Medir ganancia y errores de exploración antes de revelar las puertas |
 | 004, 017 | Alterar el diario o trasladar la flecha de personaje | PASA. Almacenamiento sin cambios por el análisis, contador 0/5 y retirada al cambiar de perfil | Uso de larga duración |
-| 005, 008, 010 | Brújula útil durante una partida y sin perder foco. Activación única de análisis visual | NO EJECUTADA en partida. F9 y captura BLOQUEADAS. Sin lectura de pantalla | Revisar normativa y arquitectura, escala, acceso y costes antes de decidir |
+| 005, 008, 010 | Brújula útil durante una partida y sin perder foco. Activación única de análisis visual | NO EJECUTADA en partida. Ensayo PNG sin lectura de pantalla | Revisar normativa y arquitectura, escala, acceso y costes antes de decidir |
 
 ## Primer paso · 16-12-2026
 
@@ -87,3 +87,12 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 |---|---|---|---|
 | 005, 008 | Interceptar el ratón o el foco con Solo brújula | PASA WebView2 y consulta de destino Win32 fuera de pantalla en ventanas de prueba. Control negativo con y sin transparencia, sin inyección de eventos | Minimización, restauración por barra y F8 global, foco y clics con el juego. DPI variable y macOS |
 | 005, 008, 018 | Error de registro, sesión cruzada o rumbo antiguo | PASA Chromium con rechazo simulado de F8 y dos sesiones. WebView2 retira el giro tras 30 s simulados o cambio de zona. Segundo visor se cierra con la guía | Atajo global real con otro programa, tiempo de reacción con la ventana minimizada y utilidad de la caducidad |
+
+## Ensayo local de F9 · 16-12-2026
+
+| RF | Riesgo y prueba | Resultado | Pendiente |
+|---|---|---|---|
+| 005, 010 | Pulsación mantenida, repetida, sustituida, retrasada, revocada o sin permiso | PASA Rust con reloj de prueba. WebView2 de ensayo rechaza activación y petición directa. El puente simulado respeta cancelar, fallo y retorno | Reserva y liberación física de F9, foco real y colisión en cliente |
+| 008, 010 | Filtración de píxeles o rumbo sin observación | PASA transferencia GDI entre dos superficies de memoria, exclusión, máscara, descarte también ante excepción e imagen negra sin reintento | GPU real, HDR, área visible, encuadre del chat según configuración y coste completo |
+| 008, 010, 012, 018 | La exclusión borra parte del portal en la segunda vista. Comparación de rótulos incompletos y cambio de zona | PASA reproducción del adaptador de Rust y Chromium en 7 vistas de diseño y 2 negativas. Mismos giros y abstenciones para los destinos probados. Un resultado retrasado se elimina | La prueba no mide precisión poblacional ni el trayecto real. Otros interiores, escalas e instancias nuevas |
+| 010, 020 | Activar la vía de ensayo en un paquete habitual | PASA preparación sin F9 en web y escritorio habitual. Edición experimental con característica de Cargo separada | Revisar paquetes y permisos antes de cualquier distribución |

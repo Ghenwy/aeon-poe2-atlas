@@ -1,6 +1,8 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 mod hud;
 mod log;
+#[cfg(all(windows, feature = "local-f9"))]
+mod vision;
 use std::sync::Mutex;
 use tauri::{Manager, State, WebviewWindow};
 use tauri_plugin_global_shortcut::{Code,GlobalShortcutExt,Shortcut,ShortcutState};
@@ -33,7 +35,7 @@ fn attach(app:&tauri::AppHandle,reader:State<'_,Reader>,path:&std::path::Path,au
 }
 
 fn steam_logs() -> Option<std::path::PathBuf> {
-    let root=if cfg!(debug_assertions) && std::env::args().nth(1).as_deref()==Some("--test-hidden"){
+    let root=if hud::testing(){
         std::env::var_os("WEBVIEW2_USER_DATA_FOLDER")?
     } else {
         std::env::var_os("ProgramFiles(x86)")?
@@ -62,7 +64,7 @@ fn valid_log(path:&std::path::Path)->bool{
 
 // Native picker or explicit Steam selection only. No path crosses IPC.
 fn preference(app:&tauri::AppHandle)->Result<std::path::PathBuf,String>{
-    if cfg!(debug_assertions) {
+    if cfg!(debug_assertions) || hud::testing() {
         if let Some(dir)=std::env::var_os("WEBVIEW2_USER_DATA_FOLDER"){
             return Ok(std::path::PathBuf::from(dir).join("aeon-client.path"));
         }
@@ -163,18 +165,20 @@ fn smoke_complete(app: tauri::AppHandle, success: bool) {
 fn main() {
     let mut context = tauri::generate_context!();
     // Isolated debug E2E can exercise WebView2 without interrupting a player.
-    if cfg!(debug_assertions) && std::env::args().nth(1).as_deref() == Some("--test-hidden") {
+    if hud::testing() {
         for window in &mut context.config_mut().app.windows {
             window.focus = false;
             window.visible = false;
         }
     }
-    tauri::Builder::default()
-        .on_window_event(hud::restore)
+    let builder = tauri::Builder::default();
+    #[cfg(all(windows, feature = "local-f9"))]
+    let builder = builder.manage(vision::Session::default());
+    builder.on_window_event(hud::restore)
         .manage(Reader::default())
         .manage(PanelSize::default())
-        .plugin(tauri_plugin_global_shortcut::Builder::new().with_handler(|app,_,event|{
-            if event.state()==ShortcutState::Pressed {
+        .plugin(tauri_plugin_global_shortcut::Builder::new().with_handler(|app,shortcut,event|{
+            if *shortcut==Shortcut::new(None,Code::F8) && event.state()==ShortcutState::Pressed {
                 if let Some(window)=app.get_webview_window("main"){
                     let _=window.unminimize();
                     let _=window.show();
@@ -183,6 +187,6 @@ fn main() {
                 }
             }
         }).build())
-        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,guide_ready,smoke_complete])
+        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,guide_ready,smoke_complete])
         .run(context).expect("Error al iniciar AEON POE2 PathFinder");
 }

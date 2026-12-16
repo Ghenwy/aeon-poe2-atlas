@@ -1,0 +1,167 @@
+"""An isolated adapter and controlled input only. Never acquire the desktop."""
+import base64
+from pathlib import Path
+import struct
+import subprocess as sp
+import sys
+from windows import desktop, temporary_profile, expect, sync_playwright, ROOT
+
+
+def encode(program, image):
+    from PIL import Image
+    with Image.open(image) as bitmap:
+        bgra = bitmap.convert("RGBA").tobytes("raw", "BGRA")
+        raw = struct.pack("<HH", *bitmap.size) + bgra
+    # The Rust adapter receives one image on stdin. The returned packet
+    # represents color tests, not a file. No fixture is written to disk.
+    data = sp.run([program], input=raw, capture_output=True, check=True).stdout
+    return base64.b64encode(data).decode("ascii")
+
+
+BRIDGE = """
+window.test={reads:0,opened:0,unavailable:false};
+window.__TAURI__={core:{invoke:async (command,options={})=>{
+    if(command==='hud_available'||command==='one_available'||command==='panel_size')return true;
+    if(command==='play_hud'){
+        if(test.unavailable)throw 'busy';
+        test.key=options.channel;
+        if(options.active&&options.analyze)test.opened++;
+        return;
+    }
+    if(command==='read_once'){
+        test.reads++;
+        if(test.failure)throw test.failure;
+        if(!test.data)throw 'empty';
+        test.buffer=Uint8Array.from(atob(test.data),c=>c.charCodeAt(0));
+        if(test.delayed)await new Promise(r=>{test.finish=r;});
+        return test.buffer.buffer;
+    }
+    return false;
+}}};
+window.once=id=>window.dispatchEvent(new CustomEvent('aeon-tab-once',{detail:id}));
+"""
+
+
+def replay(context, encoder, files):
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.on("request", lambda r: errors.append("network") if r.url.startswith(("http:", "https:")) else None)
+    page.set_viewport_size({"width": 340, "height": 580})
+    page.add_init_script(BRIDGE)
+    page.goto((ROOT / "dist/index.html").as_uri())
+    page.click("#compact")
+    page.select_option("#zone", "cemetery")
+    consent = page.locator("#oneConsent")
+    expect(page.locator("#openOne")).to_be_in_viewport()
+    page.click("#openOne")
+    expect(consent).to_be_visible()
+    page.click("#cancelOne")
+    page.evaluate("once(1)")
+    assert page.evaluate("test.reads===0&&test.opened===0")
+    page.evaluate("test.unavailable=true")
+    page.click("#openOne")
+    page.click("#startOne")
+    expect(page.locator("#alert")).to_contain_text("F9 no disponible")
+    page.evaluate("test.unavailable=false")
+    page.click("#openOne")
+    page.click("#startOne")
+    expect(page.locator("#playHud")).to_have_attribute("aria-pressed", "true")
+    hud = context.new_page()
+    hud.set_viewport_size({"width": 316, "height": 108})
+    hud.add_init_script("window.__AEON_HUD='" + page.evaluate("test.key") + "'")
+    hud.goto((ROOT / "dist/hud.html").as_uri())
+    expect(hud.locator("#target")).to_have_text("Abre TAB y pulsa F9")
+    assert page.evaluate("test.reads===0&&test.opened===1")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    fixtures = [encode(encoder, image) for image in files]
+
+    def submit(index, state, arrow):
+        count = page.evaluate("test.reads")
+        before = page.evaluate("JSON.stringify(localStorage)")
+        page.evaluate("data=>{test.data=data;once(test.reads+1);}", fixtures[index])
+        expect(page.locator("#tabCompass")).to_have_attribute("data-state", state)
+        expect(hud.locator("#dial")).to_have_attribute("aria-label", arrow or "Sin rumbo")
+        assert page.evaluate("test.reads") == count + 1
+        assert page.evaluate("JSON.stringify(localStorage)") == before
+        if fixtures[index]:
+            assert page.evaluate("test.buffer.every(i=>i===0)")
+        assert hud.evaluate("document.querySelector('.copy').getBoundingClientRect().bottom<innerHeight")
+        print(index + 1, state, arrow or "-", hud.inner_text("#target"))
+
+    submit(0, "explore", "↑")
+    submit(1, "explore", "↖")
+    submit(2, "here", None)
+    submit(3, "route", "↓")
+    expect(hud.locator("#target")).to_contain_text("Tumba")
+    for index in (7, 8):
+        submit(index, "refused", None)
+        expect(hud.locator("#target")).to_have_text("Abre TAB y pulsa F9")
+    page.select_option("#zone", "tomb")
+    submit(4, "located", None)
+    page.select_option("#zone", "mausoleum")
+    submit(5, "located", None)
+    submit(6, "probe", "←")
+    expect(hud.locator("#target")).to_have_text("Rueda · salida SO")
+    expect(page.locator("#tabMessage")).to_contain_text("Contornos compatibles")
+    page.click("#allTasks")
+    page.select_option("#tasks select", "done")
+    submit(6, "route", "←")
+    expect(hud.locator("#target")).to_have_text("Portal al Cementerio")
+    expect(page.locator("#total")).to_have_text("0 / 5")
+    page.evaluate("test.failure='foreground';once(555)")
+    expect(hud.locator("#target")).to_contain_text("Activa PoE 2")
+    expect(hud.locator("#dial")).to_have_attribute("aria-label", "Sin rumbo")
+    page.evaluate("test.failure='';test.delayed=true;once(556)")
+    expect(page.locator("#tabCompass")).to_have_attribute("data-state", "reading")
+    page.select_option("#zone", "hunt")
+    page.evaluate("test.finish()")
+    page.wait_for_function("test.buffer.every(n=>n===0)")
+    expect(hud.locator("#target")).to_have_text("Zona sin cobertura")
+    expect(hud.locator("#dial")).to_have_attribute("aria-label", "Sin rumbo")
+    count = page.evaluate("test.reads")
+    page.evaluate("once(557)")
+    page.select_option("#zone", "cemetery")
+    page.evaluate("window.dispatchEvent(new Event('aeon-edit'));once(558)")
+    assert page.evaluate("test.reads") == count
+    expect(page.locator("#tabArrow")).to_be_hidden()
+    assert not errors, errors
+    print("OK: offline crop, consent and revocation, stale input, blank output, negative controls")
+
+
+def isolated(page):
+    # This host explicitly refuses registration and capture, even if a page
+    # asks directly. It still presents the same confirmation and fallback.
+    expect(page.locator("#openOne")).to_be_visible()
+    page.click("#compact")
+    page.select_option("#zone", "mausoleum")
+    page.click("#openOne")
+    expect(page.locator("#oneConsent")).to_be_visible()
+    expect(page.locator("#oneContext")).to_contain_text("Mausoleo")
+    expect(page.locator("#oneConsent")).to_contain_text("portapapeles")
+    page.click("#startOne")
+    expect(page.locator("#alert")).to_contain_text("desactivado en el perfil de ensayo")
+    expect(page.locator("#playHud")).to_have_attribute("aria-pressed", "false")
+    expect(page.locator("#tabArrow")).to_be_hidden()
+    assert page.evaluate("""async()=>{
+        try{await window.__TAURI__.core.invoke('read_once',{ticket:1});return false;}
+        catch(e){return String(e)==='disabled';}
+    }""")
+    print("OK: isolated WebView2 cannot arm F9 or acquire pixels")
+
+
+if __name__ == "__main__":
+    with sync_playwright() as runtime:
+        if len(sys.argv) == 12 and sys.argv[1] == "--dist":
+            encoder, *images = [Path(arg).resolve(strict=True) for arg in sys.argv[2:]]
+            browser = runtime.chromium.launch()
+            ctx = browser.new_context()
+            ctx.set_default_timeout(5000)
+            replay(ctx, encoder, images)
+            browser.close()
+        elif len(sys.argv) == 2:
+            executable = Path(sys.argv[1]).resolve(strict=True)
+            with temporary_profile() as folder, desktop(runtime, folder, executable=executable, hidden=True) as (page, _):
+                isolated(page)
+        else:
+            raise SystemExit("Pass one local-f9 binary, or --dist, encoder and nine design cases")

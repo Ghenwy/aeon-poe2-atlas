@@ -2,6 +2,8 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- [Brújula F9](docs/vision-puntual.md) en una compilación aparte para Windows. Consentimiento por apertura del visor, una sola lectura del mapa por pulsación, recorte con exclusión parcial del chat, máscara de rasgos local, descarte y desconexión al volver. Sin portapapeles ni capturas en los paquetes habituales.
+
 - **Solo brújula** en Windows. Visor semitransparente sin foco con caducidad de la flecha. Se recupera el panel desde la barra de tareas. F8 global se muestra en la cabecera y recupera su estado al fallar el registro. Las preguntas manuales del Mausoleo son opcionales en la edición TAB.
 
 - Brújula de ensayo para el Mausoleo. Busca la rueda en TAB, propone un primer giro de exploración y distingue el portal de vuelta de la entrada. Se filtran atajos por el exterior. Tras confirmar un fragmento, la guía retoma el paso del otro fragmento o la puerta del Cementerio.

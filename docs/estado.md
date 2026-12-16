@@ -8,13 +8,13 @@ En Windows con PoE 2, el jugador confirmó que AEON identificó la zona inicial 
 
 **Visor de Windows.** [Solo brújula](escritorio.md#solo-brújula-en-windows) en el código local. Paso de clics comprobado por consulta de destino Win32 fuera de pantalla, con contraprueba. Sigue pendiente la experiencia con PoE 2 y la restauración desde la barra de tareas o F8 global.
 
-**Prioridad actual.** [Brújula con mapa parcial](brujula.md), primer giro útil sin pedirle al jugador que resuelva la orientación. Ensayo aislado en Windows con siete PNG de diseño de tres zonas y dos controles negativos adicionales. [Rueda y portal](brujula.md#rueda-del-mausoleo-y-retorno) observados en la misma visita después de encontrar a Draven. La estimación y la abstención se conservan al desplazar las cinco vistas de diseño y variar su brillo. La captura puntual sigue aplazada. Cero recorridos reservados para medir el acierto.
+**Prioridad actual.** [Brújula con mapa parcial](brujula.md), primer giro útil sin pedirle al jugador que resuelva la orientación. Ensayo aislado en Windows con siete PNG de diseño de tres zonas y dos controles negativos adicionales. [Rueda y portal](brujula.md#rueda-del-mausoleo-y-retorno) observados en la misma visita después de encontrar a Draven. La estimación y la abstención se conservan al desplazar las cinco vistas de diseño y variar su brillo. [F9 puntual](vision-puntual.md) disponible solo en una edición local expresamente autorizada. Prueba pendiente con cliente real. Cero recorridos reservados para medir el acierto.
 
 ## Qué problema intentamos resolver
 
 Que el jugador vea hacia dónde empezar a moverse, qué conviene visitar primero y qué deja atrás aunque cambie la distribución. Explorador comienza con todas las categorías, tres propuestas y preferencia por espíritu. El jugador puede cambiar el plan en F8, escoger una sola meta o priorizar la salida. La confirmación de una mejora corresponde al jugador.
 
-La aplicación es independiente y local. Se revisaron otros proyectos como referencia funcional. El código y los esquemas de prueba son propios. No hay IA en ejecución, captura de pantalla, lectura de memoria, reconocimiento de semillas, tráfico del cliente ni control de entradas del juego. El lector de escenas es opcional. No hay integración con el mercado, builds ni tasación de objetos.
+La aplicación es independiente y local. Se revisaron otros proyectos como referencia funcional. El código y los esquemas de prueba son propios. No hay IA en ejecución, captura continua, lectura de memoria del juego, reconocimiento de semillas, tráfico del cliente ni control de entradas del juego. El lector de escenas es opcional. No hay integración con el mercado, builds ni tasación de objetos.
 
 ## Cómo se ha llegado aquí
 
@@ -45,7 +45,7 @@ Esta tabla describe el alcance demostrado. Un requisito con prototipo conserva l
 | 007 | 1, 2, 3 o 5 sugerencias con detalle y cambios de zona | Cercanía dentro del mapa, confianza y referencias por fila |
 | 008 | Señales manuales y primer tramo, marcador sin rumbo y llegada en PNG de diseño | Calibrar primer giro y llegada en instancias reservadas |
 | 009 | Vado ficticio interactivo y esquema propio de una visita al Cementerio | Comparar e invalidar variantes reales |
-| 010 | Captura aplazada. Laboratorio opcional con PNG local ya guardado y una escala ES | Revisión normativa y técnica independiente, consentimiento, precisión y costes antes de valorar F9 |
+| 010 | [Prueba de F9](vision-puntual.md) con consentimiento y recorte efímero. Pruebas separadas de autorización, GDI en memoria, PNG y visor. Una escala ES | Verificar F9 en primer plano, pérdida de foco, primer paso, cobertura y costes reales. Distribución bloqueada |
 | 011 | Referencias reversibles y reinicio en consulta de campaña | Ampliar casos de ambigüedad y medir en campo |
 | 012 | Desacuerdo en Vastiri. En PNG se exige estabilidad en cuatro rejillas | Comprobar consenso entre variantes de zona y primer paso en instancias reservadas |
 | 013 | Pista con destino visible y descarte manual recuperable | Explicar qué observaciones invalidan cada hipótesis |

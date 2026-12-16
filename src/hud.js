@@ -5,7 +5,7 @@ const channel=new BroadcastChannel('aeon-'+window.__AEON_HUD);
 const get=id=>document.getElementById(id);
 const directions='↑↗→↘↓↙←↖';
 let timer;
-function present({zone,title,state,tone,arrow,at}){
+function present({zone,title,state,tone,arrow,at,f9}){
   clearInterval(timer);
   const index=arrow?.length===1?directions.indexOf(arrow):-1;
   get('zone').textContent=zone;
@@ -15,8 +15,8 @@ function present({zone,title,state,tone,arrow,at}){
     const pointing=index>=0&&!stale;
     get('card').dataset.tone=stale?'expired':tone;
     get('state').textContent=stale?'Sin rumbo':state;
-    get('target').textContent=stale?'Actualiza la referencia':title;
-    get('elapsed').textContent=!at||stale?'':elapsed+' s';
+    get('target').textContent=stale?(f9?'Actualiza con TAB y F9':'Actualiza la referencia'):title;
+    get('elapsed').textContent=[f9?'F9':'',!at||stale?'':elapsed+' s'].filter(Boolean).join(' · ');
     get('shaft').setAttribute('visibility',pointing?'visible':'hidden');
     get('shaft').setAttribute('transform','rotate('+(index*45)+' 50 50)');
     get('rest').setAttribute('visibility',pointing?'hidden':'visible');

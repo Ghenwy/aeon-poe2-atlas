@@ -22,7 +22,7 @@ python tests/e2e/selector.py
 
 El ensayo de integración requiere también rustc. Crea un registro sintético y compila un puente temporal que importa el lector de producción. Espera una lectura nueva incluso cuando el título debe mantenerse. No utiliza Client.txt del juego. En caso de bloqueo interrumpir solo los procesos del ensayo.
 
-El Atlas se comprueba en Chromium sin argumentos y en WebView2 con la ruta del ejecutable debug propio de esta revisión. Solo esa compilación de pruebas reconoce `--test-hidden`. El ensayo verifica la ventana principal oculta antes y después, descarta el perfil temporal y prueba las 30 fichas, cambios de entrada, paso cerrado, contradicción, F8, recarga y cambio de personaje. Si el binario ordinario está ocupado, añadir `--target-dir local/live` a la compilación y pasar `local/live/debug/aeon-pathfinder.exe` al ensayo. No se requieren los JPEG, Pillow ni conexión al repositorio externo.
+El Atlas se comprueba en Chromium sin argumentos y en WebView2 con la ruta del ejecutable debug propio de esta revisión. La compilación debug y la variante local F9 reconocen `--test-hidden`. El ensayo verifica la ventana principal oculta antes y después, descarta el perfil temporal y prueba las 30 fichas, cambios de entrada, paso cerrado, contradicción, F8, recarga y cambio de personaje. Si el binario ordinario está ocupado, añadir `--target-dir local/live` a la compilación y pasar `local/live/debug/aeon-pathfinder.exe` al ensayo. No se requieren los JPEG, Pillow ni conexión al repositorio externo.
 
 Para el candidato de brújula se usó `--target-dir local/field` y `local/field/debug/aeon-pathfinder.exe` en los dos ensayos ocultos. atlas.py recorre además las ocho orientaciones de la rueda, el rechazo, el traslado a la guía y la exclusión de una segunda brújula en granjas. live.py pasa de Tumba a Cementerio, confirma SO en la rueda del Mausoleo, espera ↗ y comprueba su retirada al pasar a Vastiri, incluso si se dan dos referencias contradictorias.
 
@@ -86,3 +86,23 @@ python tests/e2e/hud.py local/bearing/debug/aeon-pathfinder.exe rueda.png
 ```
 
 El primer recorrido usa un puente de prueba en Chromium para simular una colisión al activar o liberar F8, el fallo al crear el visor y dos sesiones con rumbos diferentes. No registra teclas reales. El segundo usa las ventanas del proceso de ensayo en WebView2 y una escena sintética. Solo sobre ese proceso se solapan fuera del escritorio sus dos ventanas. Se comprueban los estilos Win32 y el destinatario del punto al retirar y reponer la transparencia a los clics. La prueba falla si cambia la ventana activa durante la consulta. A continuación avanza el reloj de la vista, comprueba cambio de escena, reapertura y salida sin proceso huérfano. No simula pulsaciones de sistema ni requiere abrir el juego. Sin los PNG privados dejar esta parte sin ejecutar.
+
+## Ensayo local F9
+
+Solo en Windows con autorización para el ensayo. La prueba automática no registra F9 ni requiere abrir PoE 2. Usa la caché local de Rust, Playwright y Pillow para decodificar los PNG voluntarios en el adaptador de prueba. Ni Python ni Pillow se usan en la aplicación. Los nombres de archivo de ejemplo son ficticios.
+
+```powershell
+node --test
+node tools/prepare.mjs --native --tab-lab --f9
+cargo test --locked --offline --manifest-path desktop/Cargo.toml --features local-f9 --target-dir local/bearing
+cargo build --release --locked --offline --manifest-path desktop/Cargo.toml --features local-f9 --target-dir local/bearing
+rustc --edition 2021 -O tests/integration/tab_mask.rs -o local/tab-mask.exe
+$imagenes = @('inicio.png','parcial.png','acceso.png','exterior.png','interior.png','recorte.png','rueda.png','sin-tab-1.png','sin-tab-2.png')
+python tests/e2e/f9.py --dist local/tab-mask.exe @imagenes
+python tests/e2e/f9.py local/bearing/release/aeon-pathfinder.exe
+python tests/e2e/hud.py local/bearing/release/aeon-pathfinder.exe rueda.png
+```
+
+El primer recorrido de F9 inyecta por un puente local simulado las máscaras generadas con Rust a partir del mismo orden de imágenes de las pruebas anteriores. Comprueba el consentimiento, rechazo de reserva, controles sin TAB, entrada retrasada, cambio de escena, descarte, vuelta y mismo progreso. El segundo comprueba que la interfaz y la negativa a capturar en el perfil de ensayo llegan al ejecutable. El visor se evalúa aparte con la ventana de AEON. Ver [revisión y límites](../docs/vision-puntual.md).
+
+Para recuperar el paquete habitual, preparar con `node tools/prepare.mjs --native` y compilar sin la característica local-f9. Comprobar la ausencia de f9.js, tab-map.js y el botón en dist. La demo se prepara sin --native. Verificar que en site tampoco aparezcan el visor, f9.js ni el lector de mapas. Ninguna prueba automática sustituye la decisión y prueba de una pulsación física por el jugador.

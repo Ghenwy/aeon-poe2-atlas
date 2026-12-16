@@ -8,8 +8,32 @@ pub fn hud_available() -> bool {
     cfg!(target_os = "windows")
 }
 
-fn testing() -> bool {
-    cfg!(debug_assertions) && std::env::args().nth(1).as_deref() == Some("--test-hidden")
+pub fn testing() -> bool {
+    (cfg!(debug_assertions) || cfg!(feature = "local-f9"))
+        && std::env::args().nth(1).as_deref() == Some("--test-hidden")
+}
+
+#[tauri::command]
+pub fn one_available() -> bool {
+    cfg!(all(windows, feature = "local-f9"))
+}
+
+#[tauri::command]
+pub async fn read_once(window: WebviewWindow, ticket: u32) -> Result<tauri::ipc::Response, String> {
+    if window.label() != "main" || testing() { return Err("disabled".into()); }
+    #[cfg(all(windows, feature = "local-f9"))]
+    return crate::vision::consume(window.app_handle(), ticket)
+        .map(tauri::ipc::Response::new).map_err(String::from);
+    #[cfg(not(all(windows, feature = "local-f9")))]
+    {
+        let _ = ticket;
+        Err("disabled".into())
+    }
+}
+
+fn release(_app: &tauri::AppHandle) {
+    #[cfg(all(windows, feature = "local-f9"))]
+    crate::vision::stop(_app);
 }
 
 pub fn restore(window: &tauri::Window, event: &tauri::WindowEvent) {
@@ -22,6 +46,7 @@ pub fn restore(window: &tauri::Window, event: &tauri::WindowEvent) {
     let Some(hud) = window.get_webview_window(LABEL) else { return };
     match event {
         tauri::WindowEvent::Focused(true) if !testing() => {
+            release(window.app_handle());
             // Restoring AEON from the taskbar works even without a global shortcut.
             let _ = hud.destroy();
             if let Some(main) = window.get_webview_window("main") {
@@ -29,6 +54,7 @@ pub fn restore(window: &tauri::Window, event: &tauri::WindowEvent) {
             }
         }
         tauri::WindowEvent::Destroyed => {
+            release(window.app_handle());
             let _ = hud.destroy();
         }
         _ => {}
@@ -36,12 +62,19 @@ pub fn restore(window: &tauri::Window, event: &tauri::WindowEvent) {
 }
 
 #[tauri::command]
-pub async fn play_hud(window: WebviewWindow, active: bool, channel: String) -> Result<(), String> {
-    if !hud_available() || window.label() != "main" || channel.len() != 32 || !channel.bytes().all(|b| b.is_ascii_hexdigit()) {
+pub async fn play_hud(
+    window: WebviewWindow,
+    active: bool,
+    channel: String,
+    analyze: Option<bool>,
+) -> Result<(), String> {
+    if !hud_available() || window.label() != "main" || channel.len() != 32
+        || !channel.bytes().all(|b| b.is_ascii_hexdigit()) {
         return Err("Panel no disponible".into());
     }
     let app = window.app_handle();
     if !active {
+        release(app);
         if let Some(hud) = app.get_webview_window(LABEL) {
             hud.destroy().map_err(|_| "No se pudo cerrar el visor")?;
         }
@@ -69,6 +102,16 @@ pub async fn play_hud(window: WebviewWindow, active: bool, channel: String) -> R
             .inner_size(316., 108.)
             .build().map_err(|_| "No se pudo iniciar el visor")?,
     };
+    if analyze == Some(true) {
+        #[cfg(all(windows, feature = "local-f9"))]
+        let registration = crate::vision::start(app);
+        #[cfg(not(all(windows, feature = "local-f9")))]
+        let registration: Result<(), String> = Err("disabled".into());
+        if let Err(message) = registration {
+            let _ = hud.destroy();
+            return Err(message);
+        }
+    }
     let prepare = || -> tauri::Result<()> {
         // Fail closed: never show a window that could eat a game click.
         hud.set_ignore_cursor_events(true)?;
@@ -84,6 +127,7 @@ pub async fn play_hud(window: WebviewWindow, active: bool, channel: String) -> R
         Ok(())
     };
     if prepare().is_err() {
+        release(app);
         let _ = hud.destroy();
         return Err("No se pudo preparar el visor pasivo".into());
     }

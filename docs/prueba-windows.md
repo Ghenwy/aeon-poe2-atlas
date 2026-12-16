@@ -1,5 +1,7 @@
 # AEON POE2 PathFinder · Primera prueba en Windows
 
+**Prueba adicional posterior · 16-12-2026.** Solo si el jugador decide usar la [edición local F9](vision-puntual.md), observar una vez en una de las tres zonas piloto. Anotar únicamente estado del visor, primer movimiento propuesto, si se podía dar ese paso y si el juego mantuvo el foco. Restaurar AEON desde la barra de tareas y comprobar que la tecla queda libre. Detener ante interferencia o si el indicador no se retira al cambiar de escena. El protocolo base siguiente conserva la vía sin captura.
+
 **0.1.0-alpha.3 · En desarrollo · Validación parcial en partida.** Objetivo de esta sesión, comprobar qué pasa en tu PC antes de fiarnos de las recomendaciones. Reserva unos 15 minutos para los dos primeros bloques. La medición de rendimiento y las partidas de campo son sesiones independientes.
 
 ## 1. Abrir y cerrar la guía sin el juego

@@ -11,7 +11,8 @@ const TabRoute=(()=>{
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   // TAB opacity can change while UI labels keep their original colours.
   // Estimate the dominant contour from the projected map, never from chat.
-  function wallLevel({data,width,height}){
+  function wallLevel({data,width,height,mask}){
+    if(mask)return 112; // F9 normalizes before disposing of the crop.
     const tones=new Uint32Array(164);
     for(let y=16;y<height*.88;y+=2)for(let x=Math.round(width*.18);x<width*.82;x+=2){
       const p=4*(y*width+x),r=data[p],g=data[p+1],b=data[p+2];
@@ -79,7 +80,7 @@ const TabRoute=(()=>{
   }
   // 0 possible floor, 1 obstacle, 2 edge of revealed area, 3 unsupported.
   function terrain(frame,step=5,anchor,level=wallLevel(frame)){
-    const {data,width,height}=frame;
+    const {data,width,height,mask}=frame;
     const gain=level/112,red=111*gain,blue=153*gain;
     // Put the observed cross in the same part of a cell even when the map pans.
     const phase=v=>((v-Math.floor(step/2))%step+step)%step;
@@ -88,17 +89,25 @@ const TabRoute=(()=>{
     const raw=new Uint8Array(n),cells=new Uint8Array(n);
     const left=Math.round(cols*.17),right=Math.floor(cols*.83);
     for(let y=1;y<rows-1;y++)for(let x=left;x<right;x++){
-      let wall=0,edge=0;
+      let wall=0,edge=0,excluded=false;
       for(let v=0;v<step;v++){
         let p=((y0+y*step+v)*width+x0+x*step)*4;
         for(let u=0;u<step;u++,p+=4){
+          if(mask){
+            const flags=mask[p/4];
+            if(flags&4096)excluded=true;
+            if(flags&1)wall++;
+            if(flags&2)edge++;
+            continue;
+          }
           const r=data[p],g=data[p+1],b=data[p+2];
           if(Math.abs(r-red)<=6*gain&&Math.abs(g-level)<=6*gain&&Math.abs(b-blue)<=7*gain)wall++;
           if(r>=10*gain&&r<=58*gain&&g>=96*gain&&g<=142*gain&&b>=142*gain&&b<=181*gain&&
              b-g>=30*gain&&b-g<=53*gain&&g-r>50*gain)edge++;
         }
       }
-      raw[y*cols+x]=wall?1:edge>=2?2:0;
+      if(excluded)cells[y*cols+x]=3;
+      else raw[y*cols+x]=wall?1:edge>=2?2:0;
     }
     // Reject isolated speckles. Require nearby outlines, even on a full map.
     const support=new Uint8Array(n);
@@ -348,7 +357,7 @@ const TabRoute=(()=>{
       const start=cell(grid,obs.player);
       if(grid.cells[start]!==0)return unknown;
       const path=route(grid,start,door,obs.player);
-      if(!path||path.cost*step/10>2.65*wheel.radius)return unknown;
+      if(!path||(path.cost??0)*step/10>2.65*wheel.radius)return unknown;
       plans.push([path]);
     }
     const [leg]=consensus(plans,['wheel']);
@@ -361,12 +370,13 @@ const TabRoute=(()=>{
   }
   function analyze(frame,zone,targets,previous){
     const reader=typeof module==='undefined'?TabMap:require('./tab-map');
+    if(frame.mask)return project(frame,reader.masked(frame,zone),zone,targets,previous);
     return reader.inspect(frame,(obs,view)=>project(view,obs,zone,targets,previous));
   }
   function project(frame,obs,zone,targets,previous){
     if(obs.zone&&obs.zone!==zone)return {state:'mismatch',routes:[]};
     if(obs.state!=='located')return {state:obs.state,routes:[]};
-    const source=obs.zone?'title':'context';
+    const source=obs.zone&&!frame.mask?'title':'context';
     if(!obs.zone){
       if(!['mausoleum','tomb'].includes(zone))return {state:'mismatch',routes:[]};
       obs={...obs,zone};

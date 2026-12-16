@@ -53,6 +53,14 @@ fieldset{border:1px solid var(--edge);border-radius:5px;margin:15px 0;min-width:
 #playHud::before{content:"◈";margin-right:5px}
 .playStatus{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid #ffffff20}
 #autoZone{color:var(--mint);max-width:48%;line-height:1.2}
+#oneRow{margin-top:6px;gap:8px;justify-content:flex-start}
+#oneRow small{font-size:12px;line-height:1.2;flex:1}
+#openOne{font-weight:650;font-size:14px;padding:5px 13px}
+#oneConsent{max-width:460px;font-size:15px}
+#oneConsent h2{margin-bottom:3px}
+#oneContext{color:var(--mint)}
+#oneConsent kbd{font-weight:700;color:var(--gold)}
+@media(min-width:660px){#oneRow{margin:0}#oneRow small{display:none}}
 #liveState{display:block;color:var(--mint);line-height:1.35}
 .compact #liveState{font-size:12px}
 @media(min-width:660px){#playControls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}#playControls .row{gap:14px}.playStatus{flex:1;min-width:250px;gap:12px;padding:0 0 0 14px;margin:0;border-left:1px solid #ffffff20;border-top:0}}

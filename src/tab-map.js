@@ -1,5 +1,6 @@
 'use strict';
-// Local TAB experiment. Only a supplied RGBA buffer, never a screen or game API.
+// Pure local recognition. The experimental Windows adapter supplies feature
+// flags only. The PNG reader uses a short-lived RGBA buffer.
 // The Spanish UI at the pilot scale has small, repeatable high-contrast labels.
 const TabMap=(()=>{
   // Approximate ink per row over the lowercase band. No OCR, images or fonts.
@@ -32,17 +33,21 @@ const TabMap=(()=>{
 
   // The upper arms of the small amber X can remain visible even when the
   // lower half is covered by a label. A second plausible X vetoes the result.
-  function locate(data,w,h){
+  // Bit positions are the wire contract with desktop/src/vision/mask.rs.
+  const body=4,leftArm=8,rightArm=16,crossRow=32,doorInk=64,white=128;
+  const waypoint=256,portalRed=512,portalGold=1024,portal=2048;
+  function locate(data,w,h,mask){
     let player=null;
     for(let y=Math.floor(h*.18);y<h*.82;y++)for(let x=Math.floor(w*.18);x<w*.82;x++){
       const p=4*(y*w+x);
-      if(data[p]<180||data[p]>220||data[p+1]<60||data[p+1]>100||data[p+2]>52)continue;
+      if(mask?!(mask[p/4]&body):data[p]<180||data[p]>220||data[p+1]<60||data[p+1]>100||data[p+2]>52)continue;
       const left=p-8*w-8,right=p-8*w+12;
-      if(data[left]<230||data[right]<230||data[left+1]<170||data[right+1]<170||
+      if(mask?!(mask[left/4]&leftArm)||!(mask[right/4]&rightArm):
+        data[left]<230||data[right]<230||data[left+1]<170||data[right+1]<170||
         data[left+2]>65||data[right+2]>95)continue;
       let core=0;
       for(let u=p-4*w-8;u<=p-4*w+8;u+=4){
-        if(data[u]>188&&data[u+1]>=65&&data[u+1]<145&&data[u+2]<55)core++;
+        if(mask?mask[u/4]&crossRow:data[u]>188&&data[u+1]>=65&&data[u+1]<145&&data[u+2]<55)core++;
       }
       if(core!==5)continue;
       if(player&&Math.hypot(player.x-x,player.y-y)>3)return null;
@@ -51,11 +56,11 @@ const TabMap=(()=>{
     return player;
   }
 
-  function markers(data,w,h){
-    const ink=new Uint8Array(w*h),doors=[],waypoints=[],portalLabels=[];
+  function markers(data,w,h,mask){
+    const ink=new Uint8Array(w*h),doors=[],waypoints=[],portalLabels=[],clipped=[];
     // Exclude the side panels and lower HUD from marker recognition.
     const left=Math.round(w*.17),right=Math.round(w*.83),bottom=Math.floor(h*.91);
-    const orange=p=>data[p]>197&&data[p]<=226&&data[p+1]>75&&data[p+1]<=128&&data[p+2]>=30&&data[p+2]<=49;
+    const orange=p=>mask?mask[p/4]&doorInk:data[p]>197&&data[p]<=226&&data[p+1]>75&&data[p+1]<=128&&data[p+2]>=30&&data[p+2]<=49;
     function profile(x,y,radius){
       const rows=[];
       for(let d=0;d<6;d++){
@@ -69,12 +74,18 @@ const TabMap=(()=>{
       let streak=0,sum=0,wide=0;
       for(let x=left;x<right;x++){
         const i=y*w+x,p=4*i;
-        const r=data[p],g=data[p+1],b=data[p+2];
-        if(r>130&&g>130&&b>130&&Math.max(r,g,b)-Math.min(r,g,b)<7)ink[i]=1;
+        if(mask)ink[i]=(mask[i]&white)?1:0;
+        else{
+          const r=data[p],g=data[p+1],b=data[p+2];
+          if(r>130&&g>130&&b>130&&Math.max(r,g,b)-Math.min(r,g,b)<7)ink[i]=1;
+        }
         sum+=ink[i]-ink[i-77];
         wide+=ink[i]-ink[i-142];
-        if(x>=left+141&&wide>=84&&wide<=90&&ink[i]&&ink[i-141]){
-          portalLabels.push({x:x-70,y});
+        if(x>=left+141&&ink[i]){
+          if(wide>=84&&wide<=90&&ink[i-141])portalLabels.push({x:x-70,y});
+          else if(mask&&mask[i-141]===4096&&mask[i-70]!==4096&&sum>=38&&sum<=52){
+            if(clipped.length<256)clipped.push({x:x-70,y,partial:true});
+          }
         }
         // Locate the text first, then require a separate blue symbol beneath it.
         if(doors.length>40||waypoints.length>40||portalLabels.length>40)return {anchors:[],doors:[]};
@@ -85,7 +96,7 @@ const TabMap=(()=>{
             const before=blue;
             for(let u=-10;u<=10;u++){
               const q=4*((y+d)*w+cx+u);
-              if(data[q]>126&&data[q+2]>220&&data[q+2]-data[q+1]>=15&&data[q+2]-data[q]>28)blue++;
+              if(mask?mask[q/4]&waypoint:data[q]>126&&data[q+2]>220&&data[q+2]-data[q+1]>=15&&data[q+2]-data[q]>28)blue++;
             }
             if(blue>before)lines++;
           }
@@ -122,16 +133,41 @@ const TabMap=(()=>{
     }
     // A round red/gold return and a solid orange door have the same caption.
     // Only the latter may act as the entry anchor.
-    for(const {x,y} of portalLabels){
-      if(difference(profile(x,y,72),labels.cemetery)>6)continue;
+    // If the privacy exclusion clips the left side, compare the entire
+    // remaining right half to a second, complete entry caption in this view.
+    // The portal symbol is still mandatory. Never relax the exclusion.
+    function sameCaption(x,y){
+      const entry=found.find(d=>d.id==='cemetery');
+      if(!entry)return false;
+      for(let d=11;d<=16;d++){
+        let delta=0,inkCount=0;
+        for(let v=0;v<6;v++)for(let u=0;u<=70;u++){
+          const bit=ink[(y+v)*w+x+u];
+          delta+=Math.abs(bit-ink[(entry.y-d+v)*w+entry.x+u]);
+          inkCount+=bit;
+        }
+        if(inkCount>=170&&delta<=8)return true;
+      }
+      return false;
+    }
+    if(clipped.length<256&&found.some(d=>d.id==='cemetery'))portalLabels.push(...clipped);
+    for(const {x,y,partial} of portalLabels){
+      if(partial?!sameCaption(x,y):difference(profile(x,y,72),labels.cemetery)>6)continue;
       let red=0,gold=0,colored=0,lines=0;
       for(let v=7;v<=19;v++){
         const before=colored;
         for(let u=-7;u<=7;u++){
-          const p=4*((y+v)*w+x+u),r=data[p],g=data[p+1],b=data[p+2];
-          if(r<=220||b>90)continue;
-          if(g<90&&b<80)red++;
-          if(g>=160&&r>226)gold++;
+          const i=(y+v)*w+x+u;
+          if(mask){
+            if(!(mask[i]&portal))continue;
+            if(mask[i]&portalRed)red++;
+            if(mask[i]&portalGold)gold++;
+          }else{
+            const p=4*i,r=data[p],g=data[p+1],b=data[p+2];
+            if(r<=220||b>90)continue;
+            if(g<90&&b<80)red++;
+            if(g>=160&&r>226)gold++;
+          }
           colored++;
         }
         if(colored>before)lines++;
@@ -176,11 +212,12 @@ const TabMap=(()=>{
       if(shift)pixels.fill(0);
     }
   }
-  function recognize(data,w,h){
-    const zone=title(data,w,h);
-    const player=locate(data,w,h);
+  function recognize(data,w,h,mask,context){
+    // No title, UI or game-process lookup in the cropped F9 path.
+    const zone=mask?context:title(data,w,h);
+    const player=locate(data,w,h,mask);
     if(!player)return zone?{state:'unclear',zone}:{state:'unsupported'};
-    const {anchors,doors}=markers(data,w,h);
+    const {anchors,doors}=markers(data,w,h,mask);
     const entryId=zone==='cemetery'?'tangle':'cemetery';
     const entry=doors.find(d=>d.id===entryId);
     // The cemetery label can corroborate an interior but cannot name it.
@@ -194,6 +231,14 @@ const TabMap=(()=>{
     }
     return {state:'located',zone,player,entry,doors};
   }
-  return {inspect,read:frame=>inspect(frame,obs=>obs)};
+  function masked({width,height,mask},context){
+    if(!['cemetery','tomb','mausoleum'].includes(context)||!(mask instanceof Uint16Array)||
+       !Number.isInteger(width)||!Number.isInteger(height)||width<960||height<540||
+       width>5120||height>2880||width*height>9000000||mask.length!==width*height){
+      return {state:'invalid'};
+    }
+    return recognize(null,width,height,mask,context);
+  }
+  return {inspect,masked,read:frame=>inspect(frame,obs=>obs)};
 })();
 if(typeof module!=='undefined')module.exports=TabMap;

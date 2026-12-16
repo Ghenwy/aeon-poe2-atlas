@@ -5,6 +5,10 @@
 > [!WARNING]
 > **En desarrollo.** Primer cruce y fijación observados en partida. Falta validar la orientación. [Lista para la primera sesión en Windows](prueba-windows.md) · [Estado del proyecto](estado.md)
 
+## Brújula F9 · Edición local de ensayo
+
+En la cabecera elige **Brújula F9** y pulsa **Activar F9 y minimizar**. En PoE 2 abre TAB y pulsa F9 una vez. Al recuperar el panel se desactiva el lector. [Qué se lee, cómo parar y limitaciones](vision-puntual.md).
+
 ## Solo brújula en Windows
 
 Con una indicación activa, pulsa **Solo brújula** en la cabecera. La guía se minimiza. El visor queda encima y deja pasar los clics sobre toda su superficie. Para editar, vuelve a abrir AEON desde la barra de tareas. También puedes usar **F8 global** si lo activaste y está disponible. Si cierras AEON se cierra el visor. El panel de edición sí recibe clics.
@@ -15,7 +19,7 @@ El tiempo junto a la flecha cuenta desde el análisis o la primera referencia ma
 
 En la [compilación de ensayo con TAB](../tests/README.md) entra en **Cementerio de los eternos**, **Tumba de la consorte** o **Mausoleo del pretor**. Pulsa **Analizar PNG** y elige una imagen que ya tengas con el mapa abierto en español. Deja visibles el título de la zona, la cruz, el transportador y la entrada. El resultado representa esa imagen. En el Mausoleo puedes acudir a **Modo manual** si prefieres indicar la referencia de la rueda. Puedes elegir otra vista de la misma visita. Pulsa **Quitar** si has cambiado de instancia o escala. Solo se ha ensayado una escala. Ningún objetivo se completa al reconocerlo.
 
-Este selector es de laboratorio, no forma parte de la demo ni del paquete habitual. No se registra F9 ni se captura el juego. Ver [resultados y límites](brujula.md).
+Este selector es de laboratorio, no forma parte de la demo ni del paquete habitual. Seleccionar un PNG no registra F9 ni captura el juego. Ver [resultados y límites](brujula.md).
 
 ## Qué se puede probar
 

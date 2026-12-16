@@ -7,11 +7,17 @@ function setupPlayHud(){
   const channel=Array.from(crypto.getRandomValues(new Uint8Array(16)),
     n=>n.toString(16).padStart(2,'0')).join('');
   const wire=new BroadcastChannel('aeon-'+channel);
-  let active=false,previous='';
+  let active=false,scanning=false,previous='';
+  const consent=$('oneConsent');
   function snapshot(){
     const zone=$('title').textContent;
     const tab=$('tabCompass'),manual=$('gameCompass');
     const base={type:'bearing',zone,arrow:null,tone:'idle',state:'Sin rumbo',at:0};
+    if(scanning){
+      base.f9=true;
+      if(tab.hidden)return {...base,title:'Zona sin cobertura'};
+      if(tab.dataset.state==='idle')return {...base,state:'Visor activo',title:'Abre TAB y pulsa F9'};
+    }
     if(!tab.hidden&&tab.dataset.state!=='idle'){
       const kind=tab.dataset.state;
       const arrow=$('tabArrow').hidden?null:$('tabArrow').textContent;
@@ -24,6 +30,12 @@ function setupPlayHud(){
       if(kind==='here')return {...base,at,title,tone:'route',state:'Aquí'};
       if(kind==='marker')return {...base,at,title,state:'Paso incierto'};
       if(kind==='reading')return {...base,title:'Analizando TAB'};
+      if(scanning&&kind==='refused')return {...base,title:tab.dataset.notice};
+      if(scanning&&kind==='located')return {...base,state:'Te he situado',title:
+        $('zone').value==='mausoleum'?'Busca el cruce circular':'Falta un paso claro'};
+      if(scanning&&kind==='unclear')return {...base,title:'Falta cruz o entrada'};
+      if(scanning&&kind==='conflict')return {...base,title:'Revisa la zona'};
+      if(scanning&&kind==='unaligned')return {...base,title:'Reinicia la referencia'};
       if(kind==='wheel')return {...base,title:'Cruce sin paso claro'};
       if(kind==='mouth')return {...base,title:'Salida de la rueda',state:'Aquí',at};
       if(kind!=='located')return {...base,title:'Revisa el mapa'};
@@ -56,6 +68,8 @@ function setupPlayHud(){
   }
   function edit(){
     active=false;
+    if(scanning)tabCompass.clear();
+    scanning=false;
     previous='';
     watch.disconnect();
     toggle.setAttribute('aria-pressed','false');
@@ -65,23 +79,54 @@ function setupPlayHud(){
     if(data==='ready'){previous='';send();}
   };
   window.addEventListener('aeon-edit',edit);
-  toggle.onclick=async()=>{
+  async function change(one=false){
     if(toggle.disabled)return;
     toggle.disabled=true;
     const opening=!active;
     try{
       if(opening){
-        active=true;previous='';listen();
+        active=true;
+        scanning=one;
+        if(one)tabCompass.clear();
+        previous='';
+        listen();
         toggle.setAttribute('aria-pressed','true');
         toggle.textContent='Volver al panel';
       }
-      await invoke('play_hud',{active:opening,channel});
+      await invoke('play_hud',{active:opening,channel,analyze:one});
       if(opening)send();
       else edit();
-    }catch{
+    }catch(e){
       edit();
-      message('No se pudo cambiar el visor. Sigue usando el panel de AEON.');
+      message(e==='busy'?'F9 no disponible. Cierra la aplicación que la usa o elige Analizar PNG.':
+        e==='isolated'?'F9 desactivado en el perfil de ensayo.':
+          'No se pudo cambiar el visor. Sigue usando el panel de AEON.');
     }finally{toggle.disabled=false;}
-  };
+  }
+  toggle.onclick=()=>change();
+  if(consent&&typeof OneMap!=='undefined'&&tabCompass){
+    invoke('one_available').then(ok=>{$('oneRow').hidden=!ok;}).catch(()=>{});
+    $('openOne').onclick=()=>{
+      if(active||toggle.disabled)return;
+      $('oneContext').textContent=($('tabCompass').hidden?
+        'La zona actual carece de cobertura. Prueba en Cementerio, Tumba o Mausoleo.':
+        'Zona de referencia · '+$('title').textContent+'. ')+
+        (follow?' Los cambios de escena borran el rumbo.':' El cambio de zona está en modo manual.');
+      consent.showModal();
+    };
+    $('cancelOne').onclick=()=>consent.close();
+    $('startOne').onclick=()=>{
+      if(!consent.open||active||toggle.disabled)return;
+      consent.close();
+      change(true);
+    };
+    window.addEventListener('aeon-tab-once',({detail})=>{
+      if(!active||!scanning||!Number.isInteger(detail))return;
+      tabCompass.once(detail);
+    });
+    window.addEventListener('aeon-f9-release-error',()=>{
+      message('Lectura detenida. Cierra AEON para liberar F9.');
+    });
+  }
   invoke('hud_available').then(ok=>{toggle.hidden=!ok;}).catch(()=>{});
 }

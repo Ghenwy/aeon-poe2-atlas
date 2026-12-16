@@ -12,7 +12,11 @@ tauri = { version = "2", features = [] }
 tauri-plugin-global-shortcut = "2"
 rfd = "0.15"
 
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", optional = true, features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging"] }
+
 [features]
+local-f9 = ["dep:windows-sys"]
 default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]
 

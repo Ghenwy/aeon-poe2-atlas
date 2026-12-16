@@ -6,8 +6,10 @@ process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const native=process.argv.includes('--native');
 const out=native?'dist':'site';
 const tabLab=native&&process.argv.includes('--tab-lab');
+const f9=tabLab&&process.argv.includes('--f9');
 const windows=native?['hud.html','src/hud.css','src/hud.js','src/play.js']:[];
 const extra=tabLab?['src/tab-map.js','src/tab-wheel.js','src/tab-route.js','src/tab-panel.js']:[];
+if(f9)extra.push('src/f9.js');
 rmSync(out,{recursive:true,force:true});
 for(const name of ['','/src','/assets']) mkdirSync(out+name,{recursive:true});
 for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/field.js','src/field-panel.js','src/guide.js','src/guide.css','src/app.js','src/patterns.js','src/ford.js','src/engine.js','src/fixture.js','assets/atlas.jpg',
@@ -16,6 +18,9 @@ for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src
   if (native && name.endsWith('.html')) data=data.toString().replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/i,'');
   if(native&&name==='index.html'){
     data=data.replace('<script src="src/guide.js">','<script src="src/play.js"></script><script src="src/guide.js">');
+  }
+  if(f9&&name==='index.html'){
+    data=data.replace('    <div class="playStatus">',readFileSync('src/f9.html','utf8')+'\n    <div class="playStatus">');
   }
   if(tabLab&&name==='index.html'){
     const scripts=['src/engine.js',...extra].map(src=>'<script src="'+src+'"></script>').join('');
