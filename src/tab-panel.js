@@ -1,11 +1,13 @@
 'use strict';
-// A separate, opt-in desktop build. The input only accepts a manually chosen local file.
+// The PNG reader and one-shot adapter are both opt-in desktop experiments.
 function createTabCompass(manual){
   const panel=$('tabCompass'),arrow=$('tabArrow'),result=$('tabResult');
-  let ticket=0,timer,previous,activeZone,targets=[];
+  let ticket=0,timer,previous,activeZone,targets=[],pilot=false,explore=false,returning=false;
+  const canScan=()=>pilot||(explore||returning)&&TabRoute.fieldZone(activeZone);
   const sideOf=arrow=>Object.keys(Navigation.compass).find(k=>Navigation.compass[k]===arrow);
   function clear(keepOutline=false){
     if(!keepOutline)previous=null;
+    panel.hidden=!pilot;
     ticket++;
     clearInterval(timer);
     panel.dataset.state='idle';
@@ -34,11 +36,13 @@ function createTabCompass(manual){
     if(mark)panel.dataset.mark=mark;
     const label=route=>{
       if(route.target==='wheel')return 'Rueda · salida '+sideOf(side);
+      if(route.target==='waypoint')return 'Transportador';
       if(route.target==='portal')return 'Portal al Cementerio';
       if(route.target==='cemetery')return 'Entrada al Cementerio';
       return route.target?atlas[route.target].es:'Explorar el borde visible';
     };
     if(source==='alignment')$('tabSource').textContent=(fromKey?'F9':'TAB')+' · Referencia por contornos';
+    else if(source==='survey')$('tabSource').textContent='F9 · Referencias visibles';
     else if(fromKey)$('tabSource').textContent='F9 · Zona de la guía';
     else if(source==='context')$('tabSource').textContent='Zona de la guía · TAB';
     panel.dataset.state=state;
@@ -50,6 +54,10 @@ function createTabCompass(manual){
       invalid:'Elige un PNG válido de hasta 9 megapíxeles y 20 MB.',
       unsupported:'No reconozco el título o la escala del mapa.',
       unclear:'Falta la cruz, la entrada o el transportador.',
+      noCross:'No distingo la cruz del personaje.',
+      noReference:'Falta un transportador o punto de control visible.',
+      noWaypoint:'El transportador queda fuera del mapa visible.',
+      surveyed:'No hay un borde claro al que avanzar.',
       conflict:'Los marcadores se contradicen.',
       located:source==='alignment'?'Referencia estimada':entry?'Entrada · '+atlas[entry].es:'',
       wheel:'Rueda visible · paso incierto',
@@ -74,7 +82,7 @@ function createTabCompass(manual){
       row.append(element('b',route.arrow||'◇'),element('span',label(route)),element('small',markerInfo(route)));
       $('tabExtras').append(row);
     }
-    if(entry){
+    if(entry||first){
       const start=Date.now();
       panel.dataset.at=String(start);
       const age=()=>$('tabAge').textContent='Análisis de hace '+Math.floor((Date.now()-start)/1000)+' s';
@@ -119,8 +127,9 @@ function createTabCompass(manual){
     }
   };
   async function once(token){
-    if(panel.hidden||typeof OneMap==='undefined')return;
+    if(!canScan()||typeof OneMap==='undefined')return;
     clear(true);
+    panel.hidden=false;
     manual.reset();
     panel.dataset.state='reading';
     $('tabMessage').textContent='Analizando el mapa…';
@@ -129,7 +138,9 @@ function createTabCompass(manual){
       const data=await invoke('read_once',{ticket:token});
       OneMap.use(data,frame=>{
         if(id!==ticket)return;
-        show(TabRoute.analyze(frame,activeZone,targets,previous),true);
+        const plan=returning||!pilot?TabRoute.survey(frame,activeZone,returning?'waypoint':'frontier'):
+          TabRoute.analyze(frame,activeZone,targets,previous);
+        show(plan,true);
       });
     }catch(error){
       if(id!==ticket)return;
@@ -142,14 +153,24 @@ function createTabCompass(manual){
       $('tabClear').hidden=false;
     }
   }
-  return {once,clear,visit(zone,rows){
-    clear();
+  return {once,clear,canScan,
+    canReturn:()=>TabRoute.fieldZone(activeZone),
+    returning:()=>returning,
+    setReturn:on=>{returning=on&&TabRoute.fieldZone(activeZone);},
+    visit(zone,rows,allowExploration){
     activeZone=zone;
-    panel.hidden=!['cemetery','tomb','mausoleum'].includes(zone);
+    pilot=['cemetery','tomb','mausoleum'].includes(zone);
+    returning=false;
+    explore=allowExploration;
+    targets=[];
+    clear();
+    $('tabOpen').hidden=!pilot;
+    $('tabManual').hidden=true;
+    panel.querySelector('.actions small').hidden=!pilot;
     // A selector opened in a previous visit must never supply the next visit.
     const old=$('tabFile'),picker=old.cloneNode(false);
     old.replaceWith(picker);
-    if(panel.hidden)return;
+    if(!pilot)return;
     targets=rows.map(r=>r.route[1]||(zone==='mausoleum'&&r.task.id==='draven'?'draven':null)).filter(Boolean);
     $('tabMessage').textContent=targets[0]==='draven'?'En el cruce, analiza una imagen con TAB abierto.':
       targets[0]==='cemetery'?'Regreso al Cementerio · elige una imagen con TAB abierto.':

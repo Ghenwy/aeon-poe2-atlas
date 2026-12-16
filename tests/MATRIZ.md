@@ -103,3 +103,10 @@ U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust
 | 007, 010, 012 | Rótulo de punto de control tapa la puerta | PASA detección de cuatro marcas en recortes colocados en 2560 × 1440. Dos primeros giros y dos abstenciones por falta de consenso. Cuatro rechazos al retirar la banda, filtro y caso sintético con partes ausentes | Precisión y seguridad del primer paso en instancias reservadas |
 
 | 005, 008, 012 | F8 sin respuesta fuera del acto I y riesgo de confundir la posición de una puerta con el giro inicial | PASA WebView2 oculto con el mensaje interno de menú en siete escenas conocidas y una desconocida. Chromium comprueba la marca NO sin aguja y su expiración | Comprobar tecla física, colisiones y restauración en juego. Legibilidad de marca frente a ruta |
+
+## F9 · Exploración en seis actos y regreso al transportador
+
+| RF | Riesgo y prueba | Resultado | Pendiente |
+|---|---|---|---|
+| 006, 008, 010, 012 | Regreso a un texto, una dirección arbitraria o una escena distinta | PASA ocho sectores en tres posiciones, exclusiones, etiquetas sin símbolos, activación voluntaria, seis escenas sintéticas, cambio de visita y progreso intacto | Comprobar el primer tramo en juego y las escalas no representadas |
+| 008, 010, 018 | Contrastar lectura, foco y utilidad durante el recorrido | FALLA v2 en la Tumba entera según el jugador. Hubo detección de zona y pulsaciones, rechazo de foco en el Cementerio y fallos de alineación en la Tumba. La v2 no planificaba avanzar dentro de la Tumba hacia Asinia | Implementar el avance, recuperación con información parcial y prueba reservada |

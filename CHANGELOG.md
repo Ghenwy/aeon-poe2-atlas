@@ -2,6 +2,8 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- En el ensayo local de F9, búsqueda de bordes visibles en escenas conocidas de los seis actos y regreso temporal al transportador. Aviso de activación visible en modo compacto. [El recorrido de la Tumba con v2 falló](docs/vision-puntual.md#campo-con-v2).
+
 - F8 ofrece el Atlas fuera de la guía del acto I. Un rombo azul sitúa una puerta visible cuando falta un primer tramo fiable. Se retira al caducar la lectura.
 
 - [Ensayo F9 v2](docs/vision-puntual.md#incidencia-en-el-cementerio). Recorte del área visible del juego en el monitor, contador y motivos de rechazo. Se reconoce la puerta de la Tumba bajo un rótulo de punto de control, aunque la ruta puede seguir siendo incierta.

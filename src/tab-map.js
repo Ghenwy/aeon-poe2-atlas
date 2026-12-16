@@ -9,7 +9,8 @@ const TabMap=(()=>{
     tomb:[71,49,54,50,47,67],
     mausoleum:[67,48,60,49,45,64],
     cemetery:[87,56,77,56,48,77],
-    waypoint:[52,35,36,37,36,46]
+    waypoint:[52,35,36,37,36,46],
+    checkpoint:[56,40,45,37,35,49]
   };
   function difference(rows,reference){
     return reference.reduce((sum,value,j)=>sum+Math.abs(value-rows[j]),0);
@@ -57,7 +58,7 @@ const TabMap=(()=>{
   }
 
   function markers(data,w,h,mask){
-    const ink=new Uint8Array(w*h),doors=[],waypoints=[],portalLabels=[],clipped=[];
+    const ink=new Uint8Array(w*h),doors=[],waypoints=[],portalLabels=[],clipped=[],checks=[];
     // Exclude the side panels and lower HUD from marker recognition.
     const left=Math.round(w*.17),right=Math.round(w*.83),bottom=Math.floor(h*.91);
     const orange=p=>mask?mask[p/4]&doorInk:data[p]>197&&data[p]<=226&&data[p+1]>75&&data[p+1]<=128&&data[p+2]>=30&&data[p+2]<=49;
@@ -71,7 +72,7 @@ const TabMap=(()=>{
       return rows;
     }
     for(let y=15;y<bottom;y++){
-      let streak=0,sum=0,wide=0;
+      let streak=0,sum=0,wide=0,short=0;
       for(let x=left;x<right;x++){
         const i=y*w+x,p=4*i;
         if(mask)ink[i]=(mask[i]&white)?1:0;
@@ -81,6 +82,10 @@ const TabMap=(()=>{
         }
         sum+=ink[i]-ink[i-77];
         wide+=ink[i]-ink[i-142];
+        if(mask){
+          short+=ink[i]-ink[i-93];
+          if(short===56&&ink[i]&&ink[i-92]&&x>=left+92)checks.push({x:x-46,y});
+        }
         if(x>=left+141&&ink[i]){
           if(wide>=84&&wide<=90&&ink[i-141])portalLabels.push({x:x-70,y});
           else if(mask&&mask[i-141]===4096&&mask[i-70]!==4096&&sum>=38&&sum<=52){
@@ -88,19 +93,31 @@ const TabMap=(()=>{
           }
         }
         // Locate the text first, then require a separate blue symbol beneath it.
-        if(doors.length>40||waypoints.length>40||portalLabels.length>40)return {anchors:[],doors:[]};
+        if(doors.length>40||waypoints.length>40||portalLabels.length>40||checks.length>100){
+          ink.fill(0);
+          return {anchors:[],doors:[],checkpoints:[],overflow:true};
+        }
         if(sum===52&&ink[i]&&ink[i-76]){
           const cx=x-39;
-          let blue=0,lines=0;
+          let blue=0,lines=0,sx=0,sy=0,first=0,last=0;
           for(let d=8;d<35;d++){
             const before=blue;
             for(let u=-10;u<=10;u++){
               const q=4*((y+d)*w+cx+u);
-              if(mask?mask[q/4]&waypoint:data[q]>126&&data[q+2]>220&&data[q+2]-data[q+1]>=15&&data[q+2]-data[q]>28)blue++;
+              if(mask?mask[q/4]&waypoint:data[q]>126&&data[q+2]>220&&data[q+2]-data[q+1]>=15&&data[q+2]-data[q]>28){
+                blue++;sx+=u;sy+=d;
+              }
             }
-            if(blue>before)lines++;
+            if(blue>before){lines++;first||=d;last=d;}
           }
-          if(blue>=32&&lines>=8)waypoints.push({x:cx,y});
+          if(blue>=32&&lines>=8){
+            // Keep the text origin for entrance matching. Only the measured
+            // centroid of the symbol can be used as a temporary destination.
+            const dx=Math.round(sx/blue),dy=Math.round(sy/blue);
+            const symbol=Math.abs(dx)<=4&&dy>=10&&dy<=28&&blue<=96&&lines<=18&&last-first<=lines?
+              {x:cx+dx,y:y+dy,id:'waypoint'}:null;
+            waypoints.push({x:cx,y,symbol});
+          }
         }
         streak=orange(p)?streak+1:0;
         if(streak!==8)continue;
@@ -126,6 +143,24 @@ const TabMap=(()=>{
       }
     }
     const anchors=waypoints.filter(pt=>difference(profile(pt.x,pt.y,39),labels.waypoint)<=3);
+    // A checkpoint is a corroborating mark, never evidence of a quest or
+    // of an entrance. Reject silhouettes without a centred blue symbol.
+    const checkpoints=[];
+    for(const {x,y} of checks){
+      if(difference(profile(x,y,46),labels.checkpoint)>2)continue;
+      let blue=0,lines=0,sx=0,sy=0;
+      for(let d=6;d<25;d++){
+        const before=blue;
+        for(let u=-10;u<=10;u++){
+          if(!(mask[(y+d)*w+x+u]&waypoint))continue;
+          blue++;sx+=u;sy+=d;
+        }
+        if(blue>before)lines++;
+      }
+      if(blue<15||blue>32||lines<6||lines>11)continue;
+      const dx=Math.round(sx/blue),dy=Math.round(sy/blue);
+      if(Math.abs(dx)<=3&&dy>=17&&dy<=22)checkpoints.push({x:x+dx,y:y+dy});
+    }
     const found=[];
     for(const door of doors){
       if(door.covered){
@@ -207,7 +242,8 @@ const TabMap=(()=>{
         found.push({id:'portal',x,y:y+13});
       }
     }
-    return {anchors,doors:found};
+    ink.fill(0);
+    return {anchors,doors:found,checkpoints};
   }
 
   // Match two distinct tones from the same UI palette. A scene highlight,
@@ -248,7 +284,8 @@ const TabMap=(()=>{
     const zone=mask?context:title(data,w,h);
     const player=locate(data,w,h,mask);
     if(!player)return zone?{state:'unclear',zone}:{state:'unsupported'};
-    const {anchors,doors}=markers(data,w,h,mask);
+    const {anchors,doors,overflow}=markers(data,w,h,mask);
+    if(overflow)return {state:'unclear',zone};
     const exterior=zone==='cemetery'||!zone&&doors.some(d=>d.id==='tangle');
     const entryId=exterior?'tangle':'cemetery';
     const entry=doors.find(d=>d.id===entryId);
@@ -266,14 +303,27 @@ const TabMap=(()=>{
     if(!entry||!anchors.length)return {state:'unclear',zone,player,doors,entry,anchors};
     return {state:'located',zone,player,entry,doors};
   }
-  function masked({width,height,mask},context){
-    if(!['cemetery','tomb','mausoleum'].includes(context)||!(mask instanceof Uint16Array)||
-       !Number.isInteger(width)||!Number.isInteger(height)||width<960||height<540||
-       width>5120||height>2880||width*height>9000000||mask.length!==width*height){
-      return {state:'invalid'};
-    }
+  function validMask({width,height,mask}){
+    return mask instanceof Uint16Array&&Number.isInteger(width)&&Number.isInteger(height)&&
+      width>=960&&height>=540&&width<=5120&&height<=2880&&width*height<=9000000&&
+      mask.length===width*height;
+  }
+  function masked(frame,context){
+    if(!['cemetery','tomb','mausoleum'].includes(context)||!validMask(frame))return {state:'invalid'};
+    const {width,height,mask}=frame;
     return recognize(null,width,height,mask,context);
   }
-  return {inspect,masked,read:frame=>inspect(frame,obs=>obs)};
+  function references(frame){
+    if(!validMask(frame))return {state:'invalid'};
+    const {width,height,mask}=frame;
+    const player=locate(null,width,height,mask);
+    if(!player)return {state:'noCross'};
+    const {anchors,doors,checkpoints,overflow}=markers(null,width,height,mask);
+    if(overflow||anchors.length>1||new Set(doors.map(d=>d.id)).size!==doors.length)return {state:'conflict'};
+    const waypoint=anchors[0]?.symbol;
+    if(!waypoint&&!checkpoints.length)return {state:'noReference'};
+    return {state:'located',player,waypoint,checkpoints,doors};
+  }
+  return {inspect,masked,references,read:frame=>inspect(frame,obs=>obs)};
 })();
 if(typeof module!=='undefined')module.exports=TabMap;

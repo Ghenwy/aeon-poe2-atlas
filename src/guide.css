@@ -56,10 +56,16 @@ fieldset{border:1px solid var(--edge);border-radius:5px;margin:15px 0;min-width:
 #oneRow{margin-top:6px;gap:8px;justify-content:flex-start}
 #oneRow small{font-size:12px;line-height:1.2;flex:1}
 #openOne{font-weight:650;font-size:14px;padding:5px 13px}
-#oneConsent{max-width:460px;font-size:15px}
-#oneConsent h2{margin-bottom:3px}
-#oneContext{color:var(--mint)}
-#oneConsent kbd{font-weight:700;color:var(--gold)}
+#oneConsent{max-width:440px;font-size:14px;line-height:1.32;padding:16px}
+#oneConsent h2{margin:0 0 4px;font-size:22px}
+#oneConsent p{margin:10px 0}
+#oneConsent #oneContext{margin-top:0;color:var(--mint)}
+#oneConsent .oneKeys{color:var(--text);line-height:1.6}
+#oneConsent kbd{font:700 13px "Segoe UI",sans-serif;color:var(--gold);display:inline-block;width:28px}
+#oneConsent #returnRow{font-size:14px;background:#1a2c2d;border:1px solid var(--edge);border-radius:5px;padding:7px;gap:7px}
+#oneConsent .row{gap:6px}
+#oneConsent button{font-size:13px;padding:8px 11px}
+@media(max-width:400px){#oneConsent{padding:12px}#oneConsent p{margin:8px 0}}
 @media(min-width:660px){#oneRow{margin:0}#oneRow small{display:none}}
 #liveState{display:block;color:var(--mint);line-height:1.35}
 .compact #liveState{font-size:12px}

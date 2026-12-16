@@ -16,8 +16,8 @@ function setupPlayHud(){
     if(scanning){
       base.f9=true;
       base.presses=presses;
-      if(tab.hidden)return {...base,title:'Zona sin cobertura'};
-      if(tab.dataset.state==='idle')return {...base,state:'Visor activo',title:'Abre TAB y pulsa F9'};
+      if(!tabCompass.canScan())return {...base,title:'Zona sin cobertura'};
+      if(tab.dataset.state==='idle')return {...base,state:tabCompass.returning()?'Regreso':'Visor activo',title:'Abre TAB y pulsa F9'};
     }
     if(!tab.hidden&&tab.dataset.state!=='idle'){
       const kind=tab.dataset.state;
@@ -43,6 +43,10 @@ function setupPlayHud(){
       if(scanning&&kind==='located')return {...base,state:'Te he situado',title:
         $('zone').value==='mausoleum'?'Busca el cruce circular':'Falta un paso claro'};
       if(scanning&&kind==='unclear')return {...base,title:'Falta cruz o entrada'};
+      if(scanning&&kind==='noCross')return {...base,title:'No veo tu cruz'};
+      if(scanning&&kind==='noReference')return {...base,title:'Falta un punto visible'};
+      if(scanning&&kind==='noWaypoint')return {...base,title:'No veo el transportador'};
+      if(scanning&&kind==='surveyed')return {...base,state:'Te he situado',title:'Sin borde claro'};
       if(scanning&&kind==='conflict')return {...base,title:'Revisa la zona'};
       if(scanning&&kind==='unaligned')return {...base,title:'Reinicia la referencia'};
       if(kind==='wheel')return {...base,title:'Cruce sin paso claro'};
@@ -77,7 +81,7 @@ function setupPlayHud(){
   }
   function edit(){
     active=false;
-    if(scanning)tabCompass.clear();
+    if(scanning){tabCompass.setReturn(false);tabCompass.clear();}
     scanning=false;
     previous='';
     watch.disconnect();
@@ -97,7 +101,10 @@ function setupPlayHud(){
         active=true;
         scanning=one;
         presses=0;
-        if(one)tabCompass.clear();
+        if(one){
+          tabCompass.setReturn($('oneReturn').checked);
+          tabCompass.clear();
+        }
         previous='';
         listen();
         toggle.setAttribute('aria-pressed','true');
@@ -118,11 +125,16 @@ function setupPlayHud(){
     invoke('one_available').then(ok=>{$('oneRow').hidden=!ok;}).catch(()=>{});
     $('openOne').onclick=()=>{
       if(active||toggle.disabled)return;
-      $('oneContext').textContent=($('tabCompass').hidden?
-        'La zona actual carece de cobertura. Prueba en Cementerio, Tumba o Mausoleo.':
-        'Zona de referencia · '+$('title').textContent+'. ')+
-        (follow?' Los cambios de escena borran el rumbo.':' El cambio de zona está en modo manual.');
+      $('oneReturn').checked=false;
+      $('returnRow').hidden=!tabCompass.canReturn();
+      const coverage=!tabCompass.canReturn()?'Zona sin cobertura.':
+        !tabCompass.canScan()?'Requiere modo Exploración.':
+        $('tabCompass').hidden?'Explorar el borde visible.':
+        'Primer giro si hay paso.';
+      $('oneContext').textContent=$('title').textContent+' · '+coverage+
+        (follow?' Zona automática.':' Zona manual.');
       consent.showModal();
+      consent.scrollTop=0;
     };
     $('cancelOne').onclick=()=>consent.close();
     $('startOne').onclick=()=>{

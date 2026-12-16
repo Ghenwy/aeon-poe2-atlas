@@ -124,3 +124,7 @@ La prueba no necesita abrir el juego. Coloca las muestras aportadas en el format
 ### Menú y marca
 
 En la edición de laboratorio, repetir `tests/e2e/live.py` con un WebView2 oculto de desarrollo. Verificar el mensaje interno de menú en los seis actos, zona desconocida, abrir y cerrar sin cambiar progreso. El perfil aislado no registra atajos globales. En `tests/e2e/f9.py --dist` la consulta exclusiva del Mausoleo en el Cementerio completo debe producir «Marca NO · Sin ruta» sin aguja. Comprobar el retiro con el reloj de prueba. En `tests/e2e/hud.py` se mantiene la separación entre ventanas y el cierre del visor.
+
+### Exploración general y transportador
+
+Ejecutar `node --test tests/survey.test.js`. Los datos sintéticos de `tests/e2e/survey_case.js` no dibujan glifos reales. Se contrastan ocho rumbos en tres posiciones, paredes, exclusiones, ambigüedad, recortes e iconos ocultos. La reproducción F9 con nueve imágenes también recorre seis escenas simuladas, restauración de destino, contador, menú y medidas a 340 × 580. La prueba de puerta cubierta admite un quinto recorte opcional posterior con el visor de la v2. La observación añadida mide la geometría por separado del rechazo de foco. Sin los ficheros privados ejecutar las pruebas sintéticas e identificar la limitación.

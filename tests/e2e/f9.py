@@ -100,6 +100,9 @@ def replay(context, encoder, files):
     expect(page.locator("#openOne")).to_be_in_viewport()
     page.click("#openOne")
     expect(consent).to_be_visible()
+    assert consent.evaluate("e=>e.scrollTop===0 && e.scrollWidth<=e.clientWidth && e.scrollHeight<=e.clientHeight")
+    expect(page.locator("#oneTitle")).to_be_in_viewport()
+    expect(page.locator("#startOne")).to_be_in_viewport()
     page.evaluate("window.dispatchEvent(new Event('aeon-menu'))")
     expect(page.locator("#menu")).to_be_hidden()
     expect(consent).to_be_visible()
@@ -189,7 +192,7 @@ def replay(context, encoder, files):
     expect(hud.locator("#dial")).to_have_attribute("aria-label", "Sin rumbo")
     page.evaluate("test.failure='';test.delayed=true;once(556)")
     expect(page.locator("#tabCompass")).to_have_attribute("data-state", "reading")
-    page.select_option("#zone", "hunt")
+    page.select_option("#zone", "town")
     page.evaluate("test.finish()")
     page.wait_for_function("test.buffer.every(n=>n===0)")
     expect(hud.locator("#target")).to_have_text("Zona sin cobertura")
@@ -200,8 +203,89 @@ def replay(context, encoder, files):
     page.evaluate("window.dispatchEvent(new Event('aeon-edit'));once(558)")
     assert page.evaluate("test.reads") == count
     expect(page.locator("#tabArrow")).to_be_hidden()
+    survey(page, hud, fixtures)
     assert not errors, errors
     print("OK: offline crop, consent and revocation, stale input, blank output, negative controls")
+
+
+def survey(page, hud, fixtures):
+    """Same off-screen HUD and buffer contract. No screen read or system hotkeys."""
+    for i, zone in enumerate(["cemetery"] * 4 + ["tomb"] + ["mausoleum"] * 2):
+        codes = page.evaluate("""([raw,zone])=>OneMap.use(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer,
+           frame=>{
+             const refs=TabMap.references(frame);
+             const back=TabRoute.survey(frame,zone,'waypoint');
+             const edge=TabRoute.survey(frame,zone,'frontier');
+             return [refs.waypoint?.id,refs.checkpoints.length,back.routes[0]?.arrow,
+                back.marks.waypoint,edge.routes[0]?.arrow];
+           })""", [fixtures[i], zone])
+        assert codes == ["waypoint", [0, 0, 0, 3, 2, 3, 3][i],
+                         ["↙", "↓", "←", None, None, None, "↑"][i],
+                         [None, None, None, "↙", "←", "↑", None][i],
+                         ["↑", "↖", None, None, None, None, None][i]], (i, codes)
+    page.evaluate("test.delayed=false")
+    page.click("#openOne")
+    page.check("#oneReturn")
+    page.click("#cancelOne")
+    page.click("#openOne")
+    expect(page.locator("#oneReturn")).not_to_be_checked()
+    page.check("#oneReturn")
+    page.click("#startOne")
+    expect(hud.locator("#state")).to_have_text("Regreso")
+    before = page.evaluate("JSON.stringify(localStorage)")
+    page.evaluate("data=>{test.data=data;once(600);}", fixtures[0])
+    expect(hud.locator("#target")).to_have_text("Transportador")
+    expect(hud.locator("#dial")).to_have_attribute("aria-label", "↙")
+    expect(hud.locator("#elapsed")).to_contain_text("F9 ×1")
+    assert page.evaluate("JSON.stringify(localStorage)") == before
+    page.select_option("#zone", "hunt")
+    expect(hud.locator("#state")).to_have_text("Visor activo")
+    expect(page.locator("#tabCompass")).to_be_hidden()
+    # This room belongs to the Cemetery. Its Grim Tangle label contradicts Hunting Grounds.
+    page.evaluate("once(601)")
+    expect(hud.locator("#target")).to_have_text("Revisa la zona")
+    expect(hud.locator("#dial")).to_have_attribute("aria-label", "Sin rumbo")
+    cases = (ROOT / "tests/e2e/survey_case.js").read_text(encoding="utf-8-sig")
+    page.evaluate("""() => {
+    """ + cases + """
+       window.injectMask=opts=>{
+         const {width,height,mask}=surveyCase(opts),words=[width,height];
+         for(let i=0;i<mask.length;){
+           const first=i;
+           while(i<mask.length&&mask[first]===mask[i]&&i-first<65535)i++;
+           words.push(i-first,mask[first]);
+         }
+         test.data=btoa(String.fromCharCode(...new Uint8Array(new Uint16Array(words).buffer)));
+         once(602);
+       };
+    }""")
+    for zone in ["hunt", "vastiri", "jungle", "kin", "plaza", "expanse"]:
+        page.evaluate("""id=>{
+            const card=PatternCatalog.find(c=>c.id===id);
+            scene(card.act===1?id:null,card.en);
+        }""", zone)
+        expect(hud.locator("#target")).to_have_text("Abre TAB y pulsa F9")
+        before = page.evaluate("JSON.stringify(localStorage)")
+        page.evaluate("injectMask({sector:7,waypoint:false})")
+        expect(hud.locator("#target")).to_have_text("Explorar el borde visible")
+        expect(hud.locator("#dial")).to_have_attribute("aria-label", "↗")
+        assert page.evaluate("test.buffer.every(i=>i===0)")
+        assert page.evaluate("JSON.stringify(localStorage)") == before
+        assert hud.locator("#zone").inner_text() == page.locator("#title").inner_text()
+        expect(page.locator("#tabOpen")).to_be_hidden()
+    for opts, expected in [({"missing": True}, "No veo tu cruz"),
+                           ({"opposite": True}, "Sin borde claro"),
+                           ({"faded": True}, "Falta un punto visible")]:
+        page.evaluate("data=>injectMask(data)", opts)
+        expect(hud.locator("#target")).to_have_text(expected)
+        expect(hud.locator("#dial")).to_have_attribute("aria-label", "Sin rumbo")
+    count = page.evaluate("test.reads")
+    page.evaluate("scene(null,'Unknown');once(603)")
+    expect(hud.locator("#target")).to_have_text("Zona sin cobertura")
+    page.evaluate("window.dispatchEvent(new Event('aeon-edit'));once(604)")
+    assert page.evaluate("test.reads") == count
+    expect(page.locator("#tabCompass")).to_be_hidden()
+    print("OK: return is opt-in and local to the visit, 6 synthetic act changes, foreign and unclear views")
 
 
 def isolated(page):

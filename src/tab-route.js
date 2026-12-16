@@ -238,6 +238,27 @@ const TabRoute=(()=>{
     return {state:'route',target:door.id,arrow,cost:dist[start]};
   }
 
+  function ray(grid,start,origin,degrees,limit=220,includeEdge=false){
+    const theta=degrees*Math.PI/180,x=Math.cos(theta),y=Math.sin(theta);
+    let i=start;
+    for(let pixels=1;pixels<=limit;pixels++){
+      const a=origin.x+Math.round(x*pixels/grid.step),b=origin.y+Math.round(y*pixels/grid.step);
+      const j=b*grid.cols+a;
+      if(i===j)continue;
+      if(a<0||a>=grid.cols||b<0||b>=grid.rows)return null;
+      if(i%grid.cols!==a&&Math.floor(i/grid.cols)!==b){
+        const u=grid.cells[b*grid.cols+i%grid.cols],v=grid.cells[i-i%grid.cols+a];
+        if(u||v){
+          if(!includeEdge||u&&u!==2||v&&v!==2||grid.cells[j]&&grid.cells[j]!==2)return null;
+          // A blue edge touching a corner ends the ray. Never cross it.
+          return {kind:2,pixels};
+        }
+      }
+      i=j;
+      if(grid.cells[i])return {kind:grid.cells[i],pixels};
+    }
+    return null;
+  }
   // Only for a not-yet-revealed destination. A blue boundary is not a door.
   function explore(grid,start,entry){
     if(!entry||!entry.projected&&cell(grid,entry)<0)return null;
@@ -250,20 +271,8 @@ const TabRoute=(()=>{
     const dx=origin.x-back.x,dy=origin.y-back.y;
     // Sample a fan so a single gap between unrelated pixels cannot win.
     function edgeAt(degrees){
-      const theta=degrees*Math.PI/180,x=Math.cos(theta),y=Math.sin(theta);
-      let i=start;
-      for(let pixels=1;pixels<=220;pixels++){
-        const a=origin.x+Math.round(x*pixels/grid.step),b=origin.y+Math.round(y*pixels/grid.step);
-        const j=b*grid.cols+a;
-        if(i===j)continue;
-        if(a<0||a>=grid.cols||b<0||b>=grid.rows)return null;
-        if(i%grid.cols!==a&&Math.floor(i/grid.cols)!==b&&
-          (grid.cells[b*grid.cols+i%grid.cols]||grid.cells[i-i%grid.cols+a]))return null;
-        i=j;
-        if(!grid.cells[i])continue;
-        return grid.cells[i]===2&&pixels>=25?pixels:null;
-      }
-      return null;
+      const hit=ray(grid,start,origin,degrees);
+      return hit?.kind===2&&hit.pixels>=25?hit.pixels:null;
     }
     const options=[];
     for(let d=0;d<360;d+=5){
@@ -282,6 +291,41 @@ const TabRoute=(()=>{
     }
     const arrow=choose(options);
     return arrow?{state:'explore',target:null,arrow}:null;
+  }
+
+  // Without a measured entrance, give no directional preference. Look for
+  // one clear frontier between two flanks, never for a hidden exit or boss.
+  function frontier(grid,start){
+    if(grid.cells[start]!==0)return null;
+    const origin=point(grid,start),options=[];
+    const fan=Array.from({length:72},(_,k)=>ray(grid,start,origin,k*5,220,true));
+    const edge=k=>fan[k%72]?.kind===2&&fan[k%72].pixels>=30;
+    const split=fan.findIndex((_,i)=>!edge(i));
+    if(split<0)return null;
+    // Group consecutive samples of a single boundary, including across 0°.
+    // Several comparable arcs or no clear eight-way heading mean abstention.
+    for(let k=split+1;k<split+72;k++){
+      if(!edge(k))continue;
+      const start=k,lengths=[];
+      do{lengths.push(fan[k%72].pixels);k++;}
+      while(edge(k)&&Math.abs(lengths.at(-1)-fan[k%72].pixels)<=Math.max(12,.15*lengths.at(-1)));
+      const end=--k;
+      if(end-start<4||end-start>23)continue;
+      const score=lengths.sort((a,b)=>a-b)[Math.floor(lengths.length/2)];
+      if(score*(end-start)*Math.PI/36<30)continue;
+      const middle=(start+end)/2,sector=Math.round(middle/9)*9;
+      const flank=sign=>[10,12,14,16,18,20,22,24,26].some(delta=>{
+        const hit=fan[(Math.round(middle)+72+delta*sign)%72];
+        return hit?.kind===1&&hit.pixels<=180;
+      });
+      if(!flank(-1)||!flank(1))continue;
+      options.push({score,side:sector>=start&&sector<=end?directions[sector%72/9]:null});
+    }
+    options.sort((a,b)=>a.score-b.score);
+    if(!options.length||options[1]&&options[1].score-options[0].score<Math.max(15,.2*options[0].score))return null;
+    if(!options[0].side)return null;
+    const [x,y]=options[0].side;
+    return {state:'explore',target:null,arrow:bearing({x:0,y:0},{x,y})};
   }
 
   function plan(grid,obs,targets){
@@ -428,6 +472,41 @@ const TabRoute=(()=>{
     }
     return {state:routes[0]?.state||'located',routes,marks,source,entry:obs.entry.id,registration};
   }
-  return {terrain,plan,consensus,register,analyze};
+  // Survey works only with the one-shot adapter, in known non-town scenes.
+  // It carries neither an outline nor a heading over to a subsequent read.
+  function fieldZone(zone){
+    const act=typeof module==='undefined'?Act1:require('./act1');
+    const catalog=typeof module==='undefined'?PatternCatalog:require('./catalog');
+    return typeof zone==='string'&&zone!=='town'&&
+      (Object.hasOwn(act.atlas,zone)||catalog.some(c=>c.id===zone&&!c.disabled));
+  }
+  function survey(frame,zone,goal){
+    const blank=state=>({state,routes:[],source:'survey'});
+    if(!fieldZone(zone)||!['frontier','waypoint'].includes(goal))return blank('unsupported');
+    const reader=typeof module==='undefined'?TabMap:require('./tab-map');
+    const obs=reader.references(frame);
+    if(obs.state!=='located')return blank(obs.state);
+    const allowed={
+      cemetery:['tomb','mausoleum','tangle'],mausoleum:['cemetery','portal'],tomb:['cemetery','portal'],
+      hunt:['cemetery'],tangle:['cemetery'],wood:['tangle']
+    };
+    if(obs.doors.some(d=>!allowed[zone]?.includes(d.id)))return blank('conflict');
+    if(goal==='waypoint'&&!obs.waypoint)return blank('noWaypoint');
+    const visible=goal==='waypoint'?['waypoint']:[];
+    const plans=[3,4,5,6].map(step=>{
+      const grid=terrain(frame,step,obs.player);
+      const start=cell(grid,obs.player);
+      if(grid.cells[start]!==0)return [];
+      const leg=goal==='waypoint'?route(grid,start,obs.waypoint,obs.player):frontier(grid,start);
+      return leg?[leg]:[];
+    });
+    const routes=consensus(plans,visible);
+    const marks={};
+    if(routes[0]?.state==='marker'&&distance(obs.player,obs.waypoint)>20){
+      marks.waypoint=bearing(obs.player,obs.waypoint);
+    }
+    return {state:routes[0]?.state||'surveyed',source:'survey',routes,marks};
+  }
+  return {terrain,plan,consensus,register,analyze,fieldZone,survey};
 })();
 if(typeof module!=='undefined')module.exports=TabRoute;

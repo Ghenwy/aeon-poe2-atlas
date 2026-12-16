@@ -33,16 +33,26 @@ def check(page, encoder, files):
     # Two crops show the same position. One grid cannot corroborate the
     # turn in that position, so keep only the visible marker.
     expected = [("route", "→"), ("marker", None), ("marker", None), ("route", "↘")]
-    for src, offset, decision in zip(files, offsets, expected, strict=True):
+    landmarks = [(None, "←", None), ("↑", None, "↖"), ("↑", None, "↖"), ("↖", None, "↖")]
+    if len(files) == 5:
+        # An additional cropped design view, taken with the v2 visor visible.
+        offsets.append((9, 203))
+        expected.append(("marker", None))
+        landmarks.append(("↙", None, None))
+    for src, offset, decision, survey in zip(files, offsets, expected, landmarks, strict=True):
         result = page.evaluate("""raw=>OneMap.use(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer,
             frame=>{
               const obs=TabMap.masked(frame,'cemetery');
               const run=()=>TabRoute.analyze(frame,'cemetery',['tomb','mausoleum']);
               const t=run();
               const other=TabRoute.analyze(frame,'cemetery',['mausoleum']);
+              const back=TabRoute.survey(frame,'cemetery','waypoint');
+              const edge=TabRoute.survey(frame,'cemetery','frontier');
+              const refs=TabMap.references(frame);
               const door=obs.doors.find(d=>d.id==='tomb');
               const row=[obs.state,obs.doors.map(d=>d.id),t.state,t.routes[0]?.arrow,
-                     other.routes.some(r=>r.target==='tomb')];
+                     other.routes.some(r=>r.target==='tomb'),back.routes[0]?.arrow,
+                     back.marks.waypoint,edge.routes[0]?.arrow,refs.checkpoints.length];
               if(!door)return row;
               // Knock out the intermediate label. A small orange block and a
               // distant matching string on their own must no longer qualify.
@@ -53,13 +63,14 @@ def check(page, encoder, files):
             })""", packet(encoder, src, offset))
         print(result)
         assert result[0] == "located" and set(result[1]) == {"tangle", "tomb"}
-        assert tuple(result[2:4]) == decision and result[4:] == [False, False]
-    print("OK: 4 covered doors, campaign filter and negative overlay controls")
+        assert tuple(result[2:4]) == decision and result[4] is False and result[-1] is False
+        assert tuple(result[5:8]) == survey and result[8] >= 1
+    print(f"OK: {len(files)} covered doors, campaign filter, waypoint, boundary and negative overlay controls")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 6:
-        raise SystemExit("Pass encoder, then four private design crops")
+    if len(sys.argv) not in (6, 7):
+        raise SystemExit("Pass encoder, then four private design crops and optionally the fifth v2 crop")
     encoder, *images = [Path(arg).resolve(strict=True) for arg in sys.argv[1:]]
     with sync_playwright() as runtime:
         browser = runtime.chromium.launch()
