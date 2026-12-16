@@ -148,6 +148,7 @@ pub fn encode(crop: Crop, bgra: &[u8]) -> Result<Vec<u8>, &'static str> {
     out.data.extend_from_slice(&(crop.width as u16).to_le_bytes());
     out.data.extend_from_slice(&(crop.height as u16).to_le_bytes());
     let mut signal = 0;
+    let mut lit = 0;
     for y in 0..crop.rows {
         let first = if y >= crop.chat_top { crop.chat_right } else { 0 };
         out.push(EXCLUDED, (crop.left + first) as u16);
@@ -155,6 +156,7 @@ pub fn encode(crop: Crop, bgra: &[u8]) -> Result<Vec<u8>, &'static str> {
         for px in row.chunks_exact(4) {
             let bits = classify(px[2] as i32, px[1] as i32, px[0] as i32, level);
             if bits & (WALL | EDGE) != 0 { signal += 1; }
+            if px[0] > 16 || px[1] > 16 || px[2] > 16 { lit += 1; }
             out.push(bits, 1);
         }
         out.push(EXCLUDED, crop.left as u16);
@@ -162,7 +164,7 @@ pub fn encode(crop: Crop, bgra: &[u8]) -> Result<Vec<u8>, &'static str> {
     }
     for _ in crop.rows..crop.height { out.push(EXCLUDED, crop.width as u16); }
     out.push(0, 0);
-    if signal < 150 { return Err("empty"); }
+    if signal < 150 { return Err(if lit < 150 { "empty" } else { "no_map" }); }
     Ok(out.data)
 }
 
@@ -178,6 +180,7 @@ mod tests {
         assert_eq!((crop.left, crop.columns, crop.rows), (435, 1690, 1310));
         assert_eq!(encode(crop, &[]), Err("buffer"));
         assert_eq!(encode(crop, &vec![0; crop.bytes()]), Err("empty"));
+        assert_eq!(encode(crop, &vec![40; crop.bytes()]), Err("no_map"));
     }
 
     #[test]

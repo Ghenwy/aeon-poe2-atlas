@@ -26,7 +26,13 @@ const OneMap=(()=>{
   }
   function error(code){
     return ({
-      empty:'Abre TAB y pulsa F9',
+      empty:'Imagen negra',
+      no_map:'No veo el mapa TAB',
+      obscured:'Despeja el mapa',
+      dc:'Monitor no accesible',
+      window:'Ventana no disponible',
+      copy:'No llegó la imagen',
+      clip:'Recorte no disponible',
       foreground:'Activa PoE 2 y pulsa F9',
       disabled:'F9 desactivado',
       changed:'Cambió la ventana',

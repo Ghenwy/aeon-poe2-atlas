@@ -30,7 +30,7 @@ fn main() -> io::Result<()> {
             io::stdout().write_all(&packet)?;
             packet.fill(0);
         }
-        Err("empty") => {}
+        Err("empty" | "no_map") => {}
         Err(reason) => panic!("rejected: {reason}"),
     }
     Ok(())

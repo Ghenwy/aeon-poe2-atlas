@@ -384,7 +384,9 @@ const TabRoute=(()=>{
     if(obs.state!=='located'&&!partial)return {state:obs.state,routes:[]};
     const source=partial?'alignment':obs.zone&&!frame.mask?'title':'context';
     if(!obs.zone){
-      if(!['mausoleum','tomb'].includes(zone))return {state:'mismatch',routes:[]};
+      if(obs.entry.id==='tangle'?zone!=='cemetery':!['mausoleum','tomb'].includes(zone)){
+        return {state:'mismatch',routes:[]};
+      }
       obs={...obs,zone};
     }
     const level=wallLevel(frame);

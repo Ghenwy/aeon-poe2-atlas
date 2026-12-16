@@ -1,0 +1,69 @@
+"""Regression for a named exit partially covered by a checkpoint.
+Pass the four player-supplied crops in order. Never capture the desktop.
+"""
+from pathlib import Path
+import base64
+import struct
+import subprocess as sp
+import sys
+from PIL import Image
+from windows import sync_playwright, ROOT
+
+
+def packet(encoder, path, offset):
+    with Image.open(path) as b:
+        samples = b.convert("RGBA").tobytes("raw", "BGRA")
+        width, height = b.size
+    # Feed only the supplied samples into a synthetic 1440p layout. Unknown
+    # regions have zero signal. No interpolation, screenshot or disk output.
+    x, y = offset
+    assert x >= 0 and y >= 0 and x + width <= 2560 and y + height <= 1440
+    stride = 2560 * 4
+    buf = bytearray(stride * 1440)
+    for i in range(height):
+        first = (y + i) * stride + 4 * x
+        buf[first:first + width * 4] = samples[i * width * 4:(i + 1) * width * 4]
+    data = sp.run([encoder], input=struct.pack("<HH", 2560, 1440) + buf,
+                  capture_output=True, check=True).stdout
+    return base64.b64encode(data).decode("ascii")
+
+
+def check(page, encoder, files):
+    offsets = [(18, 38), (44, 107), (13, 38), (7, 303)]
+    # Two crops show the same position. One grid cannot corroborate the
+    # turn in that position, so keep only the visible marker.
+    expected = [("route", "→"), ("marker", None), ("marker", None), ("route", "↘")]
+    for src, offset, decision in zip(files, offsets, expected, strict=True):
+        result = page.evaluate("""raw=>OneMap.use(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer,
+            frame=>{
+              const obs=TabMap.masked(frame,'cemetery');
+              const run=()=>TabRoute.analyze(frame,'cemetery',['tomb','mausoleum']);
+              const t=run();
+              const other=TabRoute.analyze(frame,'cemetery',['mausoleum']);
+              const door=obs.doors.find(d=>d.id==='tomb');
+              const row=[obs.state,obs.doors.map(d=>d.id),t.state,t.routes[0]?.arrow,
+                     other.routes.some(r=>r.target==='tomb')];
+              if(!door)return row;
+              // Knock out the intermediate label. A small orange block and a
+              // distant matching string on their own must no longer qualify.
+              for(let j=door.y-13;j<door.y-2;j++){
+                for(let i=door.x-6;i<=door.x+6;i++)frame.mask[j*frame.width+i]&=~128;
+              }
+              return [...row,run().routes.some(r=>r.target==='tomb')];
+            })""", packet(encoder, src, offset))
+        print(result)
+        assert result[0] == "located" and set(result[1]) == {"tangle", "tomb"}
+        assert tuple(result[2:4]) == decision and result[4:] == [False, False]
+    print("OK: 4 covered doors, campaign filter and negative overlay controls")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 6:
+        raise SystemExit("Pass encoder, then four private design crops")
+    encoder, *images = [Path(arg).resolve(strict=True) for arg in sys.argv[1:]]
+    with sync_playwright() as runtime:
+        browser = runtime.chromium.launch()
+        page = browser.new_page()
+        page.goto((ROOT / "dist/index.html").as_uri())
+        check(page, encoder, images)
+        browser.close()

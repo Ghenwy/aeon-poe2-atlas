@@ -2,6 +2,8 @@
 
 ## Sin publicar · EN DESARROLLO
 
+- [Ensayo F9 v2](docs/vision-puntual.md#incidencia-en-el-cementerio). Recorte del área visible del juego en el monitor, contador y motivos de rechazo. Se reconoce la puerta de la Tumba bajo un rótulo de punto de control, aunque la ruta puede seguir siendo incierta.
+
 - Una vista parcial puede recuperar la referencia de entrada de la misma visita por coincidencia de muros. Los accesos y el suelo siempre se leen de la vista actual.
 
 - [Brújula F9](docs/vision-puntual.md) en una compilación aparte para Windows. Consentimiento por apertura del visor, una sola lectura del mapa por pulsación, recorte con exclusión parcial del chat, máscara de rasgos local, descarte y desconexión al volver. Sin portapapeles ni capturas en los paquetes habituales.

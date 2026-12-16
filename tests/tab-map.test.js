@@ -198,3 +198,29 @@ test('Calibrate a uniform brightness shift only with two consistent UI colors',(
     assert.deepEqual(TabRoute.analyze(malformed,'cemetery',['tomb']).routes,[]);
   }
 });
+
+test('Masked door must have a solid base, an intermediate label and exact caption',()=>{
+  function overlay({label=true,cover=true,solid=true}={}){
+    const frame=drawing(),{data,width}=frame;
+    const paint=(x,y,color)=>data.set([...color,255],4*(y*width+x));
+    const ink=[220,220,220];
+    // Erase the original target and place a partial block underneath a
+    // separate high-contrast caption. A lone short block is inconclusive.
+    for(let y=220;y<265;y++)data.fill(0,4*(y*width+421),4*(y*width+579));
+    if(label)[71,49,54,50,47,67].forEach((n,j)=>{
+      for(let x=0;x<n;x++)paint(463+x,221+j,ink);
+    });
+    if(cover)for(let y=234;y<240;y++)for(let x=449;x<506;x++)paint(x,y,ink);
+    if(solid)for(let y=242;y<249;y++)for(let x=495;x<505;x++)paint(x,y,[210,95,40]);
+    return frame;
+  }
+  const route=opts=>TabRoute.analyze(overlay(opts),'cemetery',['tomb']);
+  assert.deepEqual(route({}).routes,[{state:'route',target:'tomb',arrow:'→'}]);
+  for(const sample of [{label:false},{cover:false},{solid:false}]){
+    assert.deepEqual(route(sample).routes,[]);
+  }
+  const cropped=overlay();
+  cropped.data.fill(0,0,4*cropped.width*100);
+  assert.equal(TabRoute.analyze(cropped,'cemetery',['tomb']).source,'context');
+  assert.equal(TabRoute.analyze(cropped,'tomb',['cemetery']).state,'mismatch');
+});

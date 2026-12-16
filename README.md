@@ -33,7 +33,7 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 
 ## Atlas I–VI en la compilación local
 
-**Brújula F9 · Solo edición experimental local de Windows.** Pulsa **Brújula F9 → Activar F9 y minimizar** y en PoE 2 abre TAB y pulsa F9. Una lectura puntual de la región central por pulsación. Recupera el panel desde la barra de tareas para detenerla. [Cobertura, consentimiento y límites](docs/vision-puntual.md).
+**Brújula F9 · Solo edición experimental local de Windows.** Pulsa **Brújula F9 → Activar F9 y minimizar** y en PoE 2 abre TAB y pulsa F9. El visor muestra F9 ×1 al recibir la primera pulsación. Lee una vez la región central visible del juego en el monitor y descarta la imagen. Deja libre el mapa. Recupera el panel desde la barra de tareas para detenerla. [Cobertura, consentimiento y límites](docs/vision-puntual.md).
 
 **Solo brújula · Windows local.** Con el rumbo a la vista pulsa **Solo brújula**. La guía se minimiza y el visor deja pasar los clics. Recupera el panel desde la barra de tareas o con **F8 global** si lo activaste. El visor retira la flecha a los 30 s o al cambiar de zona. [Cómo probarlo](docs/escritorio.md#solo-brújula-en-windows).
 

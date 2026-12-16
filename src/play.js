@@ -7,7 +7,7 @@ function setupPlayHud(){
   const channel=Array.from(crypto.getRandomValues(new Uint8Array(16)),
     n=>n.toString(16).padStart(2,'0')).join('');
   const wire=new BroadcastChannel('aeon-'+channel);
-  let active=false,scanning=false,previous='';
+  let active=false,scanning=false,previous='',presses=0;
   const consent=$('oneConsent');
   function snapshot(){
     const zone=$('title').textContent;
@@ -15,6 +15,7 @@ function setupPlayHud(){
     const base={type:'bearing',zone,arrow:null,tone:'idle',state:'Sin rumbo',at:0};
     if(scanning){
       base.f9=true;
+      base.presses=presses;
       if(tab.hidden)return {...base,title:'Zona sin cobertura'};
       if(tab.dataset.state==='idle')return {...base,state:'Visor activo',title:'Abre TAB y pulsa F9'};
     }
@@ -32,7 +33,7 @@ function setupPlayHud(){
       if(kind==='here')return {...base,at,title,tone:'route',state:'Aquí'};
       if(kind==='marker')return {...base,at,title,state:'Paso incierto'};
       if(kind==='reading')return {...base,title:'Analizando TAB'};
-      if(scanning&&kind==='refused')return {...base,title:tab.dataset.notice};
+      if(scanning&&kind==='refused')return {...base,state:'Sin lectura',title:tab.dataset.notice};
       if(scanning&&kind==='located')return {...base,state:'Te he situado',title:
         $('zone').value==='mausoleum'?'Busca el cruce circular':'Falta un paso claro'};
       if(scanning&&kind==='unclear')return {...base,title:'Falta cruz o entrada'};
@@ -89,6 +90,7 @@ function setupPlayHud(){
       if(opening){
         active=true;
         scanning=one;
+        presses=0;
         if(one)tabCompass.clear();
         previous='';
         listen();
@@ -124,7 +126,9 @@ function setupPlayHud(){
     };
     window.addEventListener('aeon-tab-once',({detail})=>{
       if(!active||!scanning||!Number.isInteger(detail))return;
+      presses++;
       tabCompass.once(detail);
+      send();
     });
     window.addEventListener('aeon-f9-release-error',()=>{
       message('Lectura detenida. Cierra AEON para liberar F9.');

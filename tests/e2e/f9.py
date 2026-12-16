@@ -31,7 +31,7 @@ window.__TAURI__={core:{invoke:async (command,options={})=>{
     if(command==='read_once'){
         test.reads++;
         if(test.failure)throw test.failure;
-        if(!test.data)throw 'empty';
+        if(!test.data)throw 'no_map';
         test.buffer=Uint8Array.from(atob(test.data),c=>c.charCodeAt(0));
         if(test.delayed)await new Promise(r=>{test.finish=r;});
         return test.buffer.buffer;
@@ -129,6 +129,7 @@ def replay(context, encoder, files):
         expect(page.locator("#tabCompass")).to_have_attribute("data-state", state)
         expect(hud.locator("#dial")).to_have_attribute("aria-label", arrow or "Sin rumbo")
         assert page.evaluate("test.reads") == count + 1
+        expect(hud.locator("#elapsed")).to_contain_text(f"F9 ×{count + 1}")
         assert page.evaluate("JSON.stringify(localStorage)") == before
         if fixtures[index]:
             assert page.evaluate("test.buffer.every(i=>i===0)")
@@ -142,7 +143,14 @@ def replay(context, encoder, files):
     expect(hud.locator("#target")).to_contain_text("Tumba")
     for index in (7, 8):
         submit(index, "refused", None)
-        expect(hud.locator("#target")).to_have_text("Abre TAB y pulsa F9")
+        expect(hud.locator("#target")).to_have_text("No veo el mapa TAB")
+        expect(hud.locator("#state")).to_have_text("Sin lectura")
+    for code, text in [("empty", "Imagen negra"), ("obscured", "Despeja el mapa"),
+                       ("copy", "No llegó la imagen")]:
+        page.evaluate("code=>{test.failure=code;}", code)
+        submit(7, "refused", None)
+        expect(hud.locator("#target")).to_have_text(text)
+    page.evaluate("test.failure=''")
     page.select_option("#zone", "tomb")
     submit(4, "located", None)
     page.select_option("#zone", "mausoleum")

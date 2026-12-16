@@ -209,3 +209,11 @@ Ejecutable optimizado separado de los anteriores, SHA-256 `46B96D114A36B62270994
 ## 16-12-2026 · Alineación entre observaciones manuales
 
 [Referencia por contornos](docs/brujula.md#referencia-por-contornos) sin encadenar posiciones estimadas. PASA Node 72, incluida la regresión que exigía rechazar referencias arbitrarias fuera de la imagen. Adaptador de Rust y Chromium en 7 vistas con TAB y 2 sin TAB. Cuatro alineaciones útiles, 17 rechazos y siete controles al ocultar la entrada. LISTO_PARA_REVISION en banco. No hubo captura de juego por el agente. Pendiente solucionar el fallo en partida del primer ejecutable F9, anterior a esta mejora. Sin publicación.
+
+## 16-12-2026 · Primer fallo de campo F9 y segunda edición
+
+[Incidencia](docs/vision-puntual.md#incidencia-en-el-cementerio). FALLA el corte 0358a21 en partida. El jugador confirma la ausencia de respuesta útil. Visor y zona correctos. La combinación de textos evidencia F9 recibida y señal insuficiente. La causa de la falta de señal queda abierta. F8 global también pendiente. El marcador de la Tumba estaba parcialmente cubierto por un rótulo.
+
+Segundo ejecutable local optimizado para Windows, SHA-256 `6D7025B47AF0E15F73CB85C3601E5DD75A3D8CC319CD8431EB8D1AFB43C79425`. Una sola transferencia de la región visible con consentimiento actualizado, controles de monitor, foco y obstáculos, motivos de rechazo y contador. Se mantiene la edición anterior sin modificar. El agente no obtuvo imágenes de la partida. Se consultó geometría de ventanas para diagnosticar el problema. Ocho puntos de prueba sobre el cliente a 2560 × 1440.
+
+PASA Node 73, Rust 10, Chromium, 8 regresiones de campaña, WebView2 oculto, visor y consulta de destino, controles de acceso, Atlas y cambios de escena. Cuatro nuevos recortes de diseño, con dos rumbos hacia la Tumba en simulación a resolución de juego y dos abstenciones con puerta visible. LISTO_PARA_REVISION del banco local. INCONCLUSO v2 en partida y precisión real. Siguiente paso, confirmar el resultado con una pulsación física del jugador, aislar el comportamiento del menú F8 y distinguir destino visible de primer tramo. Sin publicación ni gasto.

@@ -110,3 +110,13 @@ Para recuperar el paquete habitual, preparar con `node tools/prepare.mjs --nativ
 ### Referencia parcial
 
 Ejecutar `node --test tests/align.test.js tests/compass.test.js` y la reproducción F9 anterior. Esta última reemplaza por exclusiones un cuadrado de radio 115 píxeles alrededor de cada entrada de diseño, sin modificar los originales. Requiere siete abstenciones sin referencia, cuatro correspondencias con vistas previas útiles y 17 rechazos. Se fuerza el identificador de zona incluso para contornos ajenos. El contorno de referencia debe seguir siendo el medido originalmente.
+
+### Tumba parcialmente cubierta en el Cementerio
+
+Partir de la compilación local con `--f9` y volver a compilar el adaptador de pruebas. Usar los cuatro recortes del incidente en orden. Los nombres se dan como ejemplo.
+
+```powershell
+python tests/e2e/covered_door.py local/compass-audit/tab-mask.exe entrada.png visor1.png visor2.png panel.png
+```
+
+La prueba no necesita abrir el juego. Coloca las muestras aportadas en el formato de prueba de 2560 × 1440 sin interpolar píxeles. Las zonas restantes carecen de señal. Se exigen dos rutas y dos marcas sin giro, ausencia de promoción con destino distinto y rechazo al retirar el rótulo solapado. Los cuatro recortes no son instancias independientes. El caso sintético de `tests/tab-map.test.js` es portable sin ficheros privados.

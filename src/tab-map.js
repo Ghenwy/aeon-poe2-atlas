@@ -107,17 +107,48 @@ const TabMap=(()=>{
         // A door is a solid orange component, distinct from a point or a portal.
         const cx=x-3;
         if(doors.some(d=>Math.abs(d.x-cx)<12&&Math.abs(d.y-y)<15))continue;
-        let area=0,sx=0,sy=0;
-        for(let dy=-9;dy<=13;dy++)for(let dx=-9;dx<=9;dx++){
-          if(!orange(4*(i-3+dy*w+dx)))continue;
-          area++;sx+=dx;sy+=dy;
+        let area=0,sx=0,sy=0,solid=0,block=0;
+        for(let dy=-9;dy<=13;dy++){
+          let line=0,run=0;
+          for(let dx=-9;dx<=9;dx++){
+            if(!orange(4*(i-3+dy*w+dx))){run=0;continue;}
+            line=Math.max(line,++run);
+            area++;sx+=dx;sy+=dy;
+          }
+          solid=line>=8?solid+1:0;
+          block=Math.max(block,solid);
         }
-        if(area>=112&&area<=178)doors.push({x:cx+Math.round(sx/area),y:y+Math.round(sy/area)});
+        const covered=area>=64&&area<112&&block>=5;
+        if(covered||area>=112&&area<=178){
+          const pt={x:cx+Math.round(sx/area),y:y+Math.round(sy/area)};
+          doors.push(covered?{...pt,covered}:pt);
+        }
       }
     }
     const anchors=waypoints.filter(pt=>difference(profile(pt.x,pt.y,39),labels.waypoint)<=3);
     const found=[];
     for(const door of doors){
+      if(door.covered){
+        // A checkpoint caption can overlap the orange icon, forcing the
+        // destination caption one line higher. Demand both the lower block
+        // and a second line of text crossing the icon. Never infer an entry.
+        const {x,y}=door;
+        let overlay=0;
+        for(let v=y-13;v<=y-3;v++){
+          let across=0;
+          for(let u=x-5;u<=x+5;u++)across+=ink[v*w+u];
+          if(across>=3)overlay++;
+        }
+        if(overlay<4)continue;
+        const names=['tomb','mausoleum'].filter(id=>{
+          for(let d=20;d<=29;d++){
+            if(difference(profile(x,y-d,59),labels[id])<=2)return true;
+          }
+          return false;
+        });
+        if(names.length===1)found.push({x,y,id:names[0]});
+        continue;
+      }
       const scores=['tangle','tomb','mausoleum','cemetery'].map(id=>{
         let score=Infinity;
         for(let d=11;d<=16;d++){
@@ -218,12 +249,13 @@ const TabMap=(()=>{
     const player=locate(data,w,h,mask);
     if(!player)return zone?{state:'unclear',zone}:{state:'unsupported'};
     const {anchors,doors}=markers(data,w,h,mask);
-    const entryId=zone==='cemetery'?'tangle':'cemetery';
+    const exterior=zone==='cemetery'||!zone&&doors.some(d=>d.id==='tangle');
+    const entryId=exterior?'tangle':'cemetery';
     const entry=doors.find(d=>d.id===entryId);
     // The cemetery label can corroborate an interior but cannot name it.
     if(!zone&&!entry)return {state:'unsupported'};
     if(new Set(doors.map(d=>d.id)).size!==doors.length||
-      doors.some(d=>!(zone==='cemetery'?['tangle','tomb','mausoleum']:['cemetery','portal']).includes(d.id))){
+      doors.some(d=>!(exterior?['tangle','tomb','mausoleum']:['cemetery','portal']).includes(d.id))){
       return {state:'conflict',zone};
     }
     if(anchors.length>1||entry&&anchors.length&&Math.hypot(entry.x-anchors[0].x,entry.y-anchors[0].y)>115){
