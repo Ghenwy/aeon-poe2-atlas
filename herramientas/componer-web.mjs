@@ -8,6 +8,9 @@ import {fileURLToPath} from 'node:url';
 
 const PORTADA_PROVISIONAL = fileURLToPath(new URL('portada-provisional.html', import.meta.url));
 
+// Están en el repositorio, pero no en la web. La del Duelista de sangrado no es una build de invocaciones.
+const FUERA_DE_LA_WEB = ['herramientas', 'PoE 2 - Duelista de sangrado - Mapa de pasivas.html'];
+
 export function enlacesRotos(web) {
   const rotos = [];
   for (const f of readdirSync(web, {recursive: true, withFileTypes: true})) {
@@ -36,7 +39,7 @@ export function componer(raiz, {conPortal}) {
   if (!conPortal) cpSync(PORTADA_PROVISIONAL, join(web, 'index.html'));
 
   for (const nombre of readdirSync(guias))
-    if (nombre !== 'herramientas' && !nombre.endsWith('.md')) cpSync(join(guias, nombre), join(web, 'guias', nombre), {recursive: true});
+    if (!FUERA_DE_LA_WEB.includes(nombre) && !nombre.endsWith('.md')) cpSync(join(guias, nombre), join(web, 'guias', nombre), {recursive: true});
 
   const paquete = spawnSync(process.execPath, [join(pathfinder, 'tools/prepare.mjs')], {stdio: 'inherit'});
   if (paquete.status) throw new Error('PathFinder no se ha podido empaquetar.');

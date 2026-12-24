@@ -37,3 +37,19 @@ Decisiones y sesiones del proyecto completo, en orden cronológico. Los bloqueos
 - Sin `.gitattributes`, un clon en Windows cambiaba los filtros y su huella SHA-256 dejaba de coincidir. Corregido y repetido.
 
 **Sin comprobar.** Los flujos de GitHub Actions con la nueva estructura. Se verán en la propuesta de cambios.
+
+## 24-12-2026 · El proyecto se publica
+
+**Decisión.** Ghenwy aprueba el nombre y la publicación, con la condición de que no salga nada privado. El repositorio `aeon-poe2-pathfinder` pasa a ser `aeon-poe2-atlas`. La dirección antigua del repositorio redirige. La de la web deja de abrir.
+
+**Comprobado antes de subir.**
+
+- Cero hallazgos del control en todos los archivos y en cada commit. Segunda búsqueda con otras reglas y lectura a ojo de la lista completa y de los textos nuevos.
+- El control aprende a reconocer la cookie de sesión del juego.
+- 195 pruebas de Node, 827 casos del filtro, seis recorridos de navegador de PathFinder, 426 enlaces de la documentación y todas las páginas de la web.
+
+**Se queda fuera.** Las láminas de Exile-UI, las capturas, los ejecutables y los datos descargados. La guía del Duelista de sangrado está en el repositorio, pero no en la web.
+
+**Lo que ya era público.** Dos documentos citaban el modelo del equipo de pruebas. Se han corregido, aunque siguen en el historial desde el 16-12-2026. No permite identificar a nadie y no compensa rehacer el historial.
+
+**Siguiente paso.** Encender el portal cuando tenga los datos definitivos, pasar los filtros a NeverSink 1.0.3 y probar en partida la brújula nueva.

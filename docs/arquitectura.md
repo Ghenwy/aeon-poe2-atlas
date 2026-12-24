@@ -26,7 +26,7 @@ flowchart LR
 | Dirección | Sale de |
 |---|---|
 | `/` | `portal/`. Mientras sea un mockup, `herramientas/portada-provisional.html`, con dos entradas: Guías y PathFinder |
-| `/guias/` | `guias/` entera, menos sus herramientas |
+| `/guias/` | `guias/`, menos sus herramientas y la guía del Duelista de sangrado, que no es de invocaciones |
 | `/pathfinder/` | La demo y el laboratorio que empaqueta `pathfinder/tools/prepare.mjs` |
 
 El montaje se detiene si un enlace interno no existe o si una página usa la dirección completa de la propia web. Así la web funciona igual aunque el repositorio cambie de nombre.

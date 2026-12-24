@@ -22,6 +22,7 @@ function proyecto(t, cambios = {}) {
     'guias/clases/bruja.html': enlace('../index.html'),
     'guias/builds/liche.build': '{}',
     'guias/LEEME.md': 'interno',
+    'guias/PoE 2 - Duelista de sangrado - Mapa de pasivas.html': 'fuera de la web',
     'guias/herramientas/arbol.cjs': 'interno',
     'pathfinder/tools/prepare.mjs': "import {mkdirSync,writeFileSync} from 'node:fs';process.chdir(new URL('../',import.meta.url).pathname.replace(/^\\/(?=[A-Z]:)/,''));mkdirSync('site/assets',{recursive:true});writeFileSync('site/index.html','demo');writeFileSync('site/assets/atlas.jpg','x');",
     ...cambios,
@@ -41,7 +42,7 @@ test('con el portal, la raíz es su portada y cada pieza tiene su carpeta', t =>
 
 test('no publica documentos ni herramientas internas', t => {
   const web = componer(proyecto(t), {conPortal: true});
-  for (const ruta of ['LEEME.md', 'herramientas', 'guias/LEEME.md', 'guias/herramientas']) assert.equal(existsSync(join(web, ruta)), false, ruta);
+  for (const ruta of ['LEEME.md', 'herramientas', 'guias/LEEME.md', 'guias/herramientas', 'guias/PoE 2 - Duelista de sangrado - Mapa de pasivas.html']) assert.equal(existsSync(join(web, ruta)), false, ruta);
 });
 
 test('sin el portal, la raíz avisa del desarrollo y ofrece las dos entradas', t => {
