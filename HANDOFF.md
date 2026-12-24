@@ -1,5 +1,9 @@
 # AEON POE2 PathFinder · Relevo de desarrollo
 
+**24-12-2026 · 0.1.0-alpha.4 en desarrollo.** F9 usa un motor nuevo, [tab-explore.js](src/tab-explore.js). En los mismos 1.092 cruces simulados la flecha acerca al destino en 76 de cada 100, frente a 23 en la v6.5. [Qué cambió y cómo se midió](docs/motor-v64.md#motor-nuevo-en-alpha4). El motor anterior solo queda para **Analizar PNG**. Falta compilar el ejecutable y probar en partida.
+
+**Mapas de referencia.** [tab-sheet.js](src/tab-sheet.js) reconoce el mapa entre las láminas de Exile-UI y [sheets-panel.js](src/sheets-panel.js) las enseña. Las láminas no están en Git. Para una compilación local, `python tools/sheets.py` y después `node tools/prepare.mjs --native --tab-lab --f9 --sheets`. Pendiente de decidir si se redistribuyen y si F9 puede leer las misiones con el OCR de Windows.
+
 **24-12-2026 · Ensayo v6.5 de Windows.** `local/play/f9-v6.5/aeon-pathfinder.exe` · SHA-256 `9DC59BCFFCC9AD8B2DB3472AC0B4BCB1EC9DA97E007103948969DE3190CD6E80`. Mismo motor de brújula que la v6.4. Cambia la guía. Abrir el mapa del mundo ya no borra la zona, los altares ni la sesión de F9. Los pasos que Client.txt demuestra se marcan solos y los anteriores se ofrecen al conectar. [Qué se puede demostrar](docs/escritorio.md#progreso-desde-clienttxt). Pendiente de partida.
 
 **Por qué falla la brújula.** El motor no sabe dónde está el destino. Va a la abertura sin explorar más cercana y las pruebas contaban flechas, no aciertos. [Medición del 24-12-2026](docs/motor-v64.md#contraste-del-24-12-2026). El siguiente bloque es usar las 331 láminas enteras para saber hacia dónde ir. [Plan propuesto](.claude/plans/brujula-con-destino.md), pendiente de aprobación y de dos decisiones del jugador, incluir los contornos de Exile-UI (MIT) en el repositorio y permitir el OCR de Windows al pulsar F9. Banco de medida en `local/banco-brujula/LEEME.md`.

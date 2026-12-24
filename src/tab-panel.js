@@ -52,6 +52,7 @@ function createTabCompass(manual){
     const mark=sector(first);
     if(mark)panel.dataset.mark=mark;
     const label=route=>{
+      if(route.target==='sheet')return route.name+' · mapa reconocido';
       if(route.target==='edge'){
         const name=route.towards&&Mission.plans.get(route.towards)?.name;
         return name?'Hacia '+name:'Sigue el borde azul';
@@ -69,6 +70,7 @@ function createTabCompass(manual){
     };
     if(source==='alignment')$('tabSource').textContent=(fromKey?'F9':'TAB')+' · Referencia por contornos';
     else if(source==='survey')$('tabSource').textContent='F9 · Referencias visibles';
+    else if(source==='sheet')$('tabSource').textContent='F9 · Mapa de referencia de la zona';
     else if(source==='centre')$('tabSource').textContent='F9 · Cruz tapada, cuento con el centro del mapa';
     else if(fromKey)$('tabSource').textContent='F9 · Zona de la guía';
     else if(source==='context')$('tabSource').textContent='Zona de la guía · TAB';
@@ -202,10 +204,18 @@ function createTabCompass(manual){
           plan={state:'noWaypoint',routes:[]};
           leg=null;
         }
+        // A mark in view beats a reference map. Otherwise a map of the zone
+        // that fits what is on screen knows the way beyond the blue line.
+        const walls=!returning&&leg?.state!=='route'&&sheets?.covers()&&TabSheet.walls(frame);
+        const known=walls&&sheets.follow(walls,plan.player);
+        if(known){plan=known;leg=known.routes[0];}
         show(plan,true);
         if(leg?.arrow){
           count(leg.state==='route'?'route':'probe',null,leg.bends?.length||0);
         }else count(leg?.state||plan.state);
+        if(walls&&!known)sheets.search(walls,plan.player).then(found=>{
+          if(found&&id===ticket)show(found,true);
+        }).catch(()=>{/* The arrow already on screen stays. */});
       });
     }catch(error){
       if(id!==ticket)return count('cancelled');

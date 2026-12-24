@@ -64,7 +64,7 @@ Modelo local previsto en SQLite. Personaje y liga tienen progreso por objetivo y
 
 ## Rendimiento y validación
 
-Referencia Ryzen 7 5800X, 32 GB, RTX 5070 12 GB. Metas por medir en Windows 11. RAM ≤200 MB en reposo y ≤350 MB analizando, CPU media en reposo <1 %, análisis P95 ≤500 ms, zona ≤1 s, F8 ≤150 ms, inicio ≤3 s, pérdida media de FPS <1 %. Medir también mínimos del 1 %, tiempos de fotograma, VRAM y coste del compositor. Comparar juego solo, reposo, panel compacto, F8, análisis manual y convivencia con otros overlays.
+Referencia, un PC de juego de gama media con 32 GB. Metas por medir en Windows 11. RAM ≤200 MB en reposo y ≤350 MB analizando, CPU media en reposo <1 %, análisis P95 ≤500 ms, zona ≤1 s, F8 ≤150 ms, inicio ≤3 s, pérdida media de FPS <1 %. Medir también mínimos del 1 %, tiempos de fotograma, VRAM y coste del compositor. Comparar juego solo, reposo, panel compacto, F8, análisis manual y convivencia con otros overlays.
 
 Windows 11, Steam y standalone, modo ventana y sin bordes, ES/EN, 1080p, 1440p y DPI variable primero. Después 4K, ultrawide y varios monitores. Pantalla exclusiva en investigación. macOS requiere ensayos separados de interfaz, permisos, logs, foco y distribución. No asumir disponibilidad del cliente nativo.
 

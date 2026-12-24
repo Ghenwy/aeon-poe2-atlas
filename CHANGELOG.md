@@ -1,6 +1,14 @@
 # CHANGELOG · AEON POE2 PathFinder
 
-## Cambios desde alpha.3 · EN DESARROLLO
+## 0.1.0-alpha.4 · EN DESARROLLO
+
+### 24-12-2026 · Brújula que responde siempre · ensayo local
+
+- F9 da una flecha en cuanto ve la posición del personaje. Ya no necesita un rótulo a la vista, una zona conocida ni que coincidan cuatro cálculos. Va al borde azul que más mapa abre por menos camino.
+- Con el destino a la vista sigue el pasillo hasta él. Si se ve pero falta descubrir el paso, elige el borde que más acerca.
+- Se acabó el vaivén entre dos salidas parecidas al volver a pulsar.
+- **Mapas de esta zona** enseña las pistas y mapas de referencia, solo en una compilación local que los incluya. Si lo que hay en pantalla coincide con uno, F9 lo abre, sitúa al personaje y traza el camino hasta el siguiente objetivo.
+- La numeración pasa a ser una sola, la de la aplicación. Las copias v6 a v6.5 fueron ensayos anteriores.
 
 ### 24-12-2026 · v6.5 de Windows · ensayo local
 

@@ -78,7 +78,7 @@ Resuelta la cola de macOS para el paquete de ensayo. En la revisión 09fdf1f, [3
 
 **Objetivo y procedencia.** Recuperar el proyecto, establecer la base y comprobar la aplicación de escritorio en el equipo objetivo. Las 60 huellas del relevo coinciden. Tras resolver el bloqueo DNS del entorno aislado se clonó main y se actualizó la referencia remota. HEAD y origen e856305040706e8ea6a98e26ee260b0a0fd213e1, árbol 42971b0bd788b92730948d4af278446ebf351aa0. Comparación de los 56 objetos con la referencia sin diferencias. Lectura de los cuatro anexos, contrato y documentación. Del chat compartido solo se acreditan inicio, índice y tramo final. Se recoge su propuesta de [relevo](HANDOFF.md). New Wave 2.1.0 no localizado en comandos, instalaciones y ubicaciones habituales. Trabajo individual con el método local.
 
-**Base.** Windows 11 Home x64, Ryzen 7 5800X, 32 GB, RTX 5070. Node 24.15, Python 3.13.13, Playwright 1.55.0, Chromium 140, Rust estable 1.100.1 MSVC x64, Build Tools 2022, SDK 10.0.26100.0 y WebView2 159.0.4402.55. Herramientas ausentes preparadas localmente sin cambiar PATH global. PASA Node 32/32, preparación web y nativa, dos recorridos Chromium, Rust 2/2, compilación bloqueada por Cargo.lock en modo offline y smoke del EXE debug con reducción a 400 × 580 y restauración. Sin medición de latencias.
+**Base.** Windows 11 x64. Node 24.15, Python 3.13.13, Playwright 1.55.0, Chromium 140, Rust estable 1.100.1 MSVC x64, Build Tools 2022, SDK 10.0.26100.0 y WebView2 159.0.4402.55. Herramientas ausentes preparadas localmente sin cambiar PATH global. PASA Node 32/32, preparación web y nativa, dos recorridos Chromium, Rust 2/2, compilación bloqueada por Cargo.lock en modo offline y smoke del EXE debug con reducción a 400 × 580 y restauración. Sin medición de latencias.
 
 **Fallos reproducidos en e856305 y cambios en guide.js.** Misma batería de ocho casos en copia de referencia y candidato, cuatro fallos frente a cero. El primer intento del test de dos ventanas necesitó un contexto compartido explícito en Playwright. Ese error de preparación no se contó como defecto.
 
@@ -292,3 +292,12 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Brújula.** Sin cambios. [Medida de aciertos y causa](docs/motor-v64.md#contraste-del-24-12-2026). Desconoce el destino, sigue la abertura más cercana y las láminas quedaron reducidas a porcentajes. Se descarta seguir ajustando umbrales sobre ese criterio.
 - **Evidencia.** 114 pruebas Node, 17 de Rust con F9, 7 estándar, simulador de registro, guía, Atlas, panel, 718 peticiones sintéticas y cinco recorridos en WebView2 aislado. 229 de 229 cambios de zona correctos y 6 de 6 avisos asociados a su recompensa en un registro real.
 - **LISTO_PARA_REVISION local.** `local/play/f9-v6.5/aeon-pathfinder.exe` · SHA-256 `9DC59BCFFCC9AD8B2DB3472AC0B4BCB1EC9DA97E007103948969DE3190CD6E80`. V6.4 intacta. Sin publicación. **INCONCLUSO en partida.** Siguiente paso, decidir el bloque que da un destino a la brújula.
+
+## 24-12-2026 · alpha.4 · Motor de exploración nuevo y mapas de referencia
+
+- **Causa añadida.** El detector de salidas descartaba líneas azules de más de 155 px y pedía un transportador o punto de control rotulado. En zonas abiertas eso deja a F9 mudo.
+- **Cambio.** Una rejilla, un coste y una elección por pulsación. El motor anterior queda solo para Analizar PNG. [Medida y criterio](docs/motor-v64.md#motor-nuevo-en-alpha4).
+- **Descartado con datos.** Rumbo medio por zona, promedio de ejemplos y ponderación por tamaño de salida. No mejoran a alejarse de lo recorrido.
+- **Corrección.** El encaje de la Mina Mawdun con una lámina era casual.
+- **Mapas de referencia.** Panel, reconocimiento y camino completo, sin láminas en Git. Sin partida que confirme que las 22 zonas de diseño fijo repiten el dibujo.
+- **Evidencia.** 129 pruebas Node y recorridos de interfaz en Chromium. **INCONCLUSO en partida.** Sin ejecutable nuevo. Siguiente paso, compilar y probar.

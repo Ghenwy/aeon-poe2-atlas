@@ -196,6 +196,7 @@ function showStatus(g){
 const gameCompass=createGameCompass();
 const tabCompass=typeof createTabCompass==='function'?createTabCompass(gameCompass):null;
 const companion=createCompanion();
+const sheets=typeof createSheets==='function'?createSheets():null;
 function render(){
   const s=current(),zone=atlas[s.zone];
   $('profile').replaceChildren(...profiles.map((p,i)=>new Option(p.name,String(i))));
@@ -273,6 +274,7 @@ function render(){
     $('heading').textContent=detected.goal;
   }
   companion.visit(sceneId,s,rows,newVisit);
+  sheets?.visit(sceneId,newVisit);
   offerProgress();
   $('forward').disabled=unavailable;
   $('forward').hidden=$('allTasks').hidden=!!detected;

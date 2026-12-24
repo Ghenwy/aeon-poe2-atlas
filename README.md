@@ -1,5 +1,5 @@
 > [!WARNING]
-> **EN DESARROLLO · 0.1.0-alpha.3**
+> **EN DESARROLLO · 0.1.0-alpha.4**
 >
 > Puedes probar el demostrador del acto I. Tú eliges la zona y confirmas las recompensas. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Las pistas pueden fallar en tu instancia.
 

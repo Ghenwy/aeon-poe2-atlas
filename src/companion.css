@@ -94,3 +94,12 @@
 }
 @media(min-width:660px){.desktop:not(.compact) #playControls .row{gap:9px}.desktop:not(.compact) #panelInstrument svg{width:100px}}
 @media(max-width:365px){#companion{padding:9px}#panelInstrument svg{width:56px}#panelInstrument strong{font-size:15px}.schemeCaption{font-size:10px}}
+/* Reference maps. Black background on purpose: the drawings are white lines. */
+#sheets{padding:10px 14px}#sheets p{font-size:13px;color:#c3d6cf;margin:8px 0}#sheets .actions button{font-size:12px;padding:5px 8px}
+.sheetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.sheet{position:relative;display:block;width:100%;padding:0;border:1px solid #415151;border-radius:6px;background:#000;overflow:hidden;line-height:0}
+.sheet.white{border-color:#9db5b0}.sheet.orange{border-color:#a8713a}button.sheet:hover{border-color:#ffd27c}
+.sheet img{width:100%;height:auto}.sheet.open{max-width:420px;margin:auto}
+.sheet .pin{position:absolute;padding:0;border:2px solid transparent;border-radius:6px;background:none;cursor:pointer}
+.sheet .pin:hover{border-color:#fff4db}.sheet .pin.chosen{border-color:#8debd9;box-shadow:0 0 0 3px #8debd955}.sheet .pin.done{background:#0b1415b0}
+.sheet .you{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#ffcf77;border:2px solid #0b1415;box-shadow:0 0 0 2px #ffcf77}

@@ -1,5 +1,5 @@
 // Package only explicitly listed static resources. No local files or test logs.
-import {mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+import {cpSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {deflateSync,crc32} from 'node:zlib';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
@@ -11,6 +11,9 @@ const windows=native?['hud.html','src/hud.css','src/hud.js','src/play.js']:[];
 const extra=tabLab?['src/tab-map.js','src/tab-align.js','src/tab-wheel.js','src/tab-frontier.js','src/tab-trail.js',
   'src/tab-pattern-data.js','src/tab-pattern.js','src/tab-route.js','src/tab-explore.js','src/tab-panel.js']:[];
 if(f9)extra.push('src/f9.js');
+// Reference maps prepared by tools/sheets.py. They never leave this computer.
+const sheets=f9&&process.argv.includes('--sheets');
+if(sheets)extra.push('src/tab-sheet.js','src/sheets-panel.js');
 rmSync(out,{recursive:true,force:true});
 for(const name of ['','/src','/assets']) mkdirSync(out+name,{recursive:true});
 for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/field.js','src/field-panel.js','src/guide.js','src/guide.css','src/app.js','src/patterns.js','src/ford.js','src/engine.js','src/fixture.js','assets/atlas.jpg',
@@ -25,10 +28,14 @@ for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src
     data=data.replace('    <div class="playStatus">',readFileSync('src/f9.html','utf8')+'\n    <div class="playStatus">');
   }
   if(tabLab&&name==='index.html'){
-    const scripts=['src/engine.js',...extra].map(src=>'<script src="'+src+'"></script>').join('');
+    const scripts=['src/engine.js',...extra,...sheets?['sheets/sheets.js']:[]].map(src=>'<script src="'+src+'"></script>').join('');
     data=data.replace('<script src="src/guide.js">',scripts+'<script src="src/guide.js">');
   }
   writeFileSync(out+'/'+name,data);
+}
+if(sheets){
+  cpSync('local/sheets/img',out+'/sheets',{recursive:true});
+  cpSync('local/sheets/sheets.js',out+'/sheets/sheets.js');
 }
 if(native){
   // Small custom transparent 64x64 compass for the window resource.

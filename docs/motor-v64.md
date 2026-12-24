@@ -85,6 +85,22 @@ Las comprobaciones anteriores contaban lecturas con flecha. Estas miden si la fl
 
 **Causa.** Sin rótulo a la vista, el motor no tiene destino y sigue la abertura más cercana. De cada lámina se guardaron 16 proporciones de tinta y una distancia. Se perdieron el contorno, los caminos, las puertas y los jefes, que son lo que indica hacia dónde ir. Promediar la dirección de los otros ejemplos de la zona tampoco basta (× 3,44). El rumbo entre entrada y destino se repite dentro de 45° en 47 de 85 casos.
 
-**Láminas y mapas reales.** Al superponer mapas muy explorados con las láminas de su zona, la Mina Mawdun encaja en espejo con el segundo ejemplo y sitúa al jefe a un 8 % del ancho. Cementerio, Tumba, Mausoleo y Cantera no superan a los controles de otras zonas, así que el encaje automático solo puede proponer y el jugador debe confirmar.
+**Láminas y mapas reales.** Ningún mapa guardado del jugador coincide con una lámina de su zona. Cementerio, Tumba, Mausoleo, Cantera y Mina quedan entre 0,32 y 0,48 de muros explicados, igual que con láminas de zonas ajenas. Un mapa repetido daría más de 0,80. La coincidencia de la Mina Mawdun que se anotó aquí era casual.
+
+## Motor nuevo en alpha.4
+
+El [explorador](../src/tab-explore.js) trabaja con una sola rejilla de 3 px. Calcula lo que cuesta andar a cada tramo de la línea azul y elige el que más se aleja del terreno ya recorrido, con el camino contando el triple que la distancia ganada. Un peso menor hacía que dos salidas lejanas se turnaran y la flecha mandara de un lado al contrario. Los huecos cerrados quedan para el final. El centro de lo recorrido hace de entrada, porque en las láminas da el mismo resultado y no necesita rótulo.
+
+| 1.092 cruces en 93 láminas | v6.5 | alpha.4 |
+|---|---:|---:|
+| Acerca al destino | 23 % | 76 % |
+| Se desvía | 4 % | 9 % |
+| Sentido opuesto | 9 % | 8 % |
+| Pared | 0 % | 3 % |
+| Sin flecha | 63 % | 3 % |
+
+En 30 capturas reales hay flecha en 28 y una más está ya en el destino. Antes, 19. Se descartó la línea azul de más de 155 px, que es la normal en zonas abiertas, y se exigía un rótulo a la vista.
+
+**Láminas como mapa.** Usar los otros ejemplos de la zona para adivinar el destino no mejora la exploración. Solo sirven si el mapa es uno de ellos. [tab-sheet.js](../src/tab-sheet.js) busca espejo, escala y posición, y solo habla con el 80 % de los muros explicados y 15 puntos sobre el siguiente. Con recorridos simulados reconoce el mapa en el 55 % de los casos tras 500 px, el 86 % tras 800 y el 96 % tras 1.200. Sin la lámina correcta se equivoca en 3 de 80, 1 de 69 y ninguno. En 22 zonas la fuente declara diseños fijos. Falta comprobarlo en partida.
 
 **Validación de campo pendiente.** En un cruce natural, observar la zona, el objetivo, si el primer giro tiene paso y si el siguiente lleva hacia la rama esperada. Separar pared, retroceso, giro anunciado demasiado tarde y falta de señal. El recuento de flechas mide disponibilidad. Solo el recorrido real contrasta su utilidad.

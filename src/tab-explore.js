@@ -176,11 +176,11 @@ const TabExplore=(()=>{
       ...(first.length<40?{short:true}:{})};
   }
   // A caption or a wall can cover the exact cell under the character.
-  function standing(grid,player){
+  function standing(grid,player,reach=12){
     const at=cellAt(grid,player);
     if(at<0||!grid.cells[at])return at;
     let best=-1,far=Infinity;
-    around(grid,at,Math.ceil(12/grid.step),j=>{
+    around(grid,at,Math.ceil(reach/grid.step),j=>{
       const d=Math.hypot(j%grid.cols-at%grid.cols,Math.floor(j/grid.cols)-Math.floor(at/grid.cols));
       if(!grid.cells[j]&&d<far){far=d;best=j;}
     });
@@ -196,10 +196,10 @@ const TabExplore=(()=>{
     return null;
   }
   // The way to a mark already drawn on the map, if the walked ground has one.
-  function route(grid,cost,mark){
+  function route(grid,cost,mark,reach=12){
     const target=cellAt(grid,mark);
     let end=-1;
-    if(target>=0)around(grid,target,Math.ceil(12/grid.step),j=>{
+    if(target>=0)around(grid,target,Math.ceil(reach/grid.step),j=>{
       if(cost[j]<Infinity&&(end<0||cost[j]<cost[end]))end=j;
     });
     return end<0?null:lead(grid,cost,end);
@@ -219,14 +219,14 @@ const TabExplore=(()=>{
     const marks=[...seen.doors||[],...seen.waypoint?[seen.waypoint]:[]];
     const target=wanted.map(id=>marks.find(m=>m.id===id)).find(Boolean);
     if(target&&Math.hypot(target.x-player.x,target.y-player.y)<=20){
-      return {state:'here',routes:[{target:target.id,state:'here',arrow:null}],source};
+      return {state:'here',routes:[{target:target.id,state:'here',arrow:null}],source,player};
     }
     const way=target&&route(grid,cost,target);
-    if(way)return {state:'route',routes:[{target:target.id,state:'route',...way}],source};
+    if(way)return {state:'route',routes:[{target:target.id,state:'route',...way}],source,player};
     const edge=explore(grid,cost,target);
-    if(edge)return {state:'explore',routes:[{target:'edge',towards:target?.id,state:'explore',...edge}],source};
-    return {state:start<0||!(cost[start]<Infinity)?'noCross':'surveyed',routes:[],source};
+    if(edge)return {state:'explore',routes:[{target:'edge',towards:target?.id,state:'explore',...edge}],source,player};
+    return {state:start<0||!(cost[start]<Infinity)?'noCross':'surveyed',routes:[],source,player};
   }
-  return {field,openings,choose,path,legs,explore,route,read};
+  return {field,standing,openings,choose,path,legs,explore,route,read};
 })();
 if(typeof module!=='undefined')module.exports=TabExplore;

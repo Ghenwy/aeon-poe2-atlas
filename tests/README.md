@@ -1,5 +1,9 @@
 # Repetir la verificación
 
+## alpha.4 · Explorador y mapas de referencia
+
+`node --test tests/explore.test.js tests/sheet.test.js` usa rejillas y mapas inventados. `python tests/e2e/junction.py --synthetic` recorre 119 escenas por la interfaz. `python tests/e2e/sheets.py` necesita las láminas locales de `python tools/sheets.py` y la edición preparada con `--sheets`. Dibuja la lectura a partir de una lámina, sin capturas. Las repeticiones privadas de `f9.py --dist` y de los cruces de Tumba, Mina y Cantera describen el motor anterior y ya no valen para F9.
+
 ## v6.5 · Progreso desde el registro
 
 Con la edición F9 preparada, `python tests/e2e/progress.py` recorre la oferta, la marca en directo, el descarte y el aviso de guardado con un lector simulado en Chromium a dos anchuras. Con la ruta del ejecutable como argumento usa el lector real sobre un registro ficticio en un perfil temporal, abre y cierra el mapa del mundo con dos altares marcados y reinicia la aplicación. `node --test tests/progress.test.js` cubre las reglas por zona.

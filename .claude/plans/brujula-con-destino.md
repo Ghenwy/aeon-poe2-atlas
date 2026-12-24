@@ -1,6 +1,6 @@
 # Brújula con destino
 
-- **Estado:** PROPUESTO el 24-12-2026. No empezar sin aprobación del jugador.
+- **Estado:** 24-12-2026. Hechos los pasos 1, 2, 4, 5, 6 y 7 en local, salvo llevar la simulación a `tools/`. El paso 3 y la publicación de las láminas esperan la decisión del jugador.
 - **Objetivo:** que la flecha lleve al objetivo de la zona y que F9 mantenga la guía al día.
 - **Causa que resuelve:** [contraste del 24-12-2026](../../docs/motor-v64.md#contraste-del-24-12-2026).
 - **Partida:** 23 % de cruces acerca al destino, 9 % en sentido opuesto, 63 % sin flecha, recorrido × 3,30.
@@ -29,7 +29,7 @@ Cada paso cierra con `node --test`, las pruebas de Rust, los recorridos afectado
 6. **Flecha al destino.** Situar al personaje sobre la variante con la entrada o el transportador y seguir el camino hasta el objetivo pendiente. Mantener las comprobaciones de pared.
    - Validación: 70 % o más de cruces acerca al destino y menos de 5 % en sentido opuesto en la simulación.
 7. **Proponer variante.** F9 ordena las láminas por encaje y solo propone si supera a los controles de otras zonas.
-   - Validación: Mina Mawdun acertada y ninguna propuesta en Cementerio, Tumba, Mausoleo ni Cantera.
+   - Validación: ninguna propuesta en las cinco zonas con capturas, que no coinciden con ninguna lámina, y acierto en la simulación cuando la lámina está.
 
 ## Cierre
 
