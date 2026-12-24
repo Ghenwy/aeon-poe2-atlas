@@ -24,7 +24,7 @@ const reserva = k => n => D.S[k].levels[Math.max(1, Math.min(40, n))].spiritRese
 const nada = () => ({ auto: 0, autoCd: 0, golpes: 0, golpesCd: 0, ritmo: 0, ritmoCd: 0, ordenGolpe: 0, ordenDps: 0, vida: 0 });
 const FUEGO70 = { fis: .3, fue: .7 }, MUERTO = { muerto: 1, revive: 1 }, CUERPO = { ataque: 1, cuerpo: 1 };
 /* calidad: lo que suma la gema al 20 %. rabia: con furia, los desgarradores ganan un 1 % de daño y un 3 % de velocidad por punto, hasta 30, y la calidad lo sube un 20 %. La furia les llega con Furia III o con su orden.
-   intocable: el enemigo no puede dañarlo. gratis: unidades sin coste. fue y dex: aumento por punto de Fuerza y de Destreza del jugador. disp: dispersión del daño, 30 % si no se dice.
+   intocable: el enemigo no puede dañarlo. cupo: tiene un límite y no caduca, así que Sobreabundancia da una unidad más sin pagar nada. gratis: unidades sin coste. fue y dex: aumento por punto de Fuerza y de Destreza del jugador. disp: dispersión del daño, 30 % si no se dice.
    Lo que le hacen al enemigo sin órdenes: rompe su armadura, envenena, electrocuta o lo quema. intimida: solo con su orden. disparos: proyectiles que dan de la calidad de la gema.
    bulto: sitio que ocupa en el suelo quien pelea cuerpo a cuerpo. Los insectos y las calaveras no estorban */
 const TROPAS = {
@@ -47,7 +47,7 @@ const TROPAS = {
   plaga: { es: 'Espectro: Enjambre de plaga', en: 'Spectre: Plague Swarm', coste: 24, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, dps: deEsbirro('PlagueSwarm', { espectro: 1 }) },
   hormiga: { es: 'Espectro: Hormiga picadora del acto 3', en: 'Spectre: Nettle Ant', coste: 24, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: .8, dps: deEsbirro('NettleAntSummoned', { espectro: 1 }) },
   picadora: { es: 'Espectro: Hormiga picadora del acto 6', en: 'Spectre: Serrated Vermin', coste: 32, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: .8, dps: deFicha({ golpe: 1.25, cada: .69 }) },
-  enjambre: { es: 'Enjambre voraz', en: 'Ravenous Swarm', coste: 30, unidades: porNivel('RavenousSwarmPlayer', 'ravenous_swarm_maximum_swarm_count'), unico: 1, ...CUERPO, area: 1, intocable: 1, rompe: 1, envenena: 1, dps: deEsbirro('RavenousSwarm') },
+  enjambre: { es: 'Enjambre voraz', en: 'Ravenous Swarm', coste: 30, unidades: porNivel('RavenousSwarmPlayer', 'ravenous_swarm_maximum_swarm_count'), unico: 1, ...CUERPO, area: 1, intocable: 1, cupo: 1, rompe: 1, envenena: 1, dps: deEsbirro('RavenousSwarm') },
   // Los saca el Magus, que también maldice y expone: contamos que mantiene la mitad de los que caben
   espiritus: { es: 'Espíritus encolerizados', en: 'Raging Spirits', coste: 30, unidades: 12, uso: .5, unico: 1, temporal: 1, muerto: 1, ...CUERPO, disp: .2, tipos: FUEGO70, dps: deEsbirro('SummonedRagingSpirit') },
   osamenta: { es: 'Exhumar', en: 'Unearth', coste: 0, unidades: porNivel('UnearthPlayer', 'base_number_of_skeletal_constructs_allowed'), unico: 1, temporal: 1, muerto: 1, ...CUERPO, uso: .5, bulto: .8, manos: 1, dps: deEsbirro('UnearthBoneConstruct') },

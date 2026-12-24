@@ -5,10 +5,47 @@ const mob = (s, t) => ({ t, u: 'https://mobalytics.gg/poe-2/builds/' + s }), cc 
 const JOYAS = { h: 'Joyas', es: 'Zafiros raros', t: 'Huecos en la ruta final: {joyas}. Busca daño de esbirros, velocidad de ataque y lanzamiento de esbirros y sus resistencias. La vida y el área de esbirros salen en rubíes.' };
 const JOYAS_COMP = { h: 'Joyas', es: 'Esmeraldas o zafiros raros', t: 'Huecos en la ruta final: {joyas}. Esmeraldas con daño y vida de compañeros, o zafiros con daño, velocidad y resistencias de esbirros. Rinden casi lo mismo.' };
 const LIDERAZGO = ' Engarza dos Runas de liderazgo mayores.';
+// Armadura y mazo para subir, que valen para cualquier clase de esbirros
+const AMANECER = 'Da 100 de Espíritu, no pide nivel y costaba un orbe exaltado el 24-12-2026. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos.';
+const TIMBRE = 'Desde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo.';
+const CHOBER = '+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un {timbre} % de daño.';
+/* De dónde sale el Espíritu de cada etapa: nombre y cómo se consigue. Las claves son las de equipo.cjs y clases/. arbol: lo que ponen las pasivas de la ruta */
+const ESPIRITU = {
+  misiones: ['Tres jefes de la campaña', 'Cada uno suelta un cráneo. Haz clic derecho sobre él, o no cuenta. El rey de las nieblas, en Villafrey, acto 1: 30. Ignagduk, en El pantano de los azak, acto 3: 30. El corazón de la plaga, en la Cripta infestada, acto 5: 40. Los 10 últimos llegan en mapas, con la Bendición de Uhtred de una Expedición.'],
+  cetro: ['Tu cetro', 'Todos dan 100. El modificador de Espíritu aumentado suma de 33 a 38 % desde nivel de objeto 16, de 45 a 50 % desde 46 y de 61 a 65 % desde 82.'],
+  'Amanecer envolvente': ['Amanecer envolvente', 'Una armadura única que puedes llevar desde el nivel 1. Da lo mismo que los tres jefes juntos. A cambio, la Inteligencia deja de darte maná.'],
+  'Runa de la floración': ['Runa de la floración', 'Se engarza en la armadura desde el nivel 15. Da 50 menos uno por cada dos niveles tuyos: a nivel 20 son 40, y a nivel 45, 28.'],
+  cuerpo: ['Tu armadura rara', 'Un modificador: de 43 a 46 desde nivel de objeto 46, de 51 a 53 desde 60 y de 57 a 61 desde 78. Amanecer envolvente da más, pero una rara te protege.'],
+  amuleto: ['Tu amuleto', 'El mismo modificador: de 38 a 42 desde nivel de objeto 33 y de 47 a 50 desde 54.'],
+  'Chober Chaber': ['Chober Chaber', 'Siempre trae 50. A una mano pide 300 de Inteligencia.'],
+  "Sylvan's Effigy": ['Efigie de Sylvan', 'Un cetro único, desde el nivel 62. Trae de 50 a 75 % de Espíritu aumentado.'],
+  'Voluntad de Beidat': ['Voluntad de Beidat', 'Una pasiva de tu ascendencia. Uno por cada 25 de vida máxima, y te reserva un tercio de la vida.'],
+  'Flujo sagrado': ['Huecos de vial vacíos', 'Flujo sagrado, de tu ascendencia, da 40 por cada hueco que dejes sin llenar.'],
+  arbol: ['Tu árbol', 'Las pasivas de la ruta que suben el Espíritu.']
+};
 // Gemas de apoyo que no son tropas
-const DOLOR = { g: 'Pain Offering', n: 'Sin Espíritu', aux: ['Sacrificial Offering', 'Danse Macabre', 'Prolonged Duration II', 'Magnified Area II', 'Meat Shield II'], nota: 'A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto.' };
+const DOLOR = { g: 'Pain Offering', n: 'Sin Espíritu', aux: ['Danse Macabre', 'Sacrificial Offering', 'Magnified Area II', 'Meat Shield II', 'Minion Mastery'], nota: 'A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.' };
 
 // Las da un objeto o la ascendencia. No se tallan de una gema, así que no van en los archivos .build
 const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield'];
 
-module.exports = { ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, DOLOR, PROPIAS };
+// Todas las fuentes de Espíritu, para la página de objetos: qué, cuánto y cómo se consigue
+const FUENTES = [
+  ['Jefes y expediciones', [
+    ['El rey de las nieblas', '30', 'Villafrey, acto 1. Suelta un cráneo: haz clic derecho sobre él, o no cuenta. Con los otros dos jefes pasa igual.'],
+    ['Ignagduk, la Bruja del pantano', '30', 'El pantano de los azak, acto 3.'], ['El corazón de la plaga', '40', 'Cripta infestada, acto 5.'], ['Bendición de Uhtred', '10', 'Ya en mapas, en una Expedición.']
+  ]],
+  ['Lo que llevas puesto', [
+    ['Cetro', '100, y hasta un 65 % más', 'Todos traen 100. El modificador de Espíritu aumentado da de 33 a 38 % desde nivel de objeto 16, de 45 a 50 % desde 46, de 51 a 55 % desde 60 y de 61 a 65 % desde 82.'],
+    ['Amanecer envolvente', '100', 'Armadura única, sin nivel mínimo. A cambio, la Inteligencia deja de darte maná.'], ['Manto de almas', '75', 'Armadura única, desde nivel 36.'],
+    ['Armadura rara', 'Hasta 61', 'De 30 a 33 desde nivel de objeto 16, de 43 a 46 desde 46, de 51 a 53 desde 60 y de 57 a 61 desde 78.'], ['Amuleto raro', 'Hasta 50', 'De 30 a 33 desde nivel de objeto 16, de 38 a 42 desde 33 y de 47 a 50 desde 54.'],
+    ['Aullido del alfa', '60', 'Casco único, desde nivel 61. Pide 86 de Destreza.'], ['Chober Chaber', '50', 'Mazo de dos manos. Con Dedos de árbol va a una mano, y entonces pide 300 de Inteligencia.'],
+    ['Guardián prismático', '50', 'Escudo único, desde nivel 65. Pide 50 de Fuerza y 50 de Inteligencia.'], ['Efigie de Sylvan', 'De 50 a 75 % más', 'Cetro único, desde nivel 62.']
+  ]],
+  ['Runas, ídolos y núcleos', [
+    ['Runa de la floración', '50, menos 1 por cada dos niveles', 'En la armadura, desde nivel 15. A nivel 20 son 40; a nivel 45, 28.'], ['Núcleo de alma de Azcapa', '15', 'En el arma.'], ['Ídolo del conejo', '15 % más', 'En el cetro.'],
+    ['Majestad grabada', '3 por cada ídolo engarzado', 'En la armadura, desde nivel 60.'], ['Núcleo de alma de devoción de Atziri', '1 % por cada objeto corrupto que lleves', 'En el casco.']
+  ]],
+  ['Ascendencias', [['Voluntad de Beidat', '1 por cada 25 de vida máxima', 'Infernalista. Te reserva un tercio de la vida.'], ['Flujo sagrado', '40 por cada hueco de vial vacío', 'Chamán.']]]
+];
+module.exports = { FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, CHOBER, ESPIRITU, DOLOR, PROPIAS };

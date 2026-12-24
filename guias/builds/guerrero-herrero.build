@@ -483,23 +483,106 @@
    "id": "Metadata/Items/Gems/SkillGemInfernalCry",
    "additional_text": "Potencia tu siguiente ataque.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemInspirationTwo"
+    {
+     "id": "Metadata/Items/Gems/SupportGemInspiration",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemInspirationTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
    "additional_text": "El Espíritu te sobra: la compañera no gasta.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+    {
+     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+     "level_interval": [
+      1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
    "additional_text": "Daño gratis con el Espíritu que te queda.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemRageThree",
-    "Metadata/Items/Gem/SupportGemCullingStrikeTwo",
-    "Metadata/Items/Gems/SupportGemBrutalityTwo"
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      16,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemCullingStrike",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemCullingStrikeTwo",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Destreza."
+    }
    ]
   }
  ],

@@ -31,14 +31,14 @@ for (const [id, b] of Object.entries(B)) {
   });
 }
 
-// Ocho de los nueve archivos de Bruja se publicaron sin la gema del espectro, que en dos es la tropa principal
+// Ocho de los nueve archivos de Bruja se publicaron sin la gema del espectro, que en dos es la tropa principal. Se talla como Vincular espectro y cambia de gema al capturar: van las dos
 test('cada gema de la ficha que se talla está en el archivo del juego, y ninguna más', () => {
-  const llana = s => s.toLowerCase().replace(/[^a-z]/g, ''), seTalla = en => /^Spectre: /.test(en) ? 'SummonSpectre' : /^Companions?: /.test(en) ? 'TameBeast' : en;
+  const llana = s => s.toLowerCase().replace(/[^a-z]/g, ''), seTalla = en => /^Spectre: /.test(en) ? ['BindSpectre', 'SummonSpectre'] : /^Companions?: /.test(en) ? ['TameBeast'] : [en];
   let vistas = 0;
   for (const p of paginas) for (const [, id, ficha] of lee(p).matchAll(/<article class="build" id="([^"]+)"([\s\S]*?)<\/article>/g)) {
     const gemas = [...ficha.matchAll(/<div class="gema">[\s\S]*?class="en">([^<]*)/g)].map(x => x[1].replace(/&#39;/g, "'")).filter(en => !comun.PROPIAS.includes(en)); vistas += gemas.length;
     const juego = JSON.parse(lee(`builds/${id}.build`)).skills.map(s => llana(s.id.split('SkillGem')[1]));
-    assert.deepEqual(juego.sort(), [...new Set(gemas.map(en => llana(seTalla(en))))].sort(), id);
+    assert.deepEqual(juego.sort(), [...new Set(gemas.flatMap(seTalla).map(llana))].sort(), id);
   }
   assert.ok(vistas >= 80, `solo ${vistas} gemas`);
 });
@@ -52,20 +52,39 @@ test('una tropa que no cabe no cambia el daño de las demás', {skip: !existsSyn
 });
 
 test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
-  const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas)|undefined|NaN/);
+  const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas|timbre|fuerza)|undefined|NaN/);
   assert.deepEqual(T.clases.map(c => c.id).sort(), readdirSync(join(RAIZ, 'clases')).map(f => f.replace('.html', '')).sort()); assert.deepEqual(T.clases.flatMap(c => c.builds).sort(), Object.keys(B).sort());
   for (const [id, b] of Object.entries(T.builds)) for (const [e, x] of Object.entries(b.ejercito)) { const gasto = x.filas.reduce((t, f) => t + (f.uds ? f.unico ? f.coste : Math.max(0, f.uds - f.gratis) * f.coste : 0), 0); assert.ok(gasto <= x.espiritu, `${id}, ${e}: gasta ${gasto} de ${x.espiritu}`); }
 });
 
 test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {
   for (const p of paginas) {
-    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas)|undefined|NaN|\bnull\b/, p);
+    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas|timbre|fuerza)|undefined|NaN|\bnull\b/, p);
     for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${p} → #${id}`);
     for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split('#'); if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
   }
 });
 
-// Frenesí voraz pide esbirros que puedan recibir daño y al Enjambre voraz nadie lo toca. Estuvo mal en la primera versión publicada
+// Golpe de gracia II salía para campaña, y pide una gema sin tallar que no cae hasta el acto 5
+test('cada asistencia sale en el archivo del juego cuando ya se puede tallar, y nunca hay más de las que caben', () => {
+  const desde = {1: 1, 2: 16, 3: 33, 4: 45, 5: 55}, huecos = n => n < 25 ? 2 : n < 45 ? 3 : n < 65 ? 4 : 5; let vistas = 0;
+  for (const id of Object.keys(B)) for (const {id: gema, support_skills: l = []} of JSON.parse(lee(`builds/${id}.build`)).skills) {
+    for (const a of l) { const nivel = a.additional_text.match(/sin tallar de nivel (\d)/); assert.ok(a.level_interval[0] >= (nivel ? desde[nivel[1]] : 65), `${id}: ${a.id} desde nivel ${a.level_interval[0]}`); vistas++; }
+    for (let n = 1; n <= 100; n++) { const lleva = l.filter(a => a.level_interval[0] <= n && n <= a.level_interval[1]).map(a => a.id); assert.ok(lleva.length <= huecos(n) && new Set(lleva).size === lleva.length, `${id}, ${gema}, nivel ${n}: ${lleva}`); }
+  }
+  assert.ok(vistas >= 800, `solo ${vistas} asistencias`);
+});
+
+test('cada guía explica de dónde sale todo su Espíritu', () => {
+  let vistas = 0;
+  for (const p of paginas) for (const [, tabla] of lee(p).matchAll(/De dónde sale ese Espíritu<\/h4>\s*(<table[\s\S]*?<\/table>)/g)) {
+    const suma = t => [...t.matchAll(/<tr>[\s\S]*?<\/tr>/g)].map(([f]) => [...f.matchAll(/<td>([\d.·]+)<\/td>/g)].map(x => +x[1].replace('.', '').replace('·', 0))).filter(f => f.length).reduce((a, f) => a.map((x, i) => x + f[i]), [0, 0, 0]);
+    assert.deepEqual(suma(tabla.match(/<tbody>[\s\S]*<\/tbody>/)[0]), suma(tabla.match(/<tfoot>[\s\S]*<\/tfoot>/)[0]), p); vistas++;
+  }
+  assert.equal(vistas, Object.values(ventana.ATLAS.builds).filter(b => b.andando).length);
+});
+
+// Frenesí voraz pide esbirros que puedan recibir daño y al Enjambre voraz nadie lo toca. Desde el 1.0.1 ya no lo cuenta ni por error
 test('el Enjambre voraz no lleva Frenesí voraz en ninguna guía', () => {
   let vistos = 0; for (const p of paginas) for (const [, g] of lee(p).matchAll(/<div class="gema">([\s\S]*?)<\/div>/g)) { if (!g.includes('Ravenous Swarm')) continue; vistos++; assert.doesNotMatch(g.replace(/<p>[\s\S]*$/, ''), /Feeding Frenzy/, p); }
   assert.ok(vistos >= 10, `solo ${vistos} fichas del enjambre`);

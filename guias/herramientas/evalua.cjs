@@ -9,7 +9,7 @@ const MEJORAS = [
 // Alternativas por hueco. de = lo que aportaba el objeto de referencia, que se quita; op = lo que aporta el nuevo
 const HUECOS = {
   muertos: [
-    { hueco: 'Mano principal', ref: 'Chober Chaber + Dedos de árbol', de: ['Chober Chaber'], op: [['Timbre de trinchera (Trenchtimbre)', { nivel: 2 }], ['Mazo raro sin mejoras de esbirros', {}]] },
+    { hueco: 'Mano principal', ref: 'Chober Chaber + Dedos de árbol', de: ['Chober Chaber'], op: [['Timbre de trinchera (Trenchtimbre)', { nivel: 2, extra: { n: -10, como: 'ray', base: 'fis' } }], ['Mazo raro sin mejoras de esbirros', {}]] },
     { hueco: 'Pareja del cetro', ref: 'Chober Chaber en la otra mano', de: ['Chober Chaber'], op: [['Escudo Guardián prismático (Prism Guardian)', { espiritu: 50 }], ['Foco Convocación de carroña (Carrion Call)', { inc: 25 }], ['Foco raro', {}]] },
     { hueco: 'Casco', ref: 'Raro con +2 a esbirros', de: ['casco'], op: [['Mirada lasciva (Leer Cast)', { inc: 50 }], ["Aullido del alfa (Alpha's Howl)", { espiritu: 60 }]] },
     { hueco: 'Armadura', ref: 'Rara con +59 de Espíritu', de: ['cuerpo'], op: [['Vis Mortis', { extra: 30 }], ['Amanecer envolvente (Enfolding Dawn)', { espiritu: 100 }], ['Manto de almas (Soul Mantle)', { espiritu: 75 }], ['Sacrosanto (Sacrosanctum)', { espiritu: 25, limite: 2 }]] },

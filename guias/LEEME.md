@@ -33,7 +33,9 @@ Dos clases están hechas a fondo, con un árbol común y cada ascendencia compar
 | Qué tropas y asistencias lleva un ejército de Bruja o de Druida, o su ascendencia | `clases/bruja.cjs` o `clases/druida.cjs`, y vuelve a resolver el árbol |
 | Lo que cuenta su guía | `textos/bruja.cjs` o `textos/druida.cjs` |
 | Las demás builds | `plan-calculo.cjs` para el cálculo y `contenido.cjs` para los textos |
-| El equipo de referencia | `equipo.cjs` |
+| El equipo de referencia, y qué asistencias se llevan mientras subes | `equipo.cjs`. `TRAMOS` dice en qué nivel cae cada gema sin tallar y cuántos engarces hay |
+| Cómo se reparten los atributos | `atributos.cjs` |
+| De dónde sale el Espíritu | `ESPIRITU` para las fichas y `FUENTES` para la página de objetos, en `textos/comun.cjs` |
 | Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
 | El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css`. La cabecera es la del portal: si cambias una, cambia la otra |
 
@@ -48,7 +50,7 @@ node combos.cjs                                          # cuentas de COMBOS.md
 node legion-de-fuego.cjs                                 # archivo del juego de la guía suelta Legión de fuego
 ```
 
-Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que se rellenan con el cálculo. La lista está en `rellena()`, dentro de `genera-web.cjs`. La generación falla, en vez de publicar un dato falso, si la ruta deja de pasar por una pasiva citada o si una asistencia ya no se consigue en el juego.
+Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que se rellenan con el cálculo. La lista está en `rellena()`, dentro de `genera-web.cjs`. La generación falla, en vez de publicar un dato falso, si la ruta deja de pasar por una pasiva citada si una asistencia ya no se consigue en el juego, si no sirve para la tropa que la lleva o si una pieza da Espíritu y nadie ha explicado de dónde sale.
 
 ## Datos
 

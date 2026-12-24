@@ -1,19 +1,21 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS } = require('./comun.cjs');
+const { ninja, video, JOYAS, AMANECER, TIMBRE, CHOBER } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
 
 const NOTA = { lobos: 'De cinco a ocho lobos según el nivel de la gema. Son tu único compañero: para llevar otro hace falta Relación de confianza, que encarece todo lo demás.' };
+// Tropas que solo llevas hasta que llega la buena
+const ANTES = { hormiga: 'La del acto 3, en las Ruinas de la jungla y en el Yermo infestado. Se llama igual que la buena y muerde más flojo, pero llega mucho antes.', plaga: 'El Enjambre de plaga del acto 2, en la Cantera Mawdun y en el Acorazado. Tiene los mismos números que la Avispa abrumadora: si ya lo llevas, no hace falta cambiar.' };
 const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Ídolo del adulador da a todo tu ejército un 20 % del daño como caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro: cada habilidad que lanzas gasta 5 de furia.' };
 
 const EQUIPO = [
-  { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 33, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: 'Desde nivel 16. +1 o +2 al nivel de esbirros. Engarza una Runa de liberación.' }, t: '+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano. Engarza una Runa de liberación, que da un hueco de vial, y una Runa de liderazgo mayor.' },
+  { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 85, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: TIMBRE + ' Solo le cabe una runa: mientras subes, la de liberación; en mapas, una de liderazgo mayor.' }, t: CHOBER + ' Le caben dos: una Runa de liberación, que da un hueco de vial, y una Runa de liderazgo mayor.' },
   { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro temporal raro', t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Hasta el nivel 58 vale cualquier cetro. Esta base da Fugacidad, un aura que acelera un 8 % a todo tu ejército a nivel 20. Engarza el Ídolo del adulador y, si tienes otro hueco, uno del primate.' },
   { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Déjalo para el final: costaba casi 3 orbes divinos el 24-12-2026.' },
-  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu', t: 'Hasta +61 de Espíritu. Primero, desde nivel 15, una Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos. Desde nivel 50, también el Ídolo de Maxarius, que da otro hueco de vial.' },
-  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 33, t: 'Te dejan llevar el mazo a una mano y quitan su requisito de Fuerza.' },
-  { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', t: 'De 20 a 30 % de eficiencia de reserva para no muertos. Un animal capturado como espectro cuenta como no muerto; los lobos, no. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
+  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Engarza la Runa de la floración y, desde nivel 50, el Ídolo de Maxarius, que da otro hueco de vial.' },
+  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 85, antes: { es: 'Raros', t: 'Resistencias, y los atributos que te falten.' }, t: 'Te dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta.' },
+  { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos. Costaban menos de 2 orbes de caos el 24-12-2026. Un animal capturado como espectro cuenta como no muerto; los lobos, no. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción.' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
   { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', t: 'Daño de esbirros, velocidad y resistencias. Busca hielo: no llevas viales que te descongelen.' },
@@ -30,15 +32,15 @@ const CHAMAN = [
 const campana = pasos => Object.values({
   1: 'Niveles 1 a 21: sube como lobo, con un talismán. Desde el nivel 6, Acometida marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco.', 10: 'Nivel 10: Enjambre voraz.',
   21: 'Acto 2: recoge el medallón del Valle de los titanes, que da un hueco de vial. Primera ascendencia: Flujo sagrado. Engarza la Runa de liberación, busca un cinturón con dos huecos y no te pongas ningún vial.',
-  26: 'Nivel 26: Manada de lobos.', 33: 'Nivel 33: cambia a Chober Chaber con Dedos de árbol.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera y cuarta ascendencia: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
+  26: 'Nivel 26: Manada de lobos.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera y cuarta ascendencia: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
 });
-const TALLA = 'Nivel 22: deja el talismán por Timbre de trinchera y un cetro, y talla Vincular espectro.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
+const TALLA = 'Nivel 22: deja el talismán por Timbre de trinchera y un cetro, ponte Amanecer envolvente, que da 100 de Espíritu, y talla Vincular espectro. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
 const PASEO = 'Andando no lances nada. Cada habilidad tuya gasta 5 de furia, y tarda unos dos segundos en volver.';
 const CERCA = 'Desesperación y quédate cerca: lo que da tu cetro solo llega a unos 4 metros.', TRUCO = 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con dos esqueletos gratis para la ofrenda haces {vj:ofrenda} de daño.';
 const SIN_VIALES = 'No llevas viales: el hielo, el sangrado y el veneno te duran lo que duran. Cuidado con las cajas fuertes.', SIN_PROBAR = 'Sin probar en partida. El daño base de los animales sí coincide con medidas del juego: ver el método.';
 
 module.exports = {
-  NOTA,
+  NOTA, ANTES,
   clase: {
     n: 'Druida', en: 'Druid', lema: 'Cuatro ejércitos de animales y una manada de lobos. Comparten árbol y ascendencia, así que cambias de animal cambiando una gema.',
     builds: ['druida-hormiguero', 'druida-jauria', 'druida-nube', 'druida-estampida'],
@@ -47,7 +49,7 @@ module.exports = {
       piezas: [
         { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo. Con la armadura rota, el enemigo recibe un 25 % más de daño físico de cada golpe, y tus animales pegan físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
         { t: 'lobos', papel: 'La manada', d: 'Pelean contigo desde el nivel 26, se llevan golpes que no te llevas tú y vuelven solos cuando caen. Sin ellos pierdes {sin:lobos}. Cuanto más pega tu animal, menos se notan.' },
-        { es: 'Cinco huecos de vial vacíos', en: 'Sacred Flow', n: '200 de Espíritu', papel: 'La despensa', d: 'Flujo sagrado da 40 de Espíritu por cada hueco de vial que dejes vacío. Uno lo da el medallón del Valle de los titanes. Dos, el cinturón. Otro, la Runa de liberación. Y el último, el Ídolo de Maxarius. La runa y el ídolo costaban 1 y 5 orbes de caos el 24-12-2026. Sin los cinco pierdes {pierde:Flujo sagrado} del daño.' },
+        { es: 'Cinco huecos de vial vacíos', en: 'Sacred Flow', n: '200 de Espíritu', papel: 'La despensa', d: 'Flujo sagrado da 40 de Espíritu por cada hueco de vial que dejes vacío. Uno lo da el medallón del Valle de los titanes. Dos, el cinturón. Otro, la Runa de liberación. Y el último, el Ídolo de Maxarius. En mapas son cuatro, porque al Timbre solo le cabe una runa. La runa y el ídolo costaban 1 y 5 orbes de caos el 24-12-2026. Sin los cinco pierdes {pierde:Flujo sagrado} del daño.' },
         { es: 'Furia dominante', en: 'Commanding Rage', n: 'Unción del amuleto', papel: 'El tambor', d: 'Manantial furioso te mantiene la furia al máximo y esta unción la reparte: por cada punto, un 1 % de daño de esbirros, y por cada cinco, un 2 % de velocidad de ataque. Juntas valen {pierde:Manantial furioso} del daño.' },
         { es: 'Runa de liderazgo mayor', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tus animales ganan un 10 % de su daño físico como rayo. Con tantos golpes electrocutan solos: según nuestras cuentas, algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Mientras dura, todo el ejército hace un 20 % más. No necesitas ningún mago.' },
         { g: 'Despair', papel: 'Tu mano contra jefes', d: 'Lo único que lanzas tú, y solo contra lo duro.' },
