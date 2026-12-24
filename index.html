@@ -12,7 +12,7 @@
 <body>
 <header>
   <a class="brand" href="./index.html"><span aria-hidden="true">✧</span> AEON <em> / </em> POE2</a>
-  <span class="alpha">V6 · En desarrollo</span>
+  <span class="alpha">V6.5 · En desarrollo</span>
   <nav><a href="lab.html">Laboratorio de rutas</a><a class="web" href="https://github.com/Ghenwy/aeon-poe2-pathfinder">GitHub ↗</a><button id="openAtlas">Atlas I–VI</button><button id="compact" aria-pressed="false">Compactar</button></nav>
 </header>
 <main>
@@ -47,6 +47,10 @@
     <button class="gold" id="options"><kbd>F8</kbd> Navegación</button>
   </div>
   <p id="alert" role="status" hidden></p>
+  <div id="recovered" class="row" role="status" hidden>
+    <span id="recoveredText"></span>
+    <span class="row"><button type="button" class="gold" id="applyRecovered">Marcar</button><button type="button" id="skipRecovered">Ahora no</button></span>
+  </div>
   <div class="columns">
     <section>
       <div class="row"><span class="kicker" id="zoneInfo"></span><span id="source"></span></div>
@@ -155,7 +159,7 @@
     <textarea id="localReport" aria-label="Observaciones guardadas en este dispositivo" rows="6" readonly hidden></textarea>
   </details>
   <details id="log"><summary>Detectar zona desde Client.txt · Opcional</summary>
-    <p>Elige el registro local del juego. Solo usamos el nombre de escena. La lectura no completa objetivos, no sube datos y no guarda líneas de chat.</p>
+    <p>Elige el registro local del juego. Usamos la zona, su código y los avisos de puntos de pasiva de set para marcar los pasos que el registro demuestra. El espíritu, las resistencias y la vida no quedan registrados y los confirmas tú. No sube datos ni guarda líneas de chat.</p>
     <div class="web">
       <p>En navegador se consulta una vez el último tramo del archivo (256 KiB). No hay seguimiento en directo.</p>
       <label>Consultar última escena <input type="file" id="file" accept=".txt"></label>
@@ -244,7 +248,7 @@
 <div class="row foot"><button type="button" id="abort">Cancelar</button><button class="gold">Crear perfil</button></div>
 </form></dialog>
 <script src="src/navigation.js"></script><script src="src/catalog.js"></script><script src="src/atlas-panel.js"></script>
-<script src="src/act1.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
+<script src="src/act1.js"></script><script src="src/progress.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
 <script src="src/itineraries.js"></script><script src="src/mission.js"></script>
 <script src="src/instrument.js"></script><script src="src/companion.js"></script><script src="src/guide.js"></script>
 </body></html>

@@ -2,6 +2,13 @@
 
 ## Cambios desde alpha.3 · EN DESARROLLO
 
+### 24-12-2026 · v6.5 de Windows · ensayo local
+
+- Abrir el mapa del mundo ya no deja la zona sin identificar, no detiene F9 y no pone a cero los altares.
+- Los avisos de puntos de pasiva de set de armas y las zonas a las que solo se llega tras un paso obligatorio marcan ese paso en el personaje activo. Un aviso dice qué se ha marcado y se puede corregir.
+- Al conectar con el registro recordado se ofrecen los pasos ya superados por el último personaje jugado. Se aplican solo al pulsar **Marcar**.
+- El espíritu, las resistencias y la vida no dejan línea en el registro del juego 1.0 y se siguen confirmando a mano.
+
 ### 22-12-2026 · [v6.4 de Windows](docs/motor-v64.md) · ensayo local
 
 - El comparador usa 90 formas de 41 zonas con control de rotación, reflejo y ocultación. Se midieron 331 referencias y se conservaron los motivos de exclusión.

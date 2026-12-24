@@ -47,7 +47,19 @@ En [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-pathfinder/
 - Las zonas reconocidas de los actos II–VI muestran la ficha del Atlas y sus conexiones. No activan tareas del acto I. Para recuperar el diario se puede volver al acto I o elegir una zona manualmente.
 - Ante un problema anota versión, idioma, zona de origen y destino, comportamiento esperado y observado. No envíes Client.txt ni identificadores de cuenta.
 
-El lector observa nuevas líneas cada 600 ms, con un máximo de 256 KiB por lectura y 4 KiB por línea. Usa una pequeña muestra de continuidad en memoria para detectar rotaciones. Se entrega a la interfaz el último nombre de escena válido del lote. Las líneas parciales se completan en la siguiente lectura. Rotaciones con contenido idéntico en el punto de control o cambios en el formato del cliente pueden pasar inadvertidos. Ninguna visita da por cobrada una recompensa.
+El lector observa nuevas líneas cada 600 ms, con un máximo de 256 KiB por lectura y 4 KiB por línea. Usa una pequeña muestra de continuidad en memoria para detectar rotaciones. Se entregan a la interfaz el último nombre de zona del lote, los códigos de área y los avisos de puntos de pasiva de set. Las líneas parciales se completan en la siguiente lectura. Rotaciones con contenido idéntico en el punto de control o cambios en el formato del cliente pueden pasar inadvertidos. Ninguna visita da por cobrada una recompensa.
+
+### Progreso desde Client.txt
+
+El juego escribe el título del mapa del mundo y repite la zona como si fueran escenas nuevas. AEON toma el primer nombre que sigue a cada `Generating level … area "código"` y descarta los demás hasta la carga siguiente.
+
+| Qué aparece en el registro 1.0 | Qué hace AEON |
+|---|---|
+| Aviso de 2 puntos de pasiva de set de armas, ES/EN | Marca la recompensa de la zona donde se cobró. En el campamento, la primera del acto que siga pendiente |
+| Entrada en una zona a la que solo se llega tras un paso obligatorio | Marca ese paso, por ejemplo el conde al llegar al acto II |
+| Espíritu, resistencias, vida y jefes opcionales | Nada. El cliente 1.0 no los escribe y los confirmas tú |
+
+Las [reglas](../src/progress.js) solo pasan pasos a «hecho» y respetan los descartados. En directo cuentan para el perfil activo. Con el registro recordado, AEON lo lee una vez entero, separa los personajes por inicio de sesión y ofrece los pasos del último que se jugó con su clase y nivel. El nombre se usa en memoria para agrupar y no llega a la interfaz. El conteo de altares sigue siendo manual y empieza de cero si sales de Villafrey y vuelves.
 
 ## Compilar desde código
 

@@ -1,5 +1,9 @@
 # Repetir la verificación
 
+## v6.5 · Progreso desde el registro
+
+Con la edición F9 preparada, `python tests/e2e/progress.py` recorre la oferta, la marca en directo, el descarte y el aviso de guardado con un lector simulado en Chromium a dos anchuras. Con la ruta del ejecutable como argumento usa el lector real sobre un registro ficticio en un perfil temporal, abre y cierra el mapa del mundo con dos altares marcados y reinicia la aplicación. `node --test tests/progress.test.js` cubre las reglas por zona.
+
 ## v6.4 · Motor y contornos
 
 Ejecutar `node --test` y `node tools/validate-patterns.mjs` sin conexión. El segundo comando deja fuera cada lámina evaluada y comprueba 48 ejemplos con punto y dos series de 384 perturbaciones. La fila pointDimmed es un subconjunto. Las medidas se refieren a sectores de dibujos. [Interpretación y límites](../docs/motor-v64.md).

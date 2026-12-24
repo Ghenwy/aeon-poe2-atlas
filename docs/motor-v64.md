@@ -59,4 +59,32 @@ El [ensayo por exclusión](../tools/validate-patterns.mjs) retira cada lámina c
 
 En el primer prototipo de esta revisión, al atenuar un sector se obtenían 102 coincidencias, 56 sectores contiguos, cinco desviaciones de 90°, una de 135° y 220 abstenciones. El filtro posterior penaliza ambigüedad por ocultación y comprueba la dirección del conjunto de paredes. Se eligió durante el desarrollo con estos datos. Las perturbaciones de una misma lámina están relacionadas. No son instancias reservadas ni una estimación de acierto en partida.
 
+## Contraste del 24-12-2026
+
+Las comprobaciones anteriores contaban lecturas con flecha. Estas miden si la flecha acerca al destino. La brújula de la v6.5 no ha cambiado.
+
+**Capturas.** 30 vistas TAB de desarrollo. Cruz reconocida en 29, flecha en 19. En 11 de las 19 el destino ya se veía en el mapa. En las cinco vistas a pantalla completa anteriores a ver el destino no hubo ninguna. El catálogo reconoció la forma en 2 y no decidió ninguna.
+
+**Simulación.** 1.092 cruces en 93 láminas de 39 zonas, con lectura perfecta de muros y el personaje siempre en el camino correcto.
+
+| Respuesta de la v6.4 | Cruces | |
+|---|---:|---:|
+| Sin flecha | 688 | 63 % |
+| Acerca al destino | 252 | 23 % |
+| Se desvía | 47 | 4 % |
+| Sentido opuesto | 103 | 9 % |
+| Pared | 2 | 0 % |
+
+**Recorrido completo.** En 62 láminas, distancia recorrida desde la entrada frente al camino más corto, en mediana.
+
+| Criterio en cada cruce | Distancia |
+|---|---:|
+| Abertura sin explorar más cercana, el actual | × 3,30 |
+| Abertura que más aleja de la entrada | × 2,38 |
+| Destino conocido | × 1,40 |
+
+**Causa.** Sin rótulo a la vista, el motor no tiene destino y sigue la abertura más cercana. De cada lámina se guardaron 16 proporciones de tinta y una distancia. Se perdieron el contorno, los caminos, las puertas y los jefes, que son lo que indica hacia dónde ir. Promediar la dirección de los otros ejemplos de la zona tampoco basta (× 3,44). El rumbo entre entrada y destino se repite dentro de 45° en 47 de 85 casos.
+
+**Láminas y mapas reales.** Al superponer mapas muy explorados con las láminas de su zona, la Mina Mawdun encaja en espejo con el segundo ejemplo y sitúa al jefe a un 8 % del ancho. Cementerio, Tumba, Mausoleo y Cantera no superan a los controles de otras zonas, así que el encaje automático solo puede proponer y el jugador debe confirmar.
+
 **Validación de campo pendiente.** En un cruce natural, observar la zona, el objetivo, si el primer giro tiene paso y si el siguiente lleva hacia la rama esperada. Separar pared, retroceso, giro anunciado demasiado tarde y falta de señal. El recuento de flechas mide disponibilidad. Solo el recorrido real contrasta su utilidad.

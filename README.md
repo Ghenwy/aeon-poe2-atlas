@@ -29,7 +29,7 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 
 ## Al abrir el ejecutable local
 
-**Siempre visible** está activado de inicio. Lo puedes cambiar en la cabecera. Para seguir tu zona pulsa **Usar Client.txt de Steam** una vez. Si el juego está en otro sitio, abre el panel del registro y selecciona **Elegir otro Client.txt y recordar**. En los arranques siguientes AEON consulta la última escena del registro activo y sigue los cambios. Revisa el personaje y confirma que la última escena coincide con la partida. **Desactivar automático** olvida la ruta. [Detalles y límites](docs/escritorio.md).
+**Siempre visible** está activado de inicio. Lo puedes cambiar en la cabecera. Para seguir tu zona pulsa **Usar Client.txt de Steam** una vez. Si el juego está en otro sitio, abre el panel del registro y selecciona **Elegir otro Client.txt y recordar**. En los arranques siguientes AEON consulta la última escena del registro activo y sigue los cambios. Revisa el personaje y confirma que la última escena coincide con la partida. Los pasos que el registro demuestra se marcan solos en ese personaje. **Desactivar automático** olvida la ruta. [Detalles y límites](docs/escritorio.md).
 
 ## Atlas I–VI y brújula de escritorio
 

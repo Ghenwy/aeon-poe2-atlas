@@ -42,7 +42,7 @@ details{padding:14px 20px;margin:14px 0}summary{cursor:pointer;color:var(--gold)
 dialog{width:min(535px,95%);max-height:92vh;color:var(--text);background:#101c1dfa;border-color:#96784f}
 dialog::backdrop{background:#010505af;backdrop-filter:blur(4px)}
 fieldset{border:1px solid var(--edge);border-radius:5px;margin:15px 0;min-width:0}fieldset label{display:inline-block;width:48%;margin:6px 0}fieldset:disabled{opacity:.45}
-#target{width:100%;margin-top:8px}#alert{color:#f2c68b}footer{text-align:center;margin:25px auto}
+#target{width:100%;margin-top:8px}#alert{color:#f2c68b}#recovered{margin-bottom:14px}footer{text-align:center;margin:25px auto}
 #native label{margin:8px;display:inline-block}
 #playControls{background:#122523;border:1px solid #405852;border-radius:6px;margin-bottom:9px;padding:7px 10px}
 #playControls .row{gap:5px}

@@ -13,11 +13,18 @@ const Campaign=(()=>{
     const name=sceneName(line);
     return name===undefined?undefined:resolve(name);
   }
+  // One name follows each loading screen. Opening the world map writes more
+  // scenes ("Acto 1" and the same zone again) which are not a change of area.
   function replayName(text){
-    let zone;
+    let zone,named=false,loading=false;
     for(const line of text.split(/\r?\n/)){
+      if(/^(?:[^\[\]\r\n]*\[(?:INFO|DEBUG) Client \d+\] )?Generating level \d+ area "\w+"/.test(line)){
+        loading=true;named=false;
+        continue;
+      }
       const found=sceneName(line);
-      if(found!==undefined)zone=found;
+      if(found===undefined||/^(?:Acto?|Acte|Akt|Ato) \d$/.test(found)||loading&&named)continue;
+      zone=found;named=true;
     }
     return zone;
   }

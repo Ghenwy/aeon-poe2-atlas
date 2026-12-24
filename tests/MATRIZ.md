@@ -1,5 +1,13 @@
 # Matriz de riesgos · campaña completa
 
+## 24-12-2026 · v6.5 local
+
+| Riesgo | Comprobación | Límite |
+|---|---|---|
+| El mapa del mundo borra la zona, F9 o los altares | Reproducido en v6.4. PASA en Rust, Chromium y WebView2. 229 de 229 cambios de zona correctos en un registro real | Un solo registro, en español |
+| Se marca un paso sin prueba o por el chat | PASA con chat, susurros, muestra inicial de otro personaje y pasos descartados por el jugador | En directo se atribuye al perfil activo. Actos III a VI con pocas zonas de paso obligado |
+| La flecha elige mal el ramal | FALLA. [Medición](../docs/motor-v64.md#contraste-del-24-12-2026) | Simulación con lectura perfecta del mapa |
+
 ## 22-12-2026 · [v6.4 local](../docs/motor-v64.md)
 
 | Riesgo | Comprobación | Límite |

@@ -64,6 +64,37 @@ function setStatus(id,value){
   }
   save();render();
 }
+// Evidence from the game's own log only ever adds "done". The player sees
+// what was marked and can correct it like any other step.
+let lastRun=null,notice,noticeText='';
+function announce(text){
+  // Never replace a warning, such as progress that could not be saved.
+  if(![noticeText,''].includes($('alert').textContent))return;
+  message(noticeText=text);
+  clearTimeout(notice);
+  notice=setTimeout(()=>{if($('alert').textContent===text)message('');},20000);
+}
+function stepName(id){
+  return Act1.entries[id]?.title||[...Mission.plans.values()].flatMap(p=>p.tasks).find(t=>t.key===id)?.action||id;
+}
+function credit(ids){
+  if(!ids.length)return;
+  for(const id of ids)setStatus(id,'done');
+  announce('Marcado por el registro en «'+current().name+'» · '+ids.map(stepName).join(' · '));
+}
+// Past progress is only offered. The log cannot tell which profile it fits.
+function offerProgress(){
+  const ids=lastRun?Progress.proven(lastRun[2],lastRun[3],current().status):[];
+  $('recovered').hidden=!ids.length;
+  if(!ids.length)return;
+  $('recoveredText').textContent='Client.txt demuestra '+ids.length+(ids.length===1?' paso':' pasos')+' de tu '+
+    lastRun[0]+' de nivel '+lastRun[1]+' sin marcar en «'+current().name+'».';
+  $('applyRecovered').onclick=()=>{
+    for(const id of ids)setStatus(id,'done');
+    announce(ids.length+(ids.length===1?' paso recuperado':' pasos recuperados')+' del registro en «'+current().name+'». Revisa las mejoras que el juego no registra, como el espíritu.');
+  };
+}
+$('skipRecovered').onclick=()=>{lastRun=null;offerProgress();};
 // A visible cue belongs to a visit, never to a character or saved profile.
 let cueZone=null,cueExpiry,visitChanged=true;
 const rejected=new Set();
@@ -242,6 +273,7 @@ function render(){
     $('heading').textContent=detected.goal;
   }
   companion.visit(sceneId,s,rows,newVisit);
+  offerProgress();
   $('forward').disabled=unavailable;
   $('forward').hidden=$('allTasks').hidden=!!detected;
   $('apply').disabled=unavailable;
@@ -460,6 +492,7 @@ function connectionState(){
 }
 async function stop(forget=false){
   follow=false;initial=false;epoch++;clearTimeout(timer);
+  lastRun=null;
   $('logState').textContent='Desconectado';
   cueZone=null;visitChanged=true;
   if(detected){detected=null;unavailable=false;}
@@ -475,8 +508,9 @@ async function stop(forget=false){
 async function poll(token){
   if(!follow||token!==epoch)return;
   try{
-    const [reset,name]=await invoke('poll_log');
+    const [reset,name,areas=[],points=[]]=await invoke('poll_log');
     if(token!==epoch)return;
+    credit(Progress.proven(areas,points,current().status));
     const snapshot=initial;
     initial=false;
     if(name){
@@ -514,6 +548,14 @@ if(invoke){
   window.addEventListener('aeon-menu',options);
   $('playControls').hidden=false;
   if(typeof setupPlayHud==='function')setupPlayHud();
+  async function recover(token){
+    try{
+      const run=await invoke('log_history');
+      if(token!==epoch||!Array.isArray(run))return;
+      lastRun=run;
+      offerProgress();
+    }catch{/* The live reader reports an unavailable log by itself. */}
+  }
   async function connect(resume,automatic,useSteam=false){
     if(connecting||follow)return;
     const token=++epoch;
@@ -526,6 +568,7 @@ if(invoke){
       follow=true;initial=automatic;
       $('logState').textContent=automatic?'Buscando la última escena…':'Esperando el próximo cambio de zona…';
       poll(token);
+      if(automatic)recover(token);
     }catch{
       if(resume)remembered=true;
       if(token!==epoch)return;

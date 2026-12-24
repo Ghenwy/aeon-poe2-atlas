@@ -14,8 +14,8 @@ fn main() -> io::Result<()> {
     };
     for request in io::stdin().lock().lines() {
         assert_eq!(request?, "poll");
-        let (reset, scene) = tail.poll()?;
-        println!("{}\t{}", reset, scene.unwrap_or_default());
+        let update = tail.poll()?;
+        println!("{}\t{}", update.reset, update.scene.unwrap_or_default());
         io::stdout().flush()?;
     }
     Ok(())

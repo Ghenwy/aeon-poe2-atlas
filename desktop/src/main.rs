@@ -75,18 +75,22 @@ fn preference(app:&tauri::AppHandle)->Result<std::path::PathBuf,String>{
     Ok(app.path().app_local_data_dir().map_err(|_|"Sin carpeta")?.join("aeon-client.path"))
 }
 
+fn saved_log(app:&tauri::AppHandle)->Result<Option<std::path::PathBuf>,String>{
+    let saved=match std::fs::read_to_string(preference(app)?){
+        Ok(value)=>value,
+        Err(e) if e.kind()==std::io::ErrorKind::NotFound=>return Ok(None),
+        Err(_)=>return Err("Preferencia no disponible".into()),
+    };
+    let path=std::path::PathBuf::from(saved);
+    if !valid_log(&path){return Err("Ruta incompatible".into());}
+    Ok(Some(path))
+}
+
 #[tauri::command]
 fn resume_log(app:tauri::AppHandle,reader:State<'_,Reader>)->Result<bool,String>{
     let mut guard=reader.lock().map_err(|_|"Registro ocupado")?;
-    let file=preference(&app)?;
-    let saved=match std::fs::read_to_string(file){
-        Ok(value)=>value,
-        Err(e) if e.kind()==std::io::ErrorKind::NotFound=>return Ok(false),
-        Err(_)=>return Err("Preferencia no disponible".into()),
-    };
-    let path=std::path::Path::new(&saved);
-    if !valid_log(path){return Err("Ruta incompatible".into());}
-    *guard=Some(log::Tail::recent(path).map_err(|_|"Registro no disponible")?);
+    let Some(path)=saved_log(&app)? else {return Ok(false)};
+    *guard=Some(log::Tail::recent(&path).map_err(|_|"Registro no disponible")?);
     Ok(true)
 }
 
@@ -105,10 +109,20 @@ fn stop_log(app:tauri::AppHandle, reader: State<'_,Reader>, forget:bool) -> Resu
 }
 
 #[tauri::command]
-fn poll_log(reader: State<'_,Reader>) -> Result<(bool,Option<String>),String>{
+fn poll_log(reader: State<'_,Reader>) -> Result<(bool,Option<String>,Vec<String>,Vec<String>),String>{
     let mut guard=reader.lock().map_err(|_|"Registro ocupado")?;
     let tail=guard.as_mut().ok_or("Registro desconectado")?;
-    tail.poll().map_err(|_|"Registro no disponible. Reintentando…".into())
+    let update=tail.poll().map_err(|_|"Registro no disponible. Reintentando…")?;
+    Ok((update.reset,update.scene,update.areas,update.points))
+}
+
+// Class, level and proven area codes of the last character played. Only for
+// the log the player asked AEON to remember. Its name stays in log.rs.
+#[tauri::command]
+async fn log_history(app:tauri::AppHandle)->Result<Option<(String,u32,Vec<String>,Vec<String>)>,String>{
+    let Some(path)=saved_log(&app)? else {return Ok(None)};
+    let mut runs=log::history(&path).map_err(|_|"Registro no disponible")?;
+    Ok(runs.pop().map(|run|(run.class,run.level,run.areas,run.points)))
 }
 
 #[tauri::command]
@@ -183,6 +197,6 @@ fn main() {
                 hud::open_menu(app);
             }
         }).build())
-        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,guide_ready,smoke_complete])
+        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,log_history,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,guide_ready,smoke_complete])
         .run(context).expect("Error al iniciar AEON POE2 PathFinder");
 }
