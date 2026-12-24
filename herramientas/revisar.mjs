@@ -20,6 +20,7 @@ const ip = m => m.split('.').every(n => +n < 256) && !/^(?:127\.|0\.0\.0\.0)/.te
 const REGLAS = [
   ['credencial', /(?<!\w)(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{40,}|glpat-[\w-]{20,}|npm_[A-Za-z0-9]{36}|sk-(?:ant-|proj-)?[\w-]{20,}|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abposr]-[\w-]{10,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]{10,})/g],
   ['credencial', /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----/g],
+  ['credencial', /POESESSID\W{1,4}[0-9a-f]{32}/gi], // sesión de pathofexile.com: da acceso a la cuenta
   ['credencial', /https?:\/\/[^\s/:@"'`]+:[^\s/@"'`]+@[\w.-]+/g],
   ['credencial', /(?<![\p{L}\p{N}])(?:password|passwd|contraseña|secret|token|api[_-]?key|client[_-]?secret)["']?\s*[:=]\s*["'`][^"'`\s]{8,}["'`]/giu],
   ['ruta de un PC', RUTA_USUARIO],

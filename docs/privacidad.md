@@ -6,7 +6,7 @@ El repositorio es público. Un commit subido lo puede leer cualquiera, y borrar 
 
 | Dato | Por ejemplo |
 |---|---|
-| Credenciales | Contraseñas, tokens, claves, archivos `.env` |
+| Credenciales | Contraseñas, tokens, claves, archivos `.env`, la cookie `POESESSID` de la cuenta del juego |
 | Datos del equipo | Rutas absolutas, usuario de Windows, nombre del equipo, detalle del hardware |
 | Datos de una persona | Nombre, correo, cuenta del juego o de Steam, dirección IP |
 | Datos de una partida | `Client.txt`, chat, capturas del juego |

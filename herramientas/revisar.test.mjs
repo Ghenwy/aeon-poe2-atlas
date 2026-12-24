@@ -44,6 +44,7 @@ test('señala credenciales', () => {
   señala('sk-ant-' + 'a1B2'.repeat(9), 'credencial');
   señala('-----BEGIN RSA ' + 'PRIVATE KEY-----', 'credencial');
   señala('password' + ' = "' + 'correcto-caballo"', 'credencial');
+  señala('POESESS' + 'ID=' + '0a1b2c3d'.repeat(4), 'credencial');
   señala('https://pepa:' + 'clave123' + '@servidor.es/x', 'credencial');
 });
 
