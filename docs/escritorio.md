@@ -1,4 +1,4 @@
-# Escritorio experimental · 0.1.0-alpha.3
+# Escritorio experimental
 
 [Guía en el navegador](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Volver al proyecto](../README.md)
 
