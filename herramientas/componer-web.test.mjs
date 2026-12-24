@@ -11,15 +11,17 @@ function proyecto(t, cambios = {}) {
   const raiz = mkdtempSync(join(tmpdir(), 'web-'));
   t.after(() => rmSync(raiz, {recursive: true, force: true}));
   const archivos = {
-    'portal/index.html': enlace('pathfinder/') + enlace('bruja.html#arbol') + '<link href="css/portal.css">',
-    'portal/bruja.html': enlace('index.html'),
+    'portal/index.html': enlace('../pathfinder/index.html') + enlace('../guias/clases/bruja.html#arbol') + enlace('../filtros/1.0.3/invocador/Invocador%20-%20Bestias.filter') + '<link href="css/portal.css">',
+    'portal/bestiario.html': enlace('index.html'),
+    'portal/js/portada.js': 'const GUIA = "../guias/clases/bruja.html";',
     'portal/css/portal.css': 'a{background:url(../img/losa.webp)}',
     'portal/img/losa.webp': 'x',
     'portal/LEEME.md': 'interno',
     'portal/herramientas/3d/base.py': 'interno',
     'guias/index.html': enlace('clases/bruja.html') + enlace('PoE%202%20-%20Legi%C3%B3n.html') + enlace('builds/liche.build'),
     'guias/PoE 2 - Legión.html': enlace('#ruta'),
-    'guias/clases/bruja.html': enlace('../index.html'),
+    'guias/clases/bruja.html': enlace('../index.html') + enlace('../../portal/index.html'),
+    'guias/web/estilo.css': 'a{background:url(../../portal/img/losa.webp)}',
     'guias/builds/liche.build': '{}',
     'guias/LEEME.md': 'interno',
     'guias/PoE 2 - Duelista de sangrado - Mapa de pasivas.html': 'fuera de la web',
@@ -27,52 +29,58 @@ function proyecto(t, cambios = {}) {
     'filtros/1.0.3/invocador/Invocador - Bestias.filter': 'Show',
     'filtros/1.0.3/originales/NeverSink.filter': 'interno',
     'filtros/1.0.3/LEEME.md': 'interno',
-    'pathfinder/tools/prepare.mjs': "import {mkdirSync,writeFileSync} from 'node:fs';process.chdir(new URL('../',import.meta.url).pathname.replace(/^\\/(?=[A-Z]:)/,''));mkdirSync('site/assets',{recursive:true});writeFileSync('site/index.html','demo');writeFileSync('site/assets/atlas.jpg','x');",
+    'pathfinder/tools/prepare.mjs': "import {mkdirSync,writeFileSync} from 'node:fs';process.chdir(new URL('../',import.meta.url).pathname.replace(/^\\/(?=[A-Z]:)/,''));mkdirSync('site/assets',{recursive:true});writeFileSync('site/index.html','<a href=\\'../portal/index.html\\'>demo</a>');writeFileSync('site/assets/atlas.jpg','x');",
     ...cambios,
   };
   for (const [ruta, texto] of Object.entries(archivos)) { mkdirSync(join(raiz, dirname(ruta)), {recursive: true}); writeFileSync(join(raiz, ruta), texto); }
   return raiz;
 }
 
-test('con el portal, la raíz es su portada y cada pieza tiene su carpeta', t => {
-  const raiz = proyecto(t), web = componer(raiz, {conPortal: true});
+test('la raíz es la portada del portal y cada pieza tiene su carpeta', t => {
+  const web = componer(proyecto(t));
   assert.match(readFileSync(join(web, 'index.html'), 'utf8'), /pathfinder\//);
-  assert.equal(readFileSync(join(web, 'pathfinder/index.html'), 'utf8'), 'demo');
+  assert.match(readFileSync(join(web, 'pathfinder/index.html'), 'utf8'), /demo/);
   for (const ruta of ['index.html', 'PoE 2 - Legión.html', 'clases/bruja.html', 'builds/liche.build']) assert.ok(existsSync(join(web, 'guias', ruta)), ruta);
   assert.ok(existsSync(join(web, 'img/losa.webp')));
   assert.ok(existsSync(join(web, '.nojekyll')));
 });
 
+test('los enlaces entre carpetas del repositorio siguen valiendo con el portal en la raíz', t => {
+  const web = componer(proyecto(t)), lee = ruta => readFileSync(join(web, ruta), 'utf8');
+  assert.match(lee('index.html'), /href="guias\/clases\/bruja\.html#arbol"/);
+  assert.match(lee('index.html'), /href="filtros\/1\.0\.3\//);
+  assert.match(lee('js/portada.js'), /"guias\/clases\/bruja\.html"/);
+  assert.match(lee('guias/clases/bruja.html'), /href="\.\.\/\.\.\/index\.html"/);
+  assert.match(lee('guias/web/estilo.css'), /url\(\.\.\/\.\.\/img\/losa\.webp\)/);
+  assert.match(lee('pathfinder/index.html'), /'\.\.\/index\.html'/);
+});
+
+test('una clase retirada lleva al índice de guías hasta que vuelva a tener página', t => {
+  assert.match(readFileSync(join(componer(proyecto(t)), 'guias/clases/druida.html'), 'utf8'), /url=\.\.\/index\.html/);
+  assert.equal(readFileSync(join(componer(proyecto(t, {'guias/clases/druida.html': 'lobos'})), 'guias/clases/druida.html'), 'utf8'), 'lobos');
+});
+
 test('de los filtros publica solo los de invocadores', t => {
-  const web = componer(proyecto(t), {conPortal: false});
+  const web = componer(proyecto(t));
   assert.ok(existsSync(join(web, 'filtros/1.0.3/invocador/Invocador - Bestias.filter')));
   for (const ruta of ['filtros/1.0.3/originales', 'filtros/1.0.3/LEEME.md']) assert.equal(existsSync(join(web, ruta)), false, ruta);
 });
 
 test('no publica documentos ni herramientas internas', t => {
-  const web = componer(proyecto(t), {conPortal: true});
+  const web = componer(proyecto(t));
   for (const ruta of ['LEEME.md', 'herramientas', 'guias/LEEME.md', 'guias/herramientas', 'guias/PoE 2 - Duelista de sangrado - Mapa de pasivas.html']) assert.equal(existsSync(join(web, ruta)), false, ruta);
 });
 
-test('sin el portal, la raíz avisa del desarrollo y ofrece las dos entradas', t => {
-  const web = componer(proyecto(t), {conPortal: false}), portada = readFileSync(join(web, 'index.html'), 'utf8');
-  assert.match(portada, /en desarrollo/i);
-  assert.match(portada, /href="guias\/"/);
-  assert.match(portada, /href="pathfinder\/"/);
-  assert.match(portada, /isn't affiliated with or endorsed by Grinding Gear Games/);
-  assert.equal(existsSync(join(web, 'bruja.html')), false);
-});
-
 test('se detiene si un enlace interno no existe', t => {
-  assert.throws(() => componer(proyecto(t, {'portal/bruja.html': enlace('falta.html')}), {conPortal: true}), /bruja\.html.*falta\.html/s);
-  assert.throws(() => componer(proyecto(t, {'portal/css/portal.css': 'a{background:url("../img/falta.webp")}'}), {conPortal: true}), /falta\.webp/);
+  assert.throws(() => componer(proyecto(t, {'portal/bestiario.html': enlace('falta.html')})), /bestiario\.html.*falta\.html/s);
+  assert.throws(() => componer(proyecto(t, {'portal/css/portal.css': 'a{background:url("../img/falta.webp")}'})), /falta\.webp/);
 });
 
 test('se detiene si una página enlaza a la propia web con la dirección completa', t => {
-  assert.throws(() => componer(proyecto(t, {'portal/bruja.html': enlace('https://ghenwy.github.io/lo-que-sea/')}), {conPortal: true}), /dirección completa/);
+  assert.throws(() => componer(proyecto(t, {'portal/bestiario.html': enlace('https://ghenwy.github.io/lo-que-sea/')})), /dirección completa/);
 });
 
 test('no cuenta como rotos los enlaces externos ni los datos incrustados', t => {
-  const raiz = proyecto(t, {'portal/bruja.html': enlace('https://ejemplo.org/a') + '<img src="data:image/png;base64,AA">' + enlace('mailto:x')});
-  assert.deepEqual(enlacesRotos(componer(raiz, {conPortal: true})), []);
+  const raiz = proyecto(t, {'portal/bestiario.html': enlace('https://ejemplo.org/a') + '<img src="data:image/png;base64,AA">' + enlace('mailto:x')});
+  assert.deepEqual(enlacesRotos(componer(raiz)), []);
 });

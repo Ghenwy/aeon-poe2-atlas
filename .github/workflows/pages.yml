@@ -4,7 +4,8 @@ on:
     branches: [main]
     paths:
       - 'portal/**'
-      - 'guias/*.html'
+      - 'guias/**'
+      - 'filtros/*/invocador/**'
       - 'pathfinder/*.html'
       - 'pathfinder/src/**'
       - 'pathfinder/assets/**'
@@ -27,7 +28,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      # Añadir --con-portal cuando el portal cumpla su lista previa a publicar
       - run: node herramientas/componer-web.mjs
       - run: node herramientas/revisar.mjs --carpeta _web
       - uses: actions/upload-artifact@v4
