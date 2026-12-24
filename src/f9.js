@@ -50,28 +50,23 @@ const OneMap=(()=>{
     const box=$('oneReport'),list=$('oneCounts');
     const counts=new Map();
     let total=0,arrows=0,turns=0,multiple=0;
-    let shapes=0,ranked=0,avoided=0;
     $('oneReset').onclick=()=>{
       counts.clear();
       total=arrows=turns=multiple=0;
-      shapes=ranked=avoided=0;
       box.open=false;
       box.hidden=true;
       list.replaceChildren();
       $('oneSummary').textContent='';
       $('oneTurns').textContent='';
-      $('oneEvidence').textContent='';
     };
     const labels={
       route:'Ruta hacia una marca',probe:'Exploración',here:'Ya en el acceso',
-      marker:'Marca sin ruta verificable',split:'Los caminos discrepan',noFrontier:'Sin paso común',
-      noCross:'Cruz sin detectar',ambiguousCross:'Varias cruces posibles',noReference:'Sin control ni transportador',
-      noWaypoint:'Regreso sin transportador visible',unclear:'Referencia insuficiente',
-      conflict:'Referencias incompatibles',unaligned:'Contorno incompatible',
+      surveyed:'Sin borde por descubrir',noCross:'Personaje sin suelo visible',
+      noWaypoint:'Regreso sin transportador visible',
       disabled:'Sin cobertura activa',cancelled:'Cambio de vista o nueva lectura',
       failed:'Fallo de análisis'
     };
-    return (outcome,refusal,ahead=0,evidence)=>{
+    return (outcome,refusal,ahead=0)=>{
       const label=refusal?'Sin lectura · '+error(refusal):labels[outcome]||'Otros casos sin rumbo';
       total++;
       if(outcome==='route'||outcome==='probe'){
@@ -80,11 +75,6 @@ const OneMap=(()=>{
         if(ahead>1)multiple++;
       }
       counts.set(label,(counts.get(label)||0)+1);
-      if(evidence?.shape)shapes++;
-      if(evidence?.ranked)ranked++;
-      if(evidence?.avoided)avoided++;
-      $('oneEvidence').textContent='Forma compatible · '+shapes+' / Patrón usado para elegir · '+ranked+
-        ' / Opción de vuelta descartada · '+avoided;
       box.hidden=false;
       $('oneSummary').textContent='F9 · '+arrows+' de '+total+' con flecha';
       $('oneTurns').textContent='Con giro posterior · '+turns+'  /  Con dos o más · '+multiple;

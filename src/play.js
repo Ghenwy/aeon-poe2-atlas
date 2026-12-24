@@ -98,11 +98,8 @@ function setupPlayHud(){
       if(active||toggle.disabled)return;
       $('oneReturn').checked=false;
       $('returnRow').hidden=!tabCompass.canReturn();
-      const coverage=!tabCompass.canReturn()?'Zona sin cobertura.':
-        !tabCompass.canScan()?'Requiere modo Exploración.':
-        $('zone').value==='quarry'?'Explorar o seguir la mina visible.':
-        $('tabCompass').hidden?'Explorar el borde visible.':
-        'Anticipa giros si hay paso.';
+      const coverage=tabCompass.canScan()?'Va al destino si ya se ve en el mapa y, si no, a descubrirlo.':
+        'Zona sin cobertura.';
       const updateGoal=()=>{
         const goal=$('oneReturn').checked?'Regreso. Centra el transportador y tu cruz en TAB.':coverage;
         $('oneContext').textContent=$('title').textContent+' · '+goal+(follow?' Zona automática.':' Zona manual.');

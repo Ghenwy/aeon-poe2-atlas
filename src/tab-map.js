@@ -413,7 +413,7 @@ const TabMap=(()=>{
     if(player===false)return {state:'noCross',reason:'ambiguousCross'};
     if(!player)return {state:'noCross'};
     const {anchors,doors,checkpoints,overflow,origin}=markers(null,width,height,mask);
-    if(overflow||anchors.length>1||new Set(doors.map(d=>d.id)).size!==doors.length)return {state:'conflict'};
+    if(overflow||anchors.length>1||new Set(doors.map(d=>d.id)).size!==doors.length)return {state:'conflict',player};
     const waypoint=anchors[0]?.symbol;
     if(!waypoint&&!checkpoints.length)return {state:'noReference',player,doors};
     return {state:'located',player,waypoint,checkpoints,doors,origin};

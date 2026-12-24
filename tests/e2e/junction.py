@@ -1,5 +1,6 @@
 """A distant unfinished room, with no foreground acquisition or input."""
 from pathlib import Path
+import re
 import sys
 from f9 import BRIDGE
 from windows import ROOT, sync_playwright, expect, temporary_profile, desktop
@@ -160,8 +161,7 @@ def synthetic(context):
         page.evaluate("opts=>projectJunction(opts)", opts)
         n += 1
         expect(hud.locator("#elapsed")).to_have_text(f"F9 ×{n}")
-        expect(hud.locator("#dial")).to_have_attribute("aria-label", arrow or "Sin rumbo")
-        expect(hud.locator("#turn")).to_be_hidden()
+        expect(hud.locator("#dial")).to_have_attribute("aria-label", re.compile(f"^({arrow or 'Sin rumbo'})$"))
         assert page.evaluate("test.reads") == n
         assert page.evaluate("test.buffer.every(i=>i===0)")
         assert page.evaluate("JSON.stringify(localStorage)") == before
@@ -173,19 +173,22 @@ def synthetic(context):
         send({"early": True, "position": [0, 115]}, "↑")
         send({"early": True, "position": [0, 20]}, "↑")
         send({}, "↑")
-        expect(hud.locator("#target")).to_have_text("Tramo común · 2 ramales")
+        expect(hud.locator("#target")).to_have_text("Sigue el borde azul")
         assert hud.locator("#zone").inner_text() == page.locator("#title").inner_text()
-        # Keep the waypoint in view. Losing the reference is a different veto.
+        # Both arms are equally good. Either is an answer, silence is not.
         fork = {"position": [0, -225], "offset": [0, -120]}
-        send(fork, None)
-        expect(page.locator("#tabCompass")).to_have_attribute("data-state", "surveyed")
+        send(fork, "→|←")
+        expect(page.locator("#tabCompass")).to_have_attribute("data-state", "explore")
         send({**fork, "left": False}, "→")
         send({**fork, "right": False}, "←")
     send({"barrier": True}, None)
     send({"exclude": True}, None)
-    send({"waypoint": False}, None)
-    send({"entry": True}, None)
-    for excluded in ["Unknown", "Clearfell Encampment", "The Ardura Caravan", "Ziggurat Encampment",
+    # Neither a waypoint nor a known scene is needed to follow the blue line.
+    send({"waypoint": False}, "↑")
+    send({"entry": True}, "↑")
+    page.evaluate("scene(null,'Unknown')")
+    send({}, "↑")
+    for excluded in ["Clearfell Encampment", "The Ardura Caravan", "Ziggurat Encampment",
                      "Kingsmarch", "The Hideaway", "The Ziggurat Refuge"]:
         page.evaluate("name=>{scene(Campaign.resolve(name),name);once(800)}", excluded)
         expect(hud.locator("#target")).to_have_text("Zona sin cobertura")

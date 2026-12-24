@@ -47,7 +47,7 @@ def synthetic(runtime):
     for _ in range(2):
         page.click("#compact")
         expect(page.locator("#panel-dial")).to_have_attribute("aria-label", "↑")
-        expect(page.locator("#panel-target")).to_contain_text("Tramo común")
+        expect(page.locator("#panel-target")).to_contain_text("Sigue el borde azul")
         assert page.get_attribute("#tabCompass", "data-at") == at
         assert page.evaluate("test.reads===1&&test.buffer.every(n=>n===0)")
     page.evaluate("()=>{window.now=Date.now;Date.now=()=>now()+31000}")

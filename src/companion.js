@@ -46,11 +46,8 @@ function createCompanion(){
         $('zone').value==='mausoleum'?'Busca el cruce circular':'Falta un paso claro'};
       if(kind==='unclear')return {...base,title:'Falta cruz o entrada'};
       if(kind==='noCross')return {...base,title:panelPresses!==null?'Deja la cruz visible':'Centra tu cruz en TAB'};
-      if(kind==='ambiguousCross')return {...base,title:'Veo varias cruces'};
-      if(kind==='noReference')return {...base,title:'Falta un punto visible'};
       if(kind==='noWaypoint')return {...base,state:'Regreso',title:'Centra el transportador'};
-      if(kind==='surveyed')return {...base,state:'Te he situado',title:
-        tab.dataset.reason==='split'?'Los caminos discrepan':'Sin paso común'};
+      if(kind==='surveyed')return {...base,state:'Te he situado',title:'Sin borde por descubrir'};
       if(kind==='conflict')return {...base,title:'Revisa la zona'};
       if(kind==='unaligned')return {...base,state:'Mapa reiniciado',title:'TAB abierto y F9'};
       if(kind==='wheel')return {...base,title:'Cruce sin paso claro'};

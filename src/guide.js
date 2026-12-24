@@ -219,7 +219,7 @@ function render(){
   $('heading').textContent={explore:'Ruta recomendada',permanent:'Permanentes pendientes',focus:'Destino elegido'}[s.mode];
   if(s.mode==='focus') $('heading').textContent='Destino · '+Act1.entries[s.target].title;
   const rows=unavailable?[]:suggest(s);
-  tabCompass?.visit(sceneId,rows,!!detected||s.mode==='explore'&&s.filter.length>0,Mission.exit(sceneId,s,rows));
+  tabCompass?.visit(sceneId,rows,Mission.exit(sceneId,s,rows));
   const localCard=PatternCatalog.find(c=>c.id===s.zone&&c.act===1&&!c.disabled);
   const relevant=s.zone==='mausoleum'?rows.some(r=>r.task.id==='draven'):
     s.zone==='farms'&&(s.mode==='explore'||rows[0]?.route[1]==='village');

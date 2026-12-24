@@ -54,7 +54,7 @@ def exercise(page):
         page.evaluate("id=>once(id)", n)
         expect(page.locator("#panel-elapsed")).to_have_text("F9 ×" + str(n))
         expect(dial).to_have_attribute("aria-label", "↑")
-        expect(page.locator("#panel-bends")).to_have_text("↗ · →")
+        expect(page.locator("#panel-bends")).to_have_text("→")
         expect(forecast).to_be_in_viewport()
         expect(button).to_be_in_viewport()
         expect(page.locator("#tabArrow")).to_be_hidden()
@@ -92,11 +92,9 @@ def exercise(page):
     expect(button).to_have_text("Activar F9")
     assert page.evaluate("test.reads===8 && test.opened===2 && !test.last.active")
     expect(page.locator("#oneSummary")).to_have_text("F9 · 6 de 8 con flecha")
-    expect(page.locator("#oneTurns")).to_have_text("Con giro posterior · 6 / Con dos o más · 6")
-    expect(page.locator("#oneEvidence")).to_contain_text("Patrón usado para elegir")
+    expect(page.locator("#oneTurns")).to_have_text("Con giro posterior · 6 / Con dos o más · 0")
     page.evaluate("document.getElementById('oneReset').click()")
     expect(page.locator("#oneTurns")).to_have_text("")
-    expect(page.locator("#oneEvidence")).to_have_text("")
     assert not errors, errors
     print("OK: Halani panel, three widths, explicit start, turns, expiry, occlusion, scene and stop")
 
