@@ -3,10 +3,21 @@
 function createTabCompass(manual){
   const panel=$('tabCompass'),arrow=$('tabArrow'),result=$('tabResult');
   let ticket=0,timer,previous,activeZone,targets=[],pilot=false,explore=false,returning=false;
+  let destination=null,expiry;
+  function remember(outline){
+    clearTimeout(expiry);
+    previous=outline;
+    if(outline){
+      const ttl=outline.mode==='survey'?Math.min(30000,outline.at+30000-Date.now()):30000;
+      if(ttl<=0)previous=null;
+      else expiry=setTimeout(()=>{previous=null;},ttl);
+    }
+  }
+  const count=typeof OneMap==='undefined'?null:OneMap.report();
   const canScan=()=>pilot||(explore||returning)&&TabRoute.fieldZone(activeZone);
   const sideOf=arrow=>Object.keys(Navigation.compass).find(k=>Navigation.compass[k]===arrow);
   function clear(keepOutline=false){
-    if(!keepOutline)previous=null;
+    if(!keepOutline)remember(null);
     panel.hidden=!pilot;
     ticket++;
     clearInterval(timer);
@@ -19,7 +30,9 @@ function createTabCompass(manual){
     delete panel.dataset.reference;
     delete panel.dataset.mark;
     delete panel.dataset.after;
+    delete panel.dataset.bends;
     delete panel.dataset.short;
+    delete panel.dataset.reason;
     $('tabSource').textContent='Mapa TAB · PNG local';
     arrow.hidden=true;
     arrow.textContent='';
@@ -30,10 +43,10 @@ function createTabCompass(manual){
     $('tabTarget').textContent='Brújula de prueba';
     $('tabMessage').textContent='Elige un PNG con TAB abierto en español.';
   }
-  function show({state,routes=[],marks={},entry,registration,side,source},fromKey=false){
+  function show({state,routes=[],marks={},entry,registration,side,source,reason},fromKey=false){
     // A failed HUD alignment must not trap the player in a loop. The next
     // voluntary press starts fresh and never retries the current capture.
-    if(state!=='unaligned'||fromKey)previous=registration?.outline;
+    if(state!=='unaligned'||fromKey)remember(registration?.outline);
     const first=routes[0];
     const sector=route=>route?.state==='marker'&&marks[route.target]?sideOf(marks[route.target]):'';
     const mark=sector(first);
@@ -48,13 +61,14 @@ function createTabCompass(manual){
       if(route.target==='waypoint')return 'Transportador';
       if(route.target==='portal')return 'Portal al Cementerio';
       if(route.target==='cemetery')return 'Entrada al Cementerio';
-      return route.target?atlas[route.target].es:'Explorar el borde visible';
+      return route.target?Mission.plans.get(route.target)?.name||'Acceso visible':'Explorar el borde visible';
     };
     if(source==='alignment')$('tabSource').textContent=(fromKey?'F9':'TAB')+' · Referencia por contornos';
     else if(source==='survey')$('tabSource').textContent='F9 · Referencias visibles';
     else if(fromKey)$('tabSource').textContent='F9 · Zona de la guía';
     else if(source==='context')$('tabSource').textContent='Zona de la guía · TAB';
     panel.dataset.state=state;
+    if(reason)panel.dataset.reason=reason;
     panel.dataset.reference=source||'';
     $('tabClear').hidden=false;
     const descriptions={
@@ -63,10 +77,11 @@ function createTabCompass(manual){
       invalid:'Elige un PNG válido de hasta 9 megapíxeles y 20 MB.',
       unsupported:'No reconozco el título o la escala del mapa.',
       unclear:'Falta la cruz, la entrada o el transportador.',
-      noCross:'No distingo la cruz del personaje.',
+      noCross:'No distingo la cruz del personaje. Acércala al centro de TAB.',
+      ambiguousCross:'Veo varias cruces posibles. Despeja TAB y vuelve a pulsar F9.',
       noReference:'Falta un transportador o punto de control visible.',
-      noWaypoint:'El transportador queda fuera del mapa visible.',
-      surveyed:'No hay un borde claro al que avanzar.',
+      noWaypoint:'Regreso activo. Acerca el transportador al centro de TAB o desmarca el regreso para explorar.',
+      surveyed:reason==='split'?'Los caminos no coinciden.':'No se distingue un paso común.',
       conflict:'Los marcadores se contradicen.',
       located:source==='alignment'?'Referencia estimada':entry?'Entrada · '+atlas[entry].es:'',
       wheel:'Rueda visible · paso incierto',
@@ -83,10 +98,10 @@ function createTabCompass(manual){
     $('tabMessage').textContent=(mark?markerInfo(first):descriptions[state])+(registration?.state==='aligned'?' · Contornos compatibles':'');
     if(first?.arrow){
       if(first.short)panel.dataset.short='true';
-      if(first.after){
-        panel.dataset.after=first.after;
-        $('tabMessage').textContent='Después '+first.after+' · '+$('tabMessage').textContent;
-      }
+      if(first.after)panel.dataset.after=first.after;
+      if(first.bends?.length)panel.dataset.bends=first.bends.join('');
+      const forecast=first.bends?.join(' · ')||first.after;
+      if(forecast)$('tabMessage').textContent='Después '+forecast+' · '+$('tabMessage').textContent;
       arrow.textContent=first.arrow;
       arrow.setAttribute('aria-label','Primer giro de prueba '+sideOf(first.arrow));
       arrow.hidden=false;
@@ -99,10 +114,32 @@ function createTabCompass(manual){
     if(entry||first){
       const start=Date.now();
       panel.dataset.at=String(start);
-      const age=()=>$('tabAge').textContent='Análisis de hace '+Math.floor((Date.now()-start)/1000)+' s';
+      const age=()=>{
+        const seconds=Math.floor((Date.now()-start)/1000);
+        if(seconds<0||seconds>=30){
+          clearInterval(timer);
+          remember(null);
+          panel.dataset.state='expired';
+          delete panel.dataset.bends;
+          delete panel.dataset.after;
+          arrow.hidden=true;
+          arrow.textContent='';
+          arrow.removeAttribute('aria-label');
+          $('tabExtras').replaceChildren();
+          $('tabTarget').textContent='Referencia caducada';
+          $('tabMessage').textContent='Actualiza la referencia';
+          $('tabAge').textContent='';
+          return;
+        }
+        $('tabAge').textContent='Análisis de hace '+seconds+' s';
+      };
       age();timer=setInterval(age,1000);
     }
-    if(!fromKey)result.scrollIntoView({block:'nearest'});
+    if(!fromKey){
+      // The large dial already carries the first turn. Scroll just enough
+      // to expose the corresponding observation, without skipping the plan.
+      (arrow.hidden?result:arrow).scrollIntoView({block:'nearest'});
+    }
   }
   async function analyze(file,zone,targets,id){
     let bitmap,canvas,pixels;
@@ -141,7 +178,8 @@ function createTabCompass(manual){
     }
   };
   async function once(token){
-    if(!canScan()||typeof OneMap==='undefined')return;
+    if(!count)return;
+    if(!canScan())return count('disabled');
     clear(true);
     panel.hidden=false;
     manual.reset();
@@ -151,13 +189,23 @@ function createTabCompass(manual){
     try{
       const data=await invoke('read_once',{ticket:token});
       OneMap.use(data,frame=>{
-        if(id!==ticket)return;
-        const plan=returning||!pilot?TabRoute.survey(frame,activeZone,returning?'waypoint':'frontier'):
+        if(id!==ticket)return count('cancelled');
+        const plan=returning||!pilot?TabRoute.survey(frame,activeZone,returning?'waypoint':'frontier',destination,
+          {previous,at:Date.now()}):
           TabRoute.analyze(frame,activeZone,targets,previous,explore);
         show(plan,true);
+        const leg=plan.routes[0];
+        if(leg?.arrow){
+          count(leg.state==='route'?'route':'probe',null,leg.bends?.length||(leg.after?1:0),plan.evidence);
+        }else count(leg?.state||plan.reason||
+          ({located:'noFrontier',wheel:'noFrontier',mouth:'here',mismatch:'conflict'}[plan.state]||plan.state),
+          null,0,plan.evidence);
       });
     }catch(error){
-      if(id!==ticket)return;
+      if(id!==ticket)return count('cancelled');
+      remember(null);
+      if(error instanceof Error)count('failed');
+      else count('refused',String(error));
       const notice=OneMap.error(String(error));
       panel.dataset.notice=notice;
       panel.dataset.state='refused';
@@ -170,9 +218,21 @@ function createTabCompass(manual){
   return {once,clear,canScan,
     canReturn:()=>TabRoute.fieldZone(activeZone),
     returning:()=>returning,
-    setReturn:on=>{returning=on&&TabRoute.fieldZone(activeZone);},
-    visit(zone,rows,allowExploration){
+    pause(){
+      // Revoke outstanding reads and the outline. A settled bearing keeps
+      // its original expiry when the dashboard replaces the passive HUD.
+      remember(null);
+      if(panel.dataset.state==='reading')clear();
+      else ticket++;
+    },
+    setReturn:on=>{
+      const next=on&&TabRoute.fieldZone(activeZone);
+      if(next!==returning)clear();
+      returning=next;
+    },
+    visit(zone,rows,allowExploration,exit=null){
     activeZone=zone;
+    destination=exit;
     pilot=['cemetery','tomb','mausoleum'].includes(zone);
     returning=false;
     explore=allowExploration;

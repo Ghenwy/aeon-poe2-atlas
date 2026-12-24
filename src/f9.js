@@ -29,6 +29,7 @@ const OneMap=(()=>{
       empty:'Imagen negra',
       no_map:'No veo el mapa TAB',
       obscured:'Despeja el mapa',
+      panel:'Aparta AEON del mapa',
       dc:'Monitor no accesible',
       window:'Ventana no disponible',
       copy:'No llegó la imagen',
@@ -43,6 +44,53 @@ const OneMap=(()=>{
       noisy:'Mapa poco legible'
     })[code]||'No se pudo leer TAB';
   }
-  return {use,error};
+  // Session totals only. Never keep per-press events, coordinates, scene names
+  // or packets. One key has one outcome, even if its delivery was cancelled.
+  function report(){
+    const box=$('oneReport'),list=$('oneCounts');
+    const counts=new Map();
+    let total=0,arrows=0,turns=0,multiple=0;
+    let shapes=0,ranked=0,avoided=0;
+    $('oneReset').onclick=()=>{
+      counts.clear();
+      total=arrows=turns=multiple=0;
+      shapes=ranked=avoided=0;
+      box.open=false;
+      box.hidden=true;
+      list.replaceChildren();
+      $('oneSummary').textContent='';
+      $('oneTurns').textContent='';
+      $('oneEvidence').textContent='';
+    };
+    const labels={
+      route:'Ruta hacia una marca',probe:'Exploración',here:'Ya en el acceso',
+      marker:'Marca sin ruta verificable',split:'Los caminos discrepan',noFrontier:'Sin paso común',
+      noCross:'Cruz sin detectar',ambiguousCross:'Varias cruces posibles',noReference:'Sin control ni transportador',
+      noWaypoint:'Regreso sin transportador visible',unclear:'Referencia insuficiente',
+      conflict:'Referencias incompatibles',unaligned:'Contorno incompatible',
+      disabled:'Sin cobertura activa',cancelled:'Cambio de vista o nueva lectura',
+      failed:'Fallo de análisis'
+    };
+    return (outcome,refusal,ahead=0,evidence)=>{
+      const label=refusal?'Sin lectura · '+error(refusal):labels[outcome]||'Otros casos sin rumbo';
+      total++;
+      if(outcome==='route'||outcome==='probe'){
+        arrows++;
+        if(ahead>0)turns++;
+        if(ahead>1)multiple++;
+      }
+      counts.set(label,(counts.get(label)||0)+1);
+      if(evidence?.shape)shapes++;
+      if(evidence?.ranked)ranked++;
+      if(evidence?.avoided)avoided++;
+      $('oneEvidence').textContent='Forma compatible · '+shapes+' / Patrón usado para elegir · '+ranked+
+        ' / Opción de vuelta descartada · '+avoided;
+      box.hidden=false;
+      $('oneSummary').textContent='F9 · '+arrows+' de '+total+' con flecha';
+      $('oneTurns').textContent='Con giro posterior · '+turns+'  /  Con dos o más · '+multiple;
+      list.replaceChildren(...Array.from(counts,([name,n])=>element('li',name+' · '+n)));
+    };
+  }
+  return {use,error,report};
 })();
 if(typeof module!=='undefined')module.exports=OneMap;

@@ -88,6 +88,8 @@ def exercise(runtime, folder, exe, image):
         before = page.evaluate("JSON.stringify(localStorage)")
         page.set_input_files("#tabFile", image)
         expect(page.locator("#tabArrow")).to_have_text("←")
+        expect(page.locator("#panel-dial")).to_have_attribute("aria-label", "←")
+        expect(page.locator("#tabArrow")).to_be_in_viewport()
         button = page.locator("#playHud")
         expect(button).to_be_in_viewport()
         with page.context.expect_page(timeout=8000) as popup:

@@ -1,5 +1,7 @@
 # Hoja de ruta viva a 1.0 · EN DESARROLLO
 
+**22-12-2026 · [Candidato local v6.4](motor-v64.md).** Avance de 0.4, 0.6 y 0.8. Comparación de formas, control de retrocesos y giro corto verificado. La prioridad en campo es medir por separado disponibilidad, paso practicable, elección correcta de ramal y primer giro posterior. Los hitos siguen abiertos.
+
 16-12-2026 · La entrega es una aplicación de escritorio para jugar toda la campaña de PoE 2. Windows 11 es prioritario. macOS exige validación nativa propia. La interfaz web compartida sirve de demostrador y de banco de pruebas. Alpha.3 identifica la iteración, ningún hito está aceptado. Ver [PRD](PRD.md), [matriz de riesgos](../tests/MATRIZ.md) y [relevo](../HANDOFF.md).
 
 | Hito | Situación | Depende de | Evidencia exigida para aceptar |
@@ -18,6 +20,8 @@
 ## Prioridad de producto · Orientarse en el primer cruce
 
 La [brújula](brujula.md) precede ahora a la ampliación de contenido. Mantener el contrato de los diez hitos. Ninguna prueba con una imagen ya elegida habilita captura, acredita utilidad en partida ni cierra el MVP manual.
+
+**Revisión del 22-12-2026.** La v5 sigue ofreciendo poca ayuda en partida según el jugador. [Análisis de Villafrey, visor y F9](analisis-overlay.md). Primer cambio propuesto, mostrar el esquema desde la entrada y conservar la misma indicación vigente en micro, compacta y normal, con el permiso de lectura separado de la presentación. Verificar el foco y el recorte por escala de Windows. Mantener independiente la evaluación del acierto en el primer cruce. Portapapeles, susurros y tasación quedan fuera de este bloque.
 
 1. RF-001, 006, 007, 008 y 018. La v5 comparte la búsqueda de tramos entre 38 escenas. Comparar [orientación antes del primer cruce y continuidad](../tests/last-user/README.md#evaluación-independiente-de-la-brújula) en instancias reservadas. Reproducir la pérdida de rumbo de la décima posición con contornos que se amplían al avanzar. Si se repite por familia, corregir el cálculo común antes de añadir reglas por zona. Conservar la escena consentida y comprobar posición, entrada, contorno parcial y primer tramo sin pedir una dirección al jugador. El ensayo del Cementerio tiene tres alineaciones de una misma visita y ningún recorrido independiente. Verificar otra instancia y escala. Ante una escena desconocida o un paso incompatible retirar el rumbo.
 2. RF-009, 011–014. [Rueda y retorno](brujula.md#rueda-del-mausoleo-y-retorno) probados con imágenes de una visita posterior al jefe. Comparar la rueda del Mausoleo y un recorrido lateral **antes** de descubrir la sala. Preparar esquemas propios, contraste de orientación, caso ambiguo y recuperación ante contradicción. Comprobar qué primer giro comparten las variantes. Evaluar por separado anticipación y camino a un marcador ya visible.

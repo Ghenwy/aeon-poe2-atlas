@@ -7,11 +7,12 @@
 <title>AEON POE2 PathFinder · Demo en desarrollo · Acto I</title>
 <meta name="description" content="Demo en desarrollo. Sigue los desvíos del acto 1 de Path of Exile 2, encuentra los +30 de espíritu de Villafrey y revisa los cinco permanentes.">
 <link rel="stylesheet" href="src/guide.css">
+<link rel="stylesheet" href="src/companion.css">
 </head>
 <body>
 <header>
   <a class="brand" href="./index.html"><span aria-hidden="true">✧</span> AEON <em> / </em> POE2</a>
-  <span class="alpha">Alfa · En desarrollo</span>
+  <span class="alpha">V6 · En desarrollo</span>
   <nav><a href="lab.html">Laboratorio de rutas</a><a class="web" href="https://github.com/Ghenwy/aeon-poe2-pathfinder">GitHub ↗</a><button id="openAtlas">Atlas I–VI</button><button id="compact" aria-pressed="false">Compactar</button></nav>
 </header>
 <main>
@@ -20,6 +21,14 @@
       <label><input id="pin" type="checkbox" checked> Siempre visible</label>
       <label title="Atajo para abrir el panel desde otra ventana"><input type="checkbox" id="hotkey"> F8 global</label>
       <button type="button" id="playHud" hidden aria-pressed="false" title="Visor sin clics. Vuelve desde la barra de tareas o con F8 global si lo activaste.">Solo brújula</button>
+      <label id="densityRow" hidden>Visor
+        <select id="hudDensity" aria-label="Tamaño del visor sin clics">
+          <option value="micro">Micro</option>
+          <option value="compact" selected>Compacto</option>
+          <option value="normal">Normal</option>
+        </select>
+      </label>
+      <button type="button" id="openPlan" hidden title="Muestra el visor sin reservar teclas. Para volver, abre AEON en la barra de tareas.">Ver sin clics</button>
     </div>
     <div class="playStatus">
       <small id="liveState" role="status">Comprobando conexión…</small>
@@ -42,6 +51,17 @@
     <section>
       <div class="row"><span class="kicker" id="zoneInfo"></span><span id="source"></span></div>
       <h2 id="title"></h2>
+      <div id="companion">
+        <div id="panelInstrument"></div>
+        <div id="itinerary"></div>
+        <div id="missionControls" hidden>
+          <button type="button" id="confirmMission"></button>
+          <details id="missionBook">
+            <summary>Revisar pasos</summary>
+            <div id="missionList"></div>
+          </details>
+        </div>
+      </div>
       <div id="tabCompass" hidden>
         <div class="row"><small class="kicker" id="tabSource">Mapa TAB · PNG local</small><small id="tabAge"></small></div>
         <div id="tabResult" role="status">
@@ -106,10 +126,14 @@
       <div class="row foot"><button id="forward">Siguiente mapa →</button><button id="allTasks">Objetivos de la zona</button></div>
     </section>
     <aside>
+      <div id="permanentBook">
       <div class="row"><div class="kicker">Permanentes · Acto I</div><b id="total"></b></div>
       <progress id="meter" max="5" value="0" aria-label="Recompensas confirmadas"></progress>
       <div id="perks"></div>
       <small>Selecciona una recompensa para trazar su recorrido. Marca «Completado» solo cuando hayas recibido la mejora.</small>
+      </div>
+      <div id="chapterRewards" hidden></div>
+      <div id="variations" hidden></div>
     </aside>
   </div>
   <details id="journal"><summary>Cuaderno de zona · Cambiar estados y corregir marcas</summary><div id="tasks"></div></details>
@@ -161,6 +185,7 @@
     </div>
     <button id="atlasProject" class="gold" hidden>Mostrar flecha en la guía</button>
     <div id="atlasInputs"></div>
+    <div id="atlasScheme" hidden></div>
     <details id="atlasLinks">
       <summary>Conexiones del acto</summary>
       <label>Consultar destino <select id="atlasDestination"></select></label>
@@ -219,5 +244,7 @@
 <div class="row foot"><button type="button" id="abort">Cancelar</button><button class="gold">Crear perfil</button></div>
 </form></dialog>
 <script src="src/navigation.js"></script><script src="src/catalog.js"></script><script src="src/atlas-panel.js"></script>
-<script src="src/act1.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script><script src="src/guide.js"></script>
+<script src="src/act1.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
+<script src="src/itineraries.js"></script><script src="src/mission.js"></script>
+<script src="src/instrument.js"></script><script src="src/companion.js"></script><script src="src/guide.js"></script>
 </body></html>

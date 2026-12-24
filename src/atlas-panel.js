@@ -6,6 +6,7 @@ function createGameCompass(){
   let card,seen,firstSeen,timer;
   function age(){
     const elapsed=Math.max(0,Math.floor((Date.now()-firstSeen)/1000));
+    if(Date.now()<firstSeen||elapsed>=30){reset();return;}
     $('bearingAge').textContent=elapsed<60?elapsed+' s':'Hace '+Math.floor(elapsed/60)+' min';
   }
   function draw(){
@@ -36,8 +37,8 @@ function createGameCompass(){
       arrow.setAttribute('aria-label','Rumbo de prueba '+side);
       message=side+' · Tramo de prueba';
       panel.dataset.at=String(firstSeen);
-      age();
       timer=setInterval(age,1000);
+      age();
     }else if(question){
       const [key,label,choices]=question;
       message=card.id==='mausoleum'?'¿Entrada vista desde la rueda?':label;
@@ -116,9 +117,10 @@ function setupAtlas(currentZone,gameCompass){
     firstSeen=null;
     inputs.replaceChildren();
     $('cemeteryExample').open=false;
-    selected=PatternCatalog.find(item=>item.id===zone.value);
+    selected=Mission.cards.find(item=>item.id===zone.value);
     card.hidden=!selected;
     if(!selected)return;
+    Instrument.scheme($('atlasScheme'),Mission.describe(selected.id,current()));
     const routes=Navigation.connections(PatternCatalog,selected.id);
     const destination=$('atlasDestination');
     $('atlasLinks').open=false;
@@ -163,7 +165,7 @@ function setupAtlas(currentZone,gameCompass){
     show();
   }
   function list(id){
-    const choices=PatternCatalog.filter(item=>item.act===Number(act.value)&&!item.disabled);
+    const choices=Mission.cards.filter(item=>item.act===Number(act.value)&&!item.disabled);
     zone.replaceChildren(...choices.map(item=>new Option(item.name,item.id)));
     if(id!==undefined&&choices.some(item=>item.id===id))zone.value=id;
     else if(id!==undefined){
@@ -186,16 +188,15 @@ function setupAtlas(currentZone,gameCompass){
     dialog.close();
     $('gameCompass').scrollIntoView({block:'nearest'});
   };
-  $('openAtlas').onclick=()=>{
-    gameCompass.reset();
-    const id=currentZone();
-    act.value=String(PatternCatalog.find(item=>!item.disabled&&item.id===id)?.act||1);
+  function open(id){
+    act.value=String(Mission.cards.find(item=>!item.disabled&&item.id===id)?.act||1);
     list(id);
     dialog.showModal();
     dialog.scrollTop=0;
     clearInterval(ticker);
     ticker=setInterval(age,1000);
-  };
+  }
+  $('openAtlas').onclick=()=>open(currentZone());
   $('closeAtlas').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     if(dialog.open)return;
@@ -203,4 +204,5 @@ function setupAtlas(currentZone,gameCompass){
     zone.replaceChildren();
     reset();
   };
+  return open;
 }

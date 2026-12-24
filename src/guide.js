@@ -65,7 +65,7 @@ function setStatus(id,value){
   save();render();
 }
 // A visible cue belongs to a visit, never to a character or saved profile.
-let cueZone=null;
+let cueZone=null,cueExpiry,visitChanged=true;
 const rejected=new Set();
 const fieldPanel=createFieldPanel(preview);
 function preview(){
@@ -118,6 +118,12 @@ function showClues(zone){
 }
 $('evidence').onchange=()=>{
   $('advice').dataset.at=String(Date.now());
+  clearTimeout(cueExpiry);
+  cueExpiry=setTimeout(()=>{
+    $('evidence').value='-1';
+    delete $('advice').dataset.at;
+    preview();
+  },30000);
   preview();
 };
 $('rejectCue').onclick=()=>{
@@ -141,6 +147,7 @@ function manualSource(){
   $('source').textContent='Selección manual';
 }
 function visit(id,keepRoute=false){
+  visitChanged=true;
   cueZone=null;
   unavailable=false;
   manualSource();
@@ -157,13 +164,16 @@ function showStatus(g){
 }
 const gameCompass=createGameCompass();
 const tabCompass=typeof createTabCompass==='function'?createTabCompass(gameCompass):null;
+const companion=createCompanion();
 function render(){
   const s=current(),zone=atlas[s.zone];
   $('profile').replaceChildren(...profiles.map((p,i)=>new Option(p.name,String(i))));
   $('profile').value=String(active);
   $('zone').querySelector('[data-detected]')?.remove();
   $('zone').value=s.zone;
-  const newVisit=cueZone===null;
+  const sceneId=detected?.id||(unavailable?null:s.zone);
+  const newVisit=visitChanged;
+  visitChanged=false;
   showClues(unavailable?null:s.zone);
   $('zoneInfo').textContent='Acto I  /  '+zone.en;
   $('title').textContent=zone.es;
@@ -178,7 +188,7 @@ function render(){
   $('heading').textContent={explore:'Ruta recomendada',permanent:'Permanentes pendientes',focus:'Destino elegido'}[s.mode];
   if(s.mode==='focus') $('heading').textContent='Destino · '+Act1.entries[s.target].title;
   const rows=unavailable?[]:suggest(s);
-  tabCompass?.visit(detected?.id||(unavailable?null:s.zone),rows,s.mode==='explore'&&s.filter.length>0);
+  tabCompass?.visit(sceneId,rows,!!detected||s.mode==='explore'&&s.filter.length>0,Mission.exit(sceneId,s,rows));
   const localCard=PatternCatalog.find(c=>c.id===s.zone&&c.act===1&&!c.disabled);
   const relevant=s.zone==='mausoleum'?rows.some(r=>r.task.id==='draven'):
     s.zone==='farms'&&(s.mode==='explore'||rows[0]?.route[1]==='village');
@@ -225,17 +235,15 @@ function render(){
     $('tasks').replaceChildren();
   }
   if(detected){
-    const option=new Option(detected.name,'');
-    option.dataset.detected='true';
-    option.disabled=true;
-    $('zone').prepend(option);
-    $('zone').selectedIndex=0;
+    $('zone').value=detected.id;
     $('title').textContent=detected.name;
     $('zoneInfo').textContent='Acto '+detected.act+' / '+detected.en;
     $('clue').textContent='';
     $('heading').textContent=detected.goal;
   }
+  companion.visit(sceneId,s,rows,newVisit);
   $('forward').disabled=unavailable;
+  $('forward').hidden=$('allTasks').hidden=!!detected;
   $('apply').disabled=unavailable;
   $('options').title=unavailable?'Abrir Atlas · F8':'Centro de navegación · F8';
   $('allTasks').disabled=unavailable;
@@ -289,10 +297,20 @@ $('prioritize').onclick=()=>{
 $('leave').onclick=()=>{$('warning').close();proceed();};
 $('forward').onclick=leave;
 $('allTasks').onclick=openJournal;
-$('zone').onchange=e=>visit(e.target.value);
-$('profile').onchange=e=>{
+$('zone').onchange=e=>{
+  const id=e.target.value;
+  if(Object.hasOwn(atlas,id))return visit(id);
   manualSource();
-  cueZone=null;unavailable=false;active=Number(e.target.value);
+  scene(null,Mission.plans.get(id)?.en);
+  $('source').textContent='Selección manual';
+  $('logState').textContent='Desconectado';
+};
+$('profile').onchange=e=>{
+  const zone=current().zone;
+  if(!follow){manualSource();unavailable=false;}
+  cueZone=null;visitChanged=true;active=Number(e.target.value);
+  // Keep the live scene when changing character. Only the journal changes.
+  if(follow&&!unavailable)current().zone=zone;
   save();render();
 };
 $('new').onclick=()=>$('create').showModal();
@@ -305,7 +323,7 @@ $('profileForm').onsubmit=e=>{
     $('alias').reportValidity();return;
   }
   manualSource();
-  cueZone=null;unavailable=false;profiles.push({name,...defaults(),zone:'bank'});active=profiles.length-1;
+  cueZone=null;visitChanged=true;unavailable=false;profiles.push({name,...defaults(),zone:'bank'});active=profiles.length-1;
   $('create').close();$('alias').value='';save();render();
 };
 $('alias').oninput=()=>$('alias').setCustomValidity('');
@@ -329,7 +347,7 @@ function setCompact(compact){
   return resizeQueue;
 }
 $('compact').onclick=()=>setCompact(!document.body.classList.contains('compact'));
-setupAtlas(()=>detected?.id||(unavailable?null:current().zone),gameCompass);
+const previewZone=setupAtlas(()=>detected?.id||(unavailable?null:current().zone),gameCompass);
 const controls=Object.entries(types).map(([id,text])=>{
   const label=element('label'),input=element('input');
   input.type='checkbox';input.value=id;
@@ -343,6 +361,7 @@ function sync(){
   $('sort').disabled=$('limit').disabled=mode==='focus'||mode==='exit';
 }
 function options(){
+  window.dispatchEvent(new Event('aeon-settings'));
   if($('navigator').open)return $('navigator').close();
   if($('warning').open||$('create').open||$('oneConsent')?.open)return;
   // Even an unknown scene can open the Atlas. Never show the previous
@@ -385,15 +404,16 @@ document.addEventListener('keydown',e=>{
   }
 });
 function scene(id,name){
-  detected=id?null:Navigation.identify(PatternCatalog,name);
-  if(detected?.act===1){id=detected.id;detected=null;}
+  visitChanged=true;
+  detected=id?null:Navigation.identify(Mission.cards,name);
+  if(detected&&Object.hasOwn(atlas,detected.id)){id=detected.id;detected=null;}
   cueZone=null;
   unavailable=!id;
   for(const d of document.querySelectorAll('dialog[open]'))d.close();
-  if(document.body.classList.contains('compact'))window.scrollTo(0,0);
+  if(document.body.classList.contains('compact')||follow)window.scrollTo(0,0);
   if(detected){
     $('source').textContent='Acto '+detected.act+' · Atlas';
-    $('logState').textContent=detected.name+' · Siguiendo cambios';
+    $('logState').textContent=detected.name+(follow?' · Siguiendo cambios':' · Consulta puntual');
     render();
     return;
   }
@@ -419,7 +439,10 @@ $('file').onchange=async e=>{
     const text=await f.slice(start).text();
     // If the sample starts inside a chat line, a suffix could look like a scene.
     const sample=start?text.slice(text.indexOf('\n')===-1?text.length:text.indexOf('\n')+1):text;
-    if(token===epoch)scene(Campaign.replay(sample));
+    if(token===epoch){
+      const name=Campaign.replayName(sample);
+      scene(Campaign.resolve(name),name);
+    }
   }catch{if(token===epoch)$('logState').textContent='No se pudo leer el archivo.';}
 };
 let remembered=false,connecting=false,initial=false,steam=false;
@@ -438,7 +461,7 @@ function connectionState(){
 async function stop(forget=false){
   follow=false;initial=false;epoch++;clearTimeout(timer);
   $('logState').textContent='Desconectado';
-  cueZone=null;
+  cueZone=null;visitChanged=true;
   if(detected){detected=null;unavailable=false;}
   render();
   $('source').textContent='Selección manual';
@@ -478,6 +501,7 @@ async function poll(token){
   if(token===epoch)timer=setTimeout(()=>poll(token),600);
 }
 if(invoke){
+  document.body.classList.add('desktop');
   $('native').hidden=false;
   // Navigation away from this document ends polling. Do not leave a global shortcut registered.
   document.querySelector('a[href="lab.html"]').hidden=true;
@@ -542,7 +566,12 @@ if(invoke){
     }finally{key.disabled=false;}
   };
 }
-for(const z of zones)$('zone').add(new Option(z.es,z.id));
+Mission.roman.forEach((roman,index)=>{
+  const group=element('optgroup');
+  group.label='Acto '+roman;
+  for(const z of Mission.plans.values())if(z.act===index+1)group.append(new Option(z.name,z.id));
+  $('zone').append(group);
+});
 for(const g of goals)$('target').add(new Option(g.title,g.id));
 load();$('source').textContent='Selección manual';render();
 // A development-only switch exercises the real WebView2 resize and restore path.

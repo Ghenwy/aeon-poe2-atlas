@@ -143,8 +143,11 @@ def atlas(page):
     page.click("#closeAtlas")
     page.select_option("#zone", "town")
     page.click("#openAtlas")
-    expect(page.locator("#atlasZone")).to_have_value("")
-    expect(page.locator("#atlasCard")).to_be_hidden()
+    expect(page.locator("#atlasZone")).to_have_value("town")
+    expect(page.locator("#atlasCard")).to_be_visible()
+    expect(page.locator("#atlasArrow")).to_be_hidden()
+    expect(page.locator("#atlasText")).to_contain_text("encargos")
+    expect(page.locator("#atlasProject")).to_be_hidden()
     page.click("#closeAtlas")
     assert not errors and not requests, (errors, requests)
 

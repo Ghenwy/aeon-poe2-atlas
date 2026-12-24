@@ -2,6 +2,8 @@
 // A heading is the start of a path on the revealed TAB drawing, not a world bearing.
 const TabRoute=(()=>{
   const {bearing}=typeof module==='undefined'?Pathfinder:require('./engine');
+  const trail=typeof module==='undefined'?TabTrail:require('./tab-trail');
+  const patterns=typeof module==='undefined'?TabPattern:require('./tab-pattern');
   const directions=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
   function cell({step,cols,rows,x0=0,y0=0},{x,y}){
     const u=Math.floor((x-x0)/step),v=Math.floor((y-y0)/step);
@@ -187,7 +189,24 @@ const TabRoute=(()=>{
     }
     return true;
   }
-  function route(grid,start,door,player){
+  function extend(leg,paths,expected,grids,player){
+    if(!leg?.arrow)return leg;
+    const steps=trail.preview(leg,paths,expected);
+    const bends=trail.fit(leg.arrow,steps,paths,(a,b)=>grids.every(grid=>{
+      const index=point(grid,cell(grid,player));
+      const at=p=>{
+        const x=index.x+Math.round(p.x/grid.step),y=index.y+Math.round(p.y/grid.step);
+        return x<0||x>=grid.cols||y<0||y>=grid.rows?-1:y*grid.cols+x;
+      };
+      const i=at(a),j=at(b);
+      return i>=0&&j>=0&&grid.cells[i]===0&&visibleSegment(grid,i,j);
+    }));
+    if(bends.length)leg.bends=bends;
+    const [x,y]=directions['→↘↓↙←↖↑↗'.indexOf(leg.arrow)];
+    if(grids.some(g=>!trial(g,cell(g,player),x,y,40/Math.hypot(x,y))))leg.short=true;
+    return leg;
+  }
+  function route(grid,start,door,player,paths){
     const end=cell(grid,door);
     if(grid.cells[end]!==0)return null;
     const direct=visibleSegment(grid,start,end);
@@ -235,6 +254,7 @@ const TabRoute=(()=>{
     if(!full.length&&options.length!==1)return null;
     const arrow=choose(options);
     if(!arrow)return null;
+    if(paths)paths.push(trail.trace(grid,start,end,dist,next,directions));
     return {state:'route',target:door.id,arrow,cost:dist[start]};
   }
 
@@ -260,7 +280,7 @@ const TabRoute=(()=>{
     return null;
   }
   // Only for a not-yet-revealed destination. A blue boundary is not a door.
-  function explore(grid,start,entry){
+  function explore(grid,start,entry,context){
     if(!entry||!entry.projected&&cell(grid,entry)<0)return null;
     // The projected origin can lie outside the current view. It is a bearing
     // reference only, never a traversable cell or an inferred visible door.
@@ -287,15 +307,22 @@ const TabRoute=(()=>{
         i=next(grid,i,...side);
         if(i>=0&&grid.cells[i])i=-1;
       }
-      if(i>=0)options.push({x:side[0],y:side[1],score:length-75*forward});
+      if(i<0)continue;
+      const end={x:(grid.x0||0)+(origin.x+.5)*grid.step+x*length,
+        y:(grid.y0||0)+(origin.y+.5)*grid.step+y*length};
+      const preference=context?.assess(end);
+      if(preference!=='return')options.push({x:side[0],y:side[1],score:length-75*forward,
+        preference});
     }
-    const arrow=choose(options);
+    const preferred=options.some(o=>o.preference==='favor');
+    if(preferred&&options.some(o=>o.preference==='against'))context.evidence.ranked=true;
+    const arrow=choose(preferred?options.filter(o=>o.preference!=='against'):options);
     return arrow?{state:'explore',target:null,arrow}:null;
   }
 
   // Without a measured entrance, give no directional preference. Look for
   // one clear frontier between two flanks, never for a hidden exit or boss.
-  function frontier(grid,start){
+  function frontier(grid,start,context){
     if(grid.cells[start]!==0)return null;
     const origin=point(grid,start),options=[];
     const fan=Array.from({length:72},(_,k)=>ray(grid,start,origin,k*5,220,true));
@@ -319,16 +346,21 @@ const TabRoute=(()=>{
         return hit?.kind===1&&hit.pixels<=180;
       });
       if(!flank(-1)||!flank(1))continue;
-      options.push({score,side:sector>=start&&sector<=end?directions[sector%72/9]:null});
+      const side=sector>=start&&sector<=end?directions[sector%72/9]:null;
+      const angle=middle*Math.PI/36;
+      const x=(grid.x0||0)+(origin.x+.5)*grid.step+score*Math.cos(angle);
+      const y=(grid.y0||0)+(origin.y+.5)*grid.step+score*Math.sin(angle);
+      options.push({score,side,x,y,cost:score});
     }
     options.sort((a,b)=>a.score-b.score);
-    if(!options.length||options[1]&&options[1].score-options[0].score<Math.max(15,.2*options[0].score))return null;
-    if(!options[0].side)return null;
-    const [x,y]=options[0].side;
+    const available=context?context.select(options):options;
+    if(!available.length||available[1]&&available[1].score-available[0].score<Math.max(15,.2*available[0].score))return null;
+    if(!available[0].side)return null;
+    const [x,y]=available[0].side;
     return {state:'explore',target:null,arrow:bearing({x:0,y:0},{x,y})};
   }
 
-  function plan(grid,obs,targets){
+  function plan(grid,obs,targets,paths,context){
     if(obs.state!=='located'||!['cemetery','tomb','mausoleum'].includes(obs.zone))return [];
     const start=cell(grid,obs.player);
     if(grid.cells[start]!==0)return [];
@@ -336,9 +368,9 @@ const TabRoute=(()=>{
     const valid=[...new Set(targets.filter(id=>wanted.includes(id)))];
     if(!valid.length)return [];
     const visible=valid.map(id=>obs.doors.find(d=>d.id===id)).filter(Boolean);
-    if(visible.length)return visible.map(d=>route(grid,start,d,obs.player)).filter(Boolean);
+    if(visible.length)return visible.map((d,i)=>route(grid,start,d,obs.player,i===0?paths:null)).filter(Boolean);
     if(obs.zone!=='cemetery')return [];
-    return [explore(grid,start,obs.entry)].filter(Boolean);
+    return [explore(grid,start,obs.entry,context)].filter(Boolean);
   }
   // Resolution changes can close a narrow gap or change the leading step.
   // Never vote through a dissent or a grid which has no path.
@@ -401,27 +433,32 @@ const TabRoute=(()=>{
     if(!port)return unknown;
     const door={...port,id:'wheel'};
     const plans=[];
+    let short=false;
     for(const step of [3,4,5,6]){
       const grid=step===3?base:terrain(frame,step,obs.player,level);
       const start=cell(grid,obs.player);
       if(grid.cells[start]!==0)return unknown;
       const path=route(grid,start,door,obs.player);
       if(!path||(path.cost??0)*step/10>2.65*wheel.radius)return unknown;
+      if(path.arrow){
+        const [x,y]=directions['→↘↓↙←↖↑↗'.indexOf(path.arrow)];
+        if(!trial(grid,start,x,y,40/Math.hypot(x,y)))short=true;
+      }
       plans.push([path]);
     }
     const [leg]=consensus(plans,['wheel']);
     if(!leg.arrow)return leg.state==='here'?{state:'mouth',routes:[]}:unknown;
     return {
       state:'probe',
-      routes:[{target:'wheel',state:'probe',arrow:leg.arrow}],
+      routes:[{target:'wheel',state:'probe',arrow:leg.arrow,...(frame.mask&&short?{short}:{})}],
       side:bearing(wheel,port)
     };
   }
   // Compare *feasible* first legs instead of voting between independently
   // chosen best paths. Every grid must have a path to the SAME measured
   // location and fit the entire candidate leg, with no corner cutting.
-  function sharedLeg(grids,player,target){
-    return commonStart(grids,player,[target],false);
+  function sharedLeg(grids,player,target,paths){
+    return commonStart(grids,player,[target],false,25,paths);
   }
   function trial(grid,start,x,y,length){
     let i=start,cost=0;
@@ -432,11 +469,47 @@ const TabRoute=(()=>{
     }
     return {i,cost};
   }
-  function commonStart(grids,player,targets,exploring){
+  // A rounded single heading can clip the inside of a bend. Search for a
+  // *pair* of movements only for an already identified, visible destination.
+  // Both turn points must work on every grid, including a late turn and a
+  // small overrun. Require decreasing cost at both stops, not a sector vote.
+  function corner(grids,player,target,votes){
+    if(grids.length!==4||!target||distance(player,target)<65||
+       !votes.length||votes.some(v=>!v.arrow))return null;
+    const arrows='→↘↓↙←↖↑↗';
+    const proposed=new Set(votes.map(v=>v.arrow));
+    if(proposed.size!==2)return null;
+    let pairs=[];
+    for(let d=0;d<8;d++)for(const turn of [-1,1]){
+      const e=(d+turn+8)%8;
+      if(proposed.has(arrows[d])&&proposed.has(arrows[e]))pairs.push({d,e});
+    }
+    for(const grid of grids){
+      const start=cell(grid,player),end=cell(grid,target);
+      if(!pairs.length||grid.cells[start]!==0||grid.cells[end]!==0)return null;
+      const dist=costs(grid,end,start);
+      if(!Number.isFinite(dist[start])||dist[start]*grid.step/10>2.2*distance(player,target))return null;
+      pairs=pairs.filter(({d,e})=>{
+        const [x,y]=directions[d],[u,v]=directions[e];
+        if(!trial(grid,start,x,y,15))return false;
+        return [6,9].every(length=>{
+          const first=trial(grid,start,x,y,length);
+          if(!first||dist[first.i]>=dist[start])return false;
+          const bend=trial(grid,first.i,u,v,32);
+          if(!bend||dist[bend.i]>=dist[first.i])return false;
+          const total=first.cost+bend.cost,gain=dist[start]-dist[bend.i];
+          return gain>=.78*total&&(total-gain)*grid.step<=115;
+        });
+      });
+    }
+    if(pairs.length!==1)return null;
+    return {arrow:arrows[pairs[0].d],short:true,bends:[arrows[pairs[0].e]]};
+  }
+  function commonStart(grids,player,targets,exploring,stride=25,paths){
     if(!grids.length||!targets.length)return null;
     // Keep only sixteen trial movements. Discard each cost field before
     // building the next, even when several endings share a junction.
-    let trials=[25,12].flatMap(length=>directions.map(([x,y])=>({
+    let trials=[stride,12].flatMap(length=>directions.map(([x,y])=>({
       x,y,length,score:0,straight:true,
       turns:exploring?directions.filter(([u,v])=>x*u+y*v>=0).map(([u,v])=>({u,v})):[]
     })));
@@ -460,6 +533,7 @@ const TabRoute=(()=>{
         if(!trials.length||grid.cells[end]!==0)return null;
         const dist=costs(grid,end,start);
         if(!Number.isFinite(dist[start])||dist[start]*grid.step/10>2.2*distance(player,target))return null;
+        if(paths)paths.push(trail.trace(grid,start,end,dist,next,directions));
         trials=trials.filter(t=>{
           const progress=dist[start]-dist[t.i],extra=t.cost-progress;
           if(progress<=0)return false;
@@ -479,7 +553,7 @@ const TabRoute=(()=>{
         });
       }
     }
-    const full=trials.filter(t=>t.length===25);
+    const full=trials.filter(t=>t.length===stride);
     if(!full.length&&trials.length!==1)return null;
     const arrow=choose(full.length?full:trials);
     if(!arrow)return null;
@@ -493,7 +567,7 @@ const TabRoute=(()=>{
   // A corridor can end at a narrow blue opening. Its two sides may be
   // separated by a caption. Group only adjacent pieces at a similar depth.
   // Aim for the near side of the frontier, never for a point in the fog.
-  function passage(grid,player,entry){
+  function passage(grid,player,entry,context){
     const start=cell(grid,player);
     if(grid.cells[start]!==0||!entry||distance(entry,player)<40)return null;
     const origin=point(grid,start),edges=[],walls=[];
@@ -540,7 +614,7 @@ const TabRoute=(()=>{
       }
       if(left<4||right<4)continue;
       const position={x:Math.round(player.x+x-ux*20),y:Math.round(player.y+y-uy*20)};
-      options.push({position,score:r-50*alignment});
+      if(context?.assess(position)!=='return')options.push({position,score:r-50*alignment});
     }
     options.sort((a,b)=>a.score-b.score);
     if(!options.length||options[1]&&options[1].score-options[0].score<18)return null;
@@ -548,7 +622,7 @@ const TabRoute=(()=>{
   }
   // RF-012. Unknown branches can share the same first movement. Resolve
   // only the prefix which is useful for all competitive, reachable ends.
-  function junction(grids,player){
+  function junction(grids,player,context){
     const reader=typeof module==='undefined'?TabFrontier:require('./tab-frontier');
     const base=grids[0],start=cell(base,player);
     if(base.cells[start]!==0)return null;
@@ -562,22 +636,38 @@ const TabRoute=(()=>{
       const field=costs(grid,from,-1);
       ends=ends.filter(p=>Number.isFinite(field[cell(grid,p)]));
     }
+    if(context)ends=context.select(ends);
     if(!ends.length)return null;
     const limit=ends[0].cost+Math.max(35,.3*ends[0].cost);
     const alternatives=ends.filter(p=>p.cost<=limit);
     if(alternatives.length>5)return null;
-    const leg=commonStart(grids,player,alternatives,true);
+    const paths=[];
+    let leg=commonStart(grids,player,alternatives,true,25,paths);
+    // At a bend a 25 px trial can round up to 30 on the coarsest grid.
+    // Only shorten it for one reachable opening, and only if independent
+    // full paths to that opening agree with the 20 px trial on every grid.
+    if(!leg&&alternatives.length===1){
+      paths.length=0;
+      const step=commonStart(grids,player,alternatives,true,20,paths);
+      if(step&&!step.short&&grids.every(grid=>
+        route(grid,cell(grid,player),alternatives[0],player)?.arrow===step.arrow)){
+        leg={...step,short:true};
+      }
+    }
     if(!leg)return null;
+    extend(leg,paths,grids.length*alternatives.length,grids,player);
     return {state:'probe',routes:[{target:'junction',state:'probe',...leg,branches:alternatives.length}]};
   }
-  function advance(frame,obs,base,level){
+  function advance(frame,obs,base,level,context){
     // A portal is a reason to stop exploring, never proof of a kill.
     if(obs.doors.some(d=>d.id==='portal'))return null;
-    const target=passage(base,obs.player,obs.entry||obs.directionOnly);
+    const target=passage(base,obs.player,obs.entry||obs.directionOnly,context);
     const grids=[base,...[4,5,6].map(step=>terrain(frame,step,obs.player,level))];
-    if(!target)return junction(grids,obs.player);
-    const leg=sharedLeg(grids,obs.player,target);
+    if(!target)return junction(grids,obs.player,context);
+    const paths=[];
+    const leg=sharedLeg(grids,obs.player,target,paths);
     if(!leg)return null;
+    extend(leg,paths,grids.length,grids,obs.player);
     return {state:'probe',routes:[{target:'passage',state:'probe',...leg}]};
   }
   function analyze(frame,zone,targets,previous,exploring=false){
@@ -632,28 +722,45 @@ const TabRoute=(()=>{
     // Never chain estimates. Recheck each partial view against the last
     // measured entrance. Keep only the markers of this observation.
     if(partial)registration.outline=previous;
+    // Keep only an offset relative to the measured entry. Consult it only
+    // after the contour and control shifts independently confirm alignment.
+    let context=null;
+    if(frame.mask&&explorationTarget(zone,targets,obs)){
+      const offset=registration.state==='aligned'&&previous?.offset;
+      const from=offset&&{x:obs.entry.x+offset.x,y:obs.entry.y+offset.y};
+      if(!partial)registration.outline.offset={x:obs.player.x-obs.entry.x,y:obs.player.y-obs.entry.y};
+      context=patterns.context(zone,base,obs,from);
+    }
     // A portal is a second way back to the same zone, never proof of progress.
     if(targets.includes('cemetery')&&obs.doors.some(d=>d.id==='portal'))targets=['portal',...targets];
     const visible=[...new Set(targets.filter(id=>obs.doors.some(d=>d.id===id)))];
     if(zone==='mausoleum'&&targets[0]==='draven'){
       const wheel=probeWheel(frame,obs,base,level);
-      const leg=wheel.state==='located'?advance(frame,obs,base,level):null;
-      return {...(leg||wheel),source,entry:obs.entry.id,registration};
+      const leg=wheel.state==='located'?advance(frame,obs,base,level,context):null;
+      return {...(leg||wheel),source,entry:obs.entry.id,registration,evidence:leg?context?.evidence:undefined};
     }
     if(zone==='tomb'&&targets[0]==='asinia'){
-      const leg=advance(frame,obs,base,level);
-      if(leg)return {...leg,source,entry:obs.entry.id,registration};
+      const leg=advance(frame,obs,base,level,context);
+      if(leg)return {...leg,source,entry:obs.entry.id,registration,evidence:context?.evidence};
     }
     const grids=targets.length?[base,...[4,5,6].map(step=>terrain(frame,step,obs.player,level))]:[];
-    const plans=grids.map(grid=>plan(grid,obs,targets));
+    const paths=[];
+    const plans=grids.map(grid=>plan(grid,obs,targets,paths,context));
     const routes=consensus(plans,visible);
-    // An unresolved tie on one scale may still leave a shared full leg.
-    // Never override a concrete dissent, a reported arrival or a missing path.
+    if(routes[0]?.target===visible[0])extend(routes[0],paths,grids.length,grids,obs.player);
+    // A close corner has its own two-leg proof. Otherwise an unresolved
+    // tie on one scale may still leave a shared full leg.
     for(const row of routes){
-      if(row.state!=='marker'||zone!=='cemetery')continue;
+      if(row.state!=='marker')continue;
       const votes=plans.map(plan=>plan.find(p=>p.target===row.target)).filter(Boolean);
-      if(!votes.length||votes.some(v=>!v.arrow||v.arrow!==votes[0].arrow))continue;
       const door=obs.doors.find(d=>d.id===row.target);
+      const pair=frame.mask&&corner(grids,obs.player,door,votes);
+      if(pair){
+        Object.assign(row,pair,{state:'route'});
+        continue;
+      }
+      if(zone!=='cemetery')continue;
+      if(!votes.length||votes.some(v=>!v.arrow||v.arrow!==votes[0].arrow))continue;
       const leg=sharedLeg(grids,obs.player,door);
       if(leg&&!leg.short&&leg.arrow===votes[0].arrow){
         row.state='route';
@@ -672,49 +779,97 @@ const TabRoute=(()=>{
       const door=obs.doors.find(d=>d.id===row.target);
       if(door&&distance(door,obs.player)>20)marks[row.target]=bearing(obs.player,door);
     }
-    return {state:routes[0]?.state||'located',routes,marks,source,entry:obs.entry.id,registration};
+    return {state:routes[0]?.state||'located',routes,marks,source,entry:obs.entry.id,registration,evidence:context?.evidence};
+  }
+  function explorationTarget(zone,targets,obs){
+    return (zone==='cemetery'?['tomb','mausoleum']:['asinia','draven']).includes(targets[0])&&
+      !obs.doors.some(d=>d.id==='portal'||targets.includes(d.id));
   }
   // Survey works only with the one-shot adapter, in known non-town scenes.
-  // It carries neither an outline nor a heading over to a subsequent read.
+  // Optional continuity identifies the drawing only. Never reuse a heading,
+  // target or previous floor. Original expiry also applies to a matched view.
   function fieldZone(zone){
-    const act=typeof module==='undefined'?Act1:require('./act1');
-    const catalog=typeof module==='undefined'?PatternCatalog:require('./catalog');
-    return typeof zone==='string'&&zone!=='town'&&
-      (Object.hasOwn(act.atlas,zone)||catalog.some(c=>c.id===zone&&!c.disabled));
+    const mission=typeof module==='undefined'?Mission:require('./mission');
+    return mission.plans.get(zone)?.field===true;
   }
-  function survey(frame,zone,goal){
+  function survey(frame,zone,goal,destination=null,session=null){
     const blank=state=>({state,routes:[],source:'survey'});
     if(!fieldZone(zone)||!['frontier','waypoint'].includes(goal))return blank('unsupported');
     const reader=typeof module==='undefined'?TabMap:require('./tab-map');
     const obs=reader.references(frame);
-    if(obs.state!=='located')return blank(obs.state);
+    const partial=obs.state==='noReference',prior=session?.previous;
+    if(partial){
+      if(goal==='waypoint')return blank('noWaypoint');
+      if(goal!=='frontier'||prior?.mode!=='survey'||prior.zone!==zone||
+         !(session.at>=prior.at&&session.at-prior.at<30000))return blank(obs.state);
+    }else if(obs.state!=='located')return blank(obs.reason||obs.state);
     const allowed={
       cemetery:['tomb','mausoleum','tangle'],mausoleum:['cemetery','portal'],tomb:['cemetery','portal'],
-      hunt:['cemetery'],tangle:['cemetery'],wood:['tangle']
+      hunt:['cemetery'],tangle:['cemetery'],wood:['tangle'],quarry:['mine']
     };
     if(obs.doors.some(d=>!allowed[zone]?.includes(d.id)))return blank('conflict');
     if(goal==='waypoint'&&!obs.waypoint)return blank('noWaypoint');
-    const visible=goal==='waypoint'?['waypoint']:[];
-    const grids=[3,4,5,6].map(step=>terrain(frame,step,obs.player));
+    // A named exit is stronger than an unrelated blue patch near the player.
+    // Never use the direction to the label as the first walking direction.
+    const door=goal==='waypoint'?obs.waypoint:obs.doors.find(d=>d.id===destination);
+    const visible=door?[door.id]:[];
+    const base=terrain(frame,3,obs.player);
+    let registration,from,source='survey';
+    if(partial){
+      const align=typeof module==='undefined'?TabAlign:require('./tab-align');
+      const pose=align.locate(base,prior);
+      if(!pose||register(base,{zone,entry:pose},prior).state!=='aligned')return blank('unaligned');
+      registration={outline:prior};
+      from=pose;
+      source='alignment';
+    }else if(session&&goal==='frontier'&&Number.isFinite(session.at)){
+      if(!door&&prior?.mode==='survey'&&prior.zone===zone&&session.at>=prior.at&&session.at-prior.at<30000){
+        const align=typeof module==='undefined'?TabAlign:require('./tab-align');
+        const pose=align.locate(base,prior);
+        if(pose&&register(base,{zone,entry:pose},prior).state==='aligned')from=pose;
+      }
+      const {outline}=register(base,{zone,entry:obs.player});
+      if(outline.points.length>=320)registration={outline:{...outline,mode:'survey',at:session.at}};
+    }
+    const context=door?null:patterns.context(zone,base,obs,from);
+    const grids=[base,...[4,5,6].map(step=>terrain(frame,step,obs.player))];
+    const paths=[];
     const plans=grids.map(grid=>{
       const start=cell(grid,obs.player);
       if(grid.cells[start]!==0)return [];
-      const leg=goal==='waypoint'?route(grid,start,obs.waypoint,obs.player):frontier(grid,start);
+      const leg=door?route(grid,start,door,obs.player,paths):frontier(grid,start,context);
       return leg?[leg]:[];
     });
     const routes=consensus(plans,visible);
     // All zones share this geometry pass. It never names a destination or
     // displaces a local disagreement, a return request or a known portal.
-    if(goal==='frontier'&&plans.every(rows=>!rows.length)&&
+    if(!door&&!routes.length&&
        !obs.doors.some(d=>d.id==='portal'||distance(d,obs.player)<=20)){
-      const leg=junction(grids,obs.player);
-      if(leg)return {...leg,source:'survey',marks:{}};
+      const votes=plans.flat();
+      if(votes.every(v=>v.arrow===votes[0].arrow)){
+        const leg=junction(grids,obs.player,context);
+        if(leg&&votes.every(v=>v.arrow===leg.routes[0].arrow)){
+          return {...leg,source,registration,marks:{},evidence:context?.evidence};
+        }
+      }
+    }
+    if(door){
+      extend(routes[0],paths,grids.length,grids,obs.player);
+      if(routes[0]?.state==='marker'){
+        const pair=corner(grids,obs.player,door,plans.flat());
+        if(pair)Object.assign(routes[0],pair,{state:'route'});
+      }
     }
     const marks={};
-    if(routes[0]?.state==='marker'&&distance(obs.player,obs.waypoint)>20){
-      marks.waypoint=bearing(obs.player,obs.waypoint);
+    if(routes[0]?.state==='marker'&&distance(obs.player,door)>20){
+      marks[door.id]=bearing(obs.player,door);
     }
-    return {state:routes[0]?.state||'surveyed',source:'survey',routes,marks};
+    // At a rejected U-turn, repeating F9 in place must not erase the only
+    // evidence against that arm or renew its original time limit.
+    const retained=context?.evidence.avoided&&prior?{outline:prior}:undefined;
+    return {state:routes[0]?.state||'surveyed',source,registration:routes[0]?.arrow?registration:retained,routes,marks,
+      evidence:context?.evidence,
+      reason:routes.length?undefined:plans.some(rows=>rows.length)?'split':'noFrontier'};
   }
   return {terrain,plan,consensus,register,analyze,fieldZone,survey,sharedLeg,passage};
 })();

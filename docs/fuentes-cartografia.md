@@ -1,5 +1,7 @@
 # Investigación de patrones de campaña · 16-12-2026
 
+**22-12-2026.** [Fuentes por acto y contraste de los cinco ejemplos de Mawdun](v6.md#de-los-ejemplos-a-una-indicación) · [Villafrey y visores](analisis-overlay.md). Los 125 esquemas de tareas y las 331 láminas inventariadas cuentan unidades distintas.
+
 **Actualización**. La [auditoría posterior](patrones.md) amplía el inventario inicial con verificación de los 331 archivos, lectura visual por grupos, examen individual de tres series completas y 30 fichas de consulta. Los límites de lectura descritos más abajo corresponden al primer corte.
 
 Antes de pedir recorridos, buscar qué referencia predice el siguiente paso, rastrear su origen y anotar qué la refutaría. El jugador contrasta hipótesis concretas mientras juega. La campaña debe funcionar con exploración parcial. Ver [PRD](PRD.md), [antecedentes](investigacion.md) y [atlas](atlas.md).
@@ -51,6 +53,8 @@ Revisión visual focal del cementerio, [ejemplo 1](https://github.com/Lailloken/
 Campo de diseño, sin imágenes guardadas. En la vista aportada se leen Tumba de la consorte, Proclamación de Asinia y un punto de control cercano. La entrada aparece a la derecha y algo por debajo del transportador en la proyección TAB de esta visita. Es comprobación retrospectiva del destino. No acredita que se pudiera predecir antes, que se haya derrotado a Asinia ni que el Mausoleo esté al otro lado. Las vistas de esta visita no se reservan para evaluación independiente.
 
 ## Otras fuentes y procedencia
+
+[Uso en la v6.4](motor-v64.md#qué-otras-referencias-influyen). Se conservan las fuentes distintas de un dato y se evita duplicar una muestra por aparecer en varias guías.
 
 - [PoE2DB ES](https://poe2db.tw/sp/Cemetery_of_the_Eternals) y [EN](https://poe2db.tw/us/Cemetery_of_the_Eternals), nombres y cuatro conexiones. [Exiles Base](https://exilesbase.com/blog/poe2-act-1-walkthrough), secuencias de campaña. [BuffForge](https://buffforge.com/path-of-exile-2/campaign-checklist/) y [Mobalytics permanentes](https://mobalytics.gg/poe-2/guides/permanent-buff), recompensas. Ninguna conexión por sí sola demuestra un rumbo.
 - [ExileCompass](https://github.com/juddisjudd/exilecompass/tree/78c5392073fdb085d288b9d01e60ccfd8792154c/src/lib/data/campaign) separa actos 1–6, escenas y objetivos. Su [widget de mapas](https://github.com/juddisjudd/exilecompass/blob/78c5392073fdb085d288b9d01e60ccfd8792154c/src/lib/components/ActDecoderWidget.svelte) usa el manifiesto poe1. No contar esos mapas como PoE 2.

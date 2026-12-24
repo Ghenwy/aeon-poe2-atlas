@@ -1,4 +1,5 @@
-//! Windows-only, foreground-only. One visible ROI. No process access or input hooks.
+//! Only PoE or the explicitly armed panel in front. One visible region.
+use super::gate::Target;
 use super::mask::{self, Crop};
 use std::mem::size_of;
 use std::ptr::{null, null_mut};
@@ -17,14 +18,18 @@ type Result<T> = std::result::Result<T, &'static str>;
 
 // Require both the expected game window class and title. Never collect the
 // title or the contents of some other foreground window.
-pub fn foreground() -> Option<usize> {
+fn target(game: usize, panel: Option<usize>, focus: usize) -> Option<Target> {
+    if game == 0 || focus == 0 || (focus != game && panel != Some(focus)) { return None; }
+    Some(Target { game, panel, focus })
+}
+
+pub fn foreground(panel: Option<usize>) -> Option<Target> {
     unsafe {
-        let active = GetForegroundWindow();
-        if active.is_null() || active != FindWindowW(w!("POEWindowClass"), w!("Path of Exile 2")) {
-            return None;
-        }
-        if IsIconic(active) != 0 || IsWindowVisible(active) == 0 { return None; }
-        Some(active as usize)
+        let active = GetForegroundWindow() as usize;
+        let game = FindWindowW(w!("POEWindowClass"), w!("Path of Exile 2"));
+        let selected = target(game as usize, panel, active)?;
+        if IsIconic(game) != 0 || IsWindowVisible(game) == 0 { return None; }
+        Some(selected)
     }
 }
 
@@ -58,6 +63,21 @@ impl Region {
         })
     }
 
+    fn exclude_panel(&mut self, origin: POINT, rect: RECT) -> Result<()> {
+        let crop = &mut self.crop;
+        // Reserve the non-client area and a small border around our own HWND.
+        let x = origin.x + crop.left as i32;
+        let y = origin.y;
+        let h = |n: i32| (n - x).clamp(0, crop.columns as i32) as usize;
+        let v = |n: i32| (n - y).clamp(0, crop.rows as i32) as usize;
+        let (l, t, r, b) = (h(rect.left-12), v(rect.top-12), h(rect.right+12), v(rect.bottom+12));
+        if l == 0 && t == 0 && r == crop.columns && b == crop.rows {
+            return Err("panel");
+        }
+        if l < r && t < b { crop.panel = Some([l, t, r, b]); }
+        Ok(())
+    }
+
     fn obscured(&self, origin: POINT, rect: RECT) -> bool {
         let c = self.crop;
         let left = origin.x + c.left as i32;
@@ -81,9 +101,12 @@ fn passive_layer(style: u32, r: RECT, area: Region, origin: POINT) -> bool {
 
 fn game_at_samples(hwnd: HWND, area: Region, origin: POINT) -> bool {
     let crop = area.crop;
+    let mut verified = false;
     for x in [crop.left + 2, crop.width / 2, crop.left + crop.columns - 3] {
         for y in [2, crop.rows / 2, crop.rows - 3] {
             if x < crop.left + crop.chat_right && y >= crop.chat_top { continue; }
+            if crop.covered(x-crop.left, y) { continue; }
+            verified = true;
             let point = POINT { x: origin.x + x as i32, y: origin.y + y as i32 };
             unsafe {
                 let top = WindowFromPoint(point);
@@ -91,17 +114,23 @@ fn game_at_samples(hwnd: HWND, area: Region, origin: POINT) -> bool {
             }
         }
     }
-    true
+    verified
 }
 
 // Inspect only the geometry above the game. Stop on uncertainty. No titles,
 // process IDs, content or persistent window inventory.
-fn unobstructed(hwnd: HWND, area: Region, origin: POINT) -> Result<()> {
+fn unobstructed(hwnd: HWND, area: Region, origin: POINT, panel: Option<usize>) -> Result<()> {
     let mut above = hwnd;
     for _ in 0..128 {
         unsafe {
             above = GetWindow(above, GW_HWNDPREV);
-            if above.is_null() { return Ok(()); }
+            if above.is_null() {
+                if panel.is_some() && !game_at_samples(hwnd, area, origin) { return Err("obscured"); }
+                return Ok(());
+            }
+            // Only the exact registered main window, and only after its
+            // footprint has been removed from both the DC and routing mask.
+            if Some(above as usize) == panel { continue; }
             if IsWindowVisible(above) == 0 || IsIconic(above) != 0 { continue; }
             let mut r = RECT::default();
             if GetWindowRect(above, &mut r) == 0 { return Err("changed"); }
@@ -118,7 +147,7 @@ fn unobstructed(hwnd: HWND, area: Region, origin: POINT) -> Result<()> {
     Err("obscured")
 }
 
-fn region(hwnd: HWND) -> Result<Region> {
+fn region(hwnd: HWND, panel: Option<usize>) -> Result<Region> {
     let mut rect = RECT::default();
     let mut origin = POINT::default();
     let mut info = MONITORINFOEXW::default();
@@ -131,8 +160,19 @@ fn region(hwnd: HWND) -> Result<Region> {
             return Err("window");
         }
     }
-    let area = Region::new(info, origin, rect)?;
-    unobstructed(hwnd, area, origin)?;
+    let mut area = Region::new(info, origin, rect)?;
+    if let Some(id) = panel {
+        let host = id as HWND;
+        let mut r = RECT::default();
+        unsafe {
+            if host.is_null() || host == hwnd || IsIconic(host) != 0 || IsWindowVisible(host) == 0
+                || GetWindowRect(host, &mut r) == 0 || r.right <= r.left || r.bottom <= r.top {
+                return Err("changed");
+            }
+        }
+        area.exclude_panel(origin, r)?;
+    }
+    unobstructed(hwnd, area, origin, panel)?;
     Ok(area)
 }
 
@@ -234,6 +274,11 @@ fn copy_once(source: HDC, crop: Crop, x: i32, y: i32) -> Result<Dib> {
             crop.chat_right as i32, crop.rows as i32) <= NULLREGION {
             return Err("clip");
         }
+        if let Some([l, t, r, b]) = crop.panel {
+            if ExcludeClipRect(memory.dc, l as i32, t as i32, r as i32, b as i32) <= NULLREGION {
+                return Err("panel");
+            }
+        }
         if BitBlt(memory.dc, 0, 0, crop.columns as i32, crop.rows as i32,
             source, x + crop.left as i32, y, SRCCOPY) == 0 || GdiFlush() == 0 {
             return Err("copy");
@@ -242,23 +287,68 @@ fn copy_once(source: HDC, crop: Crop, x: i32, y: i32) -> Result<Dib> {
     Ok(memory)
 }
 
-pub fn read_map(expected: usize) -> Result<Vec<u8>> {
-    if expected == 0 { return Err("foreground"); }
-    if foreground() != Some(expected) { return Err("changed"); }
-    let hwnd = expected as HWND;
-    let area = region(hwnd)?;
+pub fn read_map(expected: Target) -> Result<Vec<u8>> {
+    if expected.game == 0 { return Err("foreground"); }
+    let current = || {
+        if foreground(expected.panel) != Some(expected) { return Err("changed"); }
+        region(expected.game as HWND, expected.panel)
+    };
+    let area = current()?;
     let mut memory = {
         let source = MonitorDC::open(&area)?;
-        if foreground() != Some(expected) || region(hwnd)? != area { return Err("changed"); }
+        if current()? != area { return Err("changed"); }
         copy_once(source.0, area.crop, area.x, area.y)?
     };
-    if foreground() != Some(expected) || region(hwnd)? != area { return Err("changed"); }
+    if current()? != area { return Err("changed"); }
     mask::encode(area.crop, memory.bytes())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_the_opted_in_panel_or_the_game_can_be_in_front() {
+        assert!(target(9, Some(12), 12).is_some());
+        assert!(target(9, Some(12), 9).is_some());
+        assert!(target(9, None, 9).is_some());
+        assert!(target(9, None, 12).is_none());
+        assert!(target(9, Some(12), 7).is_none());
+        assert!(target(0, Some(12), 12).is_none());
+        assert_ne!(target(9, Some(12), 12), target(9, Some(12), 9));
+    }
+
+    #[test]
+    fn panel_is_clipped_before_copy_and_remains_unknown_after_encoding() {
+        let mut info = MONITORINFOEXW::default();
+        info.monitorInfo.rcMonitor = RECT { left: -1920, top: -30, right: 0, bottom: 1050 };
+        info.szDevice[0] = 65;
+        let origin = POINT { x: -1800, y: 30 };
+        let mut area = Region::new(info, origin, RECT { left: 0, top: 0, right: 1440, bottom: 900 }).unwrap();
+        assert_eq!(area.exclude_panel(origin, RECT { left: -1900, top: 20, right: -360, bottom: 930 }), Err("panel"));
+        area.exclude_panel(origin, RECT { left: -1900, top: 150, right: -1380, bottom: 610 }).unwrap();
+        let crop = area.crop;
+        assert_eq!(crop.panel, Some([0, 108, 432-crop.left, 592]));
+        let mut source = Dib::new(null_mut(), crop.width, crop.height).unwrap();
+        for p in source.bytes().chunks_exact_mut(4) { p.copy_from_slice(&[153,112,111,255]); }
+        let mut out = copy_once(source.dc, crop, 0, 0).unwrap();
+        let data = out.bytes();
+        let offset = 4 * (200 * crop.columns + 431 - crop.left);
+        assert_eq!(&data[offset..offset+8], &[0,0,0,0,153,112,111,255]);
+        let encoded = mask::encode(crop, data).unwrap();
+        let mut flags = Vec::new();
+        for pair in encoded[4..].chunks_exact(4) {
+            let count = u16::from_le_bytes([pair[0],pair[1]]) as usize;
+            flags.resize(flags.len() + count, u16::from_le_bytes([pair[2],pair[3]]));
+        }
+        let edge = 200 * crop.width + 432;
+        assert_eq!(&flags[edge-1..edge+1], &[4096,1]);
+        data[offset..offset+4].fill(255);
+        assert_eq!(mask::encode(crop, data).unwrap(), encoded);
+        let mut all = crop;
+        all.panel = Some([0,0,all.columns,all.rows]);
+        assert!(matches!(copy_once(source.dc, all, 0, 0), Err("panel")));
+    }
 
     #[test]
     fn offset_clipping_in_a_memory_surface() {
@@ -321,6 +411,6 @@ mod tests {
         let end = start + crop.chat_right * 4;
         assert!(data[start..end].iter().all(|v| *v == 0));
         assert_eq!(&data[end..end + 3], &[153, 112, 111]);
-        assert_eq!(read_map(0), Err("foreground"));
+        assert_eq!(read_map(Target { game: 0, panel: None, focus: 0 }), Err("foreground"));
     }
 }

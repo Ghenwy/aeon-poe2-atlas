@@ -1,5 +1,44 @@
 # Repetir la verificación
 
+## v6.4 · Motor y contornos
+
+Ejecutar `node --test` y `node tools/validate-patterns.mjs` sin conexión. El segundo comando deja fuera cada lámina evaluada y comprueba 48 ejemplos con punto y dos series de 384 perturbaciones. La fila pointDimmed es un subconjunto. Las medidas se refieren a sectores de dibujos. [Interpretación y límites](../docs/motor-v64.md).
+
+Para reproducir el proceso de investigación con red y Pillow 13, ejecutar `python tools/decoder_patterns.py --check`. Sin el argumento se regenera el archivo de estadísticas. Ninguna de las dos operaciones forma parte del ejecutable. La repetición de las 16 vistas privadas comprueba ahora el primer tramo con la máscara original y corta cada dirección con una pared y una exclusión por separado.
+
+## Panel interactivo, giros, misiones y Mawdun
+
+En una copia aislada de trabajo con los requisitos indicados abajo. Preparar sustituye `site` o `dist`. El bloque siguiente usa datos sintéticos. Comprobar cada código de salida antes de continuar.
+
+```powershell
+node --test
+node tools/prepare.mjs
+python tests/browser_smoke.py
+python tests/guide_smoke.py
+python tests/e2e/atlas.py
+python tests/regression/campaign.py
+node tools/prepare.mjs --native --tab-lab --f9
+python tests/e2e/play.py
+python tests/e2e/companion.py
+python tests/e2e/panel.py
+python tests/e2e/junction.py --synthetic
+```
+
+En Windows, con el ejecutable y codificador del [ensayo local F9](#ensayo-local-f9), ejecutar también `python tests/e2e/companion.py local/bearing/release/aeon-pathfinder.exe`. Las repeticiones siguientes son opcionales y privadas. Requieren los dos recortes de diseño originales de Cantera y Mina, respectivamente, suministrados fuera de Git. Sustituir solo las rutas de ejemplo. Añadir la ruta al ejecutable como último argumento para verificar la geometría en WebView2 aislado.
+
+```powershell
+python tests/e2e/quarry.py local/tab-mask.exe cantera.png
+python tests/e2e/mine.py local/tab-mask.exe mina.png
+```
+
+Para comprobar la cruz con oclusiones controladas, usar `python tests/e2e/cross.py local/tab-mask.exe @muestras`. La lista privada `$muestras` contiene en orden las nueve imágenes de F9 descritas más abajo, el cruce de la Tumba, los dos casos de avance en la Tumba, los cuatro accesos tapados, la Cantera y la Mina. Se retiran solo rasgos de las máscaras temporales. En la primera muestra ya faltan los extremos inferiores y el lector debe abstenerse al debilitar la parte superior.
+
+El caso de la Mina coloca un único recorte en dos posiciones, una con transportador excluido y otra con el icono visible. Comprueba el giro, los rechazos, la separación entre regreso y exploración y el descarte de los datos. Tanto en Mina como en Cantera se comprueban tres posiciones de ventana simuladas sobre la máscara. El ensayo de cruces ahora reproduce también las 16 secuencias originales sin historial, las dos puntas superiores ausentes a la vez y dos controles sin centro por muestra. [Resultados y límites](../docs/v6.md#evidencia-y-límites).
+
+La prueba del panel reproduce la vista de Halani desplazada hasta la esfera. Verifica cancelación, atajo ocupado, activación voluntaria sin abrir otra ventana, un giro y dos giros posteriores, cambio de tamaño, caducidad, fallo de recorte, transición, revocación en plena lectura, F8 y totales. Usa eventos simulados en Chromium. El anfitrión oculto de Windows debe rechazar ambos botones de activación. En partida queda probar una sola pulsación física en un cruce natural con TAB, panel a un lado y regreso desmarcado. Comprobar si el contador avanza una unidad, si el primer paso es transitable y si la previsión concuerda con el siguiente recodo.
+
+## Entorno y pruebas generales
+
 Desde la raíz de un clon limpio con Node ≥22.16, Python y Playwright 1.55.0 con Chromium, Rust estable x64 MSVC, Build Tools C++, SDK y WebView2 para Windows. Revisar site/ y dist/ antes de generar porque prepare.mjs sustituye su contenido. Usar datos ficticios y ejecutar cada paso comprobando su código de salida.
 
 ```powershell
@@ -119,7 +158,7 @@ Partir de la compilación local con `--f9` y volver a compilar el adaptador de p
 python tests/e2e/covered_door.py local/compass-audit/tab-mask.exe entrada.png visor1.png visor2.png panel.png
 ```
 
-La prueba no necesita abrir el juego. Coloca las muestras aportadas en el formato de prueba de 2560 × 1440 sin interpolar píxeles. Las zonas restantes carecen de señal. Se exigen dos rutas y dos marcas sin giro, ausencia de promoción con destino distinto y rechazo al retirar el rótulo solapado. Los cuatro recortes no son instancias independientes. El caso sintético de `tests/tab-map.test.js` es portable sin ficheros privados.
+La prueba no necesita abrir el juego. Coloca las muestras aportadas en el formato de prueba de 2560 × 1440 sin interpolar píxeles. Las zonas restantes carecen de señal. Se exigen cuatro rutas, dos con el mismo paso corto ↓ seguido de ↘ y retorno a marca al bloquear cualquiera de los tramos, ausencia de promoción con destino distinto y rechazo al retirar el rótulo solapado. Los cuatro recortes no son instancias independientes. El caso sintético de `tests/tab-map.test.js` es portable sin ficheros privados.
 
 ### Menú y marca
 
@@ -152,6 +191,6 @@ python tests/e2e/junction.py --synthetic
 node tools/prepare.mjs --native
 ```
 
-El tercer comando usa una máscara artificial y el adaptador simulado con el visor real en Chromium. Para cada una de las 38 escenas hay dos consultas al principio, un tramo común, un cruce con dos opciones y dos controles cerrando lados opuestos. Se desplaza el dibujo para mantener el transportador visible en el cruce. Las cuatro negativas adicionales cubren muro, franja excluida, referencia ausente y escena incompatible. Una zona desconocida no debe pedir otra lectura. Total de 232 peticiones de prueba. Se comprueban contador, descarte, ausencia de escrituras de progreso y retirada de la flecha. CI solo ejecuta datos sintéticos.
+El tercer comando usa una máscara artificial y el adaptador simulado con el visor real en Chromium. Para cada una de las 119 escenas hay dos consultas al principio, un tramo común, un cruce con dos opciones y dos controles cerrando lados opuestos. Se desplaza el dibujo para mantener el transportador visible en el cruce. Las cuatro negativas adicionales cubren muro, franja excluida, referencia ausente y escena incompatible. Una zona desconocida no debe pedir otra lectura. Total de 718 peticiones de prueba. Se comprueban contador, descarte, ausencia de escrituras de progreso y retirada de la flecha. CI solo ejecuta datos sintéticos.
 
 Si ya se dispone del recorte de desarrollo de F9 ×19, con la interfaz de ensayo preparada y el adaptador compilado según [Ensayo local F9](#ensayo-local-f9), ejecutar `python tests/e2e/junction.py local/tab-mask.exe cruce.png`. Añadir la ruta de un ejecutable de ensayo como argumento final para la medición en WebView2 aislado. El recorte no forma parte del repositorio. La reproducción mide una posición observada y nueve virtuales sobre el mismo dibujo. [Protocolo de revisión independiente](last-user/README.md#evaluación-independiente-de-la-brújula).

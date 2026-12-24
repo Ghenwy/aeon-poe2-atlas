@@ -16,12 +16,13 @@ fn key() -> Shortcut {
     Shortcut::new(None, Code::F9)
 }
 
-pub fn start(app: &AppHandle) -> Result<(), String> {
+pub fn start(app: &AppHandle, panel: Option<usize>) -> Result<(), String> {
     if super::hud::testing() {
         // The WebView2 test bridge has no route to game pixels or real hotkeys.
         return Err("isolated".into());
     }
-    app.global_shortcut().on_shortcut(key(), |app, _, event| {
+    if app.global_shortcut().is_registered(key()) { return Err("busy".into()); }
+    app.global_shortcut().on_shortcut(key(), move |app, _, event| {
         let session = app.state::<Session>();
         let token = {
             let Ok(mut gate) = session.0.lock() else { return; };
@@ -29,7 +30,7 @@ pub fn start(app: &AppHandle) -> Result<(), String> {
                 gate.release();
                 return;
             }
-            gate.press(Instant::now(), window::foreground)
+            gate.press(Instant::now(), || window::foreground(panel))
         };
         if let (Some(ticket), Some(main)) = (token, app.get_webview_window("main")) {
             // The UI can decline if the current zone is unsupported or changing.
@@ -55,8 +56,13 @@ pub fn stop(app: &AppHandle) {
 pub fn consume(app: &AppHandle, ticket: u32) -> Result<Vec<u8>, &'static str> {
     let session = app.state::<Session>();
     let expected = session.0.lock().map_err(|_| "disabled")?.consume(ticket, Instant::now())?;
-    if app.get_webview_window("compass").is_none() || super::hud::testing() {
-        return Err("disabled");
+    if super::hud::testing() { return Err("disabled"); }
+    let visor = app.get_webview_window("compass").is_some();
+    match expected.panel {
+        Some(id) if !visor && app.get_webview_window("main")
+            .and_then(|main| main.hwnd().ok()).map(|h| h.0 as usize) == Some(id) => {}
+        None if visor => {}
+        _ => return Err("disabled"),
     }
     window::read_map(expected)
 }

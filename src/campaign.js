@@ -4,18 +4,26 @@ const Campaign=(()=>{
   const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
   const names=new Map(zones.flatMap(z=>[z.es,z.en].map(name=>[normalize(name),z.id])));
   function resolve(s){return typeof s==='string'?names.get(normalize(s))||null:null;}
-  function parse(line){
+  function sceneName(line){
     const m=/^(?:[^\[\]\r\n]*\[INFO Client \d+\] )?\[SCENE\] Set Source \[([^\[\]\r\n]{1,120})\]$/.exec(line.trim());
     if(!m||!m[1].trim()||m[1].startsWith('('))return undefined;
-    return resolve(m[1]);
+    return m[1];
   }
-  function replay(text){
+  function parse(line){
+    const name=sceneName(line);
+    return name===undefined?undefined:resolve(name);
+  }
+  function replayName(text){
     let zone;
     for(const line of text.split(/\r?\n/)){
-      const found=parse(line);
+      const found=sceneName(line);
       if(found!==undefined)zone=found;
     }
     return zone;
+  }
+  function replay(text){
+    const name=replayName(text);
+    return name===undefined?undefined:resolve(name);
   }
   const statuses={unknown:'Sin confirmar',pending:'Pendiente',done:'Completado',skip:'Omitido',locked:'Bloqueado',na:'No aplicable'};
   const defaults=()=>({zone:'hunt',status:{},filter:Object.keys(types),scope:'zone',sort:'priority',mode:'explore',limit:3,target:'spirit'});
@@ -88,6 +96,6 @@ const Campaign=(()=>{
     if(s.sort==='near')rows.sort((a,b)=>a.route.length-b.route.length);
     return rows.slice(0,s.limit);
   }
-  return {resolve,parse,replay,statuses,defaults,path,unmet,forward,warnings,suggest};
+  return {resolve,parse,replay,replayName,statuses,defaults,path,unmet,forward,warnings,suggest};
 })();
 if(typeof module!=='undefined')module.exports=Campaign;

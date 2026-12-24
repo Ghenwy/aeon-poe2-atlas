@@ -26,6 +26,57 @@ test('An isolated checkpoint or waypoint requires both the ink and its own blue 
   assert.equal(TabMap.references({mask:new Uint16Array(10),width:960,height:540}).state,'invalid');
 });
 
+test('A damaged upper arm requires a waist, the lower arms and both diagonals. Multiple crosses veto a route',()=>{
+  function observation(x,y,opts={}){
+    const frame=surveyCase({missing:true,waypoint:false,...opts});
+    const {mask,width:w}=frame,i=y*w+x;
+    for(const offset of [-1,0,2])mask[i+offset]|=4;
+    mask[i-2*w+3]|=16;
+    mask[i+2*w-3]|=8;
+    mask[i+2*w+4]|=16;
+    for(const offset of [-2,-1,1,2]){
+      mask[i-w+offset]|=32;
+      mask[i+w+offset]|=32;
+    }
+    return {frame,i,w};
+  }
+  for(const [x,y] of [[212,43],[652,466],[480,270]]){
+    const {frame}=observation(x,y);
+    assert.deepEqual(TabMap.references(frame).player,{x,y});
+  }
+  for(const delta of [0,-1,2,2*960-3,960-2]){
+    const {frame,i}=observation(654,220);
+    frame.mask[i+delta]=0;
+    assert.equal(TabMap.references(frame).state,'noCross');
+  }
+  const {frame,i,w}=observation(629,81);
+  frame.mask[i+2*w]|=32;
+  assert.equal(TabMap.references(frame).state,'noCross');
+  const duplicate=observation(522,310,{missing:false}).frame;
+  assert.equal(TabMap.references(duplicate).reason,'ambiguousCross');
+  assert.deepEqual(TabRoute.survey(duplicate,'mine','frontier').routes,[]);
+  assert.equal(TabRoute.survey(duplicate,'mine','waypoint').state,'ambiguousCross');
+  assert.equal(TabRoute.survey(surveyCase({faded:true}),'mine','waypoint').state,'noWaypoint');
+});
+
+test('A faint tip requires both tails, clear centre gap and narrow waist, even when panned',()=>{
+  const frame=surveyCase({missing:true,waypoint:false}),{mask,width:w}=frame;
+  const x=568,y=83,i=y*w+x;
+  for(const d of [-1,0,1,w,w+1,2*w+2])mask[i+d]|=4;
+  for(const d of [-w-2,-w-1,-w+1,-w+2,2,w-2,w-1,w+2,2*w-2,2*w-1,3*w-2,3*w+3])mask[i+d]|=32;
+  mask[i-2*w+3]|=16;
+  mask[i+2*w-3]|=8;
+  assert.deepEqual(TabMap.references(frame).player,{x,y});
+  for(const d of [-1,0,1,2,w,w+1,2*w-3,2*w+2,3*w-2,3*w+3]){
+    const saved=mask[i+d];
+    mask[i+d]=0;
+    assert.equal(TabMap.references(frame).state,'noCross',String(d));
+    mask[i+d]=saved;
+  }
+  mask[i+2*w+1]|=32;
+  assert.equal(TabMap.references(frame).state,'noCross');
+});
+
 test('All eight bearings survive four grid resolutions and an offset, independently of a named entrance',()=>{
   for(const [sector,arrow] of [...'→↘↓↙←↖↑↗'].entries()){
     for(const [dx,dy] of [[0,0],[17,11],[-12,-17]]){

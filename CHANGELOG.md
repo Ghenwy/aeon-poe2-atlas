@@ -2,6 +2,28 @@
 
 ## Cambios desde alpha.3 · EN DESARROLLO
 
+### 22-12-2026 · [v6.4 de Windows](docs/motor-v64.md) · ensayo local
+
+- El comparador usa 90 formas de 41 zonas con control de rotación, reflejo y ocultación. Se midieron 331 referencias y se conservaron los motivos de exclusión.
+- La brújula comprueba el paso alrededor de una esquina, contrasta el regreso hacia el punto anterior y comprueba que los giros sugeridos puedan enlazarse. F9 separa las coincidencias de forma de las alternativas filtradas.
+- De 11 a 13 lecturas con flecha por un cruce repetido en dos imágenes. Se retiraron las 26 direcciones bloqueadas artificialmente. Falta validar en partida.
+
+### 22-12-2026 · [v6.3 de Windows](docs/v6.md) · ensayo local
+
+- **Activar F9** junto a la brújula permite mantener abierto el panel normal o compacto. El panel sigue siendo interactivo y se excluye su superficie del análisis. La opción de minimizar abre el visor pasivo habitual.
+- **Después** puede mostrar hasta tres giros posteriores a partir de la misma lectura. Se detiene la previsión ante trazados incompatibles, una esquina sin paso o el límite del tramo visible.
+- Se reconoce otra variante de la cruz con los dos extremos superiores tapados. Los rótulos de control y transportador toleran daños leves si el icono y las demás filas concuerdan.
+- El resumen de sesión cuenta cuántas lecturas anticiparon uno o varios giros. Falta contrastar los aciertos y el atajo físico en partida.
+
+### 22-12-2026 · [Brújula v6.2.1 y guía de misiones](docs/v6.md) · ensayo local
+
+- Brújula común a Micro, Compacto y Normal. El visor pasivo muestra el esquema de zona desde la entrada en los dos tamaños mayores. Volver a editar detiene F9 y conserva el giro vigente hasta su vencimiento original.
+- 125 esquemas I–VI en español con identificación de nombres ES/EN. Pasos por personaje, requisitos locales, recuento de altares y recompensas separadas de los encuentros.
+- v6.1 prioriza el acceso visible a la Mina desde la Cantera, admite continuidad por contornos y añade un recuento de motivos por sesión.
+- v6.2 muestra las entradas posibles de Mina Mawdun, reconoce cruces desplazadas o parcialmente cubiertas y prueba un paso más corto en recodos con acuerdo de cuatro rejillas. El regreso indica cuándo centrar el transportador. La exploración admite puntos de control.
+- v6.2.1 identifica también la cruz con una punta inferior naranja mediante el trazado de ambos brazos. Conserva la abstención si faltan el centro o los trazos de apoyo.
+- Sigue pendiente verificar la utilidad en una partida nueva. El análisis F9 permanece solo en la edición de laboratorio de Windows.
+
 - [F9 v5 de Windows](docs/vision-puntual.md#cruce-de-la-tumba-y-v5), solo en el ensayo local. Busca un primer tramo común hacia varias aperturas lejanas y anticipa un segundo giro cuando es inequívoco. Se detiene ante un cruce sin resolver y evita sugerir un nuevo ramal al llegar junto a una puerta.
 - [Prueba reproducible de seis actos](tests/README.md#cruces-reproducibles-sin-el-juego) con 38 escenas y 232 solicitudes sintéticas en el visor. Se mantiene abierta la evaluación de campo.
 

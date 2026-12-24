@@ -74,11 +74,14 @@ def exercise(context, raw):
     expect(hud.locator("#state")).to_have_text("Paso corto")
     expect(hud.locator("#target")).to_have_text("Después")
     expect(hud.locator("#turn")).to_have_text("↗")
+    expect(hud.locator("#further")).to_have_text("· ↖")
+    expect(page.locator("#panel-further")).to_have_text("· ↖")
     expect(hud.locator("#dial")).to_have_attribute("aria-label", "↑")
     assert page.evaluate("test.buffer.every(n=>n===0)&&test.reads===1")
     assert page.evaluate("JSON.stringify(localStorage)") == before
     hud.evaluate("() => {window.now=Date.now; Date.now=()=>now()+31000;}")
     expect(hud.locator("#turn")).to_be_hidden()
+    expect(hud.locator("#further")).to_be_hidden()
     expect(hud.locator("#dial")).to_have_attribute("aria-label", "Sin rumbo")
     hud.evaluate("Date.now=window.now")
     page.evaluate("once(2)")
@@ -106,7 +109,7 @@ def measure(page, raw):
         ms.push(performance.now()-start);
         if(!packet.every(b=>b===0))throw Error('retained input');
         const leg=plan.routes[0];
-        if(leg?.arrow!=='↑'||leg.after!=='↗'||!leg.short)throw Error('lost turn');
+        if(leg?.arrow!=='↑'||leg.after!=='↗'||leg.bends?.join('')!=='↗↖'||!leg.short)throw Error('lost turn');
       }
       return ms;
     }""", raw)
@@ -145,10 +148,10 @@ def synthetic(context):
         test.data=btoa(String.fromCharCode(...new Uint8Array(new Uint16Array(words).buffer)));
         once(test.reads+1);
       };
-      return [...Act1.zones.filter(z=>z.id!=='town').map(z=>[z.id,null,1]),
-        ...PatternCatalog.filter(c=>c.act!==1&&!c.disabled).map(c=>[null,c.en,c.act])];
+      return [...Mission.plans.values()].filter(z=>z.kind!=='base')
+        .map(z=>[Campaign.resolve(z.en),z.en,z.act]);
     }""")
-    assert len(rooms) >= 38 and {act for _, _, act in rooms} == set(range(1, 7))
+    assert len(rooms) == 119 and {act for _, _, act in rooms} == set(range(1, 7))
     n = 0
 
     def send(opts, arrow):
@@ -182,9 +185,11 @@ def synthetic(context):
     send({"exclude": True}, None)
     send({"waypoint": False}, None)
     send({"entry": True}, None)
-    page.evaluate("scene(null,'Unknown');once(800)")
-    expect(hud.locator("#target")).to_have_text("Zona sin cobertura")
-    assert page.evaluate("test.reads") == n
+    for excluded in ["Unknown", "Clearfell Encampment", "The Ardura Caravan", "Ziggurat Encampment",
+                     "Kingsmarch", "The Hideaway", "The Ziggurat Refuge"]:
+        page.evaluate("name=>{scene(Campaign.resolve(name),name);once(800)}", excluded)
+        expect(hud.locator("#target")).to_have_text("Zona sin cobertura")
+        assert page.evaluate("test.reads") == n
     assert not errors, errors
     print("OK:", len(rooms), "scenes, six acts,", n, "synthetic requests including vetoes")
 

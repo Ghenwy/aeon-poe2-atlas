@@ -1,0 +1,62 @@
+# Brújula v6.4 · Cómo elige un paso
+
+22-12-2026 · Ensayo local de Windows · [Uso de F9](v6.md#cómo-usarlo) · [Pruebas reproducibles](../tests/README.md)
+
+## Qué ha cambiado al jugar
+
+La flecha grande indica el primer tramo observado. **Paso corto** avisa de un giro próximo o de poco margen recto. Por ejemplo, **↓ Paso corto · Después ↘** pide bajar un poco y girar abajo a la derecha al salvar la esquina. La secuencia queda fija sobre la lectura original. Si cambia el trazado o ya has hecho el giro, la siguiente pulsación voluntaria de F9 con TAB abierto permite volver a situarte. Una marca sin flecha indica que AEON ha identificado un acceso pero no ha podido verificar un paso.
+
+Al abrir el resumen de F9, **Forma compatible** cuenta lecturas con coincidencia angular, **Patrón usado para elegir** cuenta las que han filtrado alternativas por el patrón y **Opción de vuelta descartada** cuenta las que han descartado algún candidato de retroceso. Pueden coincidir en la misma lectura. Ninguno mide aciertos. Son contadores locales borrables de la sesión. No almacenan posiciones ni imágenes.
+
+## De 331 láminas a decisiones
+
+El [generador](../tools/decoder_patterns.py) lee el [inventario](act-decoder-audit.csv) fijado en [Exile-UI](https://github.com/Lailloken/Exile-UI/tree/9685d0110fa518f7a38b09dee959810c57f9d43a/img/GUI/act-decoder). Verifica los 331 identificadores Git y dimensiones en memoria. Analiza las marcas de fondo violeta, el punto aislado y la tinta del contorno, excluyendo el marco y símbolos reconocidos. Mide el radio del percentil 97 y dos distribuciones de tinta en ocho sectores, una total y otra hasta el 45 % del radio. Sin marca única, conserva solo estadísticas centradas para revisión. El [resultado](../src/tab-pattern-data.js) ocupa 32 593 bytes en UTF-8 con LF. No conserva píxeles ni caminos. Una repetición con `--check` produjo el mismo archivo.
+
+| Tratamiento excluyente | Láminas | Motivo |
+|---|---:|---|
+| Comparación en la brújula | 90 | 78 ejemplos naranjas y 12 detalles oscuros con padre y punto. Hay una marca vacía aislada y suficiente trazado. 48 del conjunto tienen un punto único diferenciado. |
+| Contexto de revisión | 201 | Pistas, detalles, ausencia de ancla única, geometría insuficiente o símbolos ambiguos |
+| Duplicado | 1 | Se mantienen los dos enlaces de la misma pista de g3_3 sin darle dos votos |
+| Sin asociación inequívoca | 39 | 30 históricas p*, dos de g2_12 dividido y siete de las variantes hostiles g4_8b y g4_11_1b |
+
+El [índice de escenas de la misma revisión](https://github.com/Lailloken/Exile-UI/blob/9685d0110fa518f7a38b09dee959810c57f9d43a/data/english/%5Bleveltracker%5D%20areas%202.json) permite asociar 57 grupos. En 41 zonas de I–IV hay material comparable. El [manual](https://github.com/Lailloken/Exile-UI/wiki/Act%E2%80%90Decoder) describe las imágenes de borde naranja como ejemplos y las blancas como pistas que requieren identificación. La marca vacía se trata como posible origen. Un punto es un sector de interés sin identidad de jefe. Los umbrales son experimentales. El catálogo no se incluye en la demo web.
+
+## Qué otras referencias influyen
+
+- [Mobalytics II](https://mobalytics.gg/poe-2/guides/campaign-layout-act-2) y los tres ejemplos de Mina Mawdun coinciden en el extremo superior. Con dos controles de TAB y sin discrepancia de eje, el motor favorece un extremo superior si hay dos opciones comparables y una va claramente al sur. Al aplicar la regla se compara la posición del extremo, aunque haga falta salir del cruce hacia la izquierda. En la Cantera tiene prioridad una puerta de la Mina observada y solicitada. No se aplica la orientación de la Mina a la Cantera.
+- En Paso de la Traición, Keth, [Ciénaga de arena y Ruinas de la jungla](https://mobalytics.gg/poe-2/guides/campaign-layout-act-3) y [Madrigueras volcánicas](https://mobalytics.gg/poe-2/guides/campaign-layout-act-4) se puede favorecer alejarse de la entrada con forma compatible. Sin ejemplo comparable la regla queda inactiva. No se asigna un norte fijo.
+- [Definitiv Guide sobre la Tumba](https://www.definitivguide.com/docs/PoE2/Act%201/Tomb%20of%20the%20Consort) distingue varias familias, con paredes regulares y excepciones locales. El [Mausoleo](https://www.definitivguide.com/docs/PoE2/Act%201/Mausoleum%20of%20the%20Praetor) requiere reconocer el cruce. Se conservan el análisis de pasillos y la prueba de la rueda. El [Cementerio](https://www.definitivguide.com/docs/PoE2/Act%201/Cemetery%20of%20the%20Eternals) admite varias posiciones de los recintos. Los rótulos medidos tienen prioridad sobre la orientación general.
+- [Otras guías y repositorios](fuentes-cartografia.md#otras-fuentes-y-procedencia) aportan objetivos y relaciones. No se contabiliza de nuevo el material de Exile-UI que otros proyectos redistribuyen. Las referencias de interfaz se tratan en [análisis del visor](analisis-overlay.md). V y VI conservan los esquemas de misión y el análisis común de caminos visibles. No hay un banco de láminas equivalente para esos actos en esta revisión.
+
+## Protección frente a rumbos invertidos y paredes
+
+1. El [comparador](../src/tab-pattern.js) busca coincidencias de la zona usando distancias de variación total sobre ambas distribuciones. Comprueba giros de cuarto de vuelta y reflejos. El origen debe estar medido en esta vista. Una puerta aislada junto al icono de viaje puede servir como referencia de forma, nunca como destino sin identificar. Si compiten sectores, una ocultación parcial puede explicar otra orientación o la masa visible no respalda el eje, descarta el eje. Un patrón solo puede ordenar alternativas visibles.
+2. Una observación anterior de exploración es útil si los contornos de la misma visita encajan mejor que los desplazamientos de control. Se compara cada extremo con la posición anterior trasladada al dibujo actual. Entre 45 y 450 píxeles TAB de desplazamiento se descartan opciones que regresan claramente hacia esa posición. Se permite que el primer paso se aparte del objetivo para rodear una pared. Las peticiones de regreso y las marcas visibles tienen su propio cálculo. El visor descarta la referencia al cambiar de contexto o caducar. No se guarda un historial de rumbos.
+3. Ante una puerta identificada, si las rejillas solo proponen dos direcciones contiguas y discrepan al salir de una esquina, el [motor](../src/tab-route.js) prueba las dos órdenes. Exige una única secuencia viable en 3, 4, 5 y 6 píxeles por celda. Comprueba espacio para retrasar el giro, un segundo tramo de al menos 32 píxeles por eje recorrido y reducción de coste hasta esa puerta en ambas etapas. Sin camino en una rejilla, conserva solo la marca. Se respetan muros, regiones tapadas, bordes y diagonales cerradas.
+4. La [previsión](../src/tab-trail.js) comprueba que las flechas redondeadas se puedan concatenar desde un mismo punto de giro en todas las rejillas. Se corta ante un tramo que no encaja. No se extrapola fuera del contorno ni se ejecutan entradas en el juego.
+
+## Resultado medido y límites
+
+| Mismas 16 imágenes con TAB, sin historial | v6.3 | v6.4 |
+|---|---:|---:|
+| Primer tramo con flecha | 11 | 13 |
+| Con al menos un giro posterior | 5 | 7 |
+| Con dos o tres posteriores | 4 | 4 |
+| Llegada sin movimiento | 1 | 1 |
+| Posición sin paso hacia el objetivo | 4 | 2 |
+
+Las dos recuperaciones son **dos recortes del mismo cruce** del Cementerio. El cambio procede del análisis de la esquina, sin necesidad de usar una orientación aprendida. En las otras capturas con flecha se conserva el primer paso. La Tumba y el Mausoleo tienen una vista cada uno con portal sin un nuevo paso demostrado hacia el jefe. La presencia de un portal no marca una misión completada. Ninguna de las 16 vistas demuestra por sí misma una elección diferente por el catálogo. En una bifurcación sintética de la Mina con dos controles, el extremo superior gana al más cercano hacia abajo. El control de la Cantera conserva su propia elección.
+
+Se comprobó el tramo inmediato contra la máscara original y se inyectaron por separado paredes y exclusiones en las 13 direcciones. En los 26 controles se retiró la dirección bloqueada. En los dos recortes de esquina se hicieron además ocho ensayos bloqueando la primera o segunda etapa. Se conserva solo la marca. Estas comprobaciones no detectan una pared que el extractor original no haya visto.
+
+El [ensayo por exclusión](../tools/validate-patterns.mjs) retira cada lámina con un punto único antes de consultar el resto. Prueba el sector del punto desde la referencia, no la flecha que seguiría el personaje. La coincidencia exacta y el sector contiguo se cuentan por separado. Los sectores son de 45°.
+
+| Diseño | Exacto | A 45° | A 90° o más | Sin eje |
+|---|---:|---:|---:|---:|
+| Lámina completa, 48 pruebas | 12 | 5 | 0 | 31 |
+| Un sector con 80 % menos de tinta, 384 pruebas | 89 | 37 | 0 | 258 |
+| Dos sectores vecinos con 60 % menos, 384 pruebas | 88 | 39 | 0 | 257 |
+
+En el primer prototipo de esta revisión, al atenuar un sector se obtenían 102 coincidencias, 56 sectores contiguos, cinco desviaciones de 90°, una de 135° y 220 abstenciones. El filtro posterior penaliza ambigüedad por ocultación y comprueba la dirección del conjunto de paredes. Se eligió durante el desarrollo con estos datos. Las perturbaciones de una misma lámina están relacionadas. No son instancias reservadas ni una estimación de acierto en partida.
+
+**Validación de campo pendiente.** En un cruce natural, observar la zona, el objetivo, si el primer giro tiene paso y si el siguiente lleva hacia la rama esperada. Separar pared, retroceso, giro anunciado demasiado tarde y falta de señal. El recuento de flechas mide disponibilidad. Solo el recorrido real contrasta su utilidad.

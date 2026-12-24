@@ -8,6 +8,7 @@ const TabMap=(()=>{
     tangle:[61,44,51,41,39,52],
     tomb:[71,49,54,50,47,67],
     mausoleum:[67,48,60,49,45,64],
+    mine:[47,42,38,42,40,45],
     cemetery:[87,56,77,56,48,77],
     waypoint:[52,35,36,37,36,46],
     checkpoint:[56,40,45,37,35,49]
@@ -37,22 +38,64 @@ const TabMap=(()=>{
   // Bit positions are the wire contract with desktop/src/vision/mask.rs.
   const body=4,leftArm=8,rightArm=16,crossRow=32,doorInk=64,white=128;
   const waypoint=256,portalRed=512,portalGold=1024,portal=2048;
+  // Both top lights can disappear in a bright patch. The fallback needs
+  // the full upper bar, a four-pixel waist, split lower arms and both tails.
+  // A single colour, an orange door, or a gap cut by the panel cannot match.
+  function lowerCross(mask,i,w){
+    const bottom=i+2*w,amber=body|crossRow;
+    if(!(mask[i-1]&body)||!(mask[i+1]&body)||!(mask[i+2]&crossRow)||
+       !(mask[i+w-2]&crossRow)||!(mask[i+w-1]&crossRow)||
+       !(mask[i+w]&body)||!(mask[i+w+2]&body))return false;
+    if((mask[bottom]|mask[bottom+1]|mask[i-2*w]|mask[i-2*w+1])&(amber|4096))return false;
+    if(!(mask[bottom-3]&leftArm)||!(mask[bottom-1]&crossRow)||!(mask[bottom+2]&body)||
+       !(mask[bottom+w-2]&crossRow)||!(mask[bottom+w+3]&amber))return false;
+    return !!((mask[bottom+4]&rightArm)||
+      ((mask[bottom-2]&crossRow)&&(mask[i+w+1]&body)&&(mask[bottom+w+3]&crossRow)));
+  }
+  // When the top of the X blends into a bright surface, require evidence
+  // from both diagonals, the waist and the empty space between the tips.
+  // This uses the same transient color bits, never the centre of the screen.
+  function crossShape(mask,i,w,upper,tips){
+    if(upper<3||!tips||!(mask[i-1]&body))return false;
+    const bottom=i+2*w;
+    const amber=body|crossRow;
+    if((mask[i-2*w]|mask[bottom]|mask[bottom+1])&amber)return false;
+    const left=!!(mask[bottom-3]&leftArm),right=!!(mask[bottom+4]&rightArm);
+    // On some backgrounds the lower-right tip blends into orange.
+    // Count it only with both splayed tails, the narrow waist and the
+    // matching lower row. Do not treat any single amber pixel as a tip.
+    const tails=left&&(mask[i+1]&body)&&(mask[i+2]&crossRow)&&
+      (mask[i+w]&body)&&(mask[i+w+1]&body)&&(mask[bottom+2]&body)&&
+      (mask[bottom-2]&crossRow)&&(mask[bottom-1]&crossRow)&&
+      (mask[bottom+w-2]&crossRow)&&(mask[bottom+w+3]&crossRow);
+    if(!tails&&(!(mask[i+2]&body)||tips+Number(left)+Number(right)<3))return false;
+    let lower=0;
+    for(let d=-2;d<=3;d++)if(mask[i+w+d]&(tails?amber:crossRow))lower++;
+    return lower>=3&&upper+lower>=8;
+  }
   function locate(data,w,h,mask){
-    let player=null;
-    for(let y=Math.floor(h*.18);y<h*.82;y++)for(let x=Math.floor(w*.18);x<w*.82;x++){
+    let player=null,exact=false;
+    // A panned TAB may put the player outside the central rectangle. F9
+    // has already removed the panels and chat area from the mask.
+    const inset=mask?Math.round(w*.17):Math.floor(w*.18);
+    const top=mask?2:Math.floor(h*.18),bottom=mask?Math.floor(h*.91)-2:h*.82;
+    for(let y=top;y<bottom;y++)for(let x=inset;x<w-inset;x++){
       const p=4*(y*w+x);
       if(mask?!(mask[p/4]&body):data[p]<180||data[p]>220||data[p+1]<60||data[p+1]>100||data[p+2]>52)continue;
       const left=p-8*w-8,right=p-8*w+12;
-      if(mask?!(mask[left/4]&leftArm)||!(mask[right/4]&rightArm):
+      const tips=mask?Number(!!(mask[left/4]&leftArm))+Number(!!(mask[right/4]&rightArm)):2;
+      if(mask?!tips&&!lowerCross(mask,p/4,w):
         data[left]<230||data[right]<230||data[left+1]<170||data[right+1]<170||
         data[left+2]>65||data[right+2]>95)continue;
       let core=0;
       for(let u=p-4*w-8;u<=p-4*w+8;u+=4){
         if(mask?mask[u/4]&crossRow:data[u]>188&&data[u+1]>=65&&data[u+1]<145&&data[u+2]<55)core++;
       }
-      if(core!==5)continue;
-      if(player&&Math.hypot(player.x-x,player.y-y)>3)return null;
-      player={x,y};
+      const strict=tips===2&&core===5;
+      if(!strict&&(!mask||(tips?!crossShape(mask,p/4,w,core,tips):core!==5)))continue;
+      if(player&&Math.hypot(player.x-x,player.y-y)>3)return false;
+      if(strict||!exact)player={x,y};
+      exact||=strict;
     }
     return player;
   }
@@ -85,7 +128,9 @@ const TabMap=(()=>{
         wide+=ink[i]-ink[i-142];
         if(mask){
           short+=ink[i]-ink[i-93];
-          if(short===56&&ink[i]&&ink[i-92]&&x>=left+92)checks.push({x:x-46,y});
+          // A blemish in the first line used to discard the whole label
+          // before the six-line distance and the symbol could be checked.
+          if(Math.abs(short-56)<=2&&ink[i]&&ink[i-92]&&x>=left+92)checks.push({x:x-46,y});
         }
         if(x>=left+141&&ink[i]){
           if(wide>=84&&wide<=90&&ink[i-141])portalLabels.push({x:x-70,y});
@@ -98,7 +143,7 @@ const TabMap=(()=>{
           ink.fill(0);
           return {anchors:[],doors:[],checkpoints:[],overflow:true};
         }
-        if(sum===52&&ink[i]&&ink[i-76]){
+        if((sum===52||mask&&Math.abs(sum-52)<=2)&&ink[i]&&ink[i-76]){
           const cx=x-39;
           let blue=0,lines=0,sx=0,sy=0,first=0,last=0;
           for(let d=8;d<35;d++){
@@ -168,6 +213,21 @@ const TabMap=(()=>{
       if(Math.abs(dx)<=3&&dy>=17&&dy<=22)checkpoints.push({x:x+dx,y:y+dy});
     }
     const found=[];
+    // Short captions are especially easy to confuse. Require the extent of
+    // the ink as well as a separate identified checkpoint by the door.
+    // Coordinates are relative to the measured symbol, never to the zone.
+    function pairedCaption({x,y,covered},id,radius){
+      const nearby=checkpoints.filter(p=>Math.hypot(p.x-x,p.y-y)<=64);
+      if(nearby.length!==1||x-radius-1<left||x+radius+1>=right)return false;
+      for(let d=covered?20:11;d<=(covered?29:16);d++){
+        if(y-d<15)continue;
+        for(let dx=-1;dx<=1;dx++){
+          const band=(y-d)*w+x+dx;
+          if(ink[band-radius]&&ink[band+radius-2]&&difference(profile(x+dx,y-d,radius),labels[id])<=2)return true;
+        }
+      }
+      return false;
+    }
     for(const door of doors){
       if(door.covered){
         // A checkpoint caption can overlap the orange icon, forcing the
@@ -187,7 +247,12 @@ const TabMap=(()=>{
           }
           return false;
         });
+        if(mask&&pairedCaption(door,'mine',39))names.push('mine');
         if(names.length===1)found.push({x,y,id:names[0]});
+        continue;
+      }
+      if(mask&&pairedCaption(door,'mine',39)){
+        found.push({...door,id:'mine'});
         continue;
       }
       const scores=['tangle','tomb','mausoleum','cemetery'].map(id=>{
@@ -263,7 +328,12 @@ const TabMap=(()=>{
     const interiorHint=partialNames.length===1&&pins.length===1&&
       Math.hypot(partialNames[0].x-pins[0].x,partialNames[0].y-pins[0].y)<=115?partialNames[0]:null;
     ink.fill(0);
-    return {anchors,doors:found,checkpoints,interiorHint};
+    // An isolated door next to a real waypoint is a possible diagram origin.
+    // Never give an unnamed mark an identity, register it or route to it.
+    const pin=anchors.length===1&&anchors[0].symbol;
+    const near=pin&&doors.filter(d=>!d.covered&&Math.hypot(d.x-pin.x,d.y-pin.y)<=90);
+    const origin=near?.length===1?near[0]:undefined;
+    return {anchors,doors:found,checkpoints,interiorHint,origin};
   }
 
   // Match two distinct tones from the same UI palette. A scene highlight,
@@ -340,12 +410,13 @@ const TabMap=(()=>{
     if(!validMask(frame))return {state:'invalid'};
     const {width,height,mask}=frame;
     const player=locate(null,width,height,mask);
+    if(player===false)return {state:'noCross',reason:'ambiguousCross'};
     if(!player)return {state:'noCross'};
-    const {anchors,doors,checkpoints,overflow}=markers(null,width,height,mask);
+    const {anchors,doors,checkpoints,overflow,origin}=markers(null,width,height,mask);
     if(overflow||anchors.length>1||new Set(doors.map(d=>d.id)).size!==doors.length)return {state:'conflict'};
     const waypoint=anchors[0]?.symbol;
-    if(!waypoint&&!checkpoints.length)return {state:'noReference'};
-    return {state:'located',player,waypoint,checkpoints,doors};
+    if(!waypoint&&!checkpoints.length)return {state:'noReference',player,doors};
+    return {state:'located',player,waypoint,checkpoints,doors,origin};
   }
   return {inspect,masked,references,read:frame=>inspect(frame,obs=>obs)};
 })();

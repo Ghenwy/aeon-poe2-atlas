@@ -24,6 +24,7 @@ window.__TAURI__={core:{invoke:async (command,options={})=>{
     if(command==='hud_available'||command==='one_available'||command==='panel_size')return true;
     if(command==='play_hud'){
         if(test.unavailable)throw 'busy';
+        test.last=options;
         test.key=options.channel;
         if(options.active&&options.analyze)test.opened++;
         return;
@@ -286,8 +287,9 @@ def survey(page, hud, fixtures):
         assert page.evaluate("JSON.stringify(localStorage)") == before
         assert hud.locator("#zone").inner_text() == page.locator("#title").inner_text()
         expect(page.locator("#tabOpen")).to_be_hidden()
-    for opts, expected in [({"missing": True}, "No veo tu cruz"),
-                           ({"opposite": True}, "Sin borde claro"),
+    for opts, expected in [({"missing": True}, "Centra tu cruz en TAB"),
+                           ({"second": True}, "Veo varias cruces"),
+                           ({"opposite": True}, "Sin paso común"),
                            ({"faded": True}, "Falta un punto visible")]:
         page.evaluate("data=>injectMask(data)", opts)
         expect(hud.locator("#target")).to_have_text(expected)
@@ -311,6 +313,10 @@ def isolated(page):
     }""")
     page.click("#compact")
     page.select_option("#zone", "mausoleum")
+    page.click("#panelF9")
+    page.click("#startPanel")
+    expect(page.locator("#alert")).to_contain_text("desactivado en el perfil de ensayo")
+    expect(page.locator("#panelF9")).to_have_text("Activar F9")
     page.click("#openOne")
     expect(page.locator("#oneConsent")).to_be_visible()
     expect(page.locator("#oneContext")).to_contain_text("Mausoleo")

@@ -1,5 +1,33 @@
 # Matriz de riesgos · campaña completa
 
+## 22-12-2026 · [v6.4 local](../docs/motor-v64.md)
+
+| Riesgo | Comprobación | Límite |
+|---|---|---|
+| Retroceso | Cruce sintético con cuatro orientaciones, dos sentidos, cambio de zona, caducidad y regreso explícito | Falta una partida con decisiones observadas |
+| Muro o esquina recortada | 13 tramos y 26 bloqueos, ocho controles adicionales de esquina | Una pared ausente de la máscara puede pasar inadvertida |
+| Patrón invertido | Prueba por exclusión con giro, reflejo y pérdida de tinta | Datos de diseño relacionados, sin inferir acierto de juego |
+
+## 22-12-2026 · [v6.3 local](../docs/v6.md#evidencia-y-límites)
+
+| Riesgo | Resultado local | Pendiente |
+|---|---|---|
+| El panel exige minimizar o duplica la lectura | PASA en Chromium con puente simulado y tres anchuras. Cancelar, redimensionar, parar, abrir ajustes y cambiar de zona no disparan una lectura | F9 físico con el panel y el cliente de Windows visibles |
+| La ventana de AEON se confunde con un pasillo | PASA en mapas de bits privados con recorte, coordenadas negativas y máscara de exclusión. Mina y Cantera mantienen o retiran la previsión según el lado cubierto | Escala, superposición de capas y movimiento real de ventanas |
+| Se adelanta una diagonal a través de una esquina | PASA el control de esquina recta, el de cruce dividido, el de inversión y las rotaciones. Cinco de 16 lecturas proponen al menos un giro posterior | Validar primer giro y continuación en instancias sin usar para ajustar el motor |
+| Se confunde una mancha de color con la cruz | PASA en 15 de 16 alteraciones de doble punta y se rechazan 32 alteraciones sin centro. Las 16 cruces originales ya se detectaban | Confirmar la disponibilidad real y medir falsos positivos en otras escalas |
+
+## 22-12-2026 · [v6.2.1 local](../docs/v6.md#evidencia-y-límites)
+
+| Riesgo | Resultado local | Pendiente |
+|---|---|---|
+| Una sugerencia del esquema se confunde con un paso visto en TAB | PASA. 125 zonas, tres anchos, aguja vacía al entrar. La lectura requiere activación expresa | Orientación útil antes del primer cruce en instancias reservadas |
+| Se pierde la cruz o se exige siempre el transportador | FALLA en campo en v6.1 según el jugador. PASA en la repetición de v6.2.1 con cruz desplazada y cuatro controles. En regreso se exige el icono medido | No se conservaron las 33 lecturas anteriores. Probar en partida otra vez cuando surja la ocasión |
+| El recodo queda sin rumbo o atraviesa el borde | PASA en dos posiciones de una muestra de la Mina con cinco vetos en cada una. La Tumba conserva el veto de la décima posición | Ampliación del contorno con el desplazamiento real y contraste del siguiente giro |
+| Vista pasiva toma el foco o el panel solicita otra lectura | PASA en Win32 aislado y puente simulado. Tres tamaños, cambio de escena, vuelta al panel y caducidad | DPI, otros visores, F8/F9 físicos, renderizador, macOS |
+
+## Historial anterior
+
 15-12-2026 · 0.1.0-alpha.3 · base e856305 y candidato local de [bitácora](../bitacora.md). Resultado solo del escenario indicado. La columna final mantiene abierta la aceptación del RF. [Contrato](../docs/PRD.md) y [ejecución](README.md).
 
 U = Node en Windows 11 (ficheros *.test.js). I = integración replay.py con Rust y Chromium. R = regression/campaign.py. F = funcional guide_smoke.py o browser_smoke.py en Chromium. E = e2e/windows.py en Windows 11 x64 debug. L = Last User en partida. Evidencia por proceso salvo indicación.

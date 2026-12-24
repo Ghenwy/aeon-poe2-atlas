@@ -9,6 +9,8 @@ pub struct Crop {
     pub rows: usize,
     pub chat_right: usize,
     pub chat_top: usize,
+    // Panel footprint in crop pixels. Unknown terrain is never empty floor.
+    pub panel: Option<[usize; 4]>,
 }
 
 impl Crop {
@@ -26,6 +28,7 @@ impl Crop {
             rows: 91 * height / 100,
             chat_right: 36 * width / 100 - left,
             chat_top: 70 * height / 100,
+            panel: None,
         })
     }
 
@@ -34,7 +37,13 @@ impl Crop {
     }
 
     fn included(self, x: usize, y: usize) -> bool {
-        y < self.chat_top || x >= self.chat_right
+        (y < self.chat_top || x >= self.chat_right) && !self.covered(x, y)
+    }
+
+    pub fn covered(self, x: usize, y: usize) -> bool {
+        self.panel.is_some_and(|[left, top, right, bottom]| {
+            x >= left && x < right && y >= top && y < bottom
+        })
     }
 }
 
@@ -153,7 +162,11 @@ pub fn encode(crop: Crop, bgra: &[u8]) -> Result<Vec<u8>, &'static str> {
         let first = if y >= crop.chat_top { crop.chat_right } else { 0 };
         out.push(EXCLUDED, (crop.left + first) as u16);
         let row = &bgra[4 * (y * crop.columns + first)..4 * (y + 1) * crop.columns];
-        for px in row.chunks_exact(4) {
+        for (u, px) in row.chunks_exact(4).enumerate() {
+            if crop.covered(first + u, y) {
+                out.push(EXCLUDED, 1);
+                continue;
+            }
             let bits = classify(px[2] as i32, px[1] as i32, px[0] as i32, level);
             if bits & (WALL | EDGE) != 0 { signal += 1; }
             if px[0] > 16 || px[1] > 16 || px[2] > 16 { lit += 1; }
@@ -164,7 +177,9 @@ pub fn encode(crop: Crop, bgra: &[u8]) -> Result<Vec<u8>, &'static str> {
     }
     for _ in crop.rows..crop.height { out.push(EXCLUDED, crop.width as u16); }
     out.push(0, 0);
-    if signal < 150 { return Err(if lit < 150 { "empty" } else { "no_map" }); }
+    if signal < 150 {
+        return Err(if crop.panel.is_some() { "panel" } else if lit < 150 { "empty" } else { "no_map" });
+    }
     Ok(out.data)
 }
 

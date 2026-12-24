@@ -1,17 +1,27 @@
 <div id="oneRow" class="row" hidden>
   <button type="button" class="gold" id="openOne">Brújula F9</button>
-  <small id="oneHint">Prueba v5 · Una lectura</small>
+  <small id="oneHint">V6.3 · Una lectura</small>
+  <button type="button" id="panelF9" hidden>Activar F9</button>
 </div>
+<details id="oneReport" hidden>
+  <summary id="oneSummary"></summary>
+  <small id="oneTurns"></small>
+  <small id="oneEvidence"></small>
+  <ul id="oneCounts"></ul>
+  <small>Solo recuentos en memoria desde que abriste AEON. Una flecha no garantiza un acierto.</small>
+  <button type="button" id="oneReset">Borrar recuentos</button>
+</details>
 <dialog id="oneConsent" aria-labelledby="oneTitle">
-  <h2 id="oneTitle">Brújula F9 · v5</h2>
+  <h2 id="oneTitle">Brújula F9 · v6.3</h2>
   <p id="oneContext"></p>
-  <p class="oneKeys"><kbd>TAB</kbd> Abre el mapa de PoE 2.<br><kbd>F9</kbd> Calcula un giro por pulsación.</p>
-  <label id="returnRow"><input type="checkbox" id="oneReturn"> Volver al transportador visible solo en esta visita</label>
-  <p>AEON reserva F9. Cada pulsación lee una vez el área visible del mapa en el monitor y descarta la imagen. Deja el juego delante. El recorte puede incluir chat y otras ventanas.</p>
-  <p>Solo queda un contorno temporal. Sin portapapeles, envíos ni control del juego.</p>
-  <p>Prueba local sin aprobación de GGG. Para parar y liberar F9, vuelve a AEON desde la barra de tareas.</p>
+  <p class="oneKeys"><kbd>TAB</kbd> Abre el mapa de PoE 2.<br><kbd>F9</kbd> Calcula el primer paso y los giros visibles.</p>
+  <label id="returnRow"><input type="checkbox" id="oneReturn"> Solo regresar al transportador en esta visita</label>
+  <p>Deja TAB visible y el panel a un lado. F9 lee una vez la zona visible del mapa y descarta la imagen. El recorte puede incluir chat u otras capas.</p>
+  <p>Solo contorno y recuentos temporales. Sin portapapeles ni envíos. Prueba local sin aprobación de GGG.</p>
+  <p>Para parar, pulsa «Parar F9» en el panel o vuelve desde el visor.</p>
   <div class="row">
+    <button type="button" id="startPanel" class="gold">Activar en este panel</button>
+    <button type="button" id="startOne">Activar F9 y minimizar</button>
     <button type="button" id="cancelOne" autofocus>Cancelar</button>
-    <button type="button" id="startOne" class="gold">Activar F9 y minimizar</button>
   </div>
 </dialog>
