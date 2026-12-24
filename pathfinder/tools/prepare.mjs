@@ -10,7 +10,7 @@ const f9=tabLab&&process.argv.includes('--f9');
 const windows=native?['hud.html','src/hud.css','src/hud.js','src/play.js']:[];
 const extra=tabLab?['src/tab-map.js','src/tab-align.js','src/tab-wheel.js','src/tab-frontier.js','src/tab-trail.js',
   'src/tab-pattern-data.js','src/tab-pattern.js','src/tab-route.js','src/tab-explore.js','src/tab-panel.js']:[];
-if(f9)extra.push('src/f9.js');
+if(f9)extra.push('src/f9.js','src/quests.js');
 // Reference maps prepared by tools/sheets.py. They never leave this computer.
 const sheets=f9&&process.argv.includes('--sheets');
 if(sheets)extra.push('src/tab-sheet.js','src/sheets-panel.js');

@@ -77,10 +77,10 @@ function announce(text){
 function stepName(id){
   return Act1.entries[id]?.title||[...Mission.plans.values()].flatMap(p=>p.tasks).find(t=>t.key===id)?.action||id;
 }
-function credit(ids){
+function credit(ids,proof='el registro'){
   if(!ids.length)return;
   for(const id of ids)setStatus(id,'done');
-  announce('Marcado por el registro en «'+current().name+'» · '+ids.map(stepName).join(' · '));
+  announce('Marcado por '+proof+' en «'+current().name+'» · '+ids.map(stepName).join(' · '));
 }
 // Past progress is only offered. The log cannot tell which profile it fits.
 function offerProgress(){

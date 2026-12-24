@@ -197,6 +197,6 @@ fn main() {
                 hud::open_menu(app);
             }
         }).build())
-        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,log_history,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,guide_ready,smoke_complete])
+        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,log_history,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,hud::read_missions,guide_ready,smoke_complete])
         .run(context).expect("Error al iniciar AEON POE2 PathFinder");
 }

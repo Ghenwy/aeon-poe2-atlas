@@ -31,6 +31,20 @@ pub async fn read_once(window: WebviewWindow, ticket: u32) -> Result<tauri::ipc:
     }
 }
 
+// The list of missions copied by that same reading. Known phrases go in and
+// only their positions come out.
+#[tauri::command]
+pub async fn read_missions(window: WebviewWindow, ticket: u32, phrases: Vec<String>) -> Result<Vec<(usize, usize)>, String> {
+    if window.label() != "main" || testing() || phrases.len() > 200 { return Err("disabled".into()); }
+    #[cfg(all(windows, feature = "local-f9"))]
+    return crate::vision::missions(window.app_handle(), ticket, &phrases).map_err(String::from);
+    #[cfg(not(all(windows, feature = "local-f9")))]
+    {
+        let _ = (ticket, phrases);
+        Err("disabled".into())
+    }
+}
+
 fn release(_app: &tauri::AppHandle) {
     #[cfg(all(windows, feature = "local-f9"))]
     crate::vision::stop(_app);

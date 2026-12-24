@@ -11,6 +11,7 @@ El código y los textos propios van con [licencia MIT](LICENSE). Este material t
 | Grenze y Grenze Gotisch | Tipografías de `portal/fonts/` | [OFL 1.1](portal/fonts/OFL-grenze.txt) |
 | [Árbol de pasivas de PoE 2](https://github.com/grindinggear/poe2-skilltree-export) | Posiciones, conexiones y textos en `guias/` y `portal/js/datos-arbol.js`. Sin sus imágenes | Datos que Grinding Gear Games publica para terceros, sin licencia escrita |
 | Nombres en español de pasivas, gemas y objetos | `guias/` | Textos del juego, de Grinding Gear Games, consultados en [poe2db](https://poe2db.tw/sp/) |
+| Títulos y tareas de misión, en español e inglés | `pathfinder/src/quests.js` | Textos del juego, de Grinding Gear Games, consultados en [poe2db](https://poe2db.tw/sp/Quest) |
 
 Path of Exile 2, sus nombres y sus textos pertenecen a Grinding Gear Games.
 

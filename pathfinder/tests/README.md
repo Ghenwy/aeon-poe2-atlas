@@ -1,5 +1,17 @@
 # Repetir la verificación
 
+## alpha.5 · Lista de misiones con F9
+
+`node --test tests/quests.test.js` comprueba las reglas y que ninguna frase se confunda con otra. `python tests/e2e/missions.py` recorre la marca, la flecha, el fallo de lectura y la corrección del jugador con un lector simulado. En Rust, `a_drawn_list_is_copied_and_read_by_windows` dibuja una lista en memoria y la pasa por la copia, el filtro y el lector de Windows. Si el PC no tiene el idioma español, esa prueba no comprueba la lectura.
+
+Repetición privada con capturas propias. `AEON_LISTS` es una carpeta de recortes `nombre_ANCHOxALTO.bgra` y `AEON_PHRASES`, las frases separadas por `|`. Imprime posiciones, nunca el texto.
+
+```bash
+cargo test --offline --manifest-path desktop/Cargo.toml --features local-f9 --target-dir local/bearing -- --ignored --nocapture replay
+```
+
+En 23 capturas lee todos los títulos visibles, no marca nada de más y tarda 30 ms de mediana y 45 como mucho.
+
 ## alpha.5 · Medir aciertos, no flechas
 
 `node tools/measure.mjs` dice en cuántos cruces la flecha acerca al destino, cuántas veces reconoce el mapa y cuántas se equivoca. Necesita las láminas locales de `python tools/sheets.py`. Ejecutarlo antes y después de tocar `src/tab-explore.js`, `src/tab-route.js` o `src/tab-sheet.js`. [Última medida](../docs/motor-v64.md#correcciones-de-alpha5).

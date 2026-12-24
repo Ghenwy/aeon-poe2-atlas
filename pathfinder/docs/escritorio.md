@@ -61,6 +61,24 @@ El juego escribe el título del mapa del mundo y repite la zona como si fueran e
 
 Las [reglas](../src/progress.js) solo pasan pasos a «hecho» y respetan los descartados. En directo cuentan para el perfil activo. Con el registro recordado, AEON lo lee una vez entero, separa los personajes por inicio de sesión y ofrece los pasos del último que se jugó con su clase y nivel. El nombre se usa en memoria para agrupar y no llega a la interfaz. El conteo de altares sigue siendo manual y empieza de cero si sales de Villafrey y vuelves.
 
+### Lista de misiones con F9
+
+La misma pulsación que lee el mapa copia la lista de misiones de la esquina superior derecha, si ninguna ventana la tapa. La lee el lector de texto de Windows, en el PC y sin conexión. De [quests.rs](../desktop/src/vision/quests.rs) solo sale qué frases conocidas abren una línea. La imagen y el texto se descartan ahí mismo.
+
+| La lista pide | AEON marca |
+|---|---|
+| Derrotar al Rey de las nieblas | Los tres altares |
+| Hablar con Finn | Los altares y el Rey |
+| Seguir a Lachlann | Asinia y Draven |
+| Usar las estacas rúnicas | Los tres obeliscos |
+| Recoger de Zarka el Cuerno de Vastiri | Las tres piezas y sus jefes |
+
+Que la lista nombre un sitio no demuestra nada. «Entra al Mausoleo» aparece al descubrir su puerta, con las dos tumbas pendientes. Se comprobó cruzando una captura con el registro de esa partida. Por eso las [reglas](../src/quests.js) solo aceptan 37 tareas de los actos I a V que el juego pide después de terminar otra. Quedan fuera las que se repiten antes y después de un jefe y las recompensas sin cobrar.
+
+Las frases, en español e inglés, se han contrastado con los [estados de misión de PoE2DB](https://poe2db.tw/sp/Quest). Pasando sus 1.340 estados por las reglas, cada marca sale solo cuando el paso ya está hecho.
+
+**Límites.** Ninguna de las 37 tareas se ha visto todavía en partida. En las capturas guardadas solo hay misiones sin novedades, y ahí no marca nada. Si el juego ha cambiado una frase, tampoco marcará nada. Con las tareas dibujadas sobre escenarios reales, con otra letra, lee 63 de 74.
+
 ## Compilar desde código
 
 Requisitos de [Tauri para cada plataforma](https://v2.tauri.app/start/prerequisites/), Rust estable, Node.js 22.16 o posterior y un checkout de esta revisión. La primera compilación requiere acceso a las dependencias de Cargo. La guía en ejecución funciona localmente.

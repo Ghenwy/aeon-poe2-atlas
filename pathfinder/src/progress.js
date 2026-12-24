@@ -38,6 +38,6 @@ const Progress=(()=>{
     for(const area of areas)for(const id of (passed[area]||[]).map(key))if(open(id))found.add(id);
     return [...found];
   }
-  return {proven,keys};
+  return {proven,keys,key};
 })();
 if(typeof module!=='undefined')module.exports=Progress;

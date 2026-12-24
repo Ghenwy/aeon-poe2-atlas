@@ -6,6 +6,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### PathFinder · 0.1.0-alpha.5
 
+- F9 lee también tu lista de misiones y marca los pasos que el juego da por terminados. En español e inglés.
 - La brújula ya no te hace volver atrás cuando tienes la salida delante, y ante una zona abierta apunta de frente. Falta probarla jugando.
 - Una recompensa del registro no se puede contar dos veces.
 - En el Atlas ya se puede marcar que has cruzado a la segunda explanada de la Cantera Mawdun.

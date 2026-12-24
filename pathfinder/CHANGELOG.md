@@ -2,6 +2,11 @@
 
 ## 0.1.0-alpha.5 · EN DESARROLLO
 
+### 24-12-2026 · F9 lee también tus misiones · ensayo local
+
+- La misma pulsación lee la lista de misiones y marca los pasos que el juego da por terminados, como los tres altares de Villafrey. La flecha va ya al siguiente. Un aviso dice qué se ha marcado y se puede corregir.
+- Lo lee Windows en tu PC, sin conexión, y la imagen se descarta. Cubre 37 tareas de los actos I a V, con el juego en español o en inglés.
+
 ### 24-12-2026 · Menos vueltas atrás · ensayo local
 
 - F9 ya no da por cerrada la salida que tienes delante cuando la línea azul tiene huecos. Eso hacía retroceder sin motivo.

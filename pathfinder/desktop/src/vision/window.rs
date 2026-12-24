@@ -1,6 +1,7 @@
 //! Only PoE or the explicitly armed panel in front. One visible region.
 use super::gate::Target;
 use super::mask::{self, Crop};
+use super::quests::Picture;
 use std::mem::size_of;
 use std::ptr::{null, null_mut};
 use windows_sys::core::w;
@@ -42,6 +43,14 @@ struct Region {
     y: i32,
     width: i32,
     height: i32,
+    // The list of missions is in full view and can be copied as well.
+    list: bool,
+}
+
+// The list hangs from the upper right corner and scales with the height.
+fn list(crop: Crop) -> RECT {
+    let (width, height) = (crop.width as i32, crop.height as i32);
+    RECT { left: width - 48 * height / 100, top: 9 * height / 100, right: width, bottom: 60 * height / 100 }
 }
 
 impl Region {
@@ -60,6 +69,7 @@ impl Region {
             y: origin.y - area.top,
             width: area.right - area.left,
             height: area.bottom - area.top,
+            list: false,
         })
     }
 
@@ -119,7 +129,7 @@ fn game_at_samples(hwnd: HWND, area: Region, origin: POINT) -> bool {
 
 // Inspect only the geometry above the game. Stop on uncertainty. No titles,
 // process IDs, content or persistent window inventory.
-fn unobstructed(hwnd: HWND, area: Region, origin: POINT, panel: Option<usize>) -> Result<()> {
+fn unobstructed(hwnd: HWND, area: Region, origin: POINT, panel: Option<usize>, hit: impl Fn(RECT) -> bool) -> Result<()> {
     let mut above = hwnd;
     for _ in 0..128 {
         unsafe {
@@ -134,7 +144,7 @@ fn unobstructed(hwnd: HWND, area: Region, origin: POINT, panel: Option<usize>) -
             if IsWindowVisible(above) == 0 || IsIconic(above) != 0 { continue; }
             let mut r = RECT::default();
             if GetWindowRect(above, &mut r) == 0 { return Err("changed"); }
-            if r.right <= r.left || r.bottom <= r.top || !area.obscured(origin, r) { continue; }
+            if r.right <= r.left || r.bottom <= r.top || !hit(r) { continue; }
             if passive_layer(GetWindowLongW(above, GWL_EXSTYLE) as u32, r, area, origin)
                 && game_at_samples(hwnd, area, origin) { continue; }
             let mut hidden = 0u32;
@@ -172,7 +182,11 @@ fn region(hwnd: HWND, panel: Option<usize>) -> Result<Region> {
         }
         area.exclude_panel(origin, r)?;
     }
-    unobstructed(hwnd, area, origin, panel)?;
+    unobstructed(hwnd, area, origin, panel, |r| area.obscured(origin, r))?;
+    // Here our own window counts as an obstacle. Its text is not the game's.
+    let at = list(area.crop);
+    area.list = unobstructed(hwnd, area, origin, None, |r| r.right > origin.x + at.left
+        && r.left < origin.x + at.right && r.bottom > origin.y + at.top && r.top < origin.y + at.bottom).is_ok();
     Ok(area)
 }
 
@@ -265,7 +279,7 @@ impl Drop for Dib {
     }
 }
 
-// One transfer per consumed permit. An empty frame or a failed transfer is
+// One transfer of the map per consumed permit. An empty frame or a failed transfer is
 // final. No alternate acquisition, delayed retry, timer or CAPTUREBLT.
 fn copy_once(source: HDC, crop: Crop, x: i32, y: i32) -> Result<Dib> {
     let memory = Dib::new(source, crop.columns, crop.rows)?;
@@ -287,20 +301,33 @@ fn copy_once(source: HDC, crop: Crop, x: i32, y: i32) -> Result<Dib> {
     Ok(memory)
 }
 
-pub fn read_map(expected: Target) -> Result<Vec<u8>> {
+// The same permit covers the list of missions, at the same moment.
+fn copy_list(source: HDC, area: &Region) -> Option<Picture> {
+    let r = list(area.crop);
+    let (width, height) = ((r.right - r.left) as usize, (r.bottom - r.top) as usize);
+    let mut memory = Dib::new(source, width, height).ok()?;
+    let copied = unsafe {
+        BitBlt(memory.dc, 0, 0, width as i32, height as i32, source, area.x + r.left, area.y + r.top, SRCCOPY) != 0
+            && GdiFlush() != 0
+    };
+    copied.then(|| Picture { width, height, bgra: memory.bytes().to_vec() })
+}
+
+pub fn read_map(expected: Target) -> Result<(Vec<u8>, Option<Picture>)> {
     if expected.game == 0 { return Err("foreground"); }
     let current = || {
         if foreground(expected.panel) != Some(expected) { return Err("changed"); }
         region(expected.game as HWND, expected.panel)
     };
     let area = current()?;
-    let mut memory = {
+    let (mut memory, missions) = {
         let source = MonitorDC::open(&area)?;
         if current()? != area { return Err("changed"); }
-        copy_once(source.0, area.crop, area.x, area.y)?
+        (copy_once(source.0, area.crop, area.x, area.y)?,
+            if area.list { copy_list(source.0, &area) } else { None })
     };
     if current()? != area { return Err("changed"); }
-    mask::encode(area.crop, memory.bytes())
+    Ok((mask::encode(area.crop, memory.bytes())?, missions))
 }
 
 #[cfg(test)]
@@ -411,6 +438,44 @@ mod tests {
         let end = start + crop.chat_right * 4;
         assert!(data[start..end].iter().all(|v| *v == 0));
         assert_eq!(&data[end..end + 3], &[153, 112, 111]);
-        assert_eq!(read_map(Target { game: 0, panel: None, focus: 0 }), Err("foreground"));
+        assert_eq!(read_map(Target { game: 0, panel: None, focus: 0 }).err(), Some("foreground"));
+    }
+
+    // Drawn text on a private surface, through the same copy, filter and reader.
+    #[test]
+    fn a_drawn_list_is_copied_and_read_by_windows() {
+        let mut info = MONITORINFOEXW::default();
+        info.monitorInfo.rcMonitor = RECT { left: 0, top: 0, right: 2560, bottom: 1440 };
+        info.szDevice[0] = 65;
+        let area = Region::new(info, POINT { x: 0, y: 0 }, RECT { left: 0, top: 0, right: 2560, bottom: 1440 }).unwrap();
+        let mut source = Dib::new(null_mut(), 2560, 1440).unwrap();
+        for (i, p) in source.bytes().chunks_exact_mut(4).enumerate() {
+            // Moonlit scenery with some grain.
+            let grain = (i * 7919 % 41) as u8;
+            p.copy_from_slice(&[96 + grain, 80 + grain, 60 + grain, 0]);
+        }
+        let gold = 0x78BEDC;
+        let white = 0xE6E6E6;
+        unsafe {
+            let font = CreateFontW(30, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 4, 0, w!("Georgia"));
+            let old = SelectObject(source.dc, font);
+            SetBkMode(source.dc, TRANSPARENT as _);
+            for (n, (color, text)) in [(gold, "Altares siniestros"), (white, "Derrota al Rey de las nieblas"),
+                (gold, "El rastro de la corrupción"), (white, "Viaja a Terrenos de caza")].into_iter().enumerate() {
+                let wide: Vec<u16> = text.encode_utf16().collect();
+                SetTextColor(source.dc, color);
+                TextOutW(source.dc, 2060, 300 + 45 * n as i32, wide.as_ptr(), wide.len() as i32);
+            }
+            SelectObject(source.dc, old);
+            DeleteObject(font);
+        }
+        let picture = copy_list(source.dc, &area).unwrap();
+        assert_eq!((picture.width, picture.height), (691, 735));
+        let phrases = ["Altares siniestros", "Purifica los altares", "Derrota al Rey de las nieblas", "El rastro de la corrupción"]
+            .map(String::from);
+        // A computer without the Spanish reader keeps the map reading only.
+        let Ok(hits) = super::super::quests::find(picture, &phrases) else { return };
+        assert_eq!(hits.iter().map(|h| h.1).collect::<Vec<_>>(), [0, 2, 3]);
+        assert!(hits.windows(2).all(|pair| pair[0].0 < pair[1].0));
     }
 }
