@@ -233,6 +233,6 @@ const TabSheet=(()=>{
     const floor=ground(sheet,pose,player);
     return floor&&explore.route(floor.grid,floor.cost,place(pose,mark),mark.r*pose.zoom+12);
   }
-  return {model,walls,fit,decide,place,next,way};
+  return {model,interior,walls,fit,decide,place,next,way};
 })();
 if(typeof module!=='undefined')module.exports=TabSheet;

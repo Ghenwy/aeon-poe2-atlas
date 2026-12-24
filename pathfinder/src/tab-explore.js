@@ -45,6 +45,8 @@ const TabExplore=(()=>{
   }
   // Is there room for new ground behind a stretch? A hole left between two
   // walks is a poor reason to turn back. The border of the view counts as open.
+  // The line has gaps on real maps and the walked ground leaks through them.
+  // With walked ground on both sides nothing is known, so it stays open too.
   function enclosed({cells,cols},group,cost,limit){
     const seen=new Set(),queue=[...group];
     for(let k=0;k<queue.length;k++){
@@ -55,7 +57,7 @@ const TabExplore=(()=>{
         seen.add(j);queue.push(j);
       }
     }
-    return true;
+    return seen.size>=10;
   }
   function openings(grid,cost){
     const {cells,cols,step}=grid,visited=new Uint8Array(cells.length),found=[];
@@ -78,7 +80,10 @@ const TabExplore=(()=>{
       }
       const span=Math.hypot(x1-x0,y1-y0)*step;
       if(near<0||group.length<4||span<12)continue;
-      found.push({cell:near,span,walk:cost[near]*step/10,
+      // The points of the edge that are about as close as the nearest one.
+      const ways=[];
+      for(const a of group)around(grid,a,reach,j=>{if(cost[j]<=cost[near]+300/step)ways.push(j);});
+      found.push({cell:near,ways,span,walk:cost[near]*step/10,
         closed:enclosed(grid,group,cost,pocket)});
     }
     return found;
@@ -99,9 +104,11 @@ const TabExplore=(()=>{
     const {cols,step,x0=0,y0=0}=grid,from=goal?
       {x:(goal.x-x0)/step,y:(goal.y-y0)/step}:explored(grid,cost);
     const gap=i=>Math.hypot(i%cols-from.x,Math.floor(i/cols)-from.y)*step;
+    const rate=i=>(goal?1:3)*cost[i]*step/10+(goal?1:-1)*gap(i);
+    // A wide edge surrounds the character. Aim ahead, not at its first point.
     return openings(grid,cost)
-      .map(o=>({...o,score:(goal?o.walk+gap(o.cell):3*o.walk-gap(o.cell))+
-        (o.closed?1000:0)+(o.span<30?60:0)}))
+      .map(({ways,...o})=>({...o,score:rate(o.cell)+(o.closed?1000:0)+(o.span<30?60:0),
+        cell:ways.reduce((a,b)=>rate(b)<rate(a)?b:a,o.cell)}))
       .sort((a,b)=>a.score-b.score);
   }
   // Cells from the character to the end, both included.
@@ -195,12 +202,19 @@ const TabExplore=(()=>{
     }
     return null;
   }
+  // No wall between two cells. The mark itself may be drawn on one.
+  function sees({cells,cols},from,to){
+    const x=to%cols-from%cols,y=Math.floor(to/cols)-Math.floor(from/cols);
+    const n=Math.max(Math.abs(x),Math.abs(y));
+    for(let k=1;k<n-1;k++)if(cells[from+Math.round(x*k/n)+cols*Math.round(y*k/n)]===1)return false;
+    return true;
+  }
   // The way to a mark already drawn on the map, if the walked ground has one.
   function route(grid,cost,mark,reach=12){
     const target=cellAt(grid,mark);
     let end=-1;
     if(target>=0)around(grid,target,Math.ceil(reach/grid.step),j=>{
-      if(cost[j]<Infinity&&(end<0||cost[j]<cost[end]))end=j;
+      if(cost[j]<Infinity&&(end<0||cost[j]<cost[end])&&sees(grid,j,target))end=j;
     });
     return end<0?null:lead(grid,cost,end);
   }
@@ -218,7 +232,8 @@ const TabExplore=(()=>{
     const cost=field(grid,start);
     const marks=[...seen.doors||[],...seen.waypoint?[seen.waypoint]:[]];
     const target=wanted.map(id=>marks.find(m=>m.id===id)).find(Boolean);
-    if(target&&Math.hypot(target.x-player.x,target.y-player.y)<=20){
+    if(target&&Math.hypot(target.x-player.x,target.y-player.y)<=20&&
+      (start<0||sees(grid,start,cellAt(grid,target)))){
       return {state:'here',routes:[{target:target.id,state:'here',arrow:null}],source,player};
     }
     const way=target&&route(grid,cost,target);

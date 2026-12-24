@@ -202,7 +202,7 @@ mod tests {
     #[test]
     fn passive_display_fits_outside_the_crop() {
         for mode in ["micro", "compact", "normal"] {
-            for (width, scale) in [(1280, 1.), (1920, 1.25), (2560, 1.5), (3840, 2.)] {
+            for (width, scale) in [(1280, 1.), (1920, 1.), (1920, 1.25), (2560, 1.), (2560, 1.5), (3840, 2.)] {
                 let (w, _) = visor_size(mode, width, scale, true).unwrap();
                 assert!(((w + 6.) * scale).ceil() < (width * 17 / 100) as f64);
             }

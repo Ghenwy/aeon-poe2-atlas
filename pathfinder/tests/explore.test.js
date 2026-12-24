@@ -53,6 +53,30 @@ test('A hole left between two walks does not compete with an open edge',()=>{
   assert.match(look(rows).arrow,/[→↘]/);
 });
 
+test('In open ground the arrow goes ahead, not to the first point of the edge',()=>{
+  // The edge surrounds the character at the same distance on three sides.
+  const rows=['######~~~~~~~~~~~~~',
+    ...Array(4).fill('#.................~'),
+    '#............@....~',
+    ...Array(4).fill('#.................~'),
+    '######~~~~~~~~~~~~~'];
+  assert.equal(look(rows).arrow,'→');
+  // With a known goal it aims at the part of the same edge closest to it.
+  assert.match(look(rows,[13,-60]).arrow,/[↑↗]/);
+});
+
+test('A gap in the blue line does not turn the way ahead into a closed one',()=>{
+  // Walked ground seems to continue beyond the line. The far left is a retreat.
+  const rows=['####################',
+    '~..............~....',
+    '~...........@.......',
+    '~..............~....',
+    '####################'];
+  const {grid,cost}=sketch(rows);
+  assert.ok(TabExplore.choose(grid,cost).every(o=>!o.closed));
+  assert.match(look(rows).arrow,/[→↗↘]/);
+});
+
 test('The arrow follows the corridor around a wall and announces the next turns',()=>{
   const rows=['####################',
     '#@.................#',
@@ -108,6 +132,19 @@ test('One reading needs the cross only. A wanted mark in view becomes a route',(
   // Not asked for: the same mark never becomes a destination by itself.
   assert.equal(TabExplore.read(surveyCase({sector:2})).state,'explore');
   assert.equal(TabExplore.read({mask:new Uint16Array(4),width:2,height:2}).state,'invalid');
+});
+
+test('A mark a few steps away is not reached while a wall stands in between',()=>{
+  const near=wall=>{
+    const frame=surveyCase({control:false,waypoint:18});
+    // From the upper wall down past the character. The way around is below.
+    if(wall)for(let y=212;y<300;y++)for(let x=488;x<491;x++)frame.mask[y*frame.width+x]|=1;
+    return TabExplore.read(frame,['waypoint']);
+  };
+  assert.equal(near(false).state,'here');
+  const around=near(true);
+  assert.equal(around.state,'route');
+  assert.equal(around.routes[0].arrow,'↓');
 });
 
 test('Without a visible cross the middle of the map stands in and the reading says so',()=>{
