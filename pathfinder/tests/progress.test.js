@@ -8,14 +8,26 @@ test('Weapon set points confirm the reward of that area',()=>{
   assert.deepEqual(Progress.proven([],['G1_11'],{}),['crow']);
   assert.deepEqual(Progress.proven([],['G2_4_1'],{}),['mission.kabala']);
   assert.deepEqual(Progress.proven([],['G2_town'],{'mission.kabala':'done'}),['mission.letter']);
+  assert.deepEqual(Progress.proven([],['G1_13_1'],{crow:'done'}),['lute']);
   assert.deepEqual(Progress.proven([],['Conquerors_Prison','G9_1'],{}),[]);
 });
 
 test('A book used back in town settles both rewards once two lines exist',()=>{
   assert.deepEqual(Progress.proven([],['G1_town'],{}),['lute']);
-  assert.deepEqual(Progress.proven([],['G1_town'],{lute:'done'}),['crow']);
   assert.deepEqual(Progress.proven([],['G1_town','G1_town'],{}),['lute','crow']);
-  assert.deepEqual(Progress.proven([],['G1_town'],{lute:'done',crow:'done'}),[]);
+  assert.deepEqual(Progress.proven([],['G1_town','G1_town'],{lute:'done'}),['crow']);
+  assert.deepEqual(Progress.proven([],['G1_town','G1_town'],{lute:'done',crow:'done'}),[]);
+});
+
+test('One line never proves a second reward once the first one is marked',()=>{
+  // The offer is worked out again after accepting it, from the same lines.
+  const status={};
+  for(const id of Progress.proven([],['G1_town'],status))status[id]='done';
+  assert.deepEqual(status,{lute:'done'});
+  assert.deepEqual(Progress.proven([],['G1_town'],status),[]);
+  assert.deepEqual(Progress.proven([],['G1_town','G1_11'],{crow:'done'}),['lute']);
+  // A step the player skipped explains nothing.
+  assert.deepEqual(Progress.proven([],['G1_town'],{lute:'skip'}),['crow']);
 });
 
 test('Reaching an area proves only the steps the game forces before it',()=>{

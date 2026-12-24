@@ -91,9 +91,9 @@ const PatternCatalog=(()=>{
     {
       id:'quarry',en:"Mawdun Quarry",act:2,name:'Cantera Mawdun',goal:'Mina Mawdun',
       source:'g2_10_1 · Mobalytics II',
-      questions:[flag('open','Ya crucé a la segunda explanada'),flag('bridge','Veo otro puente y un control')],
+      questions:[flag('second','Ya crucé a la segunda explanada'),flag('bridge','Veo otro puente y un control')],
       hint:'Busca un puente que conecte dos espacios amplios. Si acaba en un callejón, retrocede.',
-      advice:s=>s.open&&(s.bridge?'Comprueba el rótulo de la Mina al otro lado. Si falta, vuelve a la explanada.':
+      advice:s=>s.second&&(s.bridge?'Comprueba el rótulo de la Mina al otro lado. Si falta, vuelve a la explanada.':
         'Busca el siguiente puente junto a un punto de control.')
     },
     {

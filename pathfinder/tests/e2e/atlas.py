@@ -51,6 +51,8 @@ def atlas(page):
             page.select_option("#atlasZone", zone)
             expect(page.locator("#atlasArrow")).to_be_hidden()
             assert page.inner_text("#atlasText")
+            # A box to tick is an observation. It never waits for another one.
+            assert page.locator("#atlasInputs input:disabled").count() == 0, zone
             assert page.locator("#navigator").evaluate("d=>d.scrollWidth<=d.clientWidth")
     page.select_option("#atlasAct", "5")
     page.select_option("#atlasZone", "slums")
@@ -58,6 +60,12 @@ def atlas(page):
     page.select_option("#atlasDestination", "hallowed")
     expect(page.locator("#atlasSteps")).to_contain_text("Las cisternas → Plaza de los patrones → Panteón eterno")
     page.select_option("#atlasAct", "2")
+    page.select_option("#atlasZone", "quarry")
+    page.check("#atlasInputs [name=second]")
+    expect(page.locator("#atlasText")).to_contain_text("siguiente puente")
+    page.check("#atlasInputs [name=bridge]")
+    expect(page.locator("#atlasText")).to_contain_text("rótulo de la Mina")
+    page.select_option("#atlasZone", "vastiri")
     page.select_option("#atlasInputs [name=entry]", "NE")
     expect(page.locator("#atlasInputs [name=open]")).to_be_disabled()
     page.select_option("#atlasInputs [name=edge]", "NE")

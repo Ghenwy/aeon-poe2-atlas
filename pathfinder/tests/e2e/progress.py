@@ -121,7 +121,7 @@ def native(runtime, folder, executable):
 
 
 if __name__ == "__main__":
-    os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(ROOT.parent / "browsers"))
+    os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(ROOT.parent / "atlas/browsers"))
     with sync_playwright() as runtime:
         if len(sys.argv) > 1:
             with temporary_profile() as folder:
