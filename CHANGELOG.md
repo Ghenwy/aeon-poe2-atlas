@@ -15,6 +15,12 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Salen de la web Monje, Druida, Titán, Mercenario, Hechicera y Exploradora hasta que las estudiemos por su propio camino. La Sombra no lleva ejército y no vuelve.
 - El filtro de no muertos señala también los dos únicos de los zombis.
 
+### Portal · Bestiario y objetos
+
+- La guía visual reúne doce fichas con retratos, láminas y luces por familia. Puedes cambiar de pose cuando hay variantes, pausar los efectos y comparar invocaciones en la misma escena.
+- El mago de escarcha emite luz azul, el enjambre bate las alas y la avispa ninfa tiene tres aspectos según sea enemiga, compañera o espectro.
+- La maqueta de Legión de fuego enlaza a las fichas del pirómano y del cetro traqueteante.
+
 ### PathFinder · 0.1.0-alpha.5
 
 - F9 lee también tu lista de misiones y marca los pasos que el juego da por terminados. En español e inglés.

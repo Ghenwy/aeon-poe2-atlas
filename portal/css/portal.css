@@ -13,7 +13,7 @@
   /* Marca compartida con PathFinder */
   --oro:#e2bf84;
   /* Luz: solo la llevan las invocaciones */
-  --brasa:#ff9a4d; --alma:#7fe8d0; --bestia:#a9cf5a; --espectro:#b9a0ff; --demonio:#ff6a55;
+  --brasa:#ff9a4d; --alma:#7fe8d0; --escarcha:#71baff; --bestia:#a9cf5a; --espectro:#b9a0ff; --demonio:#ff6a55;
   /* Rareza: el código que todo jugador ya conoce */
   --normal:#c8c8c8; --magico:#8f8fff; --raro:#ffff77; --unico:#d9793a; --gema:#1ba29b;
 
@@ -242,7 +242,7 @@ a.fila-build:hover h3{color:var(--oro)}
 .reglas{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}.reglas h3{margin-bottom:6px}
 .muestras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:0 0 26px}
 .muestras div{min-height:132px;padding:14px;display:grid;align-content:end;line-height:1.25;font-size:16px}.muestras b{font-size:20px}
-.familias{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.familias figure{margin:0;background:linear-gradient(#0a1010,color-mix(in srgb,var(--f) 26%,#0a1010));border-bottom:3px solid var(--f)}
+.familias{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.familias figure{margin:0;background:linear-gradient(#0a1010,color-mix(in srgb,var(--f) 26%,#0a1010));border-bottom:3px solid var(--f)}
 .familias img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}.familias figcaption{padding:10px 14px 14px;font-size:16px;line-height:1.3;color:var(--ceniza)}.familias b{display:block;font-size:21px;color:var(--hueso)}
 .sellos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:26px 18px;margin:0;padding:0;list-style:none}
 .sellos li{text-align:center;font-size:17px;line-height:1.2}.sellos svg{width:100%;color:var(--oro);margin-bottom:6px}.sellos small{display:block}

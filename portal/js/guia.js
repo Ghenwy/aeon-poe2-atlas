@@ -4,7 +4,14 @@
     ["Espíritu encolerizado", "Brasa. Vuela y dura poco.", "#ff9a4d", "espiritus"],
     ["Constructo", "Hueso. Es temporal y sale de los cadáveres.", "#ece3cc", "constructos"],
     ["Sabueso infernal", "Demonio. Va por delante.", "#ff6a55", "sabuesos"],
-    ["Invocadora", "Alma. Es la única luz que no arde.", "#7fe8d0", "invocadora"],
+    ["Invocadora", "Alma. Ilumina con su cetro.", "#7fe8d0", "invocadora"],
+    ["Mago de escarcha", "Escarcha. Protege a los demás esbirros.", "var(--escarcha)", "escarcha"],
+    ["Guerrero esqueleto", "Alma. Pelea con espada y rodela.", "var(--alma)", "guerrero"],
+    ["Enjambre voraz", "Insectos. Persiguen y envenenan a los enemigos.", "var(--bestia)", "enjambre"],
+    ["Guardia vaal", "Espectro. Lanza bombas.", "var(--espectro)", "guardia"],
+    ["Manada de lobos", "Bestia. Compañeros de cuerpo a cuerpo.", "var(--bestia)", "lobos"],
+    ["Avispa domada", "Bestia. Se une como compañera.", "var(--bestia)", "avispaB"],
+    ["Avispa vinculada", "Espectro. Se invoca a partir de un cadáver.", "var(--espectro)", "avispa"],
   ];
   document.getElementById("familias").innerHTML = FAMILIAS.map(([n, t, f, i]) => `<figure style="--f:${f}"><img src="img/legion/lamina-${i}.webp" width="480" height="640" alt="${n}"><figcaption><b>${n}</b>${t}</figcaption></figure>`).join("");
 

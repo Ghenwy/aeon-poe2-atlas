@@ -28,7 +28,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 | [**Guías**](#guías) | Nueve ejércitos de Bruja y una guía de Cazadora, Guerrero y Duelista. Las demás clases, en estudio | 24-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3 | 1.0.1 | Tres nuevos para invocadores, sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
 | [**PathFinder**](pathfinder/README.md) | Desvíos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.5 | 1.0 | La demo web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
-| [**Portal**](portal/LEEME.md) | La web que reunirá todo lo anterior | Mockup | 1.0.0 | En construcción, con datos de ejemplo |
+| [**Portal**](portal/LEEME.md) | La web que reunirá todo lo anterior | Mockup | 1.0.0 | En construcción, con datos de ejemplo y [12 fichas de bestiario y objetos](portal/guia-visual.html#coleccion) |
 
 Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de cada decisión, en la [bitácora](bitacora.md).
 

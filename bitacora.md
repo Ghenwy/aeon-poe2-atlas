@@ -77,6 +77,16 @@ Decisiones y sesiones del proyecto completo, en orden cronológico. Los bloqueos
 
 **Siguiente paso.** Las guías repiten demasiado el mismo ejército de no muertos. Toca una build por cada tipo de invocación: bestias, manadas, espíritus, enjambres, genios y verisium.
 
+## 24-12-2026 · Bestiario y objetos del portal
+
+La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once estrenan arte y el pirómano aprovecha sus seis poses. En total son 55 WebP nuevos, con dos tomas de luz por modelo, retratos, láminas y una tira de aleteo. El [taller](portal/herramientas/3d/LEEME.md) puede recuperar el esqueleto y repetir una sola ficha.
+
+**Comprobado.** En una copia se reconstruyó el cetro desde las mallas. Al comparar los 97 WebP de la legión y el índice de medidas, todos coincidieron byte a byte. También coincidieron tras empaquetar el conjunto desde los renders. Chromium pasó las cuatro páginas a tres anchos con movimiento normal y reducido. El inventario de las 14 builds cuenta 11 de 28 tropas con lámina y retrato, antes había 4.
+
+**Pendiente.** Contrastar las siluetas jugando, medir la fluidez en un equipo con gráfica y conectar los retratos al generador de guías. El portal sigue en maqueta y las cantidades del grupo son ilustrativas.
+
+**Siguiente tanda de arte.** Bruto, Clérigo, Tirador y Mago de tormentas. Cada uno aparece en diez planes. Para actualizar el orden, ejecuta `node portal/herramientas/cobertura.cjs`.
+
 ## 24-12-2026 · La Bruja a fondo
 
 **Decisión.** Se va clase a clase, cada una por su propio camino, y manda lo que matan los esbirros mientras solo caminas. Una clase que no sirve para llevar un ejército no se publica. Empieza la Bruja.

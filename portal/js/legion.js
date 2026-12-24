@@ -1,5 +1,5 @@
 /* La escena de la legión: una nave en ruinas y un ejército que se levanta según lo que pagues.
-   Todo son renders propios en dos tomas: luz fría (_f) y luz de fuego (_h). Aquí se suman,
+   Todo son renders propios en dos tomas: luz fría (_f) y luz de la familia (_h). Aquí se suman,
    y por eso el fuego puede parpadear y la nave se enciende con cada esbirro.
 
    const escena = Legion.montar(contenedor, { foco: 0.64, mando: elemento });
@@ -93,11 +93,62 @@ void main(){
   };
   const azar = (s) => () => ((s = (s * 16807 + 11) % 2147483647) & 0xffffff) / 0x1000000;
 
+  // La escena y los perfiles comparten los focos proyectados por la cámara de Blender.
+  const luces = new Map();
+  function lucesDe(color) {
+    if (!luces.has(color)) luces.set(color, {
+      halo: brillo(160, [[0, color + "90"], [.22, color + "48"], [.65, color + "0c"], [1, color + "00"]]),
+      chispa: brillo(52, [[0, "#ffffff"], [.18, color], [.48, color + "60"], [1, color + "00"]]),
+    });
+    return luces.get(color);
+  }
+  function iluminar(c, modelo, color, t, x, y, w, h, fuerza = 1, detalle = false) {
+    const m = D[modelo], hielo = modelo.startsWith("escarcha"), d = Math.max(w, h);
+    const { halo, chispa } = lucesDe(color);
+    c.save();
+    c.globalCompositeOperation = "lighter";
+    function destello(tipo, cx, cy, r, a) {
+      c.globalAlpha = Math.min(1, fuerza * a);
+      c.drawImage(tipo, cx-r, cy-r, 2*r, 2*r);
+    }
+    for (const [u,v] of m.ojos) destello(chispa, x+u*w, y+v*h, d*(hielo ? .019 : .015), .95);
+    for (const [i,[u,v]] of m.fuego.entries()) {
+      const cx=x+u*w, cy=y+v*h, pulso=.82+.17*Math.sin(2*t+i);
+      const escala = hielo ? 1 : .66;
+      destello(halo, cx, cy, d*.31*escala, pulso*.68);
+      const n = detalle ? (hielo ? 34 : 24) : 7;
+      for (let k=0; k<n; k++) {
+        const fase = (k*.618 + i*.381 + t*(.16+.035*(k%4)))%1;
+        const angulo = k*5.31 + i*2.1 + t*.55;
+        const radio = d*escala*(.015+.14*fase)*(.64+.36*Math.cos(k*11));
+        const px = cx + Math.cos(angulo)*radio, py = cy + Math.sin(angulo)*radio*.72 + d*(fase-.4)*(hielo ? .29 : -.23);
+        const a = Math.sin(fase*Math.PI)*pulso;
+        destello(chispa,px,py,d*(.0028+.0016*(k%4)),a);
+        if (hielo && detalle && k%4===0) {
+          c.save();
+          c.translate(px,py);
+          c.rotate(angulo);
+          c.fillStyle=color;
+          c.fillRect(-d*.0015,-d*.007,d*.003,d*.014);
+          c.restore();
+        }
+      }
+    }
+    c.restore();
+  }
+
   /* La nave se renderizó con el horizonte al 58,5 % y cada fila está donde le toca por perspectiva. */
   const HORIZONTE = 0.585, PROPORCION = 2.5;
   const FILAS = [0.15, 0.205, 0.275, 0.36].map((h, i) => ({ h, y: HORIZONTE + h / 1.75, velo: [0.62, 0.36, 0.14, 0][i] }));
   // [fila, x respecto al foco]. El orden es el orden en que se levantan.
   const PUESTOS = {
+    guerrero: [[3,-.08],[3,.08],[3,-.29],[3,.29]],
+    guardia: [[1,-.38],[1,.38],[1,-.11],[1,.11]],
+    enjambre: [[2,.124],[2,-.12],[1,.325],[1,-.325]],
+    escarcha: [[2, -.248], [2, .248], [1, -.31], [1, .31], [1, -.16], [1, .157]],
+    lobos: [[3, -.145], [3, .145], [2, -.40], [2, .4]],
+    avispa: [[3, .384], [2, -.355]],
+    avispaB: [[3, -.384], [2, .355]],
     piromanos: [[2, -0.15], [2, 0.165], [1, -0.075], [1, 0.09], [2, 0.31], [2, -0.3], [1, -0.21], [1, 0.225], [1, 0.36], [1, -0.34], [2, -0.45], [2, 0.44], [1, -0.46], [1, 0.02]],
     constructos: [[3, 0.32], [3, -0.35], [2, -0.055], [3, 0.5], [3, -0.54], [2, 0.235], [2, -0.225], [2, 0.38], [2, -0.375], [1, -0.02], [1, 0.155], [1, -0.14], [1, 0.29], [1, -0.28]],
     sabuesos: [[3, -0.135], [3, 0.125], [2, 0.065]],
@@ -105,10 +156,15 @@ void main(){
   };
   const FONDO = Array.from({ length: 17 }, (_, i) => -0.56 + i * 0.07);
   const MODELOS = {
+    guerrero: ["guerrero0","guerrero1"], guardia: ["guardia0","guardia1"], enjambre: ["enjambre0","enjambre1"],
+    escarcha: ["escarcha0", "escarcha1"], lobos: ["lobo0", "lobo1"], avispa: ["avispa2"], avispaB: ["avispa1"],
     piromanos: ["piro0", "piro1", "piro2", "piro3", "piro4", "piro5"], constructos: ["arana0", "arana1", "arana2"],
     sabuesos: ["sabueso0", "sabueso1"], espiritus: ["craneo0", "craneo1", "craneo2"],
   };
-  const TALLA = { piromanos: 1, constructos: 0.74, sabuesos: 1, espiritus: 1.75, fondo: 1 };
+  const TALLA = { piromanos: 1, constructos: .74, sabuesos: 1, espiritus: 1.75, fondo: 1,
+    escarcha: 1, lobos: .9, avispa: .77, avispaB: .77, guerrero: 1, guardia: 1, enjambre: .62 };
+  const FAMILIA = { escarcha: "escarcha", lobos: "bestia", avispa: "espectro", avispaB: "bestia",
+    guerrero: "alma", guardia: "espectro", enjambre: "bestia" };
 
   function montar(caja, opciones = {}) {
     const cfg = { foco: 0.64, focoMovil: 0.5, lider: true, retrato: false, mando: null, ...opciones };
@@ -124,7 +180,10 @@ void main(){
 
     let W = 0, H = 0, U = 0, arriba = 0, dpr = 1, foco = 0.5, figuras = [], lider = null, listo = false;
     let t0 = performance.now(), previo = 0, tope = 1.75, lentos = 0, tono = [0, 0, 0], vida = 0, visible = true, pedido = 0;
-    const cuenta = { piromanos: 0, espiritus: 0, constructos: 0, sabuesos: 0 }, img = {};
+    const tipos = cfg.familias ?? ["piromanos", "espiritus", "constructos", "sabuesos"];
+    const cuenta = Object.fromEntries(tipos.map(k => [k, 0])), img = {};
+    const paleta = getComputedStyle(caja);
+    const colores = Object.fromEntries(Object.entries(FAMILIA).map(([k, v]) => [k, paleta.getPropertyValue("--"+v).trim()]));
     const chispas = Array.from({ length: 80 }, (_, i) => ({ s: (i * 0.618) % 1, x: (i * 0.37) % 1, v: 0.5 + ((i * 0.77) % 1), a: (i * 0.53) % 1 }));
 
     /* Una figura a su tamaño final, con el velo de la distancia ya puesto. Se guarda por modelo y fila. */
@@ -144,7 +203,7 @@ void main(){
         }
         return l;
       };
-      const r = { frio: pasar("f", 1), fuego: pasar("h", 0.55), w, h, m };
+      const r = { frio: pasar("f", 1), fuego: pasar("h", 0.55), w, h, m, modelo };
       hechas.set(clave, r);
       return r;
     }
@@ -165,8 +224,9 @@ void main(){
         if (modelos.piromanos.length) FONDO.forEach((dx, i) => { const f = poner("fondo", i, 0, dx + ((i * 0.37) % 1) * 0.03, modelos.piromanos[(i * 5) % modelos.piromanos.length]); f.voltea = i % 2 === 1; });
         for (const tipo in PUESTOS) if (modelos[tipo].length) PUESTOS[tipo].forEach(([fila, dx], i) => {
           const f = poner(tipo, i, fila, dx, modelos[tipo][i % modelos[tipo].length], tipo === "espiritus" ? 0.72 + ((i * 0.37) % 0.42) : 1);
-          f.voltea = tipo === "sabuesos" ? dx > 0 : dx > 0 === (i % 3 !== 0);
+          f.voltea = ["sabuesos","lobos","avispa","avispaB"].includes(tipo) ? dx > 0 : dx > 0 === (i % 3 !== 0);
           if (tipo === "sabuesos") f.y -= U * 0.022; // que el panel de mando no les tape las zarpas
+          if (tipo === "enjambre") f.y -= U * .20;
           if (tipo === "espiritus") f.vuelo = U * (0.15 + ((i * 0.618) % 1) * (W < 760 * dpr ? 0.16 : 0.24));
         });
       }
@@ -186,7 +246,7 @@ void main(){
       // El suelo de la primera fila se apoya en el borde superior del panel de mando.
       const suelo = cfg.mando ? cfg.mando.getBoundingClientRect().top - r.top + 6 : r.height * (cfg.retrato ? 0.9 : 0.8);
       // En el móvil la escena se encoge para dejar el texto encima, sobre fondo oscuro.
-      const estrecho = r.width < 760 && !cfg.retrato;
+      const estrecho = r.width < 760 && !cfg.retrato && !cfg.sinTexto;
       const alto = Math.max((suelo / FILAS[3].y) * (estrecho ? 0.74 : 1), (r.width * Math.max(foco, 1 - foco) * 2) / PROPORCION);
       const tapa = suelo - alto * FILAS[3].y;
       for (const n of [nave, brasas]) Object.assign(n.style, { height: alto + "px", width: alto * PROPORCION + "px", top: tapa + "px", left: r.width * foco - (alto * PROPORCION) / 2 + "px" });
@@ -278,7 +338,8 @@ void main(){
       }
       const alto = f.talla * (f.tipo === "constructos" ? 1.5 : f.tipo === "sabuesos" ? 1.3 : 1.75);
       const hunde = (1 - e) * alto * 1.1, tiembla = f.t < 1 ? Math.sin(t * 46 + f.fase) * f.talla * 0.012 : 0, propio = f.tipo !== "fondo";
-      const calor = propio ? fuego : 0.35 * vida * fuego;
+      const color = colores[f.tipo];
+      const calor = color ? .83+.14*Math.sin(t*2+f.fase) : propio ? fuego : 0.35 * vida * fuego;
       apoyo(f, e * e, calor);
       c.save();
       c.beginPath();
@@ -295,6 +356,12 @@ void main(){
         });
       }
       cuerpo(s, 1, calor);
+      if (color) {
+        const [x,y] = punto(s, [0,0]);
+        iluminar(c, s.modelo, color, t+f.fase, x, y, s.w, s.h, e);
+        c.restore();
+        return;
+      }
       if (propio) {
         const [x, y] = punto(s, s.m.fuego[0]);
         if (f.tipo === "piromanos") {
@@ -331,7 +398,7 @@ void main(){
           f.t = meta ? Math.min(1, f.t + paso) : Math.max(0, f.t - paso);
           inquieto = true;
         }
-        if (f.tipo !== "fondo") { const p = f.tipo === "piromanos" ? 2 : 1; mias += f.t * p; pesos += p; }
+        if (f.tipo !== "fondo" && !colores[f.tipo]) { const p = f.tipo === "piromanos" ? 2 : 1; mias += f.t * p; pesos += p; }
       }
       const meta = pesos ? Math.pow(mias / pesos, 0.7) : 0;
       vida += (meta - vida) * (quieto.matches ? 1 : Math.min(1, dt * 2.4));
@@ -359,9 +426,10 @@ void main(){
     const pedir = () => { if (!pedido && listo) pedido = requestAnimationFrame(pintar); };
 
     // Si falta un render, la escena sale con los demás en lugar de quedarse a oscuras.
-    const pedidos = cfg.retrato ? ["bruja"] : ["bruja", ...Object.values(MODELOS).flat()];
+    const pedidos = cfg.retrato ? ["bruja"] : [...(cfg.lider ? ["bruja"] : []), ...tipos.flatMap(k => MODELOS[k])];
     const cargar = async (n) => { img[n] = await imagen(n); };
-    Promise.allSettled([cargar("llama"), ...pedidos.map((n) => Promise.all([cargar(n + "_f"), cargar(n + "_h")]))]).then(() => {
+    const arden = !cfg.retrato && tipos.some(k => ["piromanos","sabuesos","espiritus"].includes(k));
+    Promise.allSettled([...(arden ? [cargar("llama")] : []), ...pedidos.map((n) => Promise.all([cargar(n + "_f"), cargar(n + "_h")]))]).then(() => {
       listo = true;
       t0 = previo = performance.now();
       medir();
@@ -371,9 +439,11 @@ void main(){
 
     let espera;
     new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(() => { medir(); pedir(); }, 120); }).observe(caja);
-    const ver = (si) => { visible = si; if (si) { previo = performance.now(); pedir(); } };
-    new IntersectionObserver(([e]) => ver(e.isIntersecting && !document.hidden)).observe(caja);
-    document.addEventListener("visibilitychange", () => ver(!document.hidden));
+    let enPantalla = true;
+    const ver = () => { visible = enPantalla && !document.hidden; if (visible) { previo = performance.now(); pedir(); } };
+    new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; ver(); }).observe(caja);
+    document.addEventListener("visibilitychange", ver);
+    quieto.addEventListener("change",ver);
 
     return {
       cielo,
@@ -382,7 +452,7 @@ void main(){
         tinte.style.setProperty("--tono", hex);
         pedir();
       },
-      maximos: Object.fromEntries(Object.entries(PUESTOS).map(([k, v]) => [k, v.length])),
+      maximos: Object.fromEntries(tipos.map(k => [k, PUESTOS[k].length])),
       poner(nueva, escalonado = 0.06) {
         for (const k in nueva) {
           const antes = cuenta[k];
@@ -394,5 +464,5 @@ void main(){
     };
   }
 
-  window.Legion = { montar };
+  window.Legion = { montar, imagen, iluminar };
 })();

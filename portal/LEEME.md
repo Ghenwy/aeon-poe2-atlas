@@ -9,17 +9,27 @@ Para añadir criaturas o clases, lee [AMPLIAR.md](AMPLIAR.md).
 | `index.html` | Portada con el ejército, índice de clases sobre el árbol y entrada a PathFinder |
 | `bruja.html` | Plantilla de página de clase |
 | `legion-de-fuego.html` | Plantilla de build: ruta, calculadora, objeto y combate |
-| `guia-visual.html` | Color, tipografía, ilustraciones, sellos, piezas, movimiento y reglas de arte |
+| [`guia-visual.html`](guia-visual.html#coleccion) | Bestiario y objetos, color, tipografía, ilustraciones, sellos, piezas, movimiento y reglas de arte |
 
 HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Sirve tal cual en GitHub Pages.
+
+## Bestiario y objetos
+
+En la guía visual pulsa «Ver bestiario y objetos». Elige uno de los doce retratos, cambia de pose, pausa la luz o abre la lámina. «Ver las invocaciones juntas» carga la escena de prueba con la Bruja. Legión de fuego enlaza al pirómano y al cetro. Se puede abrir una ficha directamente, por ejemplo [el enjambre](guia-visual.html?ficha=enjambre#coleccion).
+
+La escena de prueba muestra cantidades ilustrativas. La calculadora conserva sus datos. Los retratos y las láminas quedan disponibles para incorporarlos al generador de guías.
+
+Desde la raíz del repositorio, `node portal/herramientas/cobertura.cjs` cuenta tropas ilustradas y usos en los planes. Para probar las cuatro páginas usa `python -B portal/herramientas/comprobar-coleccion.py` con Playwright para Python y Chromium instalados. Recorre 360, 820 y 1440 px, con movimiento normal y reducido.
 
 ## Archivos
 
 - `css/portal.css`: colores, tipografía y componentes.
 - `img/legion/`: renders de la nave, la tropa, la invocadora y el fuego. `img/ui/`: marcos, orbe, engastes y texturas.
 - `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
-- `herramientas/3d/`: scripts de Blender que generan todo el arte.
+- [Taller de Blender](herramientas/3d/LEEME.md) con recetas por ficha.
+- `js/coleccion.js` y `css/coleccion.css` contienen los perfiles, poses, efectos y controles.
 - `js/legion.js`: la escena. `Legion.montar(caja, opciones)` y `escena.poner({ piromanos, espiritus, constructos, sabuesos })`.
+  Para cargar solo las familias que necesitas usa, por ejemplo, `Legion.montar(caja, { familias: ["escarcha","lobos"] })` y después `escena.poner({ escarcha: 2, lobos: 2 })`.
 - `js/arbol.js`: `Arbol.mapa` (interactivo), `Arbol.sello` (SVG de una ruta o ascendencia).
 - `js/mando.js`: reparto de Espíritu y orbe.
 - `js/datos-arbol.js`: generado con `python herramientas/generar-arbol.py data.json js/datos-arbol.js` a partir del `data.json` de [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export). El script descarta las pasivas que exigen otra ascendencia (`unlockConstraint`).
