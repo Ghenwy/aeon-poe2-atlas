@@ -32,7 +32,7 @@ La versión y el punto de cada pieza están en la tabla del [README](README.md#q
 
 | Qué | Comando desde esta carpeta |
 |---|---|
-| Herramientas, guías y motor de PathFinder | `node --test` |
+| Herramientas, guías y motor de PathFinder | `npm test`. No uses `node --test` a secas: también ejecuta las copias antiguas de `atlas/` |
 | Filtro de Bruja | `node filtros/1.0.1a/bruja/pruebas.cjs` |
 | Privacidad | `node herramientas/revisar.mjs` |
 | Montaje de la web | `node herramientas/componer-web.mjs` |
