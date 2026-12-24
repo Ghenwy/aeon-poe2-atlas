@@ -1,0 +1,13 @@
+PoE 2 Steam 1.0.0c | NeverSink 1.0.1a
+Opciones > Juego > Filtro de objetos. Antes, recargar Regular reproduce el error BaseType 2445. La regla aparece en la linea 2462 del personalizado.
+Despues, Regular, Semi-Strict y Duelista mostraron el mensaje de carga satisfactoria. Solo con el personalizado se oculto la Tunica del conjurador blanca y se mantuvo el oro. No hubo equipo azul disponible para la prueba visual.
+Para revertir, copiar los tres archivos de originales a Documentos/My Games/Path of Exile 2. La version antigua es incompatible con 1.0.0c.
+item_filter_loaded_successfully=Duelista - Solo raros y unicos.filter
+item_filter=Duelista - Solo raros y unicos.filter
+hide_all_filtered_ground_items=true
+originales NeverSink's filter 2 - 1-REGULAR.filter B666242BE9BEAAC9859278CB02B7A169D045495A7C7F274302B837F81DAD7538
+originales NeverSink's filter 2 - 2-SEMI-STRICT.filter 70B523E3DCA48D537AAFF7C76155AA2EE5C622B49F92FD6269B67920BA34A168
+originales Duelista - Solo raros y unicos.filter 96ED304DBB7F18CDE4E039B5D0487E0EE6E08C67C482404119D8EE2E840372C5
+nuevos NeverSink's filter 2 - 1-REGULAR.filter F68E8DD1D2FF5CE5A49A53C4254B57487B53F12B998B10607FE2A1209B733ED2
+nuevos NeverSink's filter 2 - 2-SEMI-STRICT.filter 3E71D55DA92E0496337AA6658C47450F44FBAFD8445F2759F51E12A91958AB13
+nuevos Duelista - Solo raros y unicos.filter 9246DF5BD51EEC07BD805FFA0265E4D91D41762317C3719C6A5461545C07FED7
