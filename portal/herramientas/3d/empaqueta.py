@@ -2,7 +2,7 @@
 import json,os,glob
 from PIL import Image
 S='/tmp/r3/out/s/';O='/tmp/portal/img/legion/';os.makedirs(O,exist_ok=True)
-ALTO=dict(piro=2.15,arana=1.12,sabueso=1.5,crane=.34,bruja=2.75);D={}
+ALTO=dict(piro=2.15,arana=1.56,sabueso=1.52,crane=.34,bruja=2.75);D={}
 for j in sorted(glob.glob(S+'*.json')):
     n=os.path.basename(j)[:-5];p=json.load(open(j))
     try: f,h=[Image.open(S+f'{n}_{k}.png').convert('RGBA') for k in 'fh']
@@ -55,8 +55,8 @@ if L:
         r=sal=='retrato'
         lamina('piro0',sal+'-piromanos',w,h,(.36,.30,.42) if r else (.45,.5,1.05),C1,[('fuego',.26,3,.02)])
         lamina('craneo0',sal+'-espiritus',w,h,(.32,.40,1.25) if r else (.5,.36,1.55),C1,[('fuego',1.0,6,.02 if r else .06)])
-        lamina('arana0',sal+'-constructos',w,h,(.36,.42,.72) if r else (.5,.5,1.75),(52,44,30))
-        lamina('sabueso0',sal+'-sabuesos',w,h,(.25,.27,.46) if r else (.47,.5,1.5),(80,22,14))
+        lamina('arana0',sal+'-constructos',w,h,(.37,.36,.78) if r else (.54,.5,1.9),(52,44,30))
+        lamina('sabueso0',sal+'-sabuesos',w,h,(.31,.42,.62) if r else (.52,.5,1.62),(80,22,14))
         if not r: lamina('bruja','lamina-invocadora',w,h,(.40,.5,1.02),T1)
 U='/tmp/r3/out/u/';V='/tmp/portal/img/ui/';os.makedirs(V,exist_ok=True)
 for n in('marco','orbe','remate','losa','placa','botas','nodo_off','nodo_on'):

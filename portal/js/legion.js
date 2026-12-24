@@ -99,7 +99,7 @@ void main(){
   // [fila, x respecto al foco]. El orden es el orden en que se levantan.
   const PUESTOS = {
     piromanos: [[2, -0.15], [2, 0.165], [1, -0.075], [1, 0.09], [2, 0.31], [2, -0.3], [1, -0.21], [1, 0.225], [1, 0.36], [1, -0.34], [2, -0.45], [2, 0.44], [1, -0.46], [1, 0.02]],
-    constructos: [[3, 0.255], [3, -0.27], [2, -0.055], [3, 0.44], [3, -0.47], [2, 0.235], [2, -0.225], [2, 0.38], [2, -0.375], [1, -0.02], [1, 0.155], [1, -0.14], [1, 0.29], [1, -0.28]],
+    constructos: [[3, 0.32], [3, -0.35], [2, -0.055], [3, 0.5], [3, -0.54], [2, 0.235], [2, -0.225], [2, 0.38], [2, -0.375], [1, -0.02], [1, 0.155], [1, -0.14], [1, 0.29], [1, -0.28]],
     sabuesos: [[3, -0.135], [3, 0.125], [2, 0.065]],
     espiritus: [[2, -0.115], [2, 0.2], [1, -0.03], [1, 0.12], [2, -0.215], [2, 0.31], [1, -0.17], [1, 0.26], [2, 0.09], [1, 0.38]],
   };
@@ -108,7 +108,7 @@ void main(){
     piromanos: ["piro0", "piro1", "piro2", "piro3", "piro4", "piro5"], constructos: ["arana0", "arana1", "arana2"],
     sabuesos: ["sabueso0", "sabueso1"], espiritus: ["craneo0", "craneo1", "craneo2"],
   };
-  const TALLA = { piromanos: 1, constructos: 0.86, sabuesos: 0.98, espiritus: 1.75, fondo: 1 };
+  const TALLA = { piromanos: 1, constructos: 0.74, sabuesos: 1, espiritus: 1.75, fondo: 1 };
 
   function montar(caja, opciones = {}) {
     const cfg = { foco: 0.64, focoMovil: 0.5, lider: true, retrato: false, mando: null, ...opciones };
@@ -166,6 +166,7 @@ void main(){
         for (const tipo in PUESTOS) if (modelos[tipo].length) PUESTOS[tipo].forEach(([fila, dx], i) => {
           const f = poner(tipo, i, fila, dx, modelos[tipo][i % modelos[tipo].length], tipo === "espiritus" ? 0.72 + ((i * 0.37) % 0.42) : 1);
           f.voltea = tipo === "sabuesos" ? dx > 0 : dx > 0 === (i % 3 !== 0);
+          if (tipo === "sabuesos") f.y -= U * 0.022; // que el panel de mando no les tape las zarpas
           if (tipo === "espiritus") f.vuelo = U * (0.15 + ((i * 0.618) % 1) * (W < 760 * dpr ? 0.16 : 0.24));
         });
       }
@@ -275,7 +276,7 @@ void main(){
         llama(x, y - g * 0.62, g * 1.15, t * 1.1, f.fase + 0.4, e * 0.55);
         return;
       }
-      const alto = f.talla * (f.tipo === "constructos" ? 0.8 : f.tipo === "sabuesos" ? 1.2 : 1.75);
+      const alto = f.talla * (f.tipo === "constructos" ? 1.5 : f.tipo === "sabuesos" ? 1.3 : 1.75);
       const hunde = (1 - e) * alto * 1.1, tiembla = f.t < 1 ? Math.sin(t * 46 + f.fase) * f.talla * 0.012 : 0, propio = f.tipo !== "fondo";
       const calor = propio ? fuego : 0.35 * vida * fuego;
       apoyo(f, e * e, calor);
@@ -285,6 +286,14 @@ void main(){
       c.clip();
       c.translate(f.x + tiembla, f.y + hunde);
       c.transform(f.voltea ? -1 : 1, 0, quieto.matches ? 0 : Math.sin(t * 1.1 + f.fase) * 0.008, 1, 0, 0);
+      if (f.tipo === "sabuesos") {
+        // Arde por detrás del pelaje: las lenguas asoman por la silueta del lomo y en la punta de la cola
+        c.globalCompositeOperation = "lighter";
+        s.m.lomo.forEach((p, k) => {
+          const [lx, ly] = punto(s, p);
+          llama(lx, ly + f.talla * 0.03, f.talla * [0.42, 0.5, 0.4, 0.26][k], t * (1 + k * 0.07), f.fase + k * 0.31, [0.75, 0.9, 0.8, 0.7][k] * e);
+        });
+      }
       cuerpo(s, 1, calor);
       if (propio) {
         const [x, y] = punto(s, s.m.fuego[0]);
@@ -293,9 +302,6 @@ void main(){
           llama(x, y + f.talla * 0.05, f.talla * 0.52, t, f.fase, e);
         } else if (f.tipo === "sabuesos") {
           luz(LUZ.halo, x, y, f.talla * 0.5, 0.8 * e * fuego);
-          const [lx, ly] = punto(s, s.m.lomo[0]);
-          llama(lx, ly + f.talla * 0.12, f.talla * 0.5, t, f.fase, 0.5 * e);
-          llama(x, y + f.talla * 0.03, f.talla * 0.2, t, f.fase + 0.3, 0.75 * e);
         } else luz(LUZ.halo, x, y, f.talla * 0.42, 0.7 * e * fuego);
       }
       const abre = propio ? Math.max(0, (f.t - 0.6) / 0.4) : 0.5 * vida;
