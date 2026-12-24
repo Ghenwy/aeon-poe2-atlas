@@ -30,6 +30,12 @@ for (const [id, b] of Object.entries(B)) {
   });
 }
 
+test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
+  const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas)|undefined|NaN/);
+  assert.deepEqual(T.clases.map(c => c.id).sort(), readdirSync(join(RAIZ, 'clases')).map(f => f.replace('.html', '')).sort()); assert.deepEqual(T.clases.flatMap(c => c.builds).sort(), Object.keys(B).sort());
+  for (const [id, b] of Object.entries(T.builds)) for (const [e, x] of Object.entries(b.ejercito)) { const gasto = x.filas.reduce((t, f) => t + (f.uds ? f.unico ? f.coste : Math.max(0, f.uds - f.gratis) * f.coste : 0), 0); assert.ok(gasto <= x.espiritu, `${id}, ${e}: gasta ${gasto} de ${x.espiritu}`); }
+});
+
 test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {
   for (const p of paginas) {
     const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas)|undefined|NaN|\bnull\b/, p);

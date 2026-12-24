@@ -35,7 +35,7 @@ function prepara(b, perfil = {}) {
     for (const f of filas) { const { u, g, k } = f, efi = (1 + (f.efi + (S.E || 0) - (S.Em || 0) + k * (S.Ke || 0)) / 100) * f.masEfi, coste = red((f.pct ? total * f.pct / 100 : f.coste) / efi), gratis = u.gratis || 0;
       let grupos = u.unico ? 1 : g.n === 'resto' ? ent(libre / Math.max(1, coste)) + gratis : g.n, gasto = Math.max(0, grupos - gratis) * coste, parte = 1;
       // Lo que no cabe se queda fuera. En modo fino cuenta solo la parte que se puede pagar
-      if (gasto > libre + 1e-6) { if (u.unico) { if (!b.fino) continue; gasto = Math.max(0, libre); parte = gasto / coste; } else { grupos = ent(Math.max(0, libre) / coste) + gratis; gasto = Math.max(0, grupos - gratis) * coste; } } libre -= gasto;
+      if (gasto > libre + 1e-6) { if (u.unico) { if (!b.fino) { if (detalle) filasD.push({ t: g.t, es: u.es, en: u.en, sop: g.sop || [], uds: 0, coste, gasto: 0, andando: 0, jefe: 0, orden: 0, guarda: [0, 0] }); continue; } gasto = Math.max(0, libre); parte = gasto / coste; } else { grupos = ent(Math.max(0, libre) / coste) + gratis; gasto = Math.max(0, grupos - gratis) * coste; } } libre -= gasto;
       const uds = u.unico ? f.unidades * parte + (f.limite === null ? 0 : f.limite + (S.Tl || 0)) : grupos;
       const inc = (S.D || 0) + JOYA.inc * J + k * (S.Kd || 0) + ruido * (S.Do || 0) + (perfil.golpeas ? S.X || 0 : 0) + f.fue * fue, vel = (S.S || 0) + JOYA.vel * J + (u.hechizo ? (S.Sc || 0) - (S.Scm || 0) : (S.Sa || 0) - (S.Sam || 0)) + k * (S.Ks || 0) + f.dex * dex, kx = k * (S.Kx || 0);
       const mult = (r, i) => (r.m + r.cao * ((S.Xe || 0) * f.tE + (S.Xf || 0) * f.tF + kx)) * (1 + (i + (S.Dp || 0) * r.fis) / 100) * (gig > 1 ? 1.2 : f.gig);
