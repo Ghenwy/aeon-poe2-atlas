@@ -2,7 +2,7 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## Sin publicar
+## 24-12-2026 · Runas calculadas y filtros para invocadores
 
 ### Guías
 
