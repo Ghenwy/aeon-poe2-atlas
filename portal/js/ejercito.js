@@ -50,8 +50,8 @@
   const filasDe = (ej, etapa) => ej.ejercito[etapa].filas.map((f) => ({ ...f, cabe: f.uds || Math.max(...ETAPAS.map(([e]) => ej.ejercito[e].filas.find((x) => x.t === f.t)?.uds ?? 0)) }));
 
   /* La tropa que da nombre al ejército va primero: la que se lleva el Espíritu que sobra y las que se piden de tres en tres o más. */
-  function orden(ej) {
-    const filas = ej.ejercito.final.filas, suya = (f) => f.t === "eterno" || f.n === "resto" || (!f.unico && f.n > 2);
+  function orden(ej, etapa = "final") {
+    const filas = ej.ejercito[etapa].filas, suya = (f) => f.t === "eterno" || f.n === "resto" || (!f.unico && f.n > 2);
     const propias = filas.filter(suya).map((f) => f.t).sort((a, b) => DE_CERCA.includes(b) - DE_CERCA.includes(a));
     const resto = filas.map((f) => f.t).filter((t) => !propias.includes(t)).sort((a, b) => (b === "sabueso") - (a === "sabueso") || (a === "osamenta") - (b === "osamenta"));
     return { propias, resto, tarjetas: [...propias, ...TARJETAS.filter((t) => resto.includes(t))].slice(0, 4) };

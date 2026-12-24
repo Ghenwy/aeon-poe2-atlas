@@ -32,6 +32,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 - Los cuatro ejércitos del Druida se pueden poner en pie y comparar con los de la Bruja. Los lobos y las avispas ya tienen figura.
 - Cada ejército dice de qué clase es, y «Elegir ejército» te lleva a la tabla con los trece.
+- En campaña, el panel enseña la tropa que llevas ahí. Muro de brutos salía con cero brutos, y lo que llevas entonces son Desgarradores.
 
 ### Filtros · NeverSink 1.0.3
 

@@ -43,6 +43,14 @@ test('el panel cuenta los mismos esbirros que las guías y nunca gasta de más',
   }
 });
 
+// En campaña, El hormiguero lleva las hormigas del acto 3. El panel enseñaba cero de las del acto 6
+test('las tarjetas de cada etapa enseñan la tropa que lleva el ejército en esa etapa', () => {
+  for (const {donde, b, e, filas} of conMedidas.flatMap(etapas)) {
+    const {t, uds} = filas.find(f => f.n === 'resto');
+    if (uds) assert.ok(Ejercito.orden(b, e).tarjetas.includes(t), `${donde}: no sale «${t}»`);
+  }
+});
+
 test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {
   const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
   const guias = ATLAS.clases.map(c => c.n), [bruja, druida] = ['bruja', 'druida'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);

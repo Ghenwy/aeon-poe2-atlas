@@ -64,14 +64,14 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = texto;
-      b.onclick = () => { etapa = e; llenar(); };
+      b.onclick = () => { etapa = e; tarjetas(); llenar(); };
       $("etapas").append(b);
       return b;
     });
 
     function tarjetas() {
       $("medidas").innerHTML = medidas(ATLAS.builds[id]);
-      caja.replaceChildren(...orden(ATLAS.builds[id]).tarjetas.map((t) => {
+      caja.replaceChildren(...orden(ATLAS.builds[id], etapa).tarjetas.map((t) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = TROPAS[t].lamina ? "tropa-b" : "tropa-b sin-lamina";
