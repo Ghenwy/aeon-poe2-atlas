@@ -96,9 +96,9 @@ Con Node.js 22.16 o superior, desde la raíz del repositorio:
 
 ```sh
 git config core.hooksPath .githooks    # una vez por copia: activa el control de subidas
-node --test                            # pruebas de las herramientas y del motor de PathFinder
-node herramientas/revisar.mjs          # busca credenciales, rutas y datos personales
-node herramientas/componer-web.mjs     # monta la web en _web/
+npm test                               # pruebas de las herramientas, las guías y PathFinder
+npm run revisar                        # busca credenciales, rutas y datos personales
+npm run web                            # monta la web en _web/
 ```
 
 </details>

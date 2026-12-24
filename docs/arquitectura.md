@@ -19,6 +19,8 @@ flowchart LR
 | `pathfinder/` | JavaScript y Tauri 2 (Rust) | `pathfinder/tests/README.md` |
 | `herramientas/` | Node.js sin dependencias | `node --test "herramientas/*.test.mjs"` |
 
+`npm test` pasa a la vez las pruebas de herramientas, guías y PathFinder.
+
 ## La web
 
 `herramientas/componer-web.mjs` monta la carpeta `_web/`, que es lo único que se publica:

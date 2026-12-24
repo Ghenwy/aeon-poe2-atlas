@@ -1,0 +1,12 @@
+{
+  "name": "aeon-poe2-atlas",
+  "private": true,
+  "description": "AEON PoE2 · Atlas",
+  "license": "MIT",
+  "engines": {"node": ">=22.16"},
+  "scripts": {
+    "test": "node --test \"herramientas/*.test.mjs\" \"guias/herramientas/*.test.mjs\" \"pathfinder/tests/*.test.js\"",
+    "revisar": "node herramientas/revisar.mjs",
+    "web": "node herramientas/componer-web.mjs"
+  }
+}
