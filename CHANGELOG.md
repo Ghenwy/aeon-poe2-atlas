@@ -2,6 +2,27 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 24-12-2026 · El Druida a fondo
+
+### Guías
+
+- **Vuelve el Druida, por su camino: cuatro ejércitos de animales.** El hormiguero, La jauría del sol, La nube de avispas y La estampida de jabalíes, siempre con una manada de lobos. Comparten árbol y ascendencia: cambias de animal cambiando una gema.
+- **El hormiguero** es el segundo de todos nuestros ejércitos en daño andando, con 95 sobre 100. Contra jefes se queda en 61. Falta probarlo en partida.
+- El Chamán cobra 40 de Espíritu por cada hueco de vial vacío. La guía dice de dónde sacar cinco y en qué orden, y cómo repartir su furia a todo el ejército.
+- Truco opcional para jefes: dos esqueletos gratis para la Ofrenda de dolor suben el daño un 39 %.
+- Chamán con furia, Chamán resistente y Oráculo, comparados con los cuatro ejércitos. Y lo que probamos y no entra, con el motivo: el alfa y sus manadas, las bestias domadas, el oso y los cuervos.
+- **Espectros y bestias.** Los costes son los medidos en el juego desde la 1.0, no una estimación. Entran la Hormiga picadora de los actos 3 y 6 y el Elemental de sangre. Baja el Aullador de tumbas: su proyectil sale cada 8 segundos, no cada uno.
+- **Bruja: todas las cifras de mapas y del final bajan un poco.** Contábamos que un Mago de tormentas tiene al enemigo siempre electrocutado. Son la mitad del tiempo en mapas y siete de cada diez segundos al final. El orden de los ejércitos no cambia.
+- En campaña, todas las guías llevan ya la Runa de la floración: a nivel 44 son 28 de Espíritu por un orbe de caos.
+
+### Portal
+
+- Los cuatro ejércitos del Druida se pueden poner en pie y comparar con los de la Bruja. Los lobos y las avispas ya tienen figura.
+
+### Filtros · NeverSink 1.0.3
+
+- **Vuelve a bajar el de no muertos si juegas Druida.** Señala también el Cetro temporal, la Runa de liberación, la de la floración y el Ídolo de Maxarius.
+
 ## 24-12-2026 · Se abre el portal
 
 ### Portal · 0.1.0

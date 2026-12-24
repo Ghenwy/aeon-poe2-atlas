@@ -126,3 +126,22 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Comprobado después de subir.** Los 207 archivos publicados son idénticos a los preparados. En la web ya publicada, una mejora marcada en PathFinder aparece en la portada, los filtros se descargan, y las direcciones antiguas y las que no existen llevan a donde deben. El portal estrena la etiqueta `portal-v0.1.0` y PathFinder, `pathfinder-v0.1.0-alpha.5`.
 
 **Siguiente paso.** Dar figura a las seis tropas que salen como llamas. Bruto, Clérigo y Mago de tormentas aparecen en nueve builds cada uno. Después, Desgarrador, Tirador y zombi.
+
+## 24-12-2026 · El Druida a fondo
+
+**Decisión.** El Druida va solo con animales, aunque las guías publicadas de Chamán lleven esqueletos y Guardias vaal. Los animales se capturan como espectros, sin límite, y los acompaña la Manada de lobos. La Ofrenda de dolor pide un esqueleto: queda como truco opcional y no entra en sus números.
+
+**Qué ha cambiado.**
+
+- Lo que hace bueno al Druida es el Chamán: cinco huecos de vial vacíos son 200 de Espíritu, un 27 % del daño del Hormiguero. Su furia, repartida con la unción Furia dominante, otro 15 %.
+- La primera elección fue el Emboscador del risco, el animal que más pega por Espíritu según los datos. La wiki de espectros de Truditoru avisa de que pasa demasiado tiempo esquivando. Lo sustituyen las dos Hormigas picadoras.
+- Un ejército con una especie de cada habría ganado gracias a Congregación. Se descartó: el juego cuenta todos los espectros como un solo tipo, según dos hilos del foro oficial y Path of Building.
+- El Oráculo se calculó con el radio de Realidades entrelazadas del 1.0.1, muy grande. El texto en español todavía dice mediano. Queda un 15 % por detrás del Chamán.
+- La electrocución dejó de contarse como permanente, también en la Bruja. La probabilidad depende del daño de rayo total frente al umbral de un monstruo de su nivel.
+- Los costes de los espectros son los que ha medido en el juego la wiki de espectros. Los índices de campaña se miden ya sobre el mejor de todas las clases, como los otros dos.
+
+**Comprobado.** El daño base de 28 de los 36 espectros que alguien midió en el juego en la 0.5 coincide con el nuestro a menos de un 3 %. Seis búsquedas del árbol del Chamán llegan a la misma nota.
+
+**Sin comprobar.** Nada se ha jugado. Lo que más conviene mirar: si las hormigas del acto 6 se pueden capturar sin problema, cómo se mueven alrededor de un jefe y si la furia sube el daño en la ficha al ungir Furia dominante.
+
+**Siguiente paso.** El Caminante espiritual, con la Cazadora. Después, la Exploradora. En el portal faltan las figuras de la hormiga, la hiena centauro y el jabalí.
