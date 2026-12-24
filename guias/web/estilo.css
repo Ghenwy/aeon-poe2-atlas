@@ -56,10 +56,10 @@ main,.pie{padding-inline:var(--margen)}
 :is(.portada,.portada-clase)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05090af2 12%,#05090a80 60%,transparent),url(../../portal/img/legion/nave_h.webp) 50% 45%/cover,url(../../portal/img/legion/nave_f.webp) 50% 45%/cover;background-blend-mode:normal,screen}
 .portada .entrada,.portada-clase .entrada{margin-top:22px;text-shadow:0 1px 3px #000,0 1px 12px #000}
 /* En la clase que ya tiene figura, ella la preside delante del rosetón: --alto es la altura de la cabecera y --eje, a cuánto queda del borde derecho */
-main:has(#ejercitos) .portada-clase{--alto:clamp(600px,88vh,740px);--eje:calc(var(--margen) + 5vw + .22*var(--alto));height:var(--alto);display:grid;align-content:center;padding-bottom:0}
-main:has(#ejercitos) .portada-clase::before{background:linear-gradient(90deg,#05090ae0 6%,#05090a59 46%,transparent 62%),url(../../portal/img/legion/nave_f.webp) right calc(var(--eje) - 1.6*var(--alto)) top 0/calc(3.2*var(--alto)) auto no-repeat #05090a;background-blend-mode:normal}
+.portada-clase.bruja{--alto:clamp(600px,88vh,740px);--eje:calc(var(--margen) + 5vw + .22*var(--alto));height:var(--alto);display:grid;align-content:center;padding-bottom:0}
+.portada-clase.bruja::before{background:linear-gradient(90deg,#05090ae0 6%,#05090a59 46%,transparent 62%),url(../../portal/img/legion/nave_f.webp) right calc(var(--eje) - 1.6*var(--alto)) top 0/calc(3.2*var(--alto)) auto no-repeat #05090a;background-blend-mode:normal}
 /* El render ocupa dos tercios de la caja: el resto deja sitio al resplandor del báculo y de la mano */
-main:has(#ejercitos) .portada-clase::after{content:"";position:absolute;z-index:-1;right:var(--eje);translate:50%;bottom:4%;height:calc(.98*var(--alto));aspect-ratio:921/1316;
+.portada-clase.bruja::after{content:"";position:absolute;z-index:-1;right:var(--eje);translate:50%;bottom:4%;height:calc(.98*var(--alto));aspect-ratio:921/1316;
   background:radial-gradient(circle at 29.4% 22.7%,#e8fff9b0,#7fe8d05c 4%,#7fe8d024 11%,transparent 21%),radial-gradient(circle at 78.3% 48.5%,#e8fff99c,#7fe8d04d 3.5%,transparent 12%),url(../../portal/img/legion/bruja_h.webp) 50% 100%/66.67% auto no-repeat,url(../../portal/img/legion/bruja_f.webp) 50% 100%/66.67% auto no-repeat;background-blend-mode:screen}
 .bloque{padding-block:34px}
 .bloque>h2+*,.bloque>h3+*{margin-top:16px}
@@ -217,9 +217,9 @@ summary{cursor:pointer;color:var(--oro);padding:8px 0}
   .fase{position:absolute;left:var(--canal);top:52px;margin:0;padding:2px 8px 3px}
   .secciones{inset:86px 0 auto;gap:0 18px;font-size:17px}
   :is(.portada,.portada-clase)::before{background:linear-gradient(#05090ae6 70px,#05090a59 210px),url(../../portal/img/legion/nave_h.webp) 50% 45%/cover,url(../../portal/img/legion/nave_f.webp) 50% 45%/cover}
-  main:has(#ejercitos) .portada-clase{--alto:min(150vw,640px);--eje:50vw;height:auto;padding-top:calc(.86*var(--alto) + 56px);padding-bottom:84px}
-  main:has(#ejercitos) .portada-clase::before{background:linear-gradient(#05090a 40px,#05090ad9 84px,#05090a26 210px,#05090a26 45%,#05090a 77%),url(../../portal/img/legion/nave_f.webp) 50% 40px/auto calc(var(--alto) + 50px) no-repeat #05090a}
-  main:has(#ejercitos) .portada-clase::after{bottom:auto;top:112px;height:calc(.78*var(--alto))}
+  .portada-clase.bruja{--alto:min(150vw,640px);--eje:50vw;height:auto;padding-top:calc(.86*var(--alto) + 56px);padding-bottom:84px}
+  .portada-clase.bruja::before{background:linear-gradient(#05090a 40px,#05090ad9 84px,#05090a26 210px,#05090a26 45%,#05090a 77%),url(../../portal/img/legion/nave_f.webp) 50% 40px/auto calc(var(--alto) + 50px) no-repeat #05090a}
+  .portada-clase.bruja::after{bottom:auto;top:112px;height:calc(.78*var(--alto))}
   .dos,.ficha,.etapas,.tres{grid-template-columns:1fr}
   .tipos>div,.equipo>div{grid-template-columns:1fr}.equipo dd{grid-column:1}
   .cuentas th,.cuentas td{padding-left:12px;width:18%}.cuentas td span{font-size:15px}

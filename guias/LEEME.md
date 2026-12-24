@@ -50,7 +50,7 @@ node combos.cjs                                          # cuentas de COMBOS.md
 node legion-de-fuego.cjs                                 # archivo del juego de la guía suelta Legión de fuego
 ```
 
-Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que se rellenan con el cálculo. La lista está en `rellena()`, dentro de `genera-web.cjs`. La generación falla, en vez de publicar un dato falso, si la ruta deja de pasar por una pasiva citada si una asistencia ya no se consigue en el juego, si no sirve para la tropa que la lleva o si una pieza da Espíritu y nadie ha explicado de dónde sale.
+Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que se rellenan con el cálculo. La lista está en `rellena()`, dentro de `genera-web.cjs`. La generación falla, en vez de publicar un dato falso, si la ruta deja de pasar por una pasiva citada, si una asistencia ya no se consigue en el juego, si no sirve para la tropa que la lleva o si una pieza da Espíritu y nadie ha explicado de dónde sale.
 
 ## Datos
 

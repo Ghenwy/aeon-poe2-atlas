@@ -113,7 +113,7 @@ exports.clase = (cl, C, B) => {
   const k = C.clases[cl], bs = k.builds.map(i => B[i]), orden = Object.keys(C.clases);
   const extra = cl === 'bruja' ? `<aside class="aparte"><h2>Legión de fuego, hasta el nivel 50</h2><p>Nuestra primera guía de Bruja: Pirómanos, calaveras y sabuesos, con calculadora de ejército. Sirve para subir, y desde ahí se sigue con <a href="#bruja-fuego">la Legión de fuego de esta página</a>. También puedes <a href="../builds/legion-de-fuego.build" download>descargarla para el juego</a>.</p><p><a href="../PoE%202%20-%20Bruja%20invocadora%20-%20Legion%20de%20fuego.html">Abrir Legión de fuego</a> · <a href="../PoE%202%20-%20Bruja%20invocadora%20-%20Nivel%2050.html">Versión hasta nivel 50</a></p></aside>` : '';
   return doc(`${k.n}: ${bs.length > 1 ? 'ejércitos' : 'build'} de invocaciones · Path of Exile 2 ${C.parche}`, `${k.lema} Árbol punto a punto, gemas, objetos y archivo para el juego.`, '../', `${cab('../')}
-<main id="contenido"><div class="portada-clase"><p class="ruta"><a href="../index.html">Clases</a></p><h1>${h(k.n)}</h1><p class="entrada">${h(k.lema)}</p></div>
+<main id="contenido"><div class="portada-clase ${cl}"><p class="ruta"><a href="../index.html">Clases</a></p><h1>${h(k.n)}</h1><p class="entrada">${h(k.lema)}</p></div>
 ${k.nucleo ? elegir(bs) + '\n' + nucleo(k) + '\n' + matriz(k, B) : ''}
 ${bs.length > 1 ? `<nav class="pestanas" id="guias" aria-label="Guías de ${h(k.n)}">${bs.map(b => `<a href="#${b.id}"><b>${h(b.t.nombre)}</b><span>${h(b.t.tropa || b.asc)}</span></a>`).join('')}</nav>` : ''}
 ${bs.map(b => build(b, C)).join('\n')}
