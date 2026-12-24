@@ -45,7 +45,8 @@ button,input,select{font:inherit;color:inherit}
 
 /* Cabecera */
 .cabecera{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px clamp(16px,3vw,40px);padding:16px var(--canal)}
-.marca{display:flex;align-items:center;gap:10px;font:600 25px/1 var(--texto);letter-spacing:.14em;color:var(--oro);text-decoration:none;margin-right:auto;white-space:nowrap}
+.marca{display:flex;align-items:center;gap:10px;font:600 25px/1 var(--texto);letter-spacing:.14em;color:var(--oro);text-decoration:none;white-space:nowrap}
+.fase{margin-right:auto;padding:4px 10px 5px;font-size:15px;line-height:1.1;color:#efd19c;background:#1e211dcc;border:1px solid #826637;border-radius:3px;white-space:nowrap}
 .marca i{color:#7d8a80;font-weight:400}
 .marca svg{width:28px;height:28px}
 .cabecera nav{display:flex;gap:clamp(14px,2.4vw,34px)}
@@ -214,7 +215,7 @@ a.fila-build:hover h3{color:var(--oro)}
 @media (max-width:760px){
   .con-nave::before{mask-image:linear-gradient(90deg,transparent 45%,#000);opacity:.55}.con-nave{background:linear-gradient(90deg,#05090ae6 30%,#05090aa0),linear-gradient(transparent 55%,var(--noche)),url(../img/legion/nave_f.webp) 50% 45%/cover}
   body{font-size:18px}
-  .cabecera{padding-block:12px;gap:8px 12px}.marca{font-size:18px;gap:7px;letter-spacing:.09em}.marca svg{width:22px;height:22px}.cabecera nav a{font-size:17px}
+  .cabecera{padding-block:12px;gap:8px 12px}.marca{margin-right:auto}.fase{position:absolute;left:var(--canal);top:52px;margin:0;padding:2px 8px 3px}.marca{font-size:18px;gap:7px;letter-spacing:.09em}.marca svg{width:22px;height:22px}.cabecera nav a{font-size:17px}
   .portada{min-height:max(800px,100svh);padding-top:86px;padding-bottom:14px}
   .portada .lema{display:contents}.portada .lema h1,.portada .lema p,.portada .acciones{position:relative;z-index:3}.portada h1{order:0}.portada .lema p{order:1;margin-bottom:auto}.portada .mando{order:2;margin-top:300px}.portada .acciones{order:3;justify-content:center}
   .portada{gap:12px}.portada .escena::after{background:linear-gradient(#050909 15%,#05090900 34%),linear-gradient(transparent 60%,var(--noche) 80%)}
