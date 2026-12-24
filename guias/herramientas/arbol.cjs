@@ -10,7 +10,7 @@ const REGLAS = [
   ['Sam', /^Minions have (\d+)% reduced Attack Speed$/], ['Scm', /^Minions have (\d+)% reduced Cast Speed$/],
   ['A', /^Minions have (\d+)% increased Area of Effect$/], ['L', /^Minions have (\d+)% increased maximum Life$/], ['R', /^Minions Revive (\d+)% faster$/],
   ['E', /^(\d+)% increased Reservation Efficiency of Minion Skills$/], ['E', /^(\d+)% increased Spirit Reservation Efficiency of Skills$/], ['Em', /^(\d+)% reduced Reservation Efficiency of Minion Skills$/], ['Em', /^(\d+)% reduced Spirit Reservation Efficiency of Skills$/],
-  ['Sp', /^(\d+)% increased Spirit$/], ['Spf', /^\+(\d+) to Spirit$/], ['Tl', /^Temporary Minion Skills have \+(\d+) to Limit of Minions summoned$/], ['Td', /^(\d+)% increased Minion Duration$/],
+  ['Sp', /^(\d+)% increased Spirit$/], ['Spf', /^\+(\d+) to Spirit$/], ['Cv', /^\+(\d+) Charm Slot$/], ['Fm', /^\+(\d+) to Maximum Rage$/], ['Fd', /^Every Rage also grants you (\d+)% increased Minion Damage$/], ['Fs', /^Every five Rage also grants you (\d+)% increased Minion Attack Speed$/], ['Tl', /^Temporary Minion Skills have \+(\d+) to Limit of Minions summoned$/], ['Td', /^(\d+)% increased Minion Duration$/],
   ['C', /^Minions have (\d+)% increased Critical Damage Bonus$/], ['Re', /^Minions have \+(\d+)% to all Elemental Resistances$/], ['Rm', /^Minions have \+(\d+)% to all Maximum Elemental Resistances$/],
   ['Df', /^Minions have (\d+)% additional Physical Damage Reduction$/], ['P', /^(\d+)% increased Presence Area of Effect$/], ['Cd', /^Minions have (\d+)% increased Cooldown Recovery Rate(?: for Command Skills)?$/],
   ['Xe', /^Minions Gain (\d+)% of Elemental Damage as Extra Chaos Damage$/], ['Xf', /^Minions Gain (\d+)% of Physical Damage as Chaos Damage$/],
@@ -42,7 +42,9 @@ function carga(clase) {
   for (const id in N) { vec[id] = vec[id] || new Set(); for (const t of N[id].out || []) if (N[t]) { vec[id].add(String(t)); (vec[t] = vec[t] || new Set()).add(id); } }
   return { N, vec, clase, indice: DATOS.classes.findIndex(x => x.name === clase) };
 }
-// Grafo de lo que una clase puede comprar. opciones: oraculo, raices (inicios extra), titan (pasivas pequeñas +50 %)
+// Radio «muy grande» en el árbol, en sus unidades: 1500 por el factor 0,84, como en Path of Building
+const MUY_GRANDE = 1260;
+// Grafo de lo que una clase puede comprar. opciones: oraculo, entrelaza (Realidades entrelazadas), raices (inicios extra), titan (pasivas pequeñas +50 %)
 function grafo(clase, op = {}) {
   const t = carga(clase), N = t.N, ok = {}; let raiz = null;
   for (const id in N) if ((N[id].classStartIndex || []).includes(t.indice)) raiz = id;
@@ -51,11 +53,14 @@ function grafo(clase, op = {}) {
     if (n.unlockConstraint && !(op.oraculo && (n.unlockConstraint.nodes || []).includes(5571))) continue;
     if (t.vec[id].size) ok[id] = 1;
   }
+  for (const id of op.veta || []) delete ok[id];
   const ids = Object.keys(ok), ix = {}; ids.forEach((id, i) => ix[id] = i);
   const adj = ids.map(id => [...t.vec[id]].filter(j => ok[j] && !(N[id].isMastery || N[j].isMastery)).map(j => ix[j]));
+  const entra = ids.map(() => []); // claves que dejan comprar la pasiva sin conexión
+  if (op.entrelaza) ids.forEach((id, i) => { const c = N[id]; if (!c.isKeystone) return; ids.forEach((j, k) => { const n = N[j]; if (k !== i && !n.isKeystone && !n.isMastery && !n.classStartIndex && Math.hypot(n.x - c.x, n.y - c.y) <= MUY_GRANDE && !adj[i].includes(k)) { adj[i].push(k); entra[k].push(i); } }); });
   const st = ids.map(id => { const o = lee(N[id]); if (op.titan && !N[id].isNotable && !N[id].isKeystone && !N[id].isJewelSocket) for (const k in o) o[k] *= 1.5; return Object.keys(o).length ? o : null; });
   for (const cl of op.raices || []) { const k = DATOS.classes.findIndex(x => x.name === cl); for (const id in N) if ((N[id].classStartIndex || []).includes(k)) for (const j of t.vec[id]) if (ix[j] !== undefined && !N[j].isMastery) { adj[ix[raiz]].push(ix[j]); adj[ix[j]].push(ix[raiz]); } }
-  return { ...t, ids, ix, adj, st, raiz: ix[raiz] };
+  return { ...t, ids, ix, adj, entra, st, raiz: ix[raiz] };
 }
 const suma = (a, b, f = 1) => { if (b) for (const k in b) a[k] = (a[k] || 0) + f * b[k]; return a; };
 module.exports = { DATOS, carga, grafo, lee, suma, limpia };

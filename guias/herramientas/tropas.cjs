@@ -39,6 +39,14 @@ const TROPAS = {
   // Los espectros de vida y daño normales cuestan un 35 % menos desde la 1.0: la Guardia vaal pasa de 50 a 32
   guardia: { es: 'Espectro: Guardia vaal', en: 'Spectre: Vaal Guard', coste: 32, ...MUERTO, ataque: 1, area: 1, proyectil: 1, explota: 1, movil: 1, soloCd: 1, disp: .2, tipos: { fis: .8, fue: .2 }, calidad: 1.2, dps: deEsbirro('VaalGuardMortarLiving', { espectro: 1, soloCd: 1 }) },
   recolector: { es: 'Espectro: Recolector de plagas', en: 'Spectre: Plague Harvester', coste: 84, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, dps: deEsbirro('PlagueBringer', { espectro: 1 }) },
+  /* Los animales también se atan como espectros, y como espectros cuentan como no muertos. Costes medidos en la 1.0 por la wiki de espectros de Truditoru, o los de un monstruo con la misma vida.
+     La picadora no está en Path of Building: sus cifras son las de su ficha. */
+  saqueador: { es: 'Espectro: Saqueador del clan del sol', en: 'Spectre: Sun Clan Scavenger', coste: 84, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: 1.5, dps: deEsbirro('HyenaCentaurSpear', { espectro: 1 }) },
+  colmillo: { es: 'Espectro: Jabalí colmillo siniestro', en: 'Spectre: Diretusk Boar', coste: 71, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: 1.5, dps: deEsbirro('GoreCharger', { espectro: 1 }) },
+  avispon: { es: 'Espectro: Avispa abrumadora', en: 'Spectre: Swarming Wasp', coste: 24, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, dps: deEsbirro('TwilightOrderPlagueSwarm', { espectro: 1 }) },
+  plaga: { es: 'Espectro: Enjambre de plaga', en: 'Spectre: Plague Swarm', coste: 24, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, dps: deEsbirro('PlagueSwarm', { espectro: 1 }) },
+  hormiga: { es: 'Espectro: Hormiga picadora del acto 3', en: 'Spectre: Nettle Ant', coste: 24, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: .8, dps: deEsbirro('NettleAntSummoned', { espectro: 1 }) },
+  picadora: { es: 'Espectro: Hormiga picadora del acto 6', en: 'Spectre: Serrated Vermin', coste: 32, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: .8, dps: deFicha({ golpe: 1.25, cada: .69 }) },
   enjambre: { es: 'Enjambre voraz', en: 'Ravenous Swarm', coste: 30, unidades: porNivel('RavenousSwarmPlayer', 'ravenous_swarm_maximum_swarm_count'), unico: 1, ...CUERPO, area: 1, intocable: 1, rompe: 1, envenena: 1, dps: deEsbirro('RavenousSwarm') },
   // Los saca el Magus, que también maldice y expone: contamos que mantiene la mitad de los que caben
   espiritus: { es: 'Espíritus encolerizados', en: 'Raging Spirits', coste: 30, unidades: 12, uso: .5, unico: 1, temporal: 1, muerto: 1, ...CUERPO, disp: .2, tipos: FUEGO70, dps: deEsbirro('SummonedRagingSpirit') },
@@ -47,15 +55,15 @@ const TROPAS = {
   // Con la Mano de lágrimas negras no caducan y salen siempre potenciados. Con el Umbilicus Immortalis no mueren, pero pegan menos cuanto más heridos están: contamos un 80 %
   eterno: { es: 'Zombi', en: 'Raise Zombie', coste: 0, unidades: 14, unico: 1, temporal: 1, muerto: 1, ...CUERPO, uso: .8, bulto: 1, dps: potenciado(deEsbirro('RaisedZombie')) },
   sabueso: { es: 'Sabueso infernal', en: 'Infernal Hound', coste: 0, unidades: 1, unico: 1, ...CUERPO, revive: 1, bulto: 1.2, quema: 1, dps: deEsbirro('SummonedHellhound') },
-  lobos: { es: 'Manada de lobos', en: 'Wolf Pack', coste: 60, unidades: porNivel('WolfPackPlayer', 'skill_wolf_pack_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('WolfMinion') },
+  lobos: { es: 'Manada de lobos', en: 'Wolf Pack', coste: 60, unidades: porNivel('WolfPackPlayer', 'skill_wolf_pack_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, bulto: .8, dps: deEsbirro('WolfMinion') },
   lobazmeri: { es: 'Lobo azmeriano', en: 'Azmerian Wolf', coste: 0, unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('AzmerianWolf') },
   oso: { es: 'Protector salvaje', en: 'Wild Protector', coste: 0, unico: 1, comp: 1, revive: 1, ...CUERPO, area: 1, dps: deEsbirro('BearCompanion') },
   zekoa: { es: 'Zekoa, el Aplastacráneos', en: 'Zekoa, the Headcrusher', pct: 47.4, unico: 1, comp: 1, revive: 1, ...CUERPO, area: 1, dps: deEsbirro('QuadrillaBossMinion2', { espectro: 1, domada: 1 }) },
   carronero: { es: 'Saqueador del clan del sol', en: 'Sun Clan Scavenger', pct: 42.3, unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('HyenaCentaurSpear', { espectro: 1, domada: 1 }) },
   jabali: { es: 'Jabalí colmillo siniestro', en: 'Diretusk Boar', pct: 39, unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('GoreCharger', { espectro: 1, domada: 1 }) },
-  hienas: { es: 'Compañeros hiénidos', en: 'Cackling Companions', coste: 0, unidades: porNivel('HyenaCacklePlayer', 'skill_hyena_cackle_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('HyenaMinion') },
-  licantropos: { es: 'Manada de hombres lobo', en: 'Werewolf Pack', coste: 0, unidades: porNivel('WerewolfPackPlayer', 'skill_werewolf_pack_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deFicha({ golpe: 1.05, cada: 1.17, vida: 1.05 }) },
-  acometida: { es: 'Lobos de Acometida', en: 'Pounce wolves', coste: 0, unidades: 6, unico: 1, ...CUERPO, manos: 1, dps: deEsbirro('WolfMinion') },
+  hienas: { es: 'Compañeros hiénidos', en: 'Cackling Companions', coste: 0, unidades: porNivel('HyenaCacklePlayer', 'skill_hyena_cackle_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, bulto: .8, dps: deEsbirro('HyenaMinion') },
+  licantropos: { es: 'Manada de hombres lobo', en: 'Werewolf Pack', coste: 0, unidades: porNivel('WerewolfPackPlayer', 'skill_werewolf_pack_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, bulto: 1, dps: deFicha({ golpe: 1.05, cada: 1.17, vida: 1.05 }) },
+  acometida: { es: 'Lobos de Acometida', en: 'Pounce', coste: 0, unidades: 6, unico: 1, ...CUERPO, manos: 1, uso: .5, bulto: .8, dps: deEsbirro('WolfMinion') },
   rhoa: { es: 'Montura de rhoa', en: 'Rhoa Mount', coste: 100, unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('SummonedRhoa') },
   azmeri: { es: 'Enjambres azmerianos', en: 'Azmerian Swarms', coste: 0, unidades: 8, unico: 1, ...CUERPO, intocable: 1, dex: 1 / 5, manos: 1, tipos: { fue: 1 }, porDolencia: porNivel('AzmerianSwarmPlayer', 'minion_damage_+%_final_per_different_elemental_ailment_on_target'), dps: deEsbirro('AzmerianSwarm') },
   ancestros: { es: 'Espíritus ancestrales', en: 'Ancestral Spirits', coste: 0, unico: 1, ...CUERPO, fue: 1, dex: 1 / 3, manos: 1, dps: deFicha({ golpe: 1.4 }) },

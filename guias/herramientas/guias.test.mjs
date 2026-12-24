@@ -71,8 +71,16 @@ test('el Enjambre voraz no lleva Frenesí voraz en ninguna guía', () => {
   assert.ok(vistos >= 10, `solo ${vistos} fichas del enjambre`);
 });
 
-test('la Bruja tiene una fila por ejército y ocho comparten árbol', () => {
-  const h = lee('clases/bruja.html'), ids = [...h.matchAll(/<article class="build" id="([^"]+)"/g)].map(x => x[1]), filas = h.match(/<table class="ejercitos">[\s\S]*?<\/table>/)[0];
-  assert.equal(ids.length, 9); for (const id of ids) assert.ok(filas.includes(`href="#${id}"`), id);
-  assert.deepEqual([...new Set(ids.map(id => B[id].ruta.join()))].map(r => ids.filter(id => B[id].ruta.join() === r).length).sort(), [1, 8]);
+test('cada clase a fondo tiene una fila por ejército, y ocho de la Bruja y los cuatro del Druida comparten árbol', () => {
+  for (const [clase, comparten] of [['bruja', [1, 8]], ['druida', [4]]]) {
+    const h = lee(`clases/${clase}.html`), ids = [...h.matchAll(/<article class="build" id="([^"]+)"/g)].map(x => x[1]), filas = h.match(/<table class="ejercitos">[\s\S]*?<\/table>/)[0];
+    for (const id of ids) assert.ok(filas.includes(`href="#${id}"`), id);
+    assert.deepEqual([...new Set(ids.map(id => B[id].ruta.join()))].map(r => ids.filter(id => B[id].ruta.join() === r).length).sort(), comparten);
+  }
+});
+
+// Cada clase va por su camino: el Druida no acaba con los esqueletos ni los demonios de la Bruja
+test('los ejércitos del Druida son solo de animales', () => {
+  const {clases, builds} = ventana.ATLAS;
+  for (const id of clases.find(c => c.id === 'druida').builds) for (const {filas} of Object.values(builds[id].ejercito)) { assert.ok(filas.some(f => f.t === 'lobos'), id); for (const f of filas) assert.doesNotMatch(f.es, /esqueleto|zombi|sabueso|encolerizado|Guardia vaal/i, id); }
 });

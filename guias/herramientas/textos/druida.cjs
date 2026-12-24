@@ -1,0 +1,129 @@
+// Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
+// Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
+const { ninja, video, JOYAS } = require('./comun.cjs');
+const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
+const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
+
+const NOTA = { lobos: 'De cinco a ocho lobos según el nivel de la gema. Son tu único compañero: para llevar otro hace falta Relación de confianza, que encarece todo lo demás.' };
+const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Ídolo del adulador da a todo tu ejército un 20 % del daño como caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro: cada habilidad que lanzas gasta 5 de furia.' };
+
+const EQUIPO = [
+  { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 33, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: 'Desde nivel 16. +1 o +2 al nivel de esbirros. Engarza una Runa de liberación.' }, t: '+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano. Engarza una Runa de liberación, que da un hueco de vial, y una Runa de liderazgo mayor.' },
+  { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro temporal raro', t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Hasta el nivel 58 vale cualquier cetro. Esta base da Fugacidad, un aura que acelera un 8 % a todo tu ejército a nivel 20. Engarza el Ídolo del adulador y, si tienes otro hueco, uno del primate.' },
+  { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Déjalo para el final: costaba casi 3 orbes divinos el 24-12-2026.' },
+  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu', t: 'Hasta +61 de Espíritu. Primero, desde nivel 15, una Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos. Desde nivel 50, también el Ídolo de Maxarius, que da otro hueco de vial.' },
+  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 33, t: 'Te dejan llevar el mazo a una mano y quitan su requisito de Fuerza.' },
+  { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', t: 'De 20 a 30 % de eficiencia de reserva para no muertos. Un animal capturado como espectro cuenta como no muerto; los lobos, no. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
+  { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción.' },
+  { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
+  { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', t: 'Daño de esbirros, velocidad y resistencias. Busca hielo: no llevas viales que te descongelen.' },
+  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', t: '+2 a esbirros, eficiencia de reserva y dos huecos de vial, que dejas vacíos. En campaña, cualquiera que tenga dos.' },
+  { ...JOYAS, t: JOYAS.t + ' Tu meta es la Exigencia del Soberano pálido con Afinidad de liderazgo mayor.' }
+];
+
+const CHAMAN = [
+  [16204, 'Va lo primero. A mitad del acto 2 ya puedes tener cuatro huecos vacíos: 160 de Espíritu que ninguna otra clase tiene a ese nivel.'],
+  [42253, 'La segunda. Cada runa y cada ídolo dan además su efecto chamánico. El Ídolo del adulador, un 20 % del daño como caos para todos tus aliados. La Runa de liderazgo, un 20 % de daño. La de la floración, un 5 % de eficiencia de reserva.'],
+  [35762, 'Cuesta los cuatro últimos puntos. Tu furia se queda en 43 sin que hagas nada. Por sí sola no ayuda a tus animales: la reparte la unción, Furia dominante. No la unjas hasta tener esto.']
+];
+// Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
+const campana = pasos => Object.values({
+  1: 'Niveles 1 a 21: sube como lobo, con un talismán. Desde el nivel 6, Acometida marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco.', 10: 'Nivel 10: Enjambre voraz.',
+  21: 'Acto 2: recoge el medallón del Valle de los titanes, que da un hueco de vial. Primera ascendencia: Flujo sagrado. Engarza la Runa de liberación, busca un cinturón con dos huecos y no te pongas ningún vial.',
+  26: 'Nivel 26: Manada de lobos.', 33: 'Nivel 33: cambia a Chober Chaber con Dedos de árbol.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera y cuarta ascendencia: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
+});
+const TALLA = 'Nivel 22: deja el talismán por Timbre de trinchera y un cetro, y talla Vincular espectro.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
+const PASEO = 'Andando no lances nada. Cada habilidad tuya gasta 5 de furia, y tarda unos dos segundos en volver.';
+const CERCA = 'Desesperación y quédate cerca: lo que da tu cetro solo llega a unos 4 metros.', TRUCO = 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con dos esqueletos gratis para la ofrenda haces {vj:ofrenda} de daño.';
+const SIN_VIALES = 'No llevas viales: el hielo, el sangrado y el veneno te duran lo que duran. Cuidado con las cajas fuertes.', SIN_PROBAR = 'Sin probar en partida. El daño base de los animales sí coincide con medidas del juego: ver el método.';
+
+module.exports = {
+  NOTA,
+  clase: {
+    n: 'Druida', en: 'Druid', lema: 'Cuatro ejércitos de animales y una manada de lobos. Comparten árbol y ascendencia, así que cambias de animal cambiando una gema.',
+    builds: ['druida-hormiguero', 'druida-jauria', 'druida-nube', 'druida-estampida'],
+    nucleo: {
+      intro: 'Por debajo, un Druida invocador es siempre el mismo. Deja vacíos sus huecos de vial, reparte su furia y camina con lobos. Encima pones tu animal, que se lleva el Espíritu que sobre.',
+      piezas: [
+        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo. Con la armadura rota, el enemigo recibe un 25 % más de daño físico de cada golpe, y tus animales pegan físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
+        { t: 'lobos', papel: 'La manada', d: 'Pelean contigo desde el nivel 26, se llevan golpes que no te llevas tú y vuelven solos cuando caen. Sin ellos pierdes {sin:lobos}. Cuanto más pega tu animal, menos se notan.' },
+        { es: 'Cinco huecos de vial vacíos', en: 'Sacred Flow', n: '200 de Espíritu', papel: 'La despensa', d: 'Flujo sagrado da 40 de Espíritu por cada hueco de vial que dejes vacío. Uno lo da el medallón del Valle de los titanes. Dos, el cinturón. Otro, la Runa de liberación. Y el último, el Ídolo de Maxarius. La runa y el ídolo costaban 1 y 5 orbes de caos el 24-12-2026. Sin los cinco pierdes {pierde:Flujo sagrado} del daño.' },
+        { es: 'Furia dominante', en: 'Commanding Rage', n: 'Unción del amuleto', papel: 'El tambor', d: 'Manantial furioso te mantiene la furia al máximo y esta unción la reparte: por cada punto, un 1 % de daño de esbirros, y por cada cinco, un 2 % de velocidad de ataque. Juntas valen {pierde:Manantial furioso} del daño.' },
+        { es: 'Runa de liderazgo mayor', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tus animales ganan un 10 % de su daño físico como rayo. Con tantos golpes electrocutan solos: según nuestras cuentas, algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Mientras dura, todo el ejército hace un 20 % más. No necesitas ningún mago.' },
+        { g: 'Despair', papel: 'Tu mano contra jefes', d: 'Lo único que lanzas tú, y solo contra lo duro.' },
+        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, sin Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Si cambias el Cetro temporal por un Cetro traqueteante, regala dos guerreros: {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Aquí no lo contamos, porque nuestro Druida va solo con animales. Tú decides.' }
+      ]
+    },
+    ascendencias: {
+      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
+      columnas: [['chaman', 'Chamán con furia'], ['resistente', 'Chamán resistente'], ['oraculo', 'Oráculo']],
+      textos: [
+        ['Chamán con furia', 'La de nuestras guías: Flujo sagrado, Sabiduría de los maji y Manantial furioso. Es la que más pega con los cuatro ejércitos. Hay 2.110 Chamanes en la clasificación. El 76 % lleva Flujo sagrado, pero solo un 3 % lleva la Manada de lobos: casi nadie usa ese Espíritu para un ejército.'],
+        ['Chamán resistente', 'Cambia los cuatro puntos del Manantial por Crecimiento reactivo y Avatar de la evolución. Recibes bastante menos daño elemental y tu ejército pega alrededor de un 10 % menos. Unge entonces Señor de la guerra líder. Empieza por aquí si te matan.'],
+        ['Oráculo', 'Compra pasivas que nadie más ve y se salta caminos. No le basta: sin los viales vacíos ni la furia se queda un 15 % por detrás, y en campaña, más. El 1.0.1 amplió el radio de Realidades entrelazadas de mediano a muy grande, y ya lo contamos. El texto del juego en español todavía dice mediano.']
+      ]
+    },
+    fuera: {
+      intro: 'El Druida invoca más cosas, y también las calculamos. Se quedan fuera porque pegan menos o porque te obligan a pelear a ti. Comparadas con el Hormiguero:',
+      lista: [
+        ['El alfa y sus manadas', 'Con el Aullido del alfa llevas hienas, hombres lobo y lobos a la vez. Pero solo atacan si tú has golpeado en los últimos cuatro segundos: andando se queda en una quinta parte, y peleando con ellos llega a algo más de un tercio contra jefes. Es una buena build de lobo, no un ejército que anda solo.'],
+        ['Bestias domadas', 'Con la Efigie de Sylvan caben cuantas quieras, pero un Druida no puede domar jefes, que son las que pegan. Se queda en una cuarta parte. Ese camino es de la Caminante espiritual.'],
+        ['El oso y sus rocas', 'Con un Vial de sangre de Komaki en el talismán, tus golpes contra el suelo sacan rocas que atacan solas. Un cuarto del daño andando y un 40 % contra jefes, y tienes que pegar tú.'],
+        ['Los cuervos', 'La bandada del cuervo pone solo un 5 % del daño de su propio ejército. Menos de un tercio en total.'],
+        ['El Emboscador del risco', 'En los datos es el animal que más pega por Espíritu. En el juego pasa demasiado tiempo esquivando, según la wiki de espectros. Sirve en el acto 2, hasta que llegues a las hormigas.'],
+        ['Una especie de cada', 'Congregación da un 7 % más de daño por cada tipo de no muerto. Con seis animales distintos ganaría a todos, pero el juego cuenta todos los espectros como un solo tipo. Lo dicen dos hilos del <a href="https://www.pathofexile.com/forum/view-thread/3750535">foro oficial</a>, el último de agosto de 2026.'],
+        ['Guardias vaal', 'Las guías publicadas de Chamán las usan, y pegan parecido a las hormigas. Son la tropa de <a href="bruja.html#bruja-tormenta">la Bruja</a>, que les saca más.']
+      ]
+    }
+  },
+  builds: {
+    'druida-hormiguero': {
+      nombre: 'El hormiguero', asc: 'Druid2', tipo: 'animales', prueba: 'propia', tropa: 'Hormigas picadoras', para: 'Quieres el Druida que más daño hace y ver el suelo lleno.',
+      resumen: '{uds:picadora} hormigas gigantes, una manada de lobos y un enjambre por encima. Muerden cada 0,69 segundos: de los animales que se pueden capturar, ninguno ataca más deprisa.',
+      uso: 'Casi nadie la juega. En la clasificación, ninguna de las dos hormigas llega al 0,1 % de los personajes. La wiki de espectros de Truditoru tiene la del acto 6 entre sus favoritas de la 1.0.',
+      fuentes: [WIKI('serrated-vermin-details', 'la hormiga del acto 6'), WIKI('nettle-ant-details', 'la hormiga del acto 3'), { t: 'poe2db, ficha de Serrated Vermin', u: 'https://poe2db.tw/us/Serrated_Vermin' }, ninja('class=Shaman', 'Chamanes'), SUBIDA],
+      ascendencia: CHAMAN, extras: [DESESPERACION], notas: { picadora: 'Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. ' + SUBE },
+      equipo: EQUIPO,
+      campana: campana({ 22: TALLA + ' Captura un Emboscador del risco en los Alrededores del Vastiri.', 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 64: 'Acto 6: cámbiala por la del Nexo de pesadilla.' }),
+      mapas: ['Anda. Según la wiki de espectros corren bastante y se cuelan un poco entre los enemigos.', PASEO, 'Si los grupos grandes tardan en caer, cambia Peso por Daño colateral de esbirros II. Contra un solo enemigo pierdes {quita:picadora:Heft} del daño, y a cambio cada mordisco alcanza a los de al lado.'],
+      jefes: [CERCA, 'Alrededor de un jefe caben unas 24. Con los lobos estás justo en el límite, así que no busques más hormigas: busca que peguen más.', TRUCO],
+      debil: [SIN_PROBAR, 'Son muchas y pequeñas. Un golpe grande de un jefe se lleva a varias, y tardan unos segundos en volver.', SIN_VIALES]
+    },
+    'druida-jauria': {
+      nombre: 'La jauría del sol', asc: 'Druid2', tipo: 'animales', prueba: 'propia', tropa: 'Saqueadores del clan del sol', para: 'Prefieres pocos y duros, y no cambiar de tropa en toda la partida.',
+      resumen: '{uds:saqueador} hienas centauro con lanza y una manada de lobos. Tienen el doble de vida que un espectro normal, corren y, más o menos una vez por pelea, arrojan la lanza. Las capturas en el acto 2 y llegan hasta el final.',
+      uso: 'Nadie la juega de espectro: en la clasificación solo aparece como bestia domada, y menos de un 0,1 %. En la wiki de espectros es de las bestias con mejor nota, aunque con pocos votos.',
+      fuentes: [WIKI('sun-clan-scavenger-details', 'Saqueador del clan del sol'), ninja('class=Shaman', 'Chamanes'), MAXROLL, SUBIDA],
+      ascendencia: CHAMAN, extras: [DESESPERACION], notas: { saqueador: 'Sale en los Alrededores del Vastiri y en La llanura de huesos, en el acto 2. ' + SUBE },
+      equipo: EQUIPO,
+      campana: campana({ 22: TALLA + ' Captura un Saqueador del clan del sol en los Alrededores del Vastiri. Con los viales vacíos ya te caben dos o tres.', 60: 'En mapas, cada 70 de Espíritu, más o menos, es una hiena más.' }),
+      mapas: ['Anda y deja que persigan. Cada una tiene el doble de vida que una hormiga.', PASEO],
+      jefes: [CERCA, 'Empalan, y el enjambre cobra dos empalamientos con cada golpe. No le quites Escisión.', TRUCO],
+      debil: [SIN_PROBAR, 'Son pocas: si cae una, se nota.', 'El Espíritu sobra o falta de golpe, porque cada una cuesta mucho. Un poco más de eficiencia puede darte una hiena entera.', SIN_VIALES]
+    },
+    'druida-nube': {
+      nombre: 'La nube', asc: 'Druid2', tipo: 'animales', prueba: 'publicada', tropa: 'Avispas abrumadoras', para: 'Quieres que nada las frene: vuelan por encima de los obstáculos.',
+      resumen: '{uds:avispon} avispas y un enjambre en el aire, con los lobos por el suelo. Pasan por encima de los obstáculos y no se estorban alrededor de un jefe.',
+      uso: 'El Chamán con avispas ya tiene guías: GhazzyTV y Lollash usan la gigante. En la clasificación, un 0,1 % lleva la abrumadora, otro 0,1 % la gigante y un 1 % el Recolector de plagas, que es su gemelo del acto 2.',
+      fuentes: [AVISPAS, video('CMQKc594a20', 'GhazzyTV, prueba de la Avispa abrumadora'), WIKI('swarming-wasp-details', 'Avispa abrumadora'), WIKI('gargantuan-wasp-details', 'Avispa gigante'), SUBIDA],
+      ascendencia: CHAMAN, extras: [DESESPERACION], notas: { avispon: 'Sale en Arastas, en el acto 4. El Enjambre de plaga del acto 2 tiene los mismos números: si ya lo llevas, no hace falta cambiar. ' + SUBE },
+      equipo: EQUIPO,
+      campana: campana({ 22: TALLA + ' Captura un Enjambre de plaga en la Cantera Mawdun o en el Acorazado, en el acto 2.', 52: 'Acto 4: en Arastas está la Avispa abrumadora. Pega lo mismo.' }),
+      mapas: ['Anda sin mirar atrás. Se mueven muy rápido.', PASEO, 'Con buen equipo, prueba la Avispa gigante: 84 de Espíritu, el doble de vida, y se cura con lo que pega. Es la que usan GhazzyTV y Lollash. No podemos medirla: a sus datos les falta un ataque.'],
+      jefes: [CERCA, 'Contamos que caben todas a la vez, porque vuelan. Aquí sí conviene llevar cuantas más, mejor.', TRUCO],
+      debil: ['Cada avispa pega poco y aguanta poco. Las áreas grandes las barren.', SIN_VIALES]
+    },
+    'druida-estampida': {
+      nombre: 'La estampida', asc: 'Druid2', tipo: 'animales', prueba: 'propia', tropa: 'Jabalíes colmillo siniestro', para: 'Quieres bichos grandes que embisten.',
+      resumen: '{uds:colmillo} jabalíes, una manada de lobos y el enjambre. Cada cuatro segundos y medio embisten, y ese golpe pega un 43 % más. Atacan rápido para lo grandes que son.',
+      uso: 'Un 0,9 % de los personajes lleva este jabalí domado, y casi ninguno como espectro. Domado cabe uno; de espectro, todos los que pagues.',
+      fuentes: [WIKI('diretusk-boar-details', 'Jabalí colmillo siniestro'), ninja('class=Shaman', 'Chamanes'), SUBIDA],
+      ascendencia: CHAMAN, extras: [DESESPERACION], notas: { colmillo: 'Sale en el Yermo infestado y en los Humedales de las quimerinas, en el acto 3. ' + SUBE },
+      equipo: EQUIPO,
+      campana: campana({ 22: TALLA + ' Captura un Emboscador del risco en los Alrededores del Vastiri mientras esperas.', 35: 'Acto 3: captura un Jabalí colmillo siniestro y pásale todo el Espíritu.' }),
+      mapas: ['Anda. Embisten y muerden solos, sin que les des ninguna orden.', PASEO],
+      jefes: [CERCA, 'Empalan, y el enjambre cobra dos empalamientos con cada golpe. No le quites Escisión.', TRUCO],
+      debil: [SIN_PROBAR, 'Es el que menos pega de los cuatro, aunque la diferencia con la jauría y la nube es de empate.', 'La wiki dice que hacen sangrar. No lo contamos: no hemos encontrado cuánto.', SIN_VIALES]
+    }
+  }
+};

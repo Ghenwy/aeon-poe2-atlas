@@ -17,9 +17,16 @@
     eterno: { uno: "zombi", varios: "zombis", luz: "alma", escena: "zombi" },
     clerigo: { uno: "clérigo", varios: "clérigos", luz: "alma" },
     tormenta: { uno: "mago de tormentas", varios: "magos de tormentas", luz: "alma" },
+    lobos: { uno: "lobo", varios: "lobos", luz: "bestia", lamina: true },
+    picadora: { uno: "hormiga del acto 6", varios: "hormigas del acto 6", luz: "espectro", fem: true, escena: "hormigas" },
+    hormiga: { uno: "hormiga del acto 3", varios: "hormigas del acto 3", luz: "espectro", fem: true, escena: "hormigas" },
+    saqueador: { uno: "hiena centauro", varios: "hienas centauro", luz: "espectro", fem: true },
+    avispon: { uno: "avispa abrumadora", varios: "avispas abrumadoras", luz: "espectro", fem: true, escena: "avispa", lamina: true },
+    plaga: { uno: "enjambre de plaga", varios: "enjambres de plaga", luz: "espectro", escena: "avispa", lamina: true },
+    colmillo: { uno: "jabalí", varios: "jabalíes", luz: "espectro" },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
-  const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
+  const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
   const enEscena = (t) => TROPAS[t].escena ?? t;
   const nombre = (t, n) => TROPAS[t][n === 1 ? "uno" : "varios"];
   const lista = (l) => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];

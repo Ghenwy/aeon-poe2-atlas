@@ -32,7 +32,7 @@ function resuelve(G, N, U, { semilla = 1, fijos = [], segs = 15, base = {} } = {
   while (Date.now() - t0 < segs * 1000) { it++; const I = cur.T.slice(), mem = []; for (let i = 0; i < n; i++) if (I[i] && !fx.has(i)) mem.push(i); if (!mem.length) break;
     const k = 1 + Math.floor(azar() * Math.min(9, mem.length)), q = [mem[Math.floor(azar() * mem.length)]], vis = new Set(q); while (q.length && vis.size < k * 2) { const x = q.shift(); for (const j of G.adj[x]) if (I[j] && !fx.has(j) && !vis.has(j)) { vis.add(j); q.push(j); } } vis.forEach(i => I[i] = 0);
     const ok = new Uint8Array(n), st = [G.raiz]; ok[G.raiz] = 1; while (st.length) { const x = st.pop(); for (const j of G.adj[x]) if (I[j] && !ok[j]) { ok[j] = 1; st.push(j); } } for (let i = 0; i < n; i++) if (I[i] && !ok[i]) I[i] = 0;
-    let ch = true; while (ch) { ch = false; for (let i = 0; i < n; i++) if (I[i] && !fx.has(i) && !isV[i]) { let d = 0; for (const j of G.adj[i]) if (I[j]) d++; if (d <= 1) { I[i] = 0; ch = true; } } }
+    let ch = true; while (ch) { ch = false; for (let i = 0; i < n; i++) if (I[i] && !fx.has(i) && !isV[i]) { let d = 0; for (const j of G.adj[i]) if (I[j]) d++; if (G.entra[i].some(j => I[j])) d++; if (d <= 1) { I[i] = 0; ch = true; } } }
     const s = { ...base }; let c = 0; for (let i = 0; i < n; i++) if (I[i] && i !== G.raiz) { c++; suma(s, G.st[i]); } c = crece(I, s, c, azar() < .5 ? .25 : .6); const u = U(s);
     if (u > cur.u - 1e-9 || azar() < Math.exp((u - cur.u) / .012)) cur = { T: I, S: s, C: c, u }; if (u > best.u + 1e-9) best = { T: I.slice(), S: { ...s }, C: c, u }; }
   best.it = it; return best;

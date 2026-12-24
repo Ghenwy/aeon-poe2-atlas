@@ -37,11 +37,11 @@ function asistencias(lista = [], u, { e = {}, clases = 0, extraen = true, veneno
   }
   return r;
 }
-// Lo que las tropas y sus asistencias le hacen al enemigo. Andando no cuentan las tropas que se lanzan a mano, las órdenes ni las maldiciones que echas tú
-function estado(plan, tropas, fijo = {}, escena) {
+// electrocutado: qué parte del tiempo lo mantiene así quien electrocuta. Lo que las tropas y sus asistencias le hacen al enemigo. Andando no cuentan las tropas que se lanzan a mano, las órdenes ni las maldiciones que echas tú
+function estado(plan, tropas, fijo = {}, escena, electrocutado = 1) {
   const jefe = escena === 'jefe', e = { ...fijo.siempre, ...(jefe ? fijo.jefe : {}) }; let extraen = false;
   for (const g of plan) { const u = tropas[g.t], s = g.sop || []; if (g.n === 0 || (!jefe && (u.manos || g.manos))) continue;
-    if (u.electrocuta) e.choque = Math.max(e.choque || 0, s.includes('Overamplification') ? 30 : 20); if (u.rompe) e.roto = 1; if (u.envenena) e.veneno = 1; if (u.quema) e.arde = 1; if (jefe && u.intimida) e.intimida = 1; if (g.maldice) e[g.maldice] = Math.max(e[g.maldice] || 0, MALDICION[g.maldice]);
+    if (u.electrocuta) e.choque = Math.max(e.choque || 0, (s.includes('Overamplification') ? 30 : 20) * electrocutado); if (u.rompe) e.roto = 1; if (u.envenena) e.veneno = 1; if (u.quema) e.arde = 1; if (jefe && u.intimida) e.intimida = 1; if (g.maldice) e[g.maldice] = Math.max(e[g.maldice] || 0, MALDICION[g.maldice]);
     for (const n of s) { const f = ASISTENCIAS[n]; if (f && f.pone && !s.includes(f.sin)) e[f.pone] = 1; } if (u.ataque && !s.includes('Impale')) extraen = true; }
   if (e.susurros && (e.debilidad || e.desesperacion)) e.reservada = e.susurros;
   return { e, extraen };

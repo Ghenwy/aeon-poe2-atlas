@@ -2,7 +2,7 @@
  "name": "Los que no mueren (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis",
- "description": "16 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña mata un 31 % más andando que Legión vaal, y en mapas aguanta el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
+ "description": "16 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña mata un 25 % más andando que Legión vaal, y en mapas aguanta el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -536,7 +536,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalStormMage",
-   "additional_text": "Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño. Si un jefe tarda en electrocutarse, cambia Penetración elemental por Electrocución.",
+   "additional_text": "Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño mientras dura: según nuestras cuentas, la mitad del tiempo en mapas y siete de cada diez segundos al final. Si un jefe tarda en electrocutarse, cambia Penetración elemental por Electrocución.",
    "support_skills": [
     "Metadata/Items/Gems/SupportGemOvercharge",
     "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
@@ -605,11 +605,11 @@
   },
   {
    "inventory_id": "Helm1",
-   "additional_text": "<gold>{Raro con +2 a esbirros}\nEl resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva."
+   "additional_text": "<gold>{Raro con +2 a esbirros}\nEl resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Déjalo para el final: costaba casi 3 orbes divinos el 24-12-2026."
   },
   {
    "inventory_id": "BodyArmour1",
-   "additional_text": "<gold>{Rara con Espíritu y escudo de energía}\nHasta +61 de Espíritu. Amanecer envolvente da más, si aguantas sin las defensas de una rara."
+   "additional_text": "<gold>{Rara con Espíritu y escudo de energía}\nHasta +61 de Espíritu. En campaña, engarza una Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos. Amanecer envolvente da más, si aguantas sin las defensas de una rara."
   },
   {
    "inventory_id": "Gloves1",

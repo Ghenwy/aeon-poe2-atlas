@@ -8,7 +8,7 @@ const NOTA = {
   enjambre: 'Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño. Mientras no compres Fundición de Uruk, usa Ataques rápidos II.',
   espiritus: 'Calaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.',
   sabueso: 'Quema todo lo que tiene a 2,5 metros. Por eso Inmolar funciona en las demás gemas. Su orden lo hace estallar sobre un objetivo.',
-  tormenta: 'Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño. Si un jefe tarda en electrocutarse, cambia Penetración elemental por Electrocución.',
+  tormenta: 'Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño mientras dura: según nuestras cuentas, la mitad del tiempo en mapas y siete de cada diez segundos al final. Si un jefe tarda en electrocutarse, cambia Penetración elemental por Electrocución.',
   clerigo: 'Cura a los demás y levanta a los esqueletos caídos. No ataca.',
   bruto: 'Uno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.',
   segador: 'Uno, para que Congregación cuente un tipo más.',
@@ -25,8 +25,8 @@ const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curs
 const EQUIPO = [
   { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 33, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: 'Desde nivel 16. +1 o +2 al nivel de esbirros.' }, t: '+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano.' + LIDERAZGO + ' Si te matan, cámbialo por un escudo Guardián prismático y llévate otros guantes: pierdes daño, pero ganas bloqueo y escudo de energía.' },
   { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro traqueteante raro', t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos.' },
-  { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva.' },
-  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', t: 'Hasta +61 de Espíritu. Amanecer envolvente da más, si aguantas sin las defensas de una rara.' },
+  { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Déjalo para el final: costaba casi 3 orbes divinos el 24-12-2026.' },
+  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', t: 'Hasta +61 de Espíritu. En campaña, engarza una Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos. Amanecer envolvente da más, si aguantas sin las defensas de una rara.' },
   { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 33, t: 'Te dejan llevar el mazo a una mano y quitan su requisito de Fuerza.' },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', t: 'De 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción.' },
@@ -97,7 +97,7 @@ module.exports = {
       campana: campana({ 1: 'Niveles 1 a 25: Tiradores esqueleto y Exhumar.', 20: 'Primera ascendencia: Vasallo de K\'Tash. El Magus maldice y expone por ti. Corta Espíritus encolerizados cuando te quepan: el enjambre va antes.', 24: 'Nivel 26: ponte la Mano de lágrimas negras y el Umbilicus Immortalis. Levanta los zombis de uno en uno, con el frasco de vida a mano.', 36: 'Acto 3: captura una Guardia vaal para el Espíritu que sobre.' }),
       mapas: ['Anda. Los zombis van delante y nadie puede quitártelos. Cuando los veas con poca vida, bebe.', 'No tengas prisa por cambiar. Con un cetro raro de +4 a esbirros y el resto del equipo al día, los espectros hacen bastante más y los esqueletos lo igualan.'],
       jefes: ['No pueden morir, así que sirven de muro en cualquier pelea. Ofrenda de dolor y orden del Bruto.', 'No llevas Exhumar: si nadie tuyo cae, contra un jefe solo no saca nada.'],
-      debil: ['Sin probar en partida. No sabemos si los zombis te siguen al cambiar de zona o hay que volver a levantarlos.', 'Contamos que pegan un 20 % menos por ir heridos. Si fuera la mitad, en campaña empatarían con Legión vaal.', 'Levantar los 14 cuesta casi tres veces tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'El cetro no da Espíritu: te quedas con el de las misiones y el resto del equipo.', VIDA]
+      debil: ['Sin probar en partida. No sabemos si los zombis te siguen al cambiar de zona o hay que volver a levantarlos.', 'Contamos que pegan un 20 % menos por ir heridos. Si fuera la mitad, en campaña Legión vaal los pasaría por poco.', 'Levantar los 14 cuesta casi tres veces tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'El cetro no da Espíritu: te quedas con el de las misiones y el resto del equipo.', VIDA]
     },
     'bruja-tormenta': {
       nombre: 'Legión vaal', asc: 'Witch1', tipo: 'espectros', prueba: 'publicada', tropa: 'Guardias vaal', para: 'Quieres el ejército que más pega y no te importa ir a capturarlo.',
@@ -118,7 +118,7 @@ module.exports = {
       fuentes: [ninja('class=Lich&skills=Pain+Offering'), mob('lich-minions-animeprincess', 'AnimePrincess, esbirros con Liche')],
       ascendencia: [[26085, 'Poder profano para ti y tus aliados. A cambio pierdes un 5 % del maná por segundo.'], [33570, 'Regenera maná a partir de tu vida y tapa la pérdida del Conducto. Cógela la segunda.'], [2877, 'Con 1.500 de maná, el Poder profano sube de 30 a 48 %.'], [17788, 'Un hueco para una joya rara con el doble de efecto. Una de esbirros con daño y velocidad.']],
       extras: [DOLOR, DESESPERACION], notas: { guardia: GUARDIA },
-      equipo: equipo({ Armadura: { es: 'Rara con Espíritu y escudo de energía', t: 'No uses Vis Mortis: ya tienes Poder profano y no se suma.' } }),
+      equipo: equipo({ Armadura: { es: 'Rara con Espíritu y escudo de energía', t: 'No uses Vis Mortis: ya tienes Poder profano y no se suma. En campaña, engarza una Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos.' } }),
       campana: ['Niveles 1 a 10: Exhumar y Tirador esqueleto.', ENJAMBRE10, TIMBRE16, 'Primera ascendencia: Conducto nigromántico. Hasta la segunda, Forma sin alma, lleva siempre un frasco de maná.', 'Nivel 33: cambia a Chober Chaber con Dedos de árbol.', 'Acto 3: captura una Guardia vaal y pásale todo tu Espíritu.', 'Nivel 41: un Mago de tormentas. Nivel 52: Clérigo y Bruto.'],
       mapas: ['Ofrenda de dolor en los grupos duros y seguir. El Poder profano funciona mientras no estés con poco maná.', 'Quédate a menos de 4 metros de tus esbirros: el efecto solo llega a tu presencia.'],
       jefes: ['Desesperación, ofrenda, orden del Bruto y Exhumar.', 'Si el maná se hunde, para de lanzar un segundo.'],

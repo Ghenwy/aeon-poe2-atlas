@@ -34,7 +34,7 @@ function rellena(x, ruta, ev) {
 }
 /* Las gemas de una build que lleva ejército salen del plan de cálculo, con lo que cuesta cada tropa y sus asistencias.
    grupo: la tropa que da nombre a la build, el núcleo que comparten todas, el comodín, o lo que lanzas tú */
-const NUCLEO = ['enjambre', 'espiritus', 'sabueso', 'tormenta', 'clerigo', 'bruto', 'guerrero'], AMANO = ['osamenta'], DE_ASCENDENCIA = { sabueso: 'Summon Infernal Hound' };
+const NUCLEO = ['enjambre', 'lobos', 'espiritus', 'sabueso', 'tormenta', 'clerigo', 'bruto', 'guerrero'], AMANO = ['osamenta'], DE_ASCENDENCIA = { sabueso: 'Summon Infernal Hound' };
 function delPlan(t, ev) {
   const f = ev.ejercito.final.filas, grueso = f[f.length - 1].t;
   const cuantos = (x, propia) => { const cada = `${x.coste} de Espíritu`; return x.t === 'sabueso' ? 'Lo da la ascendencia, sin Espíritu' : x.t === 'eterno' ? `${x.uds}, sin Espíritu` : x.t === 'guerrero' ? x.uds > 2 ? `${x.uds}, a ${cada} cada uno. Los dos primeros, gratis` : 'Dos, gratis' : !x.coste ? 'Sin Espíritu' : propia ? `${x.uds}, a ${cada} cada uno` : TROPAS[x.t].unico ? cada : `Uno, a ${cada}`; };
@@ -78,16 +78,20 @@ const inicios = b => { const cl = [b.ev.clase, ...(b.ev.op.raices || [])].map(c 
 
 /* ---------- Salida ---------- */
 const base = arbolBase(), tam = {}; tam['datos/arbol.js'] = escribe('datos/arbol.js', '// Árbol de pasivas de Path of Exile 2 (datos oficiales de GGG, 1.0.1). Generado por herramientas/genera-web.cjs\nwindow.ARBOL=' + JSON.stringify(base) + ';\n');
-const todas = {}; for (const cl in C.clases) for (const id of C.clases[cl].builds) { const b = monta(id); b.claseES = C.clases[cl].n; b.cl = cl; b.comparten = C.clases[cl].builds.filter(x => plan[id].arbol && plan[x].arbol === plan[id].arbol).length; todas[id] = b; }
+const todas = {}; for (const cl in C.clases) for (const id of C.clases[cl].builds) { const b = monta(id); b.claseES = C.clases[cl].n; b.cl = cl; b.huecos = b.gemas.filter(g => !PROPIAS.includes(g.en)).length; b.comparten = C.clases[cl].builds.filter(x => plan[id].arbol && plan[x].arbol === plan[id].arbol).length; todas[id] = b; }
 // Dos índices: 100 es el que más mata andando y el que más daño hace a un jefe. El Arma viviente no entra, porque depende de lo que pegues tú
 const tope = k => Math.max(...Object.values(todas).map(b => b.ev[k] || 0)); for (const b of Object.values(todas)) { b.hay = !!b.ev.base && b.t.tipo !== 'arma'; b.andando = b.hay ? Math.round(b.ev.andando / tope('andando') * 100) : null; b.jefe = b.hay ? Math.round(b.ev.jefe / tope('jefe') * 100) : null; }
 const enCampana = b => b.ev.ejercito.campana.andando;
 // Lo que comparten las builds de una clase: el núcleo, con lo que pierde el ejército sin cada pieza, y el mismo ejército con cada ascendencia
-for (const k of Object.values(C.clases)) { if (!k.nucleo) continue; k.builds.sort((a, b) => todas[b].ev.andando - todas[a].ev.andando); const bs = k.builds.map(i => todas[i]), mayor = Math.max(...bs.map(enCampana));
+const mayor = Math.max(...Object.values(C.clases).filter(k => k.nucleo).flatMap(k => k.builds).map(i => enCampana(todas[i])));
+for (const [cl, k] of Object.entries(C.clases)) { if (!k.nucleo) continue; k.builds.sort((a, b) => todas[b].ev.andando - todas[a].ev.andando); const bs = k.builds.map(i => todas[i]);
   for (const b of bs) { b.tabla = true; b.campana = Math.round(enCampana(b) / mayor * 100); }
-  const rango = n => { const v = bs.map(b => b.ev.sin[n]).filter(x => x > 0).map(Math.round), [a, z] = [Math.min(...v), Math.max(...v)]; return a === z ? `un ${a} %` : `entre un ${a} y un ${z} %`; };
-  k.piezas = k.nucleo.piezas.map(p => { const en = p.g || DE_ASCENDENCIA[p.t] || TROPAS[p.t].en, g = bs.flatMap(b => b.gemas).find(x => x.en === en && x.grupo !== 'tropa'); return { es: g.es, en, n: g.n, papel: p.papel, d: p.d.replace(/\{sin:(\w+)\}/g, (_, n) => rango(n)) }; });
-  k.matriz = ascendencias(k.builds.filter((x, i) => k.builds.findIndex(y => C.builds[y].tropa === C.builds[x].tropa) === i)); }
+  // Lo que cambia algo según el ejército: de cuánto a cuánto
+  const rango = f => { const v = bs.map(f).filter(x => Math.abs(x) >= .5).map(Math.round), [a, z] = [Math.min(...v), Math.max(...v)], [m, n] = [a, z].map(Math.abs).sort((x, y) => x - y); return m === n ? `un ${m} %` : `entre un ${m} y un ${n} %`; }, mas = f => rango(f) + (f(bs[0]) > 0 ? ' más' : ' menos');
+  const cuanto = s => s.replace(/\{sin:(\w+)\}/g, (_, n) => rango(b => b.ev.sin[n])).replace(/\{pierde:([^}]+)\}/g, (_, n) => rango(b => b.ev.pierde(n))).replace(/\{va:(\w+)\}/g, (_, n) => mas(b => b.ev.variantes[n].andando)).replace(/\{vj:(\w+)\}/g, (_, n) => mas(b => b.ev.variantes[n].jefe));
+  // Una pieza es una gema de la ficha, o algo que no es una gema y trae su propio nombre
+  k.piezas = k.nucleo.piezas.map(p => { const en = p.g || p.en || DE_ASCENDENCIA[p.t] || TROPAS[p.t].en, g = p.es ? p : bs.flatMap(b => b.gemas).find(x => x.en === en && x.grupo !== 'tropa'); return { es: g.es, en, n: g.n, papel: p.papel, d: cuanto(p.d) }; });
+  k.matriz = ascendencias(cl, k.builds.filter((x, i) => k.builds.findIndex(y => C.builds[y].tropa === C.builds[x].tropa) === i), k.ascendencias.columnas.map(c => c[0])); }
 for (const id in todas) { const b = todas[id];
   tam[`datos/${id}.js`] = escribe(`datos/${id}.js`, `window.BUILDS=window.BUILDS||{};window.BUILDS[${JSON.stringify(id)}]=` + JSON.stringify({ ruta: b.ruta.map(p => p.id), inicio: inicios(b), nombres: Object.fromEntries(b.ruta.filter(p => cambios[b.ev.clase][p.id]).map(p => [p.id, [p.es, p.txt.join('\n')]])), vec: b.vec, tramos: b.tramos, oculto: !!b.ev.op.oraculo, atributo: b.atributo, raices: b.ev.op.raices ? 1 : 0, comp: b.t.tipo === 'companeros' || b.t.tipo === 'arma' || b.t.tipo === 'escudero' ? 1 : 0, uncion: { es: b.uncion.es, txt: b.uncion.txt } }) + ';\n');
   tam[`builds/${id}.build`] = escribe(`builds/${id}.build`, archivoBuild(b, b.claseES)); }

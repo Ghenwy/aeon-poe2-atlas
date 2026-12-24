@@ -549,7 +549,7 @@
   },
   {
    "inventory_id": "BodyArmour1",
-   "additional_text": "<gold>{Rara con Espíritu y evasión}\nGuardián olvidado si te falta vida en los compañeros."
+   "additional_text": "<gold>{Rara con Espíritu y evasión}\nGuardián olvidado si te falta vida en los compañeros. En campaña, engarza una Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos."
   },
   {
    "inventory_id": "Gloves1",

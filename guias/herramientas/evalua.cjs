@@ -68,10 +68,10 @@ function evalua(id) {
   const variantes = Object.fromEntries(Object.entries((b.o || {}).variantes || {}).map(([k, x]) => { const r = mide(b.con(x).equipo.final, etapa.final); return [k, { andando: (r.andando / ref.andando - 1) * 100, jefe: (r.jefe / ref.jefe - 1) * 100 }]; }));
   return { id, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(85), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
-// El mismo ejército con cada ascendencia, sobre 100. De las que tienen que elegir maldición se queda la mejor opción
-function ascendencias(ids) {
-  const { conOtra } = require('./clases/bruja.cjs'), S = {}, todo = n => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', n + '.json'), 'utf8')), G = M.grafo('Witch'); return r.seq.reduce((s, i) => suma(s, G.st[G.ix[i]]), { ...lee(G.N[r.uncion]) }); };
-  const filas = ids.map(id => ({ id, v: Object.fromEntries(['infernal', 'jauria', 'pactos', 'liche', 'sangre'].map(a => [a, Math.max(...conOtra(id, a).map(b => nota(prepara({ ...b.equipo.final, fino: 1 }, b.perfil)(S[b.arbol] ||= todo(b.arbol)))))])) }));
+// El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
+function ascendencias(clase, ids, variantes) {
+  const { conOtra } = require(`./clases/${clase}.cjs`), S = {}, todo = b => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', b.arbol + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}); return r.seq.reduce((s, i) => suma(s, G.st[G.ix[i]]), { ...lee(G.N[b.uncion || r.uncion]) }); };
+  const filas = ids.map(id => ({ id, v: Object.fromEntries(variantes.map(a => [a, Math.max(...conOtra(id, a).map(b => nota(prepara({ ...b.equipo.final, fino: 1 }, b.perfil)(S[b.arbol + (b.uncion || '')] ||= todo(b)))))])) }));
   const tope = Math.max(...filas.flatMap(f => Object.values(f.v))); return filas.map(f => ({ id: f.id, v: Object.fromEntries(Object.entries(f.v).map(([k, x]) => [k, Math.round(x / tope * 100)])) }));
 }
 module.exports = { evalua, nota, ascendencias };
