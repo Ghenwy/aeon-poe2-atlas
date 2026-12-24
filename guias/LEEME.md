@@ -18,7 +18,7 @@ La **Bruja** está hecha a fondo: nueve ejércitos, un árbol común y cada asce
 | `index.html`, `clases/` | Índice y una página por clase, con sus builds |
 | `objetos.html`, `espectros.html`, `metodo.html` | Objetos comparados, mejores espectros y bestias, y cómo se calcula todo |
 | `builds/*.build` | Un archivo por build para el planificador del juego. Formato oficial de GGG, experimental |
-| `datos/*.js` | Árbol de pasivas y ruta de cada build, listos para el navegador |
+| `datos/*.js` | Árbol de pasivas y ruta de cada build, listos para el navegador. `atlas.js` es el resumen que lee la portada de la web |
 | `web/` | Estilo, visor del árbol y letras |
 | `herramientas/` | Con qué se calcula y se genera todo lo anterior |
 | `COMBOS.md` | Invocaciones que sacan, alimentan o potencian a otras |
@@ -35,9 +35,9 @@ La **Bruja** está hecha a fondo: nueve ejércitos, un árbol común y cada asce
 | Las demás builds | `plan-calculo.cjs` para el cálculo y `contenido.cjs` para los textos |
 | El equipo de referencia | `equipo.cjs` |
 | Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
-| El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css` |
+| El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css`. La cabecera es la del portal: si cambias una, cambia la otra |
 
-Para una clase nueva, haz como con la Bruja: un archivo en `clases/` con el cálculo y otro en `textos/`.
+Para una clase nueva, haz como con la Bruja: un archivo en `clases/` con el cálculo y otro en `textos/`. Después, [lo que queda por hacer en la portada](../portal/AMPLIAR.md#una-clase-nueva).
 
 ```sh
 cd guias/herramientas

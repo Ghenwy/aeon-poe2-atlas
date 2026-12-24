@@ -1,6 +1,6 @@
 # De dónde sale el arte
 
-Las imágenes listas para la web están en [img/legion](../../img/legion). Para verlas basta con abrir la [guía visual](../../guia-visual.html#coleccion). Para fabricarlas usamos Blender en segundo plano.
+Las imágenes listas para la web están en [img/legion](../../img/legion). Para verlas basta con abrir el [bestiario](../../bestiario.html). Para fabricarlas usamos Blender en segundo plano.
 
 ## Bestiario y objetos
 

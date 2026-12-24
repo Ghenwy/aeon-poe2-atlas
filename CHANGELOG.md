@@ -2,7 +2,18 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## Sin publicar
+## 24-12-2026 · Se abre el portal
+
+### Portal · 0.1.0
+
+- La web abre con el portal. Responde a siete dudas de cualquier partida, dice cuáles ya puedes resolver y cuáles están a medias, y lleva a cada una.
+- **Tu ejército, en pie.** Pasa revista a los nueve ejércitos de Bruja, elige equipo de campaña, de mapas o final y mueve el Espíritu. Verás cuántos caben y cuánto falta para el siguiente. Las cuentas son las de las guías.
+- **¿Quién pega más?** Los nueve, ordenados en campaña, andando y contra jefes.
+- El árbol de pasivas es el del parche 1.0.1. Enseña qué clases tienen cerca más pasivas de esbirros y de compañeros.
+- Los tres filtros de invocador se descargan desde la portada, con una muestra de cómo se ve el botín.
+- Si marcas mejoras en PathFinder, la portada te recuerda la que falta. Se lee de tu navegador y no sale de él.
+- **Bestiario.** Doce fichas de esbirros, bestias y objetos con modelos propios. Cambia de pose, pausa la luz y compáralos en la misma escena.
+- La página de la Bruja y las demás guías llevan ya el aspecto del portal. Los enlaces antiguos a clases retiradas llevan al índice.
 
 ### Guías · La Bruja a fondo
 
@@ -14,12 +25,6 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - La ficha de espectros cuenta las bestias y los costes de la 1.0.
 - Salen de la web Monje, Druida, Titán, Mercenario, Hechicera y Exploradora hasta que las estudiemos por su propio camino. La Sombra no lleva ejército y no vuelve.
 - El filtro de no muertos señala también los dos únicos de los zombis.
-
-### Portal · Bestiario y objetos
-
-- La guía visual reúne doce fichas con retratos, láminas y luces por familia. Puedes cambiar de pose cuando hay variantes, pausar los efectos y comparar invocaciones en la misma escena.
-- El mago de escarcha emite luz azul, el enjambre bate las alas y la avispa ninfa tiene tres aspectos según sea enemiga, compañera o espectro.
-- La maqueta de Legión de fuego enlaza a las fichas del pirómano y del cetro traqueteante.
 
 ### PathFinder · 0.1.0-alpha.5
 

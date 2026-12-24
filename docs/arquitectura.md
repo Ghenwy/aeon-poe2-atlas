@@ -1,12 +1,15 @@
 # Cómo encaja todo
 
-AEON PoE2 · Atlas son cuatro piezas independientes en un repositorio. PathFinder es una de ellas. Ninguna necesita a las demás para funcionar.
+AEON PoE2 · Atlas son cuatro piezas en un repositorio. El portal es la entrada y lee los datos de las otras. Las guías toman prestadas sus imágenes. PathFinder y los filtros no necesitan a nadie para funcionar.
 
 ```mermaid
 flowchart LR
-  guias["guias/"] --> web["GitHub Pages"]
-  portal["portal/"] --> web
-  demo["pathfinder/ · demo"] --> web
+  guias["guias/"] -- "ejércitos y medidas" --> portal["portal/"]
+  demo["pathfinder/ · demo"] -- "mejoras y progreso" --> portal
+  portal --> web["GitHub Pages"]
+  guias --> web
+  demo --> web
+  filtros --> web
   app["pathfinder/ · escritorio"] --> win["Aplicación de Windows"]
   filtros["filtros/"] --> juego["Carpeta de filtros del juego"]
 ```
@@ -15,11 +18,11 @@ flowchart LR
 |---|---|---|
 | `guias/` | HTML generado con Node.js, sin dependencias | `node --test "guias/herramientas/*.test.mjs"` y abrir `guias/index.html` |
 | `filtros/` | Texto con las reglas de filtro del juego | `node filtros/1.0.3/bruja/pruebas.cjs` y `herramientas/genera-filtros.test.mjs` |
-| `portal/` | HTML, CSS y JavaScript sin dependencias | Abrir `portal/index.html` |
+| `portal/` | HTML, CSS y JavaScript sin dependencias | `node --test "portal/herramientas/*.test.mjs"` y [en el navegador](../portal/LEEME.md#pruebas) |
 | `pathfinder/` | JavaScript y Tauri 2 (Rust) | `pathfinder/tests/README.md` |
 | `herramientas/` | Node.js sin dependencias | `node --test "herramientas/*.test.mjs"` |
 
-`npm test` pasa a la vez las pruebas de herramientas, guías y PathFinder.
+`npm test` pasa a la vez las pruebas de herramientas, guías, portal y PathFinder.
 
 ## La web
 
@@ -27,13 +30,18 @@ flowchart LR
 
 | Dirección | Sale de |
 |---|---|
-| `/` | `portal/`. Mientras sea un mockup, `herramientas/portada-provisional.html`, con dos entradas: Guías y PathFinder |
+| `/` | `portal/`: la portada, el bestiario y la guía visual |
 | `/guias/` | `guias/`, menos sus herramientas y la guía del Duelista de sangrado, que no es de invocaciones |
 | `/pathfinder/` | La demo y el laboratorio que empaqueta `pathfinder/tools/prepare.mjs` |
+| `/filtros/` | Los tres filtros de invocador de `filtros/<versión>/invocador/` |
+
+Cada pieza enlaza a las demás por su carpeta del repositorio, como `../portal/index.html`. Así todo se abre con doble clic, sin servidor. Como `portal/` pasa a ser la raíz de la web, el montaje quita ese tramo de los enlaces.
+
+Las páginas de las clases que se retiraron hasta estudiarlas llevan al índice de guías. Cuando una clase vuelve a tener página, su redirección desaparece sola.
 
 El montaje se detiene si un enlace interno no existe o si una página usa la dirección completa de la propia web. Así la web funciona igual aunque el repositorio cambie de nombre.
 
-La demo guarda el progreso en el navegador, asociado al dominio `ghenwy.github.io`. Cambiar el nombre del repositorio o la carpeta no lo borra. Cambiar de dominio sí.
+La demo guarda el progreso en el navegador, asociado al dominio `ghenwy.github.io`, y la portada lo lee para recordarte qué mejora te falta. Cambiar el nombre del repositorio o la carpeta no lo borra. Cambiar de dominio sí.
 
 ## Lo que no está en el repositorio
 

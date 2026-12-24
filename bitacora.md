@@ -104,3 +104,21 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Sin comprobar.** Nada de esto se ha jugado. Lo que más conviene mirar en partida: si los zombis siguen al cambiar de zona, cuántas calaveras mantiene el Magus y si un Mago de tormentas electrocuta a un jefe final.
 
 **Siguiente paso.** El Druida, con lobos, hombres lobo y hienas. Después, el Caminante espiritual y la Exploradora.
+
+## 24-12-2026 · El portal abre la web
+
+**Decisión.** La portada responde a siete preguntas, desde qué personaje jugar hasta qué te dejas atrás, y dice cuáles se pueden resolver ya. Las páginas de clase y de ejército son las de las guías, con el aspecto del portal. Las maquetas de la Bruja y de Legión de fuego se retiran, porque repetían con datos de ejemplo lo que las guías ya calculan.
+
+**Qué ha cambiado.**
+
+- La portada lee los ejércitos de `guias/datos/atlas.js`. Nadie copia cifras a mano, y una prueba falla si el portal y las guías dejan de coincidir.
+- Se puede pasar revista a los nueve ejércitos, mover el Espíritu, compararlos por daño, ver el árbol 1.0.1 por clases, descargar los filtros y leer lo que falta por recoger en PathFinder.
+- El bestiario tiene página propia. Las direcciones que ya no existen llevan a la portada o al índice de guías.
+- Cada pieza enlaza a las demás por su carpeta del repositorio. Todo abre con doble clic y el montaje lo adapta al publicar. Desaparecen `--con-portal` y la portada provisional.
+- Corregida la ficha del pirómano: el Muro de fuego lo lanza el Magus demonio.
+
+**Comprobado.** Pasan 217 pruebas de Node, los casos del filtro de Bruja y los seis recorridos de navegador de PathFinder. El panel da los mismos esbirros que las guías en los nueve ejércitos y sus tres etapas. Chromium abre el portal, las guías y PathFinder a tres anchos, con y sin movimiento, sin errores ni desbordes.
+
+**Sin comprobar.** La fluidez de la escena en un equipo con gráfica: las pruebas dibujan por software. Los filtros siguen sin cargarse en el juego.
+
+**Siguiente paso.** Dar figura a las seis tropas que salen como llamas. Bruto, Clérigo y Mago de tormentas aparecen en nueve builds cada uno. Después, Desgarrador, Tirador y zombi.

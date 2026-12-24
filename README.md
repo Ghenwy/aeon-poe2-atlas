@@ -1,11 +1,11 @@
 > [!WARNING]
 > **EN DESARROLLO**
 >
-> Ya puedes usar las guías, los filtros y la demo de campaña, pero siguen cambiando. El portal de la imagen está en construcción. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Mira [en qué punto está cada pieza](#qué-hay-y-en-qué-punto-está).
+> Ya puedes usar la web, las guías, los filtros y la demo de campaña, pero siguen cambiando y casi nada se ha probado jugando. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Mira [en qué punto está cada pieza](#qué-hay-y-en-qué-punto-está).
 
 <div align="center">
 
-<a href="https://ghenwy.github.io/aeon-poe2-atlas/"><img src="docs/img/portada.jpg" alt="Una invocadora levanta un ejército de esqueletos en llamas. Abrir la web de AEON PoE2 Atlas" width="100%"></a>
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/"><img src="docs/img/portada.jpg" alt="Portada de la web. Una invocadora con su ejército de esqueletos, calaveras en llamas y un sabueso. Debajo, el panel para repartir el Espíritu. Abrir la web" width="100%"></a>
 
 # AEON PoE2 · Atlas
 
@@ -25,10 +25,10 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 
 | Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
 |---|---|---|---|---|
+| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los nueve ejércitos de Bruja, los ordena por daño y te lleva a lo que necesitas | 0.1.0 | 1.0.1 | Publicado, con los datos de las guías. Seis tropas salen todavía como llamas, sin figura propia. Falta el optimizador para tu propio personaje |
 | [**Guías**](#guías) | Nueve ejércitos de Bruja y una guía de Cazadora, Guerrero y Duelista. Las demás clases, en estudio | 24-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3 | 1.0.1 | Tres nuevos para invocadores, sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
 | [**PathFinder**](pathfinder/README.md) | Desvíos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.5 | 1.0 | La demo web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
-| [**Portal**](portal/LEEME.md) | La web que reunirá todo lo anterior | Mockup | 1.0.0 | En construcción, con datos de ejemplo y [12 fichas de bestiario y objetos](portal/guia-visual.html#coleccion) |
 
 Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de cada decisión, en la [bitácora](bitacora.md).
 
@@ -65,7 +65,7 @@ Elige tu zona y confirma las mejoras que ya tienes. Antes de cambiar de mapa ver
 
 ### Filtros
 
-1. Descarga uno de los [tres filtros para invocadores](filtros/1.0.3/LEEME.md): **no muertos**, **bestias**, o **Escudero y arma viviente**. Marcan los niveles de esbirros, las bases de los únicos de la build y las runas que usa. Cada guía enlaza el suyo.
+1. Descarga [desde la web](https://ghenwy.github.io/aeon-poe2-atlas/#filtros) uno de los [tres filtros para invocadores](filtros/1.0.3/LEEME.md): **no muertos**, **bestias**, o **Escudero y arma viviente**. Marcan los niveles de esbirros, las bases de los únicos de la build y las runas que usa. Cada guía enlaza el suyo.
 2. Cópialo en `Documentos/My Games/Path of Exile 2/`.
 3. En el juego, abre **Opciones → Juego → Filtro de objetos**, elígelo y pulsa la flecha de recarga.
 
@@ -96,7 +96,7 @@ Con Node.js 22.16 o superior, desde la raíz del repositorio:
 
 ```sh
 git config core.hooksPath .githooks    # una vez por copia: activa el control de subidas
-npm test                               # pruebas de las herramientas, las guías y PathFinder
+npm test                               # pruebas de las herramientas, las guías, el portal y PathFinder
 npm run revisar                        # busca credenciales, rutas y datos personales
 npm run web                            # monta la web en _web/
 ```

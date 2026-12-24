@@ -12,14 +12,12 @@
 
 ## Desplegar la web
 
-Al llegar a `main` un cambio del portal, las guías o la demo, el flujo **GitHub Pages** monta `_web/`, la revisa y la publica. Después se compara con lo que sirve GitHub:
+Al llegar a `main` un cambio del portal, las guías, los filtros de invocador o la demo, el flujo **GitHub Pages** monta `_web/`, la revisa y la publica. Después se compara con lo que sirve GitHub:
 
 ```sh
 node herramientas/componer-web.mjs
 node herramientas/comprobar-web.mjs https://ghenwy.github.io/aeon-poe2-atlas/
 ```
-
-El portal sustituye a la portada provisional al añadir `--con-portal` en `.github/workflows/pages.yml` y en el primer comando. Antes tiene que cumplir la [lista previa a publicar](../portal/LEEME.md#antes-de-publicar).
 
 ## Versiones
 
@@ -27,9 +25,9 @@ Cada pieza lleva la suya. La tabla del [README](../README.md#qué-hay-y-en-qué-
 
 | Pieza | Cómo se numera | Etiqueta en Git |
 |---|---|---|
-| PathFinder | SemVer. Sigue en `0.1.0-alpha.N` hasta que se acepte el primer hito de su [hoja de ruta](../pathfinder/docs/ROADMAP.md). Los ensayos de la brújula (v1 a v6.5) son un contador interno | `pathfinder-v0.1.0-alpha.4` |
+| PathFinder | SemVer. Sigue en `0.1.0-alpha.N` hasta que se acepte el primer hito de su [hoja de ruta](../pathfinder/docs/ROADMAP.md). Los ensayos de la brújula (v1 a v6.5) son un contador interno | `pathfinder-v0.1.0-alpha.5` |
 | Guías | Fecha de revisión y parche del juego | No lleva |
 | Filtros | La versión de NeverSink de la que parten, que da nombre a la carpeta | No lleva |
-| Portal | `0.1.0` al publicarse por primera vez | `portal-v0.1.0` |
+| Portal | SemVer. La `0.1.0` es la primera publicada | `portal-v0.1.0` |
 
 La versión de PathFinder aparece en `package.json`, `desktop/Cargo.toml`, `index.html`, `lab.html`, sus dos README y el del proyecto. Cámbiala en todos a la vez.

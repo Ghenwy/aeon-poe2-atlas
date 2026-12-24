@@ -45,9 +45,10 @@ python -B "$d/vista.py" "$env:TALLER/out/s" "$env:TALLER/vista.jpg" escarcha0
 
 **6. Conéctala a la escena.**
 
-- Añade la ficha a `js/coleccion.js` con su nombre, descripción alternativa, uso, luz y poses. Reutiliza la clave de la tropa en las guías siempre que exista. Enlázala con `guia-visual.html?ficha=escarcha#coleccion`, cambiando la clave.
-- Para una tropa, registra `MODELOS`, `PUESTOS`, `TALLA` y `FAMILIA` en `js/legion.js`. Las familias de cada escena se eligen al montarla. Inclúyela también en `FAMILIAS` de `js/guia.js` para comparar siluetas.
-- El mando y los costes de una build se conectan por separado, con datos de las guías. El bestiario no cambia la reserva de Espíritu.
+- Añade la ficha a `js/coleccion.js` con su nombre, descripción alternativa, uso, luz y poses. Reutiliza la clave de la tropa en las guías siempre que exista. Enlázala con `bestiario.html?ficha=escarcha#coleccion`, cambiando la clave.
+- Para una tropa, registra `MODELOS` en `js/legion.js` y, si los necesita, `PUESTOS`, `TALLA` y `FAMILIA`. Inclúyela también en `FAMILIAS` de `js/guia.js` para comparar siluetas.
+- En `js/ejercito.js`, ponle `lamina: true` y, si su clave en la escena es otra, `escena`. Desde ese momento sale con su figura y su retrato en vez de la llama verde.
+- Los costes y las unidades no se tocan aquí. Vienen de las guías.
 
 ## Magos de hielo y otras luces
 
@@ -55,16 +56,18 @@ La toma `_h` admite cualquier color. El mago de escarcha usa azul `#71baff`. Des
 
 ## Una clase nueva
 
-1. Copia `bruja.html` y `js/clase.js`. Cambia los textos, `ASC` (ascendencias) y `BUILDS`.
-2. Los sellos no hay que dibujarlos: `Arbol.sello` los saca del árbol y ya están las 26 ascendencias.
-3. La figura central es siempre la Bruja, porque `js/legion.js` pide el modelo `bruja` por su nombre. Para otra clase hay que convertirlo en una opción de `Legion.montar` y modelar su personaje.
-4. Cada clase tiene el color de lo que invoca. El color luminoso no decora.
+La página de la clase la escribe el [generador de guías](../guias/LEEME.md#cambiar-algo). En la portada, el selector, la tabla «¿Quién pega más?» y la lista de clases se rellenan solos con los ejércitos que traigan las tres medidas. Queda a mano:
+
+1. Dar nombre y luz a sus tropas en `TROPAS`, de `js/ejercito.js`. Cada familia lleva el color de lo que invoca. El color luminoso no decora.
+2. Cambiar las cuentas escritas en `index.html`. `npm test` falla y dice cuáles.
+3. Modelar su personaje. La figura central es siempre la Bruja, porque `js/legion.js` pide el modelo `bruja` por su nombre. Hasta entonces, la escena no representa a la clase nueva.
+
+Los sellos no hay que dibujarlos: `Arbol.sello` los saca del árbol y ya están las 26 ascendencias.
 
 ## Cuándo está terminada
 
 - Al lado de la referencia, un jugador la reconoce sin leer el nombre.
 - A tamaño de escena, unos 200 px, la silueta se distingue de las demás.
 - Se ven volumen, material y luz. Nada plano ni contornos de dibujo.
-- Las cuatro páginas abren sin errores a 360, 820 y 1440 px, y con el movimiento reducido.
-- `python -B portal/herramientas/comprobar-coleccion.py` recorre las fichas y las poses en Chromium. Añade las variantes nuevas a esa prueba. Revisa también la silueta a mano.
+- `python -B portal/herramientas/comprobar-coleccion.py` recorre las páginas, los ejércitos, las fichas y las poses en Chromium, a tres anchos y con el movimiento reducido. Añade las variantes nuevas a esa prueba. Revisa también la silueta a mano.
 - `node herramientas/revisar.mjs`, desde la raíz del repositorio, no encuentra nada.

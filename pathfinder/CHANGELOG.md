@@ -1,6 +1,10 @@
 # CHANGELOG · AEON POE2 PathFinder
 
-## 0.1.0-alpha.5 · EN DESARROLLO
+## 0.1.0-alpha.5 · 24-12-2026
+
+### 24-12-2026 · Enlaces a la web
+
+- La cabecera de la demo web lleva al portal y a las guías. En la aplicación de Windows no aparecen.
 
 ### 24-12-2026 · F9 lee también tus misiones · ensayo local
 
