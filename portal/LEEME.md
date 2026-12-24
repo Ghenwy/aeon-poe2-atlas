@@ -36,6 +36,5 @@ HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Sirve 
 
 1. Sustituir `js/datos-legion.js` por los datos corregidos y quitar los avisos de mockup.
 2. Regenerar el árbol con la versión del parche vigente y volver a contar.
-3. Mover la demo de PathFinder, que hoy ocupa la raíz de la web, y actualizar los enlaces.
-4. Mantener el aviso de no afiliación en todas las páginas. Sin arte de GGG, anuncios ni zonas de pago.
-5. Mantener el crédito de BodyParts3D en el pie: los huesos de los renders salen de ahí y su licencia lo exige.
+3. Mantener el aviso de no afiliación en todas las páginas. Sin arte de GGG, anuncios ni zonas de pago.
+4. Mantener el crédito de BodyParts3D en el pie: los huesos de los renders salen de ahí y su licencia lo exige.

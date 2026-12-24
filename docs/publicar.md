@@ -12,14 +12,14 @@
 
 ## Desplegar la web
 
-Al llegar a `main` un cambio del portal, las guías o la demo, el flujo **Web** monta `_web/`, la revisa y la publica. Después se compara con lo que sirve GitHub:
+Al llegar a `main` un cambio del portal, las guías o la demo, el flujo **GitHub Pages** monta `_web/`, la revisa y la publica. Después se compara con lo que sirve GitHub:
 
 ```sh
 node herramientas/componer-web.mjs
 node herramientas/comprobar-web.mjs https://ghenwy.github.io/aeon-poe2-atlas/
 ```
 
-El portal sustituye a la portada provisional al añadir `--con-portal` en `.github/workflows/web.yml` y en el primer comando. Antes tiene que cumplir la [lista previa a publicar](../portal/LEEME.md#antes-de-publicar).
+El portal sustituye a la portada provisional al añadir `--con-portal` en `.github/workflows/pages.yml` y en el primer comando. Antes tiene que cumplir la [lista previa a publicar](../portal/LEEME.md#antes-de-publicar).
 
 ## Versiones
 
