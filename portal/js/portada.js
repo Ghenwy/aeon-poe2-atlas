@@ -14,7 +14,7 @@
 
   /* Todos en cada medida, ordenados. El que señalas se enciende en las tres columnas. */
   const QUE = { campana: "Lo que mata andando hacia el nivel 45.", andando: "Con el ejército terminado. Tú solo caminas.", jefe: "Con ofrenda, órdenes y todo lo que lanzas." };
-  $("tablas").innerHTML = Ejercito.MEDIDAS.map(([k, n]) => `<div class="${k}"><h3>${n}</h3><p>${QUE[k]}</p><ol>${[...ids].sort((a, b) => ATLAS.builds[b][k] - ATLAS.builds[a][k]).map((id) => `<li><a href="${guia(id)}" data-id="${id}" style="--v:${ATLAS.builds[id][k]}%"><span>${ATLAS.builds[id].n}</span><b>${ATLAS.builds[id][k]}</b></a></li>`).join("")}</ol></div>`).join("");
+  $("tablas").innerHTML = Ejercito.MEDIDAS.map(([k, n]) => `<div class="${k}"><h3>${n}</h3><p>${QUE[k]}</p><ol>${[...ids].sort((a, b) => ATLAS.builds[b][k] - ATLAS.builds[a][k]).map((id) => `<li><a href="${guia(id)}" data-id="${id}" style="--v:${ATLAS.builds[id][k]}%"><span>${ATLAS.builds[id].n} <small>${Ejercito.clase(ATLAS.builds[id])}</small></span><b>${ATLAS.builds[id][k]}</b></a></li>`).join("")}</ol></div>`).join("");
   const filas = [...$("tablas").querySelectorAll("a")], señalar = (id) => filas.forEach((a) => a.classList.toggle("vista", a.dataset.id === id));
   for (const a of filas) for (const suceso of ["pointerenter", "focus"]) a.addEventListener(suceso, () => señalar(a.dataset.id));
   $("tablas").addEventListener("pointerleave", () => señalar(null));

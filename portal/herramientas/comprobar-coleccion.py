@@ -75,7 +75,7 @@ def comprobar_portada(t, reducido):
     t.wait_for_function("document.querySelector('#espiritu').value !== '0'")
     vistos = {}
     for _ in ejercitos:
-        vistos[t.locator('#ejercito').inner_text()] = int(t.locator('#total').inner_text().split()[0])
+        vistos[t.locator('#ejercito').inner_text()] = int(t.locator('#total').inner_text().split()[1])
         t.locator('[data-paso="1"]').click()
     assert vistos == dict(ejercitos), vistos
     assert t.locator('#ejercito').inner_text() == next(iter(vistos))

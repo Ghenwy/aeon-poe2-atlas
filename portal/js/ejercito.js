@@ -29,6 +29,7 @@
   const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
   const enEscena = (t) => TROPAS[t].escena ?? t;
   const nombre = (t, n) => TROPAS[t][n === 1 ? "uno" : "varios"];
+  const clase = (ej) => ATLAS.clases.find((c) => c.id === ej.clase).n;
   const lista = (l) => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
 
   /* Reparte el Espíritu en el orden de la guía, igual que guias/herramientas/ejercito.cjs. fuera: tropas que el jugador ha apagado. */
@@ -66,5 +67,5 @@
   const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["jefe", "Contra jefes"]];
   const medidas = (ej) => `<dl class="medidas">${MEDIDAS.filter(([k]) => ej[k] !== null).map(([k, n]) => `<div class="${k}" style="--v:${ej[k]}%"><dt>${n}</dt><dd>${ej[k]}</dd></div>`).join("")}</dl>`;
 
-  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, lista, repartir, filasDe, orden, plan, medidas };
+  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, medidas };
 })();
