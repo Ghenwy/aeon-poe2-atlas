@@ -1,245 +1,55 @@
-# Bitácora · AEON POE2 PathFinder
+# Bitácora de AEON PoE2 · Atlas
 
-Entradas cronológicas. Conservar los bloqueos y añadir su resolución en una entrada posterior. Para cada sesión anotar fecha, versión o revisión, objetivo, avances, comprobaciones, decisiones, bloqueos y próximo paso.
+Decisiones y sesiones del proyecto completo, en orden cronológico. Los bloqueos se conservan y su solución se anota en una entrada posterior. El detalle técnico de la aplicación está en la [bitácora de PathFinder](pathfinder/bitacora.md).
 
-## 2026-12-15 · 0.1.0-alpha.1 · Inicio
+## 24-12-2026 · Una sola carpeta
 
-**Objetivo.** Preparar el repositorio, conservar la definición del producto y demostrar rutas y orientación sin juego.
+**Decisión.** Reunir en una carpeta la aplicación, las guías y los filtros, que estaban repartidos. Una carpeta por pieza y las copias antiguas aparte.
 
-**Avances.** Inicializado Git en main. Revisados los módulos enlazados en docs/investigacion.md. Creado el demostrador del Valle del eco con progreso manual y un ensayo independiente de geometría. Registrados los veinte requisitos, prioridades y criterios de aceptación.
+**Comprobado.** 114 pruebas del motor de PathFinder y 827 casos del filtro de Bruja, sin fallos tras el traslado.
 
-**Decisiones.** Windows primero. Preservar macOS mediante adaptadores y pruebas de núcleo. Usar un demostrador web local antes de elegir la interfaz nativa. Priorizar espíritu en la ruta predeterminada. Abstenerse ante posiciones desconocidas y rumbos contradictorios.
+## 24-12-2026 · Guías y portal
 
-**Evidencia.** Node 24 en Linux, 14 pruebas superadas con node --test. Se ha validado la lógica sintética y la sintaxis de los scripts. No se ha medido rendimiento ni precisión en el juego.
+**Decisión.** El proyecto se especializa en builds de invocaciones, de cualquier clase. El portal será la entrada a las guías y a PathFinder.
 
-**Bloqueos abiertos.** El ejecutable local de Chromium está ausente y el navegador remoto no accedió al servidor de prueba. Prueba visual pendiente. Sin Windows, macOS, cliente, registros reales, Rust ni roles New Wave nativos en este entorno. Pendientes revisión de derechos cartográficos y confirmación de funciones visuales.
+**Avances.** Las rutas de Bruja pasaban por pasivas exclusivas del Oráculo. Se recalculan desde el punto 44 con el árbol 1.0.1. Primer mockup del portal, con renders propios.
 
-**Próximo paso.** Verificar la publicación, lanzar la matriz de CI, ejecutar la prueba de F8 y recopilar marcadores de escena anonimizados en Windows. Mantener RF-001 abierto hasta validar portales y retornos. Mantener el modo sin captura.
+**Pendiente.** Recorrer las rutas en partida y sustituir los datos de ejemplo del portal.
 
-## 2026-12-15 · Preparación de la primera publicación pública
+## 24-12-2026 · Preparar el repositorio central
 
-**Decisiones.** Integrar la alfa sobre el commit inicial del mantenedor y conservar su licencia MIT. El historial preliminar, las notas internas y la utilidad de creación de repositorios privados se mantienen fuera del árbol público.
+**Objetivo.** Que el repositorio público, que solo contenía PathFinder, pase a ser el centro del proyecto sin publicar nada privado.
 
-**Validación.** Repetir la batería del núcleo sobre el árbol público y comprobar el estado de GitHub Actions tras publicar. La validación nativa requiere pruebas independientes.
+**Punto de partida.** GitHub se quedó en la alpha.3 del 16-12-2026. La demo ocupa la raíz de la web. No hay etiquetas, versiones publicadas ni protección en `main`. El trabajo de la v6 a la v6.5, las guías, los filtros y el portal solo existían en local.
 
-## 2026-12-15 · Primera ejecución de CI
+**Decisiones.**
 
-Verificados los 18 archivos publicados en main, revisión 729f937. Windows y Ubuntu superaron la batería del núcleo. La [prueba de interfaz](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49562599849) falló antes de abrir el navegador. Playwright 1.55 no admite Ubuntu 26.04. Se fija Ubuntu 24.04 solo para el trabajo de interfaz, se actualizan las acciones a v6 y se conserva la matriz del núcleo. Verificar los cuatro trabajos tras el cambio.
+- El proyecto se llama **AEON PoE2 · Atlas** y el repositorio, `aeon-poe2-atlas`. PathFinder queda dentro como una de sus piezas.
+- El historial de PathFinder se conserva y la aplicación pasa a `pathfinder/`. Las guías, los filtros y el portal entran con sus propios commits.
+- Cada pieza lleva su versión. La siguiente de PathFinder es la 0.1.0-alpha.4, porque su hoja de ruta reserva el 0.2 para cuando se acepte el primer hito. Los números v1 a v6.5 son ensayos internos de la brújula.
+- La web se monta con un script y se publica con GitHub Actions. Hasta que el portal esté listo, la raíz es una portada sencilla con dos entradas, Guías y PathFinder.
+- Control de privacidad antes de cada subida. Lee los commits enteros, porque borrar un dato en otro commit no lo saca del historial.
 
-## 2026-12-15 · Ensayo de escritorio
+**Comprobado.**
 
-**Objetivo.** Desacoplar el lector del registro del juego y compilar el contenedor Tauri en CI. El lector solo empieza tras seleccionar Client.txt y omite la sesión previa. Se ensayan UTF-8 dividido, rotación, truncado y rechazo de chat. El acceso a la ventana y el atajo F8 se activan a petición. Falta conectarlos a la vista de campaña y comprobarlos en el juego.
+- Los 44 commits públicos no contienen credenciales, rutas ni correos. Dos documentos de PathFinder citan el modelo del equipo de pruebas y se corrigen en la próxima versión.
+- Ensayo de la unión en una copia aparte. Las carpetas quedan idénticas a las originales y pasan las 114 pruebas del motor y los 827 casos del filtro. La web montada, incluido el sitio de guías por clases que aún se está escribiendo, abre sus 23 páginas sin errores, enlaces rotos ni peticiones externas.
+- Sin `.gitattributes`, un clon en Windows cambiaba los filtros y su huella SHA-256 dejaba de coincidir. Corregido y repetido.
 
-## 2026-12-15 · Guía del acto I
+**Sin comprobar.** Los flujos de GitHub Actions con la nueva estructura. Se verán en la propuesta de cambios.
 
-En c42563e se compilaron ambos ejecutables de desarrollo y pasaron los ensayos del lector sintético. El nuevo panel conecta la guía a las funciones nativas. Se mantienen separados el laboratorio geométrico y el recorrido documentado. La batería local de 20 pruebas detectó que se elegía una tumba como salida después de abrir la puerta del cementerio. Corregida la conexión y repetida la batería sin fallos. Pendiente la prueba de navegador de la guía y la verificación en partida.
+## 24-12-2026 · El proyecto se publica
 
-## 2026-12-15 · Orientación manual
+**Decisión.** Ghenwy aprueba el nombre y la publicación, con la condición de que no salga nada privado. El repositorio `aeon-poe2-pathfinder` pasa a ser `aeon-poe2-atlas`. La dirección antigua del repositorio redirige. La de la web deja de abrir.
 
-El recorrido tras Villafrey vuelve a Terrenos de caza y continúa hacia las granjas. Añadidas 12 opciones de pista en cinco zonas, con rumbo aproximado solo en tres de ellas. Se descartan las pistas al cambiar de visita. 22 pruebas del núcleo en local. La guía ya se ha probado en Chromium sobre un registro ficticio. Se añade un ensayo del arranque de WebView2 que necesita que la interfaz responda al proceso nativo.
+**Comprobado antes de subir.**
 
-## 2026-12-15 · 0.1.0-alpha.2 · Web y escritorio
+- Cero hallazgos del control en todos los archivos y en cada commit. Segunda búsqueda con otras reglas y lectura a ojo de la lista completa y de los textos nuevos.
+- El control aprende a reconocer la cookie de sesión del juego.
+- 195 pruebas de Node, 827 casos del filtro, seis recorridos de navegador de PathFinder, 426 enlaces de la documentación y todas las páginas de la web.
 
-**Web.** La primera consulta de Pages devolvió 404. Se publicó un árbol estático dedicado en gh-pages. [Despliegue correcto](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49566559860) y [11 archivos idénticos al paquete](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49566746364). En [Chromium](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49566432897) se probaron F8, permanentes, perfiles, consulta de escenas EN/ES, ausencia de datos, cambio de pista y anchura móvil. El README usa capturas de esa ejecución.
+**Se queda fuera.** Las láminas de Exile-UI, las capturas, los ejecutables y los datos descargados. La guía del Duelista de sangrado está en el repositorio, pero no en la web.
 
-**Nativo.** En [190a81b](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49566432822) Windows x64 compiló con Cargo.lock, superó las pruebas de registro y arrancó el ejecutable hasta recibir confirmación de la vista de campaña por IPC en WebView2. macOS ARM64 compiló en [727f218](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49565881613). Validar cada revisión por separado. El núcleo pasó 22 pruebas en Windows y Linux. La versión del juego no se ejecutó en CI.
+**Lo que ya era público.** Dos documentos citaban el modelo del equipo de pruebas. Se han corregido, aunque siguen en el historial desde el 16-12-2026. No permite identificar a nadie y no compensa rehacer el historial.
 
-**Próxima sesión.** Empezar con tools/replay.mjs y el [protocolo de escritorio](docs/escritorio.md). Quedan pendientes las instancias reales, formato del registro español, atajo y foco durante juego, mediciones y revisión normativa antes de avanzar hacia visión. La guía no asigna coordenadas a los patrones reales.
-
-## 2026-12-15 · Conservar el destino
-
-Corregido el cambio de modo al seguir enlaces de una ruta de varias zonas. El botón de avanzar por la ruta conserva el objetivo y el encabezado lo identifica. Al confirmar la recompensa se recupera la exploración. El selector de zona sigue permitiendo abandonar la ruta. Caso de regresión en Chromium desde La orilla del río hasta el desvío por El valle rojo con el rey de las nieblas como destino.
-
-## 2026-12-15 · Estado público de la alfa
-
-El aviso de desarrollo encabeza las dos presentaciones del proyecto, antes del enlace a la demo. Verificados el enlace público, el README y las 22 pruebas del núcleo. Los ensayos sin cliente acreditan el comportamiento del prototipo en condiciones controladas. Siguen pendientes la partida real, la precisión por instancia y el instalador.
-
-## 2026-12-15 · 0.1.0-alpha.3 · Brújula, visitas y cierre antes del PC
-
-**Objetivo.** Comunicar el estado de desarrollo, probar la orientación y dejar preparada la primera sesión en Windows sin depender de una compilación local.
-
-**Avances.** Aviso publicado en [1786ff0](https://github.com/Ghenwy/aeon-poe2-pathfinder/commit/1786ff01d81dc9ab3cba340754215f7d292fa7ae). Se añadió tamaño compacto reversible, F8 con alcance y orden, descarte de pistas por visita, cuaderno de campo local y ocho orientaciones del vado. El [estado](docs/estado.md) relaciona las pruebas y los pendientes con los veinte requisitos. El PRD conserva los criterios originales y aclara el límite de la web móvil.
-
-**Decisiones.** Contar cambios de zona hasta el primer paso y mantener espíritu como prioridad inicial. Reservar el consenso geométrico para el laboratorio. El cuaderno distingue acierto direccional, utilidad de una referencia y falta de pista. Las anotaciones no modifican el catálogo. Limitar esta entrega a preparación y verificación sin cliente.
-
-**Problemas encontrados.** La [primera comprobación del aviso](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49570544569) falló por las mayúsculas del tema. Se corrigió para comprobar visibilidad y texto sin depender del estilo. Al revisar las capturas se detectó el nombre de una consulta anterior tras cambiar manualmente de zona. Se limpia el estado y se ignoran las consultas tardías. Se añadió una regresión para una muestra que empezaba en medio de un mensaje simulado.
-
-**Evidencia.** En [57aa3c4](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49571818201), 32 pruebas del núcleo en Linux y Windows, incluidas 368 rutas simuladas. Chromium superó los dos recorridos, la vista compacta y el cuaderno. Se revisaron las capturas de la interfaz con perfiles ficticios. El [trabajo de Windows](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49571818249/job/152639108120) compiló, probó el lector y verificó el ciclo de tamaño en WebView2. La [revisión inicial del compacto](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49569801982) compiló en macOS. La compilación de la revisión del paquete en macOS seguía en cola al preparar esta entrada.
-
-**Paquete.** [Windows x64 de 09fdf1f](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606/artifacts/16893614608). ZIP de seis archivos comprobado tras descargarlo de Actions. SHA-256 del ejecutable `169C3C89BAB4C3DF983B316D59E93E588D37B9E8AC18DD39F32AFDFCD860C6DA`. El simulador produjo los cinco pasos y eliminó el archivo y el directorio temporales al finalizar. La prueba conjunta con el selector del escritorio queda pendiente. [Pages](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572319546) desplegó el árbol estático 9f1293d.
-
-**Bloqueos y próxima sesión.** Sin datos de instancias reales, calibración, foco en juego ni mediciones de FPS. Seguir [prueba-windows.md](docs/prueba-windows.md) en orden. Empezar con el simulador, después probar manual, registro, F8 y portal. Corregir incidencias antes de ampliar mapas. Sin captura ni automatización.
-
-## 2026-12-15 · Verificación final y pausa
-
-Resuelta la cola de macOS para el paquete de ensayo. En la revisión 09fdf1f, [32 pruebas por plataforma y los dos recorridos de Chromium](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247652) superados. En [escritorio](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606) se completaron las pruebas del lector en Linux, Windows y macOS y las compilaciones de Windows x64 y macOS ARM64. El ensayo de interfaz nativa se ejecutó solo en Windows. Los cambios posteriores al paquete son de documentación y capturas. En f8660ad la [comprobación de Pages](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49573117173/job/152643740975) comparó los 15 recursos públicos sin diferencias. Se pausa el desarrollo hasta la sesión de Windows. No hay resultados de partida.
-
-## 2026-12-15 · Windows 11 local · 0.1.0-alpha.3 sin publicar
-
-**Objetivo y procedencia.** Recuperar el proyecto, establecer la base y comprobar la aplicación de escritorio en el equipo objetivo. Las 60 huellas del relevo coinciden. Tras resolver el bloqueo DNS del entorno aislado se clonó main y se actualizó la referencia remota. HEAD y origen e856305040706e8ea6a98e26ee260b0a0fd213e1, árbol 42971b0bd788b92730948d4af278446ebf351aa0. Comparación de los 56 objetos con la referencia sin diferencias. Lectura de los cuatro anexos, contrato y documentación. Del chat compartido solo se acreditan inicio, índice y tramo final. Se recoge su propuesta de [relevo](HANDOFF.md). New Wave 2.1.0 no localizado en comandos, instalaciones y ubicaciones habituales. Trabajo individual con el método local.
-
-**Base.** Windows 11 Home x64, Ryzen 7 5800X, 32 GB, RTX 5070. Node 24.15, Python 3.13.13, Playwright 1.55.0, Chromium 140, Rust estable 1.100.1 MSVC x64, Build Tools 2022, SDK 10.0.26100.0 y WebView2 159.0.4402.55. Herramientas ausentes preparadas localmente sin cambiar PATH global. PASA Node 32/32, preparación web y nativa, dos recorridos Chromium, Rust 2/2, compilación bloqueada por Cargo.lock en modo offline y smoke del EXE debug con reducción a 400 × 580 y restauración. Sin medición de latencias.
-
-**Fallos reproducidos en e856305 y cambios en guide.js.** Misma batería de ocho casos en copia de referencia y candidato, cuatro fallos frente a cero. El primer intento del test de dos ventanas necesitó un contexto compartido explícito en Playwright. Ese error de preparación no se contó como defecto.
-
-| Impacto y reproducción | Antes | Candidato |
-|---|---|---|
-| Alto. Abrir dos pestañas, confirmar espíritu en la primera, cambiar perfil en la antigua y recargar | Bruja regresaba de 1/5 a 0/5 | Se compara la copia leída antes de escribir, se avisa y conserva 1/5. Sin garantía de escritura atómica simultánea |
-| Alto. Cargar una copia incompatible y cambiar de zona | La primera escritura sustituía la copia | Bloquea guardado y conserva bytes. No repara el dato incompatible |
-| Alto potencial. Resolver la selección después de cambiar perfil | La interfaz iniciaba poll_log con otro perfil | Descarta respuesta y libera lector. Orden forzado con IPC simulado, pendiente reproducibilidad humana |
-| Medio. Desmarcar todo, elegir un destino temporal en F8, confirmar y recargar | Explorador perdía sus filtros y quedaba vacío | Conserva preferencias desactivadas y recupera sugerencias |
-
-**Repetición.** PASA la base en el candidato y las ocho pruebas de regresión. [Integración](tests/integration/replay.py) con replay.mjs, fichero temporal, lector Rust real y transporte sustituido. El ensayo interactivo manual avanzó antes de conectar, sin resultado válido. [Selector nativo](tests/e2e/selector.py) con EXE, IPC real y otro fichero sintético. Primera automatización no habilitó Desconectar. Al verificar el nombre directamente en el control del diálogo antes de aceptar, pasó. Orilla inicial, Terrenos de caza, misma zona tras chat, Villafrey, desconocida sin rutas y El enredo sombrío, siempre 0/5. Desconexión, norte, descarte y nueva instancia sin premio. Temporales retirados.
-
-**Experiencia.** [E2E Windows](tests/e2e/windows.py) automatizado sobre ejecutable local. El primer F8 sin asegurar foco no abrió el panel. El cierre y la limpieza requirieron desconectar Playwright y esperar el desbloqueo del perfil. Con foco comprobado pasaron F8 local, cancelación, orden, restablecer, recorrido del README, 0/5 tras altares, 1/5 tras confirmación, reinicio y Duelista independiente. Falta prueba manual de esa ruta. Sin veredicto Last User. No se validaron F8 global, rendimiento, cliente, cartografía o Mac.
-
-**Continuidad.** [Matriz](tests/MATRIZ.md) y [hoja de ruta](docs/ROADMAP.md) hasta 1.0 para todos los actos. Siguiente paso, guía manual en Steam, foco y legibilidad antes de activar opciones. Sin incremento de versión, push, Actions ni publicación. Para volver a comparar, usar copia limpia de e856305 y el [protocolo](tests/README.md), sin borrar perfiles.
-
-## 2026-12-15 · Primer contraste de campaña en español · d7fb41d
-
-Fuente visual aportada por el jugador, sin conservar imagen ni chat. El cliente muestra Cementerio de los eternos, el enlace a El enredo sombrío y la misión Lamentos entre lápidas, que pide buscar la Tumba de la consorte y el Mausoleo. Steam figuraba en inglés en el manifiesto, pero la interfaz observada está en español. Modo de pantalla y parche sin confirmar.
-
-Contraste independiente en Node con Campaign.resolve, defaults y suggest, sin historial. El nombre resuelve a cemetery y se ofrecen Asinia por tomb y Draven por mausoleum, sin rumbo cardinal ni cambios de progreso. Coinciden los dos destinos con el texto de misión. El orden, la ubicación de cada acceso y el estado del personaje no se deducen de la imagen. No acredita lectura automática ni superposición. Siguiente paso, comparar el panel manual en el EXE con el cliente y comprobar retorno del foco.
-
-## 2026-12-16 · Fijación en Windows · d7fb41d
-
-El jugador necesitó indicaciones para localizar Siempre visible dentro del desplegable del registro. La captura aportada muestra fijación marcada, F8 global apagado y lector desconectado. Consulta de solo lectura al sistema sobre AEON, WS_EX_TOPMOST activo, ventana sin minimizar y DPI 96. Falta observar visibilidad, obstrucción y foco al volver al cliente. Mejora propuesta para RF-005, mostrar un control de fijación con estado reconocible en la cabecera normal y compacta, independiente del registro. Verificar que se encuentra sin ayuda y que se puede desactivar.
-
-## 2026-12-16 · Compacto sobre PoE 2 · d7fb41d
-
-Observación del jugador mediante captura, sin archivar imagen ni chat. AEON visible a la izquierda en selección manual del Cementerio de los eternos. En esta escena deja libres personaje, minimapa, misiones y barras, pero oculta parte del terreno y el contenido inferior exige desplazamiento. Asinia y Draven concuerdan con los dos destinos de la misión. El contador 0/1 solo mide la tarea local de la puerta, mientras las filas muestran requisitos de otras zonas. El texto «Para obtener La puerta y Lachlann» confunde requisito y recompensa. Propuesta de aceptación del compacto, distinguir la puerta y sus dos requisitos de un vistazo, sin inferir su estado ni mostrar un rumbo inventado. Pendiente comprobar retorno de foco por observación del jugador antes de probar F8 global.
-
-## 2026-12-16 · Foco en partida y límite de orientación · d7fb41d
-
-RF-005 parcial. El jugador confirma que puede jugar con la guía fijada. Al pulsar AEON pierde el foco de PoE 2 y necesita otro clic en el cliente para recuperarlo. FALLA el criterio de uso pasivo. No equivale a una medición de FPS. El host solo fija la ventana y solicita foco al procesar F8 global. El cierre del diálogo no lo devuelve. F8 global todavía sin ensayo en partida.
-
-RF-008 abierto. El jugador observa ausencia de flechas. Landmarks.guidance para cemetery devuelve null. No hay observaciones direccionales para las tumbas ni seguimiento de posición. Mantener la abstención y explicar que se conoce el destino pero falta el rumbo. Próximo control, modo pasivo reversible con paso de clics y vía segura de recuperación antes de probarlo con el juego. Separar el ensayo del foco de la investigación de referencias.
-
-## 2026-12-16 · Cementerio con exploración parcial · RF-008/009/011–014/018
-
-Dos vistas TAB facilitadas por el jugador, sin guardar imágenes ni chat. Al inicio se distinguen transportador, Lachlann, punto de control y conexión con El enredo sombrío. Tras explorar, esas referencias aparecen desplazadas juntas hacia abajo a la izquierda y se ve más trazado. Son dos momentos del recorrido, no dos muestras independientes. Comparar posiciones relativas al transportador y conexiones transitables. No interpretar el borde de exploración como pared ni una tumba aún invisible como ausente. Falta comprobar qué relaciones se mantienen o distinguen variantes entre instancias. No hay rumbo demostrado a ninguna tumba.
-
-Criterio para el piloto manual, aceptar observaciones parciales, conservar alternativas y mostrar un primer tramo solo por acuerdo de candidatos respaldados. Si falta evidencia, pedir la siguiente referencia discriminante. Validar después con la primera entrada identificada y su cruce previo sin exigir mapa completo. La comparación automática de imágenes sigue aplazada.
-
-## 2026-12-16 · Recuperación de patrones y fuentes
-
-Corregido el orden del trabajo. Investigar y contrastar antes de solicitar ejemplos de campo. [Inventario](docs/fuentes-cartografia.md) de Act Decoder, manual, rama de actualización y proyectos relacionados. Las tres láminas exteriores del cementerio son ejemplos no concluyentes. Se contrastaron Mobalytics, Definitiv Guide, PoE2DB, guías y repositorios derivados. La nueva vista del jugador acredita la entrada a la Tumba de la consorte cerca de un punto de control y la Proclamación de Asinia. Misma visita de diseño, sin guardar captura ni chat. No demuestra el rumbo a Draven. Próximo paso cartográfico, contrastar las familias de la Tumba y la rueda del Mausoleo con datos de versión y criterios de descarte, sin importar material ajeno. Sigue pendiente el ensayo de foco. Sin cambios de aplicación.
-
-## 2026-12-16 · Atlas manual I–VI · revisión 1
-
-Base local 05a5032. Auditoría 43e63d3. Método del equipo, ruta FUNCIÓN. New Wave 2.1.0 no localizado. Hipótesis inicial, poder tomar una decisión útil con una fracción del mapa sin modificar recompensas. Antes había 32 pruebas de Node, ninguna ficha del Atlas ni consulta equivalente para el Cementerio en el panel compacto. Se mantiene la guía de progreso del acto I.
-
-- [Auditoría](docs/patrones.md) de 331 JPEG, 330 contenidos, 80 grupos, incluidos 19 de las series p. Revisión por miniaturas y detalle focal. En V y VI se consultaron conexiones y guías de recorrido. El inventario no mide aciertos. La lectura de repositorios derivados sigue siendo focal.
-- Dos mapas de diseño observados en la partida. El Cementerio tiene varios controles alejados de los accesos. En la Tumba se repite el nombre del Cementerio con dos símbolos diferentes. Referencia de entrada junto al transportador. Sin imágenes, identificadores ni registros del jugador en Git. La guía manual seguía proponiendo los dos interiores con lector apagado. El jugador confirma juego normal con la ventana fijada y pérdida de foco al interactuar. Queda abierta la fricción de uso.
-- [Consulta](src/catalog.js) de 14 fichas, 5 con primer tramo tentativo. Se borra al salir, cambiar de ficha o recibir escena. V y VI sin flechas. La función se puede retirar por ficha con disabled y recompilación, o revirtiendo localmente el commit de aplicación y regenerando los paquetes. No requiere migrar perfiles.
-- Windows rechazó sobrescribir el EXE abierto. Se compiló con Cargo offline y bloqueo de dependencias en local/atlas/debug/aeon-pathfinder.exe. SHA256 9A303D3D05CFCDA7FD56C50382AC30856B182489380F79E22889CBE2F1239083. Se dejó la instancia anterior intacta. El primer control de ventanas era demasiado amplio y hubo un cierre tardío de WebView2 (145). Se verifica la ventana de AEON por PID y título antes y después y se reintenta la limpieza temporal. Se comprobó que la carpeta temporal del fallo ya no existe.
-- [Pruebas reproducibles](tests/README.md). PASA 39 Node, 2 Rust, 8 regresiones, integración sintética de cinco lecturas, guía y laboratorio Chromium. PASA Atlas Chromium a 320, 400 y 1280 px y WebView2 debug oculto, incluidos cambio de perfil, recarga, F8 local, contradicción y estado intacto. Archivos de aplicación cotejados con site y dist. Se añade la prueba estática al flujo existente para futura revisión. Sin disparar Actions.
-- LISTO_PARA_REVISION para la consulta local. INCONCLUSO para orientación, rendimiento, foco del candidato y utilidad en juego. El recorrido del README se cubrió de forma automatizada, falta repetirlo manualmente en esta compilación. No se repitieron el selector nativo ni el F8 global. Sin validación nueva en macOS. Ningún hito cerrado.
-- Siguiente bloque de mayor valor, comprobar una predicción antes de revelar la sala en el Mausoleo y contrastar el caso lateral, facilitar la fijación y reducir clics. Ampliar por actos con evidencia reservada. Preparación local en dos commits, sin push, PR remoto, merge, publicación ni gasto adicional.
-
-## 2026-12-16 · Fijación, zona automática y conexiones I–VI
-
-Base 46fa2d8, rama test/windows-first-session. Método local, defecto reproducido y ampliación de función. El jugador comunica que al volver a PoE pierde de vista la aplicación y que no carga la zona presente al abrir. Pide ambos comportamientos por defecto.
-
-- Referencia aislada. El estilo Win32 de la ventana propia en WebView2 oculto pasó de desactivado a activado al marcar la opción y volvió a desactivado en el segundo proceso. La lectura inicial del puente con una escena completa de Tumba ya escrita produjo nombre vacío. El lector anterior comenzaba deliberadamente al final. No se atribuye el fallo a pantalla exclusiva ni a una traducción sin evidencia.
-- Se lleva la fijación a la cabecera y se activa inicialmente, respetando la preferencia posterior. La zona automática ofrece la instalación estándar de Steam detectada. El primer clic del jugador selecciona el registro y autoriza conservar su ruta mediante Rust en el dispositivo. Reconexión al iniciar, consulta inicial acotada y seguimiento. Se puede pausar, olvidar o leer solo cambios nuevos. Solo se comprobó la presencia del archivo real. No se leyó su contenido en la sesión ni se modificó el juego.
-- [Atlas](docs/patrones.md) con 30 fichas. Ampliación de 16 zonas, desvío del laúd sin flecha, cotejo individual de diez láminas más y contraste con fuentes por acto. 126 pares de conexión intraacto. Si se detecta una zona cubierta de II–VI la guía muestra la ficha correspondiente y no reutiliza la ruta del acto I.
-- Candidato debug local/live/debug/aeon-pathfinder.exe, SHA256 1D8B479C1991CCCD9DBE8E12BEED309A30D534A6FD3206FEB686821C8D023E61. Directorio separado para respetar la ventana ya abierta. Cargo offline y locked. PASA Node 42, Rust 3, regresión 8, guía y laboratorio Chromium, integración sintética de lectura inicial y cinco cambios, Atlas a 320/400/1280 y WebView2 oculto. live.py verifica la conexión por botón, título de las seis etapas, control desconocido, contador, preferencia real de ventana, reconexión y olvido en tres procesos temporales. [Ejecución](tests/README.md).
-- LISTO_PARA_REVISION local. INCONCLUSO en partida para la zona real, foco, precisión y costes. El flujo del README se cubrió de forma automatizada. Pendientes prueba manual, selector alternativo en este binario, prueba nativa de macOS y revisión del parche. Reversión, olvidar el registro desde la cabecera y volver al ejecutable de referencia. El diario conserva su formato. Sin publicación, GitHub remoto, acciones sobre el cliente ni coste adicional.
-- Siguiente prueba con el jugador cuando esté a salvo, observar título de zona al conectar, cambio natural, foco al volver al juego y siguiente apertura. Si la escena real difiere, registrar únicamente resultado depurado. Mantener el plan hacia 1.0.
-
-## 2026-12-16 · Primer cruce confirmado y brújula de visita
-
-Base 8a0ef03 en test/windows-first-session. El jugador confirma con PoE 2 en su sobremesa la identificación de la zona presente (sin concretar el nombre), un cambio al Cementerio de los eternos y que AEON permanece encima al volver al juego. No se midieron tiempo, progreso, reconexión al reiniciar ni portal. Esta observación pertenece a la versión previa a la brújula.
-
-El jugador precisa que necesita una flecha mientras juega. Se descartó la idea de ampliar el texto en compacto. Revisión del contrato RF-007 a 014 y 018, las referencias de campaña y el código. La consulta del Atlas borraba el rumbo al cerrarse. La prueba nueva ante la base falló al buscar el selector visual en el Mausoleo. Se añadió la [brújula de visita](docs/patrones.md) con selección por sectores, paso confirmado, edad y traslado explícito desde el Atlas. La captura puntual sigue aplazada. La rueda sirve para proponer un primer tramo de prueba hacia Draven, sin afirmar dónde está la sala. El exterior del Cementerio no aporta consenso para señalar una tumba.
-
-- PASA en Windows 11 con Cargo offline y locked. 42 Node, 3 Rust, 8 regresiones, guía, laboratorio, integración con simulador y Atlas en Chromium 320/400/1280. Revisión visual a 340 px en Chromium, corregido el contraste de Abierto. PASA WebView2 oculto con perfil y registro sintéticos en atlas.py y live.py. Ocho orientaciones, paso cerrado, traslado y retirada, cambio de escena, Vastiri contradictorio y contador intacto. [Matriz](tests/MATRIZ.md) y [reproducción](tests/README.md).
-- Candidato aislado local/field/debug/aeon-pathfinder.exe, SHA256 8F983BF354C45D594AC141CFA3FCD03277410F4C89FD37570B34E3FFAA5F468A. Volver a local/live para retirar el cambio. Sin alterar la ventana de juego, instalar, abrir registros del jugador, publicar, activar Actions ni incurrir en coste adicional.
-- LISTO_PARA_REVISION local. INCONCLUSO para el acierto real y el esfuerzo de interacción. Pendientes recorrido manual del README en esta revisión (automatizado en Chromium), macOS, mediciones de foco y rendimiento, calibración geométrica, más variantes y contraste en instancias reservadas. Próxima evidencia, contrastar en la rueda una propuesta antes de descubrir la sala y anotar el primer tramo recorrido, incluyendo el caso lateral. Ningún hito cerrado.
-
-## 2026-12-16 · Recuperación del diseño y brújula de mapa parcial
-
-Base local e915050, rama test/windows-first-session. El origen consultado en GitHub continúa en e856305, corte de la transferencia de 56 archivos. Se revisaron los cuatro documentos de arranque, el PRD consolidado, sus veinte requisitos, pruebas, investigación, evolución y hoja de ruta. New Wave 2.1.0 no localizado. Trabajo individual según la metodología local, ruta de función. Sin cambios en la referencia ni en el PRD.
-
-**Contexto recuperado.** Tras un acceso web fallido, la vista compartida de la conversación permitió recorrer los 55 turnos de su índice y recuperar los intercambios centrales de diseño, concepto v2, PRD visible, decisiones de publicación históricas, estrategia de pruebas y traspaso. Algunos turnos solo exponen la duración de procesamiento. No se presupone que todo adjunto histórico sea accesible. Las primeras ideas de fork y de usar F8 para analizar quedaron superadas por código propio, F8 para configurar y F9 solo propuesto bajo revisión. La prioridad es que AEON sitúe al jugador y proponga un giro con el mapa parcial. Debe conservar la opción manual y la salida con aviso, sin exigir que el jugador deduzca previamente el rumbo. [Definición y evidencia](docs/brujula.md).
-
-**Investigación.** Nuevo contraste del manifiesto con las 331 entradas de la auditoría previa. 330 contenidos distintos y 80 grupos, de los que 22 tienen raíz blanca. Examen individual de las 22 láminas de g1_7, g1_8 y g1_9. Las fuentes discrepan sobre el Cementerio. Se conservan las puertas como referencias y se evita asignarles un lado fijo. [Proyectos y guías](docs/fuentes-cartografia.md) · [Selección por acto](docs/patrones.md). Sin importar ilustraciones o código ajeno. Las guías y derivados no acreditan partidas independientes.
-
-**Cambio local.** La base manual falló la prueba nueva por ausencia del lector de mapas. Se añadió un laboratorio de escritorio opcional con selección de un PNG existente en dos zonas. Calcula cruz, entrada y accesos, registra contornos relativos entre dos observaciones y prueba el primer paso hacia un acceso o hacia la frontera. Separar exploración, puerta y llegada evita afirmar que se conoce una recompensa. La primera aproximación con un rayo aislado resultó sensible a la rejilla. Se exige una apertura con rayos vecinos y acuerdo de cuatro escalas de muestreo. El acceso al Mausoleo en el exterior revelado se queda sin rumbo por desacuerdo. La comparación de formas falló antes de incorporar el registro y después vetó una forma sintética incompatible. Los umbrales son experimentales.
-
-**Evidencia.** Windows 11 x64, compilación debug con dependencias locales bloqueadas, local/tab/debug/aeon-pathfinder.exe, SHA256 27585FBC8CAF1EB2E3BEDFB53C330957F01E371B92B08122C9DB10F870A5EF4A. PASA Node 52, Rust 3, regresión 8, guía y laboratorio Chromium, integración del lector, Atlas a 320/400/1280 y pruebas ocultas de WebView2 con perfil y registro sintéticos. El recorrido del README se cubrió de forma automatizada. Se corrigió el contraste del botón y se inspeccionó la presentación de la brújula en compacto. Reproducción en Chromium a 340 px y WebView2 con cinco imágenes de diseño y dos sin TAB. Tres comparaciones continuas del mismo exterior, 113/119, 1896/2198 y 2493/2585 puntos frente a 23, 386 y 478 en el mejor control desplazado. Es coincidencia de contornos. Se comprobó retirada de la flecha al elegir solo Draven, retirar la imagen, cambiar de perfil, repetir la escena y recibir una desconocida. Contador 0/5. [Matriz](tests/MATRIZ.md) y [ejecución](tests/README.md).
-
-**Límites y reversión.** LISTO_PARA_REVISION para el ensayo aislado. INCONCLUSO para orientación de campo. Cuatro vistas del mismo exterior y una del interior a una sola escala en español. Cero instancias de evaluación independientes. Quedan la prueba manual del nuevo recorrido, interferencia y foco, atajo global, geometría de variantes, mediciones de P95 y FPS, cliente real y macOS. Sin F9 ni captura del juego. Volver a local/field o compilar con --native sin --tab-lab. Se regeneró dist/ en modo ordinario y se verificó la ausencia de módulos de ensayo tanto allí como en site/. Sin procesos de prueba abiertos. Binarios, scripts auxiliares y vistas de la propia app quedan en local/ ignorado. Sin registros personales en la prueba, publicación, push, merge, Actions ni coste adicional.
-
-**Siguiente paso.** Localizar la rueda del Mausoleo en un mapa parcial y enfrentar al menos dos recorridos con el mismo comienzo y distinto primer giro. Separar visitas de diseño y evaluación, incluir el paso bloqueado, registrar la predicción antes de ver la sala y contrastar el foco sin pedir mapas completos. Ningún hito cerrado. La [planificación hasta 1.0](docs/ROADMAP.md) conserva toda la campaña.
-
-## 16-12-2026 · Primer giro, aproximación y estabilidad del TAB
-
-Base 28500e6. Trabajo local en la rama de prueba. En terreno libre se reprodujeron 146 sectores erróneos en 360 rumbos por el orden de desempate. Al mover las mismas cinco vistas hasta 20 px, 14 de 85 proyecciones cambiaron la decisión. Con un incremento uniforme de dos niveles de brillo se perdió el título en las cinco.
-
-Se corrige el rumbo en suelo libre, se comprueba la conexión del primer tramo redondeado y se mantiene el rodeo cuando hay obstáculo. Rejillas centradas en la cruz y compensación de brillo con dos tonos. [Método y resultados](docs/brujula.md#estabilidad-de-la-proyección). Node 60/60, Rust 3/3, Atlas, guía, navegador, reproducción del registro ficticio y ocho regresiones de campaña. WebView2 oculto con perfil temporal y Chromium a 340 px repitieron las siete imágenes, sin progreso inferido. Se verificó la invalidación en una escena repetida y desconocida. P95 de cálculo en Chromium 184 ms en 165 ejecuciones con variaciones, sin decodificación ni juego. [Repetir](tests/README.md#control-de-estabilidad-tab).
-
-LISTO_PARA_REVISION del banco local. INCONCLUSO el giro real, foco, coste jugando, otras instancias y macOS. El ejecutable de prueba local/bearing queda separado de local/tab, al que se puede volver cerrando antes el otro. Sin cambios de perfil, cliente, publicaciones, Actions ni coste adicional. Próxima prueba con una observación recortada del Mausoleo posterior a Draven confirmada por el jugador. Es diseño, queda fuera de evaluación a ciegas. Resolver el cruce, entradas y límites sin usar la posición final como predicción.
-
-## 16-12-2026 · Rueda, portal y primer giro con mapa parcial
-
-Base 3b80640. El jugador confirmó que los dos recortes del Mausoleo proceden de una sola visita posterior a encontrar a Draven. [Detección, resultados y límites](docs/brujula.md#rueda-del-mausoleo-y-retorno). Se compararon las cinco vistas de Definitiv Guide, diferenciando una isla central con arcos de un cruce de pilares. No se incorporaron recursos de terceros.
-
-Se amplió la búsqueda de la cruz, se separaron puerta y portal de vuelta y se adaptaron los umbrales de contorno a la opacidad. Las cuatro rejillas coincidían en un recorrido falso a la entrada por el exterior sin explorar. El nuevo filtro retira esa propuesta. En la primera vista no se detecta la rueda. En la segunda, las cuatro escalas proponen ← para alcanzar la salida SO, incluso usando solo los entornos de cruz y entrada. Ocultar también la entrada retira la flecha. La confirmación manual de un fragmento permite volver al Cementerio sin marcar el otro. No equiparar observación con premio.
-
-67/67 Node, 3/3 Rust, 8/8 regresiones, guía, Atlas, navegador y reproducción simulada. Chromium y WebView2 oculto con perfil temporal, siete vistas de diseño y dos controles sin TAB. Mismo resultado en las 85 traslaciones y 105 niveles de la prueba de estabilidad de cinco vistas y dos controles, P95 de cálculo de 219 ms en 165 ejecuciones positivas. La ocultación del desenlace se probó solo en Chromium. [Instrucciones](tests/README.md#ensayo-de-la-rueda).
-
-LISTO_PARA_REVISION local. INCONCLUSO el uso de campo, sin nueva instancia ciega ni prueba de movimiento. Próximo bloque de foco y presentación pasiva. Volver a la compilación habitual sin --tab-lab para desactivar el ensayo. No se tocó el juego ni el perfil real. Sin captura, F9, push, Actions, publicación o coste.
-
-## 16-12-2026 · Solo brújula en Windows
-
-Petición del jugador tras perder el foco al clicar en AEON. [Visor de juego](docs/brujula.md#visor-pasivo--windows) separado del panel con entrada. Cierre al recuperar el panel, zona y giro por canal efímero, retiro en 30 segundos y modo manual secundario en el ensayo. Se corrigió el error al fallar F8 global.
-
-Corte local de Windows x64 con TAB, SHA-256 `8C9F51CFD0A72A9AC1D0E407D087655FD260D4368CFF7768A77CB1F7A4E248D1`. PASA Node 67, Rust 3, Chromium con ocho regresiones de campaña, Atlas, guía, laboratorio y simulador, WebView2 con perfil temporal, nueve PNG de diseño/controles, visor y consulta de punto Win32 con control negativo. Ver [matriz](tests/MATRIZ.md). LISTO_PARA_REVISION del banco local. INCONCLUSO en juego para foco, paso real de clics y primer movimiento. Próximo bloque, revisar la vía de análisis puntual autorizada por el jugador. Sin publicaciones.
-
-## 16-12-2026 · F9 bajo demanda, solo Windows local
-
-Se revisaron las reglas para aplicaciones de GGG y las condiciones de uso. Ante la pregunta expresa, el jugador autorizó F9 experimental con TAB abierto, una lectura de la región del mapa por pulsación y descarte inmediato. Sin portapapeles. La [decisión](docs/vision-puntual.md) no habilita publicación, automatización ni captura continua. F9 apagado al arrancar. La activación siempre corresponde al jugador.
-
-Se separaron el permiso, el recorte de ventana, la máscara y el cálculo. El recorte ocultó parte del rótulo de vuelta en una vista. Se recuperó comparando el fragmento restante con la entrada completa y el símbolo, sin reducir la exclusión de privacidad. [Pruebas](tests/README.md#ensayo-local-f9) con nueve imágenes ya conocidas. El recorrido del visor propone ← en la rueda de diseño. Se retiran rumbos ante falta de permiso, datos tardíos y falta de referencias. Se mantiene la vía manual.
-
-Ejecutable optimizado separado de los anteriores, SHA-256 `46B96D114A36B622709945DE3CAA37868F4586ED60EBC68D1B86A82B215EB0E7`. PASA Node 70, Rust 8 con característica experimental y 3 habitual, pruebas de Chromium y ocho regresiones de campaña. WebView2 en perfil de ensayo con denegación de F9, visor y consulta de destino, nueve PNG, fases de registro y Atlas. LISTO_PARA_REVISION del banco local. INCONCLUSO el uso con cliente de juego, la latencia completa, el primer movimiento y la precisión reservada. Siguiente paso, una pulsación voluntaria durante el juego y ampliar la localización con mapa parcial. Sin publicación, activación por el agente o gasto.
-
-## 16-12-2026 · Alineación entre observaciones manuales
-
-[Referencia por contornos](docs/brujula.md#referencia-por-contornos) sin encadenar posiciones estimadas. PASA Node 72, incluida la regresión que exigía rechazar referencias arbitrarias fuera de la imagen. Adaptador de Rust y Chromium en 7 vistas con TAB y 2 sin TAB. Cuatro alineaciones útiles, 17 rechazos y siete controles al ocultar la entrada. LISTO_PARA_REVISION en banco. No hubo captura de juego por el agente. Pendiente solucionar el fallo en partida del primer ejecutable F9, anterior a esta mejora. Sin publicación.
-
-## 16-12-2026 · Primer fallo de campo F9 y segunda edición
-
-[Incidencia](docs/vision-puntual.md#incidencia-en-el-cementerio). FALLA el corte 0358a21 en partida. El jugador confirma la ausencia de respuesta útil. Visor y zona correctos. La combinación de textos evidencia F9 recibida y señal insuficiente. La causa de la falta de señal queda abierta. F8 global también pendiente. El marcador de la Tumba estaba parcialmente cubierto por un rótulo.
-
-Segundo ejecutable local optimizado para Windows, SHA-256 `6D7025B47AF0E15F73CB85C3601E5DD75A3D8CC319CD8431EB8D1AFB43C79425`. Una sola transferencia de la región visible con consentimiento actualizado, controles de monitor, foco y obstáculos, motivos de rechazo y contador. Se mantiene la edición anterior sin modificar. El agente no obtuvo imágenes de la partida. Se consultó geometría de ventanas para diagnosticar el problema. Ocho puntos de prueba sobre el cliente a 2560 × 1440.
-
-PASA Node 73, Rust 10, Chromium, 8 regresiones de campaña, WebView2 oculto, visor y consulta de destino, controles de acceso, Atlas y cambios de escena. Cuatro nuevos recortes de diseño, con dos rumbos hacia la Tumba en simulación a resolución de juego y dos abstenciones con puerta visible. LISTO_PARA_REVISION del banco local. INCONCLUSO v2 en partida y precisión real. Siguiente paso, confirmar el resultado con una pulsación física del jugador, aislar el comportamiento del menú F8 y distinguir destino visible de primer tramo. Sin publicación ni gasto.
-
-## 16-12-2026 · Marca y respuesta del menú
-
-Corregida la salida silenciosa del menú fuera de la guía de campaña. El código desarma F9 al volver mediante F8 global y ante la destrucción del visor. El ensayo oculto rechaza el registro de F8 global. [Marca y aguja](docs/brujula.md#marca-de-un-acceso-sin-ruta) en estados separados. PASA Node 73, Chromium con cuatro recortes del incidente, nueve controles anteriores, marca NO, caducidad y regresiones. WebView2 debug aislado con menú en siete escenas y una desconocida, Atlas, visor y pruebas PNG. LISTO_PARA_REVISION local. INCONCLUSO el atajo físico y movimiento en juego. No se modificó la versión entregada para contraste de F9 v2. Próximo bloque, explorar con referencias comunes entre zonas.
-
-## 16-12-2026 · Resultado de v2 y referencias comunes
-
-FALLA en campo. El jugador recorrió toda la Tumba pulsando F9, sin una sola flecha. [Diagnóstico](docs/vision-puntual.md#campo-con-v2). No reducir este resultado a dos recortes de pantalla. La zona sí cambió, el contador avanzó y al menos hubo rechazos de foco y alineación. Falta un camino de código de avance para la Tumba. No guardar datos personales ni imágenes. Próximo paso prioritario, resolver ese recorrido parcial y recuperar el visor sin reiniciar.
-
-En un corte distinto a la v2 se ensayó la identificación común de hitos. PASA Node 77, Rust 10 y 3 en edición ordinaria, WebView2 debug aislado con visor, escenas y controles de permiso, Chromium, regresión y cinco recortes del Cementerio ajustados a resolución de ensayo. Regreso al transportador en siete vistas previas y cinco recortes, ocho primeros tramos estimados y cuatro marcas. Exploración de frontera aislada con cinco sugerencias en doce vistas. Son repeticiones de desarrollo, no un porcentaje de acierto. LISTO_PARA_REVISION de laboratorio. INCONCLUSO fuera de estas muestras. No se ha reemplazado la v2 ni realizado publicaciones.
-
-## 16-12-2026 · F9 v3 y límite de la exploración local
-
-El itinerario transmite el destino interior. Se ensaya un primer movimiento hasta una apertura cercana, con [control de paredes y consenso](docs/brujula.md#pasillo-cercano-de-la-tumba). Mejoras en el contador, rechazo de foco y reinicio del contorno al perder la correspondencia. PASA Node 81, Rust 10, Chromium, regresiones, WebView2 oculto de Windows, visor y límites del permiso. Dos recortes de diseño de la Tumba con giro, 14 vetos y 24 proyecciones sintéticas de pasillo. Cinco recortes del Cementerio, tres flechas y dos marcas. Tiempo de consumo de paquete a decisión en la compilación optimizada, 194,3 ms inicial, P95 de 20 repeticiones posteriores al calentamiento 168,5 ms. No se ha medido la latencia completa.
-
-FALLA la utilidad de la brújula en la Tumba. [Caso con F9 ×19](docs/vision-puntual.md#avance-interior-con-v3) sin giro, pese a la posición reconocida por el visor. La reproducción en frío no tiene la referencia histórica del jugador. La apertura superior queda fuera de los 200 píxeles de búsqueda. Prioridad, navegación temprana y continuidad entre bifurcaciones hasta un límite visible más lejano. Conservar la compilación v3 y contrastar el cambio sin reclamar otra ronda de exploración al jugador. Solo trabajo local.
-
-## 16-12-2026 · Tramos entre cruces, v4 y v5
-
-La v4 ensayó el primer tramo común y el giro siguiente con una captura de desarrollo de la Tumba. La [v5](docs/vision-puntual.md#cruce-de-la-tumba-y-v5) comparte el cálculo con las zonas conocidas de los seis actos en modo exploración. El visor separa paso inmediato y giro posterior. La puerta cercana veta una sugerencia lejana que apareció al generalizar el motor. Se conserva la retirada de la flecha ante falta de contorno o conflicto.
-
-PASA en Windows. Node 89, Rust 10 de ensayo y 3 ordinarias, Chromium, integración del registro ficticio, ocho regresiones de campaña y WebView2 aislado. Reproducción del cruce ↑ después ↗, cuatro vetos y P95 parcial 136,6 ms en 20 repeticiones. Otras dos vistas de la Tumba con 14 vetos, cinco recortes de puerta y siete vistas de diseño más dos controles sin TAB. La prueba sintética de 38 escenas y 232 solicitudes distingue llegada al cruce con dos opciones de la pérdida de referencia. Mantiene el transportador visible y cierra por turno cada ramal. [Reproducción](tests/README.md#cruces-reproducibles-sin-el-juego).
-
-LISTO_PARA_REVISION de laboratorio. INCONCLUSO en partida. La secuencia de nueve indicaciones termina en una abstención en el décimo punto. Una sola posición observada. Sigue abierto el resultado negativo de campo anterior hasta probar v5 con exploración temprana en instancias reservadas. No se ha medido el acierto hacia Asinia. Siguiente trabajo, [evaluación independiente](tests/last-user/README.md#evaluación-independiente-de-la-brújula) con mapas parciales y contornos nuevos por familia. Comprobar la latencia completa y el foco.
-
-Cierre autorizado para el código mediante rama, PR, merge y demostrador estático por separado. Sin distribución de la variante F9 ni material privado. Comprobar la revisión y los resultados de Actions en GitHub al reanudar. Las validaciones locales anteriores son independientes de ese resultado.
+**Siguiente paso.** Encender el portal cuando tenga los datos definitivos, pasar los filtros a NeverSink 1.0.3 y probar en partida la brújula nueva.

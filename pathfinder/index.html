@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'">
+<title>AEON POE2 PathFinder · Demo en desarrollo · Acto I</title>
+<meta name="description" content="Demo en desarrollo. Sigue los desvíos del acto 1 de Path of Exile 2, encuentra los +30 de espíritu de Villafrey y revisa los cinco permanentes.">
+<link rel="stylesheet" href="src/guide.css">
+<link rel="stylesheet" href="src/companion.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./index.html"><span aria-hidden="true">✧</span> AEON <em> / </em> POE2</a>
+  <span class="alpha">Alpha.4 · En desarrollo</span>
+  <nav><a href="lab.html">Laboratorio de rutas</a><a class="web" href="https://github.com/Ghenwy/aeon-poe2-atlas">GitHub ↗</a><button id="openAtlas">Atlas I–VI</button><button id="compact" aria-pressed="false">Compactar</button></nav>
+</header>
+<main>
+  <div id="playControls" hidden>
+    <div class="row">
+      <label><input id="pin" type="checkbox" checked> Siempre visible</label>
+      <label title="Atajo para abrir el panel desde otra ventana"><input type="checkbox" id="hotkey"> F8 global</label>
+      <button type="button" id="playHud" hidden aria-pressed="false" title="Visor sin clics. Vuelve desde la barra de tareas o con F8 global si lo activaste.">Solo brújula</button>
+      <label id="densityRow" hidden>Visor
+        <select id="hudDensity" aria-label="Tamaño del visor sin clics">
+          <option value="micro">Micro</option>
+          <option value="compact" selected>Compacto</option>
+          <option value="normal">Normal</option>
+        </select>
+      </label>
+      <button type="button" id="openPlan" hidden title="Muestra el visor sin reservar teclas. Para volver, abre AEON en la barra de tareas.">Ver sin clics</button>
+    </div>
+    <div class="playStatus">
+      <small id="liveState" role="status">Comprobando conexión…</small>
+      <button id="autoZone">Activar zona automática</button>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="kicker">Path of Exile 2 &nbsp; / &nbsp; Acto I</div>
+    <h1>PathFinder</h1>
+    <p>Que no se te quede el espíritu en Villafrey.</p>
+  </div>
+  <div class="bar">
+    <label>Personaje <select id="profile"></select></label>
+    <button id="new">+ Perfil</button>
+    <label class="zone">Zona <select id="zone"></select></label>
+    <button class="gold" id="options"><kbd>F8</kbd> Navegación</button>
+  </div>
+  <p id="alert" role="status" hidden></p>
+  <div id="recovered" class="row" role="status" hidden>
+    <span id="recoveredText"></span>
+    <span class="row"><button type="button" class="gold" id="applyRecovered">Marcar</button><button type="button" id="skipRecovered">Ahora no</button></span>
+  </div>
+  <div class="columns">
+    <section>
+      <div class="row"><span class="kicker" id="zoneInfo"></span><span id="source"></span></div>
+      <h2 id="title"></h2>
+      <div id="companion">
+        <div id="panelInstrument"></div>
+        <div id="itinerary"></div>
+        <div id="missionControls" hidden>
+          <button type="button" id="confirmMission"></button>
+          <details id="missionBook">
+            <summary>Revisar pasos</summary>
+            <div id="missionList"></div>
+          </details>
+        </div>
+      </div>
+      <div id="tabCompass" hidden>
+        <div class="row"><small class="kicker" id="tabSource">Mapa TAB · PNG local</small><small id="tabAge"></small></div>
+        <div id="tabResult" role="status">
+          <div class="tabLead">
+            <strong id="tabArrow" role="img" hidden></strong>
+            <div><b id="tabTarget"></b><small id="tabMessage"></small></div>
+          </div>
+          <div id="tabExtras"></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="gold" id="tabOpen">Analizar PNG</button>
+          <button type="button" id="tabClear" hidden>Quitar</button>
+          <input type="file" id="tabFile" accept="image/png" hidden>
+          <button type="button" id="tabManual" hidden aria-controls="gameCompass" aria-expanded="false">Modo manual</button>
+          <small>Solo la imagen elegida</small>
+        </div>
+      </div>
+      <div id="gameCompass" hidden>
+        <div id="bearingPad" role="group" aria-labelledby="bearingQuestion"></div>
+        <strong id="gameArrow" role="img" hidden></strong>
+        <div>
+          <small id="bearingGoal"></small>
+          <b id="bearingQuestion" aria-live="polite"></b>
+          <small id="bearingAge"></small>
+          <div class="actions">
+            <button id="passOpen" class="gold">Abierto</button>
+            <button id="passClosed">Cerrado</button>
+            <button id="bearingReset">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+      <p id="clue"></p>
+      <div id="landmarks" hidden>
+        <label id="question" for="evidence"></label>
+        <select id="evidence"></select>
+        <div id="advice" hidden>
+          <svg id="rose" viewBox="0 0 120 120" aria-hidden="true" hidden>
+            <circle cx="60" cy="60" r="47" fill="#0a1617" stroke="#b69863"/>
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#927446" stroke-width="4" stroke-dasharray="1 4.498"/>
+            <path d="M60 18 66 50 88 32 70 54 102 60 70 66 88 88 66 70 60 102 54 70 32 88 50 66 18 60 50 54 32 32 54 50Z" fill="#263d3d" stroke="#43615a"/>
+            <g fill="#e8d0a3" font-size="12" font-family="Georgia,serif" text-anchor="middle">
+              <text x="60" y="10">N</text><text x="114" y="64">E</text><text x="60" y="119">S</text><text x="6" y="64">O</text>
+            </g>
+            <g id="pointer">
+              <path d="M60 98 52 60 68 60Z" fill="#689586"/>
+              <path d="M60 15 49 65 60 58 71 65Z" fill="#efbd6b" stroke="#ffe5a7"/>
+              <path d="M60 15 60 58 49 65Z" fill="#fff1c4"/>
+              <circle cx="60" cy="60" r="4" fill="#10191a" stroke="#ffda92" stroke-width="2"/>
+            </g>
+          </svg>
+          <div aria-live="polite">
+            <strong id="needle"></strong> <b id="landmarkGoal"></b>
+            <p id="adviceText"></p>
+            <div class="actions"><button id="rejectCue">No coincide</button><button id="resetCue">Nueva instancia</button></div>
+          </div>
+        </div>
+        <small class="hint">Pista orientativa. Se borra al cambiar de zona.</small>
+      </div>
+      <div class="row rule"><h3 id="heading"></h3><small id="count"></small></div>
+      <div id="routeOrder"></div>
+      <div id="routes" aria-live="polite"></div>
+      <div class="row foot"><button id="forward">Siguiente mapa →</button><button id="allTasks">Objetivos de la zona</button></div>
+    </section>
+    <aside>
+      <div id="permanentBook">
+      <div class="row"><div class="kicker">Permanentes · Acto I</div><b id="total"></b></div>
+      <progress id="meter" max="5" value="0" aria-label="Recompensas confirmadas"></progress>
+      <div id="perks"></div>
+      <small>Selecciona una recompensa para trazar su recorrido. Marca «Completado» solo cuando hayas recibido la mejora.</small>
+      </div>
+      <div id="chapterRewards" hidden></div>
+      <div id="variations" hidden></div>
+    </aside>
+  </div>
+  <details id="journal"><summary>Cuaderno de zona · Cambiar estados y corregir marcas</summary><div id="tasks"></div></details>
+  <details id="field" hidden>
+    <summary>Pruebas de campo · Anotar una pista</summary>
+    <p>Guarda una observación por visita cuando hayas comprobado el resultado. Solo se guarda en este dispositivo, sin personaje ni registro de juego. No cambia las rutas.</p>
+    <form id="fieldForm">
+      <p id="trialClue"></p>
+      <div class="actions">
+        <label>Parche <input id="patch" type="text" autocomplete="off" maxlength="11" required placeholder="Ej. 1.0.1b"></label>
+        <label>Resultado <select id="outcome" required></select></label>
+        <button class="gold" id="addTrial">Guardar prueba</button>
+        <button id="undoTrial" type="button">Deshacer</button>
+        <button id="newVisit" type="button" hidden>Nueva instancia</button>
+      </div>
+    </form>
+    <p id="trialStats" role="status"></p>
+    <button id="reviewTrials" type="button">Ver datos locales</button>
+    <textarea id="localReport" aria-label="Observaciones guardadas en este dispositivo" rows="6" readonly hidden></textarea>
+  </details>
+  <details id="log"><summary>Detectar zona desde Client.txt · Opcional</summary>
+    <p>Elige el registro local del juego. Usamos la zona, su código y los avisos de puntos de pasiva de set para marcar los pasos que el registro demuestra. El espíritu, las resistencias y la vida no quedan registrados y los confirmas tú. No sube datos ni guarda líneas de chat.</p>
+    <div class="web">
+      <p>En navegador se consulta una vez el último tramo del archivo (256 KiB). No hay seguimiento en directo.</p>
+      <label>Consultar última escena <input type="file" id="file" accept=".txt"></label>
+    </div>
+    <div id="native" hidden>
+      <p>Zona automática recuerda en este equipo la ruta que elijas. Al abrir busca la última escena en los 256 KiB finales de un registro activo en los últimos 15 minutos. Puede ser de otra sesión. Comprueba el personaje y la zona. La alternativa de una sola sesión espera al siguiente cambio.</p>
+      <button id="otherLog">Elegir otro Client.txt y recordar</button>
+      <button id="start">Solo cambios nuevos · Esta sesión</button> <button id="stop" disabled>Desconectar</button>
+      <button id="forgetLog" hidden>Olvidar Client.txt</button>
+    </div>
+    <p id="logState" role="status">Desconectado</p>
+  </details>
+  <footer><a class="web" href="lab.html#variants">Laboratorio · Comparar ocho variantes de un mapa ficticio ↗</a><br>Guía comunitaria · 0.1.0-alpha.4 · Datos de campaña, sin coordenadas de tu partida.<br>El progreso se guarda en este dispositivo.<br>Proyecto independiente de la comunidad, sin afiliación con Grinding Gear Games ni aprobación suya. <span lang="en">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span></footer>
+</main>
+<dialog id="navigator" aria-labelledby="atlasTitle">
+  <div class="row"><h3 id="atlasTitle">Atlas de campaña</h3><button id="closeAtlas">Cerrar</button></div>
+  <small>Consulta manual · No modifica tu progreso</small>
+  <div class="atlasSelect">
+    <select id="atlasAct" aria-label="Acto del atlas"></select>
+    <select id="atlasZone" aria-label="Zona del atlas"></select>
+  </div>
+  <div id="atlasCard" hidden>
+    <div class="kicker" id="atlasGoal"></div>
+    <div id="atlasResult" role="status">
+      <strong id="atlasArrow" hidden></strong>
+      <div><b id="atlasStatus"></b><p id="atlasText"></p></div>
+    </div>
+    <button id="atlasProject" class="gold" hidden>Mostrar flecha en la guía</button>
+    <div id="atlasInputs"></div>
+    <div id="atlasScheme" hidden></div>
+    <details id="atlasLinks">
+      <summary>Conexiones del acto</summary>
+      <label>Consultar destino <select id="atlasDestination"></select></label>
+      <p id="atlasSteps" role="status"></p>
+      <small>Secuencia de zonas. Comprueba los accesos en tu misión. Cierra las conexiones para volver a la pista local.</small>
+    </details>
+    <details id="cemeteryExample" hidden>
+      <summary>Ejemplo de una visita · sin escala</summary>
+      <svg viewBox="0 0 270 146" role="img" aria-label="En una visita el Mausoleo quedaba arriba y la Tumba a la derecha del transportador. No representa tu posición.">
+        <g fill="none" stroke="#546963" stroke-dasharray="2 5">
+          <path d="M56 18V134M10 105H260"/>
+          <circle cx="56" cy="105" r="36"/>
+        </g>
+        <g fill="#e2bf84">
+          <path d="M71 21l6 6-6 6-6-6Z M218 113l6 6-6 6-6-6Z"/>
+          <text x="84" y="31">Mausoleo</text><text x="198" y="98">Tumba</text>
+        </g>
+        <g fill="#8bd0bb"><circle cx="56" cy="105" r="5"/><text x="12" y="129">Transportador</text></g>
+        <g stroke="#c7d4da"><path d="M43 48h8m-4-4v8M125 39h8m-4-4v8M66 34h8m-4-4v8M205 114h8m-4-4v8M47 109h8m-4-4v8"/></g>
+      </svg>
+      <small>Las cruces son controles. Hay varios sin entrada. La disposición cambia entre visitas.</small>
+    </details>
+    <div class="row"><button id="atlasReset">Nueva instancia</button><small id="atlasAge"></small></div>
+    <small id="atlasSource"></small>
+  </div>
+</dialog>
+<dialog id="menu">
+<form id="form">
+  <div class="row"><h2>Navegación</h2><button type="button" id="close" aria-label="Cerrar">✕</button></div>
+  <p id="context"></p>
+  <fieldset><legend>Modo</legend>
+    <label><input type="radio" name="mode" value="explore"> Explorador</label>
+    <label><input type="radio" name="mode" value="permanent"> Permanentes</label>
+    <label><input type="radio" name="mode" value="focus"> Destino concreto</label>
+    <label><input type="radio" name="mode" value="exit"> Siguiente mapa</label>
+    <select id="target" aria-label="Objetivo"></select>
+  </fieldset>
+  <fieldset id="filters"><legend>Explorador</legend>
+    <label class="choice">Buscar en <select id="scope"><option value="zone">Zona y desvíos</option><option value="act">Todo el acto I</option></select></label>
+    <div id="types"></div>
+    <button type="button" id="all">Todo</button> <button type="button" id="none">Nada</button>
+  </fieldset>
+  <div class="row settings"><label>Orden <select id="sort"><option value="priority">Espíritu primero</option><option value="near">Menos cambios de zona</option></select></label>
+  <label>Destinos <select id="limit"><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+  </div>
+  <small id="distanceNote">La cercanía cuenta cambios de zona hasta el primer paso. Dentro de la misma zona se mantiene la prioridad.</small>
+  <div class="row foot"><button type="button" id="resetFilters">Restablecer</button>
+  <button class="gold" id="apply">Aplicar</button></div>
+</form>
+</dialog>
+<dialog id="warning"><h2>Antes de avanzar</h2><p id="unclaimed"></p>
+<div class="row"><button id="back">Volver</button><button id="prioritize">Ver permanentes</button><button class="gold" id="leave">Continuar</button></div></dialog>
+<dialog id="create"><form id="profileForm">
+<h2>Nuevo personaje</h2><p>Usa un alias local, por ejemplo «Bruja · Liga 1».</p>
+<input id="alias" required maxlength="40" placeholder="Alias y liga" aria-label="Alias y liga">
+<div class="row foot"><button type="button" id="abort">Cancelar</button><button class="gold">Crear perfil</button></div>
+</form></dialog>
+<script src="src/navigation.js"></script><script src="src/catalog.js"></script><script src="src/atlas-panel.js"></script>
+<script src="src/act1.js"></script><script src="src/progress.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
+<script src="src/itineraries.js"></script><script src="src/mission.js"></script>
+<script src="src/instrument.js"></script><script src="src/companion.js"></script><script src="src/guide.js"></script>
+</body></html>

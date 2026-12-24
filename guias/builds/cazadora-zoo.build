@@ -1,0 +1,568 @@
+{
+ "name": "La domadora (Cazadora, Caminante espiritual)",
+ "author": "AEON Guías",
+ "description": "Zekoa domado, un lobo azmeriano, una manada, un oso que no cuenta para el límite y todas las bestias que te quepan. Tu maza de dos manos suma el 60 % de su daño a cada golpe de cada compañero. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "ascendancy": "Huntress2",
+ "passives": [
+  {
+   "id": "huntress_class_start1",
+   "additional_text": "<gold>{Punto 1 de 110}\nTramo: Relación de confianza"
+  },
+  {
+   "id": "dexterity17",
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity16",
+   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity15",
+   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity18",
+   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity19",
+   "additional_text": "<gold>{Punto 6 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity20",
+   "additional_text": "<gold>{Punto 7 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "attributes29",
+   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity34",
+   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "attributes36",
+   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity12_",
+   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity54",
+   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity55",
+   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity52",
+   "additional_text": "<gold>{Punto 14 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "dexterity51",
+   "additional_text": "<gold>{Punto 15 de 110}\nTramo: Relación de confianza\nElige Destreza"
+  },
+  {
+   "id": "passive_keystone_two_companions",
+   "additional_text": "<gold>{Punto 16 de 110}\nTramo: Relación de confianza"
+  },
+  {
+   "id": "companions27",
+   "additional_text": "<gold>{Punto 17 de 110}\nTramo: Vínculo tácito"
+  },
+  {
+   "id": "companions25",
+   "additional_text": "<gold>{Punto 18 de 110}\nTramo: Vínculo tácito"
+  },
+  {
+   "id": "companions6",
+   "additional_text": "<gold>{Punto 19 de 110}\nTramo: Vínculo tácito"
+  },
+  {
+   "id": "companions67",
+   "additional_text": "<gold>{Punto 20 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "companions63",
+   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "companions62__",
+   "additional_text": "<gold>{Punto 22 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "companions52",
+   "additional_text": "<gold>{Punto 23 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "attributes10",
+   "additional_text": "<gold>{Punto 24 de 110}\nTramo: Aliado inspirador\nElige Destreza"
+  },
+  {
+   "id": "companions10",
+   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Aliado inspirador"
+  },
+  {
+   "id": "companions11",
+   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Aliado inspirador"
+  },
+  {
+   "id": "companions9",
+   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Aliado inspirador"
+  },
+  {
+   "id": "companions18",
+   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Aliado inspirador"
+  },
+  {
+   "id": "companions2",
+   "additional_text": "<gold>{Punto 29 de 110}\nTramo: Aliado inspirador"
+  },
+  {
+   "id": "companions15",
+   "additional_text": "<gold>{Punto 30 de 110}\nTramo: Afable"
+  },
+  {
+   "id": "companions1_",
+   "additional_text": "<gold>{Punto 31 de 110}\nTramo: Afable"
+  },
+  {
+   "id": "jewel_slot1964",
+   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Relación a distancia"
+  },
+  {
+   "id": "companions24",
+   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Relación a distancia"
+  },
+  {
+   "id": "companions14",
+   "additional_text": "<gold>{Punto 34 de 110}\nTramo: Relación a distancia"
+  },
+  {
+   "id": "companions68",
+   "additional_text": "<gold>{Punto 35 de 110}\nTramo: Relación a distancia"
+  },
+  {
+   "id": "companions12",
+   "additional_text": "<gold>{Punto 36 de 110}\nTramo: Relación a distancia"
+  },
+  {
+   "id": "companions5",
+   "additional_text": "<gold>{Punto 37 de 110}\nTramo: Relación a distancia"
+  },
+  {
+   "id": "dexterity85_",
+   "additional_text": "<gold>{Punto 38 de 110}\nTramo: Vínculo del búho\nElige Destreza"
+  },
+  {
+   "id": "companions41",
+   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Vínculo del búho"
+  },
+  {
+   "id": "companions65",
+   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Vínculo del búho"
+  },
+  {
+   "id": "companions64",
+   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Vínculo del búho"
+  },
+  {
+   "id": "companions51",
+   "additional_text": "<gold>{Punto 42 de 110}\nTramo: Vínculo del búho"
+  },
+  {
+   "id": "dexterity82_",
+   "additional_text": "<gold>{Punto 43 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+  },
+  {
+   "id": "dexterity81",
+   "additional_text": "<gold>{Punto 44 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+  },
+  {
+   "id": "attributes9",
+   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+  },
+  {
+   "id": "dexterity80",
+   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+  },
+  {
+   "id": "attributes37",
+   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+  },
+  {
+   "id": "attributes20-",
+   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+  },
+  {
+   "id": "attributes19",
+   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+  },
+  {
+   "id": "dexterity64",
+   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+  },
+  {
+   "id": "duelist_minions3_",
+   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Aliado nutritivo"
+  },
+  {
+   "id": "duelist_minions4",
+   "additional_text": "<gold>{Punto 52 de 110}\nTramo: Aliado nutritivo"
+  },
+  {
+   "id": "duelist_minions5_",
+   "additional_text": "<gold>{Punto 53 de 110}\nTramo: Aliado nutritivo"
+  },
+  {
+   "id": "duelist_minions9",
+   "additional_text": "<gold>{Punto 54 de 110}\nTramo: Aliado nutritivo"
+  },
+  {
+   "id": "companions19_",
+   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Vínculo del mono"
+  },
+  {
+   "id": "companions58",
+   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Vínculo del mono"
+  },
+  {
+   "id": "companions69",
+   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Vínculo del mono"
+  },
+  {
+   "id": "companions60",
+   "additional_text": "<gold>{Punto 58 de 110}\nTramo: Vínculo del mono"
+  },
+  {
+   "id": "companions61",
+   "additional_text": "<gold>{Punto 59 de 110}\nTramo: Vínculo del mono"
+  },
+  {
+   "id": "companions66",
+   "additional_text": "<gold>{Punto 60 de 110}\nTramo: Vínculo del mono"
+  },
+  {
+   "id": "companions20",
+   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Velocidad de huida"
+  },
+  {
+   "id": "companions16",
+   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Velocidad de huida"
+  },
+  {
+   "id": "duelist_minions7",
+   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Velocidad de huida"
+  },
+  {
+   "id": "companions17",
+   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Velocidad de huida"
+  },
+  {
+   "id": "evasion17_",
+   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Velocidad de huida"
+  },
+  {
+   "id": "evasion31",
+   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Velocidad de huida"
+  },
+  {
+   "id": "azmerianimals38",
+   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Desvío de aguante"
+  },
+  {
+   "id": "deflect39",
+   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Desvío de aguante"
+  },
+  {
+   "id": "deflect38",
+   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Desvío de aguante"
+  },
+  {
+   "id": "deflect41",
+   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Desvío de aguante"
+  },
+  {
+   "id": "deflect40",
+   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "jewel_slot1959",
+   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "azmerianimals8",
+   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "azmerianimals9",
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "azmerianimals39",
+   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "evasion8",
+   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "dexterity75",
+   "additional_text": "<gold>{Punto 77 de 110}\nTramo: Abrazo conductor\nElige Destreza"
+  },
+  {
+   "id": "dexterity76",
+   "additional_text": "<gold>{Punto 78 de 110}\nTramo: Abrazo conductor\nElige Destreza"
+  },
+  {
+   "id": "duelist_minions1",
+   "additional_text": "<gold>{Punto 79 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "duelist_minions2",
+   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "duelist_minions8",
+   "additional_text": "<gold>{Punto 81 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "evasion10",
+   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "evasion15",
+   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "evasion18",
+   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "attack_speed9",
+   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "attack_speed23",
+   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "attack_speed24",
+   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "jewel_slot1987",
+   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "shock_mitigation1__",
+   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "shock22_",
+   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "shock23",
+   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "shock36",
+   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Abrazo conductor"
+  },
+  {
+   "id": "jewel_slot1966",
+   "additional_text": "<gold>{Punto 93 de 110}\nTramo: El lobo noble"
+  },
+  {
+   "id": "azmerianimals48",
+   "additional_text": "<gold>{Punto 94 de 110}\nTramo: El lobo noble"
+  },
+  {
+   "id": "bow5",
+   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Arquería emplumada"
+  },
+  {
+   "id": "bow8",
+   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Arquería emplumada"
+  },
+  {
+   "id": "bow13",
+   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Arquería emplumada"
+  },
+  {
+   "id": "jewel_slot1957",
+   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Mandíbula de acero"
+  },
+  {
+   "id": "attributes47",
+   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Mandíbula de acero\nElige Destreza"
+  },
+  {
+   "id": "dexterity71",
+   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Mandíbula de acero\nElige Destreza"
+  },
+  {
+   "id": "attributes60",
+   "additional_text": "<gold>{Punto 101 de 110}\nTramo: Mandíbula de acero\nElige Destreza"
+  },
+  {
+   "id": "attributes46",
+   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Mandíbula de acero\nElige Destreza"
+  },
+  {
+   "id": "armour_and_evasion5",
+   "additional_text": "<gold>{Punto 103 de 110}\nTramo: Mandíbula de acero"
+  },
+  {
+   "id": "armour_and_evasion7",
+   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Mandíbula de acero"
+  },
+  {
+   "id": "armour_and_evasion11",
+   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Mandíbula de acero"
+  },
+  {
+   "id": "armour_and_evasion16",
+   "additional_text": "<gold>{Punto 106 de 110}\nTramo: Equipamiento tolerante"
+  },
+  {
+   "id": "armour_and_evasion40",
+   "additional_text": "<gold>{Punto 107 de 110}\nTramo: Equipamiento tolerante"
+  },
+  {
+   "id": "jewel_slot1982",
+   "additional_text": "<gold>{Punto 108 de 110}\nTramo: Pisadas aisladas"
+  },
+  {
+   "id": "armour_and_evasion6",
+   "additional_text": "<gold>{Punto 109 de 110}\nTramo: Pisadas aisladas"
+  },
+  {
+   "id": "armour_and_evasion14__",
+   "additional_text": "<gold>{Punto 110 de 110}\nTramo: Pisadas aisladas"
+  },
+  {
+   "id": "AscendancyHuntress2Small3",
+   "additional_text": "<gold>{Ascendencia, paso 1}"
+  },
+  {
+   "id": "AscendancyHuntress2Notable3",
+   "additional_text": "<gold>{Ascendencia, paso 2}"
+  },
+  {
+   "id": "AscendancyHuntress2Small4",
+   "additional_text": "<gold>{Ascendencia, paso 3}"
+  },
+  {
+   "id": "AscendancyHuntress2Notable4",
+   "additional_text": "<gold>{Ascendencia, paso 4}"
+  },
+  {
+   "id": "AscendancyHuntress2Small7",
+   "additional_text": "<gold>{Ascendencia, paso 5}"
+  },
+  {
+   "id": "AscendancyHuntress2Notable7",
+   "additional_text": "<gold>{Ascendencia, paso 6}"
+  },
+  {
+   "id": "AscendancyHuntress2Small8",
+   "additional_text": "<gold>{Ascendencia, paso 7}"
+  },
+  {
+   "id": "AscendancyHuntress2Notable8",
+   "additional_text": "<gold>{Ascendencia, paso 8}"
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemWolfPack",
+   "additional_text": "De 6 a 7 lobos. Con el daño añadido de tu maza son la mejor inversión de la build.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+    "Metadata/Items/Gems/SupportGemRageThree",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gems/SupportGemBrutalityTwo",
+    "Metadata/Items/Gems/SupportGemMinionMastery"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemPainOffering",
+   "additional_text": "A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto.",
+   "support_skills": [
+    "Metadata/Items/Gem/SupportGemAblation",
+    "Metadata/Items/Gem/SupportGemDanseMacabre",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo",
+    "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+   "additional_text": "Cura al resto y levanta a los esqueletos caídos.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+    "Metadata/Items/Gems/SupportGemElementalArmy",
+    "Metadata/Items/Gem/SupportGemLastGasp",
+    "Metadata/Items/Gems/SupportGemMinionMastery"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSnipersMark",
+   "additional_text": "Efigie de Sylvan sube el daño de tus compañeros contra el objetivo marcado.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemInspirationTwo",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo"
+   ]
+  }
+ ],
+ "inventory_slots": [
+  {
+   "inventory_id": "Weapon1",
+   "unique_name": "The Hammer of Faith",
+   "additional_text": "<gold>{El martillo de la fe}\nLo que cuenta es el daño medio por golpe, no la velocidad. Unos 660 con una tirada media y calidad al 20 %."
+  },
+  {
+   "inventory_id": "Offhand1",
+   "unique_name": "Sylvan's Effigy",
+   "additional_text": "<gold>{Efigie de Sylvan}\nCompañeros sin límite de número, el lobo azmeriano y 50 a 75 % de Espíritu. Engarza Ídolo del halcón y Runa de la cacería."
+  },
+  {
+   "inventory_id": "Helm1",
+   "additional_text": "<gold>{Raro con +2 a esbirros}\nEngarza un Ídolo de Ralakesh."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "additional_text": "<gold>{Rara con Espíritu y evasión}\nGuardián olvidado si te falta vida en los compañeros."
+  },
+  {
+   "inventory_id": "Gloves1",
+   "unique_name": "Treefingers",
+   "additional_text": "<gold>{Dedos de árbol}\nMaza de dos manos en una mano, sin requisito de Fuerza."
+  },
+  {
+   "inventory_id": "Boots1",
+   "additional_text": "<gold>{Raras}\nVelocidad y resistencias. Los Huesos de Ullr no sirven: tus bestias no son no muertos."
+  },
+  {
+   "inventory_id": "Amulet1",
+   "additional_text": "<gold>{Raro con +3 a esbirros y Espíritu}\nLleva la unción.\nUnción: Seguimiento gigantesco (Envidia, Culpa, Aislamiento)"
+  },
+  {
+   "inventory_id": "Ring1",
+   "unique_name": "Evergrasping Ring",
+   "additional_text": "<gold>{Anillo del agarre eterno}\nDe 15 a 25 % del daño como caos para tus compañeros."
+  },
+  {
+   "inventory_id": "Ring2",
+   "additional_text": "<gold>{Raro del Árbol del Génesis}\nDaño de esbirros y velocidad."
+  },
+  {
+   "inventory_id": "Belt1",
+   "additional_text": "<gold>{Raro del Árbol del Génesis}\n+2 a esbirros y eficiencia de reserva."
+  }
+ ]
+}

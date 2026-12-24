@@ -1,0 +1,107 @@
+# CHANGELOG · AEON POE2 PathFinder
+
+## 0.1.0-alpha.4 · EN DESARROLLO
+
+### 24-12-2026 · Brújula que responde siempre · ensayo local
+
+- F9 da una flecha en cuanto ve la posición del personaje. Ya no necesita un rótulo a la vista, una zona conocida ni que coincidan cuatro cálculos. Va al borde azul que más mapa abre por menos camino.
+- Con el destino a la vista sigue el pasillo hasta él. Si se ve pero falta descubrir el paso, elige el borde que más acerca.
+- Se acabó el vaivén entre dos salidas parecidas al volver a pulsar.
+- **Mapas de esta zona** enseña las pistas y mapas de referencia, solo en una compilación local que los incluya. Si lo que hay en pantalla coincide con uno, F9 lo abre, sitúa al personaje y traza el camino hasta el siguiente objetivo.
+- La numeración pasa a ser una sola, la de la aplicación. Las copias v6 a v6.5 fueron ensayos anteriores.
+
+### 24-12-2026 · v6.5 de Windows · ensayo local
+
+- Abrir el mapa del mundo ya no deja la zona sin identificar, no detiene F9 y no pone a cero los altares.
+- Los avisos de puntos de pasiva de set de armas y las zonas a las que solo se llega tras un paso obligatorio marcan ese paso en el personaje activo. Un aviso dice qué se ha marcado y se puede corregir.
+- Al conectar con el registro recordado se ofrecen los pasos ya superados por el último personaje jugado. Se aplican solo al pulsar **Marcar**.
+- El espíritu, las resistencias y la vida no dejan línea en el registro del juego 1.0 y se siguen confirmando a mano.
+
+### 22-12-2026 · [v6.4 de Windows](docs/motor-v64.md) · ensayo local
+
+- El comparador usa 90 formas de 41 zonas con control de rotación, reflejo y ocultación. Se midieron 331 referencias y se conservaron los motivos de exclusión.
+- La brújula comprueba el paso alrededor de una esquina, contrasta el regreso hacia el punto anterior y comprueba que los giros sugeridos puedan enlazarse. F9 separa las coincidencias de forma de las alternativas filtradas.
+- De 11 a 13 lecturas con flecha por un cruce repetido en dos imágenes. Se retiraron las 26 direcciones bloqueadas artificialmente. Falta validar en partida.
+
+### 22-12-2026 · [v6.3 de Windows](docs/v6.md) · ensayo local
+
+- **Activar F9** junto a la brújula permite mantener abierto el panel normal o compacto. El panel sigue siendo interactivo y se excluye su superficie del análisis. La opción de minimizar abre el visor pasivo habitual.
+- **Después** puede mostrar hasta tres giros posteriores a partir de la misma lectura. Se detiene la previsión ante trazados incompatibles, una esquina sin paso o el límite del tramo visible.
+- Se reconoce otra variante de la cruz con los dos extremos superiores tapados. Los rótulos de control y transportador toleran daños leves si el icono y las demás filas concuerdan.
+- El resumen de sesión cuenta cuántas lecturas anticiparon uno o varios giros. Falta contrastar los aciertos y el atajo físico en partida.
+
+### 22-12-2026 · [Brújula v6.2.1 y guía de misiones](docs/v6.md) · ensayo local
+
+- Brújula común a Micro, Compacto y Normal. El visor pasivo muestra el esquema de zona desde la entrada en los dos tamaños mayores. Volver a editar detiene F9 y conserva el giro vigente hasta su vencimiento original.
+- 125 esquemas I–VI en español con identificación de nombres ES/EN. Pasos por personaje, requisitos locales, recuento de altares y recompensas separadas de los encuentros.
+- v6.1 prioriza el acceso visible a la Mina desde la Cantera, admite continuidad por contornos y añade un recuento de motivos por sesión.
+- v6.2 muestra las entradas posibles de Mina Mawdun, reconoce cruces desplazadas o parcialmente cubiertas y prueba un paso más corto en recodos con acuerdo de cuatro rejillas. El regreso indica cuándo centrar el transportador. La exploración admite puntos de control.
+- v6.2.1 identifica también la cruz con una punta inferior naranja mediante el trazado de ambos brazos. Conserva la abstención si faltan el centro o los trazos de apoyo.
+- Sigue pendiente verificar la utilidad en una partida nueva. El análisis F9 permanece solo en la edición de laboratorio de Windows.
+
+- [F9 v5 de Windows](docs/vision-puntual.md#cruce-de-la-tumba-y-v5), solo en el ensayo local. Busca un primer tramo común hacia varias aperturas lejanas y anticipa un segundo giro cuando es inequívoco. Se detiene ante un cruce sin resolver y evita sugerir un nuevo ramal al llegar junto a una puerta.
+- [Prueba reproducible de seis actos](tests/README.md#cruces-reproducibles-sin-el-juego) con 38 escenas y 232 solicitudes sintéticas en el visor. Se mantiene abierta la evaluación de campo.
+
+- [F9 v3](docs/vision-puntual.md#avance-interior-con-v3) añade un primer movimiento de exploración hacia un pasillo cercano con Asinia pendiente. Distingue el paso corto, hace más visible el contador y descarta automáticamente la referencia que no encaja. La v3 falló al navegar desde un cruce hasta una apertura lejana.
+
+- En el ensayo local de F9, búsqueda de bordes visibles en escenas conocidas de los seis actos y regreso temporal al transportador. Aviso de activación visible en modo compacto. [El recorrido de la Tumba con v2 falló](docs/vision-puntual.md#campo-con-v2).
+
+- F8 ofrece el Atlas fuera de la guía del acto I. Un rombo azul sitúa una puerta visible cuando falta un primer tramo fiable. Se retira al caducar la lectura.
+
+- [Ensayo F9 v2](docs/vision-puntual.md#incidencia-en-el-cementerio). Recorte del área visible del juego en el monitor, contador y motivos de rechazo. Se reconoce la puerta de la Tumba bajo un rótulo de punto de control, aunque la ruta puede seguir siendo incierta.
+
+- Una vista parcial puede recuperar la referencia de entrada de la misma visita por coincidencia de muros. Los accesos y el suelo siempre se leen de la vista actual.
+
+- [Brújula F9](docs/vision-puntual.md) en una compilación aparte para Windows. Consentimiento por apertura del visor, una sola lectura del mapa por pulsación, recorte con exclusión parcial del chat, máscara de rasgos local, descarte y desconexión al volver. Sin portapapeles ni capturas en los paquetes habituales.
+
+- **Solo brújula** en Windows. Visor semitransparente sin foco con caducidad de la flecha. Se recupera el panel desde la barra de tareas. F8 global se muestra en la cabecera y recupera su estado al fallar el registro. Las preguntas manuales del Mausoleo son opcionales en la edición TAB.
+
+- Brújula de ensayo para el Mausoleo. Busca la rueda en TAB, propone un primer giro de exploración y distingue el portal de vuelta de la entrada. Se filtran atajos por el exterior. Tras confirmar un fragmento, la guía retoma el paso del otro fragmento o la puerta del Cementerio.
+
+- Brújula TAB con orientación corregida en campo abierto y al acercarse a una puerta. La rejilla se desplaza con la cruz. Se toleran pequeños desfases uniformes de brillo cuando dos colores de la interfaz los confirman.
+
+- [Brújula experimental en Windows](docs/brujula.md) para imágenes TAB elegidas de una en una en Cementerio y Tumba. Reconoce referencias, compara contornos y distingue exploración, primer tramo estimado, llegada e incertidumbre. Se limpia al cambiar de visita. Solo en la compilación local de ensayo, sin captura de pantalla ni F9.
+
+- Brújula de primer tramo en el panel de juego. Selector visual de referencias, confirmación de paso y antigüedad. Permite llevar un rumbo compatible del Atlas a la guía de la visita activa.
+- Activada por defecto la fijación de escritorio con preferencia reversible. Conexión a Steam en un clic, reconexión al inicio y última escena del registro activo. El modo de una sesión conserva el comportamiento anterior.
+- El Atlas crece a 30 fichas. Identificación de sus nombres ES/EN, consulta de conexiones por acto y descarte del rumbo hacia el pueblo al investigar el laúd.
+
+- Atlas I–VI en la cabecera normal y compacta. Consulta manual de 14 zonas, hipótesis de rumbo en cinco, descarte, antigüedad y esquema de una visita al Cementerio. Las observaciones desaparecen al cerrar y no escriben en el diario.
+- Inventario reproducible de Act Decoder, pruebas de consulta aislada en Chromium y WebView2 y comprobación de contradicciones. El lector y los objetivos de campaña siguen limitados al piloto del acto I.
+
+- La guía conserva la copia local si no puede leerla o detecta cambios desde otra ventana. Avisa cuando las modificaciones quedan sin guardar.
+- Cambiar de perfil o zona durante la selección del registro invalida la respuesta tardía. El lector se libera si se había abierto.
+- Aplicar un destino temporal en F8 conserva las preferencias de exploración desactivadas.
+
+## 0.1.0-alpha.3 · 2026-12-15
+
+**Alfa en desarrollo. Pendiente de validación con el juego.** [Estado y siguientes pasos](docs/estado.md) · [Prueba de Windows](docs/prueba-windows.md)
+
+- Aviso de desarrollo antes de la portada del README y en la guía, el laboratorio y la presentación en inglés. Nuevas capturas y matriz de los 20 requisitos.
+- F8 permite buscar por zona y desvíos o en todo el acto, priorizar espíritu u ordenar por cambios de zona y restablecer ajustes. Se conservan los perfiles de alpha.2.
+- Brújula con salida identificada, descarte recuperable de pistas y reinicio por visita. Se retiran rumbos de salida incompatibles con el destino concreto o el primer paso de permanentes.
+- Panel compacto con detalles desplegables, tamaño nativo de 400 × 580 y restauración. El ensayo de Windows comprueba ambos tamaños.
+- Cuaderno de campo opcional, separado del progreso y agrupado por zona y parche. Se distinguen aciertos de rumbo, referencias útiles y visitas sin pista.
+- Laboratorio del vado con ocho orientaciones ficticias, zoom, rotación, reflejo, consenso y gestión de contradicciones.
+- Corregidos pasos bloqueados, el estado del lector al seleccionar otra zona y la interpretación de una línea de chat cortada al principio de la muestra web.
+- Paquete Windows temporal con simulador, guía, revisión y huella del ejecutable. La versión de desarrollo sigue sin firma ni instalador.
+
+## 0.1.0-alpha.2 · 2026-12-15
+
+- Nueva guía del acto I, con 16 zonas, 23 objetivos, cinco permanentes y orientación basada en 12 pistas. Publicación en GitHub Pages. Se mantiene el laboratorio independiente.
+- Registro opcional de última escena en navegador y de escenas nuevas en escritorio. Estados manuales y perfiles locales. Se ignoran los mensajes de chat en las pruebas.
+- Contenedor Tauri con F8 global y ventana siempre visible opcionales, compilación Windows y macOS, prueba de arranque WebView2 y ensayo de Client.txt sintético.
+- Corregidos los avances desde el cementerio y el regreso de Villafrey. Nueva documentación para jugadores, capturas y formulario de correcciones.
+- El destino concreto permanece seleccionado al recorrer las zonas intermedias y sus requisitos previos.
+- Fijada la prueba de Chromium en Ubuntu 24.04 para mantener compatibilidad con Playwright 1.55.
+
+Pendiente de partida real: comprobar formato de escenas, foco, rendimiento y pistas de orientación.
+
+## 0.1.0-alpha.1 · 2026-12-15
+
+- Incorporados PRD 1.0, bitácora y revisión focal de tres proyectos.
+- Laboratorio offline con mapa ficticio, dos perfiles, F8, filtros, destinos, recorrido y aviso de salida.
+- Motor determinista de rutas con abstención para objetivos sin ubicación.
+- Ensayos aislados de escena y consenso entre rotaciones y reflejos.
+- Pruebas Node y prueba de navegador. Configuración inicial de CI multiplataforma.
+- Sin acceso al cliente, captura ni instalador. Código publicado bajo licencia MIT.

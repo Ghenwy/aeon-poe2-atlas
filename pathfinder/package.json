@@ -1,0 +1,8 @@
+{
+  "name": "aeon-poe2-pathfinder",
+  "version": "0.1.0-alpha.4",
+  "private": true,
+  "description": "AEON POE2 PathFinder",
+  "engines": {"node": ">=22"},
+  "scripts": {"test": "node --test"}
+}

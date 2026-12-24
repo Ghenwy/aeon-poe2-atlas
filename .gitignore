@@ -1,19 +1,55 @@
-.DS_Store
-Thumbs.db
+# Repositorio público. Lo que entra en un commit queda a la vista aunque se borre después.
+# Antes de subir: node herramientas/revisar.mjs · Política en docs/privacidad.md
+
+# Solo existe en este PC: herramientas aisladas, copias antiguas y banco de pruebas de AEON
+/atlas/
+local/
+privado/
+
+# Datos del juego y de quien juega
+Client*.txt
+captures/
+capturas/
+
+# Credenciales
+.env*
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+id_rsa*
+id_ed25519*
+
+# Compilaciones y paquetes. Un ejecutable compilado aquí lleva dentro las rutas de este PC
 node_modules/
 target/
 dist/
-.env*
-*.log
-Client.txt*
-*.sqlite*
-*.db*
-captures/
-local/
-__pycache__/
-
-.nw/
-*.bundle
 site/
-desktop/icons/
-desktop/gen/
+/_web/
+__pycache__/
+*.exe
+*.dll
+*.pdb
+*.msi
+*.zip
+*.7z
+*.bundle
+
+# Registros, bases de datos y temporales
+*.log
+*.db
+*.sqlite*
+*.dmp
+*.tmp
+*.bak
+
+# Sistema, editores y agentes
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk
+.vscode/
+.idea/
+.nw/
+.claude/settings.local.json

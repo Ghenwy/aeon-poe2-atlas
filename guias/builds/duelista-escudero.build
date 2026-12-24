@@ -1,0 +1,544 @@
+{
+ "name": "El Escudero (Duelista, Caballero)",
+ "author": "AEON Guías",
+ "description": "Tu Escudero lleva su propio equipo y sus propias gemas, y recibe un 80 % menos de daño. Tú le das Fuerza, estandartes y un vínculo de fuego. Él mata. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "ascendancy": "Duelist2",
+ "passives": [
+  {
+   "id": "duelist_class_start1",
+   "additional_text": "<gold>{Punto 1 de 110}\nTramo: Aliado fornido"
+  },
+  {
+   "id": "dexterity26",
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "dexterity27",
+   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "dexterity28",
+   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "dexterity29",
+   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "dexterity30_",
+   "additional_text": "<gold>{Punto 6 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "strength37",
+   "additional_text": "<gold>{Punto 7 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "attributes30_",
+   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "dexterity13",
+   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "attributes42",
+   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "strength82",
+   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "dexterity79",
+   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "strength81",
+   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "dexterity77",
+   "additional_text": "<gold>{Punto 14 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "attributes8_",
+   "additional_text": "<gold>{Punto 15 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "dexterity76",
+   "additional_text": "<gold>{Punto 16 de 110}\nTramo: Aliado fornido\nElige Fuerza"
+  },
+  {
+   "id": "duelist_minions1",
+   "additional_text": "<gold>{Punto 17 de 110}\nTramo: Aliado fornido"
+  },
+  {
+   "id": "duelist_minions8",
+   "additional_text": "<gold>{Punto 18 de 110}\nTramo: Aliado fornido"
+  },
+  {
+   "id": "duelist_minions11",
+   "additional_text": "<gold>{Punto 19 de 110}\nTramo: Aliado fornido"
+  },
+  {
+   "id": "duelist_minions2",
+   "additional_text": "<gold>{Punto 20 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "dexterity75",
+   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "attributes37",
+   "additional_text": "<gold>{Punto 22 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "attributes20-",
+   "additional_text": "<gold>{Punto 23 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "attributes19",
+   "additional_text": "<gold>{Punto 24 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "dexterity64",
+   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "duelist_minions3_",
+   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "duelist_minions4",
+   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "duelist_minions5_",
+   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "companions58",
+   "additional_text": "<gold>{Punto 29 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "companions69",
+   "additional_text": "<gold>{Punto 30 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "dexterity80",
+   "additional_text": "<gold>{Punto 31 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "attributes9",
+   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "dexterity81",
+   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "dexterity82_",
+   "additional_text": "<gold>{Punto 34 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "dexterity55",
+   "additional_text": "<gold>{Punto 35 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "dexterity52",
+   "additional_text": "<gold>{Punto 36 de 110}\nTramo: Vínculo de la mamba\nElige Fuerza"
+  },
+  {
+   "id": "companions67",
+   "additional_text": "<gold>{Punto 37 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "companions63",
+   "additional_text": "<gold>{Punto 38 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "companions62__",
+   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "companions52",
+   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Vínculo de la mamba"
+  },
+  {
+   "id": "companions68",
+   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Vínculo tácito"
+  },
+  {
+   "id": "dexterity54",
+   "additional_text": "<gold>{Punto 42 de 110}\nTramo: Vínculo tácito\nElige Fuerza"
+  },
+  {
+   "id": "companions27",
+   "additional_text": "<gold>{Punto 43 de 110}\nTramo: Vínculo tácito"
+  },
+  {
+   "id": "companions25",
+   "additional_text": "<gold>{Punto 44 de 110}\nTramo: Vínculo tácito"
+  },
+  {
+   "id": "companions6",
+   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Vínculo tácito"
+  },
+  {
+   "id": "companions60",
+   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Vínculo del mono"
+  },
+  {
+   "id": "companions61",
+   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Vínculo del mono"
+  },
+  {
+   "id": "companions66",
+   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Vínculo del mono"
+  },
+  {
+   "id": "dexterity51",
+   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Amigo para toda la vida\nElige Fuerza"
+  },
+  {
+   "id": "attributes10",
+   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Amigo para toda la vida\nElige Fuerza"
+  },
+  {
+   "id": "companions10",
+   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Amigo para toda la vida"
+  },
+  {
+   "id": "companions14",
+   "additional_text": "<gold>{Punto 52 de 110}\nTramo: Amigo para toda la vida"
+  },
+  {
+   "id": "companions16",
+   "additional_text": "<gold>{Punto 53 de 110}\nTramo: Amigo para toda la vida"
+  },
+  {
+   "id": "companions17",
+   "additional_text": "<gold>{Punto 54 de 110}\nTramo: Amigo para toda la vida"
+  },
+  {
+   "id": "companions7",
+   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Amigo para toda la vida"
+  },
+  {
+   "id": "jewel_slot1964",
+   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Afable"
+  },
+  {
+   "id": "companions1_",
+   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Afable"
+  },
+  {
+   "id": "companions11",
+   "additional_text": "<gold>{Punto 58 de 110}\nTramo: Desafío"
+  },
+  {
+   "id": "companions9",
+   "additional_text": "<gold>{Punto 59 de 110}\nTramo: Desafío"
+  },
+  {
+   "id": "companions18",
+   "additional_text": "<gold>{Punto 60 de 110}\nTramo: Desafío"
+  },
+  {
+   "id": "companions24",
+   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Desafío"
+  },
+  {
+   "id": "companions20",
+   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Desafío"
+  },
+  {
+   "id": "duelist_minions7",
+   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Desafío"
+  },
+  {
+   "id": "armour_and_evasion19",
+   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Desafío"
+  },
+  {
+   "id": "armour_and_evasion18",
+   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Desafío"
+  },
+  {
+   "id": "armour_and_evasion12",
+   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Desafío"
+  },
+  {
+   "id": "duelist_minions9",
+   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Aliado nutritivo"
+  },
+  {
+   "id": "companions19_",
+   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Relación a distancia"
+  },
+  {
+   "id": "companions12",
+   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Relación a distancia"
+  },
+  {
+   "id": "companions5",
+   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Relación a distancia"
+  },
+  {
+   "id": "dexterity73",
+   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Pisadas aisladas\nElige Fuerza"
+  },
+  {
+   "id": "attributes46",
+   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Pisadas aisladas\nElige Fuerza"
+  },
+  {
+   "id": "armour_and_evasion5",
+   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Pisadas aisladas"
+  },
+  {
+   "id": "armour_and_evasion6",
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Pisadas aisladas"
+  },
+  {
+   "id": "armour_and_evasion14__",
+   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Pisadas aisladas"
+  },
+  {
+   "id": "armour_and_evasion17",
+   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Equipamiento tolerante"
+  },
+  {
+   "id": "armour_and_evasion40",
+   "additional_text": "<gold>{Punto 77 de 110}\nTramo: Equipamiento tolerante"
+  },
+  {
+   "id": "jewel_slot1982",
+   "additional_text": "<gold>{Punto 78 de 110}\nTramo: Mandíbula de acero"
+  },
+  {
+   "id": "armour_and_evasion7",
+   "additional_text": "<gold>{Punto 79 de 110}\nTramo: Mandíbula de acero"
+  },
+  {
+   "id": "armour_and_evasion11",
+   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Mandíbula de acero"
+  },
+  {
+   "id": "dexterity12_",
+   "additional_text": "<gold>{Punto 81 de 110}\nTramo: Vínculo del búho\nElige Fuerza"
+  },
+  {
+   "id": "attributes36",
+   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Vínculo del búho\nElige Fuerza"
+  },
+  {
+   "id": "dexterity85_",
+   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Vínculo del búho\nElige Fuerza"
+  },
+  {
+   "id": "companions41",
+   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Vínculo del búho"
+  },
+  {
+   "id": "companions65",
+   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Vínculo del búho"
+  },
+  {
+   "id": "companions64",
+   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Vínculo del búho"
+  },
+  {
+   "id": "companions51",
+   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Vínculo del búho"
+  },
+  {
+   "id": "armour_and_evasion10",
+   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Señor de la guerra líder"
+  },
+  {
+   "id": "armour_and_evasion20_",
+   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Señor de la guerra líder"
+  },
+  {
+   "id": "strength50",
+   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
+  },
+  {
+   "id": "strength79",
+   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
+  },
+  {
+   "id": "strength76",
+   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
+  },
+  {
+   "id": "attributes59_",
+   "additional_text": "<gold>{Punto 93 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
+  },
+  {
+   "id": "strength75",
+   "additional_text": "<gold>{Punto 94 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
+  },
+  {
+   "id": "auras20",
+   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Señor de la guerra líder"
+  },
+  {
+   "id": "auras21",
+   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Señor de la guerra líder"
+  },
+  {
+   "id": "auras23",
+   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Señor de la guerra líder"
+  },
+  {
+   "id": "companions15",
+   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Piel de Saqawal"
+  },
+  {
+   "id": "dexterity69",
+   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Piel de Saqawal\nElige Fuerza"
+  },
+  {
+   "id": "armour_and_evasion30_",
+   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Piel de Saqawal"
+  },
+  {
+   "id": "armour_and_evasion32",
+   "additional_text": "<gold>{Punto 101 de 110}\nTramo: Piel de Saqawal"
+  },
+  {
+   "id": "armour_and_evasion34",
+   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Piel de Saqawal"
+  },
+  {
+   "id": "armour_and_evasion29",
+   "additional_text": "<gold>{Punto 103 de 110}\nTramo: Garra de Saqawal"
+  },
+  {
+   "id": "auras25",
+   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Desvío de aguante"
+  },
+  {
+   "id": "armour_and_evasion16",
+   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Desvío de aguante"
+  },
+  {
+   "id": "deflect39",
+   "additional_text": "<gold>{Punto 106 de 110}\nTramo: Desvío de aguante"
+  },
+  {
+   "id": "deflect38",
+   "additional_text": "<gold>{Punto 107 de 110}\nTramo: Desvío de aguante"
+  },
+  {
+   "id": "deflect41",
+   "additional_text": "<gold>{Punto 108 de 110}\nTramo: Desvío de aguante"
+  },
+  {
+   "id": "deflect40",
+   "additional_text": "<gold>{Punto 109 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "jewel_slot1959",
+   "additional_text": "<gold>{Punto 110 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "AscendancyDuelist2Small3",
+   "additional_text": "<gold>{Ascendencia, paso 1}"
+  },
+  {
+   "id": "AscendancyDuelist2Notable1",
+   "additional_text": "<gold>{Ascendencia, paso 2}"
+  },
+  {
+   "id": "AscendancyDuelist2Small6",
+   "additional_text": "<gold>{Ascendencia, paso 3}"
+  },
+  {
+   "id": "AscendancyDuelist2Notable6",
+   "additional_text": "<gold>{Ascendencia, paso 4}"
+  },
+  {
+   "id": "AscendancyDuelist2Small1_",
+   "additional_text": "<gold>{Ascendencia, paso 5}"
+  },
+  {
+   "id": "AscendancyDuelist2Notable9",
+   "additional_text": "<gold>{Ascendencia, paso 6}"
+  },
+  {
+   "id": "AscendancyDuelist2Small2",
+   "additional_text": "<gold>{Ascendencia, paso 7}"
+  },
+  {
+   "id": "AscendancyDuelist2Notable10_",
+   "additional_text": "<gold>{Ascendencia, paso 8}"
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gem/SkillGemWarBanner",
+   "additional_text": "Daño para el Escudero.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemDefianceBanner",
+   "additional_text": "Defensa para los dos.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemBlasphemy",
+   "additional_text": "Una maldición permanente a tu alrededor.",
+   "support_skills": []
+  }
+ ],
+ "inventory_slots": [
+  {
+   "inventory_id": "Weapon1",
+   "additional_text": "<gold>{Cetro raro}\nDaño de aliados, velocidad de ataque y Espíritu. Lo lleva el 76 %."
+  },
+  {
+   "inventory_id": "Offhand1",
+   "additional_text": "<gold>{Escudo raro}\nBloqueo."
+  },
+  {
+   "inventory_id": "Helm1",
+   "unique_name": "The Hallowed Monarch",
+   "additional_text": "<gold>{El monarca sagrado}\nLo lleva el 80 %. Da el vínculo."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "unique_name": "The Fallen Formation",
+   "additional_text": "<gold>{La formación caída}\n+60 de Espíritu, y tus aliados ganan parte de tu armadura y evasión."
+  },
+  {
+   "inventory_id": "Gloves1",
+   "additional_text": "<gold>{Raros}\nAtributos y resistencias."
+  },
+  {
+   "inventory_id": "Boots1",
+   "additional_text": "<gold>{Raras}\nVelocidad."
+  },
+  {
+   "inventory_id": "Amulet1",
+   "unique_name": "Astramentis",
+   "additional_text": "<gold>{Astramentis}\nDe +50 a +100 a todos los atributos. Con Aliado fornido, tu Fuerza es también la suya.\nUnción: Seguimiento gigantesco (Envidia, Culpa, Aislamiento)"
+  },
+  {
+   "inventory_id": "Ring1",
+   "additional_text": "<gold>{Raro}\nFuerza y resistencias."
+  },
+  {
+   "inventory_id": "Belt1",
+   "additional_text": "<gold>{Raro}\nFuerza."
+  }
+ ]
+}

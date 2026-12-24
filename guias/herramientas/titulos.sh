@@ -1,0 +1,2 @@
+# Lee de poe2db el nombre en español de una lista de páginas (una por línea) y lo añade a datos/es/titulos.tsv
+while read -r u; do [ -z "$u" ] && continue; echo "$u"; done | xargs -P 12 -I{} sh -c 't=$(curl -sS -m 25 --compressed -A "Mozilla/5.0" "https://poe2db.tw/sp/{}" </dev/null | grep -o "<title>[^<]*" | head -1 | sed "s/<title>//; s/ - PoE2DB.*//"); printf "%s\t%s\n" "{}" "$t"' >> datos/es/titulos.tsv

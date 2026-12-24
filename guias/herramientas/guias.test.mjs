@@ -1,0 +1,38 @@
+// Comprueba las guías ya generadas, sin los datos descargados: rutas comprables, unciones útiles, archivos .build y enlaces.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..'), lee = f => readFileSync(join(RAIZ, f), 'utf8');
+const ventana = {}; for (const f of readdirSync(join(RAIZ, 'datos'))) new Function('window', lee('datos/' + f))(ventana);
+const {ARBOL: A, BUILDS: B} = ventana, OCULTA = 7, NOMBRE = 3;
+const vecinos = {}; for (let i = 0; i < A.e.length; i += 2) { const [a, b] = [A.e[i], A.e[i + 1]]; (vecinos[a] ??= []).push(b); (vecinos[b] ??= []).push(a); }
+const paginas = ['index.html', 'objetos.html', 'espectros.html', 'metodo.html', ...readdirSync(join(RAIZ, 'clases')).map(f => 'clases/' + f)];
+
+for (const [id, b] of Object.entries(B)) {
+  test(`${id}: cada punto se puede comprar en su orden`, () => {
+    const tiene = new Set(b.inicio); assert.ok(b.inicio.length >= 1);
+    b.ruta.forEach((p, i) => {
+      assert.ok(A.n[p], `el punto ${i + 1} no existe en el árbol`); assert.ok(!tiene.has(p), `el punto ${i + 1} está repetido`);
+      assert.ok((vecinos[p] || []).some(v => tiene.has(v)), `el punto ${i + 1} no toca nada comprado`);
+      assert.ok(!A.n[p][OCULTA] || b.oculto, `el punto ${i + 1} solo lo puede comprar un Oráculo`); tiene.add(p);
+    });
+  });
+  test(`${id}: la unción no repite una pasiva de la ruta`, () => {
+    assert.ok(b.uncion.es); assert.ok(!b.ruta.some(p => (b.nombres[p]?.[0] ?? A.n[p][NOMBRE]) === b.uncion.es), b.uncion.es);
+  });
+  test(`${id}: el archivo del juego lleva la misma ruta y ocho puntos de ascendencia`, () => {
+    const f = JSON.parse(lee(`builds/${id}.build`)), asc = f.passives.length - b.ruta.length;
+    assert.ok(asc >= 8 && asc <= 11, `${asc} pasivas de ascendencia`); // más de 8 si alguna pide elegir una opción, que no gasta punto
+    assert.equal(new Set(f.passives.map(p => p.id)).size, f.passives.length); assert.ok(f.passives.every(p => p.id && p.additional_text)); assert.ok(f.ascendancy && f.name && f.skills.length);
+  });
+}
+
+test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {
+  for (const p of paginas) {
+    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|primera|joyas)|undefined|NaN|\bnull\b/, p);
+    for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split('#'); if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
+  }
+});

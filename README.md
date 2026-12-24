@@ -1,143 +1,106 @@
 > [!WARNING]
-> **EN DESARROLLO · 0.1.0-alpha.3**
+> **EN DESARROLLO**
 >
-> Puedes probar el demostrador del acto I. Tú eliges la zona y confirmas las recompensas. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Las pistas pueden fallar en tu instancia.
+> Ya puedes usar las guías, los filtros y la demo de campaña, pero siguen cambiando. El portal de la imagen está en construcción. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Mira [en qué punto está cada pieza](#qué-hay-y-en-qué-punto-está).
 
 <div align="center">
 
-<a href="https://ghenwy.github.io/aeon-poe2-pathfinder/"><img src="assets/atlas.jpg" alt="Un exiliado ante el paso hacia Ogham. Abrir la guía del acto I" width="100%"></a>
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/"><img src="docs/img/portada.jpg" alt="Una invocadora levanta un ejército de esqueletos en llamas. Abrir la web de AEON PoE2 Atlas" width="100%"></a>
 
-# AEON POE2 PathFinder
+# AEON PoE2 · Atlas
 
-**¿Vas camino de Ogham y aún te faltan los 30 de espíritu?**
+**¿Cuántos esbirros te caben en el Espíritu?**
 
-Aplicación de navegación de escritorio para completar la campaña de *Path of Exile 2*. Su objetivo es señalar el primer tramo con el mapa parcial, priorizar las mejoras de tu personaje y avisarte de lo que queda al salir. Piloto parcial del acto I · Español con nombres de zona en inglés
+Guías de builds de invocaciones, filtros de objetos y una aplicación que te acompaña en la campaña de *Path of Exile 2*. En español y sin cuenta.
 
-[Qué hace la brújula](docs/brujula.md) · [Escritorio Windows](docs/escritorio.md) · [Hoja de ruta de toda la campaña](docs/ROADMAP.md) · [Pruebas locales](tests/README.md)
+[**🧭 Abrir la web**](https://ghenwy.github.io/aeon-poe2-atlas/)　·　[Guías](#guías)　·　[Filtros](#filtros)　·　[PathFinder](pathfinder/README.md)　·　[Documentación](docs/README.md)　·　[English](pathfinder/docs/english.md)
 
-[**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-pathfinder/)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html)　·　[Estado y plan](docs/estado.md)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-pathfinder/issues/new?template=mapa.yml)
-
-![Versión](https://img.shields.io/badge/alpha-0.1.0--alpha.3-553872) ![Cobertura](https://img.shields.io/badge/Acto_I-16_zonas-20534e) ![Objetivos](https://img.shields.io/badge/23_objetivos-5_permanentes-a87c39) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
+![Estado](https://img.shields.io/badge/estado-en_desarrollo-a87c39) ![Juego](https://img.shields.io/badge/PoE_2-parche_1.0.1-553872) ![PathFinder](https://img.shields.io/badge/PathFinder-0.1.0--alpha.4-20534e) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
 
 </div>
 
-El cartel de los **Terrenos de caza** te lleva a las granjas. Si vas con una bruja de esbirros, antes te interesa el otro camino. Desvíate a **Villafrey**, limpia los tres altares menores y vuelve al grande. Cuando derrotes al rey de las nieblas, **consume el cráneo**. Ese último paso es el que debes confirmar en la guía.
+Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te dice en qué gastarlo, el filtro te enciende el cetro que sube el nivel de tus esbirros y PathFinder te avisa si vas a salir del acto I sin los **+30 de Villafrey**.
 
-PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visitar antes de salir. Puedes usar la guía en el móvil mientras juegas, sin cuenta ni instalación.
+## Qué hay y en qué punto está
 
-**¿Vienes a probar la versión de Windows?** Empieza por la [prueba guiada](docs/prueba-windows.md). El [estado del proyecto](docs/estado.md) separa lo que está implementado de lo que falta validar en una partida.
+| Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
+|---|---|---|---|---|
+| [**Guías**](#guías) | Catorce builds de invocaciones en diez clases | 24-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
+| [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.1a | 1.0.0c | Cargan en el juego. Pendientes de la base 1.0.3, que añade los objetos del parche 1.0.1 |
+| [**PathFinder**](pathfinder/README.md) | Desvíos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.4 | 1.0 | La demo web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
+| [**Portal**](portal/LEEME.md) | La web que reunirá todo lo anterior | Mockup | 1.0.0 | En construcción, con datos de ejemplo |
 
-## Al abrir el ejecutable local
-
-**Siempre visible** está activado de inicio. Lo puedes cambiar en la cabecera. Para seguir tu zona pulsa **Usar Client.txt de Steam** una vez. Si el juego está en otro sitio, abre el panel del registro y selecciona **Elegir otro Client.txt y recordar**. En los arranques siguientes AEON consulta la última escena del registro activo y sigue los cambios. Revisa el personaje y confirma que la última escena coincide con la partida. **Desactivar automático** olvida la ruta. [Detalles y límites](docs/escritorio.md).
-
-## Atlas I–VI y brújula de escritorio
-
-**Brújula F9 · Solo edición experimental local de Windows.** Pulsa **Brújula F9 → Activar F9 y minimizar** y en PoE 2 abre TAB y pulsa F9. El visor muestra F9 ×1 al recibir la primera pulsación. Lee una vez la región central visible del juego en el monitor y descarta la imagen. Deja libre el mapa. Recupera el panel desde la barra de tareas para detenerla. La [v5](docs/vision-puntual.md#cruce-de-la-tumba-y-v5) puede señalar el tramo común de varios ramales. Sigue primero la flecha grande. Si aparece «Después», la pequeña anticipa el giro siguiente. Vuelve a pulsar F9 si cambia el mapa. Un rombo sin flecha indica que falta una dirección fiable. También puedes solicitar el [regreso al transportador visible](docs/brujula.md#exploración-y-regreso-temporal-por-f9).
-
-La prueba usa el mismo cruce sintético en 38 escenas de seis actos. El Atlas aporta 30 fichas y la guía de objetivos sigue limitada al acto I. Aún falta medir la utilidad en instancias nuevas. El ensayo no está en la demo ni en los ejecutables estándar de Actions. [Cobertura, consentimiento y límites](docs/vision-puntual.md).
-
-**Solo brújula · Windows local.** Con el rumbo a la vista pulsa **Solo brújula**. La guía se minimiza y el visor deja pasar los clics. Recupera el panel desde la barra de tareas o con **F8 global** si lo activaste. El visor retira la flecha a los 30 s o al cambiar de zona. [Cómo probarlo](docs/escritorio.md#solo-brújula-en-windows).
-
-**Brújula con mapa parcial · Ensayo local de Windows.** La [compilación experimental](docs/brujula.md) permite elegir **Analizar PNG** en el Cementerio, la Tumba de la consorte y el Mausoleo del pretor. Usa una imagen ya guardada con TAB en español. Estima el primer giro en ocho direcciones, distingue la llegada y conserva el acceso sin flecha si hay dudas. El selector solo lee el fichero elegido. La indicación corresponde a la imagen. Precisión en otras instancias sin medir.
-
-En la compilación habitual, el **Mausoleo del pretor** muestra una brújula cuando toca buscar a Draven. En la rueda, toca el sector donde queda la entrada de la zona. Si el primer paso propuesto está libre, pulsa **Abierto**. La flecha indica un tramo de prueba relativo a la pantalla. **Reiniciar** lo retira. No necesitas abrir el Atlas. En el Cementerio exterior aún no hay un rumbo fiable hacia cada tumba.
-
-Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una de las [30 zonas de prueba](docs/patrones.md). Por ejemplo, en el Mausoleo sitúa la entrada de la zona respecto a la rueda de cuatro salidas. Solo confirma el primer paso si lo ves abierto. Si se corta, cambia a «Está cerrado». Para otra visita pulsa **Nueva instancia**. Cerrar borra estas pistas. Si la zona y el objetivo son compatibles, **Mostrar flecha en la guía** traslada expresamente el rumbo de prueba al panel de juego. La consulta deja intactos el personaje, la zona activa y las recompensas.
-
-## Haz la primera ruta en un minuto
-
-1. [Entra en la guía](https://ghenwy.github.io/aeon-poe2-pathfinder/). El perfil **Bruja** empieza en Terrenos de caza.
-2. Pulsa **Siguiente mapa**. Si quedan mejoras sin confirmar, verás cuáles. Elige **Ver permanentes** para revisar el desvío.
-3. Pulsa **Ver Villafrey**. Marca los altares cuando los hayas limpiado. Después confirma la mejora de espíritu.
-4. Cambia a **Duelista**. Su lista sigue intacta. Puedes crear un perfil por personaje y liga.
-
-<a href="https://ghenwy.github.io/aeon-poe2-pathfinder/"><img src="docs/previews/campaign.jpg" width="100%" alt="Guía de Terrenos de caza. Tres recomendaciones a la izquierda y los cinco permanentes a la derecha"></a>
-
-## Antes de dejar el acto I
-
-| Mejora | Dónde buscar | Qué comprobar |
-|---|---|---|
-| **+30 de espíritu** | Villafrey · Freythorn | Consumiste el cráneo del rey de las nieblas |
-| +10 % de resistencia al frío | Sierraclara · Clearfell | Usaste la recompensa de Beira |
-| +2 pasivas de conjunto de armas | Terrenos de caza · Hunting Grounds | Leíste el libro del cuervo repicador |
-| +2 pasivas de conjunto de armas | Tierras de cultivo de Ogham · Ogham Farmlands | Devolviste el laúd a Una |
-| +20 de vida máxima | Mansión de Ogham · Ogham Manor | Revisaste la mejora de Cirio antes de bajar al conde |
-
-¿Ya venías con un personaje del acceso anticipado? Deja **Sin confirmar** en lo que no recuerdes. En el **Cuaderno de zona** puedes corregir cualquier marca. El progreso es local, sin sincronización con tu cuenta de juego. Usa una sola ventana para editarlo. Si aparece un aviso de conflicto, apunta tus cambios antes de recargar la última copia. Si la copia es ilegible, la aplicación la conserva y los cambios nuevos solo duran esa sesión.
-
-## ¿En qué dirección voy?
+Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de cada decisión, en la [bitácora](bitacora.md).
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**Elige lo que quieres encontrar**
+### Guías
 
-Pulsa <kbd>F8</kbd> o **Navegación**. Elige Explorador, permanentes, un destino o el siguiente mapa. Puedes filtrar categorías y ver 1, 2, 3 o 5 sugerencias.
+Catorce builds de esbirros, espectros, bestias y genios, repartidas entre las diez clases. Cada una trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego.
 
-En **Todo el acto I** puedes recuperar objetivos que dejaste atrás. Con **Menos cambios de zona** se ordenan por los pasos entre mapas. Si dos están en la misma zona, se mantiene la prioridad de la guía.
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/guias/"><img src="docs/img/guias.jpg" alt="Portada de las guías. Las clases con sus builds, entre ellas Legión de tormenta, Hueste impía y Espíritu desbordado"></a>
 
-<a href="docs/previews/navigation.jpg"><img src="docs/previews/navigation.jpg" alt="Menú F8 con casillas de espíritu, pasivas, historia y jefes"></a>
+- [**Elegir clase**](https://ghenwy.github.io/aeon-poe2-atlas/guias/)
+- [Mejores espectros y bestias](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) · [Objetos comparados](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html)
+- [Cómo se calcula y qué falta por probar](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html)
 
 </td>
 <td width="50%" valign="top">
 
-**Prueba una pista de orientación**
+### PathFinder
 
-Selecciona **El enredo sombrío** e indica por qué borde entraste. Si llegaste por abajo, la guía te propondrá explorar al norte. Pulsa **No coincide** si la pista falla. **Nueva instancia** borra las pistas de la visita y conserva tus recompensas.
+Elige tu zona y confirma las mejoras que ya tienes. Antes de cambiar de mapa verás lo que dejas atrás.
 
-<a href="docs/previews/bearing.jpg"><img src="docs/previews/compact.jpg" width="320" alt="Panel compacto con brújula. Una entrada por el borde inferior sugiere buscar el paso al cementerio al norte"></a>
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="pathfinder/docs/previews/campaign.jpg" alt="PathFinder en Terrenos de caza, con tres recomendaciones y los cinco permanentes del acto I"></a>
+
+- [Probar la demo](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) en el navegador o en el móvil
+- [Ensayo de Windows](pathfinder/docs/escritorio.md) para quien quiera ayudar a probarlo
+- [Hoja de ruta hasta la 1.0](pathfinder/docs/ROADMAP.md)
 
 </td>
 </tr>
 </table>
 
-Hay pistas interactivas en cinco zonas. En tres de ellas se propone una dirección a partir de tu observación. Si buscas flechas para varios destinos y caminos calculados entre cruces, prueba el [Valle del eco](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html). **Ese mapa es ficticio**. La campaña usa referencias de la comunidad y no calcula tu posición exacta.
+### Filtros
 
-## ¿Qué pasa si el mapa se ha girado?
+1. Descarga un archivo de [filtros/1.0.1a](filtros/1.0.1a/). El de **Bruja** marca en morado los cetros, cascos y amuletos con nivel de esbirros. El de **Duelista** oculta el equipo blanco y azul.
+2. Cópialo en `Documentos/My Games/Path of Exile 2/`.
+3. En el juego, abre **Opciones → Juego → Filtro de objetos**, elígelo y pulsa la flecha de recarga.
 
-[Entra en el vado de los espejos](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants). Marca **Puente → Sur**. Quedan dos mapas con salidas distintas y la guía espera otra pista. Añade **Río → Este** para identificar un mapa. Quita ahora la pista del puente. Siguen siendo posibles dos mapas, pero en ambos el primer tramo va al este.
+Los dos parten del filtro de [NeverSink](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2). [Qué se ha comprobado](filtros/1.0.1a/bruja/verificacion.md).
 
-<a href="https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants"><img src="docs/previews/variants.jpg" width="100%" alt="Dos variantes ficticias que comparten el primer tramo hacia el río, aunque la salida final cambia de lado"></a>
+## Tus datos se quedan contigo
 
-Este ejercicio usa ocho orientaciones de un dibujo inventado. Falta comprobar con mapas reales si hay referencias suficientes para aplicar esta técnica durante la campaña.
-
-## Qué puedes probar en esta alfa
-
-| | Qué puedes hacer hoy |
-|---|---|
-| [Web y móvil](https://ghenwy.github.io/aeon-poe2-pathfinder/) | Seleccionar zona, consultar pistas, llevar la lista y leer una vez el último tramo de un registro que tú elijas. [Vista móvil](docs/previews/mobile.jpg). |
-| [Descarga web sin conexión](https://github.com/Ghenwy/aeon-poe2-pathfinder/archive/refs/heads/gh-pages.zip) | Descomprimir la carpeta completa y abrir `index.html`. El almacenamiento local depende del navegador. |
-| [Escritorio experimental](docs/escritorio.md) | Ventana Tauri, modo compacto, opción de mantenerla visible, F8 global opcional y seguimiento de nuevas escenas de `Client.txt`. Windows es la prioridad. macOS está en pruebas. |
+Las guías y la demo no piden cuenta y no llaman a ningún otro servidor. Tu progreso se guarda en el navegador que uses. La aplicación de Windows solo lee `Client.txt` si se lo permites.
 
 > [!IMPORTANT]
-> En escritorio se han ensayado registros simulados. El seguimiento de escenas no confirma recompensas ni interpreta el minimapa. No hay lectura de memoria, captura continua, automatización de acciones ni IA en ejecución.
+> Si nos cuentas un fallo, **no adjuntes tu Client.txt**. Lleva dentro tu chat. Si añades una captura, recorta los nombres.
 
-## ¿Tu mapa salió distinto?
-
-En las cinco zonas con pistas puedes abrir **Pruebas de campo** y anotar la salida que viste, si la referencia te sirvió o si no la encontraste. Los resultados se quedan en este dispositivo. [Cómo comprobar una pista](docs/atlas.md).
-
-Las instancias cambian y los parches también. [Cuéntanos qué encontraste](https://github.com/Ghenwy/aeon-poe2-pathfinder/issues/new?template=mapa.yml) indicando zona, parche, referencia visible y resultado. **No adjuntes tu Client.txt**. Si añades una captura, recorta el chat y los nombres.
+[Contar que una ruta o una recompensa no coincide](https://github.com/Ghenwy/aeon-poe2-atlas/issues/new?template=mapa.yml)
 
 <details>
-<summary><strong>Desarrollo, fuentes y pruebas</strong></summary>
+<summary><strong>Desarrollo, documentación y pruebas</strong></summary>
 
-Con Node.js 22.16 o superior, ejecuta estos comandos desde la raíz del repositorio.
+| Carpeta | Contenido |
+|---|---|
+| `guias/` | Sitio de guías y las herramientas que lo calculan |
+| `filtros/` | Una carpeta por versión de NeverSink |
+| `portal/` | Fuente de la web, sin dependencias ni compilación |
+| `pathfinder/` | Demo web y aplicación de Windows (Tauri 2) |
+| `herramientas/` | Control previo a cada subida y montaje de la web |
+| `docs/` | [Cómo encaja todo](docs/arquitectura.md), [cómo se publica](docs/publicar.md) y [qué no se publica nunca](docs/privacidad.md) |
+
+Con Node.js 22.16 o superior, desde la raíz del repositorio:
 
 ```sh
-node --test
-node tools/prepare.mjs
+git config core.hooksPath .githooks    # una vez por copia: activa el control de subidas
+node --test                            # pruebas de las herramientas y del motor de PathFinder
+node herramientas/revisar.mjs          # busca credenciales, rutas y datos personales
+node herramientas/componer-web.mjs     # monta la web en _web/
 ```
-
-Abre `site/index.html`. Para probar en Chromium instala Playwright para Python y su navegador. Ejecuta `python tests/browser_smoke.py` y `python tests/guide_smoke.py`.
-
-- [Estado de los veinte requisitos](docs/estado.md) · [Primera prueba en Windows](docs/prueba-windows.md)
-- [Cómo se comprueban las rutas y las recompensas](docs/atlas.md)
-- [Compilación y pruebas de escritorio](docs/escritorio.md) · [Publicación web](docs/publicacion.md)
-- [PRD](docs/PRD.md) · [Investigación](docs/investigacion.md) · [Bitácora](bitacora.md) · [Cambios](CHANGELOG.md)
-- [Pruebas del núcleo y navegador](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/core.yml) · [Escritorio](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml) · [Web](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/pages.yml)
 
 </details>
 
-Proyecto independiente de la comunidad. Path of Exile 2 pertenece a Grinding Gear Games. Sin afiliación ni aprobación oficial. Código bajo [licencia MIT](LICENSE). Ilustración de portada original generada para este proyecto. Las capturas proceden del demostrador en Chromium.
+Proyecto independiente de la comunidad. Path of Exile 2 pertenece a Grinding Gear Games. *This product isn't affiliated with or endorsed by Grinding Gear Games in any way.* Código bajo [licencia MIT](LICENSE). [Créditos y licencias de terceros](AVISOS-DE-TERCEROS.md).

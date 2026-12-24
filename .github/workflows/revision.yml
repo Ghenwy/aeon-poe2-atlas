@@ -1,0 +1,25 @@
+name: Revisión
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  privacidad:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node --test "herramientas/*.test.mjs"
+      - name: Archivos
+        run: node herramientas/revisar.mjs
+      - name: Commits de la propuesta
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.base_ref }}
+        run: node herramientas/revisar.mjs --historial HEAD --not "origin/$BASE"
+      - name: Filtros
+        run: node filtros/1.0.1a/bruja/pruebas.cjs
