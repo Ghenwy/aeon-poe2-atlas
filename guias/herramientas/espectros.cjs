@@ -1,5 +1,12 @@
 // Clasificación de espectros y bestias por daño base y reserva. Uso: node espectros.cjs [nivel de esbirro] [nombre]
 const D = require('./dps.cjs'), al = +(process.argv[2] || 40), T = D.AD[al], re = process.argv[3] && new RegExp(process.argv[3], 'i');
+// Dónde salen dos monstruos que en los datos no tienen lugar, según la wiki de espectros
+for (const [id, l] of [['NettleAntSummoned', ['Jungle Ruins (Act 3)', 'Infested Barrens (Act 3)']], ['LiquidElementalBlood', ['Aggorat (Act 3)']]]) D.Z[Object.keys(D.Z).find(k => k.endsWith('/' + id))].spawnLocation = l;
 const filas = Object.entries(D.Z).map(([id, m]) => ({ id, m, d: D.dano(m, al, { monstruo: true }) })).filter(f => f.d.total);
-module.exports = { filas, T };
+// Monstruos de la 1.0 que Path of Building aún no trae y que solo tienen un ataque normal. Cifras de su ficha en poe2db
+for (const [name, golpe, cada, life, spectreReservation, companionReservation, lugar] of [['Serrated Vermin', 1.25, .69, 1, 50, 30, 'Nexus of Nightmare (Act 6)']]) filas.push({ id: name, m: { name, life, spectreReservation, companionReservation, monsterCategory: 'Beast', spawnLocation: { 1: lugar } }, d: { total: T * golpe / cada, libre: { hit: T * golpe, rate: 1 / cada }, cds: [] } });
+/* La 1.0 abarató los espectros pequeños. Coste nuevo de cada coste antiguo, medido en el juego por la wiki de espectros de Truditoru. Desde 77 no cambia; entre dos medidas, se reparte */
+const COSTES = [[38, 24], [44, 28], [50, 32], [55, 39], [59, 44], [60, 48], [62, 50], [64, 53], [66, 56], [67, 58], [71, 65], [72, 68], [74, 71], [76, 74], [77, 77]];
+const coste = r => { if (!r || r >= 77) return r; if (r < 38) return Math.floor(r * .65); const i = COSTES.findIndex(c => c[0] > r), [a, b] = COSTES[i - 1], [c, d] = COSTES[i]; return Math.round(b + (d - b) * (r - a) / (c - a)); };
+module.exports = { filas, T, coste };
 if (require.main === module && re) for (const f of filas.filter(f => re.test(f.m.name))) { console.log('\n##', f.m.name, f.id.split('/').pop(), '| total', (f.d.total / T).toFixed(2), 'T | espectro', f.m.spectreReservation, '| compañero', f.m.companionReservation + '%', '| vida×' + f.m.life, '| tiempo de ataque', f.m.attackTime, '|', f.m.monsterCategory, '|', Object.values(f.m.spawnLocation || {}).join('; ').slice(0, 160)); for (const x of [f.d.libre, ...f.d.cds].filter(Boolean)) console.log('   ', x.n, '| golpe', (x.hit / T).toFixed(2), 'T | cada', (1 / x.rate).toFixed(2), 's | enfr.', x.cd || 0, '|', x.spell ? 'hechizo ' + x.tipo : 'ataque', '| área', x.area || '-', '|', Object.entries(x.cs || {}).filter(([k]) => /damage|projectile|chain|area|duration/.test(k)).map(([k, v]) => k + '=' + v).join('; ').slice(0, 230)); }

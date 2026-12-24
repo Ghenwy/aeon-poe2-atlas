@@ -28,7 +28,7 @@ El fuego sí le sirve al propio enjambre si alguien quema al enemigo: con un sab
 | Qué llevar | Infernalista, pasiva Vasallo de K'Tash: 2 puntos de ascendencia. Espíritus encolerizados activado: 30 de Espíritu. El Magus no gasta. [Dato] |
 | Hechizos | Muro de fuego y Bomba viviente. Sale una calavera por cada 1,5 m de radio, dos como mucho por hechizo. La bomba mide 2,5 m y saca una; con Área magnificada II llega a 3 m y saca dos. [Dato] Maxroll lo consigue con Cascada de hechizos |
 | Truco | Llévalos a nivel bajo. Las calaveras no dependen del nivel del hechizo, y el maná lo pagas tú. Es lo que hacen FIDISTI (muro a nivel 2) y Maxroll (bomba a nivel 3) |
-| Cuánto da | Contando con que el Magus mantiene la mitad de las calaveras, porque también maldice y expone: entre un 3 y un 4 % con espectros y entre un 10 y un 15 % con esqueletos. [Cálculo] |
+| Cuánto da | Contando con que el Magus mantiene la mitad de las calaveras, porque también maldice y expone: un 5 % con espectros y entre un 11 y un 16 % con esqueletos. [Cálculo] |
 | Quién lo juega | FIDISTI, LugoHQ y Mynriath lo publicaron entre el 15 y el 18 de diciembre |
 
 El tope es de 10 calaveras de 5 segundos, así que basta un hechizo de dos por segundo. Lanzar más no sirve; subir el tope, sí. Un 20 % de calidad en la gema da dos calaveras más, y Ejército prescindible, en el árbol, otras dos. [Dato]
@@ -46,13 +46,13 @@ Dos únicos baratos que, por lo que hemos visto, nadie junta: en poe.ninja, 38 p
 | Precio | 0,2 y 0,08 orbes de caos en poe.ninja el 24-12-2026 |
 | Cuántos | 10 zombis, 12 con Ejército prescindible, 13 o 14 con Sacrosanto, desde nivel 67. Sin gastar Espíritu. [Dato] |
 | Cuánto pegan | Un zombi potenciado pega un 189 % más a nivel 14 y un 253 % más a nivel 20. [Dato] |
-| Qué ganas | En campaña mata andando un 31 % más que los espectros con Infernalista, un 10 % más que con Liche y entre un 56 y un 72 % más que los esqueletos. En mapas se queda un 12 % por detrás de los espectros. [Cálculo] |
+| Qué ganas | En campaña mata andando un 4 % más que los espectros con Infernalista, un 15 % menos que con Liche y entre un 72 y un 109 % más que los esqueletos. En mapas se queda un 13 % por detrás de los espectros. [Cálculo] |
 | Qué pagas | Cada zombi que levantas te hace daño físico: el 20 % de tu vida máxima más tu escudo de energía. El cetro no da Espíritu. [Dato] |
-| Hasta cuándo | Con el equipo final pierde un 39 % frente a los espectros y queda a la altura de los esqueletos. [Cálculo] Es la guía [Los que no mueren](clases/bruja.html#bruja-zombis) |
+| Hasta cuándo | Con el equipo final pierde un 38 % frente a los espectros y queda a la altura de los esqueletos. [Cálculo] Es la guía [Los que no mueren](clases/bruja.html#bruja-zombis) |
 
 Se levantan de uno en uno y con el frasco a mano. Si te siguen al cambiar de zona no lo dice ningún texto. [Jugando] Reparación vil, en el árbol, les devuelve un 3 % de vida por segundo. [Dato]
 
-**Juntos.** Las calaveras gastan 30 de Espíritu, el enjambre 30 y los zombis nada. Con los 70 de las misiones de campaña caben los tres, más los dos guerreros gratis del cetro: entre 26 y 30 esbirros que pelean solos.
+**Juntos.** Las calaveras gastan 30 de Espíritu, el enjambre 30 y los zombis nada. Con los 60 de las misiones de campaña caben los tres, más los dos guerreros gratis del cetro: entre 26 y 30 esbirros que pelean solos.
 
 ### 3. Muro de fuego en el Magus: tres efectos con una gema
 
@@ -66,7 +66,23 @@ Frenesí voraz II ya no vale en Enjambre voraz. Pide esbirros que puedan recibir
 
 La cuenta supone que la Furia de un esbirro funciona como la tuya: un 1 % más de daño por punto, hasta 30. El propio juego recomienda Furia III para el enjambre, pero el valor no lo da ningún texto. [Jugando]
 
-## Druida: la Furia del Chamán corre por la manada
+## Druida: el Chamán convierte lo que no usa en ejército
+
+Es la base de sus [cuatro ejércitos de animales](clases/druida.html). Cada pieza se enciende sola: no hay que lanzar nada.
+
+| Pieza | Qué pasa | Cuánto vale |
+|---|---|---|
+| Huecos de vial vacíos | Flujo sagrado da 40 de Espíritu por cada uno, hasta seis. [Dato] Contamos cuatro en campaña y en mapas, y cinco al final: el medallón del Valle de los titanes, dos del cinturón, la Runa de liberación en el arma y el Ídolo de Maxarius en la armadura | Sin ellos, entre un 25 y un 28 % menos. [Cálculo] |
+| Furia que se reparte | Manantial furioso la deja al máximo, en 43, y Furia dominante, ungida, da a los esbirros un 1 % de daño por punto y un 2 % de velocidad de ataque por cada cinco. [Dato] | Sin las dos, entre un 14 y un 15 % menos. [Cálculo] |
+| Rayo de las runas | Cada Runa de liderazgo mayor da un 10 % del daño físico como rayo. [Dato] La probabilidad de electrocutar depende del rayo total, no de cada golpe. El Hormiguero da unos 50 por segundo | El enemigo recibe un 20 % más algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Hace innecesario al Mago de tormentas. [Cálculo] |
+| Efecto chamánico | Con Sabiduría de los maji, el Ídolo del adulador da además un 20 % del daño como caos a todos los aliados, no solo a los compañeros. [Dato] | |
+| Cetro temporal | Desde nivel 58 da Fugacidad: un aura con hasta un 8 % de velocidad de habilidad para tus aliados. En sus datos no aparece ninguna reserva de Espíritu. [Dato] | Un 5 % de daño. [Cálculo] |
+
+**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con un Cetro traqueteante en lugar del temporal hay dos gratis: un 39 % más de daño contra jefes y un 5 % menos andando. [Cálculo]
+
+**Hambre primigenia no.** Duplica la furia máxima, pero anula todos sus efectos, también lo que Furia dominante da a los esbirros. Así lo entiende Path of Building. [Dato]
+
+### La manada del alfa
 
 Tres manadas a la vez y una cadena que casi triplica su daño: ×2,9 en mapas y ×2,8 en el final. Los textos son [Dato]; los multiplicadores, [Cálculo], con los hombres lobo pegando como los lobos porque su ficha no da el daño.
 
@@ -82,7 +98,7 @@ Tres manadas a la vez y una cadena que casi triplica su daño: ×2,9 en mapas y 
 
 Son 19 animales por 60 de Espíritu. A cambio, la manada solo ataca si has pegado cuerpo a cuerpo en los últimos 4 segundos o se lo ordenas. [Dato] No es andar y mirar: es entrar tú delante.
 
-El casco cuesta 3,8 orbes de caos y el talismán 0,08. Diez personajes de poe.ninja llevan los dos. Falta buscar la ruta del árbol.
+El casco cuesta 3,8 orbes de caos y el talismán 0,08. Diez personajes de poe.ninja llevan los dos. Con su propio árbol ya buscado se queda en 18 sobre 100 andando y en 22 contra jefes, así que no tiene guía. [Cálculo]
 
 ## Semillas para las demás clases
 
@@ -100,8 +116,9 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 
 | Combo | Por qué no |
 |---|---|
-| El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita entre un 34 y un 48 % de lo que el ejército mata andando. [Cálculo] |
-| El liche nonato con Su severa orden | Un no muerto raro que pega un 5 % más por cada no muerto que lleves. Mismo problema: entre un 52 y un 61 % menos. [Cálculo] |
+| El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita un 10 % de lo que el ejército mata andando en mapas y un 48 % al final. [Cálculo] |
+| El liche nonato con Su severa orden | Un no muerto raro que pega un 5 % más por cada no muerto que lleves. Mismo problema: entre un 31 y un 61 % menos. [Cálculo] |
+| Una especie de cada con Congregación | La gema da un 7 % más de daño por cada tipo distinto de no muerto que resucita. Con seis animales sería el mejor ejército de Druida, pero todos los espectros cuentan como un solo tipo: lo dicen dos hilos del foro oficial ([1](https://www.pathofexile.com/forum/view-thread/3750535), [2](https://www.pathofexile.com/forum/view-thread/3895113)) y así lo cuenta Path of Building |
 | Joyas | Ninguna enlaza unas invocaciones con otras, ni las únicas ni las normales. Dan daño, velocidad, vida o duración de ofrendas: suben números, no cambian cómo se juega. [Dato] |
 | Espíritus de Solerai en una build de esbirros | El Magus los saca, pero pegan con tus aumentos de hechizo, no con los de tus esbirros: unos 490 de daño por segundo entre los nueve a nivel 20, sin aumentos. [Cálculo] |
 | Viva imagen para sacar calaveras | 100 de Espíritu y un 80 % menos de velocidad de movimiento: se queda atrás. GGG solo ha confirmado el Magus |
@@ -113,6 +130,8 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 2. Levanta zombis y cambia de zona. ¿Siguen contigo?
 3. Con el Umbilicus puesto, ¿un zombi a punto de morir aguanta? ¿Cuánto tarda en volver a pegar bien?
 4. Con Furia III, ¿el enjambre muestra Furia?
+5. Con el Chamán, ata dos animales distintos y ponles Congregación. ¿Sube el daño en la ficha al sacar el segundo?
+6. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
 
 ## Para quien mantiene las guías
 

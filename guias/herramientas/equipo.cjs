@@ -1,32 +1,38 @@
 // Equipo de referencia por etapa. n = valor medio del modificador; se explica en la página de método.
+// electrocutado: parte del tiempo que un solo Mago de tormentas tiene electrocutado al enemigo. Dura 8 segundos, y la probabilidad es un 25 % por cada vez que su daño suma el umbral de un monstruo de ese nivel.
 // extra: % del daño que se gana como otro tipo. Caos si no se dice; base 'fis' si solo cuenta el daño físico
+const gema = require('./fuente-gemas.cjs');
+// pide y da: atributos que exige y que regala ese equipo. F, Fuerza; D, Destreza; I, Inteligencia. El Timbre pide 31 de Fuerza. Chober Chaber a una mano pide el triple de sus 100 de Inteligencia, y los Dedos de árbol perdonan la Fuerza y dan de 15 a 20
 const LIDERAZGO = { de: 'Runas de liderazgo', n: 20, como: 'ray', base: 'fis' };
 const E = {
   muertos: {
     campana: {
-      nivel: [{ de: 'gema a nivel 14', n: -6 }, { de: 'Trenchtimbre', n: 1 }, { de: 'cetro', n: 2 }],
-      espiritu: [{ de: 'misiones', n: 70 }, { de: 'cetro', n: 125 }], efi: [],
+      pide: { F: 31 },
+      nivel: [{ de: 'gema a nivel 11', n: -9 }, { de: 'Trenchtimbre', n: 1 }, { de: 'cetro', n: 2 }],
+      espiritu: [{ de: 'misiones', n: 60 }, { de: 'cetro', n: 125 }, { de: 'Amanecer envolvente', n: 100 }, { de: 'Runa de la floración', n: 28 }], efi: [{ de: 'Huesos de Ullr', n: 22, solo: 'muertos' }],
       inc: [{ de: 'cetro', n: 45 }, { de: 'Ofrenda de dolor', n: 45 }], vel: [{ de: 'Ofrenda de dolor', n: 26 }]
     },
     mapas: {
-      nivel: [{ de: 'gema a nivel 18', n: -2 }, { de: 'Chober Chaber', n: 2 }, { de: 'cetro', n: 3 }, { de: 'casco', n: 1 }, { de: 'amuleto', n: 2 }],
-      espiritu: [{ de: 'misiones', n: 110 }, { de: 'cetro', n: 145 }, { de: 'Chober Chaber', n: 50 }, { de: 'cuerpo', n: 45 }, { de: 'amuleto', n: 40 }],
-      efi: [{ de: 'Huesos de Ullr', n: 22, solo: 'muertos' }], extra: [LIDERAZGO], inc: [{ de: 'cetro', n: 80 }, { de: 'ídolo', n: 40 }, { de: 'Ofrenda de dolor', n: 66 }],
+      pide: { F: 31 },
+      nivel: [{ de: 'gema a nivel 15', n: -5 }, { de: 'Trenchtimbre', n: 2 }, { de: 'cetro', n: 3 }, { de: 'casco', n: 1 }, { de: 'amuleto', n: 2 }],
+      espiritu: [{ de: 'misiones', n: 100 }, { de: 'cetro', n: 145 }, { de: 'cuerpo', n: 45 }, { de: 'amuleto', n: 40 }],
+      electrocutado: .5, efi: [{ de: 'Huesos de Ullr', n: 22, solo: 'muertos' }], extra: [{ ...LIDERAZGO, de: 'Runa de liderazgo', n: 10 }], inc: [{ de: 'cetro', n: 80 }, { de: 'ídolo', n: 40 }, { de: 'Ofrenda de dolor', n: 66 }],
       vel: [{ de: 'cetro', n: 11, solo: 'ataque' }, { de: 'Ofrenda de dolor', n: 31 }]
     },
     final: {
+      pide: { I: 300 }, da: { F: 17 },
       nivel: [{ de: 'Chober Chaber', n: 2 }, { de: 'cetro', n: 4 }, { de: 'casco', n: 2 }, { de: 'amuleto', n: 3 }, { de: 'cinturón', n: 2 }],
       espiritu: [{ de: 'misiones', n: 110 }, { de: 'cetro', n: 163 }, { de: 'Chober Chaber', n: 50 }, { de: 'cuerpo', n: 59 }, { de: 'amuleto', n: 48 }],
-      efi: [{ de: 'Huesos de Ullr', n: 25, solo: 'muertos' }, { de: 'Ídolo de Ralakesh', n: 8 }, { de: 'cinturón', n: 8 }],
+      electrocutado: .7, efi: [{ de: 'Huesos de Ullr', n: 25, solo: 'muertos' }, { de: 'Ídolo de Ralakesh', n: 8 }, { de: 'cinturón', n: 8 }],
       inc: [{ de: 'cetro', n: 112 }, { de: 'ídolos', n: 80 }, { de: 'anillo', n: 30 }, { de: 'Ofrenda de dolor', n: 105 }],
       vel: [{ de: 'cetro', n: 15, solo: 'ataque' }, { de: 'anillo', n: 9 }, { de: 'Ofrenda de dolor', n: 45 }], extra: [{ de: 'Evergrasping Ring', n: 20 }, LIDERAZGO]
     }
   },
   zoo: {
-    campana: { nivel: [{ de: 'gema a nivel 14', n: -6 }, { de: 'casco', n: 1 }], espiritu: [{ de: 'misiones', n: 70 }, { de: 'cetro', n: 125 }], inc: [{ de: 'cetro', n: 45 }], vel: [], arma: [] },
+    campana: { nivel: [{ de: 'gema a nivel 11', n: -9 }, { de: 'casco', n: 1 }], espiritu: [{ de: 'misiones', n: 60 }, { de: 'cetro', n: 125 }, { de: 'Amanecer envolvente', n: 100 }, { de: 'Runa de la floración', n: 28 }], inc: [{ de: 'cetro', n: 45 }], vel: [], arma: [] },
     mapas: {
-      nivel: [{ de: 'gema a nivel 18', n: -2 }, { de: 'casco', n: 1 }, { de: 'amuleto', n: 2 }],
-      espiritu: [{ de: 'misiones', n: 110 }, { de: "Sylvan's Effigy", n: 160 }, { de: 'cuerpo', n: 45 }, { de: 'amuleto', n: 40 }], efi: [],
+      nivel: [{ de: 'gema a nivel 15', n: -5 }, { de: 'casco', n: 1 }, { de: 'amuleto', n: 2 }],
+      espiritu: [{ de: 'misiones', n: 100 }, { de: "Sylvan's Effigy", n: 160 }, { de: 'cuerpo', n: 45 }, { de: 'amuleto', n: 40 }], efi: [],
       inc: [{ de: "Sylvan's Effigy (objetivo marcado)", n: 75 }, { de: 'Ídolo del primate', n: 40 }], extra: [LIDERAZGO], vel: [], arma: []
     },
     final: {
@@ -46,6 +52,25 @@ const quita = (b, de) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k
 const porEtapa = (a, b, c) => e => e === 'campana' ? a : e === 'mapas' ? b : c;
 // Equipo de una build en cada etapa: el de referencia, lo que suma la ascendencia (extra) y las tropas (plan)
 const etapas = (base, extra, plan) => Object.fromEntries(ETAPAS.map(e => [e, { ...mezcla(E[base][e], (typeof extra === 'function' ? extra(e) : extra) || {}), plan: plan(e) }]));
-// Cada gema de asistencia ocupa un engarce: tres en campaña, cuatro en mapas y cinco al final
-const engarces = (e, lista) => lista.slice(0, porEtapa(3, 4, 5)(e));
-module.exports = { E, ETAPAS, mezcla, quita, porEtapa, etapas, engarces };
+/* ---------- Asistencias que ya puedes tener ----------
+   Una gema de asistencia de nivel 3 no se talla con una gema sin tallar de nivel 2, y las de nivel 3 no caen hasta el acto 3. tramo: desde qué nivel de personaje, hasta qué gema sin tallar cae y cuántos engarces tiene cada habilidad.
+   Los engarces los abren los orbes de joyero: el tercero, desde zonas de nivel 25; el cuarto, desde 45; el quinto, desde 65. Las de linaje se compran y piden nivel 65 */
+const TRAMOS = [{ desde: 1, grado: 1, n: 2 }, { desde: 16, grado: 2, n: 2 }, { desde: 25, grado: 2, n: 3 }, { desde: 33, grado: 3, n: 3 }, { desde: 45, grado: 4, n: 4 }, { desde: 55, grado: 5, n: 4 }, { desde: 65, grado: 5, n: 5, linaje: 1 }];
+const DE_ETAPA = { campana: TRAMOS[3], mapas: TRAMOS[5], final: TRAMOS[6] };
+// Mientras subes no se empala ni se remata todavía. Lo que se engarza hasta el acto 3, de más a menos importante, con alguna de sobra para los dos primeros actos
+const FISICO = ['Feeding Frenzy I', 'Brutality II', 'Rage I', 'Rapid Attacks I'], SUBE = {
+  enjambre: ['Overabundance I', 'Brutality II', 'Rage I', 'Rapid Attacks I'],
+  espiritus: ['Feeding Frenzy I', 'Rage I', 'Chaos Attunement', 'Fire Attunement', 'Elemental Armament II'], sabueso: ['Feeding Frenzy I', 'Chaos Attunement', 'Cold Attunement'], segador: ['Rage I', 'Feeding Frenzy I', 'Brutality II', 'Rapid Attacks I'], guardia: ['Multishot II', 'Feeding Frenzy I', 'Brutality II'],
+  tirador: ['Feeding Frenzy I', 'Brutality II', 'Heavy Projectiles II', 'Rapid Attacks I'], piromano: ['Feeding Frenzy I', 'Immolate', 'Chaos Attunement', 'Fire Attunement', 'Elemental Armament II'], escarcha: ['Feeding Frenzy I', 'Controlled Destruction', 'Cold Attunement', 'Heavy Projectiles II'],
+  arma: ['Rapid Attacks I', 'Elemental Armament II', 'Rage I', 'Fire Attunement']
+};
+const sube = t => SUBE[t] || FISICO;
+// Furia III tiene hermanas menores: Furia II y Furia I. Se pone la mayor que ya caiga
+const versiones = a => { const m = a.match(/^(.+) (I{1,3})$/); return m ? ['III', 'II', 'I'].slice(3 - m[2].length).map(r => m[1] + ' ' + r).filter(gema) : [a]; };
+// Las primeras de la lista que ya puedes tener en ese tramo. De cada familia cabe una por habilidad
+const elige = (lista, { grado, n, linaje }) => {
+  const lleva = new Set(), r = []; for (const a of lista.flatMap(versiones)) { const g = gema(a); if (r.length === n || lleva.has(g.gemFamily) || (g.tags.lineage ? !linaje : g.Tier > grado)) continue; lleva.add(g.gemFamily); r.push(a); } return r;
+};
+// Asistencias de la tropa t en una etapa: en campaña, las de mientras subes; después, las de su lista
+const engarces = (e, lista, t) => lista.length ? elige(e === 'campana' ? sube(t) : lista, DE_ETAPA[e]) : [];
+module.exports = { E, ETAPAS, TRAMOS, mezcla, quita, porEtapa, etapas, engarces, elige, sube };

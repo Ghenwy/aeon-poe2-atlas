@@ -126,3 +126,53 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Comprobado después de subir.** Los 207 archivos publicados son idénticos a los preparados. En la web ya publicada, una mejora marcada en PathFinder aparece en la portada, los filtros se descargan, y las direcciones antiguas y las que no existen llevan a donde deben. El portal estrena la etiqueta `portal-v0.1.0` y PathFinder, `pathfinder-v0.1.0-alpha.5`.
 
 **Siguiente paso.** Dar figura a las seis tropas que salen como llamas. Bruto, Clérigo y Mago de tormentas aparecen en nueve builds cada uno. Después, Desgarrador, Tirador y zombi.
+
+## 24-12-2026 · El Druida a fondo
+
+**Decisión.** El Druida va solo con animales, aunque las guías publicadas de Chamán lleven esqueletos y Guardias vaal. Los animales se capturan como espectros, sin límite, y los acompaña la Manada de lobos. La Ofrenda de dolor pide un esqueleto: queda como truco opcional y no entra en sus números.
+
+**Qué ha cambiado.**
+
+- Lo que hace bueno al Druida es el Chamán: cinco huecos de vial vacíos son 200 de Espíritu, un 27 % del daño del Hormiguero. Su furia, repartida con la unción Furia dominante, otro 15 %.
+- La primera elección fue el Emboscador del risco, el animal que más pega por Espíritu según los datos. La wiki de espectros de Truditoru avisa de que pasa demasiado tiempo esquivando. Lo sustituyen las dos Hormigas picadoras.
+- Un ejército con una especie de cada habría ganado gracias a Congregación. Se descartó: el juego cuenta todos los espectros como un solo tipo, según dos hilos del foro oficial y Path of Building.
+- El Oráculo se calculó con el radio de Realidades entrelazadas del 1.0.1, muy grande. El texto en español todavía dice mediano. Queda un 15 % por detrás del Chamán.
+- La electrocución dejó de contarse como permanente, también en la Bruja. La probabilidad depende del daño de rayo total frente al umbral de un monstruo de su nivel.
+- Los costes de los espectros son los que ha medido en el juego la wiki de espectros. Los índices de campaña se miden ya sobre el mejor de todas las clases, como los otros dos.
+
+**Comprobado.** El daño base de 28 de los 36 espectros que alguien midió en el juego en la 0.5 coincide con el nuestro a menos de un 3 %. Seis búsquedas del árbol del Chamán llegan a la misma nota.
+
+**Sin comprobar.** Nada se ha jugado. Lo que más conviene mirar: si las hormigas del acto 6 se pueden capturar sin problema, cómo se mueven alrededor de un jefe y si la furia sube el daño en la ficha al ungir Furia dominante.
+
+**Siguiente paso.** El Caminante espiritual, con la Cazadora. Después, la Exploradora. En el portal faltan las figuras de la hormiga, la hiena centauro y el jabalí.
+
+## 24-12-2026 · Asistencias, Espíritu y atributos
+
+**Por qué.** Ghenwy, jugando Legión vaal, vio cosas que no cuadraban: Golpe de gracia II en campaña y mucho Espíritu sin decir de dónde sale. Tenía razón en las dos, y el repaso sacó una tercera: nadie había contado los atributos.
+
+**Qué ha cambiado.**
+
+- La etapa de campaña se paraba en el nivel 45, pero usaba asistencias de nivel 4 y 5, gemas de nivel 14, que piden nivel 58, y 70 de Espíritu de misiones, cuando ahí son 60. Ahora cada etapa usa solo lo que cae hasta ahí, y el archivo del juego marca cada asistencia por niveles.
+- Cada asistencia engarzada pide 5 de su atributo, y se suman todas. Con el consejo anterior, todo a Inteligencia, solo cabía una roja y una verde. Las listas se han vuelto a optimizar con ese coste: al final cada ejército pega lo mismo que antes, 4 puntos arriba o abajo, y Legión vaal pide 45 de Fuerza en lugar de 95.
+- Chober Chaber a una mano triplica su requisito: 300 de Inteligencia. Se queda para el final, con el Timbre de trinchera como alternativa.
+- Electrocución dobla el tiempo que el Mago de tormentas tiene electrocutado al enemigo. La lleva el 91 % de quien juega con él y no estaba en nuestras listas.
+
+**Una lección.** El 76 % de los Infernalistas con enjambre le pone Frenesí voraz, y por eso estuvo a punto de volver a la guía. El historial de la gema en poe2db lo descarta: funcionaba por un fallo que arregló el 1.0.1. Que lo lleve mucha gente no prueba que sirva.
+
+**Comprobado.** Las pruebas miran que ninguna asistencia salga antes de poder tallarse, que nunca haya más de las que caben y que las fuentes de Espíritu sumen el total.
+
+**Sin comprobar.** Si el juego marca bien las asistencias por niveles en el planificador, y si deja poner Deliberación a la Guardia vaal: los datos dicen que sí, pero no hemos visto a nadie que la lleve.
+
+**Siguiente paso.** La Cazadora, con El gorila y El zoo ya calculados en una rama aparte. Falta adaptarla a estas etapas y rehacer su página de espectros, los objetos y el filtro de bestias.
+
+## 24-12-2026 · Cierre del día: la web al día
+
+**Decisión.** Ghenwy pide arreglar lo que haya, subirlo y sacar versión nueva de la web. Sale el Druida junto con la corrección de asistencias, Espíritu y atributos. La Cazadora nueva se queda en su rama local hasta terminarla, y en la web sigue la anterior con las correcciones generales.
+
+**Qué ha cambiado además.**
+
+- La portada dice de qué clase es cada ejército. Con dos clases ya no se deducía del nombre.
+- La figura de la Bruja salía en la cabecera del Druida, porque la regla valía para cualquier clase con tabla de ejércitos. Ahora es solo suya.
+- Cuatro comprobaciones salían en rojo en las etiquetas de versión. No fallaba el código: cada etiqueta repetía todas las pruebas y GitHub canceló las de macOS por falta de máquina. Las etiquetas ya no las lanzan.
+
+**Pendiente.** Terminar la Cazadora, dar figura a las nueve tropas que salen como llamas y al Druida, y probar en partida ejércitos, filtros y brújula.

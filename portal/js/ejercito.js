@@ -17,11 +17,19 @@
     eterno: { uno: "zombi", varios: "zombis", luz: "alma", escena: "zombi" },
     clerigo: { uno: "clérigo", varios: "clérigos", luz: "alma" },
     tormenta: { uno: "mago de tormentas", varios: "magos de tormentas", luz: "alma" },
+    lobos: { uno: "lobo", varios: "lobos", luz: "bestia", lamina: true },
+    picadora: { uno: "hormiga del acto 6", varios: "hormigas del acto 6", luz: "espectro", fem: true, escena: "hormigas" },
+    hormiga: { uno: "hormiga del acto 3", varios: "hormigas del acto 3", luz: "espectro", fem: true, escena: "hormigas" },
+    saqueador: { uno: "hiena centauro", varios: "hienas centauro", luz: "espectro", fem: true },
+    avispon: { uno: "avispa abrumadora", varios: "avispas abrumadoras", luz: "espectro", fem: true, escena: "avispa", lamina: true },
+    plaga: { uno: "enjambre de plaga", varios: "enjambres de plaga", luz: "espectro", escena: "avispa", lamina: true },
+    colmillo: { uno: "jabalí", varios: "jabalíes", luz: "espectro" },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
-  const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
+  const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
   const enEscena = (t) => TROPAS[t].escena ?? t;
   const nombre = (t, n) => TROPAS[t][n === 1 ? "uno" : "varios"];
+  const clase = (ej) => ATLAS.clases.find((c) => c.id === ej.clase).n;
   const lista = (l) => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
 
   /* Reparte el Espíritu en el orden de la guía, igual que guias/herramientas/ejercito.cjs. fuera: tropas que el jugador ha apagado. */
@@ -42,8 +50,8 @@
   const filasDe = (ej, etapa) => ej.ejercito[etapa].filas.map((f) => ({ ...f, cabe: f.uds || Math.max(...ETAPAS.map(([e]) => ej.ejercito[e].filas.find((x) => x.t === f.t)?.uds ?? 0)) }));
 
   /* La tropa que da nombre al ejército va primero: la que se lleva el Espíritu que sobra y las que se piden de tres en tres o más. */
-  function orden(ej) {
-    const filas = ej.ejercito.final.filas, suya = (f) => f.t === "eterno" || f.n === "resto" || (!f.unico && f.n > 2);
+  function orden(ej, etapa = "final") {
+    const filas = ej.ejercito[etapa].filas, suya = (f) => f.t === "eterno" || f.n === "resto" || (!f.unico && f.n > 2);
     const propias = filas.filter(suya).map((f) => f.t).sort((a, b) => DE_CERCA.includes(b) - DE_CERCA.includes(a));
     const resto = filas.map((f) => f.t).filter((t) => !propias.includes(t)).sort((a, b) => (b === "sabueso") - (a === "sabueso") || (a === "osamenta") - (b === "osamenta"));
     return { propias, resto, tarjetas: [...propias, ...TARJETAS.filter((t) => resto.includes(t))].slice(0, 4) };
@@ -59,5 +67,5 @@
   const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["jefe", "Contra jefes"]];
   const medidas = (ej) => `<dl class="medidas">${MEDIDAS.filter(([k]) => ej[k] !== null).map(([k, n]) => `<div class="${k}" style="--v:${ej[k]}%"><dt>${n}</dt><dd>${ej[k]}</dd></div>`).join("")}</dl>`;
 
-  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, lista, repartir, filasDe, orden, plan, medidas };
+  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, medidas };
 })();

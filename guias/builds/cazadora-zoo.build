@@ -11,39 +11,39 @@
   },
   {
    "id": "dexterity17",
-   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Relación de confianza\nElige Destreza"
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "dexterity16",
-   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Relación de confianza\nElige Destreza"
+   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "dexterity15",
-   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Relación de confianza\nElige Destreza"
+   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "dexterity18",
-   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Relación de confianza\nElige Destreza"
+   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "dexterity19",
-   "additional_text": "<gold>{Punto 6 de 110}\nTramo: Relación de confianza\nElige Destreza"
+   "additional_text": "<gold>{Punto 6 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "dexterity20",
-   "additional_text": "<gold>{Punto 7 de 110}\nTramo: Relación de confianza\nElige Destreza"
+   "additional_text": "<gold>{Punto 7 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "attributes29",
-   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Relación de confianza\nElige Destreza"
+   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "dexterity34",
-   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Relación de confianza\nElige Destreza"
+   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "attributes36",
-   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Relación de confianza\nElige Destreza"
+   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "dexterity12_",
@@ -199,15 +199,15 @@
   },
   {
    "id": "attributes20-",
-   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Aliado nutritivo\nElige Inteligencia"
   },
   {
    "id": "attributes19",
-   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Aliado nutritivo\nElige Inteligencia"
   },
   {
    "id": "dexterity64",
-   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Aliado nutritivo\nElige Inteligencia"
   },
   {
    "id": "duelist_minions3_",
@@ -275,31 +275,31 @@
   },
   {
    "id": "dexterity36",
-   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
   },
   {
    "id": "dexterity38",
-   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
   },
   {
    "id": "dexterity39",
-   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
   },
   {
    "id": "dexterity11",
-   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
   },
   {
    "id": "dexterity10",
-   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
   },
   {
    "id": "dexterity5",
-   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
   },
   {
    "id": "dexterity6",
-   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
   },
   {
    "id": "intelligence10",
@@ -335,19 +335,19 @@
   },
   {
    "id": "intelligence6",
-   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
   },
   {
    "id": "attributes21",
-   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
   },
   {
    "id": "attributes57",
-   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
   },
   {
    "id": "intelligence46",
-   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
+   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
   },
   {
    "id": "intelligence47",
@@ -483,52 +483,334 @@
    "id": "Metadata/Items/Gem/SkillGemTameBeast",
    "additional_text": "Compañero: Zekoa, el Aplastacráneos. La bestia con más daño base de las que se pueden domar. Empata con Puñoplateado poderoso, que es el mismo gorila.\nCompañeros: Saqueador del clan del sol y Jabalí colmillo siniestro. Con Efigie de Sylvan no hay límite de compañeros si son de tipos distintos. Reservan un porcentaje de tu Espíritu, así que para llevar más bestias hace falta eficiencia de reserva, no más Espíritu. El Saqueador va primero; el Jabalí, cuando quepa.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
-    "Metadata/Items/Gems/SupportGemRageThree",
-    "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-    "Metadata/Items/Gems/SupportGemHeavySwing",
-    "Metadata/Items/Gems/SupportGemMinionMastery"
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemWolfPack",
    "additional_text": "De 6 a 7 lobos. Con el daño añadido de tu maza son la mejor inversión de la build.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
-    "Metadata/Items/Gems/SupportGemRageThree",
-    "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-    "Metadata/Items/Gems/SupportGemHeavySwing",
-    "Metadata/Items/Gems/SupportGemMinionMastery"
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
    "additional_text": "Rompe la armadura de lo que toca. Con la armadura rota, el enemigo recibe un 25 % más de daño físico, y tus bestias pegan físico.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemRageThree",
-    "Metadata/Items/Gem/SupportGemCullingStrikeTwo",
-    "Metadata/Items/Gems/SupportGemBrutalityTwo",
-    "Metadata/Items/Gems/SupportGemUruksSmelting",
-    "Metadata/Items/Gems/SupportGemMartialTempoTwo"
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemOverabundance",
+     "level_interval": [
+      1,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      25,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemCullingStrike",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemCullingStrikeTwo",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemUruksSmelting",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "De linaje: no se talla, se compra. Pide 5 de Fuerza."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemPainOffering",
-   "additional_text": "A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto.",
+   "additional_text": "A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.",
    "support_skills": [
-    "Metadata/Items/Gem/SupportGemAblation",
-    "Metadata/Items/Gem/SupportGemDanseMacabre",
-    "Metadata/Items/Gems/SupportGemPersistenceTwo",
-    "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
-    "Metadata/Items/Gems/SupportGemMeatShieldTwo"
+    {
+     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+     "level_interval": [
+      1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMeatShield",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMeatShield",
+     "level_interval": [
+      25,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemDanseMacabre",
+     "level_interval": [
+      16,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemAblation",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSnipersMark",
    "additional_text": "Efigie de Sylvan sube el daño de tus compañeros contra el objetivo marcado.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemInspirationTwo",
-    "Metadata/Items/Gems/SupportGemPersistenceTwo"
+    {
+     "id": "Metadata/Items/Gems/SupportGemInspiration",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemPersistence",
+     "level_interval": [
+      1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemPersistenceTwo",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemInspirationTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    }
    ]
   }
  ],
@@ -536,7 +818,7 @@
   {
    "inventory_id": "Weapon1",
    "unique_name": "The Hammer of Faith",
-   "additional_text": "<gold>{El martillo de la fe}\nLo que cuenta es el daño medio por golpe, no la velocidad. Unos 660 con una tirada media y calidad al 20 %. Chober Chaber rinde lo mismo, por su +2 a esbirros y su Espíritu, y costaba 1 orbe exaltado el 24-12-2026. El martillo, unos 107. Engarza dos Runas de liderazgo mayores."
+   "additional_text": "<gold>{El martillo de la fe}\nLo que cuenta es el daño medio por golpe, no la velocidad. Unos 660 con una tirada media y calidad al 20 %. Chober Chaber rinde lo mismo, por su +2 a esbirros y su Espíritu, y costaba 1 orbe exaltado el 24-12-2026, pero a una mano pide 300 de Inteligencia. El martillo, unos 107. Engarza dos Runas de liderazgo mayores."
   },
   {
    "inventory_id": "Offhand1",
@@ -549,6 +831,19 @@
   },
   {
    "inventory_id": "BodyArmour1",
+   "level_interval": [
+    0,
+    59
+   ],
+   "unique_name": "Enfolding Dawn",
+   "additional_text": "<gold>{Amanecer envolvente}\nDa 100 de Espíritu, no pide nivel y costaba un orbe exaltado el 24-12-2026. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    60,
+    100
+   ],
    "additional_text": "<gold>{Rara con Espíritu y evasión}\nGuardián olvidado si te falta vida en los compañeros."
   },
   {

@@ -4,7 +4,7 @@ Para el parche 1.0.1 del juego. **Ninguno se ha cargado todavía en el juego.** 
 
 | Archivo | Para quién |
 |---|---|
-| `invocador/Invocador - No muertos.filter` | Esqueletos, espectros, zombis y calaveras |
+| `invocador/Invocador - No muertos.filter` | Esqueletos, espectros, zombis y calaveras. También los animales del Druida, que son espectros |
 | `invocador/Invocador - Bestias.filter` | Caminante espiritual |
 | `invocador/Invocador - Escudero y arma viviente.filter` | Caballero con Escudero y Herrero de Kitava |
 | `bruja/Bruja - Esbirros, 2 engarces y comercio.filter` | El filtro de Bruja de siempre, sobre la base nueva |
@@ -23,7 +23,7 @@ node --test herramientas/genera-filtros.test.mjs
 | Señal | Qué es |
 |---|---|
 | Naranja con estrella | La base de un único de la build. Sin identificar no se sabe cuál es |
-| Morado con rombo | Niveles de esbirros en una pieza identificada, o un Cetro traqueteante blanco para fabricar |
+| Morado con rombo | Niveles de esbirros en una pieza identificada, o un Cetro traqueteante o temporal blanco para fabricar |
 | Turquesa con hexágono | Una runa, un ídolo, una joya o un regalo del Génesis que usa la build |
 | Lavanda | Sin identificar. Puede traer niveles de esbirros |
 

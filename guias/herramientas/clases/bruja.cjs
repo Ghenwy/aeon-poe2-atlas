@@ -1,30 +1,34 @@
 // Las builds de la Bruja: qué calcula el simulador. Los textos están en textos/bruja.cjs.
 const { etapas, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
-/* Asistencias de cada tropa, de más a menos importantes, porque en campaña solo caben tres y en mapas, cuatro.
+/* Asistencias de cada tropa desde el acto 4, de más a menos importantes: en mapas caben cuatro y al final, cinco. Las de antes están en equipo.cjs.
+   Cada una pide 5 de su atributo y se suman todas. Una Bruja va sobrada de Inteligencia y justa de lo demás, así que una roja o una verde tiene que rendir medio punto de daño más que la azul que quita.
    El enjambre toca a todo lo que se acerca y nadie puede apuntarle: rompe la armadura, envenena y remata, y los demás escuadrones cobran por ello */
 const SOP = {
-  enjambre: ['Rage III', 'Culling Strike II', 'Brutality II', "Uruk's Smelting", 'Excision'],
-  espiritus: ['Feeding Frenzy II', 'Muster', 'Rage III', 'Fire Attunement', 'Elemental Armament II'],
-  tormenta: ['Overamplification', 'Feeding Frenzy II', 'Muster', 'Controlled Destruction', 'Elemental Penetration'],
-  segador: ['Feeding Frenzy II', 'Muster', 'Rage III', 'Impale', 'Brutality II'],
-  bruto: ['Feeding Frenzy II', 'Muster', 'Impale', 'Rage III', 'Brutality II'],
-  tirador: ['Feeding Frenzy II', 'Muster', 'Impale', 'Brutality II', 'Heft'],
-  piromano: ['Feeding Frenzy II', 'Muster', 'Fire Attunement', 'Elemental Armament II', 'Heavy Projectiles II'],
-  escarcha: ['Feeding Frenzy II', 'Muster', 'Controlled Destruction', 'Cold Attunement', 'Heavy Projectiles II'],
-  guardia: ['Multishot II', 'Feeding Frenzy II', 'Muster', 'Impale', 'Deliberation'],
-  osamenta: ['Feeding Frenzy II', 'Muster', 'Rage III', 'Impale', 'Brutality II'],
-  sabueso: ['Feeding Frenzy II', 'Rage III', 'Impale', 'Brutality II', 'Heavy Swing'],
-  eterno: ['Feeding Frenzy II', 'Muster', 'Rage III', 'Impale', 'Brutality II'],
+  enjambre: ['Culling Strike II', "Uruk's Smelting", 'Rage III', 'Overabundance I', 'Minion Mastery'],
+  tormenta: ['Overamplification', 'Shock', 'Muster', 'Feeding Frenzy II', 'Controlled Destruction'],
+  segador: ['Rage III', 'Muster', 'Feeding Frenzy II', 'Minion Mastery', 'Chaos Attunement'],
+  bruto: ['Muster', 'Feeding Frenzy II', 'Minion Mastery', 'Chaos Attunement', 'Cold Attunement'],
+  tirador: ['Muster', 'Feeding Frenzy II', 'Impale', 'Brutality II', 'Heft'],
+  piromano: ['Muster', 'Feeding Frenzy II', 'Elemental Focus', 'Fire Attunement', 'Elemental Armament II'],
+  escarcha: ['Muster', 'Feeding Frenzy II', 'Controlled Destruction', 'Elemental Focus', 'Cold Attunement'],
+  guardia: ['Multishot II', 'Muster', 'Feeding Frenzy II', 'Chaos Attunement', 'Minion Mastery'],
+  osamenta: ['Muster', 'Feeding Frenzy II', 'Rage III', 'Impale', 'Minion Mastery'],
+  sabueso: ['Feeding Frenzy II', 'Minion Mastery', 'Chaos Attunement', 'Last Gasp', 'Elemental Army'],
+  eterno: ['Muster', 'Feeding Frenzy II', 'Rage III', 'Impale', 'Brutality II'],
   // Los dos guerreros que regala el cetro están para recibir golpes y para las ofrendas. Su daño no cuenta
   guerrero: [], clerigo: [], blasfemia: []
 };
+// La tropa que da nombre a la build se lleva los atributos: ahí sí compensan las rojas y las verdes
+const GRUESO = {
+  guardia: ['Multishot II', 'Muster', 'Feeding Frenzy II', 'Impale', 'Deliberation'], bruto: ['Muster', 'Feeding Frenzy II', 'Impale', 'Rage III', 'Brutality II'], segador: ['Rage III', 'Muster', 'Feeding Frenzy II', 'Immolate', 'Minion Mastery']
+};
 // Con un sabueso cerca el enemigo está siempre ardiendo, así que Inmolar rinde más que lo que sustituye
 const ARDE = {
-  enjambre: ['Rage III', 'Culling Strike II', 'Immolate', "Uruk's Smelting", 'Excision'],
-  espiritus: ['Feeding Frenzy II', 'Muster', 'Rage III', 'Immolate', 'Elemental Armament II'],
-  piromano: ['Feeding Frenzy II', 'Muster', 'Immolate', 'Elemental Armament II', 'Fire Attunement']
+  enjambre: ['Culling Strike II', "Uruk's Smelting", 'Rage III', 'Immolate', 'Overabundance I'],
+  piromano: ['Muster', 'Feeding Frenzy II', 'Immolate', 'Elemental Focus', 'Elemental Armament II']
 };
-const FILA = ['Feeding Frenzy II', 'Muster', 'Impale', 'Rage III', 'Brutality II']; // guerreros que sí pelean
+const FILA = ['Muster', 'Feeding Frenzy II', 'Rage III', 'Impale', 'Minion Mastery']; // guerreros que sí pelean
+const CALAVERAS = ['Muster', 'Feeding Frenzy II', 'Rage III', 'Immolate', 'Elemental Focus'];
 // Los que acompañan a casi todos: el clérigo cura y revive, el mago electrocuta, el bruto intimida y Exhumar saca constructos de los caídos
 const NUCLEO = ['clerigo', 'tormenta', 'bruto', 'osamenta'];
 const HUECOS = 9; // de gemas de habilidad. No gastan hueco los guerreros del cetro ni lo que da la ascendencia
@@ -45,9 +49,9 @@ const SABUESOS = { infernal: () => 1, jauria: porEtapa(1, 3, 3) }, conMagus = as
 /* asc: ascendencia. grueso: la tropa que se lleva el Espíritu que sobra. con: acompañantes; mapas: los que caben en mapas. En campaña, antes: la tropa que hace de grueso hasta que llega la buena.
    Cada acompañante es una tropa, o [tropa, cuántas, asistencias] */
 const ejercito = ({ asc, grueso, con, mapas = con, antes = grueso, campana = ['osamenta'], mano }) => e => {
-  const sopDe = t => (SABUESOS[asc] && ARDE[t]) || SOP[t], lista = e === 'campana' ? campana : e === 'mapas' ? mapas : con;
-  const tropa = x => { const [t, n = 1, s] = [].concat(x); return t.startsWith('blasfemia:') ? { t: 'blasfemia', maldice: t.split(':')[1] } : { t, ...(t === 'osamenta' ? {} : { n }), sop: engarces(e, s || sopDe(t)) }; };
-  const ultimo = e === 'campana' ? antes : grueso, plan = [{ t: 'enjambre', sop: engarces(e, sopDe('enjambre')) }, ...(conMagus(asc) ? [{ t: 'espiritus', sop: engarces(e, sopDe('espiritus')) }] : []), ...(SABUESOS[asc] ? [{ t: 'sabueso', uds: SABUESOS[asc](e), sop: engarces(e, SOP.sabueso) }] : []), ...(ultimo === 'guerrero' || lista.some(x => [].concat(x)[0] === 'guerrero') ? [] : [{ t: 'guerrero', n: 2, sop: [] }]), ...lista.map(tropa), { t: ultimo, n: 'resto', sop: engarces(e, ultimo === 'guerrero' ? FILA : sopDe(ultimo)) }];
+  const sopDe = t => (t === grueso && GRUESO[t]) || (SABUESOS[asc] && ARDE[t]) || SOP[t], lista = e === 'campana' ? campana : e === 'mapas' ? mapas : con;
+  const tropa = x => { const [t, n = 1, s] = [].concat(x); return t.startsWith('blasfemia:') ? { t: 'blasfemia', maldice: t.split(':')[1] } : { t, ...(t === 'osamenta' ? {} : { n }), sop: engarces(e, s || sopDe(t), t) }; };
+  const ultimo = e === 'campana' ? antes : grueso, plan = [{ t: 'enjambre', sop: engarces(e, sopDe('enjambre'), 'enjambre') }, ...(conMagus(asc) ? [{ t: 'espiritus', sop: engarces(e, SABUESOS[asc] ? CALAVERAS : CALAVERAS.with(3, 'Fire Attunement'), 'espiritus') }] : []), ...(SABUESOS[asc] ? [{ t: 'sabueso', uds: SABUESOS[asc](e), sop: engarces(e, SOP.sabueso, 'sabueso') }] : []), ...(ultimo === 'guerrero' || lista.some(x => [].concat(x)[0] === 'guerrero') ? [] : [{ t: 'guerrero', n: 2, sop: [] }]), ...lista.map(tropa), { t: ultimo, n: 'resto', sop: engarces(e, ultimo === 'guerrero' ? FILA : sopDe(ultimo), ultimo) }];
   const gemas = plan.filter(g => !DE_BALDE.has(g.t)).length + 1 + (mano && e !== 'campana' ? 1 : 0); if (gemas > HUECOS) throw Error(`${grueso}: ${gemas} gemas y solo hay ${HUECOS} huecos`);
   return plan;
 };

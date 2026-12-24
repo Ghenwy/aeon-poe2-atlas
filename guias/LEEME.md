@@ -2,7 +2,7 @@
 
 Ejércitos de esbirros para Path of Exile 2, estudiados clase a clase. Se abre con doble clic en `index.html`: no necesita servidor ni instalación.
 
-La **Bruja** está hecha a fondo: nueve ejércitos, un árbol común y cada ascendencia comparada. **Cazadora**, **Guerrero** y **Duelista** tienen una guía cada una. Las demás clases esperan su turno en `estudio`, dentro de `herramientas/contenido.cjs`.
+Dos clases están hechas a fondo, con un árbol común y cada ascendencia comparada: la **Bruja**, con nueve ejércitos, y el **Druida**, con cuatro de animales. **Cazadora**, **Guerrero** y **Duelista** tienen una guía cada una. Las demás clases esperan su turno en `estudio`, dentro de `herramientas/contenido.cjs`.
 
 ## Criterio
 
@@ -30,14 +30,16 @@ La **Bruja** está hecha a fondo: nueve ejércitos, un árbol común y cada asce
 
 | Quieres cambiar | Toca, dentro de `herramientas/` |
 |---|---|
-| Qué tropas y asistencias lleva un ejército de Bruja, o su ascendencia | `clases/bruja.cjs`, y vuelve a resolver el árbol |
-| Lo que cuenta su guía | `textos/bruja.cjs` |
+| Qué tropas y asistencias lleva un ejército de Bruja o de Druida, o su ascendencia | `clases/bruja.cjs` o `clases/druida.cjs`, y vuelve a resolver el árbol |
+| Lo que cuenta su guía | `textos/bruja.cjs` o `textos/druida.cjs` |
 | Las demás builds | `plan-calculo.cjs` para el cálculo y `contenido.cjs` para los textos |
-| El equipo de referencia | `equipo.cjs` |
+| El equipo de referencia, y qué asistencias se llevan mientras subes | `equipo.cjs`. `TRAMOS` dice en qué nivel cae cada gema sin tallar y cuántos engarces hay |
+| Cómo se reparten los atributos | `atributos.cjs` |
+| De dónde sale el Espíritu | `ESPIRITU` para las fichas y `FUENTES` para la página de objetos, en `textos/comun.cjs` |
 | Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
 | El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css`. La cabecera es la del portal: si cambias una, cambia la otra |
 
-Para una clase nueva, haz como con la Bruja: un archivo en `clases/` con el cálculo y otro en `textos/`. Después, [lo que queda por hacer en la portada](../portal/AMPLIAR.md#una-clase-nueva).
+Para una clase nueva, haz como con esas dos: un archivo en `clases/` con el cálculo y otro en `textos/`. El primero exporta `builds` y `conOtra(id, ascendencia)`; el segundo, `clase`, con su `nucleo`, sus `ascendencias` y lo que se queda `fuera`, y `builds`. Añádelos a `plan-calculo.cjs` y a `contenido.cjs`. Después, [lo que queda por hacer en la portada](../portal/AMPLIAR.md#una-clase-nueva).
 
 ```sh
 cd guias/herramientas
@@ -48,7 +50,7 @@ node combos.cjs                                          # cuentas de COMBOS.md
 node legion-de-fuego.cjs                                 # archivo del juego de la guía suelta Legión de fuego
 ```
 
-Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que se rellenan con el cálculo. La lista está en `rellena()`, dentro de `genera-web.cjs`. La generación falla, en vez de publicar un dato falso, si la ruta deja de pasar por una pasiva citada o si una asistencia ya no se consigue en el juego.
+Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que se rellenan con el cálculo. La lista está en `rellena()`, dentro de `genera-web.cjs`. La generación falla, en vez de publicar un dato falso, si la ruta deja de pasar por una pasiva citada, si una asistencia ya no se consigue en el juego, si no sirve para la tropa que la lleva o si una pieza da Espíritu y nadie ha explicado de dónde sale.
 
 ## Datos
 

@@ -47,15 +47,15 @@
   },
   {
    "id": "intelligence15",
-   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
    "id": "intelligence16",
-   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
    "id": "intelligence86",
-   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
    "id": "minion_defence20",
@@ -87,7 +87,7 @@
   },
   {
    "id": "intelligence35_",
-   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Defensor pesado\nElige Fuerza"
   },
   {
    "id": "spells53",
@@ -103,11 +103,11 @@
   },
   {
    "id": "intelligence83",
-   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Defensor pesado\nElige Fuerza"
   },
   {
    "id": "intelligence37",
-   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Defensor pesado\nElige Destreza"
   },
   {
    "id": "intelligence38",
@@ -247,7 +247,7 @@
   },
   {
    "id": "intelligence84",
-   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Fusión\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Fusión\nElige Fuerza"
   },
   {
    "id": "energy_shield12",
@@ -263,7 +263,7 @@
   },
   {
    "id": "intelligence48",
-   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Señor de los horrores\nElige Destreza"
   },
   {
    "id": "minion_defence32",
@@ -291,15 +291,15 @@
   },
   {
    "id": "attributes14",
-   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Señor de los horrores\nElige Destreza"
   },
   {
    "id": "attributes13",
-   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Señor de los horrores\nElige Destreza"
   },
   {
    "id": "attributes83",
-   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Señor de los horrores\nElige Destreza"
   },
   {
    "id": "intelligence51",
@@ -367,7 +367,7 @@
   },
   {
    "id": "intelligence41__",
-   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Ejército prescindible\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Ejército prescindible\nElige Destreza"
   },
   {
    "id": "minion_reservation6",
@@ -483,99 +483,748 @@
    "id": "Metadata/Items/Gem/SkillGemUnearth",
    "additional_text": "Saca constructos de los cadáveres. Cada esqueleto tuyo que cae también deja uno, así que funciona contra jefes.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
-    "Metadata/Items/Gem/SupportGemMuster",
-    "Metadata/Items/Gems/SupportGemRageThree",
-    "Metadata/Items/Gem/SupportGemImpale",
-    "Metadata/Items/Gems/SupportGemBrutalityTwo"
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      16,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+     "level_interval": [
+      25,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemImpale",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemBindSpectre",
+   "additional_text": "Espectro: Guardia vaal. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "support_skills": [
+    {
+     "id": "Metadata/Items/Gems/SupportGemScattershot",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
+     "level_interval": [
+      16,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
    "additional_text": "Espectro: Guardia vaal. Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemScattershotTwo",
-    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
-    "Metadata/Items/Gem/SupportGemMuster",
-    "Metadata/Items/Gem/SupportGemImpale",
-    "Metadata/Items/Gem/SupportGemDeliberation"
+    {
+     "id": "Metadata/Items/Gems/SupportGemScattershot",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
+     "level_interval": [
+      16,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño. Mientras no compres Fundición de Uruk, usa Ataques rápidos II.",
+   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 9 orbes exaltados el 24-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemRageThree",
-    "Metadata/Items/Gem/SupportGemCullingStrikeTwo",
-    "Metadata/Items/Gems/SupportGemImmolate",
-    "Metadata/Items/Gems/SupportGemUruksSmelting",
-    "Metadata/Items/Gems/SupportGemExcision"
+    {
+     "id": "Metadata/Items/Gems/SupportGemOverabundance",
+     "level_interval": [
+      1,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      16,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      25,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemCullingStrike",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemImmolate",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemCullingStrikeTwo",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemUruksSmelting",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "De linaje: no se talla, se compra. Pide 5 de Fuerza."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
    "additional_text": "Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre. No necesitas su orden, Flecha de gas.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
-    "Metadata/Items/Gem/SupportGemMuster",
-    "Metadata/Items/Gem/SupportGemImpale",
-    "Metadata/Items/Gems/SupportGemBrutalityTwo",
-    "Metadata/Items/Gem/SupportGemHeft"
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemDeceleration",
+     "level_interval": [
+      1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      16,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+     "level_interval": [
+      25,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemDecelerationTwo",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemImpale",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemHeft",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
    "additional_text": "Calaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
-    "Metadata/Items/Gem/SupportGemMuster",
-    "Metadata/Items/Gems/SupportGemRageThree",
-    "Metadata/Items/Gems/SupportGemImmolate",
-    "Metadata/Items/Gems/SupportGemPrimalArmamentTwo"
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFireInfusion",
+     "level_interval": [
+      1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+     "level_interval": [
+      25,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemImmolate",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemElementalFocus",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalStormMage",
-   "additional_text": "Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño. Si un jefe tarda en electrocutarse, cambia Penetración elemental por Electrocución.",
+   "additional_text": "Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño mientras dura. Electrocución dobla la probabilidad: según nuestras cuentas, lo tiene así tres de cada cuatro segundos en mapas y nueve de cada diez al final.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemOvercharge",
-    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
-    "Metadata/Items/Gem/SupportGemMuster",
-    "Metadata/Items/Gems/SupportGemControlledDestruction",
-    "Metadata/Items/Gems/SupportGemElementalPenetration"
+    {
+     "id": "Metadata/Items/Gems/SupportGemConduction",
+     "level_interval": [
+      1,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
+     "level_interval": [
+      1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemOvercharge",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
    "additional_text": "Cura a los demás y levanta a los esqueletos caídos. No ataca.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemMeatShieldTwo",
-    "Metadata/Items/Gems/SupportGemElementalArmy",
-    "Metadata/Items/Gem/SupportGemLastGasp",
-    "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
-    "Metadata/Items/Gems/SupportGemMinionMastery"
+    {
+     "id": "Metadata/Items/Gems/SupportGemArcaneTempo",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemLastGasp",
+     "level_interval": [
+      1,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+     "level_interval": [
+      25,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemDeathmarch",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemDeathmarch",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalBrute",
    "additional_text": "Uno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.",
    "support_skills": [
-    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
-    "Metadata/Items/Gem/SupportGemMuster",
-    "Metadata/Items/Gem/SupportGemImpale",
-    "Metadata/Items/Gems/SupportGemRageThree",
-    "Metadata/Items/Gems/SupportGemBrutalityTwo"
+    {
+     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
+     "level_interval": [
+      1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemPainOffering",
-   "additional_text": "A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto.",
+   "additional_text": "A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.",
    "support_skills": [
-    "Metadata/Items/Gem/SupportGemAblation",
-    "Metadata/Items/Gem/SupportGemDanseMacabre",
-    "Metadata/Items/Gems/SupportGemPersistenceTwo",
-    "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
-    "Metadata/Items/Gems/SupportGemMeatShieldTwo"
+    {
+     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+     "level_interval": [
+      1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMeatShield",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMeatShield",
+     "level_interval": [
+      25,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemDanseMacabre",
+     "level_interval": [
+      16,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemAblation",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
    ]
   }
  ],
@@ -584,19 +1233,19 @@
    "inventory_id": "Weapon1",
    "level_interval": [
     0,
-    32
+    84
    ],
    "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. +1 o +2 al nivel de esbirros."
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. En mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre."
   },
   {
    "inventory_id": "Weapon1",
    "level_interval": [
-    33,
+    85,
     100
    ],
    "unique_name": "Chober Chaber",
-   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano. Engarza dos Runas de liderazgo mayores. Si te matan, cámbialo por un escudo Guardián prismático y llévate otros guantes: pierdes daño, pero ganas bloqueo y escudo de energía."
+   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un 9 % de daño. Engarza dos Runas de liderazgo mayores."
   },
   {
    "inventory_id": "Offhand1",
@@ -604,29 +1253,50 @@
   },
   {
    "inventory_id": "Helm1",
-   "additional_text": "<gold>{Raro con +2 a esbirros}\nEl resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva."
+   "additional_text": "<gold>{Raro con +2 a esbirros}\nEl resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Déjalo para el final: costaba casi 3 orbes divinos el 24-12-2026."
   },
   {
    "inventory_id": "BodyArmour1",
-   "additional_text": "<gold>{Rara con Espíritu y escudo de energía}\nHasta +61 de Espíritu. Amanecer envolvente da más, si aguantas sin las defensas de una rara."
+   "level_interval": [
+    0,
+    59
+   ],
+   "unique_name": "Enfolding Dawn",
+   "additional_text": "<gold>{Amanecer envolvente}\nDa 100 de Espíritu, no pide nivel y costaba un orbe exaltado el 24-12-2026. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    60,
+    100
+   ],
+   "additional_text": "<gold>{Rara con Espíritu y escudo de energía}\nHasta +61 de Espíritu e Inteligencia. Amanecer envolvente sigue dando más Espíritu, si aguantas sin las defensas de una rara."
   },
   {
    "inventory_id": "Gloves1",
    "level_interval": [
-    33,
+    0,
+    84
+   ],
+   "additional_text": "<gold>{Raros}\nResistencias, y Destreza o Inteligencia si te falta para las asistencias."
+  },
+  {
+   "inventory_id": "Gloves1",
+   "level_interval": [
+    85,
     100
    ],
    "unique_name": "Treefingers",
-   "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar el mazo a una mano y quitan su requisito de Fuerza."
+   "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta."
   },
   {
    "inventory_id": "Boots1",
    "unique_name": "Bones of Ullr",
-   "additional_text": "<gold>{Huesos de Ullr}\nDe 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %."
+   "additional_text": "<gold>{Huesos de Ullr}\nDesde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son: con el mismo Espíritu llevas uno más por cada cuatro. Costaban menos de 2 orbes de caos el 24-12-2026. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %."
   },
   {
    "inventory_id": "Amulet1",
-   "additional_text": "<gold>{Raro con +3 a esbirros y Espíritu}\nLleva la unción.\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+   "additional_text": "<gold>{Raro con +3 a esbirros y Espíritu}\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
   },
   {
    "inventory_id": "Ring1",

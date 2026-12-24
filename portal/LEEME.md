@@ -6,7 +6,7 @@ HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para a
 
 | Página | Qué enseña |
 |---|---|
-| `index.html` | Siete preguntas del jugador, un ejército para levantar, los nueve ordenados por daño, el árbol por clases, los filtros y PathFinder |
+| `index.html` | Siete preguntas del jugador, un ejército para levantar, los trece ordenados por daño, el árbol por clases, los filtros y PathFinder |
 | `bestiario.html` | Doce fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
 | `guia-visual.html` | Color, tipografía, sellos, piezas, movimiento y reglas de arte |
 | `404.html` | La que sirve GitHub cuando una dirección no existe |
@@ -49,7 +49,7 @@ El archivo de origen es el `data.json` de [poe2-skilltree-export](https://github
 ## Pruebas
 
 - `npm test` comprueba, sin navegador, que cabeceras, avisos, tropas, cuentas y colores coinciden con las guías, los filtros y PathFinder.
-- `python -B portal/herramientas/comprobar-coleccion.py` abre el portal, las guías y PathFinder como con doble clic, a 360, 820 y 1440 px, con y sin movimiento. Pasa revista a los nueve ejércitos y a las doce fichas. Necesita Playwright para Python y Chromium.
+- `python -B portal/herramientas/comprobar-coleccion.py` abre el portal, las guías y PathFinder como con doble clic, a 360, 820 y 1440 px, con y sin movimiento. Pasa revista a todos los ejércitos y a las doce fichas. Necesita Playwright para Python y Chromium.
 - `node portal/herramientas/cobertura.cjs` cuenta qué tropas de las guías tienen lámina y retrato.
 
 ## Reglas

@@ -40,14 +40,14 @@ const ESTILO = {
 const lista = l => l.map(x => `"${x}"`).join(' ');
 const regla = (nombre, condiciones, estilo) => [`Show # Invocador - ${nombre}`, ...condiciones, ...ESTILO[estilo]].join('\n\t');
 
-// El único cetro que regala guerreros esqueleto entre los que nombra NeverSink. Path of Building lista seis más que ya no aparecen en su filtro
-const CETROS = ['Rattling Sceptre'];
+// El Cetro traqueteante regala guerreros esqueleto: es el único entre los que nombra NeverSink. Path of Building lista seis más que ya no aparecen en su filtro. El Cetro temporal acelera a todo el ejército y es el del Druida
+const CETROS = ['Rattling Sceptre', 'Chronal Sceptre'];
 export const FILTROS_INVOCADOR = {
   'Invocador - No muertos': {
-    para: 'Ejércitos de no muertos: esqueletos, espectros, zombis y calaveras',
+    para: 'Ejércitos de no muertos: esqueletos, espectros, zombis y calaveras. También los animales del Druida, que son espectros',
     // Chober Chaber, Timbre de trinchera, Dedos de árbol, Huesos de Ullr, Anillo del agarre eterno, Vis Mortis, Amanecer envolvente, Manto de almas, Sacrosanto, Guardián prismático, Mano de lágrimas negras y Umbilicus Immortalis
     unicos: ['Leaden Greathammer', 'Spiked Club', 'Riveted Mitts', 'Lattice Sandals', 'Pearl Ring', "Scholar's Raiment", 'Pilgrim Vestments', 'Sacrificial Mantle', 'Corvus Mantle', 'Intricate Crest Shield', 'Rattling Sceptre', 'Rawhide Belt'],
-    engarces: ['Primate Idol', 'Snake Idol', 'Ancient Rune of the Horde', 'Greater Rune of Leadership', 'Idol of Ralakesh', 'Idol of the Sycophant', "Amanamu's Gaze", "Citaqualotl's Thesis", 'Carved Majesty'],
+    engarces: ['Primate Idol', 'Snake Idol', 'Ancient Rune of the Horde', 'Greater Rune of Leadership', 'Idol of Ralakesh', 'Idol of the Sycophant', "Amanamu's Gaze", "Citaqualotl's Thesis", 'Carved Majesty', 'Rune of the Blossom', 'Rune of Liberation', 'Idol of Maxarius'],
     joyas: ['Sapphire'], cetros: true
   },
   'Invocador - Bestias': {
@@ -76,8 +76,8 @@ export function genera(nombre) {
     regla('joyas con esbirros', ['Rarity Magic Rare', 'Class == "Jewels"', `BaseType == ${lista(f.joyas)}`], 'pieza'),
     regla('anillo y cinturón del Árbol del Génesis', [`BaseType == ${lista(['Signet Wombgift', 'Banded Wombgift'])}`], 'pieza'),
     ...(f.cetros ? [
-      regla('cetro con guerreros, base para fabricar', ['Rarity Normal', 'Corrupted False', 'Mirrored False', 'ItemLevel >= 78', `BaseType == ${lista(CETROS)}`], 'nivel'),
-      regla('cetro con guerreros sin identificar', ['Rarity Rare', 'Identified False', 'AreaLevel >= 65', `BaseType == ${lista(CETROS)}`], 'candidato')
+      regla('cetro de la build, base para fabricar', ['Rarity Normal', 'Corrupted False', 'Mirrored False', 'ItemLevel >= 78', `BaseType == ${lista(CETROS)}`], 'nivel'),
+      regla('cetro de la build sin identificar', ['Rarity Rare', 'Identified False', 'AreaLevel >= 65', `BaseType == ${lista(CETROS)}`], 'candidato')
     ] : []),
     regla('campaña, cetro sin identificar', ['Rarity Magic Rare', 'Class == "Sceptres"', 'Identified False', 'ItemLevel >= 2', 'AreaLevel <= 64'], 'candidato'),
     regla('campaña, casco o amuleto sin identificar', ['Rarity Magic Rare', 'Class == "Helmets" "Amulets"', 'Identified False', 'ItemLevel >= 5', 'AreaLevel <= 64'], 'candidato')

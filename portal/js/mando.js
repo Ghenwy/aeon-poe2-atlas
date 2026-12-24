@@ -1,6 +1,6 @@
 /* Panel de mando: elige ejército, reparte su Espíritu y mueve la escena. */
 (() => {
-  const { TROPAS, ETAPAS, enEscena, nombre, lista, repartir, filasDe, orden, plan, medidas } = Ejercito;
+  const { TROPAS, ETAPAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, medidas } = Ejercito;
 
   /* El orbe: un líquido que sube con el Espíritu. Sin WebGL queda un degradado con el mismo nivel. */
   const LIQUIDO = `
@@ -64,14 +64,14 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = texto;
-      b.onclick = () => { etapa = e; llenar(); };
+      b.onclick = () => { etapa = e; tarjetas(); llenar(); };
       $("etapas").append(b);
       return b;
     });
 
     function tarjetas() {
       $("medidas").innerHTML = medidas(ATLAS.builds[id]);
-      caja.replaceChildren(...orden(ATLAS.builds[id]).tarjetas.map((t) => {
+      caja.replaceChildren(...orden(ATLAS.builds[id], etapa).tarjetas.map((t) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = TROPAS[t].lamina ? "tropa-b" : "tropa-b sin-lamina";
@@ -99,7 +99,7 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
       });
       const demas = filas.filter((f) => !vistas.includes(f.t) && uds[f.t]), ultima = filas.find((f) => f.n === "resto");
       const contigo = filas.reduce((s, f) => s + (f.t === "osamenta" ? 0 : uds[f.t]), 0);
-      $("total").textContent = contigo === 1 ? "1 esbirro contigo" : contigo + " esbirros contigo";
+      $("total").textContent = `${clase(ej)}, ${contigo} ${contigo === 1 ? "esbirro" : "esbirros"} contigo`;
       $("mando-nota").textContent = [
         demas.length && "También van " + lista(demas.map((f) => uds[f.t] + " " + nombre(f.t, uds[f.t]))) + ".",
         !fuera.has(ultima.t) && `${ultima.coste - libre === 1 ? "Falta" : "Faltan"} ${ultima.coste - libre} de Espíritu para ${(uds[ultima.t] ? ["otro", "otra"] : ["el primer", "la primera"])[+!!TROPAS[ultima.t].fem]} ${nombre(ultima.t, 1)}.`,
