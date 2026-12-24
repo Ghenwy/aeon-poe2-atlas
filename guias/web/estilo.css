@@ -35,7 +35,8 @@ button,input{font:inherit;color:inherit}
 
 .cab,main,.pie{padding-inline:max(var(--canal),50vw - 620px)}
 .cab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 34px;padding-block:18px;border-bottom:1px solid var(--losa)}
-.marca{font-weight:600;color:var(--oro);text-decoration:none;margin-right:auto}
+.marca{font-weight:600;color:var(--oro);text-decoration:none}
+.fase{margin-right:auto;padding:4px 10px 5px;font-size:15px;line-height:1.1;color:#efd19c;border:1px solid #826637;border-radius:3px;white-space:nowrap}
 .cab nav{display:flex;flex-wrap:wrap;gap:2px 26px}
 .cab nav a{color:var(--hueso);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .cab nav a:hover,.cab nav a[aria-current]{border-color:var(--oro)}
