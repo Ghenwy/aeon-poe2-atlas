@@ -123,4 +123,6 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 
 **Sin comprobar.** La fluidez en un móvil de verdad. El juego ha cargado `bruja-tormenta.build` sin dar error, en la versión que aún no llevaba el espectro, y falta ver cómo queda en pantalla. Los filtros nuevos siguen sin cargarse.
 
+**Comprobado después de subir.** Los 207 archivos publicados son idénticos a los preparados. En la web ya publicada, una mejora marcada en PathFinder aparece en la portada, los filtros se descargan, y las direcciones antiguas y las que no existen llevan a donde deben. El portal estrena la etiqueta `portal-v0.1.0` y PathFinder, `pathfinder-v0.1.0-alpha.5`.
+
 **Siguiente paso.** Dar figura a las seis tropas que salen como llamas. Bruto, Clérigo y Mago de tormentas aparecen en nueve builds cada uno. Después, Desgarrador, Tirador y zombi.
