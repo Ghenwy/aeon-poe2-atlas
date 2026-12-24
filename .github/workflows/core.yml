@@ -1,6 +1,7 @@
 name: Offline core
 on:
   push:
+    branches: ['**'] # sin esto, cada etiqueta de versión repite las pruebas que main ya ha pasado
     paths: ['pathfinder/**', '.github/workflows/core.yml']
   pull_request:
     paths: ['pathfinder/**', '.github/workflows/core.yml']

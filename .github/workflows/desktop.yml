@@ -2,6 +2,7 @@ name: Desktop
 on:
   workflow_dispatch:
   push:
+    branches: ['**'] # las etiquetas de versión no repiten la compilación
     paths:
       - 'pathfinder/desktop/**'
       - 'pathfinder/src/**'
