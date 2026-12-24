@@ -1,3 +1,4 @@
+from rutas import TALLER,PORTAL
 from util2 import *
 spp=int(sys.argv[1]);random.seed(2)
 H,B=base_huesos(claro=(.46,.37,.24));hi=metal('hierro',c=(.2,.18,.16),oxido=(.07,.028,.012),cant=.5);cu=tela('cuero',c=(.09,.05,.028),c2=(.02,.012,.008),rotos=0)
@@ -14,4 +15,4 @@ for o in FRIO: o.data.energy*=1.5
 luz('POINT',(-.35,-.5,.42),14,(1,.62,.32),.12,grupo='f')
 s=sc()
 for o in FRIO: o.location.z*=1
-s.cycles.samples=spp;s.world.node_tree.nodes['Background'].inputs[0].default_value=(.02,.024,.026,1);os.makedirs('/tmp/r3/out/u',exist_ok=True);s.render.filepath='/tmp/r3/out/u/botas.png';bpy.ops.render.render(write_still=True)
+s.cycles.samples=spp;s.world.node_tree.nodes['Background'].inputs[0].default_value=(.02,.024,.026,1);os.makedirs(TALLER+'/out/u',exist_ok=True);s.render.filepath=TALLER+'/out/u/botas.png';bpy.ops.render.render(write_still=True)

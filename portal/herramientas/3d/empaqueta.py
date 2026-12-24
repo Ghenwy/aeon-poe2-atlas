@@ -1,7 +1,8 @@
 """PNG de Blender -> WebP recortado para la web + js/datos-renders.js"""
+from rutas import TALLER,PORTAL
 import json,os,glob
 from PIL import Image
-S='/tmp/r3/out/s/';O='/tmp/portal/img/legion/';os.makedirs(O,exist_ok=True)
+S=TALLER+'/out/s/';O=PORTAL+'/img/legion/';os.makedirs(O,exist_ok=True)
 ALTO=dict(piro=2.15,arana=1.56,sabueso=1.52,crane=.34,bruja=2.75);D={}
 for j in sorted(glob.glob(S+'*.json')):
     n=os.path.basename(j)[:-5];p=json.load(open(j))
@@ -17,7 +18,7 @@ for j in sorted(glob.glob(S+'*.json')):
     f.crop(b).save(O+n+'_f.webp',quality=82,method=6,alpha_quality=90)
     # la toma de fuego se suma: basta el color sobre negro, con su alfa para que no manche
     h.crop(b).save(O+n+'_h.webp',quality=80,method=6,alpha_quality=80)
-L=sorted(glob.glob('/tmp/r3/out/ll/*.png'))
+L=sorted(glob.glob(TALLER+'/out/ll/*.png'))
 if L:
     fr=[Image.open(x).convert('RGB') for x in L];w,h=fr[0].size;t=Image.new('RGBA',(w*len(fr),h))
     from PIL import ImageChops as IC,ImageMath
@@ -27,7 +28,7 @@ if L:
         v=np.asarray(x).astype('uint16');a=v.max(2);a=np.where(a<7,0,a);c=np.where(a[...,None]>0,v*255//np.maximum(a,1)[...,None],0)
         t.paste(Image.fromarray(np.dstack([c,a]).astype('uint8'),'RGBA'),(i*w,0))
     t.save(O+'llama.webp',quality=82,method=6);D['llama']=dict(w=w,h=h,n=len(fr))
-open('/tmp/portal/js/datos-renders.js','w').write('// Medidas de los renders de img/legion. Lo escribe herramientas/3d/empaqueta.py. No editar a mano.\nwindow.LEGION = '+json.dumps(D,separators=(',',':'))+';\n')
+open(PORTAL+'/js/datos-renders.js','w').write('// Medidas de los renders de img/legion. Lo escribe herramientas/3d/empaqueta.py. No editar a mano.\nwindow.LEGION = '+json.dumps(D,separators=(',',':'))+';\n')
 print(list(D),sum(os.path.getsize(x) for x in glob.glob(O+'*'))//1024,'KB')
 # --- láminas y retratos (las dos tomas ya sumadas, con llama)
 from PIL import ImageChops,ImageFilter,ImageDraw
@@ -58,7 +59,7 @@ if L:
         lamina('arana0',sal+'-constructos',w,h,(.37,.36,.78) if r else (.54,.5,1.9),(52,44,30))
         lamina('sabueso0',sal+'-sabuesos',w,h,(.31,.42,.62) if r else (.52,.5,1.62),(80,22,14))
         if not r: lamina('bruja','lamina-invocadora',w,h,(.40,.5,1.02),T1)
-U='/tmp/r3/out/u/';V='/tmp/portal/img/ui/';os.makedirs(V,exist_ok=True)
+U=TALLER+'/out/u/';V=PORTAL+'/img/ui/';os.makedirs(V,exist_ok=True)
 for n in('marco','orbe','remate','losa','placa','botas','nodo_off','nodo_on'):
     if os.path.exists(U+n+'.png'):
         a=Image.open(U+n+'.png');a=a if n not in('losa','placa') else a.convert('RGB')
@@ -72,4 +73,4 @@ except FileNotFoundError: pass
 
 # --- la nave, en sus dos luces
 for k,n in(('f','nave_2560_f'),('h','nave_1600_h')):
-    if os.path.exists(f'/tmp/r3/out/n/{n}.png'): Image.open(f'/tmp/r3/out/n/{n}.png').convert('RGB').save(O+f'nave_{k}.webp',quality=80 if k=='f' else 74,method=6)
+    if os.path.exists(TALLER+f'/out/n/{n}.png'): Image.open(TALLER+f'/out/n/{n}.png').convert('RGB').save(O+f'nave_{k}.webp',quality=80 if k=='f' else 74,method=6)

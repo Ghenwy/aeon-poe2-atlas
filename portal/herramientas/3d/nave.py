@@ -1,3 +1,4 @@
+from rutas import TALLER,PORTAL
 from util2 import *
 import numpy as np, json
 spp=int(sys.argv[1]);W_=int(sys.argv[2]);que=sys.argv[3] if len(sys.argv)>3 else 'fh';random.seed(11);r=random.uniform
@@ -76,7 +77,7 @@ o=objeto('fondo',vs,fs,P,False);m=o.modifiers.new('g','SOLIDIFY');m.thickness=1.
 circ=lambda R,y,m=120:[(R*math.cos(2*math.pi*k/m),y,CZ+R*math.sin(2*math.pi*k/m)) for k in range(m+1)]
 for R,b,dy in((RO+.55,.3,-.75),(RO+.1,.24,-.6),(RO-.1,.16,-.2),(RO+1.15,.18,-.72)): curva('aro',[circ(R,YF+dy)],b,P,3)
 # tracería = el árbol de pasivas de verdad
-A=json.load(open('/tmp/r3/arbol.json'));K=(RO-.15)/13300;L=[]
+A=json.load(open(TALLER+'/arbol.json'));K=(RO-.15)/13300;L=[]
 for a in A['a']:
     x1,y1,x2,y2=a[2:6]
     if len(a)>6 and a[6] is not None:
@@ -157,10 +158,10 @@ for o in FRIO+FUEGO: o.visible_camera=False
 s.cycles.volume_bounces=0;s.cycles.max_bounces=4;s.cycles.diffuse_bounces=2;s.cycles.volume_max_steps=64;s.render.image_settings.color_mode='RGB'
 s.cycles.use_light_tree=True;s.render.image_settings.file_format='PNG'
 import time
-os.makedirs('/tmp/r3/out/n',exist_ok=True);s.cycles.samples=spp;bg=s.world.node_tree.nodes['Background'].inputs[0]
+os.makedirs(TALLER+'/out/n',exist_ok=True);s.cycles.samples=spp;bg=s.world.node_tree.nodes['Background'].inputs[0]
 for k in que:
     for o in FRIO: o.hide_render=k=='h'
     cie.hide_render=k=='h'
     for o in FUEGO: o.hide_render=k=='f'
     bg.default_value=(0,0,0,1);emision(k=='h');t0=time.time()
-    s.render.filepath=f'/tmp/r3/out/n/nave_{W_}_{k}.png';bpy.ops.render.render(write_still=True);print('t',time.time()-t0)
+    s.render.filepath=TALLER+f'/out/n/nave_{W_}_{k}.png';bpy.ops.render.render(write_still=True);print('t',time.time()-t0)

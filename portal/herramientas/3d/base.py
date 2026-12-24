@@ -1,7 +1,8 @@
 """Esqueleto anatómico -> piezas por hueso, en metros, pies en z=0, mirando a -Y."""
+from rutas import TALLER,PORTAL
 import bpy, os, re, sys, math
 from mathutils import Vector, Matrix
-D='/tmp/r3/bp3d/BodyParts3D-main/assets/BodyParts3D_data/'
+D=TALLER+'/bp3d/BodyParts3D-main/assets/BodyParts3D_data/'
 def partes():
     n={}
     for l in open(D+'parts_list_e.txt',encoding='utf8').read().split('\n')[1:]:

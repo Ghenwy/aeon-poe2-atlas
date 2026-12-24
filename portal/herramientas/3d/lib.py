@@ -1,4 +1,5 @@
-import sys;sys.path.insert(0,'/tmp/r3/s')
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from rutas import TALLER,PORTAL
 from rig import *
 import mat, json, os
 from mathutils import noise
@@ -136,11 +137,11 @@ def emision(si):
             i.default_value=m['c0'] if si else (0,0,0,1)
 def tomas(nombre,spp=48,puntos=None,solo=None):
     """dos tomas: _f luz fría, _h solo fuego; en la web se suman y el fuego parpadea"""
-    s=sc();s.cycles.samples=spp;bg=s.world.node_tree.nodes['Background'].inputs[0];os.makedirs('/tmp/r3/out/s',exist_ok=True)
+    s=sc();s.cycles.samples=spp;bg=s.world.node_tree.nodes['Background'].inputs[0];os.makedirs(TALLER+'/out/s',exist_ok=True)
     for k in ('f','h'):
         if solo and k!=solo: continue
         for o in FRIO: o.hide_render=k=='h'
         for o in FUEGO: o.hide_render=k=='f'
         bg.default_value=(.006,.011,.013,1) if k=='f' else (0,0,0,1);emision(k=='h')
-        s.render.filepath=f'/tmp/r3/out/s/{nombre}_{k}.png';bpy.ops.render.render(write_still=True)
-    if puntos: json.dump({k:[proy(p) for p in v] for k,v in puntos.items()},open(f'/tmp/r3/out/s/{nombre}.json','w'))
+        s.render.filepath=TALLER+f'/out/s/{nombre}_{k}.png';bpy.ops.render.render(write_still=True)
+    if puntos: json.dump({k:[proy(p) for p in v] for k,v in puntos.items()},open(TALLER+f'/out/s/{nombre}.json','w'))

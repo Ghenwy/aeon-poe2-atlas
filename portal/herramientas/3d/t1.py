@@ -1,4 +1,5 @@
-import sys;sys.path.insert(0,'/tmp/r3/s')
+import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from rutas import TALLER,PORTAL
 import bpy
 bpy.ops.wm.read_factory_settings(use_empty=True)
 from base import *
@@ -11,4 +12,4 @@ print(mn,mx);
 for n in('frontal bone','mandible','right femur','left femur','right humerus','sacrum','body of sternum'):
     b=o[n].bound_box;print(n,[round(sum(c[k] for c in b)/8,3) for k in range(3)])
 print(sorted(o))
-bpy.ops.wm.save_as_mainfile(filepath='/tmp/r3/huesos.blend')
+bpy.ops.wm.save_as_mainfile(filepath=TALLER+'/huesos.blend')

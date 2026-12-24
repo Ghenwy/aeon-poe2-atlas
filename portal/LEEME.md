@@ -1,6 +1,8 @@
 # Portal AEON · Guía visual y mockups
 
-Preparado el 24-12-2026. Es un mockup navegable, sin publicar. Abre `index.html` con doble clic.
+**Identidad visual aprobada y cerrada el 24-12-2026.** Las páginas son maquetas navegables con datos de ejemplo. Abre `index.html` con doble clic.
+
+Para añadir criaturas o clases, lee [AMPLIAR.md](AMPLIAR.md).
 
 | Página | Qué enseña |
 |---|---|
@@ -9,7 +11,7 @@ Preparado el 24-12-2026. Es un mockup navegable, sin publicar. Abre `index.html`
 | `legion-de-fuego.html` | Plantilla de build: ruta, calculadora, objeto y combate |
 | `guia-visual.html` | Color, tipografía, ilustraciones, sellos, piezas, movimiento y reglas de arte |
 
-HTML, CSS y JavaScript sin dependencias ni compilación. Sirve tal cual en GitHub Pages.
+HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Sirve tal cual en GitHub Pages.
 
 ## Archivos
 

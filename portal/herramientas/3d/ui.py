@@ -1,3 +1,4 @@
+from rutas import TALLER,PORTAL
 from util2 import *
 import numpy as np
 que=sys.argv[1];spp=int(sys.argv[2]);random.seed(4);r=random.uniform
@@ -67,4 +68,4 @@ elif que in('losa','placa'):
     l.new(n.outputs['Fac'],q.inputs[0]);l.new(q.outputs[0],b.inputs['Base Color'])
     b1=N(t,'ShaderNodeBump',inp={'Strength':.7 if que=='losa' else 0,'Distance':.05});l.new(g.outputs[0],b1.inputs['Height']);b2=N(t,'ShaderNodeBump',inp={'Strength':.8 if que=='losa' else .45,'Distance':.12});l.new(n.outputs['Fac'],b2.inputs['Height']);l.new(b1.outputs[0],b2.inputs['Normal']);l.new(b2.outputs[0],b.inputs['Normal'])
     objeto('p',[(-9,0,-9),(9,0,-9),(9,0,9),(-9,0,9)],[(0,1,2,3)],m,False)
-os.makedirs('/tmp/r3/out/u',exist_ok=True);s.render.filepath=f'/tmp/r3/out/u/{que}.png';bpy.ops.render.render(write_still=True)
+os.makedirs(TALLER+'/out/u',exist_ok=True);s.render.filepath=TALLER+f'/out/u/{que}.png';bpy.ops.render.render(write_still=True)

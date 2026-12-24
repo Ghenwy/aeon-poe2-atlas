@@ -1,11 +1,12 @@
+from rutas import TALLER,PORTAL
 import bpy, math, re, random
 from mathutils import Vector, Matrix, Euler
 ORD='first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth'.split()
 def limpia():
     import os
-    if os.path.exists('/tmp/r3/norm.blend'):
-        bpy.ops.wm.open_mainfile(filepath='/tmp/r3/norm.blend');return {o.name:o for o in bpy.data.objects}
-    bpy.ops.wm.open_mainfile(filepath='/tmp/r3/huesos.blend')
+    if os.path.exists(TALLER+'/norm.blend'):
+        bpy.ops.wm.open_mainfile(filepath=TALLER+'/norm.blend');return {o.name:o for o in bpy.data.objects}
+    bpy.ops.wm.open_mainfile(filepath=TALLER+'/huesos.blend')
     H={}
     for o in list(bpy.data.objects):
         if 'trapezius' in o.name: bpy.data.objects.remove(o);continue
@@ -13,7 +14,7 @@ def limpia():
     for o in H.values():
         o.data.transform(Matrix.Translation((0,.09,0))@Matrix.Scale(.001 if o.dimensions.length>5 else 1,4)@o.matrix_world); o.matrix_world=Matrix()
         o.data.shade_smooth()
-    bpy.ops.wm.save_as_mainfile(filepath='/tmp/r3/norm.blend')
+    bpy.ops.wm.save_as_mainfile(filepath=TALLER+'/norm.blend')
     return H
 def cen(o):
     import numpy as np

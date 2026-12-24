@@ -1,4 +1,5 @@
 """Llama volumétrica en bucle: N fotogramas con el ruido girando en un círculo 4D."""
+from rutas import TALLER,PORTAL
 from lib import *
 n=int(sys.argv[1]);de=int(sys.argv[2]);pas=int(sys.argv[3])
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -40,9 +41,9 @@ s=sc();w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;w.node_tree.nodes['
 cd=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',cd);s.collection.objects.link(cam);cam.location=(0,-8,1);cam.rotation_euler=(D(90),0,0);cd.type='ORTHO';cd.ortho_scale=2.1;s.camera=cam
 s.render.engine='CYCLES';s.cycles.samples=10;s.cycles.use_denoising=True;s.cycles.volume_step_rate=.6;s.cycles.volume_max_steps=96;s.cycles.max_bounces=0
 s.render.resolution_x,s.render.resolution_y=128,208;cd.sensor_fit='VERTICAL';s.view_settings.view_transform='Standard';s.render.use_persistent_data=True
-os.makedirs('/tmp/r3/out/ll',exist_ok=True)
+os.makedirs(TALLER+'/out/ll',exist_ok=True)
 for f in range(de,n,pas):
     u=f/n
     for nom,o in(('A',0),('B',1)): t[nom].inputs['Location'].default_value=(3.1,1.7,-(u+(1-o))*1.5+4)   # A va una vuelta por delante
     mx.inputs[0].default_value=u
-    s.render.filepath=f'/tmp/r3/out/ll/{f:02d}.png';bpy.ops.render.render(write_still=True)
+    s.render.filepath=TALLER+f'/out/ll/{f:02d}.png';bpy.ops.render.render(write_still=True)
