@@ -43,6 +43,14 @@ test('cada gema de la ficha que se talla está en el archivo del juego, y ningun
   assert.ok(vistas >= 80, `solo ${vistas} gemas`);
 });
 
+// Con 0 Guardias vaal, los zombis cobraban en campaña el bono de Congregación de llevarlas. Necesita los datos descargados, que no están en Git
+test('una tropa que no cabe no cambia el daño de las demás', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {calcula} = (await import('./ejercito.cjs')).default, {builds} = (await import('./plan-calculo.cjs')).default; let vistas = 0;
+  for (const b of Object.values(builds)) for (const q of Object.values(b.equipo)) { if (!q.plan.length) continue; const r = calcula(q, {}, b.perfil), sobran = r.filas.filter(f => !f.uds).map(f => f.t); if (!sobran.length) continue; vistas++;
+    const s = calcula({...q, plan: q.plan.filter(g => !sobran.includes(g.t))}, {}, b.perfil); assert.deepEqual([r.andando, r.jefe], [s.andando, s.jefe], sobran.join()); }
+  assert.ok(vistas, 'ninguna etapa deja tropas fuera: esta prueba ya no prueba nada');
+});
+
 test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
   const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas)|undefined|NaN/);
   assert.deepEqual(T.clases.map(c => c.id).sort(), readdirSync(join(RAIZ, 'clases')).map(f => f.replace('.html', '')).sort()); assert.deepEqual(T.clases.flatMap(c => c.builds).sort(), Object.keys(B).sort());

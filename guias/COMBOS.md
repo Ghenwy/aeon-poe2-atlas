@@ -46,7 +46,7 @@ Dos únicos baratos que, por lo que hemos visto, nadie junta: en poe.ninja, 38 p
 | Precio | 0,2 y 0,08 orbes de caos en poe.ninja el 24-12-2026 |
 | Cuántos | 10 zombis, 12 con Ejército prescindible, 13 o 14 con Sacrosanto, desde nivel 67. Sin gastar Espíritu. [Dato] |
 | Cuánto pegan | Un zombi potenciado pega un 189 % más a nivel 14 y un 253 % más a nivel 20. [Dato] |
-| Qué ganas | En campaña mata andando un 38 % más que los espectros y entre un 60 y un 80 % más que los esqueletos. En mapas empata con los espectros. [Cálculo] |
+| Qué ganas | En campaña mata andando un 31 % más que los espectros con Infernalista, un 10 % más que con Liche y entre un 56 y un 72 % más que los esqueletos. En mapas se queda un 12 % por detrás de los espectros. [Cálculo] |
 | Qué pagas | Cada zombi que levantas te hace daño físico: el 20 % de tu vida máxima más tu escudo de energía. El cetro no da Espíritu. [Dato] |
 | Hasta cuándo | Con el equipo final pierde un 39 % frente a los espectros y queda a la altura de los esqueletos. [Cálculo] Es la guía [Los que no mueren](clases/bruja.html#bruja-zombis) |
 

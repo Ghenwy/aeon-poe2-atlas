@@ -50,5 +50,9 @@ function prepara(b, perfil = {}) {
     return detalle ? { nivel, nivelEsbirro: 2 * nivel, espiritu: total, libre, clases, enemigo: { andando: ESC.andando.e, jefe: ESC.jefe.e }, filas: filasD, andando: Math.round(andando), jefe: Math.round(jefe) } : { andando, jefe };
   };
 }
-const calcula = (b, S, perfil) => prepara(b, perfil)(S, true);
+// Una tropa que no cabe no cuenta para Congregación ni le hace nada al enemigo: se repite la cuenta sin ella y su fila se queda a cero
+const calcula = (b, S, perfil) => {
+  const r = prepara(b, perfil)(S, true), caben = new Set(r.filas.filter(f => f.uds).map(f => f.t)); if (caben.size === r.filas.length) return r;
+  const q = prepara({ ...b, plan: b.plan.filter(g => caben.has(g.t)) }, perfil)(S, true); return { ...q, filas: r.filas.map(f => q.filas.find(x => x.t === f.t) || f) };
+};
 module.exports = { TROPAS, JOYA, prepara, calcula, titiritero, tot };

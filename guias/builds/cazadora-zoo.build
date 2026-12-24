@@ -541,7 +541,7 @@
   {
    "inventory_id": "Offhand1",
    "unique_name": "Sylvan's Effigy",
-   "additional_text": "<gold>{Efigie de Sylvan}\nCompañeros sin límite de número, el lobo azmeriano y 50 a 75 % de Espíritu. Engarza un Ídolo del adulador, que da a tus compañeros un 20 % del daño como otro elemento. En los demás huecos, Ídolos del primate."
+   "additional_text": "<gold>{Efigie de Sylvan}\nCompañeros sin límite de número, el lobo azmeriano y 50 a 75 % de Espíritu. Engarza Ídolos del primate, que dan un 40 % de daño a tus aliados. En el segundo hueco, uno del halcón rinde casi lo mismo."
   },
   {
    "inventory_id": "Helm1",

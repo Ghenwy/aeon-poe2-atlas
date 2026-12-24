@@ -117,8 +117,9 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 - Cada pieza enlaza a las demás por su carpeta del repositorio. Todo abre con doble clic y el montaje lo adapta al publicar. Desaparecen `--con-portal` y la portada provisional.
 - Corregida la ficha del pirómano: el Muro de fuego lo lanza el Magus demonio.
 - A los archivos `.build` de Bruja les faltaba la gema del espectro y al de la Cazadora, Domar bestia. El generador descartaba sin avisar una gema que no encontraba. Ahora se detiene, y una prueba compara cada ficha con su archivo.
+- La revisión automática de la propuesta de cambios encontró dos cuentas mal. Una tropa que no cabía sumaba al bono de Congregación de las demás: «Los que no mueren» baja un 5 % en campaña y sigue primero, pero Hueste impía queda a 9 puntos, un empate. El Ídolo del adulador contaba como caos en vez de como un elemento, que los jefes resisten: el Ídolo del primate pasa delante.
 
-**Comprobado.** Pasan 218 pruebas de Node, los casos del filtro de Bruja y los seis recorridos de navegador de PathFinder. El panel da los mismos esbirros que las guías en los nueve ejércitos y sus tres etapas. Chromium abre el portal, las guías y PathFinder a tres anchos, con y sin movimiento, sin errores ni desbordes. Con gráfica, la escena va a 60 fotogramas por segundo en PC y a tamaño de móvil.
+**Comprobado.** Pasan 219 pruebas de Node, los casos del filtro de Bruja y los seis recorridos de navegador de PathFinder. El panel da los mismos esbirros que las guías en los nueve ejércitos y sus tres etapas. Chromium abre el portal, las guías y PathFinder a tres anchos, con y sin movimiento, sin errores ni desbordes. Con gráfica, la escena va a 60 fotogramas por segundo en PC y a tamaño de móvil.
 
 **Sin comprobar.** La fluidez en un móvil de verdad. El juego ha cargado `bruja-tormenta.build` sin dar error, en la versión que aún no llevaba el espectro, y falta ver cómo queda en pantalla. Los filtros nuevos siguen sin cargarse.
 

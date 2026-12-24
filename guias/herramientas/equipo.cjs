@@ -27,14 +27,14 @@ const E = {
     mapas: {
       nivel: [{ de: 'gema a nivel 18', n: -2 }, { de: 'casco', n: 1 }, { de: 'amuleto', n: 2 }],
       espiritu: [{ de: 'misiones', n: 110 }, { de: "Sylvan's Effigy", n: 160 }, { de: 'cuerpo', n: 45 }, { de: 'amuleto', n: 40 }], efi: [],
-      inc: [{ de: "Sylvan's Effigy (objetivo marcado)", n: 75 }], extra: [{ de: 'Ídolo del adulador', n: 20, solo: 'comp' }, LIDERAZGO], vel: [], arma: []
+      inc: [{ de: "Sylvan's Effigy (objetivo marcado)", n: 75 }, { de: 'Ídolo del primate', n: 40 }], extra: [LIDERAZGO], vel: [], arma: []
     },
     final: {
       nivel: [{ de: 'casco', n: 2 }, { de: 'amuleto', n: 3 }, { de: 'cinturón', n: 2 }],
       espiritu: [{ de: 'misiones', n: 110 }, { de: "Sylvan's Effigy", n: 162 }, { de: 'cuerpo', n: 59 }, { de: 'amuleto', n: 48 }],
       efi: [{ de: 'cinturón', n: 8 }, { de: 'Ídolo de Ralakesh', n: 8 }],
-      inc: [{ de: "Sylvan's Effigy (objetivo marcado)", n: 75 }, { de: 'Ídolo del primate', n: 40 }, { de: 'anillo', n: 30 }],
-      vel: [{ de: 'anillo', n: 9 }], extra: [{ de: 'Evergrasping Ring', n: 20 }, { de: 'Ídolo del adulador', n: 20, solo: 'comp' }, LIDERAZGO], arma: []
+      inc: [{ de: "Sylvan's Effigy (objetivo marcado)", n: 75 }, { de: 'Ídolos del primate', n: 80 }, { de: 'anillo', n: 30 }],
+      vel: [{ de: 'anillo', n: 9 }], extra: [{ de: 'Evergrasping Ring', n: 20 }, LIDERAZGO], arma: []
     }
   }
 };
