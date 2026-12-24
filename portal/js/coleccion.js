@@ -21,7 +21,7 @@
       luz: "brasa", modelos: ["piro0","piro1","piro2","piro3","piro4","piro5"], efecto: "llama",
       alt: "Esqueleto encapuchado con una vasija de fuego en alto.",
       nota: "Reconócelo por la vasija en llamas. Ataca a distancia desde detrás de los guerreros.",
-      rasgos: [["Gema", "Pirómano esqueleto"], ["En tu guía", "En Legión de fuego, coloca el muro entre la fila de pirómanos y los enemigos."]]
+      rasgos: [["Gema", "Pirómano esqueleto"], ["En tu guía", "En Legión de fuego, el Muro de fuego lo lanza el Magus demonio. Los proyectiles que lo cruzan ganan fuego."]]
     },
     enjambre: {
       nombre: "Enjambre voraz", corto: "Enjambre", tipo: "Invocación · Insectos",

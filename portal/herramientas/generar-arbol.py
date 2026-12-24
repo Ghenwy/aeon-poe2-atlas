@@ -1,13 +1,15 @@
 """Convierte el data.json oficial de GGG (poe2-skilltree-export) en js/datos-arbol.js.
 
-Uso: python generar-arbol.py ruta/data.json ruta/js/datos-arbol.js
+Uso: python generar-arbol.py ruta/1.0.1.json ruta/js/datos-arbol.js
 
-Solo guarda geometría, nombres y qué pasivas mencionan esbirros. No copia arte.
+La versión del parche es el nombre del archivo. Solo guarda geometría, nombres y qué
+pasivas mencionan esbirros. No copia arte.
 """
 import json
-import math
 import re
 import sys
+from collections import deque
+from pathlib import Path
 
 ESBIRRO = re.compile(r"\bMinions?\b|\bUndead\b|\bSpectres?\b", re.I)
 COMPANERO = re.compile(r"\bCompanions?\b", re.I)
@@ -57,6 +59,19 @@ def recorrer(nodos, grupos, valido):
     return puntos, aristas
 
 
+def cerca(inicio, familias, vecinos, pasos=15):
+    """Cuántas pasivas de esbirros y de compañeros hay a esos pasos o menos de un inicio de clase."""
+    lejos, cola = {inicio: 0}, deque([inicio])
+    while cola:
+        nodo = cola.popleft()
+        if lejos[nodo] < pasos:
+            for otro in vecinos.get(nodo, []):
+                if otro not in lejos:
+                    lejos[otro] = lejos[nodo] + 1
+                    cola.append(otro)
+    return [sum(familias[n] == f for n in lejos) for f in (1, 2)]
+
+
 def main(origen, salida):
     datos = json.load(open(origen, encoding="utf-8"))
     nodos, grupos = datos["nodes"], datos["groups"]
@@ -77,8 +92,17 @@ def main(origen, salida):
             if pts:
                 ascendencias[asc["id"]] = {"nombre": asc["name"], "puntos": pts, "aristas": ars}
 
-    arbol = {"version": "1.0.0", "puntos": puntos, "aristas": aristas, "nombres": nombres, "ascendencias": ascendencias}
-    with open(salida, "w", encoding="utf-8") as f:
+    familias, vecinos = {p[0]: p[4] for p in puntos}, {}
+    for a, b, *_ in aristas:
+        vecinos.setdefault(a, []).append(b)
+        vecinos.setdefault(b, []).append(a)
+    inicios = {}
+    for k in familias:
+        for i in nodos[str(k)].get("classStartIndex") or []:
+            inicios[datos["classes"][i]["name"]] = [k, *cerca(k, familias, vecinos)]
+
+    arbol = {"version": Path(origen).stem, "puntos": puntos, "aristas": aristas, "nombres": nombres, "inicios": inicios, "ascendencias": ascendencias}
+    with open(salida, "w", encoding="utf-8", newline="\n") as f:
         f.write("// Generado con herramientas/generar-arbol.py. No editar a mano.\n")
         f.write("window.ARBOL = " + json.dumps(arbol, ensure_ascii=False, separators=(",", ":")) + ";\n")
     esb = sum(p[4] == 1 for p in puntos)

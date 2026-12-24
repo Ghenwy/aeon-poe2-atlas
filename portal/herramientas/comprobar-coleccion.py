@@ -1,5 +1,8 @@
-"""Prueba las páginas locales y la colección con Playwright para Python y Chromium."""
+"""Abre con doble clic, como un jugador, el portal, las guías y PathFinder, y usa la portada y el bestiario.
+Necesita Playwright para Python y Chromium. Sin argumentos prueba tres anchos con y sin movimiento.
+Para repartir el trabajo: comprobar-coleccion.py 360 reduce"""
 import json
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -62,24 +65,52 @@ def comprobar_coleccion(t, reducido):
     t.locator('#conjunto summary').click()
 
 
+def comprobar_portada(t, reducido):
+    t.locator('.escena.lista').wait_for()
+    assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/(escarcha|lobo|avispa)\\d_/.test(r.name))"), 'La portada carga modelos que no usa'
+    ejercitos = t.evaluate("""Object.values(ATLAS.builds).filter(b => b.campana !== null && b.andando !== null && b.jefe !== null)
+        .map(b => [b.n, b.ejercito.final.filas.reduce((s, f) => s + (f.t === 'osamenta' ? 0 : f.uds), 0)])""")
+    assert t.locator('#tablas li').count() == 3 * len(ejercitos)
+    # El ejército se levanta solo al poco de abrir. Después, la flecha los enseña todos y vuelve al primero.
+    t.wait_for_function("document.querySelector('#espiritu').value !== '0'")
+    vistos = {}
+    for _ in ejercitos:
+        vistos[t.locator('#ejercito').inner_text()] = int(t.locator('#total').inner_text().split()[0])
+        t.locator('[data-paso="1"]').click()
+    assert vistos == dict(ejercitos), vistos
+    assert t.locator('#ejercito').inner_text() == next(iter(vistos))
+    t.locator('.tropa-b').first.click()
+    assert t.locator('.tropa-b').first.locator('b').inner_text() == '0', 'Una tropa apagada no se cuenta'
+    t.locator('#espiritu').fill('0')
+    t.locator('#etapas button').first.click()
+    assert int(t.locator('#espiritu').input_value()) > 0, 'Cada etapa trae su Espíritu'
+    # Lo que se marca en PathFinder se lee en la portada.
+    t.evaluate("""localStorage.setItem('aeon-campaign-act1-v1', JSON.stringify(
+        {profiles: [{name: 'Prueba', zone: 'frey', status: {[Act1.critical[0].id]: 'done'}}], active: 0}))""")
+    t.reload(wait_until='load')
+    assert t.locator('#mejoras .firme').count() == 1
+    assert '«Prueba»' in t.locator('#pendiente').inner_text()
+
+
+PAGINAS = {
+    'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None,
+    'guias/index.html': None, 'guias/clases/bruja.html': None, 'guias/objetos.html': None, 'pathfinder/index.html': None,
+}
+anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    for ancho in [360,820,1440]:
-        for modo in ['reduce','no-preference']:
-            for pagina in ['index','bruja','legion-de-fuego','guia-visual']:
-                ruta = (portal / (pagina+'.html')).as_uri()
+    for ancho in anchos:
+        for modo in modos:
+            for pagina, usar in PAGINAS.items():
                 t = browser.new_page(viewport={'width':ancho,'height':940}, reduced_motion=modo)
                 t.set_default_timeout(9000)
                 fallos = []
                 t.on('pageerror', lambda e: fallos.append(str(e)))
                 t.on('requestfailed', lambda r: fallos.append(r.url))
-                t.goto(ruta,wait_until='load')
+                t.goto((portal.parent / pagina).as_uri(),wait_until='load')
                 t.evaluate('document.fonts.ready')
-                if pagina == 'guia-visual':
-                    comprobar_coleccion(t,modo=='reduce')
-                else:
-                    t.locator('.escena.lista').first.wait_for()
-                    assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/(escarcha|lobo|avispa)\\d_/.test(r.name))")
+                if usar:
+                    usar(t,modo=='reduce')
                 assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), (pagina,ancho)
                 assert not fallos, (pagina,ancho,modo,fallos)
                 t.close()

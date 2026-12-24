@@ -2,9 +2,13 @@
    Todo son renders propios en dos tomas: luz fría (_f) y luz de la familia (_h). Aquí se suman,
    y por eso el fuego puede parpadear y la nave se enciende con cada esbirro.
 
-   const escena = Legion.montar(contenedor, { foco: 0.64, mando: elemento });
-   escena.poner({ piromanos: 5, espiritus: 10, constructos: 14, sabuesos: 3 });
-   Con { retrato: true } sale solo la invocadora, en grande. */
+   const escena = Legion.montar(contenedor, { foco: 0.64, mando: elemento, plan: [["piromanos", 14], ["sabuesos", 1]] });
+   escena.poner({ piromanos: 5, sabuesos: 1 });
+   await escena.formar([["guardia", 14], ["espiritus", 14]]);
+   plan: cuántos caben como mucho de cada tropa. La primera se lleva los mejores sitios. Una tropa
+   sin modelo sale como una llama de alma, así la cuenta de la escena no miente.
+   libre: hasta dónde llega la tropa alta por la izquierda, para no pisar el texto.
+   Con { familias: ["lobos"] } cada tropa va a sus sitios de siempre, sin repartir. */
 (() => {
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
   const RUTA = "img/legion/";
@@ -25,7 +29,7 @@
   /* ---------- Bruma delante de la tropa ---------- */
   const NIEBLA = `
 precision mediump float;
-uniform vec2 uR; uniform float uT, uV; uniform vec2 uC; uniform vec3 uL;
+uniform vec2 uR; uniform float uT, uV; uniform vec2 uC;
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -37,7 +41,7 @@ void main(){
  float suelo=smoothstep(.30,.0,abs(u.y-uC.y+.12))*smoothstep(.36,.86,f+.16);
  float alto=.16*smoothstep(.5,.95,f)*smoothstep(1.,.45,u.y);
  float cerca=smoothstep(1.0,.0,abs(p.x-c.x));
- vec3 k=mix(vec3(.17,.29,.30),vec3(.50,.27,.13),uV*.75*cerca)+uL*.6;
+ vec3 k=mix(vec3(.17,.29,.30),vec3(.50,.27,.13),uV*.75*cerca);
  float a=suelo*.42+alto;
  gl_FragColor=vec4(k*a,a*.62);
 }`;
@@ -63,10 +67,9 @@ void main(){
     const a = gl.getAttribLocation(pr, "a");
     gl.enableVertexAttribArray(a);
     gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(["uR", "uT", "uV", "uC", "uL"].map((k) => [k, gl.getUniformLocation(pr, k)]));
-    return (t, vida, cx, cy, luz) => {
+    const u = Object.fromEntries(["uR", "uT", "uV", "uC"].map((k) => [k, gl.getUniformLocation(pr, k)]));
+    return (t, vida, cx, cy) => {
       gl.viewport(0, 0, lienzo.width, lienzo.height);
-      gl.uniform3f(u.uL, ...luz);
       gl.uniform2f(u.uR, lienzo.width, lienzo.height);
       gl.uniform1f(u.uT, t);
       gl.uniform1f(u.uV, vida);
@@ -144,7 +147,7 @@ void main(){
   const PUESTOS = {
     guerrero: [[3,-.08],[3,.08],[3,-.29],[3,.29]],
     guardia: [[1,-.38],[1,.38],[1,-.11],[1,.11]],
-    enjambre: [[2,.124],[2,-.12],[1,.325],[1,-.325]],
+    enjambre: [[2,.124],[2,-.12],[1,.325],[1,-.325],[2,.3],[1,-.17],[1,.21]],
     escarcha: [[2, -.248], [2, .248], [1, -.31], [1, .31], [1, -.16], [1, .157]],
     lobos: [[3, -.145], [3, .145], [2, -.40], [2, .4]],
     avispa: [[3, .384], [2, -.355]],
@@ -152,22 +155,43 @@ void main(){
     piromanos: [[2, -0.15], [2, 0.165], [1, -0.075], [1, 0.09], [2, 0.31], [2, -0.3], [1, -0.21], [1, 0.225], [1, 0.36], [1, -0.34], [2, -0.45], [2, 0.44], [1, -0.46], [1, 0.02]],
     constructos: [[3, 0.32], [3, -0.35], [2, -0.055], [3, 0.5], [3, -0.54], [2, 0.235], [2, -0.225], [2, 0.38], [2, -0.375], [1, -0.02], [1, 0.155], [1, -0.14], [1, 0.29], [1, -0.28]],
     sabuesos: [[3, -0.135], [3, 0.125], [2, 0.065]],
-    espiritus: [[2, -0.115], [2, 0.2], [1, -0.03], [1, 0.12], [2, -0.215], [2, 0.31], [1, -0.17], [1, 0.26], [2, 0.09], [1, 0.38]],
+    espiritus: [[2, -0.115], [2, 0.2], [1, -0.03], [1, 0.12], [2, -0.215], [2, 0.31], [1, -0.17], [1, 0.26], [2, 0.09], [1, 0.38], [2, -0.34], [1, -0.3], [2, 0.42], [1, 0.05]],
   };
   const FONDO = Array.from({ length: 17 }, (_, i) => -0.56 + i * 0.07);
+  // Sitios de una tropa numerosa según pelee de cerca o de lejos, y los que quedan libres para las demás.
+  const CERCA = ["guerrero", "bruto", "segador", "zombi"], VUELAN = ["espiritus", "enjambre"];
+  const FRENTE = [[3, .14], [3, -.15], [3, .275], [3, -.3], [2, .075], [2, -.075], [2, .205], [2, -.22], [3, .41], [3, -.44], [2, .34], [2, -.35], [1, .02], [1, .15], [1, -.12], [1, .27], [1, -.25]];
+  const DETRAS = [...PUESTOS.piromanos, [2, -.06], [2, .07], [1, .29]];
+  const LIBRES = [[2, .235], [2, -.225], [1, .155], [1, -.14], [3, .3], [3, -.3], [1, -.28], [1, .29], [2, .38], [2, -.375], [3, .43], [3, -.45], [1, .44], [1, -.4], [2, .07], [2, -.06]];
+  const SEPARA = [0, .045, .065, .12];
+  function repartir(plan, libre) {
+    const ocupado = [[], [], [], []], sitios = {};
+    plan.forEach(([tipo, n], i) => {
+      const vuela = VUELAN.includes(tipo), baja = ["constructos", "sabuesos"].includes(tipo), propios = [...(i ? PUESTOS[tipo] ?? [] : []), ...(CERCA.includes(tipo) ? FRENTE : DETRAS)];
+      sitios[tipo] = [];
+      for (const [fila, dx] of vuela ? PUESTOS[tipo] : [...propios, ...LIBRES]) {
+        if (sitios[tipo].length === n) break;
+        // Delante del todo nadie se planta encima de la invocadora.
+        if (!vuela && !baja && dx < libre) continue;
+        if (!vuela && (ocupado[fila].some((x) => Math.abs(x - dx) < SEPARA[fila]) || (fila === 3 && Math.abs(dx) < .11))) continue;
+        if (!vuela) ocupado[fila].push(dx);
+        sitios[tipo].push([fila, dx]);
+      }
+    });
+    return sitios;
+  }
   const MODELOS = {
     guerrero: ["guerrero0","guerrero1"], guardia: ["guardia0","guardia1"], enjambre: ["enjambre0","enjambre1"],
     escarcha: ["escarcha0", "escarcha1"], lobos: ["lobo0", "lobo1"], avispa: ["avispa2"], avispaB: ["avispa1"],
     piromanos: ["piro0", "piro1", "piro2", "piro3", "piro4", "piro5"], constructos: ["arana0", "arana1", "arana2"],
     sabuesos: ["sabueso0", "sabueso1"], espiritus: ["craneo0", "craneo1", "craneo2"],
   };
-  const TALLA = { piromanos: 1, constructos: .74, sabuesos: 1, espiritus: 1.75, fondo: 1,
-    escarcha: 1, lobos: .9, avispa: .77, avispaB: .77, guerrero: 1, guardia: 1, enjambre: .62 };
+  const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2 }; // las demás, 1
   const FAMILIA = { escarcha: "escarcha", lobos: "bestia", avispa: "espectro", avispaB: "bestia",
     guerrero: "alma", guardia: "espectro", enjambre: "bestia" };
 
   function montar(caja, opciones = {}) {
-    const cfg = { foco: 0.64, focoMovil: 0.5, lider: true, retrato: false, mando: null, ...opciones };
+    const cfg = { foco: 0.64, mando: null, libre: -1, ...opciones };
     const capa = (clase, etiqueta = "canvas") => {
       const l = document.createElement(etiqueta);
       l.className = clase;
@@ -175,15 +199,17 @@ void main(){
       caja.append(l);
       return l;
     };
-    const nave = capa("nave", "div"), brasas = capa("nave encendida", "div"), cielo = capa("cielo", "div"), tinte = capa("tinte", "div"), tropaL = capa("tropa"), frenteL = capa("bruma");
+    const nave = capa("nave", "div"), brasas = capa("nave encendida", "div"), tropaL = capa("tropa"), frenteL = capa("bruma");
     const frente = bruma(frenteL), c = tropaL.getContext("2d");
 
     let W = 0, H = 0, U = 0, arriba = 0, dpr = 1, foco = 0.5, figuras = [], lider = null, listo = false;
-    let t0 = performance.now(), previo = 0, tope = 1.75, lentos = 0, tono = [0, 0, 0], vida = 0, visible = true, pedido = 0;
+    let t0 = performance.now(), previo = 0, tope = 1.75, lentos = 0, vida = 0, visible = true, pedido = 0;
     const tipos = cfg.familias ?? ["piromanos", "espiritus", "constructos", "sabuesos"];
-    const cuenta = Object.fromEntries(tipos.map(k => [k, 0])), img = {};
+    let sitios = cfg.plan ? repartir(cfg.plan, cfg.libre) : Object.fromEntries(tipos.map(k => [k, PUESTOS[k]])), vez = 0;
+    const cuenta = Object.fromEntries(Object.keys(sitios).map(k => [k, 0])), img = {};
     const paleta = getComputedStyle(caja);
     const colores = Object.fromEntries(Object.entries(FAMILIA).map(([k, v]) => [k, paleta.getPropertyValue("--"+v).trim()]));
+    const alma = paleta.getPropertyValue("--alma").trim();
     const chispas = Array.from({ length: 80 }, (_, i) => ({ s: (i * 0.618) % 1, x: (i * 0.37) % 1, v: 0.5 + ((i * 0.77) % 1), a: (i * 0.53) % 1 }));
 
     /* Una figura a su tamaño final, con el velo de la distancia ya puesto. Se guarda por modelo y fila. */
@@ -215,25 +241,27 @@ void main(){
       hechas = new Map();
       figuras = [];
       const poner = (tipo, i, fila, dx, modelo, k = 1) => {
-        const F = FILAS[fila], r = azar(i * 91 + tipo.length * 977 + 5), talla = ((F.h * U) / 1.72) * TALLA[tipo] * k, id = tipo + i;
+        const F = FILAS[fila], r = azar(i * 91 + tipo.length * 977 + 5), talla = ((F.h * U) / 1.72) * (TALLA[tipo] ?? 1) * k, id = tipo + i;
         r();
-        figuras.push({ id, tipo, i, fila, x: W * foco + dx * ancho, y: arriba + U * (F.y + (r() - 0.5) * 0.012), talla, s: lamina(modelo, Math.round(talla), F.velo), voltea: false, fase: r() * 9, t: antes.get(id) ?? 0, espera: 0, azar: r });
+        figuras.push({ id, tipo, i, fila, x: W * foco + dx * ancho, y: arriba + U * (F.y + (r() - 0.5) * 0.012), talla, s: modelo && lamina(modelo, Math.round(talla), F.velo), voltea: false, fase: r() * 9, t: antes.get(id) ?? 0, espera: 0, azar: r });
         return figuras[figuras.length - 1];
       };
-      if (!cfg.retrato) {
-        if (modelos.piromanos.length) FONDO.forEach((dx, i) => { const f = poner("fondo", i, 0, dx + ((i * 0.37) % 1) * 0.03, modelos.piromanos[(i * 5) % modelos.piromanos.length]); f.voltea = i % 2 === 1; });
-        for (const tipo in PUESTOS) if (modelos[tipo].length) PUESTOS[tipo].forEach(([fila, dx], i) => {
-          const f = poner(tipo, i, fila, dx, modelos[tipo][i % modelos[tipo].length], tipo === "espiritus" ? 0.72 + ((i * 0.37) % 0.42) : 1);
-          f.voltea = ["sabuesos","lobos","avispa","avispaB"].includes(tipo) ? dx > 0 : dx > 0 === (i % 3 !== 0);
-          if (tipo === "sabuesos") f.y -= U * 0.022; // que el panel de mando no les tape las zarpas
-          if (tipo === "enjambre") f.y -= U * .20;
-          if (tipo === "espiritus") f.vuelo = U * (0.15 + ((i * 0.618) % 1) * (W < 760 * dpr ? 0.16 : 0.24));
-        });
-      }
+      // La multitud del fondo son siluetas de la primera tropa de a pie que tenga modelo.
+      const multitud = modelos[Object.keys(sitios).find((k) => ![...VUELAN, "constructos", "sabuesos"].includes(k) && modelos[k]?.length)] ?? [];
+      if (multitud.length) FONDO.forEach((dx, i) => { const f = poner("fondo", i, 0, dx + ((i * 0.37) % 1) * 0.03, multitud[(i * 5) % multitud.length]); f.voltea = i % 2 === 1; });
+      for (const tipo in sitios) sitios[tipo].forEach(([fila, dx], i) => {
+        const suyos = modelos[tipo];
+        if (suyos && !suyos.length) return;
+        const f = poner(tipo, i, fila, dx, suyos?.[i % suyos.length], tipo === "espiritus" ? 0.72 + ((i * 0.37) % 0.42) : 1);
+        f.voltea = ["sabuesos","lobos","avispa","avispaB"].includes(tipo) ? dx > 0 : dx > 0 === (i % 3 !== 0);
+        if (tipo === "sabuesos") f.y -= U * 0.022; // que el panel de mando no les tape las zarpas
+        if (tipo === "enjambre") f.y -= U * .20;
+        if (tipo === "espiritus") f.vuelo = U * (0.15 + ((i * 0.618) % 1) * (W < 760 * dpr ? 0.16 : 0.24));
+      });
       figuras.sort((a, b) => a.fila - b.fila || (a.tipo === "espiritus") - (b.tipo === "espiritus") || a.y - b.y);
-      if (cfg.lider && hay("bruja")) {
-        const talla = cfg.retrato ? Math.min(H * (W < 760 * dpr ? 0.5 : 0.84), W * 1.1) / 2.5 : (U * 0.375) / 1.72;
-        lider = { x: W * foco, y: cfg.retrato ? (W < 760 * dpr ? H * 0.6 : H * 0.95) : arriba + U * (FILAS[2].y + 0.022), s: lamina("bruja", Math.round(talla), 0), talla };
+      if (hay("bruja")) {
+        const talla = (U * 0.375) / 1.72;
+        lider = { x: W * foco, y: arriba + U * (FILAS[2].y + 0.022), s: lamina("bruja", Math.round(talla), 0), talla };
       }
     }
 
@@ -241,17 +269,16 @@ void main(){
       const r = caja.getBoundingClientRect();
       if (!r.width || !r.height || !listo) return;
       dpr = Math.min(devicePixelRatio || 1, tope);
-      foco = r.width < 760 ? cfg.focoMovil : cfg.foco;
+      foco = r.width < 760 ? 0.5 : cfg.foco;
       caja.style.setProperty("--foco", foco * 100 + "%");
       // El suelo de la primera fila se apoya en el borde superior del panel de mando.
-      const suelo = cfg.mando ? cfg.mando.getBoundingClientRect().top - r.top + 6 : r.height * (cfg.retrato ? 0.9 : 0.8);
+      const suelo = cfg.mando ? cfg.mando.getBoundingClientRect().top - r.top + 6 : r.height * 0.8;
       // En el móvil la escena se encoge para dejar el texto encima, sobre fondo oscuro.
-      const estrecho = r.width < 760 && !cfg.retrato && !cfg.sinTexto;
+      const estrecho = r.width < 760 && !cfg.sinTexto;
       const alto = Math.max((suelo / FILAS[3].y) * (estrecho ? 0.74 : 1), (r.width * Math.max(foco, 1 - foco) * 2) / PROPORCION);
       const tapa = suelo - alto * FILAS[3].y;
       for (const n of [nave, brasas]) Object.assign(n.style, { height: alto + "px", width: alto * PROPORCION + "px", top: tapa + "px", left: r.width * foco - (alto * PROPORCION) / 2 + "px" });
-      // El sello de la ascendencia ocupa el rosetón de la nave.
-      Object.assign(cielo.style, { width: alto * 0.5 + "px", top: tapa + alto * 0.31 + "px", left: r.width * foco + "px" });
+      caja.style.setProperty("--fin", Math.min(1, (tapa + alto) / r.height) * 100 + "%");
       W = r.width * dpr; H = r.height * dpr; U = alto * dpr; arriba = tapa * dpr;
       tropaL.width = W; tropaL.height = H;
       frenteL.width = Math.max(2, r.width * 0.4); frenteL.height = Math.max(2, r.height * 0.4);
@@ -264,12 +291,35 @@ void main(){
     const temblor = (t, f) => 0.86 + Math.sin(t * 11 + f * 5) * 0.06 + Math.sin(t * 23.7 + f * 11) * 0.05;
 
     /* Llama renderizada en volumen: una tira de fotogramas en bucle. */
-    function llama(x, y, alto, t, fase, a = 1) {
+    function llama(x, y, alto, t, fase, a = 1, tira = img.llama) {
       const L = D.llama;
-      if (!img.llama) return;
+      if (!tira) return;
       const k = Math.floor((t * 22 + fase * 7) % L.n), w = (alto * L.w) / L.h;
       c.globalAlpha = a;
-      c.drawImage(img.llama, k * L.w, 0, L.w, L.h, x - w / 2, y - alto * 0.93, w, alto);
+      c.drawImage(tira, k * L.w, 0, L.w, L.h, x - w / 2, y - alto * 0.93, w, alto);
+    }
+    // La misma llama con la luz del alma, para la tropa que aún no tiene cuerpo.
+    function teñida(tira) {
+      const l = Object.assign(document.createElement("canvas"), { width: tira.width, height: tira.height }), g = l.getContext("2d");
+      for (const [modo, que] of [["source-over", tira], ["color", alma], ["destination-in", tira]]) {
+        g.globalCompositeOperation = modo;
+        if (que === alma) { g.fillStyle = alma; g.fillRect(0, 0, l.width, l.height); } else g.drawImage(que, 0, 0);
+      }
+      return l;
+    }
+    function pintarAlma(f, t, e) {
+      const alto = f.talla * 1.05 * e, y = f.y - f.talla * (0.34 + Math.sin(t * 1.3 + f.fase) * 0.05) * e, pulso = temblor(t, f.fase);
+      c.save();
+      c.globalCompositeOperation = "lighter";
+      c.save();
+      c.translate(f.x, f.y);
+      c.scale(1, 0.2);
+      luz(LUZ.alma, 0, 0, f.talla * 0.7, 0.55 * e * pulso);
+      c.restore();
+      luz(LUZ.alma, f.x, y - alto * 0.3, f.talla * 0.8, 0.42 * e * pulso);
+      llama(f.x, y, alto, t * 0.75, f.fase, e, img.almas);
+      luz(LUZ.alma, f.x, y - alto * 0.16, f.talla * 0.24, 0.9 * e * pulso);
+      c.restore();
     }
     function cuerpo(s, a, calor) {
       const x = -s.m.pie[0][0] * s.w, y = -s.m.pie[0][1] * s.h;
@@ -282,6 +332,7 @@ void main(){
     }
     // Reflejo en las losas mojadas y sombra de apoyo
     function apoyo(f, e, calor) {
+      if (f.tipo === "enjambre") return; // va por el aire
       const s = f.s;
       c.save();
       c.globalCompositeOperation = "source-over";
@@ -302,7 +353,7 @@ void main(){
 
     function pintarLider(t) {
       const { x, y, s, talla } = lider, pulso = 0.84 + Math.sin(t * 1.7) * 0.12 + Math.sin(t * 5.3) * 0.04;
-      if (!cfg.retrato) apoyo({ s, x, y, talla, fila: 3, voltea: false }, 1, 0.9);
+      apoyo({ s, x, y, talla, fila: 3, voltea: false }, 1, 0.9);
       c.save();
       c.translate(x, y);
       const [fx, fy] = punto(s, s.m.fuego[0]), [mx, my] = punto(s, s.m.mano[0]);
@@ -319,6 +370,7 @@ void main(){
 
     function pintarFigura(f, t) {
       const e = suave(f.t), s = f.s, fuego = temblor(t, f.fase);
+      if (!s) { pintarAlma(f, t, e); return; }
       if (f.vuelo) {
         const px = (u) => f.x + Math.sin(u * 0.7 + f.fase) * f.talla * 0.16, py = (u) => f.y - f.vuelo * e + Math.sin(u * 1.3 + f.fase * 2) * f.talla * 0.07;
         const x = px(t), y = py(t), g = f.talla * 0.34;
@@ -398,12 +450,12 @@ void main(){
           f.t = meta ? Math.min(1, f.t + paso) : Math.max(0, f.t - paso);
           inquieto = true;
         }
-        if (f.tipo !== "fondo" && !colores[f.tipo]) { const p = f.tipo === "piromanos" ? 2 : 1; mias += f.t * p; pesos += p; }
+        if (f.s && f.tipo !== "fondo" && !colores[f.tipo]) { const p = f.tipo === "piromanos" ? 2 : 1; mias += f.t * p; pesos += p; }
       }
       const meta = pesos ? Math.pow(mias / pesos, 0.7) : 0;
       vida += (meta - vida) * (quieto.matches ? 1 : Math.min(1, dt * 2.4));
       brasas.style.opacity = (vida * 1.15 * temblor(t, 0)).toFixed(3);
-      if (frente) frente(t, vida, foco, 1 - (arriba + U * 0.72) / H, tono);
+      if (frente) frente(t, vida, foco, 1 - (arriba + U * 0.72) / H);
 
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.globalCompositeOperation = "source-over";
@@ -418,7 +470,7 @@ void main(){
       c.globalCompositeOperation = "lighter";
       for (const p of chispas) {
         const k = (t * 0.05 * p.v + p.s) % 1, x = ((p.x + Math.sin(t * 0.3 + p.a * 9) * 0.02) % 1) * W, y = H * (0.86 - k * 0.8);
-        luz(cfg.retrato ? LUZ.alma : LUZ.brasa, x, y, dpr * (1.4 + p.a * 2.8), Math.sin(k * Math.PI) * 0.9 * (cfg.retrato ? 0.6 : vida));
+        luz(LUZ.brasa, x, y, dpr * (1.4 + p.a * 2.8), Math.sin(k * Math.PI) * 0.9 * vida);
       }
       c.globalCompositeOperation = "source-over";
       if ((!quieto.matches || inquieto) && visible) pedir();
@@ -426,10 +478,14 @@ void main(){
     const pedir = () => { if (!pedido && listo) pedido = requestAnimationFrame(pintar); };
 
     // Si falta un render, la escena sale con los demás en lugar de quedarse a oscuras.
-    const pedidos = cfg.retrato ? ["bruja"] : [...(cfg.lider ? ["bruja"] : []), ...tipos.flatMap(k => MODELOS[k])];
-    const cargar = async (n) => { img[n] = await imagen(n); };
-    const arden = !cfg.retrato && tipos.some(k => ["piromanos","sabuesos","espiritus"].includes(k));
-    Promise.allSettled([...(arden ? [cargar("llama")] : []), ...pedidos.map((n) => Promise.all([cargar(n + "_f"), cargar(n + "_h")]))]).then(() => {
+    const cargar = async (n) => { img[n] ??= await imagen(n); };
+    const arde = (k) => !MODELOS[k] || ["piromanos", "sabuesos", "espiritus"].includes(k);
+    const traer = async (tropas) => {
+      const pedidos = ["bruja", ...tropas.flatMap((k) => MODELOS[k] ?? [])];
+      await Promise.allSettled([...(tropas.some(arde) ? [cargar("llama")] : []), ...pedidos.map((n) => Promise.all([cargar(n + "_f"), cargar(n + "_h")]))]);
+      if (img.llama && tropas.some((k) => !MODELOS[k])) img.almas ??= teñida(img.llama);
+    };
+    const primera = traer(Object.keys(sitios)).then(() => {
       listo = true;
       t0 = previo = performance.now();
       medir();
@@ -446,17 +502,25 @@ void main(){
     quieto.addEventListener("change",ver);
 
     return {
-      cielo,
-      teñir(hex) {
-        tono = [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) * 0.42);
-        tinte.style.setProperty("--tono", hex);
+      /* Cambia de ejército: el que está en pie se hunde y sube el nuevo. Devuelve false si por medio se ha pedido otro. */
+      async formar(plan) {
+        const turno = ++vez, enPie = figuras.some((f) => f.tipo !== "fondo" && f.t > 0);
+        for (const k in cuenta) cuenta[k] = 0;
         pedir();
+        await Promise.all([primera, traer(plan.map(([k]) => k)), enPie && !quieto.matches && new Promise((bien) => setTimeout(bien, 560))]);
+        if (turno !== vez) return false;
+        sitios = repartir(plan, cfg.libre);
+        for (const k in cuenta) delete cuenta[k];
+        for (const k in sitios) cuenta[k] = 0;
+        figuras = figuras.filter((f) => f.tipo === "fondo");
+        crear();
+        pedir();
+        return true;
       },
-      maximos: Object.fromEntries(tipos.map(k => [k, PUESTOS[k].length])),
       poner(nueva, escalonado = 0.06) {
         for (const k in nueva) {
           const antes = cuenta[k];
-          cuenta[k] = Math.min(nueva[k], PUESTOS[k].length);
+          cuenta[k] = Math.min(nueva[k], sitios[k].length);
           for (const f of figuras) if (f.tipo === k && f.i >= antes && f.i < cuenta[k] && !quieto.matches) f.espera = (f.i - antes) * escalonado;
         }
         pedir();

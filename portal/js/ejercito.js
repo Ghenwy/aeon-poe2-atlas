@@ -1,0 +1,63 @@
+/* Lo que el portal sabe de un ejército. Las cifras son las de las guías (guias/datos/atlas.js): lo que cuesta cada
+   tropa con el equipo de su etapa y cuánto pega el conjunto. Aquí solo se reparte el Espíritu y se dibuja. */
+(() => {
+  // Nombre en las guías -> cómo se cuenta aquí. escena: su clave en legion.js, si es otra. lamina: tiene retrato.
+  const TROPAS = {
+    piromano: { uno: "pirómano", varios: "pirómanos", luz: "brasa", escena: "piromanos", lamina: true },
+    espiritus: { uno: "calavera", varios: "calaveras", luz: "brasa", fem: true, lamina: true },
+    osamenta: { uno: "constructo con Exhumar", varios: "constructos con Exhumar", luz: "hueso", escena: "constructos", lamina: true },
+    sabueso: { uno: "sabueso", varios: "sabuesos", luz: "demonio", escena: "sabuesos", lamina: true },
+    enjambre: { uno: "enjambre", varios: "enjambres", luz: "bestia", lamina: true },
+    guardia: { uno: "Guardia vaal", varios: "Guardias vaal", luz: "espectro", fem: true, lamina: true },
+    guerrero: { uno: "guerrero", varios: "guerreros", luz: "alma", lamina: true },
+    escarcha: { uno: "mago de escarcha", varios: "magos de escarcha", luz: "escarcha", lamina: true },
+    tirador: { uno: "tirador", varios: "tiradores", luz: "alma" },
+    bruto: { uno: "bruto", varios: "brutos", luz: "alma" },
+    segador: { uno: "desgarrador", varios: "desgarradores", luz: "alma" },
+    eterno: { uno: "zombi", varios: "zombis", luz: "alma", escena: "zombi" },
+    clerigo: { uno: "clérigo", varios: "clérigos", luz: "alma" },
+    tormenta: { uno: "mago de tormentas", varios: "magos de tormentas", luz: "alma" },
+  };
+  const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
+  const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
+  const enEscena = (t) => TROPAS[t].escena ?? t;
+  const nombre = (t, n) => TROPAS[t][n === 1 ? "uno" : "varios"];
+  const lista = (l) => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
+
+  /* Reparte el Espíritu en el orden de la guía, igual que guias/herramientas/ejercito.cjs. fuera: tropas que el jugador ha apagado. */
+  function repartir(filas, espiritu, fuera = new Set()) {
+    let libre = espiritu;
+    const uds = {};
+    for (const f of filas) {
+      if (fuera.has(f.t)) { uds[f.t] = 0; continue; }
+      const caben = f.coste ? Math.floor(Math.max(0, libre) / f.coste) : Infinity;
+      if (f.unico) { uds[f.t] = caben ? f.uds || f.cabe : 0; if (caben) libre -= f.coste; continue; }
+      uds[f.t] = Math.min(caben, f.n === "resto" ? Infinity : f.n - f.gratis) + f.gratis;
+      libre -= (uds[f.t] - f.gratis) * f.coste;
+    }
+    return { uds, libre };
+  }
+
+  // Las filas de una etapa. A un grupo que no cabía en su Espíritu (0 unidades) se le dan las que trae en la siguiente.
+  const filasDe = (ej, etapa) => ej.ejercito[etapa].filas.map((f) => ({ ...f, cabe: f.uds || Math.max(...ETAPAS.map(([e]) => ej.ejercito[e].filas.find((x) => x.t === f.t)?.uds ?? 0)) }));
+
+  /* La tropa que da nombre al ejército va primero: la que se lleva el Espíritu que sobra y las que se piden de tres en tres o más. */
+  function orden(ej) {
+    const filas = ej.ejercito.final.filas, suya = (f) => f.t === "eterno" || f.n === "resto" || (!f.unico && f.n > 2);
+    const propias = filas.filter(suya).map((f) => f.t).sort((a, b) => DE_CERCA.includes(b) - DE_CERCA.includes(a));
+    const resto = filas.map((f) => f.t).filter((t) => !propias.includes(t)).sort((a, b) => (b === "sabueso") - (a === "sabueso") || (a === "osamenta") - (b === "osamenta"));
+    return { propias, resto, tarjetas: [...propias, ...TARJETAS.filter((t) => resto.includes(t))].slice(0, 4) };
+  }
+  // Cuántos salen como mucho en la escena. La tropa que solo manda en campaña se conforma con seis sitios.
+  function plan(ej) {
+    const { propias, resto } = orden(ej);
+    const sitio = (t) => ETAPAS.map(([e]) => { const f = ej.ejercito[e].filas.find((x) => x.t === t); return !f ? 0 : f.n !== "resto" ? f.uds : e === "final" ? 17 : 6; });
+    return [...propias, ...resto].map((t) => [enEscena(t), Math.min(17, Math.max(...sitio(t)))]);
+  }
+
+  /* Las tres medidas de las guías. 100 es el ejército más fuerte en cada una. */
+  const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["jefe", "Contra jefes"]];
+  const medidas = (ej) => `<dl class="medidas">${MEDIDAS.filter(([k]) => ej[k] !== null).map(([k, n]) => `<div class="${k}" style="--v:${ej[k]}%"><dt>${n}</dt><dd>${ej[k]}</dd></div>`).join("")}</dl>`;
+
+  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, lista, repartir, filasDe, orden, plan, medidas };
+})();
