@@ -1,5 +1,3 @@
-// Abierta como archivo suelto no hay portada del Atlas a la que volver
-if (location.protocol === 'file:') document.querySelector('.atlas')?.remove();
 // Una clase con varias guías enseña solo la elegida. Sin JavaScript se ven todas seguidas.
 (() => {
   const builds = [...document.querySelectorAll('.build')], barra = document.querySelector('.pestanas'); let actual = builds[0];

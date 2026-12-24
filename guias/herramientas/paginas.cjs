@@ -3,8 +3,11 @@ const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').repl
 const num = n => Math.round(n).toLocaleString('es-ES'), pc = (v, d = 0) => (v >= 0 ? '+' : '−') + Math.abs(v).toLocaleString('es-ES', { maximumFractionDigits: d }) + ' %';
 const SELLO = { publicada: ['Publicada', 'Hay jugadores y guías que ya la usan. La ruta de pasivas es nuestra.'], propia: ['Propia, sin probar', 'Sale de nuestros cálculos. Nadie la ha publicado ni la hemos jugado todavía.'] };
 const sello = p => `<span class="sello ${p}" title="${SELLO[p][1]}">${SELLO[p][0]}</span>`;
-const cab = (raiz, act) => `<a class="saltar" href="#contenido">Ir al contenido</a>
-<header class="cab"><a class="atlas" href="${raiz}../index.html">AEON PoE2 · Atlas</a><a class="marca" href="${raiz}index.html">Guías de invocaciones</a><span class="fase">En desarrollo</span><nav aria-label="Secciones">${[['index.html', 'Clases'], ['objetos.html', 'Objetos'], ['espectros.html', 'Espectros y bestias'], ['metodo.html', 'Método']].map(([u, t]) => `<a href="${raiz}${u}"${act === u ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></header>`;
+// La cabecera es la del portal: al cambiar una hay que cambiar la otra. La segunda barra es solo de las guías
+const ESTRELLA = '<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>';
+const cab = (raiz, act) => `<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><a class="marca" href="${raiz}../portal/index.html">${ESTRELLA}AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="${raiz}index.html" aria-current="page">Guías</a><a href="${raiz}../portal/index.html#filtros">Filtros</a><a href="${raiz}../pathfinder/index.html">PathFinder</a><a href="${raiz}../portal/bestiario.html">Bestiario</a></nav></header>
+<nav class="secciones" aria-label="Guías">${[['index.html', 'Clases'], ['objetos.html', 'Objetos'], ['espectros.html', 'Espectros y bestias'], ['metodo.html', 'Método']].map(([u, t]) => `<a href="${raiz}${u}"${act === u ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
 const pie = C => `<footer class="pie"><p>Parche ${C.parche}. Revisado el ${C.fecha}. Datos del árbol: Grinding Gear Games. Cifras de gemas y objetos: Path of Building Community. Nombres en español: poe2db. Uso de cada build: poe.ninja.</p><p>Este sitio no está afiliado con Grinding Gear Games ni cuenta con su respaldo.</p></footer>`;
 // Espacio fijo entre cifra y %, solo en el texto visible
 const cifras = s => s.replace(/>([^<]+)</g, (_, t) => '>' + t.replace(/(\d)[ \u00a0]?%/g, '$1\u00a0%') + '<');
