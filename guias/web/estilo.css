@@ -35,6 +35,7 @@ button,input{font:inherit;color:inherit}
 
 .cab,main,.pie{padding-inline:max(var(--canal),50vw - 620px)}
 .cab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 34px;padding-block:18px;border-bottom:1px solid var(--losa)}
+.atlas{color:var(--ceniza);text-decoration:none}.atlas:hover{color:var(--hueso)}.atlas::after{content:"/";margin-left:14px;color:var(--veta)}.atlas+.marca{margin-left:-20px}
 .marca{font-weight:600;color:var(--oro);text-decoration:none}
 .fase{margin-right:auto;padding:4px 10px 5px;font-size:15px;line-height:1.1;color:#efd19c;border:1px solid #826637;border-radius:3px;white-space:nowrap}
 .cab nav{display:flex;flex-wrap:wrap;gap:2px 26px}
@@ -47,7 +48,7 @@ button,input{font:inherit;color:inherit}
 .portada .entrada,.portada-clase .entrada{margin-top:22px}
 .bloque{padding-block:34px}
 .bloque>h2+*,.bloque>h3+*{margin-top:16px}
-.bloque>*+h4{margin-top:28px}
+.bloque>*+h4{margin-top:28px}.bloque>p+h3{margin-top:26px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}
 .dos h2{font-size:clamp(30px,3vw,42px);margin-bottom:16px}.dos h3{margin-bottom:12px}.dos .lista+.menor{margin-top:14px}
 .lista+p{margin-top:16px}

@@ -1,6 +1,7 @@
 {
  "name": "Jauría de guerra (Mercenario, Estratega)",
  "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/mercenario.html#mercenario-estratega",
  "description": "El Estratega presta a todos sus aliados el 25 % del daño de su arma, y sus efectos persistentes reservan la mitad. Lobos, enjambre y espíritus: muchos ataques rápidos que aprovechan cada punto de ese daño. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Mercenary1",
  "passives": [
@@ -556,11 +557,11 @@
   {
    "inventory_id": "Weapon1",
    "unique_name": "The Hammer of Faith",
-   "additional_text": "<gold>{El martillo de la fe}\nUnos 660 de daño medio: 165 más en cada golpe de cada aliado. Si tus gemas pasan de nivel 30, compara con Chober Chaber."
+   "additional_text": "<gold>{El martillo de la fe}\nUnos 660 de daño medio: 165 más en cada golpe de cada aliado. Si tus gemas pasan de nivel 30, compara con Chober Chaber. Engarza dos Runas de liderazgo mayores."
   },
   {
    "inventory_id": "Offhand1",
-   "additional_text": "<gold>{Cetro traqueteante raro}\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que regala dos guerreros esqueleto. Engarza dos Ídolos del primate y una Runa antigua de la horda."
+   "additional_text": "<gold>{Cetro traqueteante raro}\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que regala dos guerreros esqueleto. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Helm1",
@@ -573,13 +574,17 @@
   },
   {
    "inventory_id": "Gloves1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Treefingers",
    "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar el mazo a una mano y quitan su requisito de Fuerza."
   },
   {
    "inventory_id": "Boots1",
    "unique_name": "Bones of Ullr",
-   "additional_text": "<gold>{Huesos de Ullr}\nDe 20 a 30 % de eficiencia de reserva para no muertos."
+   "additional_text": "<gold>{Huesos de Ullr}\nDe 20 a 30 % de eficiencia de reserva para no muertos. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Anula otras mejoras de velocidad."
   },
   {
    "inventory_id": "Amulet1",

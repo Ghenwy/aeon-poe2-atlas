@@ -33,6 +33,6 @@ for (const [id, b] of Object.entries(B)) {
 test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {
   for (const p of paginas) {
     const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|primera|joyas)|undefined|NaN|\bnull\b/, p);
-    for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split('#'); if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
+    for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split('#'); if (/^(?:\.\.\/){1,2}index\.html$/.test(r) && dirname(p).split('/').filter(x => x !== '.').length + 1 === r.split('../').length - 1) continue; /* portada del Atlas: solo existe en la web montada */ if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
   }
 });

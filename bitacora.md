@@ -60,3 +60,19 @@ Decisiones y sesiones del proyecto completo, en orden cronológico. Los bloqueos
 **Lo que ya era público.** Dos documentos citaban el modelo del equipo de pruebas. Se han corregido, aunque siguen en el historial desde el 16-12-2026. No permite identificar a nadie y no compensa rehacer el historial.
 
 **Siguiente paso.** Encender el portal cuando tenga los datos definitivos, pasar los filtros a NeverSink 1.0.3 y probar en partida la brújula nueva.
+
+## 24-12-2026 · Runas por su daño y filtros para invocadores
+
+**Decisión.** Las runas, los ídolos y los núcleos se recomiendan por lo que suben el daño del ejército en el simulador, no por su texto. Se prueba una copia de cada uno sobre el equipo final sin engarzar.
+
+**Qué ha cambiado.**
+
+- Los ídolos de daño con órdenes salen de los consejos: rinden menos de un tercio que el Ídolo del primate.
+- A los compañeros les conviene el Ídolo del adulador. El Chamán lo aprovecha con todo su ejército y sube al tercer puesto del índice.
+- Los filtros parten de NeverSink 1.0.3. Hay tres nuevos, uno por tipo de build, y un script los genera desde el original para que la próxima versión sea cambiar una carpeta.
+
+**Comprobado.** Pasan las pruebas del proyecto, los casos del filtro de Bruja y el control de privacidad. Las reglas propias de Bruja y Duelista son las mismas que en la 1.0.1a.
+
+**Sin comprobar.** Nadie ha cargado todavía estos filtros ni los archivos `.build` en el juego.
+
+**Siguiente paso.** Las guías repiten demasiado el mismo ejército de no muertos. Toca una build por cada tipo de invocación: bestias, manadas, espíritus, enjambres, genios y verisium.

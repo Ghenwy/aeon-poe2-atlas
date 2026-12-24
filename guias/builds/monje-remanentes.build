@@ -1,6 +1,7 @@
 {
  "name": "Horda de remanentes (Monje, Acólito de Chayula)",
  "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/monje.html#monje-remanentes",
  "description": "El Acólito abre una fisura que suelta llamas de Chayula. Con Remanentes altruistas se las lleva tu ejército: cada una suma daño como caos y se acumulan hasta diez. Es el mayor multiplicador para esbirros que hemos encontrado. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Monk3",
  "passives": [
@@ -586,12 +587,25 @@
  "inventory_slots": [
   {
    "inventory_id": "Weapon1",
+   "level_interval": [
+    0,
+    32
+   ],
+   "unique_name": "Trenchtimbre",
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 10. +1 o +2 al nivel de esbirros."
+  },
+  {
+   "inventory_id": "Weapon1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Chober Chaber",
-   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano."
+   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano. Engarza dos Runas de liderazgo mayores."
   },
   {
    "inventory_id": "Offhand1",
-   "additional_text": "<gold>{Cetro traqueteante raro}\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que regala dos guerreros esqueleto. Engarza dos Ídolos del primate y una Runa antigua de la horda."
+   "additional_text": "<gold>{Cetro traqueteante raro}\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que regala dos guerreros esqueleto. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Helm1",
@@ -603,13 +617,17 @@
   },
   {
    "inventory_id": "Gloves1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Treefingers",
    "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar el mazo a una mano y quitan su requisito de Fuerza."
   },
   {
    "inventory_id": "Boots1",
    "unique_name": "Bones of Ullr",
-   "additional_text": "<gold>{Huesos de Ullr}\nDe 20 a 30 % de eficiencia de reserva para no muertos."
+   "additional_text": "<gold>{Huesos de Ullr}\nDe 20 a 30 % de eficiencia de reserva para no muertos. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Anula otras mejoras de velocidad."
   },
   {
    "inventory_id": "Amulet1",

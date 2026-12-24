@@ -1,4 +1,4 @@
-// Reúne en _web/ lo que se publica: portada en la raíz, PathFinder en pathfinder/ y guías en guias/.
+// Reúne en _web/ lo que se publica: portada en la raíz, PathFinder en pathfinder/, guías en guias/ y los filtros que enlazan en filtros/.
 //   node herramientas/componer-web.mjs               la raíz es una portada sencilla con dos entradas, Guías y PathFinder
 //   node herramientas/componer-web.mjs --con-portal  la raíz es la del portal
 import {spawnSync} from 'node:child_process';
@@ -29,7 +29,7 @@ export function enlacesRotos(web) {
 }
 
 export function componer(raiz, {conPortal}) {
-  const web = join(raiz, '_web'), portal = join(raiz, 'portal'), guias = join(raiz, 'guias'), pathfinder = join(raiz, 'pathfinder');
+  const web = join(raiz, '_web'), portal = join(raiz, 'portal'), guias = join(raiz, 'guias'), pathfinder = join(raiz, 'pathfinder'), filtros = join(raiz, 'filtros');
   rmSync(web, {recursive: true, force: true});
   mkdirSync(join(web, 'guias'), {recursive: true});
   writeFileSync(join(web, '.nojekyll'), '');
@@ -40,6 +40,11 @@ export function componer(raiz, {conPortal}) {
 
   for (const nombre of readdirSync(guias))
     if (!FUERA_DE_LA_WEB.includes(nombre) && !nombre.endsWith('.md')) cpSync(join(guias, nombre), join(web, 'guias', nombre), {recursive: true});
+
+  for (const version of existsSync(filtros) ? readdirSync(filtros) : []) {
+    const invocador = join(filtros, version, 'invocador');
+    if (existsSync(invocador)) cpSync(invocador, join(web, 'filtros', version, 'invocador'), {recursive: true});
+  }
 
   const paquete = spawnSync(process.execPath, [join(pathfinder, 'tools/prepare.mjs')], {stdio: 'inherit'});
   if (paquete.status) throw new Error('PathFinder no se ha podido empaquetar.');

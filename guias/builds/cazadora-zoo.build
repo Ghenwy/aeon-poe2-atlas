@@ -1,6 +1,7 @@
 {
  "name": "La domadora (Cazadora, Caminante espiritual)",
  "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html#cazadora-zoo",
  "description": "Zekoa domado, un lobo azmeriano, una manada, un oso que no cuenta para el límite y todas las bestias que te quepan. Tu maza de dos manos suma el 60 % de su daño a cada golpe de cada compañero. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Huntress2",
  "passives": [
@@ -523,12 +524,12 @@
   {
    "inventory_id": "Weapon1",
    "unique_name": "The Hammer of Faith",
-   "additional_text": "<gold>{El martillo de la fe}\nLo que cuenta es el daño medio por golpe, no la velocidad. Unos 660 con una tirada media y calidad al 20 %."
+   "additional_text": "<gold>{El martillo de la fe}\nLo que cuenta es el daño medio por golpe, no la velocidad. Unos 660 con una tirada media y calidad al 20 %. Engarza dos Runas de liderazgo mayores."
   },
   {
    "inventory_id": "Offhand1",
    "unique_name": "Sylvan's Effigy",
-   "additional_text": "<gold>{Efigie de Sylvan}\nCompañeros sin límite de número, el lobo azmeriano y 50 a 75 % de Espíritu. Engarza Ídolo del halcón y Runa de la cacería."
+   "additional_text": "<gold>{Efigie de Sylvan}\nCompañeros sin límite de número, el lobo azmeriano y 50 a 75 % de Espíritu. Engarza un Ídolo del adulador, que da a tus compañeros un 20 % del daño como otro elemento. En los demás huecos, Ídolos del primate."
   },
   {
    "inventory_id": "Helm1",

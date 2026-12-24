@@ -29,9 +29,12 @@ cd guias/herramientas
 node resuelve-build.cjs bruja-tormenta 45 1   # busca árbol y unción: build, segundos, semilla
 node evalua.cjs bruja-tormenta                # ejército, mejoras y objetos en cifras
 node genera-web.cjs                           # escribe todas las páginas
+node legion-de-fuego.cjs                      # archivo del juego de la guía suelta Legión de fuego
 ```
 
 En los textos, `{p:Nombre}` se sustituye por el punto de la ruta en que llega esa pasiva, `{primera}` por el de la primera pasiva de esbirros, `{joyas}` por los huecos de joya y `{uds:tropa}` por cuántas lleva el ejército final. Si la ruta deja de pasar por ella, la generación falla en vez de publicar un dato falso.
+
+El valor de cada runa e ídolo sale de `RUNAS`, en `evalua.cjs`: una copia de cada uno sobre el equipo final sin engarzar. Si una nueva entra en la recomendación, súmala también al equipo de referencia de `plan-calculo.cjs`.
 
 ## Datos
 

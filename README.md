@@ -26,7 +26,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 | Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
 |---|---|---|---|---|
 | [**Guías**](#guías) | Catorce builds de invocaciones en diez clases | 24-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
-| [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.1a | 1.0.0c | Cargan en el juego. Pendientes de la base 1.0.3, que añade los objetos del parche 1.0.1 |
+| [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3 | 1.0.1 | Tres nuevos para invocadores, sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
 | [**PathFinder**](pathfinder/README.md) | Desvíos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.4 | 1.0 | La demo web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
 | [**Portal**](portal/LEEME.md) | La web que reunirá todo lo anterior | Mockup | 1.0.0 | En construcción, con datos de ejemplo |
 
@@ -65,11 +65,11 @@ Elige tu zona y confirma las mejoras que ya tienes. Antes de cambiar de mapa ver
 
 ### Filtros
 
-1. Descarga un archivo de [filtros/1.0.1a](filtros/1.0.1a/). El de **Bruja** marca en morado los cetros, cascos y amuletos con nivel de esbirros. El de **Duelista** oculta el equipo blanco y azul.
+1. Descarga uno de los [tres filtros para invocadores](filtros/1.0.3/LEEME.md): **no muertos**, **bestias**, o **Escudero y arma viviente**. Marcan los niveles de esbirros, las bases de los únicos de la build y las runas que usa. Cada guía enlaza el suyo.
 2. Cópialo en `Documentos/My Games/Path of Exile 2/`.
 3. En el juego, abre **Opciones → Juego → Filtro de objetos**, elígelo y pulsa la flecha de recarga.
 
-Los dos parten del filtro de [NeverSink](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2). [Qué se ha comprobado](filtros/1.0.1a/bruja/verificacion.md).
+Todos parten del filtro de [NeverSink](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2). Si uno nuevo no carga, los [anteriores](filtros/1.0.1a/) de Bruja y Duelista [están probados en el juego](filtros/1.0.1a/bruja/verificacion.md).
 
 ## Tus datos se quedan contigo
 

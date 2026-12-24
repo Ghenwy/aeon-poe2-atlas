@@ -1,6 +1,7 @@
 {
  "name": "Tres genios (Hechicera, Discípula de Varashta)",
  "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-genios",
  "description": "Kelari, Navira y Ruzhan no reservan Espíritu, no se pueden matar y solo actúan cuando se lo ordenas. Los pones encima de un ejército completo y tocas las órdenes como un piano. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Sorceress3",
  "passives": [
@@ -575,12 +576,25 @@
  "inventory_slots": [
   {
    "inventory_id": "Weapon1",
+   "level_interval": [
+    0,
+    32
+   ],
+   "unique_name": "Trenchtimbre",
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 10. +1 o +2 al nivel de esbirros."
+  },
+  {
+   "inventory_id": "Weapon1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Chober Chaber",
-   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano."
+   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano. Engarza dos Runas de liderazgo mayores."
   },
   {
    "inventory_id": "Offhand1",
-   "additional_text": "<gold>{Cetro traqueteante raro}\n+4 al nivel de esbirros, Espíritu y daño de aliados. Engarza un Ídolo del fariseo y un Núcleo de alma de dominio de Xipocado: juntos, 100 % de daño con órdenes."
+   "additional_text": "<gold>{Cetro traqueteante raro}\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que regala dos guerreros esqueleto. Engarza Ídolos del primate: suben a los genios y al ejército. Los de daño con órdenes aportan menos de un tercio que ellos."
   },
   {
    "inventory_id": "Helm1",
@@ -592,13 +606,17 @@
   },
   {
    "inventory_id": "Gloves1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Treefingers",
    "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar el mazo a una mano y quitan su requisito de Fuerza."
   },
   {
    "inventory_id": "Boots1",
    "unique_name": "Bones of Ullr",
-   "additional_text": "<gold>{Huesos de Ullr}\nDe 20 a 30 % de eficiencia de reserva para no muertos."
+   "additional_text": "<gold>{Huesos de Ullr}\nDe 20 a 30 % de eficiencia de reserva para no muertos. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Anula otras mejoras de velocidad."
   },
   {
    "inventory_id": "Amulet1",

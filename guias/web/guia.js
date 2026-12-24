@@ -1,3 +1,5 @@
+// Abierta como archivo suelto no hay portada del Atlas a la que volver
+if (location.protocol === 'file:') document.querySelector('.atlas')?.remove();
 // Pestañas entre las builds de una clase. Sin JavaScript se ven todas seguidas.
 (() => {
   const builds = [...document.querySelectorAll('.build')], pest = [...document.querySelectorAll('[data-pestana]')];
