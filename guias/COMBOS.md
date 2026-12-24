@@ -1,0 +1,142 @@
+# Combos entre invocaciones
+
+Invocaciones que sacan, alimentan o potencian a otras. Parche 1.0.1, 24-12-2026.
+
+Las marcas dicen de dónde sale cada cosa:
+
+- **[Dato]** Lo dice el juego: texto de la gema, del objeto o nota de parche de GGG.
+- **[Cálculo]** Sale de `node guias/herramientas/combos.cjs`, con el mismo árbol y el mismo equipo antes y después. Es el modelo de las guías, no una partida.
+- **[Jugando]** Solo se sabe probándolo.
+
+## La pregunta: ¿enjambres con fuego que saquen solos a los Espíritus encolerizados?
+
+**Con los enjambres, no.** [Dato] La gema pide hechizos de fuego que uses tú o tus esbirros meta. El enjambre ataca, no lanza hechizos, y no es un esbirro meta. Ponerle fuego no cambia eso.
+
+**Solos, sí: los saca el Magus demonio.** [Dato] GGG lo activó en el 1.0.0c: «Fire spells cast by your Demon Magus can now create spirits from Raging Spirits and Spirits of Solerai».
+
+Lo que tampoco vale [Dato]: hechizos disparados por otra gema (desde el 0.1.0c), tótems de hechizos y visiones del Oráculo (desde el 0.5.0).
+
+El fuego sí le sirve al propio enjambre: Adaptación al fuego, sola, le da entre un 18 y un 25 % más de daño. [Cálculo] Aun así se queda fuera de las cinco mejores, porque Brutalidad II recorta a la mitad el daño elemental. Las cinco están más abajo.
+
+## Bruja: para montar ya
+
+### 1. El Magus saca las calaveras por ti
+
+| | |
+|---|---|
+| Qué pasa | El Magus lanza fuego por su cuenta y cada hechizo saca hasta dos calaveras. Desde el 1.0.1 también lanza andando. [Dato] |
+| Qué llevar | Infernalista, pasiva Vasallo de K'Tash: 2 puntos de ascendencia. Espíritus encolerizados activado: 30 de Espíritu. El Magus no gasta. [Dato] |
+| Hechizos | Muro de fuego y Bomba viviente. Sale una calavera por cada 1,5 m de radio, dos como mucho por hechizo. La bomba mide 2,5 m y saca una; con Área magnificada II llega a 3 m y saca dos. [Dato] Maxroll lo consigue con Cascada de hechizos |
+| Truco | Llévalos a nivel bajo. Las calaveras no dependen del nivel del hechizo, y el maná lo pagas tú. Es lo que hacen FIDISTI (muro a nivel 2) y Maxroll (bomba a nivel 3) |
+| Cuánto da | En campaña, entre el 37 y el 44 % de lo que el ejército pega solo. En el final, un 14 %. [Cálculo] |
+| Quién lo juega | FIDISTI, LugoHQ y Mynriath lo publicaron entre el 15 y el 18 de diciembre |
+
+El tope es de 10 calaveras de 5 segundos, así que basta un hechizo de dos por segundo. Lanzar más no sirve; subir el tope, sí. Un 20 % de calidad en la gema da dos calaveras más, y Ejército prescindible, en el árbol, otras dos. [Dato]
+
+**Conviene cogerlo en la primera ascendencia.** Es lo que hace Maxroll. Legión de fuego lo deja para después de los tres sabuesos.
+
+### 2. Zombis que no caducan ni mueren
+
+Dos únicos baratos que, por lo que hemos visto, nadie junta: en poe.ninja, 38 personajes llevan el cetro, 14 el cinturón y ninguno los dos.
+
+| | |
+|---|---|
+| Mano de lágrimas negras | Cetro, nivel 26. Levantar zombi no gasta cadáver ni carga, los zombis salen siempre potenciados y duran para siempre. [Dato] |
+| Umbilicus Immortalis | Cinturón, nivel 24. Tus esbirros no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte. [Dato] |
+| Precio | 0,2 y 0,08 orbes de caos en poe.ninja el 24-12-2026 |
+| Cuántos | 10 zombis, 12 con Ejército prescindible, 13 o 14 con Sacrosanto, desde nivel 67. Sin gastar Espíritu. [Dato] |
+| Cuánto pegan | Un zombi potenciado pega un 189 % más a nivel 14 y un 253 % más a nivel 20. [Dato] |
+| Qué ganas | En campaña, entre un 20 y un 45 % más de daño sin lanzar nada. En los primeros mapas empata. [Cálculo] |
+| Qué pagas | Cada zombi que levantas te hace daño físico: el 20 % de tu vida máxima más tu escudo de energía. El cetro no da Espíritu. [Dato] |
+| Hasta cuándo | Hasta que tengas un cetro raro con +3 a esbirros. En el final pierde un 10 %, y un 33 % si además cambias un buen cinturón. [Cálculo] |
+
+Se levantan de uno en uno y con el frasco a mano. Si te siguen al cambiar de zona no lo dice ningún texto. [Jugando] Reparación vil, en el árbol, les devuelve un 3 % de vida por segundo. [Dato]
+
+**Juntos.** Las calaveras gastan 30 de Espíritu, el enjambre 30 y los zombis nada. Con los 70 de las misiones de campaña caben los tres, más los dos guerreros gratis del cetro: entre 26 y 30 esbirros que pelean solos.
+
+### 3. Muro de fuego en el Magus: tres efectos con una gema
+
+El muro saca hasta dos calaveras, quema lo que lo pisa y da fuego a los proyectiles tuyos y de tus aliados que lo cruzan. [Dato]
+
+Para un Tirador esqueleto son un 19 % más de daño por flecha con las dos gemas a nivel 14, y un 14 % a nivel 20. [Cálculo] Pide el muro al nivel de tus tiradores, así que gasta más maná. Cuántas flechas lo cruzan solo se ve en partida. [Jugando]
+
+### 4. Gemas corregidas
+
+Frenesí voraz II ya no vale en Enjambre voraz. Pide esbirros que puedan recibir daño, y desde el 1.0.1 el enjambre ya no cuenta como uno de ellos. [Dato]
+
+| Gema | Lleva | Cambio sobre la ficha publicada [Cálculo] |
+|---|---|---|
+| Enjambre voraz | Furia III, Brutalidad II, Giro pesado, Peso y Maestría de esbirros | +37 % en campaña. En el final, Ejecutar II por Maestría: +41 % |
+| Espíritus encolerizados | Frenesí voraz II, Congregación, Adaptación al fuego, Armamento elemental II y Furia III en lugar de Ataques rápidos II | +8 % en campaña, +14 % en el final |
+
+La cuenta supone que la Furia de un esbirro funciona como la tuya: un 1 % más de daño por punto, hasta 30. El propio juego recomienda Furia III para el enjambre, pero el valor no lo da ningún texto. [Jugando]
+
+## Druida: la Furia del Chamán corre por la manada
+
+Tres manadas a la vez y una cadena que casi triplica su daño: ×2,9 en mapas y ×2,8 en el final. Los textos son [Dato]; los multiplicadores, [Cálculo], con los hombres lobo pegando como los lobos porque su ficha no da el daño.
+
+| Pieza | Qué aporta | Daño |
+|---|---|---|
+| Aullido del alfa (casco, nivel 61) | Manada de hombres lobo gratis, +60 de Espíritu y tantas manadas distintas como quieras. Hasta un 30 % más si pegas cuerpo a cuerpo | ×1,30 |
+| Garra de Hysseg (talismán, nivel 16) | De 6 a 9 hienas gratis | |
+| Manantial furioso (Chamán) | Tu Furia no se pierde y se regenera sola | Lo enciende todo |
+| Señor de la guerra berserker (árbol) | Tus aliados ganan 5 de Furia por segundo mientras tú también la ganes | ×1,30 |
+| Furia dominante (árbol) | Cada punto de tu Furia es un 1 % de daño de esbirros, y cada cinco, un 2 % de velocidad | ×1,19 a ×1,26 |
+| Forma de movilización (árbol) | Fervor para la manada mientras estés transformado | ×1,11 a ×1,13 |
+| Bendición lunar (gema) | Más del 50 % del daño como frío extra para lobos y hombres lobo. Dura más cuanta más Furia gastes | ×1,20 a ×1,24 |
+
+Son 19 animales por 60 de Espíritu. A cambio, la manada solo ataca si has pegado cuerpo a cuerpo en los últimos 4 segundos o se lo ordenas. [Dato] No es andar y mirar: es entrar tú delante.
+
+El casco cuesta 3,8 orbes de caos y el talismán 0,08. Diez personajes de poe.ninja llevan los dos. Falta buscar la ruta del árbol.
+
+## Semillas para las demás clases
+
+Salen de los textos del juego. Sin calcular, para cuando toque cada una.
+
+| Clase | Combo |
+|---|---|
+| Bruja, Maga de sangre | **Dominar**: maldices una zona y lo que muere dentro se levanta de tu lado 15 segundos, hasta 12 monstruos. Contra un jefe solo no da nada |
+| Bruja, con espectros físicos | **Empalar**: un espectro empala y el enjambre lo revienta. Cada golpe extraído de un enemigo envenenado salpica alrededor, y el enjambre envenena siempre. El que empala no puede extraer, así que hacen falta los dos. Es la base de la build actual de FIDISTI |
+| Cazadora, Caminante espiritual | **Equilibrio de Mórrigan**: cada compañero suma el 60 % del daño de tu arma. Rinde más cuantos más atacantes lleves |
+| Exploradora | **Arco Periferia**: al golpear enemigos quemados, helados o electrizados salen hasta 8 enjambres azmerianos. Marcan al objetivo y todo lo que le pega, también tus otros esbirros, gana hasta un 20 % |
+| Guerrero, Adalid de guerra | **Acudir a la llamada**: cada tótem trae un espíritu ancestral, con un 1 % más de daño por punto de Fuerza. Hay que ver si los pedazos de Tótem de astillas II cuentan como tótems nuevos |
+
+## Descartados
+
+| Combo | Por qué no |
+|---|---|
+| El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita entre un 28 y un 42 % de lo que el ejército pega solo. [Cálculo] |
+| El liche nonato con Su severa orden | Un no muerto raro que pega un 5 % más por cada no muerto que lleves. Mismo problema: entre un 45 y un 50 % menos. [Cálculo] |
+| Joyas | Ninguna enlaza unas invocaciones con otras, ni las únicas ni las normales. Dan daño, velocidad, vida o duración de ofrendas: suben números, no cambian cómo se juega. [Dato] |
+| Espíritus de Solerai en una build de esbirros | El Magus los saca, pero pegan con tus aumentos de hechizo, no con los de tus esbirros: unos 490 de daño por segundo entre los nueve a nivel 20, sin aumentos. [Cálculo] |
+| Viva imagen para sacar calaveras | 100 de Espíritu y un 80 % menos de velocidad de movimiento: se queda atrás. GGG solo ha confirmado el Magus |
+| Sobreabundancia III en los zombis | Doblaría el límite, pero no está entre las gemas del 1.0.1 y no hemos encontrado dónde sale |
+
+## Qué mirar en el juego
+
+1. Con el Magus y los Espíritus encolerizados activados, anda sin lanzar nada. ¿Salen calaveras?
+2. Levanta zombis y cambia de zona. ¿Siguen contigo?
+3. Con el Umbilicus puesto, ¿un zombi a punto de morir aguanta? ¿Cuánto tarda en volver a pegar bien?
+4. Con Furia III, ¿el enjambre muestra Furia?
+
+## Para quien mantiene las guías
+
+Al calcular esto han salido fallos del modelo. No se ha tocado ningún archivo existente.
+
+| Dónde | Qué pasa |
+|---|---|
+| `herramientas/contenido.cjs`, líneas 7 y 154 | Frenesí voraz II en Enjambre voraz: ya no vale |
+| `ejercito.cjs`, `espiritus` | Cuentan como daño que va solo. Solo es verdad con el Magus. En las demás clases el jugador tiene que lanzar fuego |
+| `dps.cjs`, bestias | Falta el aumento de Domar bestia por nivel de gema: 84 % más a nivel 20 (nota del 0.5.0). La Cazadora sube un 43 % |
+| `ejercito.cjs`, `zombi` | No cuenta los potenciados: de 122 a 253 % más entre los niveles 5 y 20 |
+| poe.ninja | El filtro del Magus demonio no filtra: devuelve los 6.507 Infernalistas. No sirve para decir cuántos lo usan |
+
+`combos.cjs` añade esas tropas al modelo al ejecutarse, por si sirve de base.
+
+## Fuentes
+
+- Notas de GGG: [1.0.0](https://pathofexile2.com/news/683), [1.0.0c](https://pathofexile2.com/community/post/12865) y [1.0.1](https://pathofexile2.com/community/post/24252). Las anteriores, en el historial de cada ficha de poe2db.
+- Fichas de poe2db: [Raging Spirits](https://poe2db.tw/us/Raging_Spirits), [Ravenous Swarm](https://poe2db.tw/us/Ravenous_Swarm), [Demon Magus](https://poe2db.tw/us/Demon_Magus), [Raise Zombie](https://poe2db.tw/us/Raise_Zombie), [Hand of Weeping Black](https://poe2db.tw/us/Hand_of_Weeping_Black), [Umbilicus Immortalis](https://poe2db.tw/us/Umbilicus_Immortalis), [Lightless Stalker](https://poe2db.tw/us/Lightless_Stalker), [His Grave Command](https://poe2db.tw/us/His_Grave_Command) y [Alpha's Howl](https://poe2db.tw/us/Alphas_Howl).
+- Datos del 1.0.1 de Path of Building y árbol oficial de GGG, los mismos de [las guías](LEEME.md#datos).
+- Builds publicadas: [FIDISTI](https://www.poebuilds.cc/poe2/build/Vh2PbqOEJDo), [LugoHQ](https://www.poebuilds.cc/poe2/build/2nUD-2rnrX8), [Mynriath](https://www.poebuilds.cc/poe2/build/P_emXNs6-n4) y [Maxroll](https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide).
+- Precios y número de personajes: [poe.ninja](https://poe.ninja/poe2/builds/conquerorsofwraeclast), consultado el 24-12-2026.
