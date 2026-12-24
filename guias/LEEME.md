@@ -1,6 +1,15 @@
 # Guías de invocaciones
 
-Builds de esbirros, compañeros, espectros y espíritus para las diez clases de Path of Exile 2. Se abre con doble clic en `index.html`: no necesita servidor ni instalación.
+Ejércitos de esbirros para Path of Exile 2, estudiados clase a clase. Se abre con doble clic en `index.html`: no necesita servidor ni instalación.
+
+La **Bruja** está hecha a fondo: nueve ejércitos, un árbol común y cada ascendencia comparada. **Cazadora**, **Guerrero** y **Duelista** tienen una guía cada una. Las demás clases esperan su turno en `estudio`, dentro de `herramientas/contenido.cjs`.
+
+## Criterio
+
+- Lo que manda es lo que matan los esbirros mientras solo caminas. Después, lo que hacen contra un jefe.
+- Cada clase va por su propio camino. Un druida no acaba con los esqueletos de la Bruja.
+- La ascendencia se calcula, no se elige de memoria.
+- Una clase que no sirve para llevar un ejército no se publica.
 
 ## Qué hay
 
@@ -12,29 +21,34 @@ Builds de esbirros, compañeros, espectros y espíritus para las diez clases de 
 | `datos/*.js` | Árbol de pasivas y ruta de cada build, listos para el navegador |
 | `web/` | Estilo, visor del árbol y letras |
 | `herramientas/` | Con qué se calcula y se genera todo lo anterior |
+| `COMBOS.md` | Invocaciones que sacan, alimentan o potencian a otras |
 | `PoE 2 - *.html` | Las tres guías anteriores, sueltas e independientes |
 
 `index.html`, `objetos.html`, `espectros.html`, `metodo.html`, `clases/`, `builds/` y `datos/` son **generados**. No se editan a mano: se cambia la herramienta y se vuelven a generar.
 
 ## Cambiar algo
 
-| Quieres cambiar | Toca |
+| Quieres cambiar | Toca, dentro de `herramientas/` |
 |---|---|
-| Textos, gemas, objetos o ascendencia de una build | `herramientas/contenido.cjs` |
-| Equipo de referencia, tropas o prioridades de una build | `herramientas/plan-calculo.cjs`, y vuelve a resolver esa build |
-| Aspecto de las páginas | `herramientas/paginas.cjs` y `web/estilo.css` |
+| Qué tropas y asistencias lleva un ejército de Bruja, o su ascendencia | `clases/bruja.cjs`, y vuelve a resolver el árbol |
+| Lo que cuenta su guía | `textos/bruja.cjs` |
+| Las demás builds | `plan-calculo.cjs` para el cálculo y `contenido.cjs` para los textos |
+| El equipo de referencia | `equipo.cjs` |
+| Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
+| El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css` |
+
+Para una clase nueva, haz como con la Bruja: un archivo en `clases/` con el cálculo y otro en `textos/`.
 
 ```sh
 cd guias/herramientas
-node resuelve-build.cjs bruja-tormenta 45 1   # busca árbol y unción: build, segundos, semilla
-node evalua.cjs bruja-tormenta                # ejército, mejoras y objetos en cifras
-node genera-web.cjs                           # escribe todas las páginas
-node legion-de-fuego.cjs                      # archivo del juego de la guía suelta Legión de fuego
+node resuelve-build.cjs bruja-arbol-infernalista 110 1   # árbol común y unción: árbol o build, segundos, semilla
+node evalua.cjs bruja-tormenta                           # ejército, mejoras y objetos en cifras
+node genera-web.cjs                                      # escribe todas las páginas
+node combos.cjs                                          # cuentas de COMBOS.md
+node legion-de-fuego.cjs                                 # archivo del juego de la guía suelta Legión de fuego
 ```
 
-En los textos, `{p:Nombre}` se sustituye por el punto de la ruta en que llega esa pasiva, `{primera}` por el de la primera pasiva de esbirros, `{joyas}` por los huecos de joya y `{uds:tropa}` por cuántas lleva el ejército final. Si la ruta deja de pasar por ella, la generación falla en vez de publicar un dato falso.
-
-El valor de cada runa e ídolo sale de `RUNAS`, en `evalua.cjs`: una copia de cada uno sobre el equipo final sin engarzar. Si una nueva entra en la recomendación, súmala también al equipo de referencia de `plan-calculo.cjs`.
+Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que se rellenan con el cálculo. La lista está en `rellena()`, dentro de `genera-web.cjs`. La generación falla, en vez de publicar un dato falso, si la ruta deja de pasar por una pasiva citada o si una asistencia ya no se consigue en el juego.
 
 ## Datos
 
@@ -49,4 +63,4 @@ El valor de cada runa e ídolo sale de `RUNAS`, en `evalua.cjs`: una copia de ca
 
 ## Límites
 
-Los números son cálculos. Ninguna ruta se ha jugado entera y los archivos `.build` no se han probado dentro del juego. Cada ficha dice si la build ya la juega gente o es propia.
+Los números son cálculos. Ninguna ruta se ha jugado entera y los archivos `.build` no se han probado dentro del juego. Lo que damos por hecho está en [Método](metodo.html#medidas). Cada ficha dice si la build ya la juega gente o es propia.

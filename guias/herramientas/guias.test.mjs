@@ -32,7 +32,20 @@ for (const [id, b] of Object.entries(B)) {
 
 test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {
   for (const p of paginas) {
-    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|primera|joyas)|undefined|NaN|\bnull\b/, p);
+    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas)|undefined|NaN|\bnull\b/, p);
+    for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${p} → #${id}`);
     for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split('#'); if (/^(?:\.\.\/){1,2}index\.html$/.test(r) && dirname(p).split('/').filter(x => x !== '.').length + 1 === r.split('../').length - 1) continue; /* portada del Atlas: solo existe en la web montada */ if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
   }
+});
+
+// Frenesí voraz pide esbirros que puedan recibir daño y al Enjambre voraz nadie lo toca. Estuvo mal en la primera versión publicada
+test('el Enjambre voraz no lleva Frenesí voraz en ninguna guía', () => {
+  let vistos = 0; for (const p of paginas) for (const [, g] of lee(p).matchAll(/<div class="gema">([\s\S]*?)<\/div>/g)) { if (!g.includes('Ravenous Swarm')) continue; vistos++; assert.doesNotMatch(g.replace(/<p>[\s\S]*$/, ''), /Feeding Frenzy/, p); }
+  assert.ok(vistos >= 10, `solo ${vistos} fichas del enjambre`);
+});
+
+test('la Bruja tiene una fila por ejército y ocho comparten árbol', () => {
+  const h = lee('clases/bruja.html'), ids = [...h.matchAll(/<article class="build" id="([^"]+)"/g)].map(x => x[1]), filas = h.match(/<table class="ejercitos">[\s\S]*?<\/table>/)[0];
+  assert.equal(ids.length, 9); for (const id of ids) assert.ok(filas.includes(`href="#${id}"`), id);
+  assert.deepEqual([...new Set(ids.map(id => B[id].ruta.join()))].map(r => ids.filter(id => B[id].ruta.join() === r).length).sort(), [1, 8]);
 });

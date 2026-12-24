@@ -16,7 +16,7 @@ Las marcas dicen de dónde sale cada cosa:
 
 Lo que tampoco vale [Dato]: hechizos disparados por otra gema (desde el 0.1.0c), tótems de hechizos y visiones del Oráculo (desde el 0.5.0).
 
-El fuego sí le sirve al propio enjambre: Adaptación al fuego, sola, le da entre un 18 y un 25 % más de daño. [Cálculo] Aun así se queda fuera de las cinco mejores, porque Brutalidad II recorta a la mitad el daño elemental. Las cinco están más abajo.
+El fuego sí le sirve al propio enjambre si alguien quema al enemigo: con un sabueso infernal cerca, Inmolar entra entre sus cinco mejores asistencias. [Cálculo] Están en la [página de la Bruja](clases/bruja.html).
 
 ## Bruja: para montar ya
 
@@ -28,7 +28,7 @@ El fuego sí le sirve al propio enjambre: Adaptación al fuego, sola, le da entr
 | Qué llevar | Infernalista, pasiva Vasallo de K'Tash: 2 puntos de ascendencia. Espíritus encolerizados activado: 30 de Espíritu. El Magus no gasta. [Dato] |
 | Hechizos | Muro de fuego y Bomba viviente. Sale una calavera por cada 1,5 m de radio, dos como mucho por hechizo. La bomba mide 2,5 m y saca una; con Área magnificada II llega a 3 m y saca dos. [Dato] Maxroll lo consigue con Cascada de hechizos |
 | Truco | Llévalos a nivel bajo. Las calaveras no dependen del nivel del hechizo, y el maná lo pagas tú. Es lo que hacen FIDISTI (muro a nivel 2) y Maxroll (bomba a nivel 3) |
-| Cuánto da | En campaña, entre el 37 y el 44 % de lo que el ejército pega solo. En el final, un 14 %. [Cálculo] |
+| Cuánto da | Contando con que el Magus mantiene la mitad de las calaveras, porque también maldice y expone: entre un 3 y un 4 % con espectros y entre un 10 y un 15 % con esqueletos. [Cálculo] |
 | Quién lo juega | FIDISTI, LugoHQ y Mynriath lo publicaron entre el 15 y el 18 de diciembre |
 
 El tope es de 10 calaveras de 5 segundos, así que basta un hechizo de dos por segundo. Lanzar más no sirve; subir el tope, sí. Un 20 % de calidad en la gema da dos calaveras más, y Ejército prescindible, en el árbol, otras dos. [Dato]
@@ -46,9 +46,9 @@ Dos únicos baratos que, por lo que hemos visto, nadie junta: en poe.ninja, 38 p
 | Precio | 0,2 y 0,08 orbes de caos en poe.ninja el 24-12-2026 |
 | Cuántos | 10 zombis, 12 con Ejército prescindible, 13 o 14 con Sacrosanto, desde nivel 67. Sin gastar Espíritu. [Dato] |
 | Cuánto pegan | Un zombi potenciado pega un 189 % más a nivel 14 y un 253 % más a nivel 20. [Dato] |
-| Qué ganas | En campaña, entre un 20 y un 45 % más de daño sin lanzar nada. En los primeros mapas empata. [Cálculo] |
+| Qué ganas | En campaña mata andando un 38 % más que los espectros y entre un 60 y un 80 % más que los esqueletos. En mapas empata con los espectros. [Cálculo] |
 | Qué pagas | Cada zombi que levantas te hace daño físico: el 20 % de tu vida máxima más tu escudo de energía. El cetro no da Espíritu. [Dato] |
-| Hasta cuándo | Hasta que tengas un cetro raro con +3 a esbirros. En el final pierde un 10 %, y un 33 % si además cambias un buen cinturón. [Cálculo] |
+| Hasta cuándo | Con el equipo final pierde un 39 % frente a los espectros y queda a la altura de los esqueletos. [Cálculo] Es la guía [Los que no mueren](clases/bruja.html#bruja-zombis) |
 
 Se levantan de uno en uno y con el frasco a mano. Si te siguen al cambiar de zona no lo dice ningún texto. [Jugando] Reparación vil, en el árbol, les devuelve un 3 % de vida por segundo. [Dato]
 
@@ -62,12 +62,7 @@ Para un Tirador esqueleto son un 19 % más de daño por flecha con las dos gemas
 
 ### 4. Gemas corregidas
 
-Frenesí voraz II ya no vale en Enjambre voraz. Pide esbirros que puedan recibir daño, y desde el 1.0.1 el enjambre ya no cuenta como uno de ellos. [Dato]
-
-| Gema | Lleva | Cambio sobre la ficha publicada [Cálculo] |
-|---|---|---|
-| Enjambre voraz | Furia III, Brutalidad II, Giro pesado, Peso y Maestría de esbirros | +37 % en campaña. En el final, Ejecutar II por Maestría: +41 % |
-| Espíritus encolerizados | Frenesí voraz II, Congregación, Adaptación al fuego, Armamento elemental II y Furia III en lugar de Ataques rápidos II | +8 % en campaña, +14 % en el final |
+Frenesí voraz II ya no vale en Enjambre voraz. Pide esbirros que puedan recibir daño, y desde el 1.0.1 el enjambre ya no cuenta como uno de ellos. [Dato] Las guías llevan ya las asistencias que mejor salen en el cálculo.
 
 La cuenta supone que la Furia de un esbirro funciona como la tuya: un 1 % más de daño por punto, hasta 30. El propio juego recomienda Furia III para el enjambre, pero el valor no lo da ningún texto. [Jugando]
 
@@ -105,8 +100,8 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 
 | Combo | Por qué no |
 |---|---|
-| El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita entre un 28 y un 42 % de lo que el ejército pega solo. [Cálculo] |
-| El liche nonato con Su severa orden | Un no muerto raro que pega un 5 % más por cada no muerto que lleves. Mismo problema: entre un 45 y un 50 % menos. [Cálculo] |
+| El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita entre un 34 y un 48 % de lo que el ejército mata andando. [Cálculo] |
+| El liche nonato con Su severa orden | Un no muerto raro que pega un 5 % más por cada no muerto que lleves. Mismo problema: entre un 52 y un 61 % menos. [Cálculo] |
 | Joyas | Ninguna enlaza unas invocaciones con otras, ni las únicas ni las normales. Dan daño, velocidad, vida o duración de ofrendas: suben números, no cambian cómo se juega. [Dato] |
 | Espíritus de Solerai en una build de esbirros | El Magus los saca, pero pegan con tus aumentos de hechizo, no con los de tus esbirros: unos 490 de daño por segundo entre los nueve a nivel 20, sin aumentos. [Cálculo] |
 | Viva imagen para sacar calaveras | 100 de Espíritu y un 80 % menos de velocidad de movimiento: se queda atrás. GGG solo ha confirmado el Magus |
@@ -121,17 +116,9 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 
 ## Para quien mantiene las guías
 
-Al calcular esto han salido fallos del modelo. No se ha tocado ningún archivo existente.
+Los fallos del modelo que salieron al calcular esto ya están corregidos en las guías: las asistencias del enjambre, las calaveras que nadie saca, los zombis potenciados y el aumento de Domar bestia.
 
-| Dónde | Qué pasa |
-|---|---|
-| `herramientas/contenido.cjs`, líneas 7 y 154 | Frenesí voraz II en Enjambre voraz: ya no vale |
-| `ejercito.cjs`, `espiritus` | Cuentan como daño que va solo. Solo es verdad con el Magus. En las demás clases el jugador tiene que lanzar fuego |
-| `dps.cjs`, bestias | Falta el aumento de Domar bestia por nivel de gema: 84 % más a nivel 20 (nota del 0.5.0). La Cazadora sube un 43 % |
-| `ejercito.cjs`, `zombi` | No cuenta los potenciados: de 122 a 253 % más entre los niveles 5 y 20 |
-| poe.ninja | El filtro del Magus demonio no filtra: devuelve los 6.507 Infernalistas. No sirve para decir cuántos lo usan |
-
-`combos.cjs` añade esas tropas al modelo al ejecutarse, por si sirve de base.
+El filtro del Magus demonio en poe.ninja no filtra: devuelve los 6.507 Infernalistas. No sirve para decir cuántos lo usan.
 
 ## Fuentes
 
