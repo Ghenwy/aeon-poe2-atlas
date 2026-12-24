@@ -1,46 +1,80 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AEON, builds de invocaciones para PoE 2</title>
-<meta name="claude:search" content="Portada de un portal de builds de invocaciones para Path of Exile 2. Un ejército de esqueletos se levanta según el Espíritu que elijas y el árbol de pasivas completo sirve de índice por clase.">
-<meta name="description" content="Portada de un portal de builds de invocaciones para Path of Exile 2. Un ejército de esqueletos se levanta según el Espíritu que elijas y el árbol de pasivas completo sirve de índice por clase.">
+<title>AEON PoE2 · Atlas. Ejércitos de invocaciones para Path of Exile 2</title>
+<meta name="description" content="Elige ejército, reparte tus puntos, busca los objetos y no te dejes mejoras en la campaña. Todo lo que necesita un invocador de Path of Exile 2, en español y sin cuenta.">
 <link rel="stylesheet" href="css/portal.css"></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="index.html#clases">Guías</a><a href="index.html#pathfinder">PathFinder</a><a href="guia-visual.html">Guía visual</a></nav></header>
+<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="index.html#filtros">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="bestiario.html">Bestiario</a></nav></header>
 <main id="contenido">
 <section class="portada">
 <div class="escena" id="escena"></div>
 <div class="lema"><h1>Que peleen ellos</h1>
-<p>Builds de invocaciones para Path of Exile 2, clase por clase. Con el árbol, los objetos y la cuenta de cuántos esbirros te caben.</p>
-<div class="acciones"><a class="boton" href="#clases">Elegir clase</a><a class="boton hueco" href="#pathfinder">Ir a PathFinder</a></div></div>
+<p>Ejércitos de invocaciones para Path of Exile&nbsp;2: cuál llevar, dónde gastar los puntos, qué objetos buscar y por dónde ir.</p>
+<div class="acciones"><a class="boton" href="../guias/clases/bruja.html">Elegir ejército</a><a class="boton hueco" href="../pathfinder/index.html">Abrir PathFinder</a></div></div>
 <div class="mando marco" id="mando">
  <div class="orbe" id="orbe"><canvas width="220" height="220" aria-hidden="true"></canvas><output id="espiritu-v" for="espiritu">0</output></div>
- <div class="canal"><label for="espiritu">Espíritu para gastar</label>
- <input type="range" id="espiritu" min="0" max="500" step="5" value="0"></div>
+ <div class="canal">
+  <div class="elige"><button class="redondo" type="button" data-paso="-1" aria-label="Ejército anterior">‹</button><p aria-live="polite"><a id="ejercito" href="../guias/clases/bruja.html"></a><span id="total"></span></p><button class="redondo" type="button" data-paso="1" aria-label="Ejército siguiente">›</button></div>
+  <label for="espiritu">Espíritu para gastar</label>
+  <input type="range" id="espiritu" min="0" max="600" value="0">
+  <div class="etapas" id="etapas" role="group" aria-label="Con el equipo de"></div></div>
  <div class="tropas" role="group" aria-label="Tropas en pie"></div>
- <p class="menor" id="mando-nota" aria-live="polite"></p></div>
+ <div class="parte"><p class="menor" id="mando-nota"></p><div id="medidas"></div></div></div>
 </section>
 <div class="remate" aria-hidden="true"></div>
+<section class="seccion" id="preguntas"><div class="dentro"><h2>¿Qué necesitas ahora?</h2>
+<p>Siete dudas de cualquier partida, en el orden en que llegan. Encendido, lo que ya puedes usar. Apagado, lo que está a medias.</p>
+<div class="camino"><ol id="camino">
+<li class="viva"><div><h3><a href="#clases">¿Qué personaje quiero jugar?</a></h3><p>Bruja, Cazadora, Guerrero y Duelista tienen guía. Las otras cinco clases esperan su estudio.</p></div><span>Cuatro clases listas</span></li>
+<li class="viva"><div><h3><a href="../guias/clases/bruja.html">¿Qué ejército quiero construir?</a></h3><p>Nueve ejércitos de Bruja, comparados andando, contra jefes y en campaña.</p></div><span>Nueve ejércitos</span></li>
+<li class="viva"><div><h3><a href="../guias/clases/bruja.html#bruja-fuego">¿Cómo distribuyo mis puntos?</a></h3><p>Mueve la barra hasta los puntos que tienes y verás cuál toca. Calcular la ruta de tu propio personaje todavía no se puede.</p></div><span>Árbol listo, optimizador en camino</span></li>
+<li class="viva"><div><h3><a href="../guias/objetos.html">¿Qué objetos necesito?</a></h3><p>Cada objeto con lo que suma a tu ejército, y <a href="#filtros">un filtro</a> que los señala cuando caen.</p></div><span>Filtros sin probar en el juego</span></li>
+<li class="viva"><div><h3><a href="../pathfinder/index.html">¿Dónde consigo las mejoras permanentes?</a></h3><p>PathFinder te guía por las 16 zonas del acto I y sus cinco mejoras. Para los actos II a VI hay esquemas de zona y una selección.</p></div><span>Acto I completo</span></li>
+<li><div><h3><a href="https://github.com/Ghenwy/aeon-poe2-atlas/blob/main/pathfinder/docs/brujula.md">¿Hacia dónde camino?</a></h3><p>La brújula leerá tu mapa desde la aplicación de Windows. Se está probando y aún no hay instalador. En la web tienes <a href="../pathfinder/index.html">pistas para cinco zonas</a>.</p></div><span>En pruebas</span></li>
+<li><div><h3><a href="../pathfinder/index.html">¿Qué me estoy dejando atrás?</a></h3><p id="pendiente">Al cambiar de zona, PathFinder te enseña lo que queda por recoger en el acto I. Seguir todas tus misiones vendrá después.</p></div><span>Solo el acto I</span></li>
+</ol></div></div></section>
+<section class="seccion" id="ranking"><div class="dentro"><h2>¿Quién pega más?</h2>
+<p>Daño según nuestras cuentas. 100 es el ejército más fuerte en cada medida. Pasa por uno y lo verás en las tres.</p>
+<div class="ranking" id="tablas"></div>
+<p class="menor">Son cálculos, no pruebas en partida, y no cuentan supervivencia ni precio. Menos de 10 puntos de diferencia es un empate. <a href="../guias/metodo.html">Cómo se hacen</a>.</p></div></section>
 <section class="eleccion" id="clases"><div class="dentro">
 <div><h2>El árbol, visto por un invocador</h2>
-<p>De sus 4.290 pasivas, 209 hablan de los tuyos. <span class="clave" style="--f:var(--brasa)"></span>141 nombran a los esbirros y <span class="clave" style="--f:var(--bestia)"></span>68 a los compañeros.</p>
+<p>De sus <span id="pasivas"></span> pasivas, <span id="tuyas"></span> hablan de los tuyos. <span class="clave" style="--f:var(--brasa)"></span><span id="de-esbirros"></span> nombran a los esbirros y <span class="clave" style="--f:var(--bestia)"></span><span id="de-companeros"></span> a los compañeros.</p>
 <p class="menor">La barra cuenta las que quedan a 15 pasos o menos del inicio de cada clase. Mide cercanía, no calidad.</p>
 <ul class="clases" id="lista"></ul></div>
 <div class="lienzo"><canvas id="mapa" role="img" aria-label="Árbol de pasivas completo, con las pasivas de esbirros y de compañeros encendidas."></canvas></div>
 </div></section>
+<section class="seccion" id="filtros"><div class="dentro"><h2>Que lo tuyo brille en el suelo</h2>
+<p>Tres filtros de objetos para invocadores, sobre el de NeverSink. El mismo cetro puede salir de tres colores.</p>
+<ul class="suelo">
+<li><b class="botin unico">Cetro traqueteante</b><span>Un único que usa tu ejército. Sin identificar no se sabe cuál es.</span></li>
+<li><b class="botin nivel">Cetro traqueteante</b><span>Raro con niveles de esbirros, o la base para fabricarlo.</span></li>
+<li><b class="botin duda">Cetro traqueteante</b><span>Sin identificar. Puede traer esos niveles.</span></li>
+<li><b class="botin runa">Ídolo del primate</b><span>Runas, ídolos y joyas que usa tu ejército.</span></li></ul>
+<ul class="descargas">
+<li><a class="boton" href="../filtros/1.0.3/invocador/Invocador%20-%20No%20muertos.filter" download>No muertos</a><span>Para los nueve ejércitos de Bruja.</span></li>
+<li><a class="boton hueco" href="../filtros/1.0.3/invocador/Invocador%20-%20Bestias.filter" download>Bestias</a><span>Para la Cazadora.</span></li>
+<li><a class="boton hueco" href="../filtros/1.0.3/invocador/Invocador%20-%20Escudero%20y%20arma%20viviente.filter" download>Escudero y arma viviente</a><span>Para el Duelista y el Guerrero.</span></li></ul>
+<ol class="pasos"><li>Descarga el tuyo.</li><li>Cópialo en Documentos, My Games, Path of Exile 2.</li><li>En el juego, abre Opciones, Juego, Filtro de objetos. Elígelo y pulsa la flecha de recarga.</li></ol>
+<p class="menor">Ninguno se ha cargado todavía en el juego. Si el tuyo falla, <a href="https://github.com/Ghenwy/aeon-poe2-atlas/issues">cuéntanoslo</a>.</p></div></section>
 <section class="puerta" id="pathfinder"><div class="dentro"><h2>¿Sigues en campaña?</h2>
-<p>PathFinder te guía por los seis actos y te recuerda las mejoras que aún no has recogido, empezando por el Espíritu.</p>
-<a class="boton" href="pathfinder/">Abrir PathFinder</a></div></section>
+<p>PathFinder te recuerda las mejoras que aún no has recogido, empezando por el Espíritu.</p>
+<ul class="mejoras" id="mejoras" aria-label="Mejoras permanentes del acto I"></ul>
+<a class="boton" href="../pathfinder/index.html">Abrir PathFinder</a></div></section>
 </main>
 <footer class="pie"><div class="dentro">
 <p>Este producto no está afiliado a Grinding Gear Games ni cuenta con su respaldo. <span lang="en">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span></p>
-<p>Path of Exile 2 y sus nombres pertenecen a Grinding Gear Games. Geometría del árbol: <a href="https://github.com/grindinggear/poe2-skilltree-export">datos oficiales 1.0.0</a>. Escenas y criaturas: renders 3D propios.</p>
+<p>Path of Exile 2 y sus nombres pertenecen a Grinding Gear Games. Geometría del árbol: <a href="https://github.com/grindinggear/poe2-skilltree-export">datos oficiales 1.0.1</a>. Escenas y criaturas: renders 3D propios.</p>
 <p>Los huesos parten de <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © The Database Center for Life Science, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Están modificados.</p>
-<p>Mockup del 24-12-2026. Los datos de build son de ejemplo hasta que termine la auditoría.</p></div></footer>
+<p>Los números son cálculos. Ninguna ruta se ha jugado entera. <a href="../guias/metodo.html">Cómo se hacen</a>, <a href="guia-visual.html">guía visual</a> y <a href="https://github.com/Ghenwy/aeon-poe2-atlas">código del proyecto</a>.</p></div></footer>
+<script src="../guias/datos/atlas.js"></script>
 <script src="js/datos-arbol.js"></script>
 <script src="js/arbol.js"></script>
 <script src="js/datos-renders.js"></script>
 <script src="js/legion.js"></script>
+<script src="js/ejercito.js"></script>
 <script src="js/mando.js"></script>
+<script src="../pathfinder/src/act1.js"></script>
 <script src="js/portada.js"></script>
 </body></html>

@@ -1,60 +1,58 @@
-// Cuántos esbirros caben y cuánto pegan, con el equipo y el árbol de cada build. Todo sale de los datos del 1.0.1.
-const D = require('./dps.cjs'), { lectura } = require('./motor.cjs');
-const espectro = id => D.Z[Object.keys(D.Z).find(k => k.endsWith('/' + id))];
-// Tropas. dps(nivel) devuelve {auto, orden} por unidad; golpes = ataques por segundo × multiplicador, para el daño de arma añadido
-const deEsbirro = (id, op = {}) => al => { const m = op.espectro ? espectro(id) : D.M[id], d = D.dano(m, al, { monstruo: !!op.espectro }); const T = D.at(D.AD, al), partes = [d.libre, ...d.cds].filter(Boolean); const auto = partes.filter(x => !x.orden && !x.cd).reduce((t, x) => t + x.hit * x.rate, 0), autoCd = partes.filter(x => !x.orden && x.cd).reduce((t, x) => t + x.hit * x.rate, 0); const ordenes = partes.filter(x => x.orden); const base = T * m.damage * (m.baseDamageIgnoresAttackSpeed ? 1 : m.attackTime) * (op.espectro ? D.fix(al) * D.MD[al] / D.AD[al] : 1); const golpes = partes.filter(x => !x.orden && !x.spell && !x.cd).reduce((t, x) => t + x.hit * x.rate / base, 0), golpesCd = partes.filter(x => !x.orden && !x.spell && x.cd).reduce((t, x) => t + x.hit * x.rate / base, 0); return { auto, autoCd, golpes, golpesCd, ordenGolpe: ordenes.length ? Math.max(...ordenes.map(x => x.hit)) : 0, ordenDps: ordenes.reduce((t, x) => t + x.hit * x.rate, 0), vida: D.at(D.AL, al) * m.life }; };
-// Unidades que da la gema según su nivel (estadística del propio juego)
-const porNivel = (k, st) => { const x = Object.values(D.S[k].statSets)[0], i = Object.keys(x.stats).find(i => x.stats[i] === st); return n => x.levels[Math.max(1, Math.min(40, n))][i]; };
-const TROPAS = {
-  bruto: { es: 'Bruto esqueleto', en: 'Skeletal Brute', coste: 48, muerto: 1, ataque: 1, dps: deEsbirro('RaisedSkeletonBrute') },
-  tormenta: { es: 'Mago de tormentas esqueleto', en: 'Skeletal Storm Mage', coste: 39, muerto: 1, hechizo: 1, dps: deEsbirro('RaisedSkeletonStormMage') },
-  piromano: { es: 'Pirómano esqueleto', en: 'Skeletal Arsonist', coste: 39, muerto: 1, ataque: 1, dps: deEsbirro('RaisedSkeletonArsonist') },
-  tirador: { es: 'Tirador esqueleto', en: 'Skeletal Sniper', coste: 30, muerto: 1, ataque: 1, dps: deEsbirro('RaisedSkeletonSniper') },
-  segador: { es: 'Desgarrador esqueleto', en: 'Skeletal Reaver', coste: 30, muerto: 1, ataque: 1, dps: deEsbirro('RaisedSkeletonReaver') },
-  escarcha: { es: 'Mago de escarcha esqueleto', en: 'Skeletal Frost Mage', coste: 39, muerto: 1, hechizo: 1, dps: deEsbirro('RaisedSkeletonFrostMage') },
-  clerigo: { es: 'Clérigo esqueleto', en: 'Skeletal Cleric', coste: 20, muerto: 1, apoyo: 1, dps: () => ({ auto: 0, autoCd: 0, golpes: 0, golpesCd: 0, ordenGolpe: 0, ordenDps: 0, vida: 0 }) },
-  guerrero: { es: 'Guerrero esqueleto', en: 'Skeletal Warrior', coste: 20, gratis: 2, muerto: 1, ataque: 1, dps: deEsbirro('RaisedSkeletonWarriors') },
-  guardia: { es: 'Espectro: Guardia vaal', en: 'Spectre: Vaal Guard', coste: 50, muerto: 1, ataque: 1, dps: deEsbirro('VaalGuardMortarLiving', { espectro: 1 }) },
-  avispa: { es: 'Espectro: Avispa ninfa', en: 'Spectre: Nymph Wasp', coste: 59, muerto: 1, hechizo: 1, dps: deEsbirro('TwilightOrderPlagueNymph', { espectro: 1 }) },
-  enjambre: { es: 'Enjambre voraz', en: 'Ravenous Swarm', coste: 30, unidades: porNivel('RavenousSwarmPlayer', 'ravenous_swarm_maximum_swarm_count'), unico: 1, ataque: 1, dps: deEsbirro('RavenousSwarm') },
-  espiritus: { es: 'Espíritus encolerizados', en: 'Raging Spirits', coste: 30, unidades: 10, unico: 1, temporal: 1, muerto: 1, ataque: 1, dps: deEsbirro('SummonedRagingSpirit') },
-  osamenta: { es: 'Exhumar', en: 'Unearth', coste: 0, unidades: porNivel('UnearthPlayer', 'base_number_of_skeletal_constructs_allowed'), unico: 1, temporal: 1, muerto: 1, ataque: 1, uso: .6, manos: 1, dps: deEsbirro('UnearthBoneConstruct') },
-  zombi: { es: 'Levantar zombi', en: 'Raise Zombie', coste: 0, unidades: 10, unico: 1, temporal: 1, muerto: 1, ataque: 1, uso: .8, manos: 1, dps: deEsbirro('RaisedZombie') },
-  lobos: { es: 'Manada de lobos', en: 'Wolf Pack', coste: 60, unidades: porNivel('WolfPackPlayer', 'skill_wolf_pack_size'), unico: 1, comp: 1, ataque: 1, dps: deEsbirro('WolfMinion') },
-  lobazmeri: { es: 'Lobo azmeriano', en: 'Azmerian Wolf', coste: 0, unico: 1, comp: 1, ataque: 1, dps: deEsbirro('AzmerianWolf') },
-  oso: { es: 'Protector salvaje', en: 'Wild Protector', coste: 0, unico: 1, comp: 1, ataque: 1, dps: deEsbirro('BearCompanion') },
-  zekoa: { es: 'Zekoa, el Aplastacráneos', en: 'Zekoa, the Headcrusher', pct: 47.4, unico: 1, comp: 1, ataque: 1, dps: deEsbirro('QuadrillaBossMinion2', { espectro: 1 }) },
-  carronero: { es: 'Saqueador del clan del sol', en: 'Sun Clan Scavenger', pct: 42.3, unico: 1, comp: 1, ataque: 1, dps: deEsbirro('HyenaCentaurSpear', { espectro: 1 }) },
-  jabali: { es: 'Jabalí colmillo siniestro', en: 'Diretusk Boar', pct: 39, unico: 1, comp: 1, ataque: 1, dps: deEsbirro('GoreCharger', { espectro: 1 }) },
-  avispaB: { es: 'Avispa ninfa', en: 'Nymph Wasp', pct: 33.3, unico: 1, comp: 1, hechizo: 1, dps: deEsbirro('TwilightOrderPlagueNymph', { espectro: 1 }) },
-  emboscador: { es: 'Emboscador del risco', en: 'Crag Leaper', pct: 23.1, unico: 1, comp: 1, ataque: 1, dps: deEsbirro('DesertLeaper1_', { espectro: 1 }) },
-  sabueso: { es: 'Sabueso infernal', en: 'Infernal Hound', coste: 0, unidades: 1, unico: 1, ataque: 1, dps: deEsbirro('SummonedHellhound') },
-  arma: { es: 'Manifestar arma', en: 'Manifest Weapon', coste: 0, unico: 1, comp: 1, ataque: 1, dps: deEsbirro('ManifestWeapon') },
-  ruzhan: { es: 'Ruzhan', en: 'Ruzhan, the Blazing Sword', coste: 0, unico: 1, hechizo: 1, dps: deEsbirro('FireDjinn', { ordenes: ['LivingBomb', 'Meteor'] }) },
-  kelari: { es: 'Kelari', en: 'Kelari, the Tainted Sands', coste: 0, unico: 1, hechizo: 1, dps: deEsbirro('SandDjinn', { ordenes: ['KnifeThrow', 'ExplosiveTeleport'] }) },
-  navira: { es: 'Navira', en: 'Navira, the Last Mirage', coste: 0, unico: 1, hechizo: 1, dps: deEsbirro('WaterDjinn', { ordenes: ['ChilledGroundBurst'] }) },
-  barrera: { es: 'Esbirros de barrera', en: 'Wardbound Minions', coste: 0, unico: 1, temporal: 1, porBarrera: 1, hechizo: 1, manos: 1, uso: .67, dps: deEsbirro('Wardbound') }
-};
-const tot = (l, f = () => true) => (l || []).filter(f).reduce((t, x) => t + x.n, 0);
-/* b: { nivel, espiritu, efi, inc, incOrden, vel, extra, mas, limite, cd, arma } son listas [{de, n, solo?}] con lo que da el equipo y la ascendencia.
-   fino: reparte el Espíritu sin redondear a esbirros enteros. Sirve para comparar, porque un punto más o menos no hace saltar el resultado.
-   plan: [{ t: tropa, n: número | 'resto', aux: multiplicador de las gemas de asistencia, uso }] en orden de prioridad. S: suma del árbol. */
-function calcula(b, S = {}, perfil = {}) {
-  const r0 = lectura(S, { ...perfil, g: 0, sg: 0, eg: 0, lg: 0, gc: 0, cdg: 0 }), nivel = Math.min(40, 20 + tot(b.nivel)), al = 2 * nivel;
-  const total = Math.floor(tot(b.espiritu) * (1 + (tot(b.pctEspiritu) + (S.Sp || 0)) / 100) + (S.Spf || 0)); let libre = total; const filas = [];
-  for (const g of b.plan) { const u = TROPAS[g.t]; const vale = x => !x.solo || (x.solo === 'muertos' && u.muerto) || (x.solo === 'comp' && u.comp) || (x.solo === 'temporal' && u.temporal) || (x.solo === 'ataque' && u.ataque) || (x.solo === 'hechizo' && u.hechizo);
-    const efi = tot(b.efi, vale) + (S.E || 0) - (S.Em || 0) + (u.comp ? S.Ke || 0 : 0), masEfi = (b.masEfi || []).filter(vale).reduce((t, x) => t * x.n, 1);
-    const mult = (g.reserva || 1) / ((1 + efi / 100) * masEfi); const entero = b.fino ? x => x : Math.floor, red = b.fino ? x => x : Math.round, coste = red((u.pct ? total * u.pct / 100 : u.coste) * mult);
-    let grupos = u.unico ? 1 : g.n === 'resto' ? entero(libre / Math.max(1, coste)) : g.n; const pagan = Math.max(0, grupos - (u.gratis || 0)); let gasto = pagan * coste; if (gasto > libre + 1e-6) { grupos = Math.floor(libre / coste) + (u.gratis || 0) * (u.unico ? 0 : 1); gasto = Math.max(0, grupos - (u.gratis || 0)) * coste; } if (u.unico && gasto > libre + 1e-6) continue; libre -= gasto;
-    let uds = u.unico ? (g.uds || (typeof u.unidades === 'function' ? u.unidades(nivel + (g.nivel || 0)) : u.unidades) || 1) : grupos; if (u.temporal && !u.porBarrera) uds = (uds + tot(b.limite) + (S.Tl || 0)) * (b.arconte ? 1 + b.arconte : 1);
-    const p = u.dps(Math.min(80, al + 2 * (g.nivel || 0))), inc = tot(b.inc, vale) + r0.inc - (u.comp ? 0 : (S.Kd || 0) * (perfil.comp ? 1 : 0)), vel = tot(b.vel, vale) + (S.S || 0) + 3 * Math.min(8, S.J || 0) + (u.hechizo ? (S.Sc || 0) - (S.Scm || 0) : (S.Sa || 0) - (S.Sam || 0)) + (u.comp ? S.Ks || 0 : 0);
-    const extra = tot(b.extra, vale) + (u.comp ? S.Kx || 0 : 0), mas = (b.mas || []).filter(vale).reduce((t, x) => t * x.n, 1) * (g.aux || 1) * (S.G ? 1.2 : 1);
-    const arma = u.ataque ? tot(b.arma, vale) : 0, comun = (1 + extra / 100) * mas, uso = g.uso ?? u.uso ?? 1;
-    const auto = ((p.auto + arma * p.golpes) * (1 + vel / 100) + p.autoCd + arma * p.golpesCd) * (1 + inc / 100) * comun * uds * uso, incO = inc + tot(b.incOrden) + (S.Dc || 0) + (perfil.tipos || 0) * (S.Dt || 0);
-    const orden = (g.ordenes ? p.ordenGolpe * g.ordenes : g.usaOrdenes ? p.ordenDps * (1 + (tot(b.cd) + (S.Cd || 0)) / 100) * uds : 0) * (1 + incO / 100) * comun * (g.auxOrden || 1);
-    filas.push({ t: g.t, manos: !!(u.manos || g.manos), es: u.es, en: u.en, uds: Math.round(uds), coste, gasto, auto: Math.round(auto), orden: Math.round(orden), vida: Math.round(p.vida * (1 + (tot(b.vida, vale) + (S.L || 0) + (u.comp ? S.Kl || 0 : 0)) / 100) * (S.G ? 1.2 : 1)), inc: Math.round(inc), vel: Math.round(vel), efi: Math.round(((1 + efi / 100) * masEfi - 1) * 100) }); }
-  const suma = k => filas.reduce((t, f) => t + f[k], 0);
-  return { nivel, nivelEsbirro: al, espiritu: total, libre, filas, solo: filas.filter(f => !f.manos).reduce((t, f) => t + f.auto, 0), auto: suma('auto'), orden: suma('orden'), total: suma('auto') + suma('orden') };
+// Cuántos esbirros caben y cuánto pegan, con el equipo y el árbol de cada build.
+const { TROPAS } = require('./tropas.cjs'), { TIPOS, ELEM, recibe, remate } = require('./enemigo.cjs'), { asistencias, estado } = require('./asistencias.cjs');
+// Sitio para pelear cuerpo a cuerpo alrededor de un jefe: dos filas de esqueletos. Es una estimación nuestra
+const CORRO = 24;
+const tot = (l, f = () => true) => (l || []).filter(f).reduce((t, x) => t + x.n, 0), SIN_OFRENDA = x => !/^Ofrenda/.test(x.de);
+const valePara = u => x => !x.solo || !!({ muertos: u.muerto, comp: u.comp, temporal: u.temporal, ataque: u.ataque, hechizo: u.hechizo })[x.solo];
+// Cargas de Titiritero que mantiene la build: cada una acelera un 3 % a todos los esbirros y sube un 10 % las órdenes durante 8 segundos
+const titiritero = (S, mandos = 0) => mandos ? Math.min(5 + (S.Pm || 0), (S.Pc || 0) / 100 * mandos * 8) * (1 + (S.Pe || 0) / 100) : 0;
+// Cada hueco de joya cuenta como un zafiro raro: 10 % de daño y 3 % de velocidad de esbirros
+const JOYA = { inc: 10, vel: 3, tope: 8 };
+/* Prepara el cálculo de una build y devuelve una función que lo resuelve para una suma de pasivas S. Es la misma cuenta que usa el buscador de árboles.
+   b: { nivel, espiritu, pctEspiritu, efi, masEfi, inc, incOrden, vel, extra, mas, limite, cd, arma, fuerza, destreza } son listas [{de, n, solo?}] con lo que da el equipo y la ascendencia.
+      extra: gana n % del daño como otro tipo: como = 'cao' si no se dice; base = 'fis' si solo cuenta el daño físico. enemigo: { siempre, jefe }: lo que le hacen tu ascendencia y tus maldiciones.
+      plan: [{ t: tropa, n: número | 'resto', sop: asistencias, uso, ordenes, usaOrdenes, manos, maldice }] en orden de prioridad.
+      fino: reparte el Espíritu sin redondear a esbirros enteros. Sirve para comparar, porque un punto más o menos no hace saltar el resultado.
+   Devuelve { andando, jefe }: daño por segundo contra un raro sin tocar nada, y contra un jefe con ofrendas, órdenes y todo lo que se lanza a mano. */
+function prepara(b, perfil = {}) {
+  const plan = b.plan.filter(g => g.n !== 0), ESC = Object.fromEntries(['andando', 'jefe'].map(n => [n, estado(plan, TROPAS, b.enemigo, n)])), clases = plan.filter(g => TROPAS[g.t].muerto && TROPAS[g.t].revive).length, nivel = Math.min(40, 20 + tot(b.nivel)), ruido = perfil.ofrendas ? 1 : 0;
+  const base = { esp: tot(b.espiritu), pct: tot(b.pctEspiritu), fue: tot(b.fuerza), dex: tot(b.destreza), cd: tot(b.cd), incOrden: tot(b.incOrden), rem: { andando: remate('andando', ESC.andando.e), jefe: remate('jefe', ESC.jefe.e) } }, red = b.fino ? x => x : Math.round, ent = b.fino ? x => x : Math.floor;
+  const filas = plan.map(g => {
+    const u = TROPAS[g.t], vale = valePara(u), [aA, a] = ['andando', 'jefe'].map(n => asistencias(g.sop, u, { e: ESC[n].e, clases, extraen: ESC[n].extraen, veneno: ESC[n].e.veneno })), nv = Math.min(40, nivel + a.nivel), p = u.dps(Math.min(80, 2 * nv)), t = u.tipos || { fis: 1 }, k = u.comp ? 1 : 0, manos = !!(u.manos || g.manos);
+    const equipo = {}; for (const x of (b.extra || []).filter(vale)) equipo[x.como || 'cao'] = (equipo[x.como || 'cao'] || 0) + x.n / 100 * (x.base ? t[x.base] || 0 : 1);
+    const mas = (b.mas || []).filter(vale).reduce((r, x) => r * x.n, 1) * (u.calidad || 1) * (u.rabia && a.furia ? 1 + .3 * u.rabia : 1) * (g.factor || 1) * (u.porDolencia ? 1 + u.porDolencia(nv) / 100 * (b.dolencias || 3) : 1);
+    const escena = (n, a) => { const r = recibe(n, ESC[n].e, a.propio), parte = x => ((t[x] || 0) + (equipo[x] || 0) + (a.gana[x] || 0)) * a.por[x] * r[x], suma = u.dot ? r.cao * a.masDot : TIPOS.reduce((s, x) => s + parte(x), 0), k = mas * a.mas * base.rem[n]; return { m: suma * k, fis: u.dot ? 0 : parte('fis') / suma, cao: u.dot ? 0 : a.por.cao * r.cao * k / 100 }; };
+    const arma = u.ataque ? tot(b.arma, vale) : 0, uso = g.uso ?? u.uso ?? 1, velQuieta = tot((b.vel || []).filter(SIN_OFRENDA), vale) + a.vel + (u.rabia && a.furia ? 90 * u.rabia : 0), incQuieto = tot((b.inc || []).filter(SIN_OFRENDA), vale);
+    return { g, u, k, manos, p, uso, nv, gig: a.gigante ? 1.2 : 1, tE: ELEM.reduce((s, x) => s + (t[x] || 0), 0), tF: t.fis || 0, andando: escena('andando', aA), jefe: escena('jefe', a), velMas: a.velMas, mix: (p.auto + arma * p.golpes) * uso, fijo: (p.autoCd + arma * p.golpesCd) * uso,
+      velQ: velQuieta, vel: tot(b.vel, vale) + a.vel + (u.rabia && a.furia ? 90 * u.rabia : 0), incQ: incQuieto, inc: tot(b.inc, vale), efi: tot(b.efi, vale), masEfi: (b.masEfi || []).filter(vale).reduce((r, x) => r * x.n, 1), coste: (typeof u.coste === 'function' ? u.coste(nv) : u.coste || 0) * (g.reserva || 1) * a.reserva, pct: (u.pct || 0) * (g.reserva || 1) * a.reserva,
+      unidades: u.unico ? g.uds || (typeof u.unidades === 'function' ? u.unidades(nv) : u.unidades) || 1 : 0, limite: u.temporal && !u.porBarrera ? tot(b.limite) : null, vida: tot(b.vida, vale), cd: base.cd + a.cd, topeCd: u.topeOrden ? u.topeOrden(nv) : 1e9, masOrden: a.masOrden, dex: u.dex || 0, fue: u.fue || 0, golpeOrden: g.ordenes ? p.ordenGolpe * g.ordenes : 0, dpsOrden: g.usaOrdenes ? p.ordenDps : 0, empala: { andando: aA.empala, jefe: a.empala }, ritmo: (u.ataque ? p.ritmo * a.velMas : 0) * uso * a.extrae, ritmoCd: (u.ataque ? p.ritmoCd : 0) * uso * a.extrae };
+  });
+  return function resuelve(S = {}, detalle = false) {
+    const At = 5 * (S.At || 0), fue = base.fue + (S.Fu || 0) + (perfil.fuerza ? At : 0), dex = base.dex + (S.De || 0) + (perfil.destreza ? At : 0), J = Math.min(JOYA.tope, S.J || 0), ti = titiritero(S, perfil.mandos), gig = S.G || b.gigante ? 1.2 : 1;
+    const total = red((base.esp * (1 + (base.pct + (S.Sp || 0)) / 100) + (S.Spf || 0)) * (b.masEspiritu || 1)); let libre = total, andando = 0, jefe = 0, bulto = 0, suelo = 0; const E = { andando: [0, 0, 0], jefe: [0, 0, 0] }; const filasD = detalle ? [] : null;
+    // Empalar guarda un 30 % del golpe físico y lo cobra el siguiente golpe de otra tropa: [daño guardado, golpes que empalan, golpes que cobran]
+    const apunta = (n, f, dano, golpes) => { const x = E[n]; if (f.empala[n]) { x[0] += dano * f[n].fis * f.empala[n]; x[1] += golpes; } else x[2] += golpes; }, cobra = ([, a, c]) => Math.min(1, c / Math.max(1e-9, a));
+    for (const f of filas) { const { u, g, k } = f, efi = (1 + (f.efi + (S.E || 0) - (S.Em || 0) + k * (S.Ke || 0)) / 100) * f.masEfi, coste = red((f.pct ? total * f.pct / 100 : f.coste) / efi), gratis = u.gratis || 0;
+      let grupos = u.unico ? 1 : g.n === 'resto' ? ent(libre / Math.max(1, coste)) + gratis : g.n, gasto = Math.max(0, grupos - gratis) * coste, parte = 1;
+      // Lo que no cabe se queda fuera. En modo fino cuenta solo la parte que se puede pagar
+      if (gasto > libre + 1e-6) { if (u.unico) { if (!b.fino) { if (detalle) filasD.push({ t: g.t, es: u.es, en: u.en, sop: g.sop || [], uds: 0, coste, gasto: 0, andando: 0, jefe: 0, orden: 0, guarda: [0, 0] }); continue; } gasto = Math.max(0, libre); parte = gasto / coste; } else { grupos = ent(Math.max(0, libre) / coste) + gratis; gasto = Math.max(0, grupos - gratis) * coste; } } libre -= gasto;
+      const uds = u.unico ? f.unidades * parte + (f.limite === null ? 0 : f.limite + (S.Tl || 0)) : grupos;
+      const inc = (S.D || 0) + JOYA.inc * J + k * (S.Kd || 0) + ruido * (S.Do || 0) + (perfil.golpeas ? S.X || 0 : 0) + f.fue * fue, vel = (S.S || 0) + JOYA.vel * J + (u.hechizo ? (S.Sc || 0) - (S.Scm || 0) : (S.Sa || 0) - (S.Sam || 0)) + k * (S.Ks || 0) + f.dex * dex, kx = k * (S.Kx || 0);
+      const mult = (r, i) => (r.m + r.cao * ((S.Xe || 0) * f.tE + (S.Xf || 0) * f.tF + kx)) * (1 + (i + (S.Dp || 0) * r.fis) / 100) * (gig > 1 ? 1.2 : f.gig);
+      const quieto = f.manos ? 0 : (f.mix * (1 + (f.velQ + vel) / 100) * f.velMas + f.fijo) * mult(f.andando, f.incQ + inc) * uds, todo = (f.mix * (1 + (f.vel + vel + 3 * ti) / 100) * f.velMas + f.fijo) * mult(f.jefe, f.inc + inc) * uds;
+      const orden = f.golpeOrden || f.dpsOrden ? (f.golpeOrden + f.dpsOrden * Math.min(1 + (f.cd + (S.Cd || 0)) / 100, f.topeCd) * uds) * mult(f.jefe, f.inc + inc + 10 * ti + base.incOrden + (S.Dc || 0) + (perfil.tipos || 0) * (S.Dt || 0)) * f.masOrden : 0;
+      if (!f.manos) apunta('andando', f, quieto, (f.ritmo * (1 + (f.velQ + vel) / 100) + f.ritmoCd) * uds); apunta('jefe', f, todo, (f.ritmo * (1 + (f.vel + vel + 3 * ti) / 100) + f.ritmoCd) * uds);
+      andando += quieto; jefe += todo + orden; if (u.bulto) { bulto += u.bulto * uds * f.uso; suelo += todo; }
+      if (detalle) filasD.push({ t: g.t, manos: f.manos, es: u.es, en: u.en, sop: g.sop || [], uds: Math.round(uds), coste, gasto, andando: quieto, jefe: todo, orden, suelo: !!u.bulto, guarda: [f.manos ? 0 : quieto * f.andando.fis * f.empala.andando, todo * f.jefe.fis * f.empala.jefe], vida: Math.round(f.p.vida * (1 + (f.vida + (S.L || 0) + k * (S.Kl || 0)) / 100) * gig), inc: Math.round(f.inc + inc), vel: Math.round(f.vel + vel), efi: Math.round((efi - 1) * 100) }); }
+    // Alrededor de un jefe no cabe un número cualquiera de esqueletos cuerpo a cuerpo
+    const cA = cobra(E.andando), cJ = cobra(E.jefe), cabe = Math.min(1, CORRO / Math.max(1e-9, bulto)); andando += E.andando[0] * cA; jefe += E.jefe[0] * cJ - suelo * (1 - cabe);
+    if (detalle) for (const x of filasD) { const [a, j] = x.guarda; x.andando = Math.round(x.andando + a * cA); x.jefe = Math.round(x.jefe * (x.suelo ? cabe : 1) + j * cJ + x.orden); x.orden = Math.round(x.orden); delete x.guarda; delete x.suelo; }
+    return detalle ? { nivel, nivelEsbirro: 2 * nivel, espiritu: total, libre, clases, enemigo: { andando: ESC.andando.e, jefe: ESC.jefe.e }, filas: filasD, andando: Math.round(andando), jefe: Math.round(jefe) } : { andando, jefe };
+  };
 }
-module.exports = { TROPAS, calcula, tot };
-if (require.main === module) for (const al of [40, 54, 62]) { console.log('nivel', al, 'T', D.AD[al].toFixed(0)); for (const [k, u] of Object.entries(TROPAS)) { const p = u.dps(al); console.log(' ', k.padEnd(10), 'auto', ((p.auto + p.autoCd) / D.AD[al]).toFixed(2) + 'T', 'golpes', p.golpes.toFixed(2), 'orden', (p.ordenGolpe / D.AD[al]).toFixed(2) + 'T', 'vida', p.vida.toFixed(0)); } }
+// Una tropa que no cabe no cuenta para Congregación ni le hace nada al enemigo: se repite la cuenta sin ella y su fila se queda a cero
+const calcula = (b, S, perfil) => {
+  const r = prepara(b, perfil)(S, true), caben = new Set(r.filas.filter(f => f.uds).map(f => f.t)); if (caben.size === r.filas.length) return r;
+  const q = prepara({ ...b, plan: b.plan.filter(g => caben.has(g.t)) }, perfil)(S, true); return { ...q, filas: r.filas.map(f => q.filas.find(x => x.t === f.t) || f) };
+};
+module.exports = { TROPAS, JOYA, prepara, calcula, titiritero, tot };

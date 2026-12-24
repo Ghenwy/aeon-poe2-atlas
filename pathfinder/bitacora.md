@@ -301,3 +301,31 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Corrección.** El encaje de la Mina Mawdun con una lámina era casual.
 - **Mapas de referencia.** Panel, reconocimiento y camino completo, sin láminas en Git. Sin partida que confirme que las 22 zonas de diseño fijo repiten el dibujo.
 - **Evidencia.** 129 pruebas Node y recorridos de interfaz en Chromium. **INCONCLUSO en partida.** Sin ejecutable nuevo. Siguiente paso, compilar y probar.
+
+## 24-12-2026 · alpha.5 · Vueltas atrás y medida repetible
+
+- **Medida.** `node tools/measure.mjs` recorre 88 láminas y juzga la flecha contra el mapa entero. Separa elegir mal la salida de dibujar mal la flecha.
+- **Causa hallada.** La línea azul real tiene huecos y el suelo se cuela por ellos. Con suelo a ambos lados la salida se tomaba por cerrada. En las capturas, 82 de 86. La flecha hacía retroceder con la salida delante.
+- **Cambio.** Una salida solo se cierra si detrás queda un hueco pequeño comprobado. Ante un borde ancho se apunta de frente. Un marcador a menos de 20 px no cuenta como alcanzado si hay pared.
+- **Guía.** Una línea del registro podía acreditar dos recompensas si la recuperación se ofrecía dos veces. Ahora cada línea explica una. La casilla de la Cantera Mawdun en el Atlas compartía nombre con la pregunta del paso y nacía desactivada.
+- **Avisos de la revisión de GitHub.** El visor a 1920 × 1080 queda fuera de la captura desde la v6. Se añade ese caso a la prueba de Rust.
+- **Descartado con datos.** Puntuar cada punto del borde por separado. Mejora el cruce y no el recorrido completo.
+- **Evidencia.** 78 % de los mismos 1.092 cruces, 83 % con pasillos de anchura real. 209 pruebas del proyecto, 17 de Rust con F9, diez recorridos de interfaz y cinco en WebView2 aislado con el ejecutable.
+- **LISTO_PARA_REVISION local.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · sustituido el mismo día por la copia de la entrada siguiente. **INCONCLUSO en partida.**
+
+## 24-12-2026 · alpha.5 · Lista de misiones con F9
+
+- **Decisión.** El jugador acepta el plan y pide seguir sin abrir el juego. Se permite el lector de texto de Windows en F9, solo sobre la lista de misiones. Las láminas de Exile-UI siguen fuera de Git hasta que confirme su publicación.
+- **Mapa a medio descubrir.** En la medida nunca se ve entero. En el primer cruce tras la entrada, con el 6 % visto, acierta el 77 %. En los siguientes, entre el 81 y el 94 %.
+- **Cambio.** La misma pulsación copia la lista si nada la tapa. Un filtro de color y un aumento de 1,5 dejan leer sobre cualquier fondo. De Rust solo salen posiciones de frases conocidas.
+- **Descartado con pruebas.** «Entra al Mausoleo» no demuestra la Tumba. Estaba en pantalla a las 00:18 y la primera entrada a la Tumba fue a las 00:21. «Reconstruye el Cuerno» se pide antes de tener las piezas, no después.
+- **Contraste.** Frases ES/EN de PoE2DB. 1.340 estados pasados por las reglas, sin marcas adelantadas.
+- **Evidencia.** 92 de 92 frases en 16 capturas con la lista a la vista. Cero marcas falsas en 23. 63 de 74 tareas dibujadas sobre escenarios reales. **INCONCLUSO en partida**, ninguna de las 37 tareas se ha visto aún.
+- **LISTO_PARA_REVISION local.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · SHA-256 `007C00FA6767EEE57D247CB692D15F8C531D059EB1153DB8012DA7AF14D610F8`. 213 pruebas del proyecto, 20 de Rust con F9, once recorridos de interfaz y cinco en WebView2 aislado. Siguiente paso, [la próxima partida](docs/prueba-windows.md#próxima-partida--alpha5).
+
+## 24-12-2026 · Precisión de las láminas de Exile-UI
+
+- **Decisión del jugador.** Publicarlas «solo si son precisos». [No se ha podido demostrar](docs/motor-v64.md#precisión-de-las-láminas) y no entran en Git. El motor no las usa para elegir la flecha en un cruce. La medida sí las usa como terreno de prueba, así que ese terreno es anterior a la 0.5.
+- **Evidencia.** Última edición del autor, 9-5-2026. La 0.5.0, del 29-5-2026, acortó áreas sin nombrarlas. En siete vistas de las cinco zonas capturadas, las láminas de otras zonas encajan igual o mejor que las propias.
+- **Corrección.** Las 22 zonas que se daban por fijas tienen en realidad pistas para elegir entre variantes. Las láminas del Mausoleo son un esquema y no se pueden comparar con los muros.
+- **Siguiente paso.** Si F9 reconoce una lámina en partida, esa sí se puede proponer.

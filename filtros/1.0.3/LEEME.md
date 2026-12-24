@@ -4,8 +4,8 @@ Para el parche 1.0.1 del juego. **Ninguno se ha cargado todavía en el juego.** 
 
 | Archivo | Para quién |
 |---|---|
-| `invocador/Invocador - No muertos.filter` | Ejércitos de no muertos, genios y barrera |
-| `invocador/Invocador - Bestias.filter` | Caminante espiritual y Estratega |
+| `invocador/Invocador - No muertos.filter` | Esqueletos, espectros, zombis y calaveras |
+| `invocador/Invocador - Bestias.filter` | Caminante espiritual |
 | `invocador/Invocador - Escudero y arma viviente.filter` | Caballero con Escudero y Herrero de Kitava |
 | `bruja/Bruja - Esbirros, 2 engarces y comercio.filter` | El filtro de Bruja de siempre, sobre la base nueva |
 | `nuevos/Duelista - Solo raros y unicos.filter` | El de Duelista de siempre, sobre la base nueva |

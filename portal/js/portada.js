@@ -1,36 +1,81 @@
 (() => {
-  const escena = Legion.montar(document.getElementById("escena"), { foco: 0.655, mando: document.getElementById("mando") });
+  const $ = (id) => document.getElementById(id), guia = (id) => `../guias/clases/${ATLAS.builds[id].clase}.html#${id}`;
+
+  /* Escena y panel, con los ejércitos que ya tienen las tres medidas. Se empieza por el de fuego, o por el que diga ?e=, y se pasa revista con las flechas. */
+  const ids = ATLAS.clases.flatMap((c) => c.builds).filter((id) => Ejercito.MEDIDAS.every(([k]) => ATLAS.builds[id][k] !== null));
+  const pedido = new URLSearchParams(location.search).get("e"), inicial = ids.includes(pedido) ? pedido : "bruja-fuego";
+  const escena = Legion.montar($("escena"), { foco: 0.655, libre: -0.34, mando: $("mando"), plan: Ejercito.plan(ATLAS.builds[inicial]) });
   const mando = Mando.montar(escena, {
-    coste: 42, reserva: 30, inicio: 330,
-    nota: ({ total, falta }) => `${total} en pie. Te faltan ${falta} de Espíritu para el siguiente pirómano. Ejemplo con la gema a nivel 12 (42 cada uno) y topes de la guía en revisión.`,
+    ids, inicial,
+    alCambiar(ej, id) { $("ejercito").textContent = ej.n; $("ejercito").href = guia(id); },
   });
   // El ejército se levanta una sola vez, cuando ya se ha leído el título.
   setTimeout(mando.llenar, 700);
 
-  // Orden por pasivas cercanas. e: esbirros, c: compañeros, a 15 pasos o menos del inicio.
-  const INICIO = { n: [54447, 60, 0], no: [61525, 44, 1], se: [50459, 2, 26], ne: [44683, 14, 2], s: [50986, 1, 9], so: [47175, 7, 0] };
-  const CLASES = [["Bruja", "n", "bruja.html"], ["Hechicera", "n"], ["Druida", "no"], ["Exploradora", "se"], ["Cazadora", "se"], ["Monje", "ne"], ["Sombra", "ne"], ["Mercenario", "s"], ["Duelista", "s"], ["Guerrero", "so"]];
-  const mapa = Arbol.mapa(document.getElementById("mapa"), { vista: { x: 0, y: 0, z: 1.02 } });
-  const lista = document.getElementById("lista");
+  /* Todos en cada medida, ordenados. El que señalas se enciende en las tres columnas. */
+  const QUE = { campana: "Lo que mata andando hacia el nivel 45.", andando: "Con el ejército terminado. Tú solo caminas.", jefe: "Con ofrenda, órdenes y todo lo que lanzas." };
+  $("tablas").innerHTML = Ejercito.MEDIDAS.map(([k, n]) => `<div class="${k}"><h3>${n}</h3><p>${QUE[k]}</p><ol>${[...ids].sort((a, b) => ATLAS.builds[b][k] - ATLAS.builds[a][k]).map((id) => `<li><a href="${guia(id)}" data-id="${id}" style="--v:${ATLAS.builds[id][k]}%"><span>${ATLAS.builds[id].n}</span><b>${ATLAS.builds[id][k]}</b></a></li>`).join("")}</ol></div>`).join("");
+  const filas = [...$("tablas").querySelectorAll("a")], señalar = (id) => filas.forEach((a) => a.classList.toggle("vista", a.dataset.id === id));
+  for (const a of filas) for (const suceso of ["pointerenter", "focus"]) a.addEventListener(suceso, () => señalar(a.dataset.id));
+  $("tablas").addEventListener("pointerleave", () => señalar(null));
+
+  /* Clases sobre el árbol, de más a menos pasivas cercanas. La Sombra no lleva ejército y no sale. */
+  const CLASES = [["Bruja", "Witch"], ["Hechicera", "Sorceress"], ["Druida", "Druid"], ["Exploradora", "Ranger"], ["Cazadora", "Huntress"], ["Monje", "Monk"], ["Mercenario", "Mercenary"], ["Duelista", "Duelist"], ["Guerrero", "Warrior"]];
+  const cuantas = (f) => ARBOL.puntos.filter((p) => p[4] === f).length, miles = (n) => n.toLocaleString("es-ES", { useGrouping: "always" });
+  for (const [id, n] of [["pasivas", ARBOL.puntos.length], ["tuyas", cuantas(1) + cuantas(2)], ["de-esbirros", cuantas(1)], ["de-companeros", cuantas(2)]]) $(id).textContent = miles(n);
+  const tope = Math.max(...Object.values(ARBOL.inicios).map(([, e, c]) => e + c)) + 2;
+  const mapa = Arbol.mapa($("mapa")), lista = $("lista");
   let elegida = null;
-  function enfocar(el, sector) {
+  function enfocar(el, [inicio, e, c]) {
     if (elegida === el) return;
     elegida?.classList.remove("activa");
     elegida = el;
     el.classList.add("activa");
-    const p = Arbol.porId.get(INICIO[sector][0]), d = Math.hypot(p[1], p[2]);
-    mapa.ir({ x: (p[1] / d) * 5200, y: (p[2] / d) * 5200, z: 1.75 });
-    mapa.iluminar({ x: (p[1] / d) * 5200, y: (p[2] / d) * 5200, r: 7600, color: sector === "se" || sector === "s" ? "#6f8f34" : "#b4531c" });
+    const p = Arbol.porId.get(inicio), d = Math.hypot(p[1], p[2]), x = (p[1] / d) * 5200, y = (p[2] / d) * 5200;
+    mapa.ir({ x, y, z: 1.75 }, { x, y, r: 7600, color: c > e ? "#6f8f34" : "#b4531c" });
   }
-  for (const [nombre, sector, url] of CLASES) {
-    const [, e, c] = INICIO[sector], li = document.createElement("li"), el = document.createElement(url ? "a" : "button");
-    if (url) el.href = url; else el.type = "button";
-    el.innerHTML = `<span class="n">${nombre}</span><span class="c"><span class="${url ? "lista" : ""}">${url ? "Ver builds" : "En estudio"}</span></span><span class="barra" aria-hidden="true"><i style="width:${(e / 62) * 100}%;--f:var(--brasa)"></i><i style="width:${(c / 62) * 100}%;--f:var(--bestia)"></i></span><span class="oculto">${e} pasivas de esbirros y ${c} de compañeros cerca del inicio</span>`;
-    el.addEventListener("pointerenter", () => enfocar(el, sector));
-    el.addEventListener("focus", () => enfocar(el, sector));
-    el.addEventListener("click", () => enfocar(el, sector));
+  for (const [nombre, en] of CLASES) {
+    const clase = ATLAS.clases.find((k) => k.n === nombre), estudio = ATLAS.estudio.find(([n]) => n === nombre)?.[1], zona = ARBOL.inicios[en], [, e, c] = zona;
+    const li = document.createElement("li"), el = document.createElement(clase ? "a" : "button");
+    if (clase) el.href = `../guias/clases/${clase.id}.html`; else el.type = "button";
+    const estado = !clase ? "En estudio" : clase.builds.length > 1 ? `${clase.builds.length} ejércitos` : "Una guía";
+    const texto = clase ? clase.builds.length > 1 ? "Espectros, esqueletos, fuego y zombis" : ATLAS.builds[clase.builds[0]].n : estudio[0].toUpperCase() + estudio.slice(1);
+    el.innerHTML = `<span class="n">${nombre}</span><span class="c${clase ? " lista" : ""}">${estado}</span><span class="menor">${texto}</span><span class="barra" aria-hidden="true"><i style="width:${(e / tope) * 100}%;--f:var(--brasa)"></i><i style="width:${(c / tope) * 100}%;--f:var(--bestia)"></i></span><span class="oculto">${e} pasivas de esbirros y ${c} de compañeros cerca del inicio</span>`;
+    for (const suceso of ["pointerenter", "focus", "click"]) el.addEventListener(suceso, () => enfocar(el, zona));
     li.append(el);
     lista.append(li);
   }
-  lista.addEventListener("pointerleave", () => { elegida?.classList.remove("activa"); elegida = null; mapa.ir({ x: 0, y: 0, z: 1.02 }); mapa.iluminar(null); });
+  lista.addEventListener("pointerleave", () => { elegida?.classList.remove("activa"); elegida = null; mapa.ir(); });
+
+  /* Lo que llevas recogido en PathFinder. Está en la misma web, así que su progreso se puede leer aquí sin cuentas ni servidores. */
+  function perfil() {
+    try {
+      const { profiles, active } = JSON.parse(localStorage.getItem("aeon-campaign-act1-v1"));
+      const p = profiles[active] ?? profiles[0];
+      return Act1.critical.some((g) => p.status[g.id]) ? p : null;
+    } catch { return null; }
+  }
+  const p = perfil(), hecha = (g) => p?.status[g.id] === "done", faltan = Act1.critical.filter((g) => !["done", "skip", "na"].includes(p?.status[g.id]));
+  $("mejoras").replaceChildren(...Act1.critical.map((g) => {
+    const li = document.createElement("li");
+    li.className = hecha(g) ? "estado firme" : "estado";
+    li.textContent = `${g.reward}, ${Act1.atlas[g.zone].es}${hecha(g) ? ". Hecho" : ""}`;
+    return li;
+  }));
+  if (p) $("pendiente").textContent = faltan.length
+    ? `A «${p.name}» le ${faltan.length === 1 ? "falta una mejora" : `faltan ${faltan.length} mejoras`} del acto I. La primera: ${faltan[0].reward}, en ${Act1.atlas[faltan[0].zone].es}.`
+    : `«${p.name}» no se deja ninguna mejora del acto I.`;
+
+  /* El camino de las siete preguntas se dibuja como una ruta del árbol: línea viva hasta donde se puede llegar hoy. */
+  const camino = $("camino"), pasos = [...camino.children], svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), LADO = [50, 26, 56, 34, 60, 28, 48];
+  svg.setAttribute("aria-hidden", "true");
+  camino.before(svg);
+  new ResizeObserver(() => {
+    const k = innerWidth < 760 ? 0.62 : 1, r = 30 * k, nodos = pasos.map((li, i) => ({ x: LADO[i] * k, y: li.offsetTop + Math.min(li.offsetHeight / 2, 62), viva: li.classList.contains("viva") }));
+    const tramo = (i) => `M${nodos[i - 1].x} ${nodos[i - 1].y}L${nodos[i].x} ${nodos[i].y}`, viva = (i) => nodos[i].viva && nodos[i - 1].viva;
+    const unir = (cual) => nodos.map((_, i) => (i && viva(i) === cual ? tramo(i) : "")).join("");
+    svg.setAttribute("height", camino.offsetHeight);
+    svg.innerHTML = `<path class="falta" d="${unir(false)}"/><path class="halo" d="${unir(true)}"/><path class="hecho" d="${unir(true)}"/>` +
+      nodos.map(({ x, y, viva }) => `<image href="img/ui/${viva ? "nodo_on" : "nodo_off"}.webp" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}"/>`).join("");
+  }).observe(camino);
 })();

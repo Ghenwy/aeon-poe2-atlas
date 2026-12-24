@@ -1,0 +1,60 @@
+// Cuentas de guias/COMBOS.md: qué gana un ejército cuando unas invocaciones alimentan a otras. Uso: node combos.cjs
+// Usa el modelo de ejercito.cjs y las rutas ya resueltas, sin cambiarlos. Compara siempre con el mismo árbol y el mismo equipo. factor: lo que suman las asistencias, como multiplicador
+const fs = require('fs'), path = require('path'), L = require('./lua.cjs'), D = require('./dps.cjs'), M = require('./motor.cjs'), A = require('./arbol.cjs');
+const { TROPAS, calcula } = require('./ejercito.cjs'), { builds } = require('./plan-calculo.cjs');
+const pob = f => L.all(fs.readFileSync(path.join(__dirname, 'datos/pob', f), 'utf8'), 'skills'), H = { ...pob('act_int.lua'), ...pob('act_dex.lua'), ...pob('act_str.lua'), ...pob('other.lua') };
+// Valor de una estadística de la gema según su nivel. parte: la ficha de la gema que se lee, si tiene varias
+const porNivel = (gema, st, parte = 0) => { const x = Object.values(H[gema].statSets)[parte], i = Object.keys(x.stats).find(i => x.stats[i] === st); return n => x.levels[Math.max(1, Math.min(40, Math.round(n)))][i]; };
+const T = al => D.at(D.AD, al), k = n => Math.round(n / 1000) + 'k', pct = (a, b) => (a >= b ? '+' : '') + ((a / b - 1) * 100).toFixed(0) + ' %';
+const nada = { auto: 0, autoCd: 0, golpes: 0, golpesCd: 0, ritmo: 0, ritmoCd: 0, ordenGolpe: 0, ordenDps: 0, vida: 0 };
+
+/* Tropas que el modelo no tenía */
+const cristal = porNivel('SoulCrystalPlayer', 'active_skill_minion_damage_+%_final');
+Object.assign(TROPAS, {
+  // Fichas de poe2db a nivel de esbirro 68: Ojo inmundo, 703 por segundo; Acechador oscuro, 2175 cada 2 s. Daño de tabla a ese nivel, 969
+  ojo: { es: 'Ojo inmundo', coste: 0, unidades: 12, unico: 1, temporal: 1, hechizo: 1, dps: al => ({ ...nada, auto: .725 * T(al) }) },
+  acechador: { es: 'Acechador oscuro', coste: 0, unidades: 1, unico: 1, hechizo: 1, dps: al => ({ ...nada, auto: 1.12 * T(al) }) },
+  // Druida del círculo roto, el no muerto con más daño base (3,08 T), con 45 no muertos más en pantalla a un 5 % cada uno
+  campeon: { es: 'Campeón del cristal', coste: 0, unidades: 1, unico: 1, muerto: 1, hechizo: 1, dps: al => ({ ...nada, auto: 3.08 * T(al) * (1 + cristal(al / 2) / 100) * (1 + .05 * 45) }) }
+});
+function caso(id, etapa) {
+  const b = builds[id], r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', (b.arbol || id) + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}), S = {};
+  r.seq.slice(0, { campana: 60, mapas: 85, final: r.seq.length }[etapa]).forEach(i => A.suma(S, G.st[G.ix[String(i)]])); if (etapa !== 'campana') A.suma(S, A.lee(G.N[r.uncion]));
+  return { S, q: b.equipo[etapa], p: b.perfil };
+}
+const sin = (q, piezas) => Object.fromEntries(Object.entries(q).map(([c, v]) => [c, Array.isArray(v) && c !== 'plan' ? v.filter(x => !piezas.includes(x.de)) : v]));
+const con = (q, mas) => { const o = { ...q }; for (const c in mas) o[c] = [...(q[c] || []), { de: 'pieza', n: mas[c] }]; return o; };
+
+/* 1 y 2. Bruja: calaveras del Magus, zombis que no mueren y dos bastones descartados */
+function bruja() {
+  console.log('BRUJA. Legión vaal como referencia. Andando es lo que mata sin que lances nada');
+  for (const etapa of ['campana', 'mapas', 'final']) {
+    const { S, q, p } = caso('bruja-tormenta', etapa), z = caso('bruja-zombis', etapa), ref = calcula(q, S, p), fila = (t, c) => console.log('  ' + t.padEnd(50), 'andando', k(c.andando).padStart(6), pct(c.andando, ref.andando).padStart(6), '| jefe', k(c.jefe).padStart(6), pct(c.jefe, ref.jefe).padStart(6), '| nivel', c.nivel, 'Espíritu', c.espiritu);
+    console.log(' ' + etapa); fila('Referencia', ref); fila('Sin calaveras', calcula({ ...q, plan: q.plan.filter(x => x.t !== 'espiritus') }, S, p)); fila('Zombis que no mueren', calcula(z.q, z.S, z.p));
+    if (etapa === 'campana') continue;
+    const b = sin(q, ['cetro', 'Chober Chaber']), a = 1.35 * 1.3 * 1.15 * 1.1 * 1.08; // bastones de dos manos: se pierden el cetro y el mazo
+    fila('El vigilante de la oscuridad: Acechador y Ojos', calcula({ ...con(b, { nivel: 1, espiritu: 125, inc: 100 }), plan: [{ t: 'ojo', factor: a }, { t: 'acechador', factor: a }, ...q.plan] }, S, p));
+    fila('El liche nonato: campeón con 45 no muertos', calcula({ ...con(b, { espiritu: 47 }), plan: [{ t: 'campeon', factor: 1.35 * 1.35 * 1.25 * 1.1 }, ...q.plan] }, S, p));
+  }
+}
+
+/* 3. Muro de fuego del Magus en las flechas del Tirador esqueleto, y lo que pegan los Espíritus de Solerai */
+function magus() {
+  const media = (gema, a, b, parte) => { const x = porNivel(gema, a, parte), y = porNivel(gema, b, parte); return n => (x(n) + y(n)) / 2; };
+  const muro = media('FlameWallPlayer', 'flame_wall_minimum_added_fire_damage', 'flame_wall_maximum_added_fire_damage', 1), solerai = media('SpiritsOfSoleraiSpell', 'spell_minimum_base_fire_damage', 'spell_maximum_base_fire_damage'), cuantos = porNivel('SpiritsOfSoleraiPlayer', 'base_number_of_spirits_of_solerai_allowed');
+  console.log('\nMAGUS\n Muro de fuego, daño que suma a cada flecha del Tirador esqueleto con las dos gemas al mismo nivel y sin asistencias:', [5, 10, 14, 20].map(n => n + ' → +' + (muro(n) / D.dano(D.M.RaisedSkeletonSniper, 2 * n).libre.hit * 100).toFixed(0) + ' %').join(', '));
+  console.log(' Espíritus de Solerai a nivel 20 y sin aumentos de hechizo:', cuantos(20), 'espíritus,', Math.round(cuantos(20) * solerai(20)), 'de daño por segundo entre todos');
+}
+
+/* 4. Druida: la Furia del Chamán repartida a tres manadas */
+function manada() {
+  const lobos = porNivel('WolfPackPlayer', 'skill_wolf_pack_size'), hombres = n => n >= 25 ? 5 : n >= 15 ? 4 : n >= 6 ? 3 : 2, hienas = porNivel('HyenaCacklePlayer', 'skill_hyena_cackle_size'), luna = porNivel('WolfLunarBlessingPlayer', 'wolf_lunar_blessing_all_damage_%_to_gain_as_cold_damage');
+  console.log('\nDRUIDA. Manada del Chamán. Hombres lobo con el daño de los lobos: su ficha no da el suyo');
+  for (const [etapa, n, inc, vel, furia] of [['mapas', 20, 250, 35, 43], ['final', 27, 400, 60, 43]]) {
+    const bl = .875 * (lobos(n) + hombres(n)), bh = .77 * hienas(n), v1 = vel + 2 * Math.floor(furia / 5), activa = Math.min(1, (5 + .2 * furia) / 22);
+    const pasos = { 'Líder de la manada': 1.3, 'Furia para los aliados': 1.3, 'Furia dominante': (1 + (inc + furia) / 100) * (1 + v1 / 100) / ((1 + inc / 100) * (1 + vel / 100)), 'Forma de movilización': (120 + v1) / (100 + v1), 'Bendición lunar': 1 + luna(n) / 100 * activa * bl / (bl + bh) };
+    console.log(`  ${etapa}: ${lobos(n)} lobos, ${hombres(n)} hombres lobo y ${hienas(n)} hienas. ` + Object.entries(pasos).map(([t, v]) => t + ' ×' + v.toFixed(2)).join(', ') + ' → ×' + Object.values(pasos).reduce((a, v) => a * v, 1).toFixed(2));
+  }
+}
+
+if (require.main === module) { bruja(); magus(); manada(); }

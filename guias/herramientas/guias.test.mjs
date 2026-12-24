@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import comun from './textos/comun.cjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..'), lee = f => readFileSync(join(RAIZ, f), 'utf8');
 const ventana = {}; for (const f of readdirSync(join(RAIZ, 'datos'))) new Function('window', lee('datos/' + f))(ventana);
@@ -30,9 +31,48 @@ for (const [id, b] of Object.entries(B)) {
   });
 }
 
+// Ocho de los nueve archivos de Bruja se publicaron sin la gema del espectro, que en dos es la tropa principal
+test('cada gema de la ficha que se talla está en el archivo del juego, y ninguna más', () => {
+  const llana = s => s.toLowerCase().replace(/[^a-z]/g, ''), seTalla = en => /^Spectre: /.test(en) ? 'SummonSpectre' : /^Companions?: /.test(en) ? 'TameBeast' : en;
+  let vistas = 0;
+  for (const p of paginas) for (const [, id, ficha] of lee(p).matchAll(/<article class="build" id="([^"]+)"([\s\S]*?)<\/article>/g)) {
+    const gemas = [...ficha.matchAll(/<div class="gema">[\s\S]*?class="en">([^<]*)/g)].map(x => x[1].replace(/&#39;/g, "'")).filter(en => !comun.PROPIAS.includes(en)); vistas += gemas.length;
+    const juego = JSON.parse(lee(`builds/${id}.build`)).skills.map(s => llana(s.id.split('SkillGem')[1]));
+    assert.deepEqual(juego.sort(), [...new Set(gemas.map(en => llana(seTalla(en))))].sort(), id);
+  }
+  assert.ok(vistas >= 80, `solo ${vistas} gemas`);
+});
+
+// Con 0 Guardias vaal, los zombis cobraban en campaña el bono de Congregación de llevarlas. Necesita los datos descargados, que no están en Git
+test('una tropa que no cabe no cambia el daño de las demás', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {calcula} = (await import('./ejercito.cjs')).default, {builds} = (await import('./plan-calculo.cjs')).default; let vistas = 0;
+  for (const b of Object.values(builds)) for (const q of Object.values(b.equipo)) { if (!q.plan.length) continue; const r = calcula(q, {}, b.perfil), sobran = r.filas.filter(f => !f.uds).map(f => f.t); if (!sobran.length) continue; vistas++;
+    const s = calcula({...q, plan: q.plan.filter(g => !sobran.includes(g.t))}, {}, b.perfil); assert.deepEqual([r.andando, r.jefe], [s.andando, s.jefe], sobran.join()); }
+  assert.ok(vistas, 'ninguna etapa deja tropas fuera: esta prueba ya no prueba nada');
+});
+
+test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
+  const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas)|undefined|NaN/);
+  assert.deepEqual(T.clases.map(c => c.id).sort(), readdirSync(join(RAIZ, 'clases')).map(f => f.replace('.html', '')).sort()); assert.deepEqual(T.clases.flatMap(c => c.builds).sort(), Object.keys(B).sort());
+  for (const [id, b] of Object.entries(T.builds)) for (const [e, x] of Object.entries(b.ejercito)) { const gasto = x.filas.reduce((t, f) => t + (f.uds ? f.unico ? f.coste : Math.max(0, f.uds - f.gratis) * f.coste : 0), 0); assert.ok(gasto <= x.espiritu, `${id}, ${e}: gasta ${gasto} de ${x.espiritu}`); }
+});
+
 test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {
   for (const p of paginas) {
-    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|primera|joyas)|undefined|NaN|\bnull\b/, p);
-    for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split('#'); if (/^(?:\.\.\/){1,2}index\.html$/.test(r) && dirname(p).split('/').filter(x => x !== '.').length + 1 === r.split('../').length - 1) continue; /* portada del Atlas: solo existe en la web montada */ if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
+    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas)|undefined|NaN|\bnull\b/, p);
+    for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${p} → #${id}`);
+    for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split('#'); if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
   }
+});
+
+// Frenesí voraz pide esbirros que puedan recibir daño y al Enjambre voraz nadie lo toca. Estuvo mal en la primera versión publicada
+test('el Enjambre voraz no lleva Frenesí voraz en ninguna guía', () => {
+  let vistos = 0; for (const p of paginas) for (const [, g] of lee(p).matchAll(/<div class="gema">([\s\S]*?)<\/div>/g)) { if (!g.includes('Ravenous Swarm')) continue; vistos++; assert.doesNotMatch(g.replace(/<p>[\s\S]*$/, ''), /Feeding Frenzy/, p); }
+  assert.ok(vistos >= 10, `solo ${vistos} fichas del enjambre`);
+});
+
+test('la Bruja tiene una fila por ejército y ocho comparten árbol', () => {
+  const h = lee('clases/bruja.html'), ids = [...h.matchAll(/<article class="build" id="([^"]+)"/g)].map(x => x[1]), filas = h.match(/<table class="ejercitos">[\s\S]*?<\/table>/)[0];
+  assert.equal(ids.length, 9); for (const id of ids) assert.ok(filas.includes(`href="#${id}"`), id);
+  assert.deepEqual([...new Set(ids.map(id => B[id].ruta.join()))].map(r => ids.filter(id => B[id].ruta.join() === r).length).sort(), [1, 8]);
 });

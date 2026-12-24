@@ -1,0 +1,647 @@
+{
+ "name": "Los que no mueren (Bruja, Infernalista)",
+ "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis",
+ "description": "16 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña mata un 31 % más andando que Legión vaal, y en mapas aguanta el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
+ "ascendancy": "Witch1",
+ "passives": [
+  {
+   "id": "spell_and_minion_damage1",
+   "additional_text": "<gold>{Punto 1 de 110}\nTramo: Destrucción pura"
+  },
+  {
+   "id": "spell_and_minion_damage2",
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Destrucción pura"
+  },
+  {
+   "id": "spell_and_minion_damage3",
+   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Destrucción pura"
+  },
+  {
+   "id": "spell_and_minion_damage4",
+   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Destrucción pura"
+  },
+  {
+   "id": "witch_notable1",
+   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Destrucción pura"
+  },
+  {
+   "id": "spell_and_minion_damage5",
+   "additional_text": "<gold>{Punto 6 de 110}\nTramo: Poder de los muertos"
+  },
+  {
+   "id": "minion_offence_witch1",
+   "additional_text": "<gold>{Punto 7 de 110}\nTramo: Poder de los muertos"
+  },
+  {
+   "id": "minion_offence_witch4",
+   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Poder de los muertos"
+  },
+  {
+   "id": "witch_start2",
+   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "spell_and_minion_damage6",
+   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "intelligence15",
+   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
+  },
+  {
+   "id": "intelligence16",
+   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
+  },
+  {
+   "id": "intelligence86",
+   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
+  },
+  {
+   "id": "minion_defence20",
+   "additional_text": "<gold>{Punto 14 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "minion_defence18",
+   "additional_text": "<gold>{Punto 15 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "minion_defence13",
+   "additional_text": "<gold>{Punto 16 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "minion_offence25",
+   "additional_text": "<gold>{Punto 17 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "minion_offence21_",
+   "additional_text": "<gold>{Punto 18 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "jewel_slot2006",
+   "additional_text": "<gold>{Punto 19 de 110}\nTramo: Carne necrosada"
+  },
+  {
+   "id": "minion_defence15",
+   "additional_text": "<gold>{Punto 20 de 110}\nTramo: Carne necrosada"
+  },
+  {
+   "id": "intelligence35_",
+   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+  },
+  {
+   "id": "spells53",
+   "additional_text": "<gold>{Punto 22 de 110}\nTramo: Defensor pesado"
+  },
+  {
+   "id": "spells55",
+   "additional_text": "<gold>{Punto 23 de 110}\nTramo: Defensor pesado"
+  },
+  {
+   "id": "spells57",
+   "additional_text": "<gold>{Punto 24 de 110}\nTramo: Defensor pesado"
+  },
+  {
+   "id": "intelligence83",
+   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+  },
+  {
+   "id": "intelligence37",
+   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+  },
+  {
+   "id": "intelligence38",
+   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+  },
+  {
+   "id": "intelligence2",
+   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+  },
+  {
+   "id": "energy_shield42__",
+   "additional_text": "<gold>{Punto 29 de 110}\nTramo: Defensor pesado"
+  },
+  {
+   "id": "energy_shield43",
+   "additional_text": "<gold>{Punto 30 de 110}\nTramo: Defensor pesado"
+  },
+  {
+   "id": "energy_shield38",
+   "additional_text": "<gold>{Punto 31 de 110}\nTramo: Defensor pesado"
+  },
+  {
+   "id": "energy_shield41",
+   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "energy_shield29",
+   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "attributes78",
+   "additional_text": "<gold>{Punto 34 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
+  },
+  {
+   "id": "attributes62",
+   "additional_text": "<gold>{Punto 35 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
+  },
+  {
+   "id": "minion_reservation11",
+   "additional_text": "<gold>{Punto 36 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "minion_reservation12",
+   "additional_text": "<gold>{Punto 37 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "minion_reservation13_",
+   "additional_text": "<gold>{Punto 38 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "minion_reservation15_",
+   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "minion_reservation16",
+   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "jewel_slot2009",
+   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_offence18",
+   "additional_text": "<gold>{Punto 42 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_offence19",
+   "additional_text": "<gold>{Punto 43 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_defence21",
+   "additional_text": "<gold>{Punto 44 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "intelligence47",
+   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Encarnación entrópica\nElige Inteligencia"
+  },
+  {
+   "id": "minion_reservation1",
+   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Encarnación entrópica"
+  },
+  {
+   "id": "minion_reservation5",
+   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Encarnación entrópica"
+  },
+  {
+   "id": "minion_reservation4",
+   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Encarnación entrópica"
+  },
+  {
+   "id": "minion_reservation14",
+   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Encarnación entrópica"
+  },
+  {
+   "id": "intelligence49",
+   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Muertos inquietos\nElige Inteligencia"
+  },
+  {
+   "id": "minion_offence41",
+   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence42",
+   "additional_text": "<gold>{Punto 52 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence46",
+   "additional_text": "<gold>{Punto 53 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence48",
+   "additional_text": "<gold>{Punto 54 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence17",
+   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence39",
+   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence6",
+   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "minion_offence5",
+   "additional_text": "<gold>{Punto 58 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "minion_offence3",
+   "additional_text": "<gold>{Punto 59 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "minion_offence40",
+   "additional_text": "<gold>{Punto 60 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "intelligence84",
+   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Fusión\nElige Inteligencia"
+  },
+  {
+   "id": "energy_shield12",
+   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Fusión"
+  },
+  {
+   "id": "energy_shield16",
+   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Fusión"
+  },
+  {
+   "id": "energy_shield35",
+   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Fusión"
+  },
+  {
+   "id": "intelligence48",
+   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+  },
+  {
+   "id": "minion_defence32",
+   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_defence24",
+   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_defence25",
+   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_defence40_",
+   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence26",
+   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence20",
+   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "attributes14",
+   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+  },
+  {
+   "id": "attributes13",
+   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+  },
+  {
+   "id": "attributes83",
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+  },
+  {
+   "id": "intelligence51",
+   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+  },
+  {
+   "id": "minion_offence7",
+   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence9",
+   "additional_text": "<gold>{Punto 77 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_defence11__",
+   "additional_text": "<gold>{Punto 78 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence11",
+   "additional_text": "<gold>{Punto 79 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence12_",
+   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence14",
+   "additional_text": "<gold>{Punto 81 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_defence8",
+   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Mano izquierda de la oscuridad"
+  },
+  {
+   "id": "minion_defence10",
+   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Mano izquierda de la oscuridad"
+  },
+  {
+   "id": "minion_defence17",
+   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Mano izquierda de la oscuridad"
+  },
+  {
+   "id": "minion_defence16",
+   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Mano izquierda de la oscuridad"
+  },
+  {
+   "id": "minion_offence8",
+   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Mano derecha de la oscuridad"
+  },
+  {
+   "id": "minion_offence22",
+   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Mano derecha de la oscuridad"
+  },
+  {
+   "id": "minion_offence27_",
+   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Mano derecha de la oscuridad"
+  },
+  {
+   "id": "minion_offence28",
+   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Mano derecha de la oscuridad"
+  },
+  {
+   "id": "minion_offence10_",
+   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Ejército prescindible"
+  },
+  {
+   "id": "intelligence41__",
+   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Ejército prescindible\nElige Inteligencia"
+  },
+  {
+   "id": "minion_reservation6",
+   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Ejército prescindible"
+  },
+  {
+   "id": "minion_reservation7_",
+   "additional_text": "<gold>{Punto 93 de 110}\nTramo: Ejército prescindible"
+  },
+  {
+   "id": "minion_reservation2___",
+   "additional_text": "<gold>{Punto 94 de 110}\nTramo: Ejército prescindible"
+  },
+  {
+   "id": "minion_reservation8",
+   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Vida de esbirros"
+  },
+  {
+   "id": "intelligence17",
+   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Vida de esbirros\nElige Inteligencia"
+  },
+  {
+   "id": "minion_defence_witch5",
+   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Vida de esbirros"
+  },
+  {
+   "id": "minion_defence_witch8",
+   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Muertos vivientes"
+  },
+  {
+   "id": "minion_defence_witch4",
+   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Energía pura"
+  },
+  {
+   "id": "witch_sorceress_notable2",
+   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Energía pura"
+  },
+  {
+   "id": "energy_shield27",
+   "additional_text": "<gold>{Punto 101 de 110}\nTramo: Fuerzas armadas"
+  },
+  {
+   "id": "energy_shield21",
+   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Fuerzas armadas"
+  },
+  {
+   "id": "minion_offence23",
+   "additional_text": "<gold>{Punto 103 de 110}\nTramo: Fuerzas armadas"
+  },
+  {
+   "id": "minion_offence15",
+   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Fuerzas armadas"
+  },
+  {
+   "id": "energy_shield10_",
+   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Escudo amortiguador"
+  },
+  {
+   "id": "energy_shield37",
+   "additional_text": "<gold>{Punto 106 de 110}\nTramo: Escudo amortiguador"
+  },
+  {
+   "id": "minion_offence30_",
+   "additional_text": "<gold>{Punto 107 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_offence33_",
+   "additional_text": "<gold>{Punto 108 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_defence7",
+   "additional_text": "<gold>{Punto 109 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "minion_defence5",
+   "additional_text": "<gold>{Punto 110 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "AscendancyWitch1Small7",
+   "additional_text": "<gold>{Ascendencia, paso 1}"
+  },
+  {
+   "id": "AscendancyWitch1Notable7",
+   "additional_text": "<gold>{Ascendencia, paso 2}"
+  },
+  {
+   "id": "AscendancyWitch1Small10",
+   "additional_text": "<gold>{Ascendencia, paso 3}"
+  },
+  {
+   "id": "AscendancyWitch1Notable10",
+   "additional_text": "<gold>{Ascendencia, paso 4}"
+  },
+  {
+   "id": "AscendancyWitch1Small4",
+   "additional_text": "<gold>{Ascendencia, paso 5}"
+  },
+  {
+   "id": "AscendancyWitch1Notable4",
+   "additional_text": "<gold>{Ascendencia, paso 6}"
+  },
+  {
+   "id": "AscendancyWitch1Small3",
+   "additional_text": "<gold>{Ascendencia, paso 7}"
+  },
+  {
+   "id": "AscendancyWitch1Notable3",
+   "additional_text": "<gold>{Ascendencia, paso 8}"
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalReaver",
+   "additional_text": "Uno, para que Congregación cuente un tipo más.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gems/SupportGemRageThree",
+    "Metadata/Items/Gem/SupportGemImpale",
+    "Metadata/Items/Gems/SupportGemBrutalityTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemRaiseZombie",
+   "additional_text": "Con el cetro no caducan, no piden cadáver y salen siempre potenciados. Cada uno que levantas te quita un 20 % de tu vida y tu escudo: de uno en uno y con el frasco a mano. Con calidad al 20 % caben 14 en lugar de 10.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gems/SupportGemRageThree",
+    "Metadata/Items/Gem/SupportGemImpale",
+    "Metadata/Items/Gems/SupportGemBrutalityTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
+   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño. Mientras no compres Fundición de Uruk, usa Ataques rápidos II.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemRageThree",
+    "Metadata/Items/Gem/SupportGemCullingStrikeTwo",
+    "Metadata/Items/Gems/SupportGemImmolate",
+    "Metadata/Items/Gems/SupportGemUruksSmelting",
+    "Metadata/Items/Gems/SupportGemExcision"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+   "additional_text": "Espectro: Guardia vaal. Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Cuesta 32 de Espíritu de base. Se llevan el Espíritu que los zombis no gastan.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemScattershotTwo",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gem/SupportGemImpale",
+    "Metadata/Items/Gem/SupportGemDeliberation"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+   "additional_text": "Calaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gems/SupportGemRageThree",
+    "Metadata/Items/Gems/SupportGemImmolate",
+    "Metadata/Items/Gems/SupportGemPrimalArmamentTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalStormMage",
+   "additional_text": "Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño. Si un jefe tarda en electrocutarse, cambia Penetración elemental por Electrocución.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemOvercharge",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gems/SupportGemControlledDestruction",
+    "Metadata/Items/Gems/SupportGemElementalPenetration"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+   "additional_text": "Cura a los demás y levanta a los esqueletos caídos. No ataca.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+    "Metadata/Items/Gems/SupportGemElementalArmy",
+    "Metadata/Items/Gem/SupportGemLastGasp",
+    "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+    "Metadata/Items/Gems/SupportGemMinionMastery"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalBrute",
+   "additional_text": "Uno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gem/SupportGemImpale",
+    "Metadata/Items/Gems/SupportGemRageThree",
+    "Metadata/Items/Gems/SupportGemBrutalityTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemPainOffering",
+   "additional_text": "A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto.",
+   "support_skills": [
+    "Metadata/Items/Gem/SupportGemAblation",
+    "Metadata/Items/Gem/SupportGemDanseMacabre",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo",
+    "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo"
+   ]
+  }
+ ],
+ "inventory_slots": [
+  {
+   "inventory_id": "Weapon1",
+   "level_interval": [
+    0,
+    32
+   ],
+   "unique_name": "Trenchtimbre",
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. +1 o +2 al nivel de esbirros."
+  },
+  {
+   "inventory_id": "Weapon1",
+   "level_interval": [
+    33,
+    100
+   ],
+   "unique_name": "Chober Chaber",
+   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano. Engarza dos Runas de liderazgo mayores. Si te matan, cámbialo por un escudo Guardián prismático y llévate otros guantes: pierdes daño, pero ganas bloqueo y escudo de energía."
+  },
+  {
+   "inventory_id": "Offhand1",
+   "unique_name": "Hand of Weeping Black",
+   "additional_text": "<gold>{Mano de lágrimas negras}\nDesde nivel 26. Levantar zombi no pide cadáver, los zombis salen potenciados y duran para siempre. También da los dos guerreros gratis. Lo malo: no tiene Espíritu. Engarza Ídolos del primate."
+  },
+  {
+   "inventory_id": "Helm1",
+   "additional_text": "<gold>{Raro con +2 a esbirros}\nEl resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "additional_text": "<gold>{Rara con Espíritu y escudo de energía}\nHasta +61 de Espíritu. Amanecer envolvente da más, si aguantas sin las defensas de una rara."
+  },
+  {
+   "inventory_id": "Gloves1",
+   "level_interval": [
+    33,
+    100
+   ],
+   "unique_name": "Treefingers",
+   "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar el mazo a una mano y quitan su requisito de Fuerza."
+  },
+  {
+   "inventory_id": "Boots1",
+   "unique_name": "Bones of Ullr",
+   "additional_text": "<gold>{Huesos de Ullr}\nDe 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %."
+  },
+  {
+   "inventory_id": "Amulet1",
+   "additional_text": "<gold>{Raro con +3 a esbirros y Espíritu}\nLleva la unción.\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+  },
+  {
+   "inventory_id": "Ring1",
+   "unique_name": "Evergrasping Ring",
+   "additional_text": "<gold>{Anillo del agarre eterno}\nTus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan."
+  },
+  {
+   "inventory_id": "Ring2",
+   "additional_text": "<gold>{Raro del Árbol del Génesis}\nDaño de esbirros, velocidad y resistencias."
+  },
+  {
+   "inventory_id": "Belt1",
+   "unique_name": "Umbilicus Immortalis",
+   "additional_text": "<gold>{Umbilicus Immortalis}\nDesde nivel 24. Tus no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte, así que úsalo."
+  }
+ ]
+}

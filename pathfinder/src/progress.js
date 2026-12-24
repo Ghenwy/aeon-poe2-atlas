@@ -23,17 +23,21 @@ const Progress=(()=>{
     G3_1:['tor','dread'],G3_town:['marsh']
   };
   const keys=[...new Set([...Object.values(rewards),...Object.values(passed)].flat().map(key))];
-  // Steps to mark as done. Skipped and not applicable stay as chosen.
+  // Steps to mark as done. Skipped and not applicable stay as chosen. A line
+  // proves one reward, the likeliest without a line of its own. If that one is
+  // already marked, the line is its proof and says nothing about the next.
   function proven(areas,points,status){
-    const found=new Set();
+    const found=new Set(),explained=new Set();
     const open=id=>!found.has(id)&&!['done','skip','na'].includes(status[id]);
     for(const area of points){
-      const id=(rewards[area]||[]).map(key).find(open);
-      if(id)found.add(id);
+      const id=(rewards[area]||[]).map(key).find(id=>!explained.has(id)&&!['skip','na'].includes(status[id]));
+      if(!id)continue;
+      explained.add(id);
+      if(open(id))found.add(id);
     }
     for(const area of areas)for(const id of (passed[area]||[]).map(key))if(open(id))found.add(id);
     return [...found];
   }
-  return {proven,keys};
+  return {proven,keys,key};
 })();
 if(typeof module!=='undefined')module.exports=Progress;

@@ -51,6 +51,17 @@ test('un control no identifica una tumba y encontrar una no sitúa la otra',()=>
   assert.match(ask('mausoleum',{entry:'SO',open:'no'}).text,/laterales/);
   assert.match(ask('tomb',{twice:'yes'}).text,/transportador/);
 });
+test('la pregunta del paso es solo suya y la Cantera responde a sus dos observaciones',()=>{
+  // The Atlas keeps the control named "open" disabled until there is a passage to ask about.
+  for(const z of catalog)for(const [id,,values] of z.questions){
+    if(id==='open')assert.ok(values.yesOpen&&values.no&&z.candidates?.length,z.id);
+  }
+  const marks=zone('quarry').questions.map(q=>q[0]);
+  const one=ask('quarry',{[marks[0]]:'yes'}).text;
+  const both=ask('quarry',{[marks[0]]:'yes',[marks[1]]:'yes'}).text;
+  assert.match(one,/siguiente puente/);
+  assert.match(both,/rótulo de la Mina/);
+});
 test('una pista parcial no prueba el paso y un conflicto retira la flecha',()=>{
   for(const id of ['marsh','kin','jungle']){
     assert.equal(ask(id,{}).count,8);

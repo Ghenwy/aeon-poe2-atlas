@@ -36,6 +36,7 @@ test('cada caso cae en la regla que le toca', () => {
   const M = 'Invocador - No muertos', B = 'Invocador - Bestias', E = 'Invocador - Escudero y arma viviente';
   const casos = [
     [M, {Rarity: 'Unique', Class: 'Two Hand Maces', BaseType: 'Leaden Greathammer'}, 'base de un único de la build'],
+    [M, {Rarity: 'Unique', Class: 'Belts', BaseType: 'Rawhide Belt'}, 'base de un único de la build'],
     [M, {Rarity: 'Rare', Class: 'Sceptres', BaseType: 'Rattling Sceptre', Identified: true, mods: ["Slavedriver's"]}, 'niveles de esbirros en un cetro'],
     [M, {Rarity: 'Rare', Class: 'Amulets', BaseType: 'Gold Amulet', Identified: true, mods: ['of the Overseer']}, 'niveles de esbirros en casco, amuleto o cinturón'],
     [M, {Class: 'Augment', BaseType: 'Primate Idol'}, 'runas e ídolos de la build'],

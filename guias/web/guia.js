@@ -1,14 +1,11 @@
-// Abierta como archivo suelto no hay portada del Atlas a la que volver
-if (location.protocol === 'file:') document.querySelector('.atlas')?.remove();
-// Pestañas entre las builds de una clase. Sin JavaScript se ven todas seguidas.
+// Una clase con varias guías enseña solo la elegida. Sin JavaScript se ven todas seguidas.
 (() => {
-  const builds = [...document.querySelectorAll('.build')], pest = [...document.querySelectorAll('[data-pestana]')];
+  const builds = [...document.querySelectorAll('.build')], barra = document.querySelector('.pestanas'); let actual = builds[0];
   const muestra = () => {
-    const id = decodeURIComponent(location.hash.slice(1)), v = builds.find(b => b.id === id) || builds[0];
-    if (builds.length > 1) { builds.forEach(b => b.hidden = b !== v); pest.forEach(a => a.dataset.pestana === v.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
+    const v = builds.find(b => '#' + b.id === decodeURIComponent(location.hash)); actual = v || actual;
+    if (barra) { builds.forEach(b => b.hidden = b !== actual); barra.querySelectorAll('a').forEach(a => a.hash === '#' + actual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); if (v) barra.scrollIntoView(); }
+    else if (v) scrollTo(0, 0);
     window.montarVisores && window.montarVisores();
   };
-  if (builds.length) { addEventListener('hashchange', muestra); muestra(); if (location.hash) scrollTo(0, 0); }
-  pest.forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', a.hash); muestra(); }));
-  addEventListener('popstate', () => builds.length && muestra());
+  if (builds.length) { addEventListener('hashchange', muestra); muestra(); }
 })();

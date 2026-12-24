@@ -1,6 +1,6 @@
 # AEON POE2 PathFinder · Punto de reanudación
 
-**24-12-2026 · 0.1.0-alpha.4 · EN DESARROLLO.** F9 responde siempre que ve al personaje y va al borde que más mapa abre o al destino si ya se ve. [Medición](motor-v64.md#motor-nuevo-en-alpha4). Sin ejecutable nuevo ni prueba en partida.
+**24-12-2026 · 0.1.0-alpha.5 · LISTO_PARA_REVISION local.** F9 responde siempre que ve al personaje y va al borde que más mapa abre o al destino si ya se ve. No retrocede por los huecos de la línea azul. [Medición](motor-v64.md#motor-nuevo-en-alpha4). El [ejecutable de ensayo](../HANDOFF.md) pasa las pruebas aisladas. Falta la prueba en partida.
 
 **24-12-2026 · v6.5 de Windows · LISTO_PARA_REVISION local.** La guía marca los pasos que [Client.txt demuestra](escritorio.md#progreso-desde-clienttxt) y conserva la zona y los altares al abrir el mapa del mundo. La brújula sigue como en la v6.4. [Se ha medido por qué falla](motor-v64.md#contraste-del-24-12-2026) y falta aprobar el siguiente bloque.
 

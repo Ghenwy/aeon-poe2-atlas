@@ -1,5 +1,5 @@
 # AEON PoE2 Atlas | Invocador - No muertos
-# Ejércitos de no muertos: Bruja, Monje, Druida, Titán, Sombra, Exploradora, Hechicera y Legionario gemita
+# Ejércitos de no muertos: esqueletos, espectros, zombis y calaveras
 # Parche 1.0.1 | NeverSink 1.0.3 Semi-Strict, entero y sin cambios, debajo de estas reglas
 # https://ghenwy.github.io/aeon-poe2-atlas/guias/
 #
@@ -32,7 +32,7 @@
 
 Show # Invocador - base de un único de la build
 	Rarity Unique
-	BaseType == "Leaden Greathammer" "Spiked Club" "Riveted Mitts" "Lattice Sandals" "Pearl Ring" "Scholar's Raiment" "Pilgrim Vestments" "Sacrificial Mantle" "Corvus Mantle" "Intricate Crest Shield"
+	BaseType == "Leaden Greathammer" "Spiked Club" "Riveted Mitts" "Lattice Sandals" "Pearl Ring" "Scholar's Raiment" "Pilgrim Vestments" "Sacrificial Mantle" "Corvus Mantle" "Intricate Crest Shield" "Rattling Sceptre" "Rawhide Belt"
 	SetFontSize 45
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 150 60 255

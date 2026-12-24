@@ -76,3 +76,51 @@ Decisiones y sesiones del proyecto completo, en orden cronológico. Los bloqueos
 **Sin comprobar.** Nadie ha cargado todavía estos filtros ni los archivos `.build` en el juego.
 
 **Siguiente paso.** Las guías repiten demasiado el mismo ejército de no muertos. Toca una build por cada tipo de invocación: bestias, manadas, espíritus, enjambres, genios y verisium.
+
+## 24-12-2026 · Bestiario y objetos del portal
+
+La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once estrenan arte y el pirómano aprovecha sus seis poses. En total son 55 WebP nuevos, con dos tomas de luz por modelo, retratos, láminas y una tira de aleteo. El [taller](portal/herramientas/3d/LEEME.md) puede recuperar el esqueleto y repetir una sola ficha.
+
+**Comprobado.** En una copia se reconstruyó el cetro desde las mallas. Al comparar los 97 WebP de la legión y el índice de medidas, todos coincidieron byte a byte. También coincidieron tras empaquetar el conjunto desde los renders. Chromium pasó las cuatro páginas a tres anchos con movimiento normal y reducido. El inventario de las 14 builds cuenta 11 de 28 tropas con lámina y retrato, antes había 4.
+
+**Pendiente.** Contrastar las siluetas jugando, medir la fluidez en un equipo con gráfica y conectar los retratos al generador de guías. El portal sigue en maqueta y las cantidades del grupo son ilustrativas.
+
+**Siguiente tanda de arte.** Bruto, Clérigo, Tirador y Mago de tormentas. Cada uno aparece en diez planes. Para actualizar el orden, ejecuta `node portal/herramientas/cobertura.cjs`.
+
+## 24-12-2026 · La Bruja a fondo
+
+**Decisión.** Se va clase a clase, cada una por su propio camino, y manda lo que matan los esbirros mientras solo caminas. Una clase que no sirve para llevar un ejército no se publica. Empieza la Bruja.
+
+**Qué ha cambiado.**
+
+- El simulador mide el ejército entero en dos situaciones: andando contra un raro y usándolo todo contra un jefe. Cuenta lo que unas tropas le hacen al enemigo para otras: armadura rota, electrocución, fuego, maldiciones y golpe de gracia.
+- Nueve ejércitos. Ocho comparten árbol: frente a uno a medida pierden menos de un 1 % en la nota que junta daño y aguante.
+- Cada ejército se ha calculado con cinco formas de ascender. La mejor Infernalista lleva un sabueso y la Voluntad de Beidat, no dos pactos. Con espectros, el Liche empata.
+- El hilo de los combos aportó los zombis que no mueren y dos fallos del modelo: las calaveras que nadie sacaba y el aumento de Domar bestia. Está en [COMBOS](guias/COMBOS.md).
+- Salen nueve builds de clases sin estudiar. Casi todas repetían sus esqueletos y espectros.
+
+**Comprobado.** Pasan 209 pruebas, los casos del filtro y el control de privacidad. Diez búsquedas del árbol llegan prácticamente a la misma nota. Al mover nuestras estimaciones, los espectros siguen en cabeza y los esqueletos se barajan entre ellos: una diferencia de menos de 10 puntos es un empate. Las páginas se han visto en PC y en móvil.
+
+**Sin comprobar.** Nada de esto se ha jugado. Lo que más conviene mirar en partida: si los zombis siguen al cambiar de zona, cuántas calaveras mantiene el Magus y si un Mago de tormentas electrocuta a un jefe final.
+
+**Siguiente paso.** El Druida, con lobos, hombres lobo y hienas. Después, el Caminante espiritual y la Exploradora.
+
+## 24-12-2026 · El portal abre la web
+
+**Decisión.** La portada responde a siete preguntas, desde qué personaje jugar hasta qué te dejas atrás, y dice cuáles se pueden resolver ya. Las páginas de clase y de ejército son las de las guías, con el aspecto del portal. Las maquetas de la Bruja y de Legión de fuego se retiran, porque repetían con datos de ejemplo lo que las guías ya calculan.
+
+**Qué ha cambiado.**
+
+- La portada lee los ejércitos de `guias/datos/atlas.js`. Nadie copia cifras a mano, y una prueba falla si el portal y las guías dejan de coincidir.
+- Se puede pasar revista a los nueve ejércitos, mover el Espíritu, compararlos por daño, ver el árbol 1.0.1 por clases, descargar los filtros y leer lo que falta por recoger en PathFinder.
+- El bestiario tiene página propia. Las direcciones que ya no existen llevan a la portada o al índice de guías.
+- Cada pieza enlaza a las demás por su carpeta del repositorio. Todo abre con doble clic y el montaje lo adapta al publicar. Desaparecen `--con-portal` y la portada provisional.
+- Corregida la ficha del pirómano: el Muro de fuego lo lanza el Magus demonio.
+- A los archivos `.build` de Bruja les faltaba la gema del espectro y al de la Cazadora, Domar bestia. El generador descartaba sin avisar una gema que no encontraba. Ahora se detiene, y una prueba compara cada ficha con su archivo.
+- La revisión automática de la propuesta de cambios encontró dos cuentas mal. Una tropa que no cabía sumaba al bono de Congregación de las demás: «Los que no mueren» baja un 5 % en campaña y sigue primero, pero Hueste impía queda a 9 puntos, un empate. El Ídolo del adulador contaba como caos en vez de como un elemento, que los jefes resisten: el Ídolo del primate pasa delante.
+
+**Comprobado.** Pasan 219 pruebas de Node, los casos del filtro de Bruja y los seis recorridos de navegador de PathFinder. El panel da los mismos esbirros que las guías en los nueve ejércitos y sus tres etapas. Chromium abre el portal, las guías y PathFinder a tres anchos, con y sin movimiento, sin errores ni desbordes. Con gráfica, la escena va a 60 fotogramas por segundo en PC y a tamaño de móvil.
+
+**Sin comprobar.** La fluidez en un móvil de verdad. El juego ha cargado `bruja-tormenta.build` sin dar error, en la versión que aún no llevaba el espectro, y falta ver cómo queda en pantalla. Los filtros nuevos siguen sin cargarse.
+
+**Siguiente paso.** Dar figura a las seis tropas que salen como llamas. Bruto, Clérigo y Mago de tormentas aparecen en nueve builds cada uno. Después, Desgarrador, Tirador y zombi.

@@ -17,7 +17,8 @@ const REGLAS = [
   ['Kd', /^Companions deal (\d+)% increased Damage$/], ['Kl', /^Companions have (\d+)% increased maximum Life$/], ['Ks', /^Companions have (\d+)% increased Attack Speed$/], ['Ke', /^(\d+)% increased Reservation Efficiency of Companion Skills$/],
   ['Ka', /^Companions have (\d+)% increased Area of Effect$/], ['Kx', /^Companions gain (\d+)% Damage as Extra (?:Chaos|Cold) Damage$/], ['Kr', /^Companions have \+(\d+)% to all Elemental Resistances$/],
   ['He', /^(\d+)% increased maximum Energy Shield$/], ['Hv', /^(\d+)% increased Evasion Rating$/], ['Ha', /^(\d+)% increased Armour$/], ['Vi', /^(\d+)% increased maximum Life$/],
-  ['Fu', /^\+(\d+) to Strength$/],
+  ['Fu', /^\+(\d+) to (?:Strength|Strength and (?:Dexterity|Intelligence)|all Attributes)$/], ['De', /^\+(\d+) to (?:Dexterity|Strength and Dexterity|Dexterity and Intelligence|all Attributes)$/],
+  ['Pc', /^(\d+)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill$/], ['Pe', /^(\d+)% increased Effect of Puppet Master$/], ['Pm', /^\+(\d+) maximum stacks of Puppet Master$/],
   ['Hk', /^(\d+)% increased Armour, Evasion and Energy Shield while your Companion is in your Presence$/]
 ];
 const DOBLE = [['Ha', 'Hv', /^(\d+)% increased Armour and Evasion Rating$/], ['Hv', 'He', /^(\d+)% increased Evasion Rating and Energy Shield$/]];

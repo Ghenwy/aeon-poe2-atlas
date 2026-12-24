@@ -1,20 +1,6 @@
-/* Panel de mando: reparte el Espíritu y mueve la escena. Lo usan la portada y la página de build. */
+/* Panel de mando: elige ejército, reparte su Espíritu y mueve la escena. Lo usan la portada y la página de ejército. */
 (() => {
-  const TROPAS = [
-    { id: "piromanos", uno: "pirómano", varios: "pirómanos", color: "var(--brasa)" },
-    { id: "espiritus", uno: "espíritu", varios: "espíritus", color: "var(--brasa)", tope: 10 },
-    { id: "constructos", uno: "constructo", varios: "constructos", color: "var(--hueso)", tope: 14 },
-    { id: "sabuesos", uno: "sabueso", varios: "sabuesos", color: "var(--demonio)", tope: 3 },
-  ];
-
-  /* El coste se divide entre 1 + eficiencia y se redondea hacia arriba, el caso prudente. */
-  function calcular({ espiritu, coste, reserva, eficiencia = 0, conEspiritus }) {
-    const real = (n) => Math.ceil((100 * n) / (100 + eficiencia));
-    const activa = conEspiritus && espiritu >= real(reserva);
-    const libre = espiritu - (activa ? real(reserva) : 0);
-    const cuestan = real(coste), n = Math.floor(libre / cuestan);
-    return { piromanos: n, activa, cuestan, falta: cuestan * (n + 1) - libre };
-  }
+  const { TROPAS, ETAPAS, enEscena, nombre, lista, repartir, filasDe, orden, plan, medidas } = Ejercito;
 
   /* El orbe: un líquido que sube con el Espíritu. Sin WebGL queda un degradado con el mismo nivel. */
   const LIQUIDO = `
@@ -68,43 +54,80 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
     return (v) => { meta = v; pedir(); };
   }
 
-  function montar(escena, { coste, reserva, eficiencia = () => 0, inicio = 230, nota }) {
+  /* ids: ejércitos entre los que se elige. alCambiar(ejercito, id) avisa a la página. */
+  function montar(escena, { ids, inicial = ids[0], alCambiar = () => {} }) {
     const $ = (id) => document.getElementById(id);
-    const llenarOrbe = orbe($("orbe"));
-    const barra = $("espiritu"), caja = document.querySelector(".tropas"), activas = new Set(TROPAS.map((t) => t.id));
-    const botones = TROPAS.map((t) => {
+    const llenarOrbe = orbe($("orbe")), barra = $("espiritu"), caja = document.querySelector(".tropas"), fuera = new Set();
+    let id = inicial, etapa = "final", lleno = false, listo = true;
+
+    const etapas = ETAPAS.map(([e, texto]) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "tropa-b";
-      b.style.setProperty("--f", t.color);
-      b.style.setProperty("--retrato", `url(../img/legion/retrato-${t.id}.webp)`);
-      b.innerHTML = "<b></b><span></span>";
-      b.onclick = () => { activas.has(t.id) ? activas.delete(t.id) : activas.add(t.id); pintar(); };
-      caja.append(b);
+      b.textContent = texto;
+      b.onclick = () => { etapa = e; llenar(); };
+      $("etapas").append(b);
       return b;
     });
+
+    function tarjetas() {
+      $("medidas").innerHTML = medidas(ATLAS.builds[id]);
+      caja.replaceChildren(...orden(ATLAS.builds[id]).tarjetas.map((t) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = TROPAS[t].lamina ? "tropa-b" : "tropa-b sin-lamina";
+        b.dataset.t = t;
+        b.style.setProperty("--f", `var(--${TROPAS[t].luz})`);
+        if (TROPAS[t].lamina) b.style.setProperty("--retrato", `url(../img/legion/retrato-${enEscena(t)}.webp)`);
+        b.innerHTML = "<b></b><span></span>";
+        b.onclick = () => { fuera.has(t) ? fuera.delete(t) : fuera.add(t); pintar(); };
+        return b;
+      }));
+    }
+
     function pintar() {
-      const espiritu = +barra.value, r = calcular({ espiritu, coste, reserva, eficiencia: eficiencia(), conEspiritus: activas.has("espiritus") });
+      const ej = ATLAS.builds[id], filas = filasDe(ej, etapa), espiritu = +barra.value, { uds, libre } = repartir(filas, espiritu, fuera);
       barra.style.setProperty("--p", (espiritu / barra.max) * 100 + "%");
       $("espiritu-v").textContent = espiritu;
       llenarOrbe(espiritu / barra.max);
-      const cuenta = {};
-      TROPAS.forEach((t, i) => {
-        let n = t.id === "piromanos" ? r.piromanos : t.tope;
-        if (!activas.has(t.id) || (t.id === "espiritus" && !r.activa)) n = 0;
-        cuenta[t.id] = n;
-        botones[i].setAttribute("aria-pressed", activas.has(t.id));
-        botones[i].children[0].textContent = n;
-        botones[i].children[1].textContent = n === 1 ? t.uno : t.varios;
+      etapas.forEach((b, i) => b.setAttribute("aria-pressed", ETAPAS[i][0] === etapa));
+      const vistas = [...caja.children].map((b) => {
+        const t = b.dataset.t, n = uds[t] ?? 0;
+        b.setAttribute("aria-pressed", !fuera.has(t));
+        b.children[0].textContent = n;
+        b.children[1].textContent = nombre(t, n);
+        return t;
       });
-      const total = Object.values(cuenta).reduce((a, b) => a + b, 0);
-      $("mando-nota").textContent = nota({ ...r, total });
-      escena.poner(cuenta);
+      const demas = filas.filter((f) => !vistas.includes(f.t) && uds[f.t]), ultima = filas.find((f) => f.n === "resto");
+      const contigo = filas.reduce((s, f) => s + (f.t === "osamenta" ? 0 : uds[f.t]), 0);
+      $("total").textContent = contigo === 1 ? "1 esbirro contigo" : contigo + " esbirros contigo";
+      $("mando-nota").textContent = [
+        demas.length && "También van " + lista(demas.map((f) => uds[f.t] + " " + nombre(f.t, uds[f.t]))) + ".",
+        !fuera.has(ultima.t) && `${ultima.coste - libre === 1 ? "Falta" : "Faltan"} ${ultima.coste - libre} de Espíritu para ${(uds[ultima.t] ? ["otro", "otra"] : ["el primer", "la primera"])[+!!TROPAS[ultima.t].fem]} ${nombre(ultima.t, 1)}.`,
+        filas.some((f) => uds[f.t] && !TROPAS[f.t].lamina) && "Las llamas verdes son tropas sin modelar todavía.",
+      ].filter(Boolean).join(" ");
+      if (listo) escena.poner(Object.fromEntries(filas.map((f) => [enEscena(f.t), uds[f.t]])));
     }
+    const llenar = () => { lleno = true; barra.value = ATLAS.builds[id].ejercito[etapa].espiritu; pintar(); };
+
+    async function elegir(nuevo) {
+      id = nuevo;
+      fuera.clear();
+      listo = false;
+      tarjetas();
+      lleno ? llenar() : pintar();
+      alCambiar(ATLAS.builds[id], id);
+      if (!(await escena.formar(plan(ATLAS.builds[id])))) return;
+      listo = true;
+      pintar();
+    }
+    document.querySelectorAll("[data-paso]").forEach((b) => (b.onclick = () => elegir(ids[(ids.indexOf(id) + +b.dataset.paso + ids.length) % ids.length])));
+
     barra.oninput = pintar;
+    tarjetas();
     pintar();
-    return { pintar, llenar() { barra.value = inicio; pintar(); } };
+    alCambiar(ATLAS.builds[id], id);
+    return { llenar };
   }
 
-  window.Mando = { montar, calcular };
+  window.Mando = { montar };
 })();

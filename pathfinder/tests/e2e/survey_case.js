@@ -36,7 +36,8 @@ function surveyCase({sector=0,waypoint=true,control=true,obstacle=0,opposite=fal
     label(u-37,v-13,[52,35,36,37,36,46],76);
     if(!faded)for(let k=-4;k<=4;k++)for(let j=-3;j<=3;j++)paint(u+j,v+k,256);
   }
-  if(waypoint)pin(x+Math.round(75*cos),y+Math.round(75*sin));
+  const away=waypoint===true?75:waypoint;
+  if(waypoint)pin(x+Math.round(away*cos),y+Math.round(away*sin));
   if(duplicate)pin(270,360);
   if(control){
     label(213,120,[56,40,45,37,35,49],92);

@@ -1,26 +1,17 @@
 // Busca el mejor conjunto conectado de pasivas para una build y el orden de compra.
-const { grafo, suma, lee } = require('./arbol.cjs'); const L = Math.log;
+const { grafo, suma, lee } = require('./arbol.cjs'), { prepara, JOYA } = require('./ejercito.cjs'); const L = Math.log;
 const DEFENSA = { Witch: s => s.He || 0, Sorceress: s => s.He || 0, Monk: s => .6 * ((s.He || 0) + (s.Hv || 0)), Shadow: s => .6 * ((s.He || 0) + (s.Hv || 0)), Huntress: s => s.Hv || 0, Ranger: s => s.Hv || 0, Duelist: s => .6 * ((s.Ha || 0) + (s.Hv || 0)), Mercenary: s => .6 * ((s.Ha || 0) + (s.Hv || 0)), Warrior: s => s.Ha || 0, Druid: s => .6 * ((s.Ha || 0) + (s.He || 0)) };
-// Suma de aumentos de daño, velocidad, etc. que ve la build p con las pasivas s.
-// Cada hueco de joya cuenta como un zafiro raro: 10 % de daño, 3 % de velocidad y 7 % de resistencias de esbirros
-function lectura(s, p) {
-  const j = Math.min(s.J || 0, 8), k = p.comp ? 1 : 0;
-  const inc = p.g + (s.D || 0) + 10 * j + (p.fis ? s.Dp || 0 : 0) + k * (s.Kd || 0) + (p.ofrendas ? s.Do || 0 : 0) + (p.golpeas ? s.X || 0 : 0) + (p.fuerza || 0) * (5 * (s.At || 0) + (s.Fu || 0));
-  const orden = inc + (p.gc || 0) + (s.Dc || 0) + (p.tipos || 0) * (s.Dt || 0);
-  const vel = (p.sg || 0) + (s.S || 0) + 3 * j + (p.hechizo ? (s.Sc || 0) - (s.Scm || 0) : (s.Sa || 0) - (s.Sam || 0)) + k * (s.Ks || 0);
-  const extra = (p.ele || 0) * (s.Xe || 0) + (p.fis || 0) * (s.Xf || 0) + k * (s.Kx || 0);
-  const efi = (p.eg || 0) + (s.E || 0) - (s.Em || 0) + k * (s.Ke || 0), esp = (s.Sp || 0) + 100 * (s.Spf || 0) / (p.espiritu || 300);
-  return { inc, orden, vel, extra, efi, esp, cd: (p.cdg || 0) + (s.Cd || 0), area: (s.A || 0) + k * (s.Ka || 0), vida: (p.lg || 0) + (s.L || 0) + k * (s.Kl || 0), res: (s.Re || 0) + 7 * j + k * (s.Kr || 0), lim: s.Tl || 0 };
+/* Utilidad de una suma de pasivas, en logaritmos: 0,01 equivale a un 1 % más. La mitad del daño es lo que mata andando y la otra mitad, lo que hace contra un jefe.
+   b: equipo y plan de una etapa. p: { wVida, wRes, wRev, wArea, wDef } pesan el aguante de los esbirros, su área y tu defensa; soloDano los quita */
+function utilidad(b, p, clase, soloDano = false) {
+  const def = DEFENSA[clase], f = b.plan.length ? prepara({ ...b, fino: 1 }, p) : suelta(p), k = p.comp || 0, wV = soloDano ? 0 : p.wVida ?? .22, wR = soloDano ? 0 : p.wRes ?? 1, wv = soloDano ? 0 : p.wRev ?? .1, wA = soloDano ? .1 : p.wArea ?? .25, wD = soloDano ? 0 : p.wDef ?? .35;
+  const vida = (b.vida || []).reduce((t, x) => t + x.n, 0);
+  return s => { const r = f(s), J = Math.min(JOYA.tope, s.J || 0);
+    return .5 * L(r.andando) + .5 * L(r.jefe) + wV * (L(1 + (vida + (s.L || 0) + k * (s.Kl || 0)) / 100) + (s.G && !b.gigante ? L(1.2) : 0)) + wR * (.003 * Math.min(40, (s.Re || 0) + 7 * J + k * (s.Kr || 0)) + .006 * (s.Rm || 0) + .0025 * (s.Df || 0)) + wv * L(1 + (s.R || 0) / 100)
+      + wA * L(1 + ((s.A || 0) + k * (s.Ka || 0)) / 100) + .05 * L(1 + (s.C || 0) / 100) + .02 * L(1 + (s.P || 0) / 100) + wD * L(1 + (def(s) + (k ? s.Hk || 0 : 0)) / 200) + (soloDano ? 0 : .25 * L(1 + (s.Vi || 0) / 100)); };
 }
-// Utilidad en logaritmos: 0,01 equivale a un 1 % más de ejército
-function utilidad(p, clase) {
-  const def = DEFENSA[clase], a = p.auto ?? 1, o = p.ord || 0, wE = p.wEsp ?? 1, wA = p.wArea ?? .25, wV = p.wVida ?? .22;
-  return s => { const r = lectura(s, p);
-    const dano = L(a * (1 + r.inc / 100) * (1 + r.vel / 100) + o * (1 + r.orden / 100) * (1 + r.cd / 100)) + L(1 + r.extra / 100) + (s.G ? L(1.2) * (1 + wV) : 0);
-    const numero = wE * (L(1 + r.efi / 100) + L(1 + r.esp / 100)) + (p.limBase ? (p.wLim ?? .6) * L(1 + r.lim / p.limBase) : 0) + (p.limBase ? .1 * L(1 + (s.Td || 0) / 100) : 0);
-    const aguante = wV * L(1 + r.vida / 100) + (p.wRes ?? 1) * (.003 * Math.min(40, r.res) + .006 * (s.Rm || 0) + .0025 * (s.Df || 0)) + (p.wRev ?? .1) * L(1 + (s.R || 0) / 100);
-    return dano + numero + aguante + wA * L(1 + r.area / 100) + .05 * L(1 + (s.C || 0) / 100) + .02 * L(1 + (s.P || 0) / 100) + (p.wDef ?? .35) * L(1 + (def(s) + (p.comp ? s.Hk || 0 : 0)) / 200) + .25 * L(1 + (s.Vi || 0) / 100); };
-}
+// Builds sin ejército que calcular, como la del Escudero: se valora cada pasiva a partir de lo que ya aporta el equipo (g, sg y eg)
+const suelta = p => s => { const J = Math.min(JOYA.tope, s.J || 0), k = p.comp || 0, x = (1 + (p.g + (s.D || 0) + JOYA.inc * J + k * (s.Kd || 0) + (p.fuerza || 0) * (5 * (s.At || 0) + (s.Fu || 0))) / 100) * (1 + ((p.sg || 0) + (s.S || 0) + JOYA.vel * J + (s.Sa || 0) - (s.Sam || 0) + k * (s.Ks || 0)) / 100) * (1 + k * (s.Kx || 0) / 100) * Math.pow((1 + ((p.eg || 0) + (s.E || 0) - (s.Em || 0) + k * (s.Ke || 0)) / 100) * (1 + ((s.Sp || 0) + 100 * (s.Spf || 0) / (p.espiritu || 300)) / 100), p.wEsp ?? 1); return { andando: x, jefe: x }; };
 function caminos(G, dentro, isV, dist, par, tope, heap) {
   const n = G.ids.length; dist.fill(1e9); heap.length = 0;
   const push = (d, i) => { heap.push([d, i]); let c = heap.length - 1; while (c) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; [heap[p], heap[c]] = [heap[c], heap[p]]; c = p; } };
@@ -53,4 +44,4 @@ function orden(G, T, U, inicio = []) { const n = G.ids.length, I = new Uint8Arra
   while (seq.length < tot - 1) { const par = new Int32Array(n).fill(-2), q = []; for (let i = 0; i < n; i++) if (I[i]) { par[i] = -1; q.push(i); } for (let h = 0; h < q.length; h++) for (const j of G.adj[q[h]]) if (T[j] && par[j] === -2) { par[j] = q[h]; q.push(j); } let best = null, br = -1e9; const u0 = U(sum); for (let v = 0; v < n; v++) if (T[v] && !I[v] && par[v] !== -2) { const p = []; let x = v; const s = { ...sum }; while (!I[x]) { p.push(x); suma(s, G.st[x]); x = par[x]; } const r = (U(s) - u0) / p.length + 1e-9 / p.length; if (r > br) { br = r; best = p; } } if (!best) break; best.reverse().forEach(i => { I[i] = 1; seq.push(i); suma(sum, G.st[i]); }); } return seq; }
 // Notables que se pueden poner en el amuleto y no están ya en la ruta, de más a menos valor
 function unciones(G, S, U, enRuta, max = 8) { const u0 = U(S), out = []; for (const id in G.N) { const n = G.N[id]; if (!n.recipe || n.ascendancyId || n.unlockConstraint || enRuta.has(id)) continue; const s = lee(n); if (!Object.keys(s).length) continue; out.push({ id: +id, nombre: n.name, v: U(suma({ ...S }, s)) - u0 }); } return out.sort((a, b) => b.v - a.v).slice(0, max); }
-module.exports = { grafo, suma, lectura, utilidad, resuelve, obliga, orden, unciones };
+module.exports = { grafo, suma, utilidad, resuelve, obliga, orden, unciones };

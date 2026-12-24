@@ -13,7 +13,7 @@ Cada pieza tiene además su propia documentación:
 
 - **PathFinder.** [Presentación](../pathfinder/README.md), [estado](../pathfinder/docs/estado.md), [hoja de ruta](../pathfinder/docs/ROADMAP.md), [pruebas](../pathfinder/tests/README.md), [bitácora técnica](../pathfinder/bitacora.md) y [relevo](../pathfinder/HANDOFF.md).
 - **Guías.** [Qué es cada archivo, cómo se cambia una build y de dónde salen los datos](../guias/LEEME.md).
-- **Portal.** [Archivos, datos provisionales y lista previa a publicar](../portal/LEEME.md).
+- **Portal.** [Archivos, de dónde sale cada dato y pruebas](../portal/LEEME.md), y [cómo se añaden criaturas y clases](../portal/AMPLIAR.md).
 - **Filtros.** [Comprobaciones del filtro de Bruja](../filtros/1.0.1a/bruja/verificacion.md) y [huellas de cada archivo](../filtros/1.0.1a/verificacion.txt).
 
 Los agentes de IA empiezan por [AGENTS.md](../AGENTS.md).

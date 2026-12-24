@@ -1,0 +1,64 @@
+// Comprueba el portal sin navegador: lo que dicen sus páginas es lo que hay en las guías, los filtros y PathFinder.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '../..'), lee = f => readFileSync(join(RAIZ, f), 'utf8');
+const ventana = {};
+for (const f of ['guias/datos/atlas.js', 'portal/js/ejercito.js', 'pathfinder/src/act1.js']) new Function('window', lee(f) + (f.endsWith('act1.js') ? ';window.Act1 ??= Act1' : ''))(ventana);
+const {ATLAS, Ejercito, Act1} = ventana, portada = lee('portal/index.html');
+const paginas = readdirSync(join(RAIZ, 'portal')).filter(f => f.endsWith('.html')).map(f => 'portal/' + f);
+const conMedidas = Object.entries(ATLAS.builds).filter(([, b]) => Ejercito.MEDIDAS.every(([k]) => b[k] !== null));
+const etapas = ([id, b]) => Object.entries(b.ejercito).map(([e, x]) => ({donde: `${id}, ${e}`, b, e, ...x}));
+
+test('todas las páginas llevan la cabecera y el pie de la portada, con sus dos avisos', () => {
+  const trozo = (f, etiqueta) => lee(f).match(new RegExp(`<${etiqueta} class=[\\s\\S]*?</${etiqueta}>`))[0].replace(' aria-current="page"', '');
+  for (const f of paginas) for (const etiqueta of ['header', 'footer']) assert.equal(trozo(f, etiqueta), trozo('portal/index.html', etiqueta), f);
+  assert.match(trozo('portal/index.html', 'header'), /En desarrollo/);
+  assert.match(trozo('portal/index.html', 'footer'), /no está afiliado a Grinding Gear Games/);
+});
+
+test('el menú de las guías lleva a los mismos sitios que el del portal', () => {
+  const menu = f => [...lee(f).match(/<header class="cabecera">[\s\S]*?<\/header>/)[0].matchAll(/href="([^"]+)"[^>]*>([^<]*)/g)].map(([, destino, texto]) => [texto, join(dirname(f), destino)]);
+  for (const f of ['guias/index.html', 'guias/clases/bruja.html']) assert.deepEqual(menu(f), menu('portal/index.html'), f);
+});
+
+test('cada tropa de un ejército con medidas tiene nombre, luz y retrato en el portal', () => {
+  const css = lee('portal/css/portal.css');
+  for (const {donde, filas} of conMedidas.flatMap(etapas)) for (const {t} of filas) {
+    const tropa = Ejercito.TROPAS[t];
+    assert.ok(tropa, `${donde}: falta «${t}» en portal/js/ejercito.js`);
+    assert.ok(css.includes(`--${tropa.luz}:`), `${t}: no existe la luz ${tropa.luz}`);
+    if (tropa.lamina) assert.ok(existsSync(join(RAIZ, `portal/img/legion/retrato-${Ejercito.enEscena(t)}.webp`)), `${t}: falta su retrato`);
+  }
+});
+
+test('el panel cuenta los mismos esbirros que las guías y nunca gasta de más', () => {
+  for (const {donde, b, e, espiritu, filas} of conMedidas.flatMap(etapas)) {
+    const {uds} = Ejercito.repartir(Ejercito.filasDe(b, e), espiritu);
+    for (const f of filas) assert.equal(uds[f.t], f.uds, `${donde}, ${f.t}`);
+    for (let n = 0; n <= 600; n += 25) assert.ok(Ejercito.repartir(Ejercito.filasDe(b, e), n).libre >= 0, `${donde}, con ${n} de Espíritu`);
+  }
+});
+
+test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {
+  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
+  const guias = ATLAS.clases.map(c => c.n), bruja = NUMERO[ATLAS.clases.find(c => c.id === 'bruja').builds.length];
+  // El juego tiene diez clases y la Sombra se queda fuera, porque su camino no lleva ejército.
+  for (const frase of [
+    `${Ejercito.lista(guias)} tienen guía. Las otras ${NUMERO[9 - guias.length]} clases esperan su estudio.`, `${Mayuscula(NUMERO[guias.length])} clases listas`,
+    `${Mayuscula(bruja)} ejércitos de Bruja`, `Para los ${bruja} ejércitos de Bruja`,
+    `las ${Object.keys(Act1.atlas).length} zonas del acto I y sus ${NUMERO[Act1.critical.length]} mejoras`,
+  ]) assert.ok(portada.includes(frase), `portal/index.html ya no dice: ${frase}`);
+});
+
+test('la muestra de botín lleva los colores de los filtros que se descargan', () => {
+  const filtro = decodeURIComponent(portada.match(/href="\.\.\/(filtros\/[^"]+)" download>No muertos/)[1]), reglas = lee(filtro), css = lee('portal/css/portal.css');
+  const rgb = hex => (hex.length === 4 ? [...hex.slice(1)].map(c => c + c) : hex.slice(1).match(/../g)).map(c => parseInt(c, 16)).join(' ');
+  const muestras = [...css.matchAll(/\.botin\.(\w+)\{[^}]*background:(#\w+);border-color:(#\w+)/g)];
+  assert.equal(muestras.length, 4);
+  for (const [, cual, fondo, borde] of muestras)
+    for (const [orden, color] of [['SetBackgroundColor', fondo], ['SetBorderColor', borde]]) assert.ok(reglas.includes(`${orden} ${rgb(color)}`), `${cual}: ${orden} ${rgb(color)} no está en ${filtro}`);
+});

@@ -182,17 +182,33 @@ function createTabCompass(manual){
       $('tabManual').textContent='Cerrar modo manual';
     }
   };
-  async function once(token){
-    if(!count)return;
-    if(!canScan())return count('disabled');
+  function reading(){
     clear(true);
     panel.hidden=false;
     manual.reset();
     panel.dataset.state='reading';
     $('tabMessage').textContent='Analizando el mapa…';
-    const id=ticket;
+    return ticket;
+  }
+  // The same key press copied the list of missions. A step it settles changes
+  // where the arrow has to go, so it counts before looking at the map.
+  async function missions(token,id){
+    if(typeof Quests==='undefined')return id;
+    const hits=await invoke('read_missions',{ticket:token,phrases:Quests.phrases}).catch(()=>null);
+    const ids=id===ticket&&Array.isArray(hits)?Quests.proven(hits,current().status):[];
+    if(!ids.length)return id;
+    const back=returning;
+    credit(ids,'la lista de misiones');
+    returning=back;
+    return reading();
+  }
+  async function once(token){
+    if(!count)return;
+    if(!canScan())return count('disabled');
+    let id=reading();
     try{
       const data=await invoke('read_once',{ticket:token});
+      id=await missions(token,id);
       OneMap.use(data,frame=>{
         if(id!==ticket)return count('cancelled');
         // A portal back to the Cemetery appears once the encounter is over.

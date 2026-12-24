@@ -1,40 +1,60 @@
-# Portal AEON · Guía visual y mockups
+# Portal AEON
 
-**Identidad visual aprobada y cerrada el 24-12-2026.** Las páginas son maquetas navegables con datos de ejemplo. Abre `index.html` con doble clic.
+La portada de la web, con el bestiario y la guía visual. Abre `index.html` con doble clic. **La identidad visual se aprobó y se cerró el 24-12-2026.**
 
-Para añadir criaturas o clases, lee [AMPLIAR.md](AMPLIAR.md).
+HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para añadir criaturas o clases, lee [AMPLIAR.md](AMPLIAR.md).
 
 | Página | Qué enseña |
 |---|---|
-| `index.html` | Portada con el ejército, índice de clases sobre el árbol y entrada a PathFinder |
-| `bruja.html` | Plantilla de página de clase |
-| `legion-de-fuego.html` | Plantilla de build: ruta, calculadora, objeto y combate |
-| `guia-visual.html` | Color, tipografía, ilustraciones, sellos, piezas, movimiento y reglas de arte |
+| `index.html` | Siete preguntas del jugador, un ejército para levantar, los nueve ordenados por daño, el árbol por clases, los filtros y PathFinder |
+| `bestiario.html` | Doce fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
+| `guia-visual.html` | Color, tipografía, sellos, piezas, movimiento y reglas de arte |
+| `404.html` | La que sirve GitHub cuando una dirección no existe |
 
-HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Sirve tal cual en GitHub Pages.
+Las páginas de clase y de ejército son las de [`guias/`](../guias/LEEME.md), que llevan la misma cabecera, los mismos títulos y la misma nave.
+
+## De dónde sale cada dato
+
+El portal no guarda cifras propias. Si cambia la fuente, cambia la portada.
+
+| Dato | Fuente |
+|---|---|
+| Ejércitos, costes, unidades, medidas de daño y clases con guía | `guias/datos/atlas.js`, que escribe el generador de guías |
+| Árbol, pasivas de esbirros y cercanía de cada clase | `js/datos-arbol.js`, generado con el árbol oficial |
+| Mejoras del acto I y zonas | `pathfinder/src/act1.js` |
+| Lo que ya has recogido | El navegador del jugador, donde lo guarda PathFinder. No sale de ahí |
+| Colores del botín | Los filtros de `filtros/1.0.3/invocador/` |
+
+Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruja». Si dejan de ser verdad, falla `npm test` y dice cuál.
 
 ## Archivos
 
-- `css/portal.css`: colores, tipografía y componentes.
-- `img/legion/`: renders de la nave, la tropa, la invocadora y el fuego. `img/ui/`: marcos, orbe, engastes y texturas.
+- `css/portal.css`: colores, tipografía y componentes. `css/coleccion.css`: solo el bestiario.
+- `js/ejercito.js`: nombre, luz y retrato de cada tropa, y el reparto del Espíritu. Es el mismo reparto de `guias/herramientas/ejercito.cjs`.
+- `js/mando.js`: el panel y el orbe. `js/portada.js`: el resto de la portada. Con `?e=bruja-zombis` empieza por ese ejército.
+- `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama verde.
+- `js/coleccion.js`: fichas, poses y efectos del bestiario.
+- `js/arbol.js`: el árbol de la portada y los sellos de ascendencia.
 - `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
-- `herramientas/3d/`: scripts de Blender que generan todo el arte.
-- `js/legion.js`: la escena. `Legion.montar(caja, opciones)` y `escena.poner({ piromanos, espiritus, constructos, sabuesos })`.
-- `js/arbol.js`: `Arbol.mapa` (interactivo), `Arbol.sello` (SVG de una ruta o ascendencia).
-- `js/mando.js`: reparto de Espíritu y orbe.
-- `js/datos-arbol.js`: generado con `python herramientas/generar-arbol.py data.json js/datos-arbol.js` a partir del `data.json` de [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export). El script descarta las pasivas que exigen otra ascendencia (`unlockConstraint`).
-- `js/datos-legion.js`: datos de ejemplo de la build.
+- `img/legion/`: renders de la nave, la tropa, la invocadora y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
 
-## Datos provisionales
+Para actualizar el árbol tras un parche, desde la raíz del repositorio:
 
-- La ruta de Legión de fuego se corta en el punto 43. Los puntos 44 a 71 dependen de la auditoría de `guias/`.
-- Costes, topes de tropas, Huesos de Ullr y teclas vienen de la guía sin auditar.
-- «Séquito gigante» y «Sed de sacrificio» son fichas de muestra. No son builds.
-- Los recuentos (4.290 pasivas, 141 de esbirros, 68 de compañeros y los de 15 pasos) salen del árbol 1.0.0. Cuentan las pasivas cuyo texto nombra a esbirros, no muertos, espectros o compañeros. Los de 15 pasos están escritos a mano en `js/portada.js`.
+```sh
+python portal/herramientas/generar-arbol.py guias/herramientas/datos/arbol/1.0.1.json portal/js/datos-arbol.js
+```
 
-## Antes de publicar
+El archivo de origen es el `data.json` de [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), con la versión como nombre. Se descartan las pasivas que exigen otra ascendencia. Cuentan como tuyas las que nombran a esbirros, no muertos, espectros o compañeros.
 
-1. Sustituir `js/datos-legion.js` por los datos corregidos y quitar los avisos de mockup.
-2. Regenerar el árbol con la versión del parche vigente y volver a contar.
-3. Mantener el aviso de no afiliación en todas las páginas. Sin arte de GGG, anuncios ni zonas de pago.
-4. Mantener el crédito de BodyParts3D en el pie: los huesos de los renders salen de ahí y su licencia lo exige.
+## Pruebas
+
+- `npm test` comprueba, sin navegador, que cabeceras, avisos, tropas, cuentas y colores coinciden con las guías, los filtros y PathFinder.
+- `python -B portal/herramientas/comprobar-coleccion.py` abre el portal, las guías y PathFinder como con doble clic, a 360, 820 y 1440 px, con y sin movimiento. Pasa revista a los nueve ejércitos y a las doce fichas. Necesita Playwright para Python y Chromium.
+- `node portal/herramientas/cobertura.cjs` cuenta qué tropas de las guías tienen lámina y retrato.
+
+## Reglas
+
+1. El aviso «En desarrollo» y el de no afiliación, en todas las páginas. Sin arte de GGG, anuncios ni zonas de pago.
+2. El crédito de BodyParts3D se queda en el pie. Los huesos de los renders salen de ahí y su licencia lo exige.
+3. Lo que no existe se dice. Una pregunta de la portada solo se enciende cuando el jugador ya puede resolverla.
+4. Los enlaces a otra pieza van por su carpeta del repositorio, como `../guias/index.html`. Al publicar se adaptan solos.

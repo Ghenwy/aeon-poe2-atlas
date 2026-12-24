@@ -2,6 +2,39 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 24-12-2026 · Se abre el portal
+
+### Portal · 0.1.0
+
+- La web abre con el portal. Responde a siete dudas de cualquier partida, dice cuáles ya puedes resolver y cuáles están a medias, y lleva a cada una.
+- **Tu ejército, en pie.** Pasa revista a los nueve ejércitos de Bruja, elige equipo de campaña, de mapas o final y mueve el Espíritu. Verás cuántos caben y cuánto falta para el siguiente. Las cuentas son las de las guías.
+- **¿Quién pega más?** Los nueve, ordenados en campaña, andando y contra jefes.
+- El árbol de pasivas es el del parche 1.0.1. Enseña qué clases tienen cerca más pasivas de esbirros y de compañeros.
+- Los tres filtros de invocador se descargan desde la portada, con una muestra de cómo se ve el botín.
+- Si marcas mejoras en PathFinder, la portada te recuerda la que falta. Se lee de tu navegador y no sale de él.
+- **Bestiario.** Doce fichas de esbirros, bestias y objetos con modelos propios. Cambia de pose, pausa la luz y compáralos en la misma escena.
+- La página de la Bruja y las demás guías llevan ya el aspecto del portal. Los enlaces antiguos a clases retiradas llevan al índice.
+
+### Guías · La Bruja a fondo
+
+- La Bruja pasa de dos a nueve ejércitos: Guardias vaal con Infernalista y con Liche, Brutos, Guerreros con Tiradores, Guerreros con magos de hielo y fuego, Desgarradores, Tiradores, Pirómanos y zombis. Una tabla los compara en campaña, andando y contra jefes.
+- Ocho comparten árbol y ascendencia, así que cambias de tropa cambiando gemas. Otra tabla dice cuánto ganas o pierdes con cada ascendencia.
+- **Los que no mueren**: zombis que no gastan Espíritu, no caducan y no mueren, con dos únicos baratos. En campaña es el que más mata andando. Falta probarlo en partida.
+- Corregidos tres fallos de las guías publicadas. La Guardia vaal cuesta 32 de Espíritu, no 50. El Enjambre voraz no admite Frenesí voraz. El Timbre de trinchera pide nivel 16, no 10.
+- **Vuelve a bajar tu archivo para el juego.** A los de Bruja les faltaba la gema del espectro y al de la Cazadora, Domar bestia. Ya las llevan, con sus asistencias.
+- **Dos cuentas corregidas.** En campaña, los zombis cobraban el bono de unos espectros que no les caben. Siguen primeros, con menos ventaja. Y a los compañeros les conviene el Ídolo del primate, no el del adulador.
+- **Cazadora.** Faltaba el daño que da Domar bestia. Con él, Chober Chaber rinde lo mismo que El martillo de la fe y cuesta cien veces menos.
+- La ficha de espectros cuenta las bestias y los costes de la 1.0.
+- Salen de la web Monje, Druida, Titán, Mercenario, Hechicera y Exploradora hasta que las estudiemos por su propio camino. La Sombra no lleva ejército y no vuelve.
+- El filtro de no muertos señala también los dos únicos de los zombis.
+
+### PathFinder · 0.1.0-alpha.5
+
+- F9 lee también tu lista de misiones y marca los pasos que el juego da por terminados. En español e inglés.
+- La brújula ya no te hace volver atrás cuando tienes la salida delante, y ante una zona abierta apunta de frente. Falta probarla jugando.
+- Una recompensa del registro no se puede contar dos veces.
+- En el Atlas ya se puede marcar que has cruzado a la segunda explanada de la Cantera Mawdun.
+
 ## 24-12-2026 · Runas calculadas y filtros para invocadores
 
 ### Guías

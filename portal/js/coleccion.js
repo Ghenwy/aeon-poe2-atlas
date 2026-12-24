@@ -1,0 +1,233 @@
+/* Claves de guias/herramientas/ejercito.cjs cuando existe la unidad.
+   Los perfiles describen cómo distinguirla, sin fijar costes ni tiradas de equipo. */
+(() => {
+  const fichas = {
+    escarcha: {
+      nombre: "Mago de escarcha", corto: "Escarcha", tipo: "Invocación · No muerto",
+      luz: "escarcha", modelos: ["escarcha0", "escarcha1"],
+      alt: "Esqueleto con corona de hielo, báculo de cristal y carámbanos sobre la mano abierta.",
+      nota: "Cuando tu primera línea aguanta el golpe, el resto del ejército gana tiempo para atacar.",
+      rasgos: [["Gema", "Mago de escarcha esqueleto"], ["Orden", "Apunta a tus esbirros agrupados para cubrirlos con armadura de hielo."]]
+    },
+    guerrero: {
+      nombre: "Guerrero esqueleto", corto: "Guerrero", tipo: "Invocación · No muerto",
+      luz: "alma", modelos: ["guerrero0","guerrero1"],
+      alt: "Esqueleto con casco de hierro, espada y gran escudo redondo.",
+      nota: "La rodela y la espada te permiten localizarlo entre los esqueletos de primera línea.",
+      rasgos: [["Equipo", "Cetro traqueteante"], ["En tu guía", "Comprueba qué guerreros aporta el cetro antes de reservar Espíritu para más unidades."]]
+    },
+    piromanos: {
+      nombre: "Pirómano esqueleto", corto: "Pirómano", tipo: "Invocación · No muerto",
+      luz: "brasa", modelos: ["piro0","piro1","piro2","piro3","piro4","piro5"], efecto: "llama",
+      alt: "Esqueleto encapuchado con una vasija de fuego en alto.",
+      nota: "Reconócelo por la vasija en llamas. Ataca a distancia desde detrás de los guerreros.",
+      rasgos: [["Gema", "Pirómano esqueleto"], ["En tu guía", "En Legión de fuego, el Muro de fuego lo lanza el Magus demonio. Los proyectiles que lo cruzan ganan fuego."]]
+    },
+    enjambre: {
+      nombre: "Enjambre voraz", corto: "Enjambre", tipo: "Invocación · Insectos",
+      luz: "bestia", modelos: ["enjambre0","enjambre1"], efecto: "vuelo",
+      alt: "Nube de insectos con alas de reflejos dorados y abdomen segmentado.",
+      nota: "Con la habilidad activa, los insectos salen a perseguir a los enemigos cercanos cuando hay combate.",
+      rasgos: [["Gema", "Enjambre voraz"], ["En combate", "Sus ataques envenenan al objetivo y rompen su armadura."]]
+    },
+    guardia: {
+      nombre: "Guardia vaal", corto: "Guardia", tipo: "Espectro · Bombardero",
+      luz: "espectro", modelos: ["guardia0","guardia1"],
+      alt: "Guardia con máscara de bronce, tocado en abanico y una bomba levantada.",
+      nota: "En Utzaal hay varios guardias con el mismo nombre. Observa cómo ataca cada uno antes de elegir.",
+      rasgos: [["Variante", "El que lanza bombas"], ["Al vincular", "Sigue al bombardero hasta que caiga para distinguir su cadáver del arquero y del combatiente cuerpo a cuerpo."]]
+    },
+    lobos: {
+      nombre: "Manada de lobos", corto: "Lobos", tipo: "Bestia · Compañero",
+      luz: "bestia", modelos: ["lobo1", "lobo0"],
+      alt: "Lobo gris de orejas erguidas, cuello alto y cola espesa.",
+      nota: "Una sola habilidad llama a la manada. Los lobos se acercan a la presa y atacan cuerpo a cuerpo.",
+      rasgos: [["Gema", "Manada de lobos"], ["En tu guía", "Distingue los lobos de la manada del lobo azmeriano. Se cuentan por separado."]]
+    },
+    ninfa: {
+      nombre: "Avispa ninfa", corto: "Ninfa", tipo: "Enemigo · Bestia",
+      luz: "hueso", modelos: ["avispa0"], natural: true,
+      alt: "Insecto terrestre con placas de quitina y dos hoces levantadas.",
+      nota: "Reconócela por las dos hoces delanteras. Antes de abatirla, decide cómo quieres incorporarla a tu ejército.",
+      rasgos: [["Compañera", "Usa Domar bestia mientras esté viva."], ["Espectro", "Vincula su cadáver después del combate."]]
+    },
+    avispaB: {
+      nombre: "Avispa domada", corto: "Domada", tipo: "Bestia · Compañera",
+      luz: "bestia", modelos: ["avispa1"],
+      alt: "Avispa ninfa de frente con reflejos verdes sobre el caparazón.",
+      nota: "La misma criatura ocupa ahora un lugar entre tus compañeros. La luz verde la identifica en la guía.",
+      rasgos: [["Habilidad", "Domar bestia"], ["En tu guía", "Revisa las bonificaciones a compañeros y la reserva que te queda para la manada."]]
+    },
+    avispa: {
+      nombre: "Avispa vinculada", corto: "Espectro", tipo: "Invocación · Espectro",
+      luz: "espectro", modelos: ["avispa2"],
+      alt: "Avispa ninfa de perfil, iluminada de violeta desde el abdomen y los ojos.",
+      nota: "Invoca a la avispa que has vinculado. El violeta permite distinguirla de la versión domada incluso si llevas las dos.",
+      rasgos: [["Origen", "Cadáver de avispa ninfa"], ["En tu guía", "Busca esta variante entre los espectros y comprueba su reserva de Espíritu."]]
+    },
+    gema: {
+      nombre: "Gema de habilidad", corto: "Gema", tipo: "Gema · Habilidad",
+      luz: "gema", modelos: ["gema"],
+      alt: "Cristal turquesa tallado en rombo con dos hilos de oro.",
+      nota: "Si vas a invocar al mago de escarcha, busca su nombre al tallar la gema.",
+      rasgos: [["Uso", "Panel de habilidades"], ["Después", "Comprueba los requisitos de la habilidad y cuánta reserva necesita tu ejército."]]
+    },
+    zafiro: {
+      nombre: "Zafiro", corto: "Zafiro", tipo: "Joya · Árbol de pasivas",
+      luz: "magico", modelos: ["zafiro"],
+      alt: "Zafiro azul tallado en ocho caras, con cuatro garras de latón.",
+      nota: "Busca un engaste en la ruta de pasivas de tu personaje. Allí puedes colocar la joya.",
+      rasgos: [["Uso", "Engaste de joya"], ["Qué buscar", "Daño, velocidad o resistencias para los esbirros. Comprueba los modificadores de tu pieza."]]
+    },
+    cetro: {
+      nombre: "Cetro traqueteante", corto: "Cetro", tipo: "Equipo · Cetro",
+      luz: "alma", modelos: ["cetro"],
+      alt: "Cetro pavonado con una calavera entre dos puntas de latón y cadenas colgantes.",
+      nota: "Este cetro aporta guerreros esqueleto. Tenlo presente cuando cambies de arma y cuentes de nuevo tu primera línea.",
+      rasgos: [["Habilidad", "Guerrero esqueleto"], ["Qué buscar", "Niveles de habilidades de esbirros y Espíritu para ampliar el ejército."]]
+    }
+  };
+
+  const raiz = document.getElementById("coleccion");
+  const buscar = id => raiz.querySelector("#"+id);
+  const lienzo = buscar("figura"), ctx = lienzo.getContext("2d");
+  const lamina = buscar("lamina"), pose = buscar("pose"), pausa = buscar("pausa");
+  const claves = Object.keys(fichas);
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  let clave, ficha, variante, color, tomas, pedido = 0, carga = 0, visible = false, parado = false, tiempo = 0, antes = 0;
+
+  function animar(t, modelo, x, y, w, h) {
+    const imagen=tomas[2];
+    if (!imagen) return;
+    const m=LEGION[modelo];
+    ctx.save();
+    if (ficha.efecto==="vuelo") {
+      for (let k=0;k<5;k++) {
+        const angulo=1.6*t+k*2.39, lado=Math.sin(angulo)>0 ? 1 : -1;
+        const ancho=imagen.width/12, tam=h*(.12+.05*(k%3));
+        ctx.save();
+        ctx.translate(x+w*(.5+.43*Math.cos(angulo)),y+h*(.5+.31*Math.sin(angulo*1.72+k)));
+        ctx.scale(lado,1);
+        ctx.drawImage(imagen,Math.floor(t*41+k*2)%12*ancho,0,ancho,imagen.height,-tam/2,-tam/2,tam,tam);
+        ctx.restore();
+      }
+    } else {
+      const [u,v]=m.fuego[0], tira=LEGION.llama, alto=h*.24, ancho=alto*tira.w/tira.h;
+      ctx.globalCompositeOperation="lighter";
+      ctx.drawImage(imagen,Math.floor(t*22)%tira.n*tira.w,0,tira.w,tira.h,x+w*u-ancho/2,y+h*v-alto*.91,ancho,alto);
+    }
+    ctx.restore();
+  }
+  function pintar(ahora) {
+    pedido = 0;
+    if (!tomas || !visible || document.hidden) return;
+    if (!parado && !quieto.matches && antes) tiempo += Math.min(60, ahora-antes)/1000;
+    antes = ahora;
+    const t = quieto.matches ? 1 : tiempo;
+    const w = lienzo.width, h = lienzo.height, modelo = ficha.modelos[variante], m = LEGION[modelo];
+    const arde=ficha.efecto==="llama";
+    const k = Math.min(w*.87/m.w, h*(arde ? .73 : .9)/m.h), ancho = m.w*k, alto = m.h*k;
+    const x = (w-ancho)/2, y = arde ? h*.95-alto : (h-alto)/2;
+    ctx.clearRect(0,0,w,h);
+    ctx.save();
+    ctx.drawImage(tomas[0],x,y,ancho,alto);
+    ctx.globalCompositeOperation="lighter";
+    ctx.globalAlpha=ficha.natural ? 1 : .79+.19*Math.sin(t*2.15);
+    ctx.drawImage(tomas[1],x,y,ancho,alto);
+    ctx.restore();
+    if (!ficha.natural) Legion.iluminar(ctx, modelo, color, t, x,y,ancho,alto,1,true);
+    animar(t,modelo,x,y,ancho,alto);
+    if (lienzo.dataset.modelo!==modelo) lienzo.dataset.modelo=modelo;
+    if (!parado && !quieto.matches && !ficha.natural) programar();
+  }
+  function programar() {
+    if (!pedido && visible && !document.hidden && tomas) pedido=requestAnimationFrame(pintar);
+  }
+  function medir() {
+    const rect=lienzo.parentElement.getBoundingClientRect();
+    const escala=Math.min(1.75,devicePixelRatio || 1);
+    lienzo.width=Math.round(rect.width*escala);
+    lienzo.height=Math.round(rect.height*escala);
+    programar();
+  }
+  function controles() {
+    pose.hidden=ficha.modelos.length<2;
+    pose.textContent="Cambiar pose · "+(variante+1)+"/"+ficha.modelos.length;
+    pausa.hidden=quieto.matches || ficha.natural;
+    pausa.textContent=parado ? "Animar luz" : "Pausar luz";
+    antes=0;
+    programar();
+  }
+  async function mostrar() {
+    const turno=++carga, modelo=ficha.modelos[variante];
+    tomas=null;
+    controles();
+    if (!ctx) {
+      pose.hidden=pausa.hidden=true;
+      return;
+    }
+    try {
+      const recursos=[modelo+"_f",modelo+"_h"];
+      if (ficha.efecto) recursos.push(ficha.efecto);
+      const par=await Promise.all(recursos.map(Legion.imagen));
+      if (turno!==carga) return;
+      tomas=par;
+      lienzo.hidden=false;
+      lamina.hidden=true;
+      medir();
+    } catch {
+      if (turno!==carga) return;
+      lienzo.hidden=true;
+      lamina.hidden=false;
+      pose.hidden=pausa.hidden=true;
+    }
+  }
+  function elegir(id) {
+    if (!Object.hasOwn(fichas,id)) return;
+    clave=id;
+    ficha=fichas[id];
+    variante=0;
+    color=getComputedStyle(raiz).getPropertyValue("--"+ficha.luz).trim();
+    raiz.style.setProperty("--familia",color);
+    buscar("pagina").textContent=String(claves.indexOf(id)+1).padStart(2,"0")+" / "+String(claves.length).padStart(2,"0");
+    for (const [k,v] of Object.entries({nombre:ficha.nombre, familia:ficha.tipo, nota:ficha.nota})) buscar(k).textContent=v;
+    buscar("rasgos").innerHTML=ficha.rasgos.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+    for (const b of buscar("retratos").children) b.setAttribute("aria-pressed",b.dataset.id===id);
+    buscar("ver-lamina").href=lamina.src="img/legion/lamina-"+id+".webp";
+    lamina.alt=ficha.alt;
+    lienzo.setAttribute("aria-label",ficha.alt);
+    mostrar();
+  }
+
+  for (const id of claves) {
+    const f=fichas[id], b=document.createElement("button");
+    b.type="button";
+    b.dataset.id=id;
+    b.setAttribute("aria-label",f.nombre+" · "+f.tipo);
+    b.innerHTML=`<img loading="lazy" src="img/legion/retrato-${id}.webp" width="300" height="170" alt=""><span>${f.corto}</span>`;
+    b.onclick=evento=>{
+      if (id!==clave) elegir(id);
+      // Si al tocar un retrato la figura ha quedado fuera, vuelve a mostrarla.
+      // Con el teclado conservamos a la vista el botón que tiene el foco.
+      if (evento.detail && lienzo.parentElement.getBoundingClientRect().top < -32) {
+        raiz.scrollIntoView({block:"start",behavior:"instant"});
+      }
+    };
+    buscar("retratos").append(b);
+  }
+  pose.onclick=()=>{ variante=(variante+1)%ficha.modelos.length; mostrar(); };
+  pausa.onclick=()=>{ parado=!parado; controles(); };
+  quieto.addEventListener("change",controles);
+  new ResizeObserver(medir).observe(lienzo.parentElement);
+  new IntersectionObserver(([e])=>{ visible=e.isIntersecting; antes=0; programar(); }).observe(lienzo.parentElement);
+  document.addEventListener("visibilitychange",()=>{ antes=0; programar(); });
+  let escena;
+  buscar("conjunto").ontoggle=()=>{
+    if (escena || !buscar("conjunto").open) return;
+    const grupo={escarcha:2,lobos:2,avispaB:1,avispa:1};
+    escena=Legion.montar(buscar("companeros"),{foco:.5,sinTexto:true,familias:Object.keys(grupo)});
+    escena.poner(grupo);
+  };
+  const entrada=new URLSearchParams(location.search).get("ficha");
+  elegir(claves.includes(entrada) ? entrada : "escarcha");
+})();

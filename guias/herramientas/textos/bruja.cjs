@@ -1,0 +1,200 @@
+// Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
+// Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
+const { ninja, mob, cc, video, JOYAS, LIDERAZGO, DOLOR } = require('./comun.cjs');
+const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
+
+/* ---------- Lo que se cuenta de cada tropa ---------- */
+const NOTA = {
+  enjambre: 'Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño. Mientras no compres Fundición de Uruk, usa Ataques rápidos II.',
+  espiritus: 'Calaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.',
+  sabueso: 'Quema todo lo que tiene a 2,5 metros. Por eso Inmolar funciona en las demás gemas. Su orden lo hace estallar sobre un objetivo.',
+  tormenta: 'Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño. Si un jefe tarda en electrocutarse, cambia Penetración elemental por Electrocución.',
+  clerigo: 'Cura a los demás y levanta a los esqueletos caídos. No ataca.',
+  bruto: 'Uno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.',
+  segador: 'Uno, para que Congregación cuente un tipo más.',
+  guardia: 'Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma.',
+  osamenta: 'Saca constructos de los cadáveres. Cada esqueleto tuyo que cae también deja uno, así que funciona contra jefes.',
+  eterno: 'Con el cetro no caducan, no piden cadáver y salen siempre potenciados. Cada uno que levantas te quita un 20 % de tu vida y tu escudo: de uno en uno y con el frasco a mano. Con calidad al 20 % caben 14 en lugar de 10.',
+  guerrero: 'Los dos que regala el Cetro traqueteante. Reciben los golpes y sirven de estaca para la ofrenda.'
+};
+// Asistencias de las tropas cuyo daño no cuenta
+const APOYO = { guerrero: ['Meat Shield II', 'Sacrificial Lamb II', 'Last Gasp', 'Elemental Army', 'Deathmarch'], clerigo: ['Meat Shield II', 'Elemental Army', 'Last Gasp', 'Rapid Casting II', 'Minion Mastery'] };
+const MAGUS = { g: 'Demon Magus', n: 'Lo da la ascendencia', aux: ['Living Bomb', 'Flame Wall', 'Elemental Weakness', 'Frost Bomb', 'Loyalty'], sueltos: 1, nota: 'Lanza solo lo que le engarces, también andando. Bomba viviente y Muro de fuego sacan las calaveras, Debilidad elemental maldice y Bomba de escarcha expone. El maná lo pagas tú, a mitad de precio: deja las dos de fuego a nivel bajo, porque las calaveras no dependen de él. Las otras dos, súbelas: a nivel bajo no afectan a enemigos de nivel alto.' };
+const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Poder profano hace que mucho de tu daño sea de caos, y esta maldición quita un 49 % de resistencia a nivel 20.' };
+
+const EQUIPO = [
+  { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 33, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: 'Desde nivel 16. +1 o +2 al nivel de esbirros.' }, t: '+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano.' + LIDERAZGO + ' Si te matan, cámbialo por un escudo Guardián prismático y llévate otros guantes: pierdes daño, pero ganas bloqueo y escudo de energía.' },
+  { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro traqueteante raro', t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos.' },
+  { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva.' },
+  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', t: 'Hasta +61 de Espíritu. Amanecer envolvente da más, si aguantas sin las defensas de una rara.' },
+  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 33, t: 'Te dejan llevar el mazo a una mano y quitan su requisito de Fuerza.' },
+  { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', t: 'De 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
+  { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción.' },
+  { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
+  { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', t: 'Daño de esbirros, velocidad y resistencias.' },
+  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', t: '+2 a esbirros y eficiencia de reserva. Vale tanto como el casco.' },
+  { ...JOYAS, t: JOYAS.t + ' Tu meta es la Exigencia del Soberano pálido con Afinidad de liderazgo mayor.' }
+];
+const equipo = (cambios = {}) => EQUIPO.map(o => cambios[o.h] ? { h: o.h, inv: o.inv, ...cambios[o.h] } : o);
+
+/* ---------- La ascendencia que comparten los ejércitos de Infernalista ---------- */
+const INFERNALISTA = [
+  [13174, 'Va lo primero. El Magus demonio saca las calaveras, maldice y expone sin que toques nada.'],
+  [17754, 'Un sabueso gratis. Mantiene ardiendo a lo que tenga cerca, y el resto del ejército pega más a lo que arde.'],
+  [18348, 'Reparte el daño que recibes hacia el fuego, que es la resistencia que vas a subir. Además abre el paso a la siguiente.'],
+  [46644, 'Con 2.000 de vida son 80 de Espíritu. Te reserva un tercio de la vida: cógela cuando tengas algo de escudo de energía.']
+];
+const ENJAMBRE10 = 'Nivel 10: Enjambre voraz.', TIMBRE16 = 'Nivel 16: Timbre de trinchera en una mano y el cetro en la otra.';
+// Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
+const campana = pasos => Object.values({ 10: ENJAMBRE10, 16: TIMBRE16, 20: 'Primera ascendencia: Vasallo de K\'Tash. Corta Espíritus encolerizados y dale al Magus un hechizo de fuego: las calaveras saldrán solas.', 33: 'Nivel 33: cambia a Chober Chaber con Dedos de árbol.', 38: 'Segunda ascendencia: Cancerbero leal, tu sabueso.', 41: 'Nivel 41: un Mago de tormentas.', 52: 'Nivel 52: Clérigo y Bruto.', ...pasos });
+const VIDA = 'La Voluntad de Beidat te reserva un tercio de la vida. Si te matan, cámbiala por dos sabuesos más y conserva la vida entera.';
+const PIROMANO = 'Con calidad al 20 % tira tres bombas en lugar de una: súbela lo primero. Con Inmolar no prende al enemigo, pero de eso se encarga el sabueso.';
+const GUARDIA = 'Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Cuesta 32 de Espíritu de base.';
+
+module.exports = {
+  NOTA, APOYO,
+  clase: {
+    n: 'Bruja', en: 'Witch', lema: 'Nueve ejércitos. Ocho comparten árbol y ascendencia, así que cambias de tropa cambiando gemas.',
+    builds: ['bruja-tormenta', 'bruja-liche', 'bruja-brutos', 'bruja-guerreros', 'bruja-desgarradores', 'bruja-fuego', 'bruja-magos', 'bruja-tiradores', 'bruja-zombis'],
+    nucleo: {
+      intro: 'Por debajo, una Bruja invocadora es siempre la misma. Estas piezas van en casi todos los ejércitos. Encima pones tu tropa, que se lleva el Espíritu que sobre, y un comodín. El juego te deja nueve huecos de gemas, y así se llenan.',
+      piezas: [
+        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo. Con la armadura rota, el enemigo recibe un 25 % más de daño físico de cada golpe. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
+        { t: 'espiritus', papel: 'Las calaveras', d: 'El Magus las saca por ti, unas siete a la vez. El Liche no tiene Magus: tendría que lanzar fuego sin parar, así que no las lleva. Sin ellas pierdes {sin:espiritus}.' },
+        { g: 'Demon Magus', papel: 'Tus manos', d: 'Saca calaveras, maldice y expone mientras tú andas. Es lo que te deja las manos libres.' },
+        { t: 'sabueso', papel: 'La antorcha', d: 'No gasta Espíritu ni hueco. Con el enemigo ardiendo, Inmolar da un 30 % del daño como fuego. Sin él pierdes {sin:sabueso}.' },
+        { t: 'tormenta', papel: 'La chispa', d: 'Todo tu ejército pega más a lo que él electrocuta. Sin él pierdes {sin:tormenta}.' },
+        { t: 'clerigo', papel: 'El médico', d: 'No tiene ningún ataque, así que no existe un ejército de clérigos: es apoyo dentro de los demás. Un segundo te da más aguante, no más daño.' },
+        { t: 'bruto', papel: 'El grito', d: 'Solo hace falta contra jefes. Sin él pierdes {sin:bruto}.' },
+        { t: 'osamenta', papel: 'Tu mano contra jefes', d: 'Andando no la necesitas. Contando los jefes, sin ella pierdes {sin:osamenta}.' },
+        { g: 'Pain Offering', papel: 'El tambor', d: 'La clavas en un guerrero cada 6 segundos en las peleas largas.' }
+      ]
+    },
+    ascendencias: {
+      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de todos. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
+      columnas: [['infernal', 'Un sabueso y pacto'], ['jauria', 'Tres sabuesos'], ['pactos', 'Dos pactos'], ['liche', 'Liche'], ['sangre', 'Maga de sangre']],
+      textos: [
+        ['Infernalista, un sabueso y un pacto', 'La de nuestras guías: Magus, un sabueso, Carne alterada y Voluntad de Beidat. Es la mejor Infernalista con todos los ejércitos, y la que menos te pide: el Magus maldice por ti. Hay 926 personajes con sabueso, y el 76 % lleva también la Voluntad.'],
+        ['Infernalista, tres sabuesos', 'Cambia la Voluntad por dos sabuesos más. Pierdes el Espíritu del pacto y conservas la vida entera. Con esqueletos apenas se nota; con espectros, sí. Empieza por aquí si te matan mucho.'],
+        ['Infernalista, dos pactos', 'Cambia el sabueso por la Mano de Beidat, que reserva otro tercio de tu vida y lo convierte en escudo de energía. Tú aguantas más, pero nadie quema y el ejército pega menos.'],
+        ['Liche', 'Poder profano para todos: el ejército gana del 30 al 48 % del daño como caos. No tiene Magus, así que pierde las calaveras y maldices tú. Con espectros y con zombis empata con la Infernalista. Con esqueletos va un poco por detrás; con fuego y magos, bastante más.'],
+        ['Maga de sangre', 'La que menos suma. Lo que maldices pierde un 15 % de vida, y no compensa.'.slice(0, -1) + '. Dominar levanta durante 15 segundos hasta 12 monstruos que mates malditos: no lo contamos, porque depende de qué mates.'],
+        ['Liche abisal', 'Fuera. No tiene el Conducto nigromántico, que es lo que hace bueno al Liche. Y dos de sus pasivas van contra un ejército: una cambia tus esqueletos por almas para ti y otra hace que las ofrendas te mejoren a ti.']
+      ]
+    }
+  },
+  builds: {
+    'bruja-zombis': {
+      nombre: 'Los que no mueren', asc: 'Witch1', tipo: 'zombis', prueba: 'propia', tropa: 'Zombis', para: 'Estás en campaña o en los primeros mapas y quieres andar y no hacer nada más.',
+      resumen: '{uds:eterno} zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña mata {campana:bruja-tormenta} andando que Legión vaal, y en mapas aguanta el ritmo hasta que encuentres un buen cetro.',
+      uso: '38 personajes llevan la Mano de lágrimas negras y el 82 % levanta zombis con ella. 14 llevan el Umbilicus Immortalis. No hemos encontrado a nadie que junte los dos: lo demás es cuenta nuestra.',
+      fuentes: [ninja('items=Hand+of+Weeping+Black', 'quién lleva la Mano,'), ninja('items=Umbilicus+Immortalis', 'quién lleva el Umbilicus,'), { t: 'poe2db, Mano de lágrimas negras', u: 'https://poe2db.tw/sp/Hand_of_Weeping_Black' }, { t: 'poe2db, Umbilicus Immortalis', u: 'https://poe2db.tw/sp/Umbilicus_Immortalis' }],
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { guardia: GUARDIA + ' Se llevan el Espíritu que los zombis no gastan.' },
+      equipo: equipo({
+        'Mano secundaria': { u: 'Hand of Weeping Black', es: 'Mano de lágrimas negras', t: 'Desde nivel 26. Levantar zombi no pide cadáver, los zombis salen potenciados y duran para siempre. También da los dos guerreros gratis. Lo malo: no tiene Espíritu. Engarza Ídolos del primate.' },
+        Cinturón: { u: 'Umbilicus Immortalis', es: 'Umbilicus Immortalis', t: 'Desde nivel 24. Tus no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte, así que úsalo.' }
+      }),
+      campana: campana({ 1: 'Niveles 1 a 25: Tiradores esqueleto y Exhumar.', 20: 'Primera ascendencia: Vasallo de K\'Tash. El Magus maldice y expone por ti. Corta Espíritus encolerizados cuando te quepan: el enjambre va antes.', 24: 'Nivel 26: ponte la Mano de lágrimas negras y el Umbilicus Immortalis. Levanta los zombis de uno en uno, con el frasco de vida a mano.', 36: 'Acto 3: captura una Guardia vaal para el Espíritu que sobre.' }),
+      mapas: ['Anda. Los zombis van delante y nadie puede quitártelos. Cuando los veas con poca vida, bebe.', 'No tengas prisa por cambiar. Con un cetro raro de +4 a esbirros y el resto del equipo al día, los espectros hacen bastante más y los esqueletos lo igualan.'],
+      jefes: ['No pueden morir, así que sirven de muro en cualquier pelea. Ofrenda de dolor y orden del Bruto.', 'No llevas Exhumar: si nadie tuyo cae, contra un jefe solo no saca nada.'],
+      debil: ['Sin probar en partida. No sabemos si los zombis te siguen al cambiar de zona o hay que volver a levantarlos.', 'Contamos que pegan un 20 % menos por ir heridos. Si fuera la mitad, en campaña empatarían con Legión vaal.', 'Levantar los 14 cuesta casi tres veces tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'El cetro no da Espíritu: te quedas con el de las misiones y el resto del equipo.', VIDA]
+    },
+    'bruja-tormenta': {
+      nombre: 'Legión vaal', asc: 'Witch1', tipo: 'espectros', prueba: 'publicada', tropa: 'Guardias vaal', para: 'Quieres el ejército que más pega y no te importa ir a capturarlo.',
+      resumen: 'Espectros capturados. Cada Guardia vaal lanza tres granadas cada dos segundos, y al final llevas {uds:guardia}. El Magus demonio saca calaveras, maldice y expone por su cuenta.',
+      uso: 'La guía de espectros de GhazzyTV y Lollash para la 1.0 empieza también con Guardias vaal. Debajo, el armazón más común: 2.479 personajes llevan Mago de tormentas y el 86 % son Infernalistas.',
+      fuentes: [VAULT, video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin'), ninja('class=Infernalist&skills=Skeletal+Storm+Mage'), cc('witch')],
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { guardia: GUARDIA + ' Disparo múltiple le da dos granadas más.' },
+      equipo: equipo(),
+      campana: campana({ 1: 'Niveles 1 a 10: Exhumar y Tirador esqueleto. Mata algo, saca constructos y sigue andando.', 36: 'Acto 3: captura una Guardia vaal y mete en ella todo el Espíritu que tenías en Tiradores.' }),
+      mapas: ['Anda a su paso. Las Guardias son lentas y sus granadas tardan un segundo y medio en estallar. El Magus, el enjambre y las calaveras limpian lo que se mueve.', 'Cuando te quepan cuatro Recolectores de plagas, pruébalos: 84 de Espíritu cada uno. Es lo que hacen GhazzyTV y Lollash con buen equipo. Vuelan y atacan sin parar. Nosotros no podemos medirlos: falta un dato de su ataque.'],
+      jefes: ['Ofrenda de dolor, orden del Bruto y Exhumar sobre lo que vaya cayendo.', 'Con 3.000 de escudo de energía, cambia el Desgarrador suelto por Convalecencia: el escudo se recarga aunque te peguen.', 'Las granadas quieren un jefe quieto. Es el mejor ejército para los que se plantan en medio.'],
+      debil: ['Las granadas fallan contra enemigos que corren.', 'El Clérigo cura a las Guardias, pero no las levanta: solo revive esqueletos.', VIDA]
+    },
+    'bruja-liche': {
+      nombre: 'Hueste impía', asc: 'Witch3', tipo: 'espectros', prueba: 'publicada', tropa: 'Guardias vaal', para: 'Vas a por jefes y quieres conservar toda tu vida.',
+      resumen: 'Los mismos espectros con el Liche. Dos cuerpos menos, y cada uno pega bastante más: el Poder profano da a todo el ejército un 30 % del daño como caos, y hasta un 48 % si juntas maná.',
+      uso: '221 Liches llevan Ofrenda de dolor. El 96 % coge el Conducto nigromántico y el 42 %, el Corazón ennegrecido.',
+      fuentes: [ninja('class=Lich&skills=Pain+Offering'), mob('lich-minions-animeprincess', 'AnimePrincess, esbirros con Liche')],
+      ascendencia: [[26085, 'Poder profano para ti y tus aliados. A cambio pierdes un 5 % del maná por segundo.'], [33570, 'Regenera maná a partir de tu vida y tapa la pérdida del Conducto. Cógela la segunda.'], [2877, 'Con 1.500 de maná, el Poder profano sube de 30 a 48 %.'], [17788, 'Un hueco para una joya rara con el doble de efecto. Una de esbirros con daño y velocidad.']],
+      extras: [DOLOR, DESESPERACION], notas: { guardia: GUARDIA },
+      equipo: equipo({ Armadura: { es: 'Rara con Espíritu y escudo de energía', t: 'No uses Vis Mortis: ya tienes Poder profano y no se suma.' } }),
+      campana: ['Niveles 1 a 10: Exhumar y Tirador esqueleto.', ENJAMBRE10, TIMBRE16, 'Primera ascendencia: Conducto nigromántico. Hasta la segunda, Forma sin alma, lleva siempre un frasco de maná.', 'Nivel 33: cambia a Chober Chaber con Dedos de árbol.', 'Acto 3: captura una Guardia vaal y pásale todo tu Espíritu.', 'Nivel 41: un Mago de tormentas. Nivel 52: Clérigo y Bruto.'],
+      mapas: ['Ofrenda de dolor en los grupos duros y seguir. El Poder profano funciona mientras no estés con poco maná.', 'Quédate a menos de 4 metros de tus esbirros: el efecto solo llega a tu presencia.'],
+      jefes: ['Desesperación, ofrenda, orden del Bruto y Exhumar.', 'Si el maná se hunde, para de lanzar un segundo.'],
+      debil: ['Con poco maná se apaga el Poder profano, y con él un {pierde:Poder profano} % del daño.', 'Sin Magus maldices tú.', 'Tiene su propio árbol: no puedes saltar de aquí a los otros siete cambiando gemas.', 'Necesita maná en anillos, amuleto y árbol, además de lo de siempre.']
+    },
+    'bruja-brutos': {
+      nombre: 'Muro de brutos', asc: 'Witch1', tipo: 'esqueletos', prueba: 'publicada', tropa: 'Brutos', para: 'Prefieres pocos, grandes y duros.',
+      resumen: '{uds:bruto} Brutos, los esqueletos con más vida. Cada golpe pega como tres Guerreros. Cada cuatro segundos lanzan uno más fuerte, que derriba a lo que ya está a punto de caer y suelta una onda de choque.',
+      uso: '1.143 personajes llevan Brutos y el 87 % son Infernalistas. La mayoría lleva uno solo, para el grito.',
+      fuentes: [ninja('skills=Skeletal+Brute'), video('simovQndX4U', 'Barczi, Brutos en el juego final'), cc('witch')],
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { bruto: 'Desde el nivel 52. Todos comparten la orden: un grito de guerra que intimida. Úsala cada 4 segundos contra jefes.' },
+      equipo: equipo(),
+      campana: campana({ 1: 'Niveles 1 a 30: Tiradores esqueleto.', 31: 'Nivel 31: Desgarradores mientras esperas.', 52: 'Nivel 52: Clérigo, y cambia todo el Espíritu a Brutos.' }),
+      mapas: ['Golpean despacio, y el primer golpe suele bastar. Deja que el enjambre y las calaveras rematen.'],
+      jefes: ['Grito, Ofrenda de dolor y Exhumar. Aturden muy rápido: aprovecha para pegar todo lo que tengas.'],
+      debil: ['Hasta el nivel 52 no existe: la campaña la haces con otra tropa.', 'Son pocos: cada uno que cae se nota.', VIDA]
+    },
+    'bruja-guerreros': {
+      nombre: 'Marea de huesos', asc: 'Witch1', tipo: 'esqueletos', prueba: 'publicada', tropa: 'Guerreros y Tiradores', para: 'Quieres una multitud delante de ti y arqueros detrás.',
+      resumen: '{uds:guerrero} Guerreros con escudo caminan delante y {uds:tirador} Tiradores disparan por encima. El Guerrero es la tropa de ataque más barata y bloquea un 30 % de los golpes. De los ejércitos de esqueletos, es de los que más daño hacen a los jefes.',
+      uso: '2.156 personajes llevan Guerreros esqueleto y el 71 % son Infernalistas. 512 los juntan con Tiradores. Casi todos usan al Guerrero solo de escudo: entre los Infernalistas, un 5 % le pone Frenesí voraz.',
+      fuentes: [ninja('skills=Skeletal+Warrior,Skeletal+Sniper'), video('Lt5RgPlmC0M', 'Action RPG, ejército sin botones'), cc('witch')],
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { guerrero: 'Salen del Cetro traqueteante, no de una gema, así que no gastan hueco. Los dos primeros son gratis. Aquí llevan gemas de daño, no de escudo.', tirador: 'Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre.' },
+      equipo: equipo(),
+      campana: campana({ 1: 'Nivel 1: con cualquier Cetro traqueteante ya tienes tu tropa. Mete todo el Espíritu en Guerreros y usa Exhumar sobre los que caigan.', 60: 'En mapas, añade los Tiradores.' }),
+      mapas: ['Anda. La fila ocupa todo el pasillo y tú vas detrás, con los arqueros.', 'Solo con Guerreros mata {va:solos} andando, y {vj:solos} contra jefes. Si no vas a hacer jefes, quita los Tiradores.'],
+      jefes: ['Alrededor de un jefe no caben todos: calculamos que unos 24. Por eso el resto del Espíritu va a Tiradores, que no ocupan sitio.', 'Ofrenda de dolor y orden del Bruto.'],
+      debil: ['En pasillos estrechos se estorban.', 'Es la que más cuerpos mueve. Si el juego te va a tirones, elige Brutos.', VIDA]
+    },
+    'bruja-desgarradores': {
+      nombre: 'Furia de huesos', asc: 'Witch1', tipo: 'esqueletos', prueba: 'publicada', tropa: 'Desgarradores', para: 'Quieres esqueletos que corran y peguen cada vez más deprisa.',
+      resumen: '{uds:segador} Desgarradores que ganan furia al golpear, y cada punto los acelera. Con la furia al máximo suman un 108 % de velocidad de ataque y un 36 % más de daño.',
+      uso: '759 personajes llevan Desgarradores: un 73 % Infernalistas y un 10 % Liches. La mitad les pone Furia III.',
+      fuentes: [ninja('skills=Skeletal+Reaver'), video('iIHmU6ygE10', 'Nihilus_Ancients, Desgarradores en la 1.0'), video('HH9QTes8VhM', 'Nihilus_Ancients, árbol y subida'), cc('witch')],
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { segador: 'Furia III no se quita nunca: es la que les da furia. Sin ella el ejército baja {quita:segador:Rage III}. Su orden, Enfurecer, también la da, pero les va quitando vida.' },
+      equipo: equipo(),
+      campana: campana({ 1: 'Niveles 1 a 30: Tiradores esqueleto.', 31: 'Nivel 31: ya puedes cortar Desgarradores. Cambia toda la tropa de golpe.' }),
+      mapas: ['Anda hacia los grupos, no alrededor. Pegan de cerca, y si pasan cuatro segundos sin golpear empiezan a perder la furia.'],
+      jefes: ['Ofrenda de dolor y orden del Bruto. Si el jefe se aleja, llévalos detrás de ti para que no pierdan furia.'],
+      debil: ['Contra jefes es de los que menos daño hacen: no caben todos alrededor.', 'Pelean de cerca. Mueren más que los que disparan, y con áreas enormes se nota.', 'Sin nada que golpear no hay furia. Entre grupo y grupo vuelven a empezar.', VIDA]
+    },
+    'bruja-fuego': {
+      nombre: 'Legión de fuego', asc: 'Witch1', tipo: 'fuego', prueba: 'publicada', tropa: 'Pirómanos y calaveras', para: 'Te gustan las explosiones, o vienes de nuestra guía Legión de fuego.',
+      resumen: '{uds:piromano} Pirómanos que tiran tres bombas cada uno, calaveras en llamas y un sabueso infernal. El sabueso mantiene a todo ardiendo, y con Inmolar los demás ganan un 30 % del daño como fuego.',
+      uso: '1.212 personajes llevan Espíritus encolerizados, y el 98 % son Infernalistas. 289 llevan Pirómanos.',
+      fuentes: [ninja('skills=Raging+Spirits'), video('1awF_ieNx-s', 'FIDISTI, Fábrica de bombas'), video('2xLQLTvN7mo', 'KadachiPOE2, horda infernal con Inmolar'), cc('witch')],
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { piromano: PIROMANO },
+      equipo: equipo(),
+      campana: campana({ 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.', 60: 'Si vienes de nuestra guía Legión de fuego hasta el nivel 50, sigue por aquí: es la misma idea, terminada.' }),
+      mapas: ['Anda y no te pares. El sabueso prende al grupo y las bombas caen encima.', 'El Magus gasta tu maná. Si te quedas sin él, quítale Bomba de escarcha.'],
+      jefes: ['Ofrenda de dolor y Exhumar. El Magus maldice y expone: eso es lo que baja la resistencia al fuego.', 'Contra un jefe quieto, cambia Adaptación al fuego de los Pirómanos por Área concentrada.'],
+      debil: ['Los jefes finales resisten un 50 % del daño elemental, y aquí hay mucho fuego.', 'Si muere el sabueso, el enemigo se apaga e Inmolar deja de sumar hasta que resucite.', VIDA]
+    },
+    'bruja-magos': {
+      nombre: 'El aquelarre', asc: 'Witch1', tipo: 'esqueletos', prueba: 'publicada', tropa: 'Guerreros y magos', para: 'Quieres guerreros delante y magia detrás.',
+      resumen: '{uds:guerrero} Guerreros con escudo delante. Detrás, {uds:piromano} Pirómanos, {uds:escarcha} Magos de escarcha y un Mago de tormentas. Queman, congelan y electrocutan a la vez, y poco llega hasta ti.',
+      uso: '252 personajes llevan Guerreros y Magos de escarcha a la vez, y 95 de ellos suman Pirómanos. El 73 % son Infernalistas.',
+      fuentes: [ninja('skills=Skeletal+Warrior,Skeletal+Frost+Mage'), video('zWk45hkKpdw', 'MinionCasualMaster, ejército con todos los esqueletos'), cc('witch')],
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { escarcha: 'Congelan. Su orden, Armadura de hielo, da a tus esbirros un 40 % menos de daño de golpes durante 4 segundos. Con Voluntad del maestro la tienes siempre.', piromano: PIROMANO, guerrero: 'Salen del Cetro traqueteante, así que no gastan hueco. Los dos primeros son gratis. Llevan gemas de daño, no de escudo.' },
+      equipo: equipo(),
+      campana: campana({ 1: 'Nivel 1: Guerreros del cetro.', 6: 'Nivel 6: Pirómanos.', 14: 'Nivel 14: un Mago de escarcha.' }),
+      mapas: ['Anda despacio. Los Guerreros frenan al grupo y los magos lo deshacen desde ocho metros. Lo que se congela no te pega.'],
+      jefes: ['Un jefe no se queda congelado mucho tiempo. Cuenta con Exhumar y con la Ofrenda de dolor.', 'Usa Armadura de hielo justo antes de su golpe fuerte.'],
+      debil: ['No quites a los Guerreros: los mismos magos sin nadie delante matan {va:solos} andando y {vj:solos} contra jefes.', 'Los jefes finales resisten un 50 % del daño elemental.', VIDA]
+    },
+    'bruja-tiradores': {
+      nombre: 'Lluvia de flechas', asc: 'Witch1', tipo: 'esqueletos', prueba: 'publicada', tropa: 'Tiradores', para: 'Quieres que peleen de lejos, con la tropa que tienes desde el nivel 1.',
+      resumen: '{uds:tirador} arqueros que disparan desde ocho metros mientras el sabueso y los constructos aguantan delante. Es la tropa con la que empieza casi todo el mundo, y con el árbol entero no hace falta cambiarla.',
+      uso: '1.029 personajes llevan Tiradores esqueleto y el 67 % son Infernalistas.',
+      fuentes: [ninja('skills=Skeletal+Sniper'), video('IqjudKet6FA', 'Mynriath, Comandante infernalista'), cc('witch')],
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { tirador: 'Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre. No necesitas su orden, Flecha de gas.' },
+      equipo: equipo(),
+      campana: campana({ 1: 'Nivel 1: Tiradores esqueleto y Exhumar. Es tu tropa desde el principio.' }),
+      mapas: ['Quédate detrás del sabueso y deja que disparen. Si corres, dejan de atacar para seguirte.'],
+      jefes: ['Su terreno. Los arqueros no ocupan sitio, así que llena el frente con Exhumar.', 'Ofrenda de dolor y orden del Bruto.'],
+      debil: ['Cada flecha da a un enemigo. Andando limpia menos que los demás.', 'Delante solo tienes al sabueso y a dos Guerreros. Si se te echan encima, pásate a Marea de huesos: es la misma tropa con una fila delante.', VIDA]
+    }
+  }
+};

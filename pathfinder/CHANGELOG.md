@@ -1,6 +1,25 @@
 # CHANGELOG · AEON POE2 PathFinder
 
-## 0.1.0-alpha.4 · EN DESARROLLO
+## 0.1.0-alpha.5 · 24-12-2026
+
+### 24-12-2026 · Enlaces a la web
+
+- La cabecera de la demo web lleva al portal y a las guías. En la aplicación de Windows no aparecen.
+
+### 24-12-2026 · F9 lee también tus misiones · ensayo local
+
+- La misma pulsación lee la lista de misiones y marca los pasos que el juego da por terminados, como los tres altares de Villafrey. La flecha va ya al siguiente. Un aviso dice qué se ha marcado y se puede corregir.
+- Lo lee Windows en tu PC, sin conexión, y la imagen se descarta. Cubre 37 tareas de los actos I a V, con el juego en español o en inglés.
+
+### 24-12-2026 · Menos vueltas atrás · ensayo local
+
+- F9 ya no da por cerrada la salida que tienes delante cuando la línea azul tiene huecos. Eso hacía retroceder sin motivo.
+- Ante un borde azul ancho la flecha va de frente. Antes iba al primer punto del borde, que podía quedar a un lado.
+- Un destino a pocos pasos solo cuenta como alcanzado si no hay una pared en medio.
+- Cada línea del registro justifica una sola recompensa. Al aceptar la recuperación, la misma línea podía ofrecer otra que no habías cobrado.
+- La casilla **Ya crucé a la segunda explanada** de la Cantera Mawdun, en el Atlas, estaba siempre desactivada. Ya se puede marcar.
+
+## 0.1.0-alpha.4 · 24-12-2026
 
 ### 24-12-2026 · Brújula que responde siempre · ensayo local
 

@@ -41,6 +41,11 @@ window.__TAURI__={core:{invoke:async (command,options={})=>{
         if(test.delayed)await new Promise(r=>{test.finish=r;});
         return test.buffer.buffer;
     }
+    if(command==='read_missions'){
+        test.asked=options;
+        if(test.unread)throw 'reader';
+        return (test.missions||[]).map((text,line)=>[line,options.phrases.indexOf(text)]);
+    }
     return false;
 }}};
 window.once=id=>window.dispatchEvent(new CustomEvent('aeon-tab-once',{detail:id}));
