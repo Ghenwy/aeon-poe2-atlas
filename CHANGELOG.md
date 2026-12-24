@@ -4,6 +4,17 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ## Sin publicar
 
+### Guías · La Bruja a fondo
+
+- La Bruja pasa de dos a nueve ejércitos: Guardias vaal con Infernalista y con Liche, Brutos, Guerreros con Tiradores, Guerreros con magos de hielo y fuego, Desgarradores, Tiradores, Pirómanos y zombis. Una tabla los compara en campaña, andando y contra jefes.
+- Ocho comparten árbol y ascendencia, así que cambias de tropa cambiando gemas. Otra tabla dice cuánto ganas o pierdes con cada ascendencia.
+- **Los que no mueren**: zombis que no gastan Espíritu, no caducan y no mueren, con dos únicos baratos. En campaña es el que más mata andando. Falta probarlo en partida.
+- Corregidos tres fallos de las guías publicadas. La Guardia vaal cuesta 32 de Espíritu, no 50. El Enjambre voraz no admite Frenesí voraz. El Timbre de trinchera pide nivel 16, no 10.
+- **Cazadora.** Faltaba el daño que da Domar bestia. Con él, Chober Chaber rinde lo mismo que El martillo de la fe y cuesta cien veces menos.
+- La ficha de espectros cuenta las bestias y los costes de la 1.0.
+- Salen de la web Monje, Druida, Titán, Mercenario, Hechicera y Exploradora hasta que las estudiemos por su propio camino. La Sombra no lleva ejército y no vuelve.
+- El filtro de no muertos señala también los dos únicos de los zombis.
+
 ### PathFinder · 0.1.0-alpha.5
 
 - F9 lee también tu lista de misiones y marca los pasos que el juego da por terminados. En español e inglés.

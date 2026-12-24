@@ -76,3 +76,21 @@ Decisiones y sesiones del proyecto completo, en orden cronológico. Los bloqueos
 **Sin comprobar.** Nadie ha cargado todavía estos filtros ni los archivos `.build` en el juego.
 
 **Siguiente paso.** Las guías repiten demasiado el mismo ejército de no muertos. Toca una build por cada tipo de invocación: bestias, manadas, espíritus, enjambres, genios y verisium.
+
+## 24-12-2026 · La Bruja a fondo
+
+**Decisión.** Se va clase a clase, cada una por su propio camino, y manda lo que matan los esbirros mientras solo caminas. Una clase que no sirve para llevar un ejército no se publica. Empieza la Bruja.
+
+**Qué ha cambiado.**
+
+- El simulador mide el ejército entero en dos situaciones: andando contra un raro y usándolo todo contra un jefe. Cuenta lo que unas tropas le hacen al enemigo para otras: armadura rota, electrocución, fuego, maldiciones y golpe de gracia.
+- Nueve ejércitos. Ocho comparten árbol: frente a uno a medida pierden menos de un 1 % en la nota que junta daño y aguante.
+- Cada ejército se ha calculado con cinco formas de ascender. La mejor Infernalista lleva un sabueso y la Voluntad de Beidat, no dos pactos. Con espectros, el Liche empata.
+- El hilo de los combos aportó los zombis que no mueren y dos fallos del modelo: las calaveras que nadie sacaba y el aumento de Domar bestia. Está en [COMBOS](guias/COMBOS.md).
+- Salen nueve builds de clases sin estudiar. Casi todas repetían sus esqueletos y espectros.
+
+**Comprobado.** Pasan 209 pruebas, los casos del filtro y el control de privacidad. Diez búsquedas del árbol llegan prácticamente a la misma nota. Al mover nuestras estimaciones, los espectros siguen en cabeza y los esqueletos se barajan entre ellos: una diferencia de menos de 10 puntos es un empate. Las páginas se han visto en PC y en móvil.
+
+**Sin comprobar.** Nada de esto se ha jugado. Lo que más conviene mirar en partida: si los zombis siguen al cambiar de zona, cuántas calaveras mantiene el Magus y si un Mago de tormentas electrocuta a un jefe final.
+
+**Siguiente paso.** El Druida, con lobos, hombres lobo y hienas. Después, el Caminante espiritual y la Exploradora.

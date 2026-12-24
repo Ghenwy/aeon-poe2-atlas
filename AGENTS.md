@@ -7,7 +7,7 @@ Aquí están todos los desarrollos de Path of Exile 2 de Ghenwy. Este archivo es
 | Carpeta | Qué es | Empieza por |
 |---|---|---|
 | `pathfinder/` | **AEON POE2 PathFinder**, el atlas con brújula. Demo web y aplicación de escritorio (Tauri 2 y JavaScript) que guían la campaña | `HANDOFF.md` y `AGENTS.md` de esa carpeta |
-| `guias/` | Builds de invocaciones para las diez clases, con las herramientas que las calculan y generan. Casi todo es generado | `guias/LEEME.md` |
+| `guias/` | Ejércitos de invocaciones, clase a clase, con las herramientas que los calculan y generan. Casi todo es generado | `guias/LEEME.md` |
 | `filtros/` | Filtros de objetos basados en NeverSink. Una carpeta por versión: `1.0.3/` es la nueva y `1.0.1a/`, la instalada en el juego | `filtros/1.0.3/LEEME.md` y `filtros/1.0.1a/bruja/verificacion.md` |
 | `portal/` | Fuente de la web | `LEEME.md` de esa carpeta |
 | `docs/` | Cómo encaja todo, cómo se publica y qué no se publica nunca | `docs/README.md` |

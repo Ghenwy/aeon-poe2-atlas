@@ -25,7 +25,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 
 | Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
 |---|---|---|---|---|
-| [**Guías**](#guías) | Catorce builds de invocaciones en diez clases | 24-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
+| [**Guías**](#guías) | Nueve ejércitos de Bruja y una guía de Cazadora, Guerrero y Duelista. Las demás clases, en estudio | 24-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3 | 1.0.1 | Tres nuevos para invocadores, sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
 | [**PathFinder**](pathfinder/README.md) | Desvíos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.5 | 1.0 | La demo web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
 | [**Portal**](portal/LEEME.md) | La web que reunirá todo lo anterior | Mockup | 1.0.0 | En construcción, con datos de ejemplo |
@@ -38,11 +38,11 @@ Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de ca
 
 ### Guías
 
-Catorce builds de esbirros, espectros, bestias y genios, repartidas entre las diez clases. Cada una trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego.
+Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bruja ya tiene nueve, comparados en campaña, andando y contra jefes, con cada una de sus ascendencias. Cada guía trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego.
 
-<a href="https://ghenwy.github.io/aeon-poe2-atlas/guias/"><img src="docs/img/guias.jpg" alt="Portada de las guías. Las clases con sus builds, entre ellas Legión de tormenta, Hueste impía y Espíritu desbordado"></a>
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html"><img src="docs/img/guias.jpg" alt="Tabla de la página de la Bruja. Compara sus ejércitos en campaña, andando y contra jefes. Legión vaal y Hueste impía van en cabeza"></a>
 
-- [**Elegir clase**](https://ghenwy.github.io/aeon-poe2-atlas/guias/)
+- [**Elegir ejército de Bruja**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html) · [Todas las clases](https://ghenwy.github.io/aeon-poe2-atlas/guias/)
 - [Mejores espectros y bestias](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) · [Objetos comparados](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html)
 - [Cómo se calcula y qué falta por probar](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html)
 
