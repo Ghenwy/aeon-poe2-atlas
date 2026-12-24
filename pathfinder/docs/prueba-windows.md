@@ -7,7 +7,7 @@ Todo lo demás se ha comprobado sin el juego. Esto solo se puede ver jugando. Ba
 1. Pon el juego en **Ventana sin bordes**. Abre la copia de ensayo que indica [HANDOFF.md](../HANDOFF.md).
 2. **Activar F9 → Activar en este panel**, con AEON a la izquierda. No tapes el centro del mapa ni la lista de misiones.
 3. En cada cruce, TAB y F9. Apunta si el primer giro tenía paso y si acercaba al objetivo. Bastan diez. Con menos de siete aciertos se replantea el motor.
-4. Si sale «Mapa reconocido», mira si el dibujo es el de tu zona. Solo puede pasar en las 22 zonas que Exile-UI da por fijas.
+4. Si sale «Mapa reconocido», mira si el dibujo es el de tu zona. Los dibujos son anteriores a la 0.5 y puede que no salga nunca. Si coincide, apunta la zona, porque esa lámina sí se podría publicar.
 5. En Villafrey, pulsa F9 después del tercer altar. Debería marcarlos solo. Si no lo hace, guarda una captura de la lista de misiones, porque la frase habrá cambiado.
 
 **Prueba adicional posterior · 16-12-2026.** Solo si el jugador decide usar la [edición local F9](vision-puntual.md), observar una vez en una de las tres zonas piloto. Anotar únicamente estado del visor, primer movimiento propuesto, si se podía dar ese paso y si el juego mantuvo el foco. Restaurar AEON desde la barra de tareas y comprobar que la tecla queda libre. Detener ante interferencia o si el indicador no se retira al cambiar de escena. El protocolo base siguiente conserva la vía sin captura.

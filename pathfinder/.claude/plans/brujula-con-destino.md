@@ -1,6 +1,6 @@
 # Brújula con destino
 
-- **Estado:** 24-12-2026. Aprobado por el jugador y hechos los siete pasos en local, sin probar en partida. [Resultados](../../docs/motor-v64.md#motor-nuevo-en-alpha4) y [lista de misiones](../../docs/escritorio.md#lista-de-misiones-con-f9). El recorrido completo mejora menos de lo previsto en el paso 2. Publicar las láminas espera su confirmación expresa. Mientras tanto no están en Git.
+- **Estado:** 24-12-2026. Aprobado por el jugador y hechos los siete pasos en local, sin probar en partida. [Resultados](../../docs/motor-v64.md#motor-nuevo-en-alpha4) y [lista de misiones](../../docs/escritorio.md#lista-de-misiones-con-f9). El recorrido completo mejora menos de lo previsto en el paso 2. El jugador solo quiere publicar las láminas si son precisas y [no se ha podido demostrar](../../docs/motor-v64.md#precisión-de-las-láminas). No entran en Git.
 - **Objetivo:** que la flecha lleve al objetivo de la zona y que F9 mantenga la guía al día.
 - **Causa que resuelve:** [contraste del 24-12-2026](../../docs/motor-v64.md#contraste-del-24-12-2026).
 - **Partida:** 23 % de cruces acerca al destino, 9 % en sentido opuesto, 63 % sin flecha, recorrido × 3,30.

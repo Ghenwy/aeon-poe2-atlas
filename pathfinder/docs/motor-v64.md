@@ -110,6 +110,19 @@ En 30 capturas reales hay flecha en 28 y una más está ya en el destino. Antes,
 
 **Lo que no mejora.** El recorrido completo sigue en unas 2,8 veces el más corto, igual que alpha.4. Solo conocer el destino lo baja a 1,4.
 
-**Láminas como mapa.** Usar los otros ejemplos de la zona para adivinar el destino no mejora la exploración. Solo sirven si el mapa es uno de ellos. [tab-sheet.js](../src/tab-sheet.js) busca espejo, escala y posición, y solo habla con el 80 % de los muros explicados y 15 puntos sobre el siguiente. Con recorridos simulados reconoce el mapa en el 48 % de los casos tras 300 px, el 74 % tras 500 y el 92 % tras 800. Sin la lámina correcta se equivoca en 5 de 72, 8 de 68 y 4 de 64, casi siempre con otra de la misma serie que comparte el principio. Con el mapa reconocido, el primer tramo es bueno en el 90 % de los casos y ninguno se opone. En 22 zonas la fuente declara diseños fijos. Falta comprobarlo en partida.
+**Láminas como mapa.** Usar los otros ejemplos de la zona para adivinar el destino no mejora la exploración. Solo sirven si el mapa es uno de ellos. [tab-sheet.js](../src/tab-sheet.js) busca espejo, escala y posición, y solo habla con el 80 % de los muros explicados y 15 puntos sobre el siguiente. Con recorridos simulados reconoce el mapa en el 48 % de los casos tras 300 px, el 74 % tras 500 y el 92 % tras 800. Sin la lámina correcta se equivoca en 5 de 72, 8 de 68 y 4 de 64, casi siempre con otra de la misma serie que comparte el principio. Con el mapa reconocido, el primer tramo es bueno en el 90 % de los casos y ninguno se opone. En 22 zonas la fuente da pistas para elegir entre variantes conocidas.
+
+### Precisión de las láminas
+
+Comprobación del 24-12-2026. El jugador solo acepta publicarlas si son precisas. **No se ha podido demostrar, así que no entran en el repositorio.**
+
+- **Son anteriores a los últimos cambios.** Las de Path of Exile 2 no se tocan [desde el 9-5-2026](https://github.com/Lailloken/Exile-UI/commits/main/img/GUI/act-decoder/zones%202). La 0.5.0 salió el 29-5-2026 y sus [notas](https://www.pathofexile.com/forum/view-thread/3932540) dicen, en el apartado de la campaña, que algunas áreas se acortaron. No nombran cuáles. El [manual de Exile-UI](https://github.com/Lailloken/Exile-UI/wiki/Act%E2%80%90Decoder) avisa de que las ligas nuevas a veces traen diseños nuevos.
+- **La mayoría son ejemplos.** De las 58 zonas que usa AEON, 34 solo tienen láminas naranjas, que el manual llama ejemplos no concluyentes.
+- **No coinciden con las capturas.** Siete vistas de las cinco zonas capturadas, en las ocho orientaciones posibles. La mejor lámina de la zona explica entre el 42 y el 70 % de los muros. La mejor de otra zona, entre el 50 y el 79 %. La ajena gana en seis vistas y empata en la otra.
+- **Mausoleo.** Sus láminas no son un contorno. Son una cuadrícula que relaciona la sala de entrada con la del jefe. La regla se cumple en la única partida capturada.
+
+**Límite encontrado.** El manual dice que los mapas pueden salir girados. [tab-sheet.js](../src/tab-sheet.js) solo prueba espejos, y un giro de 90° en el juego no es un espejo en pantalla. Una lámina buena pero girada no se reconocería. No se ha ampliado porque aún no hay láminas demostradas.
+
+**Efecto en la medida.** `tools/measure.mjs` simula los cruces sobre estas mismas láminas. El tipo de mapa es el del juego, pero el terreno es anterior a la 0.5. El porcentaje sirve para comparar versiones del motor. El de la partida solo lo dará la partida.
 
 **Validación de campo pendiente.** En un cruce natural, observar la zona, el objetivo, si el primer giro tiene paso y si el siguiente lleva hacia la rama esperada. Separar pared, retroceso, giro anunciado demasiado tarde y falta de señal. El recuento de flechas mide disponibilidad. Solo el recorrido real contrasta su utilidad.

@@ -322,3 +322,10 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Contraste.** Frases ES/EN de PoE2DB. 1.340 estados pasados por las reglas, sin marcas adelantadas.
 - **Evidencia.** 92 de 92 frases en 16 capturas con la lista a la vista. Cero marcas falsas en 23. 63 de 74 tareas dibujadas sobre escenarios reales. **INCONCLUSO en partida**, ninguna de las 37 tareas se ha visto aún.
 - **LISTO_PARA_REVISION local.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · SHA-256 `007C00FA6767EEE57D247CB692D15F8C531D059EB1153DB8012DA7AF14D610F8`. 213 pruebas del proyecto, 20 de Rust con F9, once recorridos de interfaz y cinco en WebView2 aislado. Siguiente paso, [la próxima partida](docs/prueba-windows.md#próxima-partida--alpha5).
+
+## 24-12-2026 · Precisión de las láminas de Exile-UI
+
+- **Decisión del jugador.** Publicarlas «solo si son precisos». [No se ha podido demostrar](docs/motor-v64.md#precisión-de-las-láminas) y no entran en Git. El motor no las usa para elegir la flecha en un cruce. La medida sí las usa como terreno de prueba, así que ese terreno es anterior a la 0.5.
+- **Evidencia.** Última edición del autor, 9-5-2026. La 0.5.0, del 29-5-2026, acortó áreas sin nombrarlas. En siete vistas de las cinco zonas capturadas, las láminas de otras zonas encajan igual o mejor que las propias.
+- **Corrección.** Las 22 zonas que se daban por fijas tienen en realidad pistas para elegir entre variantes. Las láminas del Mausoleo son un esquema y no se pueden comparar con los muros.
+- **Siguiente paso.** Si F9 reconoce una lámina en partida, esa sí se puede proponer.
