@@ -14,7 +14,7 @@ flowchart LR
 | Carpeta | Tecnología | Se prueba con |
 |---|---|---|
 | `guias/` | HTML generado con Node.js, sin dependencias | `node --test "guias/herramientas/*.test.mjs"` y abrir `guias/index.html` |
-| `filtros/` | Texto con las reglas de filtro del juego | `node filtros/1.0.1a/bruja/pruebas.cjs` |
+| `filtros/` | Texto con las reglas de filtro del juego | `node filtros/1.0.3/bruja/pruebas.cjs` y `herramientas/genera-filtros.test.mjs` |
 | `portal/` | HTML, CSS y JavaScript sin dependencias | Abrir `portal/index.html` |
 | `pathfinder/` | JavaScript y Tauri 2 (Rust) | `pathfinder/tests/README.md` |
 | `herramientas/` | Node.js sin dependencias | `node --test "herramientas/*.test.mjs"` |

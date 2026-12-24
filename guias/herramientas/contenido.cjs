@@ -43,6 +43,8 @@ const campana = (extra = '') => [
 
 module.exports = {
   fecha: '24-12-2026', parche: '1.0.1', poblacion: 124054,
+  // Carpeta de filtros/ y archivo que recomienda cada tipo de build. Los genera herramientas/genera-filtros.mjs, en la raíz
+  filtros: { version: '1.0.3', muertos: 'Invocador - No muertos', genios: 'Invocador - No muertos', barrera: 'Invocador - No muertos', companeros: 'Invocador - Bestias', escudero: 'Invocador - Escudero y arma viviente', arma: 'Invocador - Escudero y arma viviente' },
   tipos: {
     muertos: { n: 'Ejército de no muertos', d: 'Esqueletos, espectros, espíritus y constructos de hueso. Muchos cuerpos y mucho Espíritu.' },
     companeros: { n: 'Compañeros y bestias', d: 'Lobos, osos y jefes domados. Pocos cuerpos, muy duros, alimentados por tu arma.' },

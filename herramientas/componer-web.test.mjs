@@ -24,6 +24,9 @@ function proyecto(t, cambios = {}) {
     'guias/LEEME.md': 'interno',
     'guias/PoE 2 - Duelista de sangrado - Mapa de pasivas.html': 'fuera de la web',
     'guias/herramientas/arbol.cjs': 'interno',
+    'filtros/1.0.3/invocador/Invocador - Bestias.filter': 'Show',
+    'filtros/1.0.3/originales/NeverSink.filter': 'interno',
+    'filtros/1.0.3/LEEME.md': 'interno',
     'pathfinder/tools/prepare.mjs': "import {mkdirSync,writeFileSync} from 'node:fs';process.chdir(new URL('../',import.meta.url).pathname.replace(/^\\/(?=[A-Z]:)/,''));mkdirSync('site/assets',{recursive:true});writeFileSync('site/index.html','demo');writeFileSync('site/assets/atlas.jpg','x');",
     ...cambios,
   };
@@ -38,6 +41,12 @@ test('con el portal, la raíz es su portada y cada pieza tiene su carpeta', t =>
   for (const ruta of ['index.html', 'PoE 2 - Legión.html', 'clases/bruja.html', 'builds/liche.build']) assert.ok(existsSync(join(web, 'guias', ruta)), ruta);
   assert.ok(existsSync(join(web, 'img/losa.webp')));
   assert.ok(existsSync(join(web, '.nojekyll')));
+});
+
+test('de los filtros publica solo los de invocadores', t => {
+  const web = componer(proyecto(t), {conPortal: false});
+  assert.ok(existsSync(join(web, 'filtros/1.0.3/invocador/Invocador - Bestias.filter')));
+  for (const ruta of ['filtros/1.0.3/originales', 'filtros/1.0.3/LEEME.md']) assert.equal(existsSync(join(web, ruta)), false, ruta);
 });
 
 test('no publica documentos ni herramientas internas', t => {
