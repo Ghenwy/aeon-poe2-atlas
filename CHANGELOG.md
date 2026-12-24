@@ -21,6 +21,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Ocho comparten árbol y ascendencia, así que cambias de tropa cambiando gemas. Otra tabla dice cuánto ganas o pierdes con cada ascendencia.
 - **Los que no mueren**: zombis que no gastan Espíritu, no caducan y no mueren, con dos únicos baratos. En campaña es el que más mata andando. Falta probarlo en partida.
 - Corregidos tres fallos de las guías publicadas. La Guardia vaal cuesta 32 de Espíritu, no 50. El Enjambre voraz no admite Frenesí voraz. El Timbre de trinchera pide nivel 16, no 10.
+- **Vuelve a bajar tu archivo para el juego.** A los de Bruja les faltaba la gema del espectro y al de la Cazadora, Domar bestia. Ya las llevan, con sus asistencias.
 - **Cazadora.** Faltaba el daño que da Domar bestia. Con él, Chober Chaber rinde lo mismo que El martillo de la fe y cuesta cien veces menos.
 - La ficha de espectros cuenta las bestias y los costes de la 1.0.
 - Salen de la web Monje, Druida, Titán, Mercenario, Hechicera y Exploradora hasta que las estudiemos por su propio camino. La Sombra no lleva ejército y no vuelve.

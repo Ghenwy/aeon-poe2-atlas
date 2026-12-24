@@ -480,6 +480,17 @@
  ],
  "skills": [
   {
+   "id": "Metadata/Items/Gem/SkillGemTameBeast",
+   "additional_text": "Compañero: Zekoa, el Aplastacráneos. La bestia con más daño base de las que se pueden domar. Empata con Puñoplateado poderoso, que es el mismo gorila.\nCompañeros: Saqueador del clan del sol y Jabalí colmillo siniestro. Con Efigie de Sylvan no hay límite de compañeros si son de tipos distintos. Reservan un porcentaje de tu Espíritu, así que para llevar más bestias hace falta eficiencia de reserva, no más Espíritu. El Saqueador va primero; el Jabalí, cuando quepa.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gems/SupportGemRageThree",
+    "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+    "Metadata/Items/Gems/SupportGemHeavySwing",
+    "Metadata/Items/Gems/SupportGemMinionMastery"
+   ]
+  },
+  {
    "id": "Metadata/Items/Gems/SkillGemWolfPack",
    "additional_text": "De 6 a 7 lobos. Con el daño añadido de tu maza son la mejor inversión de la build.",
    "support_skills": [

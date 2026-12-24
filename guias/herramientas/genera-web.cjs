@@ -1,7 +1,7 @@
 // Genera la web de guías: índice, una página por clase, objetos, espectros, método, datos del árbol y archivos .build.
 // Uso: node genera-web.cjs. Necesita datos/ y una ruta resuelta por build: ver guias/LEEME.md
 const fs = require('fs'), path = require('path');
-const C = require('./contenido.cjs'), { evalua, ascendencias } = require('./evalua.cjs'), { TROPAS } = require('./tropas.cjs'), { builds: plan } = require('./plan-calculo.cjs'), { DATOS, carga, grafo, limpia } = require('./arbol.cjs'), asc = require('./ascendencia.cjs'), nom = require('./nombres.cjs'), gema = require('./fuente-gemas.cjs'), P = require('./paginas.cjs');
+const C = require('./contenido.cjs'), { PROPIAS } = require('./textos/comun.cjs'), { evalua, ascendencias } = require('./evalua.cjs'), { TROPAS } = require('./tropas.cjs'), { builds: plan } = require('./plan-calculo.cjs'), { DATOS, carga, grafo, limpia } = require('./arbol.cjs'), asc = require('./ascendencia.cjs'), nom = require('./nombres.cjs'), gema = require('./fuente-gemas.cjs'), P = require('./paginas.cjs');
 const RAIZ = path.join(__dirname, '..'), ES = require('./datos/es/arbol_sp.json');
 const escribe = (f, t) => { const r = path.join(RAIZ, f); fs.mkdirSync(path.dirname(r), { recursive: true }); fs.writeFileSync(r, t); return t.length; };
 const ATRIBUTO = { 'cazadora-zoo': 'Destreza', 'guerrero-herrero': 'Fuerza', 'duelista-escudero': 'Fuerza' };
@@ -63,10 +63,12 @@ function monta(id) {
 function archivoBuild(b, claseES) {
   const tr = i => b.tramos.find(x => i >= x.de && i <= x.a), total = b.ruta.length;
   const pas = b.ruta.map((p, i) => ({ id: p.clave, additional_text: `<gold>{Punto ${i + 1} de ${total}}\nTramo: ${tr(i + 1).n}` + (p.tipo === 4 ? `\nElige ${b.atributo}` : '') })).concat(b.cam.map((x, i) => ({ id: DATOS.nodes[x.id].id, additional_text: `<gold>{Ascendencia, paso ${i + 1}}` })));
-  const gid = n => { const g = gema(n); return g && g.gameId ? g.gameId : null; };
-  // Lo que da un objeto o la ascendencia no se corta de una gema, así que el planificador no lo conoce
-  const propias = new Set(['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield']);
-  const espectro = g => /^Spectre: /.test(g.en), idDe = g => gid(espectro(g) ? 'Spectre: {0} ' : g.en), skills = b.gemas.filter(g => !propias.has(g.en) && idDe(g)).map(g => ({ id: idDe(g), additional_text: limpiaJuego((espectro(g) ? g.es + '. ' : '') + g.nota), support_skills: (g.sueltos ? [] : g.aux).map(a => gid(a.en)).filter(Boolean) }));
+  const gid = n => { const g = gema(n); if (!g || !g.gameId) throw Error(`${b.id}: ${n} no tiene identificador en el juego`); return g.gameId; };
+  // La ficha nombra a la criatura y el juego, a la gema que se talla. Un espectro sale de la suya y una bestia, de Domar bestia: una sola entrada para todas
+  const seTalla = g => /^Spectre: /.test(g.en) ? 'Spectre: {0}' : /^Companions?: /.test(g.en) ? 'Tame Beast' : g.en, skills = [];
+  for (const g of b.gemas) { if (PROPIAS.includes(g.en)) continue;
+    const n = seTalla(g), id = gid(n), additional_text = limpiaJuego((n === g.en ? '' : g.es + '. ') + g.nota), support_skills = (g.sueltos ? [] : g.aux).map(a => gid(a.en)), ya = skills.find(s => s.id === id);
+    if (!ya) skills.push({ id, additional_text, support_skills }); else if (String(ya.support_skills) === String(support_skills)) ya.additional_text += '\n' + additional_text; else throw Error(`${b.id}: ${g.en} comparte gema con otra y no lleva las mismas asistencias`); }
   const inventory_slots = b.t.equipo.filter(o => o.inv).flatMap(o => o.antes ? [{ ...o.antes, inv: o.inv, hasta: o.desde - 1 }, o] : [o]).map(o => ({ inventory_id: o.inv, ...(o.desde ? { level_interval: [o.desde, 100] } : o.hasta ? { level_interval: [0, o.hasta] } : {}), ...(o.u ? { unique_name: o.u } : {}), additional_text: `<gold>{${o.es}}\n${limpiaJuego(o.t)}` + (o.inv === 'Amulet1' ? `\nUnción: ${b.uncion.es} (${b.uncion.receta})` : '') }));
   return JSON.stringify({ name: `${b.t.nombre} (${claseES}, ${b.asc})`, author: 'AEON Guías', link: `https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/${b.cl}.html#${b.id}`, description: `${b.t.resumen} Parche ${C.parche}, revisada el ${C.fecha}. ${b.t.prueba === 'propia' ? 'Build propia, sin probar en partida.' : 'Build que ya juega gente; ruta de pasivas calculada por nosotros.'}`, ascendancy: b.t.asc, passives: pas, skills, inventory_slots }, null, 1);
 }

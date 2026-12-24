@@ -513,6 +513,17 @@
    ]
   },
   {
+   "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+   "additional_text": "Espectro: Guardia vaal. Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Cuesta 32 de Espíritu de base. Se llevan el Espíritu que los zombis no gastan.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemScattershotTwo",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gem/SupportGemImpale",
+    "Metadata/Items/Gem/SupportGemDeliberation"
+   ]
+  },
+  {
    "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
    "additional_text": "Calaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
    "support_skills": [

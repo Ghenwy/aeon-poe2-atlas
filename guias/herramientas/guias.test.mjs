@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import comun from './textos/comun.cjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..'), lee = f => readFileSync(join(RAIZ, f), 'utf8');
 const ventana = {}; for (const f of readdirSync(join(RAIZ, 'datos'))) new Function('window', lee('datos/' + f))(ventana);
@@ -29,6 +30,18 @@ for (const [id, b] of Object.entries(B)) {
     assert.equal(new Set(f.passives.map(p => p.id)).size, f.passives.length); assert.ok(f.passives.every(p => p.id && p.additional_text)); assert.ok(f.ascendancy && f.name && f.skills.length);
   });
 }
+
+// Ocho de los nueve archivos de Bruja se publicaron sin la gema del espectro, que en dos es la tropa principal
+test('cada gema de la ficha que se talla está en el archivo del juego, y ninguna más', () => {
+  const llana = s => s.toLowerCase().replace(/[^a-z]/g, ''), seTalla = en => /^Spectre: /.test(en) ? 'SummonSpectre' : /^Companions?: /.test(en) ? 'TameBeast' : en;
+  let vistas = 0;
+  for (const p of paginas) for (const [, id, ficha] of lee(p).matchAll(/<article class="build" id="([^"]+)"([\s\S]*?)<\/article>/g)) {
+    const gemas = [...ficha.matchAll(/<div class="gema">[\s\S]*?class="en">([^<]*)/g)].map(x => x[1].replace(/&#39;/g, "'")).filter(en => !comun.PROPIAS.includes(en)); vistas += gemas.length;
+    const juego = JSON.parse(lee(`builds/${id}.build`)).skills.map(s => llana(s.id.split('SkillGem')[1]));
+    assert.deepEqual(juego.sort(), [...new Set(gemas.map(en => llana(seTalla(en))))].sort(), id);
+  }
+  assert.ok(vistas >= 80, `solo ${vistas} gemas`);
+});
 
 test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
   const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas)|undefined|NaN/);

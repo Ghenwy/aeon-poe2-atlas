@@ -491,6 +491,17 @@
    ]
   },
   {
+   "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+   "additional_text": "Espectro: Guardia vaal. Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemScattershotTwo",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gem/SupportGemImpale",
+    "Metadata/Items/Gem/SupportGemDeliberation"
+   ]
+  },
+  {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
    "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño. Mientras no compres Fundición de Uruk, usa Ataques rápidos II.",
    "support_skills": [

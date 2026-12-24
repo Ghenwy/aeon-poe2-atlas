@@ -63,4 +63,4 @@ Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que
 
 ## Límites
 
-Los números son cálculos. Ninguna ruta se ha jugado entera y los archivos `.build` no se han probado dentro del juego. Lo que damos por hecho está en [Método](metodo.html#medidas). Cada ficha dice si la build ya la juega gente o es propia.
+Los números son cálculos. Ninguna ruta se ha jugado entera. El juego ha cargado uno de los archivos `.build` sin dar error, pero falta ver cómo queda en pantalla. Lo que damos por hecho está en [Método](metodo.html#medidas). Cada ficha dice si la build ya la juega gente o es propia.

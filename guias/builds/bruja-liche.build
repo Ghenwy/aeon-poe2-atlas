@@ -513,6 +513,17 @@
    ]
   },
   {
+   "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+   "additional_text": "Espectro: Guardia vaal. Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Cuesta 32 de Espíritu de base.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemScattershotTwo",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gem/SupportGemImpale",
+    "Metadata/Items/Gem/SupportGemDeliberation"
+   ]
+  },
+  {
    "id": "Metadata/Items/Gems/SkillGemSkeletalStormMage",
    "additional_text": "Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño. Si un jefe tarda en electrocutarse, cambia Penetración elemental por Electrocución.",
    "support_skills": [
