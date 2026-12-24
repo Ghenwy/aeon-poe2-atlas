@@ -48,6 +48,13 @@ Decisiones y sesiones del proyecto completo, en orden cronológico. Los bloqueos
 - El control aprende a reconocer la cookie de sesión del juego.
 - 195 pruebas de Node, 827 casos del filtro, seis recorridos de navegador de PathFinder, 426 enlaces de la documentación y todas las páginas de la web.
 
+**Comprobado después de subir.**
+
+- Los 79 archivos de la web publicada son idénticos a los preparados.
+- `main` rechaza una subida directa. Exige propuesta de cambios y el control de privacidad en verde.
+- Se borran las cinco ramas ya unidas. `gh-pages` se conserva, aunque la web ya no sale de ella.
+- PathFinder estrena etiquetas: `pathfinder-v0.1.0-alpha.3` y `pathfinder-v0.1.0-alpha.4`.
+
 **Se queda fuera.** Las láminas de Exile-UI, las capturas, los ejecutables y los datos descargados. La guía del Duelista de sangrado está en el repositorio, pero no en la web.
 
 **Lo que ya era público.** Dos documentos citaban el modelo del equipo de pruebas. Se han corregido, aunque siguen en el historial desde el 16-12-2026. No permite identificar a nadie y no compensa rehacer el historial.
