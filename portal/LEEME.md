@@ -14,10 +14,12 @@ HTML, CSS y JavaScript sin dependencias ni compilación. Sirve tal cual en GitHu
 ## Archivos
 
 - `css/portal.css`: colores, tipografía y componentes.
-- `js/figuras.js`: dibujo de esqueletos, constructos, sabuesos e invocadora.
+- `img/legion/`: renders de la nave, la tropa, la invocadora y el fuego. `img/ui/`: marcos, orbe, engastes y texturas.
+- `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
+- `herramientas/3d/`: scripts de Blender que generan todo el arte.
 - `js/legion.js`: la escena. `Legion.montar(caja, opciones)` y `escena.poner({ piromanos, espiritus, constructos, sabuesos })`.
-- `js/arbol.js`: `Arbol.mapa` (interactivo), `Arbol.sello` (SVG de una ruta o ascendencia) y `Arbol.rosa` (fondo).
-- `js/mando.js`: reparto de Espíritu.
+- `js/arbol.js`: `Arbol.mapa` (interactivo), `Arbol.sello` (SVG de una ruta o ascendencia).
+- `js/mando.js`: reparto de Espíritu y orbe.
 - `js/datos-arbol.js`: generado con `python herramientas/generar-arbol.py data.json js/datos-arbol.js` a partir del `data.json` de [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export). El script descarta las pasivas que exigen otra ascendencia (`unlockConstraint`).
 - `js/datos-legion.js`: datos de ejemplo de la build.
 
@@ -34,3 +36,4 @@ HTML, CSS y JavaScript sin dependencias ni compilación. Sirve tal cual en GitHu
 2. Regenerar el árbol con la versión del parche vigente y volver a contar.
 3. Mover la demo de PathFinder, que hoy ocupa la raíz de la web, y actualizar los enlaces.
 4. Mantener el aviso de no afiliación en todas las páginas. Sin arte de GGG, anuncios ni zonas de pago.
+5. Mantener el crédito de BodyParts3D en el pie: los huesos de los renders salen de ahí y su licencia lo exige.

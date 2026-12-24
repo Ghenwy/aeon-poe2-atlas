@@ -1,50 +1,47 @@
-/* La escena de la legión. Las luces las ponen los esbirros: sin ejército, no hay luz.
+/* La escena de la legión: una nave en ruinas y un ejército que se levanta según lo que pagues.
+   Todo son renders propios en dos tomas: luz fría (_f) y luz de fuego (_h). Aquí se suman,
+   y por eso el fuego puede parpadear y la nave se enciende con cada esbirro.
 
-   const escena = Legion.montar(contenedor, { foco: 0.64 });
+   const escena = Legion.montar(contenedor, { foco: 0.64, mando: elemento });
    escena.poner({ piromanos: 5, espiritus: 10, constructos: 14, sabuesos: 3 });
    Con { retrato: true } sale solo la invocadora, en grande. */
 (() => {
-  const { esqueleto, constructo, sabueso, invocadora, craneo, azar } = window.Figuras;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  const RUTA = "img/legion/";
+  const D = window.LEGION; // medidas de cada render: js/datos-renders.js
 
+  /* ---------- Imágenes ---------- */
+  const cache = new Map();
+  function imagen(n) {
+    if (!cache.has(n)) cache.set(n, new Promise((bien, mal) => {
+      const i = new Image();
+      i.onload = () => bien(i);
+      i.onerror = () => mal(new Error("No se pudo cargar " + n));
+      i.src = RUTA + n + ".webp";
+    }));
+    return cache.get(n);
+  }
+
+  /* ---------- Bruma delante de la tropa ---------- */
   const NIEBLA = `
 precision mediump float;
-uniform vec2 uR; uniform float uT, uV, uF; uniform vec2 uC; uniform vec3 uL;
+uniform vec2 uR; uniform float uT, uV; uniform vec2 uC; uniform vec3 uL;
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+vec2(17.,9.2);a*=.5;}return s;}
 void main(){
- vec2 u=gl_FragCoord.xy/uR; float as=uR.x/uR.y; vec2 p=vec2(u.x*as,u.y);
- vec2 c=vec2(uC.x*as,uC.y);
- vec2 q=vec2(fbm(p*1.6+vec2(uT*.018,0.)),fbm(p*1.7-vec2(uT*.013,3.)));
- float f=fbm(p*2.1+q*1.5+vec2(-uT*.022,uT*.006));
- if(uF>.5){
-  // Niebla baja, delante de las figuras
-  float b=smoothstep(.36,.0,u.y)*smoothstep(.25,.85,f+.22);
-  vec3 k=mix(vec3(.10,.17,.18),vec3(.26,.18,.13),uV*.5*smoothstep(1.1,.0,abs(p.x-c.x)));
-  gl_FragColor=vec4(k*b,b*.8);return;
- }
- float d=distance(p,c)*(as<1.?1.7:1.);
- vec3 col=mix(vec3(.020,.032,.036),vec3(.050,.088,.094),smoothstep(1.05,.2,u.y));
- col+=vec3(.16,.27,.27)*exp(-d*d*4.2)*(.5+.75*f)*(.6+.4*uV);
- col+=vec3(.40,.44,.35)*exp(-d*d*20.)*(.32+.5*f)*(.55+.45*uV);
- // Horizonte: el fuego del ejército enciende la niebla
- float hz=exp(-pow((u.y-.30)*4.6,2.));
- col+=vec3(.62,.24,.07)*hz*uV*(.3+1.25*f*f)*smoothstep(1.35,.1,abs(p.x-c.x));
- col+=vec3(.09,.14,.14)*hz*(.35+f);
- col+=uL*exp(-d*d*5.)*(.25+.8*f);
- // Haces desde el centro
- vec2 e=(p-c)/max(d,.001);
- float ray=pow(n(e*3.4+vec2(uT*.03,7.)),3.)*1.25*exp(-d*1.9);
- col+=(vec3(.16,.24,.22)+uL*.6)*ray*(.35+.65*uV);
- col*=.62+.72*f;
- col*=1.-.55*pow(abs(u.x-.5)*1.5,3.);
- col+=(h(gl_FragCoord.xy+uT)-.5)*.018;
- gl_FragColor=vec4(col,1.);
+ vec2 u=gl_FragCoord.xy/uR; float as=uR.x/uR.y; vec2 p=vec2(u.x*as,u.y), c=vec2(uC.x*as,uC.y);
+ float q=fbm(p*1.7+vec2(uT*.02,-uT*.006));
+ float f=fbm(vec2(p.x*1.7,p.y*4.2)+q*1.3+vec2(-uT*.035,uT*.008));
+ float suelo=smoothstep(.30,.0,abs(u.y-uC.y+.12))*smoothstep(.36,.86,f+.16);
+ float alto=.16*smoothstep(.5,.95,f)*smoothstep(1.,.45,u.y);
+ float cerca=smoothstep(1.0,.0,abs(p.x-c.x));
+ vec3 k=mix(vec3(.17,.29,.30),vec3(.50,.27,.13),uV*.75*cerca)+uL*.6;
+ float a=suelo*.42+alto;
+ gl_FragColor=vec4(k*a,a*.62);
 }`;
-
-  function pantallaNiebla(lienzo, frente) {
+  function bruma(lienzo) {
     const gl = lienzo.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
     if (!gl) return null;
     const compilar = (tipo, texto) => {
@@ -53,8 +50,7 @@ void main(){
       gl.compileShader(s);
       return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
     };
-    const vs = compilar(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}");
-    const fs = compilar(gl.FRAGMENT_SHADER, NIEBLA);
+    const vs = compilar(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"), fs = compilar(gl.FRAGMENT_SHADER, NIEBLA);
     if (!vs || !fs) return null;
     const pr = gl.createProgram();
     gl.attachShader(pr, vs);
@@ -64,83 +60,22 @@ void main(){
     gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.bindAttribLocation(pr, 0, "a");
-    gl.vertexAttribPointer(gl.getAttribLocation(pr, "a"), 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(["uR", "uT", "uV", "uF", "uC", "uL"].map((k) => [k, gl.getUniformLocation(pr, k)]));
+    const a = gl.getAttribLocation(pr, "a");
+    gl.enableVertexAttribArray(a);
+    gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const u = Object.fromEntries(["uR", "uT", "uV", "uC", "uL"].map((k) => [k, gl.getUniformLocation(pr, k)]));
     return (t, vida, cx, cy, luz) => {
-      gl.uniform3f(u.uL, ...luz);
       gl.viewport(0, 0, lienzo.width, lienzo.height);
+      gl.uniform3f(u.uL, ...luz);
       gl.uniform2f(u.uR, lienzo.width, lienzo.height);
       gl.uniform1f(u.uT, t);
       gl.uniform1f(u.uV, vida);
-      gl.uniform1f(u.uF, frente ? 1 : 0);
       gl.uniform2f(u.uC, cx, cy);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
   }
 
-  /* Pinta una figura una sola vez y la ilumina: contraluz frío arriba, fuego propio y sombra abajo. */
-  function sprite(pintar, alto, { ancho = 1.3, arriba = 1.45, sombra = 0.8, luz = "140,190,180", calor = 0, tinte = 0, origen = null }) {
-    const m = 6, w = Math.ceil(alto * ancho * 2 + m * 2), h = Math.ceil(alto * arriba + m * 2);
-    const nuevo = () => Object.assign(document.createElement("canvas"), { width: w, height: h });
-    const lienzo = nuevo(), c = lienzo.getContext("2d");
-    c.translate(w / 2, h - m);
-    c.scale(alto, alto);
-    const datos = pintar(c);
-    c.setTransform(1, 0, 0, 1, 0, 0);
-
-    const forma = nuevo(), f = forma.getContext("2d");
-    f.drawImage(lienzo, 0, 0);
-
-    const px = ([x, y]) => [w / 2 + x * alto, h - m + y * alto];
-    c.globalCompositeOperation = "source-atop";
-    // 1. Casi todo es sombra
-    c.fillStyle = `rgba(7,11,12,${sombra})`;
-    c.fillRect(0, 0, w, h);
-    // 2. Fuego en la mano o en las fauces
-    const foco = origen || datos.fuego;
-    if (foco && calor) {
-      const [x, y] = px(foco), g = c.createRadialGradient(x, y, 0, x, y, alto * 0.75);
-      g.addColorStop(0, `rgba(255,176,92,${0.85 * calor})`);
-      g.addColorStop(0.3, `rgba(226,104,36,${0.5 * calor})`);
-      g.addColorStop(1, "rgba(120,40,12,0)");
-      c.globalCompositeOperation = "source-atop";
-      const relieve = nuevo(), r = relieve.getContext("2d");
-      r.drawImage(forma, 0, 0);
-      r.globalCompositeOperation = "multiply";
-      r.fillStyle = g;
-      r.fillRect(0, 0, w, h);
-      r.globalCompositeOperation = "destination-in";
-      r.fillStyle = g;
-      r.fillRect(0, 0, w, h);
-      c.globalCompositeOperation = "lighter";
-      c.drawImage(relieve, 0, 0);
-    }
-    // 3. Filo de contraluz: la forma menos ella misma desplazada
-    const filo = nuevo(), e = filo.getContext("2d"), d = Math.max(1, alto * 0.006);
-    e.drawImage(forma, 0, 0);
-    e.globalCompositeOperation = "destination-out";
-    e.drawImage(forma, 0, d * 1.6);
-    e.globalCompositeOperation = "source-in";
-    const g = e.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, `rgba(${luz},.95)`);
-    g.addColorStop(0.55, `rgba(${luz},.4)`);
-    g.addColorStop(1, `rgba(${luz},0)`);
-    e.fillStyle = g;
-    e.fillRect(0, 0, w, h);
-    c.globalCompositeOperation = "lighter";
-    c.drawImage(filo, 0, 0);
-    // 4. Bruma según la distancia
-    c.globalCompositeOperation = "source-atop";
-    const bruma = c.createLinearGradient(0, 0, 0, h);
-    bruma.addColorStop(0, `rgba(58,86,86,${tinte})`);
-    bruma.addColorStop(1, `rgba(74,66,54,${Math.min(0.9, tinte * 1.5)})`);
-    c.fillStyle = bruma;
-    c.fillRect(0, 0, w, h);
-    return { lienzo, w, h, m, ojos: datos.ojos, fuego: datos.fuego, alto };
-  }
-
+  /* ---------- Brillos sueltos: ojos, halos y pavesas ---------- */
   function brillo(tam, paradas) {
     const l = Object.assign(document.createElement("canvas"), { width: tam, height: tam }), c = l.getContext("2d");
     const g = c.createRadialGradient(tam / 2, tam / 2, 0, tam / 2, tam / 2, tam / 2);
@@ -150,150 +85,229 @@ void main(){
     return l;
   }
   const LUZ = {
-    brasa: brillo(64, [[0, "rgba(255,214,140,.95)"], [0.25, "rgba(255,132,46,.6)"], [0.6, "rgba(190,52,14,.18)"], [1, "rgba(120,20,0,0)"]]),
-    halo: brillo(128, [[0, "rgba(255,140,56,.42)"], [0.4, "rgba(220,82,24,.15)"], [1, "rgba(160,40,0,0)"]]),
-    alma: brillo(64, [[0, "rgba(222,255,244,1)"], [0.2, "rgba(120,236,208,.75)"], [0.55, "rgba(52,150,140,.2)"], [1, "rgba(20,90,90,0)"]]),
-    ojo: brillo(32, [[0, "rgba(255,236,190,1)"], [0.3, "rgba(255,150,60,.85)"], [1, "rgba(200,60,10,0)"]]),
+    brasa: brillo(64, [[0, "rgba(255,224,160,1)"], [0.18, "rgba(255,140,50,.7)"], [0.6, "rgba(190,52,14,.12)"], [1, "rgba(120,20,0,0)"]]),
+    halo: brillo(128, [[0, "rgba(255,140,56,.40)"], [0.35, "rgba(220,82,24,.14)"], [1, "rgba(160,40,0,0)"]]),
+    alma: brillo(128, [[0, "rgba(210,255,242,.9)"], [0.12, "rgba(120,236,208,.5)"], [0.45, "rgba(52,150,140,.12)"], [1, "rgba(20,90,90,0)"]]),
+    sombra: brillo(64, [[0, "rgba(1,4,4,.95)"], [0.45, "rgba(1,4,4,.6)"], [1, "rgba(1,4,4,0)"]]),
+    ojo: brillo(48, [[0, "rgba(255,232,180,1)"], [0.22, "rgba(255,140,48,.8)"], [0.55, "rgba(230,70,12,.16)"], [1, "rgba(200,60,10,0)"]]),
   };
+  const azar = (s) => () => ((s = (s * 16807 + 11) % 2147483647) & 0xffffff) / 0x1000000;
 
-  // Filas de fondo a frente: suelo, altura y bruma.
-  const FILAS = [
-    { y: 0.672, h: 0.155, tinte: 0.5 },
-    { y: 0.708, h: 0.21, tinte: 0.3 },
-    { y: 0.755, h: 0.275, tinte: 0.13 },
-    { y: 0.805, h: 0.35, tinte: 0 },
-  ];
-  // [tipo, fila, x respecto al foco en anchos de escena]. El orden es el orden en que se levantan.
+  /* La nave se renderizó con el horizonte al 58,5 % y cada fila está donde le toca por perspectiva. */
+  const HORIZONTE = 0.585, PROPORCION = 2.5;
+  const FILAS = [0.15, 0.205, 0.275, 0.36].map((h, i) => ({ h, y: HORIZONTE + h / 1.75, velo: [0.62, 0.36, 0.14, 0][i] }));
+  // [fila, x respecto al foco]. El orden es el orden en que se levantan.
   const PUESTOS = {
-    piromanos: [[2, -0.135], [2, 0.14], [1, -0.075], [1, 0.082], [2, 0.262], [2, -0.262], [1, -0.195], [1, 0.205], [2, 0.372], [1, 0.31], [2, -0.385], [1, -0.32], [1, -0.43], [2, -0.5]],
-    constructos: [[3, 0.175], [3, -0.2], [2, -0.06], [3, 0.31], [3, -0.32], [2, 0.2], [2, -0.205], [3, -0.44], [2, 0.32], [1, -0.02], [2, -0.33], [1, 0.145], [1, -0.14], [3, -0.56]],
-    sabuesos: [[3, -0.115], [3, 0.098], [2, 0.075]],
-    espiritus: [[2, -0.1], [2, 0.17], [1, -0.02], [1, 0.1], [2, -0.21], [2, 0.27], [1, -0.15], [1, 0.22], [2, 0.03], [2, -0.3]],
+    piromanos: [[2, -0.15], [2, 0.165], [1, -0.075], [1, 0.09], [2, 0.31], [2, -0.3], [1, -0.21], [1, 0.225], [1, 0.36], [1, -0.34], [2, -0.45], [2, 0.44], [1, -0.46], [1, 0.02]],
+    constructos: [[3, 0.255], [3, -0.27], [2, -0.055], [3, 0.44], [3, -0.47], [2, 0.235], [2, -0.225], [2, 0.38], [2, -0.375], [1, -0.02], [1, 0.155], [1, -0.14], [1, 0.29], [1, -0.28]],
+    sabuesos: [[3, -0.135], [3, 0.125], [2, 0.065]],
+    espiritus: [[2, -0.115], [2, 0.2], [1, -0.03], [1, 0.12], [2, -0.215], [2, 0.31], [1, -0.17], [1, 0.26], [2, 0.09], [1, 0.38]],
   };
-  // La tropa del fondo no cuenta como tuya: son siluetas en la niebla.
-  const FONDO = Array.from({ length: 26 }, (_, i) => -0.68 + i * 0.054);
+  const FONDO = Array.from({ length: 17 }, (_, i) => -0.56 + i * 0.07);
+  const MODELOS = {
+    piromanos: ["piro0", "piro1", "piro2", "piro3", "piro4", "piro5"], constructos: ["arana0", "arana1", "arana2"],
+    sabuesos: ["sabueso0", "sabueso1"], espiritus: ["craneo0", "craneo1", "craneo2"],
+  };
+  const TALLA = { piromanos: 1, constructos: 0.86, sabuesos: 0.98, espiritus: 1.75, fondo: 1 };
 
   function montar(caja, opciones = {}) {
     const cfg = { foco: 0.64, focoMovil: 0.5, lider: true, retrato: false, mando: null, ...opciones };
-    const capa = (clase) => {
-      const l = document.createElement("canvas");
+    const capa = (clase, etiqueta = "canvas") => {
+      const l = document.createElement(etiqueta);
       l.className = clase;
       l.setAttribute("aria-hidden", "true");
       caja.append(l);
       return l;
     };
-    const fondoL = capa("niebla-fondo"), cielo = document.createElement("div");
-    cielo.className = "cielo";
-    caja.append(cielo);
-    const tropaL = capa("tropa"), frenteL = capa("niebla-frente");
-    const fondo = pantallaNiebla(fondoL, false), frente = pantallaNiebla(frenteL, true);
-    caja.classList.toggle("sin-webgl", !fondo);
-    const c = tropaL.getContext("2d");
+    const nave = capa("nave", "div"), brasas = capa("nave encendida", "div"), cielo = capa("cielo", "div"), tinte = capa("tinte", "div"), tropaL = capa("tropa"), frenteL = capa("bruma");
+    const frente = bruma(frenteL), c = tropaL.getContext("2d");
 
-    let W = 0, H = 0, nivel = 1, dpr = 1, foco = 0.5, figuras = [], lider = null, t0 = performance.now(), previo = 0;
-    let tope = 1.75, lentos = 0, tono = [0, 0, 0], vida = 0, visible = true, pedido = 0;
-    const cuenta = { piromanos: 0, espiritus: 0, constructos: 0, sabuesos: 0 };
-    const chispas = Array.from({ length: 70 }, (_, i) => ({ s: i * 0.618 % 1, x: (i * 0.37) % 1, v: 0.5 + ((i * 0.77) % 1), a: (i * 0.53) % 1 }));
+    let W = 0, H = 0, U = 0, arriba = 0, dpr = 1, foco = 0.5, figuras = [], lider = null, listo = false;
+    let t0 = performance.now(), previo = 0, tope = 1.75, lentos = 0, tono = [0, 0, 0], vida = 0, visible = true, pedido = 0;
+    const cuenta = { piromanos: 0, espiritus: 0, constructos: 0, sabuesos: 0 }, img = {};
+    const chispas = Array.from({ length: 80 }, (_, i) => ({ s: (i * 0.618) % 1, x: (i * 0.37) % 1, v: 0.5 + ((i * 0.77) % 1), a: (i * 0.53) % 1 }));
 
-    function crear() {
-      const antes = new Map(figuras.map((f) => [f.id, f.t]));
-      const escala = Math.min(H, W * 1.22), ancho = Math.max(W, H * 0.95);
-      figuras = [];
-      const poner = (tipo, i, fila, dx, pintar, op, k = 1) => {
-        const F = FILAS[fila], alto = F.h * escala * k;
-        const id = tipo + i, r = azar(i * 91 + tipo.length * 7);
-        const y = H * nivel * (F.y + (r() - 0.5) * 0.014);
-        figuras.push({ id, tipo, i, fila, x: W * foco + dx * ancho, y, alto, s: sprite(pintar, alto, { tinte: F.tinte, ...op }), voltea: op.voltea || false, fase: r() * 9, t: antes.get(id) ?? 0, espera: 0 });
+    /* Una figura a su tamaño final, con el velo de la distancia ya puesto. Se guarda por modelo y fila. */
+    let hechas = new Map();
+    function lamina(modelo, talla, velo) {
+      const clave = modelo + "|" + Math.round(talla) + "|" + velo;
+      if (hechas.has(clave)) return hechas.get(clave);
+      const m = D[modelo], h = Math.ceil(talla * m.alto), w = Math.ceil((h * m.w) / m.h);
+      const pasar = (toma, fuerza) => {
+        const l = Object.assign(document.createElement("canvas"), { width: w, height: h }), g = l.getContext("2d");
+        g.imageSmoothingQuality = "high";
+        g.drawImage(img[modelo + "_" + toma], 0, 0, w, h);
+        if (velo) {
+          g.globalCompositeOperation = "source-atop";
+          g.fillStyle = toma === "f" ? `rgba(30,50,53,${velo})` : `rgba(0,0,0,${velo * fuerza})`;
+          g.fillRect(0, 0, w, h);
+        }
+        return l;
       };
-      if (!cfg.retrato) FONDO.forEach((dx, i) => {
-        const r = azar(i + 400);
-        poner("fondo", i, 0, dx + (r() - 0.5) * 0.02, (g) => esqueleto(g, ["guerrero", "tirador", "guerrero"][i % 3], i + 60), { sombra: 0.9, luz: "110,150,145" }, 0.82 + r() * 0.3);
-      });
-      PUESTOS.piromanos.forEach(([f, dx], i) => poner("piromanos", i, f, dx, (g) => esqueleto(g, "piromano", i * 13 + 5), { sombra: 0.78, calor: 1 }));
-      PUESTOS.constructos.forEach(([f, dx], i) => poner("constructos", i, f, dx, (g) => constructo(g, i * 5 + 2), { sombra: 0.76, arriba: 1.15 }, 0.36));
-      PUESTOS.sabuesos.forEach(([f, dx], i) => poner("sabuesos", i, f, dx, (g) => sabueso(g, i + 2), { sombra: 0.12, calor: 0.8, luz: "255,176,120", arriba: 1.4, voltea: dx < 0 }, 0.47));
-      PUESTOS.espiritus.forEach(([f, dx], i) => {
-        const r = azar(i * 31 + 9);
-        poner("espiritus", i, f, dx, (g) => {
-          g.fillStyle = "#c98f55"; g.strokeStyle = "#2a1006"; g.lineWidth = 0.035;
-          craneo(g, 0, -0.5, 0.33, (r() - 0.5) * 0.7, 0.5);
-          return { ojos: [[-0.13, -0.49], [0.13, -0.49]], fuego: [0, -0.4] };
-        }, { sombra: 0.62, calor: 1, luz: "255,176,92", arriba: 1.2 }, 0.17 + r() * 0.05);
-        const f0 = figuras[figuras.length - 1];
-        f0.vuelo = escala * (0.12 + r() * 0.2) * (f === 2 ? 1.15 : 1);
-      });
+      const r = { frio: pasar("f", 1), fuego: pasar("h", 0.55), w, h, m };
+      hechas.set(clave, r);
+      return r;
+    }
+
+    const hay = (n) => D[n] && img[n + "_f"] && img[n + "_h"];
+    function crear() {
+      const antes = new Map(figuras.map((f) => [f.id, f.t])), ancho = Math.max(W, U * 0.95);
+      const modelos = Object.fromEntries(Object.entries(MODELOS).map(([k, v]) => [k, v.filter(hay)]));
+      hechas = new Map();
+      figuras = [];
+      const poner = (tipo, i, fila, dx, modelo, k = 1) => {
+        const F = FILAS[fila], r = azar(i * 91 + tipo.length * 977 + 5), talla = ((F.h * U) / 1.72) * TALLA[tipo] * k, id = tipo + i;
+        r();
+        figuras.push({ id, tipo, i, fila, x: W * foco + dx * ancho, y: arriba + U * (F.y + (r() - 0.5) * 0.012), talla, s: lamina(modelo, Math.round(talla), F.velo), voltea: false, fase: r() * 9, t: antes.get(id) ?? 0, espera: 0, azar: r });
+        return figuras[figuras.length - 1];
+      };
+      if (!cfg.retrato) {
+        if (modelos.piromanos.length) FONDO.forEach((dx, i) => { const f = poner("fondo", i, 0, dx + ((i * 0.37) % 1) * 0.03, modelos.piromanos[(i * 5) % modelos.piromanos.length]); f.voltea = i % 2 === 1; });
+        for (const tipo in PUESTOS) if (modelos[tipo].length) PUESTOS[tipo].forEach(([fila, dx], i) => {
+          const f = poner(tipo, i, fila, dx, modelos[tipo][i % modelos[tipo].length], tipo === "espiritus" ? 0.72 + ((i * 0.37) % 0.42) : 1);
+          f.voltea = tipo === "sabuesos" ? dx > 0 : dx > 0 === (i % 3 !== 0);
+          if (tipo === "espiritus") f.vuelo = U * (0.15 + ((i * 0.618) % 1) * (W < 760 * dpr ? 0.16 : 0.24));
+        });
+      }
       figuras.sort((a, b) => a.fila - b.fila || (a.tipo === "espiritus") - (b.tipo === "espiritus") || a.y - b.y);
-      if (cfg.lider) {
-        const alto = cfg.retrato ? Math.min(H * 0.57, W * 0.8) : 0.37 * escala;
-        lider = { x: W * foco, y: cfg.retrato ? H * (W < 760 * dpr ? 0.62 : 0.93) : H * nivel * 0.775, alto, s: sprite(invocadora, alto, { sombra: cfg.retrato ? 0.3 : 0.42, luz: cfg.retrato ? "255,196,170" : "168,214,200", calor: 0 }) };
+      if (cfg.lider && hay("bruja")) {
+        const talla = cfg.retrato ? Math.min(H * (W < 760 * dpr ? 0.5 : 0.84), W * 1.1) / 2.5 : (U * 0.375) / 1.72;
+        lider = { x: W * foco, y: cfg.retrato ? (W < 760 * dpr ? H * 0.6 : H * 0.95) : arriba + U * (FILAS[2].y + 0.022), s: lamina("bruja", Math.round(talla), 0), talla };
       }
     }
 
     function medir() {
       const r = caja.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, tope);
-      // El suelo se apoya en el borde superior del panel de mando, sea cual sea la pantalla.
-      if (cfg.mando) nivel = Math.min(1.08, Math.max(0.5, (cfg.mando.getBoundingClientRect().top - r.top + 8) / r.height / FILAS[3].y));
-      foco = W < 760 ? cfg.focoMovil : cfg.foco;
+      if (!r.width || !r.height || !listo) return;
+      dpr = Math.min(devicePixelRatio || 1, tope);
+      foco = r.width < 760 ? cfg.focoMovil : cfg.foco;
       caja.style.setProperty("--foco", foco * 100 + "%");
-      tropaL.width = W * dpr; tropaL.height = H * dpr;
-      for (const l of [fondoL, frenteL]) { l.width = Math.max(2, W * 0.42); l.height = Math.max(2, H * 0.42); }
-      // Las figuras se pintan a resolución real y se colocan en píxeles CSS.
-      const [w, h] = [W, H];
-      W = w * dpr; H = h * dpr;
+      // El suelo de la primera fila se apoya en el borde superior del panel de mando.
+      const suelo = cfg.mando ? cfg.mando.getBoundingClientRect().top - r.top + 6 : r.height * (cfg.retrato ? 0.9 : 0.8);
+      // En el móvil la escena se encoge para dejar el texto encima, sobre fondo oscuro.
+      const estrecho = r.width < 760 && !cfg.retrato;
+      const alto = Math.max((suelo / FILAS[3].y) * (estrecho ? 0.74 : 1), (r.width * Math.max(foco, 1 - foco) * 2) / PROPORCION);
+      const tapa = suelo - alto * FILAS[3].y;
+      for (const n of [nave, brasas]) Object.assign(n.style, { height: alto + "px", width: alto * PROPORCION + "px", top: tapa + "px", left: r.width * foco - (alto * PROPORCION) / 2 + "px" });
+      // El sello de la ascendencia ocupa el rosetón de la nave.
+      Object.assign(cielo.style, { width: alto * 0.5 + "px", top: tapa + alto * 0.31 + "px", left: r.width * foco + "px" });
+      W = r.width * dpr; H = r.height * dpr; U = alto * dpr; arriba = tapa * dpr;
+      tropaL.width = W; tropaL.height = H;
+      frenteL.width = Math.max(2, r.width * 0.4); frenteL.height = Math.max(2, r.height * 0.4);
       crear();
-      lomas = crearLomas();
     }
 
     const suave = (t) => 1 - Math.pow(1 - t, 3);
-    const luz = (img, x, y, r, a = 1) => { c.globalAlpha = a; c.drawImage(img, x - r, y - r, r * 2, r * 2); };
+    const luz = (l, x, y, r, a = 1) => { if (a <= 0) return; c.globalAlpha = Math.min(1, a); c.drawImage(l, x - r, y - r, r * 2, r * 2); };
+    const punto = (s, [x, y]) => [(x - s.m.pie[0][0]) * s.w, (y - s.m.pie[0][1]) * s.h];
+    const temblor = (t, f) => 0.86 + Math.sin(t * 11 + f * 5) * 0.06 + Math.sin(t * 23.7 + f * 11) * 0.05;
 
-    function llama(x, y, r, t, fase) {
-      for (let k = 0; k < 7; k++) {
-        const p = (t * 1.25 + k / 7 + fase) % 1, a = Math.sin(p * Math.PI);
-        luz(LUZ.brasa, x + Math.sin(t * 6 + k * 2.1 + fase * 7) * r * 0.22 * p, y - p * r * 1.9, r * (0.95 - p * 0.62), a * 0.85);
-      }
+    /* Llama renderizada en volumen: una tira de fotogramas en bucle. */
+    function llama(x, y, alto, t, fase, a = 1) {
+      const L = D.llama;
+      if (!img.llama) return;
+      const k = Math.floor((t * 22 + fase * 7) % L.n), w = (alto * L.w) / L.h;
+      c.globalAlpha = a;
+      c.drawImage(img.llama, k * L.w, 0, L.w, L.h, x - w / 2, y - alto * 0.93, w, alto);
     }
-
-    // Cada fila pisa una loma irregular que tapa los pies de la fila de atrás.
-    function crearLomas() {
-      const puntos = Math.ceil(W / (9 * dpr));
-      return FILAS.map((F, i) => {
-        const r = azar(i * 77 + 3), base = H * nivel * (F.y - 0.004), amp = H * (0.006 + i * 0.0025), fases = [r() * 9, r() * 9, r() * 9];
-        const linea = new Path2D(), masa = new Path2D();
-        masa.moveTo(0, H);
-        for (let k = 0; k <= puntos; k++) {
-          const x = (k / puntos) * W, u = x / H;
-          let y = base + Math.sin(u * 5 + fases[0]) * amp + Math.sin(u * 13 + fases[1]) * amp * 0.5 + (r() - 0.5) * amp * 0.35;
-          if (r() < 0.04) y -= amp * 0.5;
-          if (cfg.lider && i === 3) y += amp;
-          masa.lineTo(x, y);
-          k ? linea.lineTo(x, y) : linea.moveTo(x, y);
-        }
-        masa.lineTo(W, H);
-        masa.closePath();
-        return { linea, masa, base };
-      });
-    }
-    let lomas = [];
-
-    function loma(i) {
-      const L = lomas[i], k = 1 - i / 3, v = vida;
-      const g = c.createLinearGradient(0, L.base - H * 0.01, 0, L.base + H * 0.11);
-      g.addColorStop(0, `rgb(${Math.round(13 + k * 22 + v * (4 + k * 34))},${Math.round(17 + k * 24 + v * k * 8)},${Math.round(17 + k * 24 - v * k * 10)})`);
-      g.addColorStop(1, "rgb(9,12,12)");
-      c.globalAlpha = 1;
+    function cuerpo(s, a, calor) {
+      const x = -s.m.pie[0][0] * s.w, y = -s.m.pie[0][1] * s.h;
       c.globalCompositeOperation = "source-over";
-      c.fillStyle = g;
-      c.fill(L.masa);
-      const filo = c.createLinearGradient(W * foco - H * 0.9, 0, W * foco + H * 0.9, 0);
-      filo.addColorStop(0, "rgba(120,150,140,.05)");
-      filo.addColorStop(0.5, `rgba(${Math.round(130 + v * 110)},${Math.round(160 - v * 20)},${Math.round(145 - v * 60)},${0.12 + v * 0.2})`);
-      filo.addColorStop(1, "rgba(120,150,140,.05)");
-      c.strokeStyle = filo;
-      c.lineWidth = dpr * 1.1;
-      c.stroke(L.linea);
+      c.globalAlpha = a;
+      c.drawImage(s.frio, x, y);
+      c.globalCompositeOperation = "lighter";
+      c.globalAlpha = Math.min(1, a * calor);
+      c.drawImage(s.fuego, x, y);
+    }
+    // Reflejo en las losas mojadas y sombra de apoyo
+    function apoyo(f, e, calor) {
+      const s = f.s;
+      c.save();
+      c.globalCompositeOperation = "source-over";
+      c.translate(f.x, f.y);
+      c.scale(1, 0.17);
+      luz(LUZ.sombra, 0, 0, f.talla * (f.tipo === "constructos" ? 1 : 0.62), 0.85 * e);
+      c.restore();
+      if (f.fila < 2) return;
+      c.save();
+      c.beginPath();
+      c.rect(0, f.y, W, f.talla * 0.75);
+      c.clip();
+      c.translate(f.x, f.y);
+      c.scale(f.voltea ? -1 : 1, -0.62);
+      cuerpo(s, 0.16 * e, calor * 1.5);
+      c.restore();
+    }
+
+    function pintarLider(t) {
+      const { x, y, s, talla } = lider, pulso = 0.84 + Math.sin(t * 1.7) * 0.12 + Math.sin(t * 5.3) * 0.04;
+      if (!cfg.retrato) apoyo({ s, x, y, talla, fila: 3, voltea: false }, 1, 0.9);
+      c.save();
+      c.translate(x, y);
+      const [fx, fy] = punto(s, s.m.fuego[0]), [mx, my] = punto(s, s.m.mano[0]);
+      c.globalCompositeOperation = "lighter";
+      luz(LUZ.alma, fx, fy, talla * 1.15, 0.5 * pulso);
+      cuerpo(s, 1, pulso * 1.05);
+      luz(LUZ.alma, fx, fy, talla * 0.5, 0.42 * pulso);
+      luz(LUZ.alma, mx, my, talla * 0.34, 0.85 * pulso);
+      for (let k = 0; k < 9; k++) { const p = (t * 0.45 + k / 9) % 1, g = t * 1.6 + k * 0.7; luz(LUZ.alma, mx + Math.sin(g) * talla * 0.13 * (1 - p), my - p * talla * 0.5, talla * 0.035 * (1 - p), Math.sin(p * Math.PI)); }
+      for (const o of [...s.m.ojos, ...s.m.cetro]) { const [ox, oy] = punto(s, o); luz(LUZ.alma, ox, oy, talla * 0.05, pulso); }
+      c.restore();
+      c.globalCompositeOperation = "source-over";
+    }
+
+    function pintarFigura(f, t) {
+      const e = suave(f.t), s = f.s, fuego = temblor(t, f.fase);
+      if (f.vuelo) {
+        const px = (u) => f.x + Math.sin(u * 0.7 + f.fase) * f.talla * 0.16, py = (u) => f.y - f.vuelo * e + Math.sin(u * 1.3 + f.fase * 2) * f.talla * 0.07;
+        const x = px(t), y = py(t), g = f.talla * 0.34;
+        c.globalCompositeOperation = "lighter";
+        luz(LUZ.halo, x, y - g * 0.5, g * 2.4, e * 0.8 * fuego);
+        llama(x, y - g * 0.05, g * 2.1, t, f.fase, e * 0.95);
+        c.save();
+        c.translate(x, y);
+        c.scale(f.voltea ? -1 : 1, 1);
+        c.rotate(Math.sin(t * 0.9 + f.fase) * 0.08);
+        cuerpo(s, e, fuego * 1.1);
+        for (const o of s.m.ojos) { const [ox, oy] = punto(s, o); luz(LUZ.ojo, ox, oy, g * 0.17, e); }
+        c.restore();
+        c.globalCompositeOperation = "lighter";
+        llama(x, y - g * 0.62, g * 1.15, t * 1.1, f.fase + 0.4, e * 0.55);
+        return;
+      }
+      const alto = f.talla * (f.tipo === "constructos" ? 0.8 : f.tipo === "sabuesos" ? 1.2 : 1.75);
+      const hunde = (1 - e) * alto * 1.1, tiembla = f.t < 1 ? Math.sin(t * 46 + f.fase) * f.talla * 0.012 : 0, propio = f.tipo !== "fondo";
+      const calor = propio ? fuego : 0.35 * vida * fuego;
+      apoyo(f, e * e, calor);
+      c.save();
+      c.beginPath();
+      c.rect(0, 0, W, f.y + f.talla * 0.09);
+      c.clip();
+      c.translate(f.x + tiembla, f.y + hunde);
+      c.transform(f.voltea ? -1 : 1, 0, quieto.matches ? 0 : Math.sin(t * 1.1 + f.fase) * 0.008, 1, 0, 0);
+      cuerpo(s, 1, calor);
+      if (propio) {
+        const [x, y] = punto(s, s.m.fuego[0]);
+        if (f.tipo === "piromanos") {
+          luz(LUZ.halo, x, y, f.talla * 0.85, 0.85 * e * fuego);
+          llama(x, y + f.talla * 0.05, f.talla * 0.52, t, f.fase, e);
+        } else if (f.tipo === "sabuesos") {
+          luz(LUZ.halo, x, y, f.talla * 0.5, 0.8 * e * fuego);
+          const [lx, ly] = punto(s, s.m.lomo[0]);
+          llama(lx, ly + f.talla * 0.12, f.talla * 0.5, t, f.fase, 0.5 * e);
+          llama(x, y + f.talla * 0.03, f.talla * 0.2, t, f.fase + 0.3, 0.75 * e);
+        } else luz(LUZ.halo, x, y, f.talla * 0.42, 0.7 * e * fuego);
+      }
+      const abre = propio ? Math.max(0, (f.t - 0.6) / 0.4) : 0.5 * vida;
+      for (const o of s.m.ojos) { const [ox, oy] = punto(s, o); luz(LUZ.ojo, ox, oy, f.talla * (f.tipo === "piromanos" || !propio ? 0.036 : 0.05), abre * (0.85 + Math.sin(t * 3 + f.fase) * 0.15)); }
+      c.restore();
+      // La losa se abre: brasas y chispas mientras sube
+      if (propio && f.t < 1) {
+        c.globalCompositeOperation = "lighter";
+        const k = Math.sin(f.t * Math.PI);
+        c.save(); c.translate(f.x, f.y); c.scale(1, 0.2); luz(LUZ.halo, 0, 0, f.talla * 0.95, k * 2); c.restore();
+        for (let j = 0; j < 12; j++) { const p = (f.t * 1.6 + j * 0.137) % 1; luz(LUZ.brasa, f.x + (((j * 0.618) % 1) - 0.5) * f.talla * 0.9, f.y - p * f.talla * (0.25 + ((j * 0.37) % 0.6)), f.talla * 0.022, k * (1 - p)); }
+      }
     }
 
     function pintar(ahora) {
@@ -313,107 +327,55 @@ void main(){
         }
         if (f.tipo !== "fondo") { const p = f.tipo === "piromanos" ? 2 : 1; mias += f.t * p; pesos += p; }
       }
-      const metaVida = Math.pow(mias / pesos, 0.7);
-      vida += (metaVida - vida) * (quieto.matches ? 1 : Math.min(1, dt * 2.4));
-      caja.style.setProperty("--vida", vida.toFixed(3));
-      if (fondo) { fondo(t, vida, foco, 0.62, tono); frente(t, vida, foco, 0.62, tono); }
+      const meta = pesos ? Math.pow(mias / pesos, 0.7) : 0;
+      vida += (meta - vida) * (quieto.matches ? 1 : Math.min(1, dt * 2.4));
+      brasas.style.opacity = (vida * 1.15 * temblor(t, 0)).toFixed(3);
+      if (frente) frente(t, vida, foco, 1 - (arriba + U * 0.72) / H, tono);
 
       c.setTransform(1, 0, 0, 1, 0, 0);
+      c.globalCompositeOperation = "source-over";
+      c.globalAlpha = 1;
       c.clearRect(0, 0, W, H);
-      let fila = 0, liderHecho = !lider;
-      const pintarLider = () => {
-        liderHecho = true;
-        const { x, y, alto, s } = lider, pulso = 0.85 + Math.sin(t * 1.7) * 0.15;
-        c.globalCompositeOperation = "lighter";
-        luz(LUZ.alma, x, y - alto * 0.6, alto * 0.95, 0.13 * pulso);
-        c.globalCompositeOperation = "source-over";
-        c.globalAlpha = 1;
-        c.drawImage(s.lienzo, x - s.w / 2, y - s.h + s.m);
-        c.globalCompositeOperation = "lighter";
-        const [fx, fy] = [x + s.fuego[0] * alto, y + s.fuego[1] * alto];
-        luz(LUZ.alma, fx, fy, alto * 0.3, 0.55 * pulso);
-        luz(LUZ.alma, fx, fy, alto * 0.09, pulso);
-        for (const [ox, oy] of s.ojos) luz(LUZ.alma, x + ox * alto, y + oy * alto, alto * 0.022, pulso);
-        c.globalCompositeOperation = "source-over";
-      };
-      if (!cfg.retrato) loma(0);
+      let hecho = !lider;
       for (const f of figuras) {
-        while (f.fila > fila && !cfg.retrato) { fila++; if (fila === 3 && !liderHecho) pintarLider(); loma(fila); }
-        if (f.t <= 0) continue;
-        const e = suave(f.t), s = f.s, vaiven = quieto.matches ? 0 : Math.sin(t * 1.1 + f.fase) * 0.012;
-        c.save();
-        if (f.vuelo) {
-          const x = f.x + Math.sin(t * 0.7 + f.fase) * f.alto * 0.5, y = f.y - f.vuelo * e + Math.sin(t * 1.3 + f.fase * 2) * f.alto * 0.2;
-          c.globalCompositeOperation = "lighter";
-          luz(LUZ.halo, x, y - f.alto * 0.4, f.alto * 1.7, e * 0.6);
-          // Estela: posiciones pasadas del mismo vuelo
-          for (let k = 9; k > 0; k--) {
-            const u = t - k * 0.07, a = 1 - k / 10;
-            luz(LUZ.brasa, f.x + Math.sin(u * 0.7 + f.fase) * f.alto * 0.5 - Math.cos(f.fase * 5) * k * f.alto * 0.1, f.y - f.vuelo * e + Math.sin(u * 1.3 + f.fase * 2) * f.alto * 0.2 - f.alto * (0.5 + k * 0.13), f.alto * (0.16 + a * 0.36) * e, a * 0.6);
-          }
-          llama(x, y - f.alto * 0.42, f.alto * 0.5 * e, t, f.fase);
-          c.globalCompositeOperation = "source-over";
-          c.globalAlpha = e;
-          c.drawImage(s.lienzo, x - s.w / 2, y - s.h + s.m);
-          c.globalCompositeOperation = "lighter";
-          for (const [ox, oy] of s.ojos) luz(LUZ.ojo, x + ox * f.alto, y + oy * f.alto, f.alto * 0.13, e);
-          llama(x, y - f.alto * 0.72, f.alto * 0.36 * e, t * 1.2, f.fase + 0.4);
-          c.restore();
-          continue;
-        }
-        const hunde = (1 - e) * f.alto * 1.25, tiembla = f.t < 1 && f.t > 0 ? Math.sin(t * 46 + f.fase) * f.alto * 0.006 : 0;
-        c.beginPath();
-        c.rect(0, 0, W, f.y + f.alto * 0.03);
-        c.clip();
-        c.translate(f.x + tiembla, f.y + hunde);
-        c.transform(f.voltea ? -1 : 1, 0, vaiven, 1, 0, 0);
-        c.globalAlpha = 1;
-        c.drawImage(s.lienzo, -s.w / 2, -s.h + s.m);
-        c.globalCompositeOperation = "lighter";
-        if (f.tipo !== "fondo") {
-          if (s.fuego) {
-            const [x, y] = [s.fuego[0] * f.alto, s.fuego[1] * f.alto], g = f.tipo === "sabuesos" ? 0.09 : 0.075;
-            luz(LUZ.halo, x, y, f.alto * 0.6, 0.75 * e * (0.88 + Math.sin(t * 9 + f.fase) * 0.12));
-            llama(x, y, f.alto * g, t, f.fase);
-          }
-          const abre = Math.max(0, (f.t - 0.6) / 0.4);
-          for (const [x, y] of s.ojos) luz(LUZ.ojo, x * f.alto, y * f.alto, f.alto * (f.tipo === "constructos" ? 0.07 : 0.021), abre * (0.8 + Math.sin(t * 3 + f.fase) * 0.2));
-        } else for (const [x, y] of s.ojos) luz(LUZ.ojo, x * f.alto, y * f.alto, f.alto * 0.016, 0.5 * vida);
-        c.restore();
-        // Tierra que salta al levantarse
-        if (f.t > 0 && f.t < 1 && f.tipo !== "fondo") {
-          c.globalCompositeOperation = "lighter";
-          for (let k = 0; k < 6; k++) luz(LUZ.brasa, f.x + (k - 2.5) * f.alto * 0.09, f.y - Math.sin(f.t * Math.PI) * f.alto * (0.05 + ((k * 0.37) % 0.2)), f.alto * 0.018, 0.7 * (1 - f.t));
-          c.globalCompositeOperation = "source-over";
-        }
+        if (!hecho && f.fila === 3) { pintarLider(t); hecho = true; }
+        if (f.t > 0) pintarFigura(f, t);
       }
-      if (!liderHecho) pintarLider();
-      if (!cfg.retrato) for (; fila < 3; ) loma(++fila);
-      const suelo = c.createLinearGradient(0, H * nivel * 0.81, 0, H);
-      suelo.addColorStop(0, "rgba(8,11,11,0)"); suelo.addColorStop(0.45, "rgba(8,11,11,.8)"); suelo.addColorStop(1, "rgba(8,11,11,1)");
-      c.globalAlpha = 1; c.fillStyle = suelo; c.fillRect(0, H * nivel * 0.81, W, H);
-      // Pavesas
+      if (!hecho) pintarLider(t);
       c.globalCompositeOperation = "lighter";
       for (const p of chispas) {
         const k = (t * 0.05 * p.v + p.s) % 1, x = ((p.x + Math.sin(t * 0.3 + p.a * 9) * 0.02) % 1) * W, y = H * (0.86 - k * 0.8);
-        luz(LUZ.brasa, x, y, dpr * (1.2 + p.a * 2.2), Math.sin(k * Math.PI) * 0.85 * (cfg.retrato ? 0.8 : vida));
+        luz(cfg.retrato ? LUZ.alma : LUZ.brasa, x, y, dpr * (1.4 + p.a * 2.8), Math.sin(k * Math.PI) * 0.9 * (cfg.retrato ? 0.6 : vida));
       }
       c.globalCompositeOperation = "source-over";
-      c.globalAlpha = 1;
       if ((!quieto.matches || inquieto) && visible) pedir();
     }
-    const pedir = () => { if (!pedido) pedido = requestAnimationFrame(pintar); };
+    const pedir = () => { if (!pedido && listo) pedido = requestAnimationFrame(pintar); };
 
-    medir();
+    // Si falta un render, la escena sale con los demás en lugar de quedarse a oscuras.
+    const pedidos = cfg.retrato ? ["bruja"] : ["bruja", ...Object.values(MODELOS).flat()];
+    const cargar = async (n) => { img[n] = await imagen(n); };
+    Promise.allSettled([cargar("llama"), ...pedidos.map((n) => Promise.all([cargar(n + "_f"), cargar(n + "_h")]))]).then(() => {
+      listo = true;
+      t0 = previo = performance.now();
+      medir();
+      caja.classList.add("lista");
+      pedir();
+    });
+
     let espera;
     new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(() => { medir(); pedir(); }, 120); }).observe(caja);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; if (visible) { previo = performance.now(); pedir(); } }).observe(caja);
-    document.addEventListener("visibilitychange", () => { visible = !document.hidden; if (visible) { previo = performance.now(); pedir(); } });
-    pedir();
+    const ver = (si) => { visible = si; if (si) { previo = performance.now(); pedir(); } };
+    new IntersectionObserver(([e]) => ver(e.isIntersecting && !document.hidden)).observe(caja);
+    document.addEventListener("visibilitychange", () => ver(!document.hidden));
 
     return {
       cielo,
-      teñir(hex) { tono = [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) * 0.42); pedir(); },
+      teñir(hex) {
+        tono = [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) * 0.42);
+        tinte.style.setProperty("--tono", hex);
+        pedir();
+      },
       maximos: Object.fromEntries(Object.entries(PUESTOS).map(([k, v]) => [k, v.length])),
       poner(nueva, escalonado = 0.06) {
         for (const k in nueva) {

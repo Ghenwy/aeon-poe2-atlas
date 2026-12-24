@@ -20,7 +20,6 @@
     alta.style.setProperty("--luz", a.luz);
     escena.teñir(a.luz);
     escena.cielo.innerHTML = Arbol.sello([], { arbol: ARBOL.ascendencias[a.id], grosor: 1.7, margen: 0.04, nodo: 0.62 });
-    escena.cielo.classList.add("fijo");
     escena.cielo.style.color = a.luz;
     detalle.textContent = a.texto;
   }

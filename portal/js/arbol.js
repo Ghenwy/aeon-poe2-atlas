@@ -1,12 +1,12 @@
 /* Dibuja el árbol de pasivas a partir de window.ARBOL.
 
-   Arbol.rosa(ancho, opciones)    -> canvas con el árbol entero, para fondos
    Arbol.mapa(lienzo, opciones)   -> mapa interactivo con cámara
    Arbol.sello(puntos, opciones)  -> SVG con la forma de una ruta o una ascendencia */
 (() => {
   const RADIO = 13300, TAU = Math.PI * 2;
   const porId = new Map(ARBOL.puntos.map((p) => [p[0], p]));
   const TAM = [34, 48, 62, 96];
+  const engastes = ["nodo_off", "nodo_on"].map((n) => Object.assign(new Image(), { src: `img/ui/${n}.webp` }));
 
   function trazar(c, a) {
     const [, , x1, y1, x2, y2, cx, cy] = a;
@@ -17,26 +17,6 @@
     while (d < -Math.PI) d += TAU;
     c.moveTo(x1, y1);
     c.arc(cx, cy, Math.hypot(x1 - cx, y1 - cy), a1, a2, d < 0);
-  }
-
-  function rosa(ancho, { linea = "rgba(190,220,205,.5)", punto = "rgba(215,232,214,.75)", grosor = 26, esbirros = null } = {}) {
-    const l = Object.assign(document.createElement("canvas"), { width: ancho, height: ancho }), c = l.getContext("2d");
-    c.translate(ancho / 2, ancho / 2);
-    c.scale(ancho / 2 / RADIO, ancho / 2 / RADIO);
-    c.strokeStyle = linea;
-    c.lineWidth = grosor;
-    c.beginPath();
-    for (const a of ARBOL.aristas) trazar(c, a);
-    c.stroke();
-    c.fillStyle = punto;
-    c.beginPath();
-    for (const [, x, y, t] of ARBOL.puntos) { const r = TAM[t] * 0.85; c.moveTo(x + r, y); c.arc(x, y, r, 0, TAU); }
-    c.fill();
-    if (esbirros) for (const [, x, y, t, f] of ARBOL.puntos) if (f) {
-      c.fillStyle = esbirros[f - 1];
-      c.beginPath(); c.arc(x, y, TAM[t] * 1.5, 0, TAU); c.fill();
-    }
-    return l;
   }
 
   function sello(ids, { arbol = null, trazo = "currentColor", grosor = 5, margen = 0.12, nodo = 1, etiqueta = "" } = {}) {
@@ -96,11 +76,18 @@
         g.addColorStop(0, luzClase.color + "4d"); g.addColorStop(1, luzClase.color + "00");
         c.fillStyle = g; c.fillRect(-RADIO * 2, -RADIO * 2, RADIO * 4, RADIO * 4);
       }
-      c.strokeStyle = "rgba(142,170,160,.42)";
-      c.lineWidth = Math.max(9, px * dpr * 0.7);
+      const engaste = (cual, x, y, r) => c.drawImage(engastes[cual], x - r, y - r, r * 2, r * 2);
+      const cerca = s > 0.02 * dpr && engastes.every((i) => i.complete && i.naturalWidth);
+      if (cerca) { c.strokeStyle = "rgba(4,7,7,.9)"; c.lineWidth = 34; c.stroke(base2D); }
+      c.strokeStyle = cerca ? "rgba(132,116,82,.62)" : "rgba(168,160,128,.5)";
+      c.lineWidth = Math.max(cerca ? 13 : 9, px * dpr * 0.7);
       c.stroke(base2D);
       c.fillStyle = "#26312f"; c.strokeStyle = "rgba(160,184,172,.55)"; c.lineWidth = Math.max(7, px * dpr * 0.5);
-      for (const n of nodosN) { c.fill(n); if (s > 0.02 * dpr) c.stroke(n); }
+      if (cerca) {
+        // De cerca, cada pasiva es un engaste de hierro. Solo se pintan los que caben en pantalla.
+        const mx = W / 2 / s + 200, my = H / 2 / s + 200;
+        for (const [, x, y, tam] of ARBOL.puntos) if (Math.abs(x - cam.x) < mx && Math.abs(y - cam.y) < my) engaste(0, x, y, TAM[tam] * 1.28);
+      } else for (const n of nodosN) c.fill(n);
       // Pasivas que hablan de esbirros o compañeros: son las que arden
       c.globalCompositeOperation = "lighter";
       const pulso = 0.8 + Math.sin(t / 900) * 0.2;
@@ -108,6 +95,7 @@
         const r = Math.max(TAM[tam] * 4.2, px * dpr * (tam > 1 ? 9 : 5.5));
         c.globalAlpha = (orden.size ? 0.3 : 0.75) * pulso;
         c.drawImage(brillo[f - 1], x - r, y - r, r * 2, r * 2);
+        if (cerca && !orden.size) { c.globalAlpha = 1; engaste(1, x, y, TAM[tam] * 1.35); continue; }
         c.globalAlpha = orden.size ? 0.6 : 1;
         c.fillStyle = colores[f - 1];
         c.beginPath(); c.arc(x, y, Math.max(TAM[tam] * 0.6, px * dpr * 1.3), 0, TAU); c.fill();
@@ -129,15 +117,14 @@
           const p = porId.get(id);
           if (!p) return;
           const viva = i <= nivel, foco = i >= tramo[0] && i <= tramo[1], r = TAM[p[3]] * 1.25;
-          c.beginPath();
-          if (p[3] >= 2) { c.moveTo(p[1], p[2] - r * 1.3); c.lineTo(p[1] + r * 1.3, p[2]); c.lineTo(p[1], p[2] + r * 1.3); c.lineTo(p[1] - r * 1.3, p[2]); c.closePath(); }
-          else c.arc(p[1], p[2], r, 0, TAU);
-          c.fillStyle = i === sel ? "#7fe8d0" : viva ? (foco ? "#ffd9a0" : "#c98f55") : "#1a2221";
-          c.fill();
-          c.lineWidth = 9; c.strokeStyle = viva ? "#2a1408" : "rgba(232,223,200,.65)"; c.stroke();
+          if (viva) { const h = r * (foco ? 3.4 : 2.4); c.globalCompositeOperation = "lighter"; c.globalAlpha = foco ? 0.8 : 0.45; c.drawImage(brillo[0], p[1] - h, p[2] - h, h * 2, h * 2); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; }
+          if (cerca) engaste(viva ? 1 : 0, p[1], p[2], r * (p[3] >= 2 ? 1.35 : 1.7));
+          else { c.beginPath(); c.arc(p[1], p[2], r, 0, TAU); c.fillStyle = viva ? "#ffb066" : "#3a4643"; c.fill(); }
           if (i && s > 0.045 * dpr) {
-            c.fillStyle = viva || i === sel ? "#1d0f06" : "#e9e1cc";
-            c.font = `600 ${r * 1.12}px Grenze, serif`;
+            c.font = `600 ${r * 1.25}px Grenze, serif`;
+            c.lineWidth = r * 0.34; c.lineJoin = "round"; c.strokeStyle = "rgba(8,4,2,.92)";
+            c.strokeText(i, p[1], p[2] + r * 0.06);
+            c.fillStyle = i === sel ? "#b9fff0" : viva ? "#fff0cf" : "#b9b6a6";
             c.fillText(i, p[1], p[2] + r * 0.06);
           }
         });
@@ -186,5 +173,5 @@
     };
   }
 
-  window.Arbol = { rosa, sello, mapa, porId, RADIO };
+  window.Arbol = { sello, mapa, porId, RADIO };
 })();

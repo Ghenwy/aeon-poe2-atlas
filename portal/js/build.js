@@ -39,8 +39,7 @@
 
   const zona = $("escena"), escena = Legion.montar(zona, { foco: 0.6, mando: $("mando") });
   escena.cielo.innerHTML = Arbol.sello([], { arbol: ARBOL.ascendencias.Witch1, grosor: 1.7, margen: 0.04, nodo: 0.62 });
-  escena.cielo.classList.add("fijo");
-    escena.cielo.style.color = "#ff8a5c";
+  escena.cielo.style.color = "#ff8a5c";
   mando = Mando.montar(escena, {
     coste: BUILD.costes.piromano[12], reserva: BUILD.costes.espiritus, inicio: 190, eficiencia: () => suma("reserva", punto),
     nota: ({ total, falta, cuestan }) => `${total} en pie. Cada pirómano cuesta ${cuestan} con la gema a nivel 12 y tu eficiencia en el punto ${punto}. Te faltan ${falta} para el siguiente.`,

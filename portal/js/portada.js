@@ -1,6 +1,5 @@
 (() => {
   const escena = Legion.montar(document.getElementById("escena"), { foco: 0.655, mando: document.getElementById("mando") });
-  escena.cielo.append(Arbol.rosa(1500));
   const mando = Mando.montar(escena, {
     coste: 42, reserva: 30, inicio: 330,
     nota: ({ total, falta }) => `${total} en pie. Te faltan ${falta} de Espíritu para el siguiente pirómano. Ejemplo con la gema a nivel 12 (42 cada uno) y topes de la guía en revisión.`,

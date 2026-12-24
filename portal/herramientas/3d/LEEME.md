@@ -1,0 +1,13 @@
+# De dónde sale el arte
+
+Todo se genera con Blender desde Python (`pip install bpy`, versión 5.3). No hace falta abrir el programa.
+
+1. Descarga los huesos de BodyParts3D (los `FMA*.stl` y `parts_list_e.txt`) y ajusta la ruta en `base.py`.
+2. `base.py` y `t1.py` importan los huesos. `rig.py` monta el esqueleto articulado y lo guarda.
+3. Cada figura tiene su script: `python piro.py <pose 0-5> <muestras> <escala>`. Igual con `crane.py`, `arana.py`, `sabueso.py` y `bruja.py` (este sin número de pose).
+4. `nave.py <muestras> <ancho>` hace la catedral, `llama.py <fotogramas> 0 1` el fuego, y `ui.py` y `botas.py` los marcos, el orbe y el objeto.
+5. `empaqueta.py` recorta, pasa a WebP y escribe `js/datos-renders.js`.
+
+Cada figura sale en dos tomas, `_f` con luz fría y `_h` solo con fuego. La web las suma.
+
+Las rutas de los scripts apuntan a `/tmp/r3` y `/tmp/portal`. Cámbialas antes de usarlos en otro equipo.

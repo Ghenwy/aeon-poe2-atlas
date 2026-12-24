@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="css/portal.css"></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M13 0l2.6 10.4L26 13l-10.4 2.6L13 26l-2.6-10.4L0 13l10.4-2.6z"/><path fill="#0b1010" d="M13 9.6l3.4 3.4-3.4 3.4L9.600 13z"/></svg>AEON</a><nav aria-label="Principal"><a href="index.html#clases" aria-current=page>Guías</a><a href="index.html#pathfinder">PathFinder</a><a href="guia-visual.html">Guía visual</a></nav></header>
+<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><nav aria-label="Principal"><a href="index.html#clases" aria-current=page>Guías</a><a href="index.html#pathfinder">PathFinder</a><a href="guia-visual.html">Guía visual</a></nav></header>
 <main id="contenido">
 <section class="clase-alta" id="alta" style="--luz:var(--demonio)">
 <div class="escena" id="escena"></div>
@@ -14,17 +14,19 @@
 <p>Empieza pegada a las pasivas de no muertos. Con 15 pasos o menos alcanza 60 que nombran a los esbirros. Solo la Hechicera, que comparte inicio, la iguala.</p>
 <div class="ascendencias" id="asc" role="group" aria-label="Ascendencia"></div>
 <div class="detalle" id="detalle" aria-live="polite"></div></div></section>
+<div class="remate" aria-hidden="true"></div>
 <section class="seccion"><div class="dentro"><h2>Builds de invocaciones</h2>
 <p>El sello de cada build es el dibujo que deja su ruta en el árbol. Rutas distintas, sellos distintos.</p>
 <div id="builds"></div></div></section>
 </main>
 <footer class="pie"><div class="dentro">
 <p>Este producto no está afiliado a Grinding Gear Games ni cuenta con su respaldo. <span lang="en">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span></p>
-<p>Path of Exile 2 y sus nombres pertenecen a Grinding Gear Games. Geometría del árbol: <a href="https://github.com/grindinggear/poe2-skilltree-export">datos oficiales 1.0.0</a>. Ilustraciones de la legión: propias, dibujadas por código.</p>
+<p>Path of Exile 2 y sus nombres pertenecen a Grinding Gear Games. Geometría del árbol: <a href="https://github.com/grindinggear/poe2-skilltree-export">datos oficiales 1.0.0</a>. Escenas y criaturas: renders 3D propios.</p>
+<p>Los huesos parten de <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © The Database Center for Life Science, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Están modificados.</p>
 <p>Mockup del 24-12-2026. Los datos de build son de ejemplo hasta que termine la auditoría.</p></div></footer>
 <script src="js/datos-arbol.js"></script>
 <script src="js/arbol.js"></script>
-<script src="js/figuras.js"></script>
+<script src="js/datos-renders.js"></script>
 <script src="js/legion.js"></script>
 <script src="js/datos-legion.js"></script>
 <script src="js/clase.js"></script>
