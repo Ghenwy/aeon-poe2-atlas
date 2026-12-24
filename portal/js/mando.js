@@ -1,4 +1,4 @@
-/* Panel de mando: elige ejército, reparte su Espíritu y mueve la escena. Lo usan la portada y la página de ejército. */
+/* Panel de mando: elige ejército, reparte su Espíritu y mueve la escena. */
 (() => {
   const { TROPAS, ETAPAS, enEscena, nombre, lista, repartir, filasDe, orden, plan, medidas } = Ejercito;
 
