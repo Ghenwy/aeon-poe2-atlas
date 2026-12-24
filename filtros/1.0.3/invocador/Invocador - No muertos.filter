@@ -1,5 +1,5 @@
 # AEON PoE2 Atlas | Invocador - No muertos
-# Ejércitos de no muertos: esqueletos, espectros, zombis y calaveras
+# Ejércitos de no muertos: esqueletos, espectros, zombis y calaveras. También los animales del Druida, que son espectros
 # Parche 1.0.1 | NeverSink 1.0.3 Semi-Strict, entero y sin cambios, debajo de estas reglas
 # https://ghenwy.github.io/aeon-poe2-atlas/guias/
 #
@@ -67,7 +67,7 @@ Show # Invocador - niveles de esbirros en casco, amuleto o cinturón
 
 Show # Invocador - runas e ídolos de la build
 	Class == "Augment"
-	BaseType == "Primate Idol" "Snake Idol" "Ancient Rune of the Horde" "Greater Rune of Leadership" "Idol of Ralakesh" "Idol of the Sycophant" "Amanamu's Gaze" "Citaqualotl's Thesis" "Carved Majesty"
+	BaseType == "Primate Idol" "Snake Idol" "Ancient Rune of the Horde" "Greater Rune of Leadership" "Idol of Ralakesh" "Idol of the Sycophant" "Amanamu's Gaze" "Citaqualotl's Thesis" "Carved Majesty" "Rune of the Blossom" "Rune of Liberation" "Idol of Maxarius"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 90 240 220 255
@@ -98,12 +98,12 @@ Show # Invocador - anillo y cinturón del Árbol del Génesis
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Hexagon
 
-Show # Invocador - cetro con guerreros, base para fabricar
+Show # Invocador - cetro de la build, base para fabricar
 	Rarity Normal
 	Corrupted False
 	Mirrored False
 	ItemLevel >= 78
-	BaseType == "Rattling Sceptre"
+	BaseType == "Rattling Sceptre" "Chronal Sceptre"
 	SetFontSize 43
 	SetBorderColor 219 122 255 255
 	SetBackgroundColor 52 13 77 245
@@ -111,11 +111,11 @@ Show # Invocador - cetro con guerreros, base para fabricar
 	PlayEffect Purple
 	MinimapIcon 1 Purple Diamond
 
-Show # Invocador - cetro con guerreros sin identificar
+Show # Invocador - cetro de la build sin identificar
 	Rarity Rare
 	Identified False
 	AreaLevel >= 65
-	BaseType == "Rattling Sceptre"
+	BaseType == "Rattling Sceptre" "Chronal Sceptre"
 	SetFontSize 38
 	SetBorderColor 173 151 221 255
 	SetBackgroundColor 29 24 48 235
