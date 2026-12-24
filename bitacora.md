@@ -145,3 +145,22 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Sin comprobar.** Nada se ha jugado. Lo que más conviene mirar: si las hormigas del acto 6 se pueden capturar sin problema, cómo se mueven alrededor de un jefe y si la furia sube el daño en la ficha al ungir Furia dominante.
 
 **Siguiente paso.** El Caminante espiritual, con la Cazadora. Después, la Exploradora. En el portal faltan las figuras de la hormiga, la hiena centauro y el jabalí.
+
+## 24-12-2026 · Asistencias, Espíritu y atributos
+
+**Por qué.** Ghenwy, jugando Legión vaal, vio cosas que no cuadraban: Golpe de gracia II en campaña y mucho Espíritu sin decir de dónde sale. Tenía razón en las dos, y el repaso sacó una tercera: nadie había contado los atributos.
+
+**Qué ha cambiado.**
+
+- La etapa de campaña se paraba en el nivel 45, pero usaba asistencias de nivel 4 y 5, gemas de nivel 14, que piden nivel 58, y 70 de Espíritu de misiones, cuando ahí son 60. Ahora cada etapa usa solo lo que cae hasta ahí, y el archivo del juego marca cada asistencia por niveles.
+- Cada asistencia engarzada pide 5 de su atributo, y se suman todas. Con el consejo anterior, todo a Inteligencia, solo cabía una roja y una verde. Las listas se han vuelto a optimizar con ese coste: al final cada ejército pega lo mismo que antes, 4 puntos arriba o abajo, y Legión vaal pide 45 de Fuerza en lugar de 95.
+- Chober Chaber a una mano triplica su requisito: 300 de Inteligencia. Se queda para el final, con el Timbre de trinchera como alternativa.
+- Electrocución dobla el tiempo que el Mago de tormentas tiene electrocutado al enemigo. La lleva el 91 % de quien juega con él y no estaba en nuestras listas.
+
+**Una lección.** El 76 % de los Infernalistas con enjambre le pone Frenesí voraz, y por eso estuvo a punto de volver a la guía. El historial de la gema en poe2db lo descarta: funcionaba por un fallo que arregló el 1.0.1. Que lo lleve mucha gente no prueba que sirva.
+
+**Comprobado.** Las pruebas miran que ninguna asistencia salga antes de poder tallarse, que nunca haya más de las que caben y que las fuentes de Espíritu sumen el total.
+
+**Sin comprobar.** Si el juego marca bien las asistencias por niveles en el planificador, y si deja poner Deliberación a la Guardia vaal: los datos dicen que sí, pero no hemos visto a nadie que la lleve.
+
+**Siguiente paso.** La Cazadora, con El gorila y El zoo ya calculados en una rama aparte. Falta adaptarla a estas etapas y rehacer su página de espectros, los objetos y el filtro de bestias.
