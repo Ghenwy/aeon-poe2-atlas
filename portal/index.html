@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEON, builds de invocaciones para PoE 2</title>
+<meta name="claude:search" content="Portada de un portal de builds de invocaciones para Path of Exile 2. Un ejército de esqueletos se levanta según el Espíritu que elijas y el árbol de pasivas completo sirve de índice por clase.">
+<meta name="description" content="Portada de un portal de builds de invocaciones para Path of Exile 2. Un ejército de esqueletos se levanta según el Espíritu que elijas y el árbol de pasivas completo sirve de índice por clase.">
+<link rel="stylesheet" href="css/portal.css"></head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M13 0l2.6 10.4L26 13l-10.4 2.6L13 26l-2.6-10.4L0 13l10.4-2.6z"/><path fill="#0b1010" d="M13 9.6l3.4 3.4-3.4 3.4L9.600 13z"/></svg>AEON</a><nav aria-label="Principal"><a href="index.html#clases">Guías</a><a href="index.html#pathfinder">PathFinder</a><a href="guia-visual.html">Guía visual</a></nav></header>
+<main id="contenido">
+<section class="portada">
+<div class="escena" id="escena"></div>
+<div class="lema"><h1>Que peleen ellos</h1>
+<p>Builds de invocaciones para Path of Exile 2, clase por clase. Con el árbol, los objetos y la cuenta de cuántos esbirros te caben.</p>
+<div class="acciones"><a class="boton" href="#clases">Elegir clase</a><a class="boton hueco" href="#pathfinder">Ir a PathFinder</a></div></div>
+<div class="mando marco" id="mando">
+ <div><label for="espiritu"><span>Espíritu para gastar</span><output id="espiritu-v" for="espiritu">0</output></label>
+ <input type="range" id="espiritu" min="0" max="500" step="5" value="0"></div>
+ <div class="tropas" role="group" aria-label="Tropas en pie"></div>
+ <p class="menor" id="mando-nota" aria-live="polite"></p></div>
+</section>
+<section class="eleccion" id="clases"><div class="dentro">
+<div><h2>El árbol, visto por un invocador</h2>
+<p>De sus 4.290 pasivas, 209 hablan de los tuyos. <span class="clave" style="--f:var(--brasa)"></span>141 nombran a los esbirros y <span class="clave" style="--f:var(--bestia)"></span>68 a los compañeros.</p>
+<p class="menor">La barra cuenta las que quedan a 15 pasos o menos del inicio de cada clase. Mide cercanía, no calidad.</p>
+<ul class="clases" id="lista"></ul></div>
+<div class="lienzo"><canvas id="mapa" role="img" aria-label="Árbol de pasivas completo, con las pasivas de esbirros y de compañeros encendidas."></canvas></div>
+</div></section>
+<section class="puerta" id="pathfinder"><div class="dentro"><h2>¿Sigues en campaña?</h2>
+<p>PathFinder te guía por los seis actos y te recuerda las mejoras que aún no has recogido, empezando por el Espíritu.</p>
+<a class="boton" href="https://ghenwy.github.io/aeon-poe2-pathfinder/">Abrir PathFinder</a></div></section>
+</main>
+<footer class="pie"><div class="dentro">
+<p>Este producto no está afiliado a Grinding Gear Games ni cuenta con su respaldo. <span lang="en">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span></p>
+<p>Path of Exile 2 y sus nombres pertenecen a Grinding Gear Games. Geometría del árbol: <a href="https://github.com/grindinggear/poe2-skilltree-export">datos oficiales 1.0.0</a>. Ilustraciones de la legión: propias, dibujadas por código.</p>
+<p>Mockup del 24-12-2026. Los datos de build son de ejemplo hasta que termine la auditoría.</p></div></footer>
+<script src="js/datos-arbol.js"></script>
+<script src="js/arbol.js"></script>
+<script src="js/figuras.js"></script>
+<script src="js/legion.js"></script>
+<script src="js/mando.js"></script>
+<script src="js/portada.js"></script>
+</body></html>
