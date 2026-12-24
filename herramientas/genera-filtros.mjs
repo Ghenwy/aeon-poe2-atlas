@@ -44,14 +44,14 @@ const regla = (nombre, condiciones, estilo) => [`Show # Invocador - ${nombre}`, 
 const CETROS = ['Rattling Sceptre'];
 export const FILTROS_INVOCADOR = {
   'Invocador - No muertos': {
-    para: 'Ejércitos de no muertos: Bruja, Monje, Druida, Titán, Sombra, Exploradora, Hechicera y Legionario gemita',
-    // Chober Chaber, Timbre de trinchera, Dedos de árbol, Huesos de Ullr, Anillo del agarre eterno, Vis Mortis, Amanecer envolvente, Manto de almas, Sacrosanto y Guardián prismático
-    unicos: ['Leaden Greathammer', 'Spiked Club', 'Riveted Mitts', 'Lattice Sandals', 'Pearl Ring', "Scholar's Raiment", 'Pilgrim Vestments', 'Sacrificial Mantle', 'Corvus Mantle', 'Intricate Crest Shield'],
+    para: 'Ejércitos de no muertos: esqueletos, espectros, zombis y calaveras',
+    // Chober Chaber, Timbre de trinchera, Dedos de árbol, Huesos de Ullr, Anillo del agarre eterno, Vis Mortis, Amanecer envolvente, Manto de almas, Sacrosanto, Guardián prismático, Mano de lágrimas negras y Umbilicus Immortalis
+    unicos: ['Leaden Greathammer', 'Spiked Club', 'Riveted Mitts', 'Lattice Sandals', 'Pearl Ring', "Scholar's Raiment", 'Pilgrim Vestments', 'Sacrificial Mantle', 'Corvus Mantle', 'Intricate Crest Shield', 'Rattling Sceptre', 'Rawhide Belt'],
     engarces: ['Primate Idol', 'Snake Idol', 'Ancient Rune of the Horde', 'Greater Rune of Leadership', 'Idol of Ralakesh', 'Idol of the Sycophant', "Amanamu's Gaze", "Citaqualotl's Thesis", 'Carved Majesty'],
     joyas: ['Sapphire'], cetros: true
   },
   'Invocador - Bestias': {
-    para: 'Compañeros y bestias: Caminante espiritual y Estratega',
+    para: 'Compañeros y bestias de la Caminante espiritual',
     // El martillo de la fe, Efigie de Sylvan, Dedos de árbol, Anillo del agarre eterno, Aullido del alfa y Chober Chaber
     unicos: ['Giant Maul', 'Stoic Sceptre', 'Riveted Mitts', 'Pearl Ring', 'Plumed Cap', 'Leaden Greathammer'],
     engarces: ['Idol of the Sycophant', 'Primate Idol', 'Hawk Idol', 'Greater Rune of Leadership', 'Idol of Ralakesh', "Amanamu's Gaze"],
