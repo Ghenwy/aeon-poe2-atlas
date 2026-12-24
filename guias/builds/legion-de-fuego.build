@@ -1,0 +1,384 @@
+{
+ "name": "Legión de fuego (Bruja, Infernalista)",
+ "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/PoE%202%20-%20Bruja%20invocadora%20-%20Legion%20de%20fuego.html",
+ "description": "Pirómanos, espíritus y sabuesos. La misma ruta de la guía Legión de fuego, revisada para el parche 1.0.1.",
+ "ascendancy": "Witch1",
+ "passives": [
+  {
+   "id": "spells18",
+   "additional_text": "<gold>{Punto 1 de 71}\nSal por la izquierda: Desde el inicio, sube por daño hasta Destrucción pura. Evita el desvío de vida."
+  },
+  {
+   "id": "spells15",
+   "additional_text": "<gold>{Punto 2 de 71}\nSal por la izquierda: Desde el inicio, sube por daño hasta Destrucción pura. Evita el desvío de vida."
+  },
+  {
+   "id": "spell_criticals2__",
+   "additional_text": "<gold>{Punto 3 de 71}\nSal por la izquierda: Desde el inicio, sube por daño hasta Destrucción pura. Evita el desvío de vida."
+  },
+  {
+   "id": "spell_criticals1",
+   "additional_text": "<gold>{Punto 4 de 71}\nSal por la izquierda: Desde el inicio, sube por daño hasta Destrucción pura. Evita el desvío de vida."
+  },
+  {
+   "id": "witch_sorceress_notable1",
+   "additional_text": "<gold>{Punto 5 de 71}\nSal por la izquierda: Desde el inicio, sube por daño hasta Destrucción pura. Evita el desvío de vida."
+  },
+  {
+   "id": "elemental14",
+   "additional_text": "<gold>{Punto 6 de 71}\nSal por la izquierda: Sigue recto hasta Poder de los muertos."
+  },
+  {
+   "id": "cold2",
+   "additional_text": "<gold>{Punto 7 de 71}\nSal por la izquierda: Sigue recto hasta Poder de los muertos."
+  },
+  {
+   "id": "cold34",
+   "additional_text": "<gold>{Punto 8 de 71}\nSal por la izquierda: Sigue recto hasta Poder de los muertos."
+  },
+  {
+   "id": "sorcerer_start2",
+   "additional_text": "<gold>{Punto 9 de 71}\nSal por la izquierda: Continúa hacia arriba. Llegas a +108 % de daño de esbirros."
+  },
+  {
+   "id": "elemental15",
+   "additional_text": "<gold>{Punto 10 de 71}\nSal por la izquierda: Continúa hacia arriba. Llegas a +108 % de daño de esbirros."
+  },
+  {
+   "id": "intelligence15",
+   "additional_text": "<gold>{Punto 11 de 71}\nDaño sin condiciones: Sube una casilla y gira a la izquierda.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "intelligence35_",
+   "additional_text": "<gold>{Punto 12 de 71}\nDaño sin condiciones: Sube una casilla y gira a la izquierda.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "spells53",
+   "additional_text": "<gold>{Punto 13 de 71}\nDaño sin condiciones: Toma los dos nodos mixtos hacia arriba y a la izquierda."
+  },
+  {
+   "id": "spells55",
+   "additional_text": "<gold>{Punto 14 de 71}\nDaño sin condiciones: Toma los dos nodos mixtos hacia arriba y a la izquierda."
+  },
+  {
+   "id": "spells57",
+   "additional_text": "<gold>{Punto 15 de 71}\nDaño sin condiciones: Vuelve al 13 y toma el otro +10 %. Deja el notable que exige impactos tuyos."
+  },
+  {
+   "id": "intelligence16",
+   "additional_text": "<gold>{Punto 16 de 71}\nQue no se queden atrás: Desde el 11 sal en diagonal a la derecha y sigue hacia el este.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "intelligence86",
+   "additional_text": "<gold>{Punto 17 de 71}\nQue no se queden atrás: Desde el 11 sal en diagonal a la derecha y sigue hacia el este.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "minion_defence20",
+   "additional_text": "<gold>{Punto 18 de 71}\nQue no se queden atrás: Rodea por reanimación para que las bajas vuelvan antes."
+  },
+  {
+   "id": "minion_defence18",
+   "additional_text": "<gold>{Punto 19 de 71}\nQue no se queden atrás: Rodea por reanimación para que las bajas vuelvan antes."
+  },
+  {
+   "id": "minion_defence13",
+   "additional_text": "<gold>{Punto 20 de 71}\nQue no se queden atrás: Rodea por reanimación para que las bajas vuelvan antes."
+  },
+  {
+   "id": "minion_offence25",
+   "additional_text": "<gold>{Punto 21 de 71}\nQue no se queden atrás: Gira a la izquierda hasta Caídos implacables. Acelera a todo el ejército."
+  },
+  {
+   "id": "minion_offence21_",
+   "additional_text": "<gold>{Punto 22 de 71}\nQue no se queden atrás: Gira a la izquierda hasta Caídos implacables. Acelera a todo el ejército."
+  },
+  {
+   "id": "intelligence83",
+   "additional_text": "<gold>{Punto 23 de 71}\nAbre la rama noroeste: Regresa al 12 y sigue hacia la izquierda por atributos.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "intelligence37",
+   "additional_text": "<gold>{Punto 24 de 71}\nAbre la rama noroeste: Regresa al 12 y sigue hacia la izquierda por atributos.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "intelligence38",
+   "additional_text": "<gold>{Punto 25 de 71}\nAbre la rama noroeste: Asciende en diagonal hasta la bifurcación.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "intelligence2",
+   "additional_text": "<gold>{Punto 26 de 71}\nAbre la rama noroeste: Asciende en diagonal hasta la bifurcación.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "intelligence49",
+   "additional_text": "<gold>{Punto 27 de 71}\nAbre la rama noroeste: Asciende en diagonal hasta la bifurcación.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "minion_offence41",
+   "additional_text": "<gold>{Punto 28 de 71}\nAbre la rama noroeste: Gira a la derecha para sumar +20 % de daño antes del viaje largo."
+  },
+  {
+   "id": "minion_offence42",
+   "additional_text": "<gold>{Punto 29 de 71}\nAbre la rama noroeste: Gira a la derecha para sumar +20 % de daño antes del viaje largo."
+  },
+  {
+   "id": "attributes14",
+   "additional_text": "<gold>{Punto 30 de 71}\nBusca el gran anillo: Desde el 27 continúa en diagonal hacia arriba a la izquierda.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "attributes13",
+   "additional_text": "<gold>{Punto 31 de 71}\nBusca el gran anillo: Desde el 27 continúa en diagonal hacia arriba a la izquierda.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "attributes83",
+   "additional_text": "<gold>{Punto 32 de 71}\nBusca el gran anillo: Desde el 27 continúa en diagonal hacia arriba a la izquierda.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "intelligence51",
+   "additional_text": "<gold>{Punto 33 de 71}\nBusca el gran anillo: Cruza hacia arriba a la derecha. Quedas debajo del anillo de reserva.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "minion_offence7",
+   "additional_text": "<gold>{Punto 34 de 71}\nMás ejército y más área: Sube por las cinco pasivas de daño. En el 36 toma daño a la izquierda, no resistencia."
+  },
+  {
+   "id": "minion_offence9",
+   "additional_text": "<gold>{Punto 35 de 71}\nMás ejército y más área: Sube por las cinco pasivas de daño. En el 36 toma daño a la izquierda, no resistencia."
+  },
+  {
+   "id": "minion_offence10_",
+   "additional_text": "<gold>{Punto 36 de 71}\nMás ejército y más área: Sube por las cinco pasivas de daño. En el 36 toma daño a la izquierda, no resistencia."
+  },
+  {
+   "id": "minion_offence11",
+   "additional_text": "<gold>{Punto 37 de 71}\nMás ejército y más área: Sube por las cinco pasivas de daño. En el 36 toma daño a la izquierda, no resistencia."
+  },
+  {
+   "id": "minion_offence12_",
+   "additional_text": "<gold>{Punto 38 de 71}\nMás ejército y más área: Sube por las cinco pasivas de daño. En el 36 toma daño a la izquierda, no resistencia."
+  },
+  {
+   "id": "minion_offence14",
+   "additional_text": "<gold>{Punto 39 de 71}\nMás ejército y más área: Señor de los horrores. Mira el coste actualizado de cada invocación."
+  },
+  {
+   "id": "minion_offence8",
+   "additional_text": "<gold>{Punto 40 de 71}\nMás ejército y más área: Vuelve al 38 y baja por la izquierda. Sumas +44 % al área de los esbirros."
+  },
+  {
+   "id": "minion_offence22",
+   "additional_text": "<gold>{Punto 41 de 71}\nMás ejército y más área: Vuelve al 38 y baja por la izquierda. Sumas +44 % al área de los esbirros."
+  },
+  {
+   "id": "minion_offence27_",
+   "additional_text": "<gold>{Punto 42 de 71}\nMás ejército y más área: Vuelve al 38 y baja por la izquierda. Sumas +44 % al área de los esbirros."
+  },
+  {
+   "id": "minion_offence28",
+   "additional_text": "<gold>{Punto 43 de 71}\nMás ejército y más área: Vuelve al 38 y baja por la izquierda. Sumas +44 % al área de los esbirros."
+  },
+  {
+   "id": "minion_defence15",
+   "additional_text": "<gold>{Punto 44 de 71}\nQue aguanten más: Vuelve al 20 y toma Carne necrosada, a su derecha. +40 % de vida en un solo punto."
+  },
+  {
+   "id": "minion_offence18",
+   "additional_text": "<gold>{Punto 45 de 71}\nQue aguanten más: Vuelve al 26 y sigue a la izquierda por dos nodos de reanimación."
+  },
+  {
+   "id": "minion_offence19",
+   "additional_text": "<gold>{Punto 46 de 71}\nQue aguanten más: Vuelve al 26 y sigue a la izquierda por dos nodos de reanimación."
+  },
+  {
+   "id": "minion_defence21",
+   "additional_text": "<gold>{Punto 47 de 71}\nQue aguanten más: Carne cristalina. Sube sus resistencias y el máximo de estas."
+  },
+  {
+   "id": "minion_offence46",
+   "additional_text": "<gold>{Punto 48 de 71}\nMás velocidad: Desde el 29 baja y gira a la izquierda. Son dos nodos de +5 % para todo el ejército."
+  },
+  {
+   "id": "minion_offence48",
+   "additional_text": "<gold>{Punto 49 de 71}\nMás velocidad: Desde el 29 baja y gira a la izquierda. Son dos nodos de +5 % para todo el ejército."
+  },
+  {
+   "id": "minion_defence8",
+   "additional_text": "<gold>{Punto 50 de 71}\nPiel más dura: Vuelve al 38 y baja por la derecha. Tres nodos de +12 % de vida."
+  },
+  {
+   "id": "minion_defence10",
+   "additional_text": "<gold>{Punto 51 de 71}\nPiel más dura: Vuelve al 38 y baja por la derecha. Tres nodos de +12 % de vida."
+  },
+  {
+   "id": "minion_defence17",
+   "additional_text": "<gold>{Punto 52 de 71}\nPiel más dura: Vuelve al 38 y baja por la derecha. Tres nodos de +12 % de vida."
+  },
+  {
+   "id": "minion_defence16",
+   "additional_text": "<gold>{Punto 53 de 71}\nPiel más dura: Mano izquierda de la oscuridad. Reducción física y resistencia al caos para los esbirros."
+  },
+  {
+   "id": "minion_offence17",
+   "additional_text": "<gold>{Punto 54 de 71}\nBombas para todo el grupo: Regresa al 45 y baja hasta Muertos inquietos."
+  },
+  {
+   "id": "minion_offence39",
+   "additional_text": "<gold>{Punto 55 de 71}\nBombas para todo el grupo: Regresa al 45 y baja hasta Muertos inquietos."
+  },
+  {
+   "id": "minion_offence6",
+   "additional_text": "<gold>{Punto 56 de 71}\nBombas para todo el grupo: Recorre el arco inferior hacia la izquierda. Son tres nodos de daño."
+  },
+  {
+   "id": "minion_offence5",
+   "additional_text": "<gold>{Punto 57 de 71}\nBombas para todo el grupo: Recorre el arco inferior hacia la izquierda. Son tres nodos de daño."
+  },
+  {
+   "id": "minion_offence3",
+   "additional_text": "<gold>{Punto 58 de 71}\nBombas para todo el grupo: Recorre el arco inferior hacia la izquierda. Son tres nodos de daño."
+  },
+  {
+   "id": "minion_offence40",
+   "additional_text": "<gold>{Punto 59 de 71}\nBombas para todo el grupo: Multitud creciente añade área y acelera la recuperación de enfriamientos."
+  },
+  {
+   "id": "intelligence41__",
+   "additional_text": "<gold>{Punto 60 de 71}\nCruza hasta los Centinelas: Desde el 32 baja en diagonal a la izquierda por tres atributos.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "intelligence71",
+   "additional_text": "<gold>{Punto 61 de 71}\nCruza hasta los Centinelas: Desde el 32 baja en diagonal a la izquierda por tres atributos.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "attributes3",
+   "additional_text": "<gold>{Punto 62 de 71}\nCruza hasta los Centinelas: Desde el 32 baja en diagonal a la izquierda por tres atributos.\nElige Inteligencia, o Fuerza o Destreza si te las pide el equipo."
+  },
+  {
+   "id": "sentinels5",
+   "additional_text": "<gold>{Punto 63 de 71}\nCruza hasta los Centinelas: Entra en los Centinelas y baja en diagonal a la derecha. +30 % de daño."
+  },
+  {
+   "id": "sentinels4",
+   "additional_text": "<gold>{Punto 64 de 71}\nCruza hasta los Centinelas: Entra en los Centinelas y baja en diagonal a la derecha. +30 % de daño."
+  },
+  {
+   "id": "sentinels1",
+   "additional_text": "<gold>{Punto 65 de 71}\nCruza hasta los Centinelas: Entra en los Centinelas y baja en diagonal a la derecha. +30 % de daño."
+  },
+  {
+   "id": "sentinels9",
+   "additional_text": "<gold>{Punto 66 de 71}\nCruza hasta los Centinelas: Guardián silencioso. Otro +20 % a sus resistencias elementales."
+  },
+  {
+   "id": "sentinels2",
+   "additional_text": "<gold>{Punto 67 de 71}\nRemata el daño y la vida: Desde el 65 sube hasta Portador del orden. +30 % de daño en dos compras."
+  },
+  {
+   "id": "sentinels10",
+   "additional_text": "<gold>{Punto 68 de 71}\nRemata el daño y la vida: Desde el 65 sube hasta Portador del orden. +30 % de daño en dos compras."
+  },
+  {
+   "id": "sentinels3",
+   "additional_text": "<gold>{Punto 69 de 71}\nRemata el daño y la vida: Vuelve al 65 y ve a la izquierda hasta Protector sagrado. +25 % de vida."
+  },
+  {
+   "id": "sentinels11",
+   "additional_text": "<gold>{Punto 70 de 71}\nRemata el daño y la vida: Vuelve al 65 y ve a la izquierda hasta Protector sagrado. +25 % de vida."
+  },
+  {
+   "id": "minion_reservation6",
+   "additional_text": "<gold>{Punto 71 de 71}\nRemata el daño y la vida: Un +10 % de daño suelto junto al 60."
+  },
+  {
+   "id": "AscendancyWitch1Small10",
+   "additional_text": "<gold>{Ascendencia, punto 1 de 8}"
+  },
+  {
+   "id": "AscendancyWitch1Notable10",
+   "additional_text": "<gold>{Ascendencia, punto 2 de 8}\nCancerbero leal, tu primer sabueso."
+  },
+  {
+   "id": "AscendancyWitch1Small11",
+   "additional_text": "<gold>{Ascendencia, punto 3 de 8}"
+  },
+  {
+   "id": "AscendancyWitch1Notable11_",
+   "additional_text": "<gold>{Ascendencia, punto 4 de 8}\nManada leal, tres sabuesos en total."
+  },
+  {
+   "id": "AscendancyWitch1Small7",
+   "additional_text": "<gold>{Ascendencia, punto 5 de 8}"
+  },
+  {
+   "id": "AscendancyWitch1Notable7",
+   "additional_text": "<gold>{Ascendencia, punto 6 de 8}\nVasallo de K’Tash, el magus demonio."
+  },
+  {
+   "id": "AscendancyWitch1Small8",
+   "additional_text": "<gold>{Ascendencia, punto 7 de 8}"
+  },
+  {
+   "id": "AscendancyWitch1Notable8",
+   "additional_text": "<gold>{Ascendencia, punto 8 de 8}\nCónclave infernal, solo si mantienes el escudo de energía. La alternativa es Voluntad de Beidat."
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+   "additional_text": "Desde nivel 6. Súbela primero. Cada pirómano empieza reservando 50 de Espíritu. Contra un jefe aislado, prueba Ataques rápidos I en lugar de Disparo múltiple I.",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemScattershot",
+    "Metadata/Items/Gems/SupportGemPrimalArmament",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzy"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+   "additional_text": "Desde nivel 10. Reserva 30 de Espíritu. Hasta 10 espíritus con Muro de fuego.",
+   "support_skills": []
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemFlameWall",
+   "additional_text": "Lánzalo entre tus pirómanos y el grupo: crea espíritus y añade fuego a los proyectiles que lo cruzan.",
+   "support_skills": []
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemUnearth",
+   "additional_text": "En el clic izquierdo. Lánzalo sobre cadáveres al avanzar.",
+   "support_skills": []
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemPainOffering",
+   "additional_text": "Desde nivel 14. Sobre un guerrero, cerca de tus pirómanos. Dura 6 segundos.",
+   "support_skills": []
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemElementalWeakness",
+   "additional_text": "Desde nivel 22. Para raros y jefes.",
+   "support_skills": []
+  }
+ ],
+ "inventory_slots": [
+  {
+   "inventory_id": "Weapon1",
+   "additional_text": "<gold>{Cetro con guerreros esqueleto}\nNiveles de esbirros y Espíritu."
+  },
+  {
+   "inventory_id": "Helm1",
+   "additional_text": "<gold>{Niveles de esbirros}"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "additional_text": "<gold>{Niveles de esbirros y Espíritu}"
+  },
+  {
+   "inventory_id": "Boots1",
+   "level_interval": [
+    16,
+    100
+   ],
+   "unique_name": "Bones of Ullr",
+   "additional_text": "<gold>{Huesos de Ullr}\nDe 20 a 30 % de eficiencia de reserva para no muertos."
+  }
+ ]
+}

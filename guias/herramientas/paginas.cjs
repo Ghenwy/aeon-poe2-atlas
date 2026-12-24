@@ -4,7 +4,7 @@ const num = n => Math.round(n).toLocaleString('es-ES'), pc = (v, d = 0) => (v >=
 const SELLO = { publicada: ['Publicada', 'Hay jugadores y guías que ya la usan. La ruta de pasivas es nuestra.'], propia: ['Propia, sin probar', 'Sale de nuestros cálculos. Nadie la ha publicado ni la hemos jugado todavía.'] };
 const sello = p => `<span class="sello ${p}" title="${SELLO[p][1]}">${SELLO[p][0]}</span>`;
 const cab = (raiz, act) => `<a class="saltar" href="#contenido">Ir al contenido</a>
-<header class="cab"><a class="marca" href="${raiz}index.html">Guías de invocaciones</a><span class="fase">En desarrollo</span><nav aria-label="Secciones">${[['index.html', 'Clases'], ['objetos.html', 'Objetos'], ['espectros.html', 'Espectros y bestias'], ['metodo.html', 'Método']].map(([u, t]) => `<a href="${raiz}${u}"${act === u ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></header>`;
+<header class="cab"><a class="atlas" href="${raiz}../index.html">AEON PoE2 · Atlas</a><a class="marca" href="${raiz}index.html">Guías de invocaciones</a><span class="fase">En desarrollo</span><nav aria-label="Secciones">${[['index.html', 'Clases'], ['objetos.html', 'Objetos'], ['espectros.html', 'Espectros y bestias'], ['metodo.html', 'Método']].map(([u, t]) => `<a href="${raiz}${u}"${act === u ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></header>`;
 const pie = C => `<footer class="pie"><p>Parche ${C.parche}. Revisado el ${C.fecha}. Datos del árbol: Grinding Gear Games. Cifras de gemas y objetos: Path of Building Community. Nombres en español: poe2db. Uso de cada build: poe.ninja.</p><p>Este sitio no está afiliado con Grinding Gear Games ni cuenta con su respaldo.</p></footer>`;
 // Espacio fijo entre cifra y %, solo en el texto visible
 const cifras = s => s.replace(/>([^<]+)</g, (_, t) => '>' + t.replace(/(\d)[ \u00a0]?%/g, '$1\u00a0%') + '<');
@@ -65,7 +65,7 @@ ${mejoras(b)}
 }
 exports.clase = (cl, C, B) => {
   const k = C.clases[cl], bs = k.builds.map(i => B[i]), orden = Object.keys(C.clases);
-  const extra = cl === 'bruja' ? `<aside class="aparte"><h2>Legión de fuego</h2><p>La guía de Bruja que ya estabas siguiendo, corregida para el 1.0.1. Pirómanos, espíritus y sabuesos, con calculadora de ejército.</p><p><a href="../PoE%202%20-%20Bruja%20invocadora%20-%20Legion%20de%20fuego.html">Abrir Legión de fuego</a> · <a href="../PoE%202%20-%20Bruja%20invocadora%20-%20Nivel%2050.html">Versión hasta nivel 50</a></p></aside>` : '';
+  const extra = cl === 'bruja' ? `<aside class="aparte"><h2>Legión de fuego</h2><p>La guía de Bruja que ya estabas siguiendo, corregida para el 1.0.1. Pirómanos, espíritus y sabuesos, con calculadora de ejército. También puedes <a href="../builds/legion-de-fuego.build" download>descargarla para el juego</a>.</p><p><a href="../PoE%202%20-%20Bruja%20invocadora%20-%20Legion%20de%20fuego.html">Abrir Legión de fuego</a> · <a href="../PoE%202%20-%20Bruja%20invocadora%20-%20Nivel%2050.html">Versión hasta nivel 50</a></p></aside>` : '';
   return doc(`${k.n}: builds de invocaciones · Path of Exile 2 ${C.parche}`, `${k.lema} Árbol punto a punto, gemas, objetos y archivo para el juego.`, '../', `${cab('../')}
 <main id="contenido"><div class="portada-clase"><p class="ruta"><a href="../index.html">Clases</a></p><h1>${h(k.n)}</h1><p class="entrada">${h(k.lema)}</p>
 ${bs.length > 1 ? `<nav class="pestanas" aria-label="Builds de ${h(k.n)}">${bs.map(b => `<a href="#${b.id}" data-pestana="${b.id}"><b>${h(b.t.nombre)}</b><span>${h(b.asc)}</span></a>`).join('')}</nav>` : ''}</div>

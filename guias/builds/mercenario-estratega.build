@@ -1,6 +1,7 @@
 {
  "name": "Jauría de guerra (Mercenario, Estratega)",
  "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/mercenario.html#mercenario-estratega",
  "description": "El Estratega presta a todos sus aliados el 25 % del daño de su arma, y sus efectos persistentes reservan la mitad. Lobos, enjambre y espíritus: muchos ataques rápidos que aprovechan cada punto de ese daño. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Mercenary1",
  "passives": [
@@ -573,6 +574,10 @@
   },
   {
    "inventory_id": "Gloves1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Treefingers",
    "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar el mazo a una mano y quitan su requisito de Fuerza."
   },

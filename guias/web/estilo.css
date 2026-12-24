@@ -35,6 +35,7 @@ button,input{font:inherit;color:inherit}
 
 .cab,main,.pie{padding-inline:max(var(--canal),50vw - 620px)}
 .cab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 34px;padding-block:18px;border-bottom:1px solid var(--losa)}
+.atlas{color:var(--ceniza);text-decoration:none}.atlas:hover{color:var(--hueso)}.atlas::after{content:"/";margin-left:14px;color:var(--veta)}.atlas+.marca{margin-left:-20px}
 .marca{font-weight:600;color:var(--oro);text-decoration:none}
 .fase{margin-right:auto;padding:4px 10px 5px;font-size:15px;line-height:1.1;color:#efd19c;border:1px solid #826637;border-radius:3px;white-space:nowrap}
 .cab nav{display:flex;flex-wrap:wrap;gap:2px 26px}

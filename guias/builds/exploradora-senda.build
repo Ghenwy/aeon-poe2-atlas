@@ -1,6 +1,7 @@
 {
  "name": "Dos comienzos (Exploradora, Rastreadora)",
  "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/exploradora.html#exploradora-senda",
  "description": "La Rastreadora puede comprar pasivas desde el inicio de la Hechicera, y además gana seis puntos. Con eso llega a la zona de esbirros sin cruzar medio árbol y conserva la evasión de la Exploradora. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Ranger3",
  "passives": [
@@ -610,6 +611,19 @@
  "inventory_slots": [
   {
    "inventory_id": "Weapon1",
+   "level_interval": [
+    0,
+    32
+   ],
+   "unique_name": "Trenchtimbre",
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 10. +1 o +2 al nivel de esbirros."
+  },
+  {
+   "inventory_id": "Weapon1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Chober Chaber",
    "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano. Engarza dos Runas de liderazgo mayores."
   },
@@ -627,6 +641,10 @@
   },
   {
    "inventory_id": "Gloves1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Treefingers",
    "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar el mazo a una mano y quitan su requisito de Fuerza."
   },

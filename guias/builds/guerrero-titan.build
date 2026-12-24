@@ -1,6 +1,7 @@
 {
  "name": "La horda del coloso (Guerrero, Titán)",
  "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/guerrero.html#guerrero-titan",
  "description": "Forma descomunal sube un 50 % el efecto de todas las pasivas pequeñas, y un árbol de esbirros está lleno de ellas. En nuestras cuentas, su árbol de invocador empata con el de la Bruja, y encima lleva la vida y la armadura de un Titán. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Warrior1",
  "passives": [
@@ -576,6 +577,19 @@
  "inventory_slots": [
   {
    "inventory_id": "Weapon1",
+   "level_interval": [
+    0,
+    32
+   ],
+   "unique_name": "Trenchtimbre",
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 10. +1 o +2 al nivel de esbirros."
+  },
+  {
+   "inventory_id": "Weapon1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Chober Chaber",
    "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. Pide Inteligencia: coge esos puntos de atributo en el árbol. Engarza dos Runas de liderazgo mayores."
   },
@@ -593,6 +607,10 @@
   },
   {
    "inventory_id": "Gloves1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Treefingers",
    "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar el mazo a una mano y quitan su requisito de Fuerza."
   },

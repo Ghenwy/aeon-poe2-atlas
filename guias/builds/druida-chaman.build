@@ -1,6 +1,7 @@
 {
  "name": "Espíritu desbordado (Druida, Chamán)",
  "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html#druida-chaman",
  "description": "Deja vacíos los huecos de viales y el Chamán te devuelve 40 de Espíritu por cada uno. Con tres huecos son 120: tres espectros más con el mismo equipo. Además, Sabiduría de los maji despierta un segundo efecto en tus runas e ídolos, y uno de ellos da un 20 % del daño como caos a todo el ejército. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Druid2",
  "passives": [
@@ -576,6 +577,19 @@
  "inventory_slots": [
   {
    "inventory_id": "Weapon1",
+   "level_interval": [
+    0,
+    32
+   ],
+   "unique_name": "Trenchtimbre",
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 10. +1 o +2 al nivel de esbirros."
+  },
+  {
+   "inventory_id": "Weapon1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Chober Chaber",
    "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu, desde el nivel 33. Pide unos 300 de Inteligencia cuando lo llevas a una mano. Engarza dos Runas de liderazgo mayores."
   },
@@ -593,6 +607,10 @@
   },
   {
    "inventory_id": "Gloves1",
+   "level_interval": [
+    33,
+    100
+   ],
    "unique_name": "Treefingers",
    "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar el mazo a una mano y quitan su requisito de Fuerza."
   },

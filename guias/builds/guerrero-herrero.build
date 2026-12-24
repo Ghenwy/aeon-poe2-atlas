@@ -1,6 +1,7 @@
 {
  "name": "Arma viviente (Guerrero, Herrero de Kitava)",
  "author": "AEON Guías",
+ "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/guerrero.html#guerrero-herrero",
  "description": "El Herrero de Kitava manifiesta una copia de su arma que pelea sola y no puede morir. Crece con tu arma y con tu Fuerza, así que sirve de compañera mientras tú también pegas. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Warrior3",
  "passives": [

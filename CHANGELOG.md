@@ -2,6 +2,16 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## Sin publicar
+
+### Guías
+
+- Cada runa e ídolo tiene ahora su porcentaje de daño, calculado. Cambian tres consejos: los de daño con órdenes rinden mucho menos que los Ídolos del primate, a los compañeros les conviene el Ídolo del adulador, y con ese mismo ídolo el Chamán sube un 17 % el daño de todo su ejército.
+- **Legión de fuego** también se puede descargar para el planificador del juego.
+- Los archivos `.build` enlazan a su ficha y separan el arma de campaña de la final según tu nivel.
+- Enlace de vuelta a la portada del Atlas.
+- **Duelista de sangrado.** Revisada contra el árbol 1.0.1: los 51 puntos siguen valiendo.
+
 ## 24-12-2026 · Se publica el proyecto completo
 
 ### Proyecto
