@@ -25,7 +25,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 
 | Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
 |---|---|---|---|---|
-| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los nueve ejércitos de Bruja y los cuatro de Druida, los ordena por daño y te lleva a lo que necesitas | 0.1.0 | 1.0.1 | Publicado, con los datos de las guías. Nueve tropas salen todavía como llamas, sin figura propia. Falta el optimizador para tu propio personaje |
+| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los nueve ejércitos de Bruja y los cuatro de Druida, los ordena por daño y te lleva a lo que necesitas | 0.2.0 | 1.0.1 | Publicado, con los datos de las guías. Nueve tropas salen todavía como llamas, sin figura propia. Falta el optimizador para tu propio personaje |
 | [**Guías**](#guías) | Nueve ejércitos de Bruja, cuatro de Druida y una guía de Cazadora, Guerrero y Duelista. Las demás clases, en estudio | 24-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3 | 1.0.1 | Tres nuevos para invocadores, sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
 | [**PathFinder**](pathfinder/README.md) | Desvíos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.5 | 1.0 | La demo web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |

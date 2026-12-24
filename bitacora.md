@@ -164,3 +164,15 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Sin comprobar.** Si el juego marca bien las asistencias por niveles en el planificador, y si deja poner Deliberación a la Guardia vaal: los datos dicen que sí, pero no hemos visto a nadie que la lleve.
 
 **Siguiente paso.** La Cazadora, con El gorila y El zoo ya calculados en una rama aparte. Falta adaptarla a estas etapas y rehacer su página de espectros, los objetos y el filtro de bestias.
+
+## 24-12-2026 · Cierre del día: la web al día
+
+**Decisión.** Ghenwy pide arreglar lo que haya, subirlo y sacar versión nueva de la web. Sale el Druida junto con la corrección de asistencias, Espíritu y atributos. La Cazadora nueva se queda en su rama local hasta terminarla, y en la web sigue la anterior con las correcciones generales.
+
+**Qué ha cambiado además.**
+
+- La portada dice de qué clase es cada ejército. Con dos clases ya no se deducía del nombre.
+- La figura de la Bruja salía en la cabecera del Druida, porque la regla valía para cualquier clase con tabla de ejércitos. Ahora es solo suya.
+- Cuatro comprobaciones salían en rojo en las etiquetas de versión. No fallaba el código: cada etiqueta repetía todas las pruebas y GitHub canceló las de macOS por falta de máquina. Las etiquetas ya no las lanzan.
+
+**Pendiente.** Terminar la Cazadora, dar figura a las nueve tropas que salen como llamas y al Druida, y probar en partida ejércitos, filtros y brújula.

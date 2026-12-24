@@ -28,9 +28,10 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Bruja: contábamos que un Mago de tormentas tiene al enemigo siempre electrocutado.** Son tres de cada cuatro segundos en mapas y nueve de cada diez al final.
 - En campaña, todas las guías llevan ya la Runa de la floración: a nivel 44 son 28 de Espíritu por un orbe de caos.
 
-### Portal
+### Portal · 0.2.0
 
 - Los cuatro ejércitos del Druida se pueden poner en pie y comparar con los de la Bruja. Los lobos y las avispas ya tienen figura.
+- Cada ejército dice de qué clase es, y «Elegir ejército» te lleva a la tabla con los trece.
 
 ### Filtros · NeverSink 1.0.3
 
