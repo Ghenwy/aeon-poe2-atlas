@@ -301,3 +301,14 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Corrección.** El encaje de la Mina Mawdun con una lámina era casual.
 - **Mapas de referencia.** Panel, reconocimiento y camino completo, sin láminas en Git. Sin partida que confirme que las 22 zonas de diseño fijo repiten el dibujo.
 - **Evidencia.** 129 pruebas Node y recorridos de interfaz en Chromium. **INCONCLUSO en partida.** Sin ejecutable nuevo. Siguiente paso, compilar y probar.
+
+## 24-12-2026 · alpha.5 · Vueltas atrás y medida repetible
+
+- **Medida.** `node tools/measure.mjs` recorre 88 láminas y juzga la flecha contra el mapa entero. Separa elegir mal la salida de dibujar mal la flecha.
+- **Causa hallada.** La línea azul real tiene huecos y el suelo se cuela por ellos. Con suelo a ambos lados la salida se tomaba por cerrada. En las capturas, 82 de 86. La flecha hacía retroceder con la salida delante.
+- **Cambio.** Una salida solo se cierra si detrás queda un hueco pequeño comprobado. Ante un borde ancho se apunta de frente. Un marcador a menos de 20 px no cuenta como alcanzado si hay pared.
+- **Guía.** Una línea del registro podía acreditar dos recompensas si la recuperación se ofrecía dos veces. Ahora cada línea explica una. La casilla de la Cantera Mawdun en el Atlas compartía nombre con la pregunta del paso y nacía desactivada.
+- **Avisos de la revisión de GitHub.** El visor a 1920 × 1080 queda fuera de la captura desde la v6. Se añade ese caso a la prueba de Rust.
+- **Descartado con datos.** Puntuar cada punto del borde por separado. Mejora el cruce y no el recorrido completo.
+- **Evidencia.** 78 % de los mismos 1.092 cruces, 83 % con pasillos de anchura real. 209 pruebas del proyecto, 17 de Rust con F9, diez recorridos de interfaz y cinco en WebView2 aislado con el ejecutable.
+- **LISTO_PARA_REVISION local.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · SHA-256 `C2E1A9544C296F42C3A17DA7D351156C3C6AF61C5C0E214373CD9B86763132B3`. **INCONCLUSO en partida.** Siguiente paso, diez cruces reales con F9.

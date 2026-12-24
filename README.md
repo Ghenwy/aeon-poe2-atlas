@@ -15,7 +15,7 @@ Guías de builds de invocaciones, filtros de objetos y una aplicación que te ac
 
 [**🧭 Abrir la web**](https://ghenwy.github.io/aeon-poe2-atlas/)　·　[Guías](#guías)　·　[Filtros](#filtros)　·　[PathFinder](pathfinder/README.md)　·　[Documentación](docs/README.md)　·　[English](pathfinder/docs/english.md)
 
-![Estado](https://img.shields.io/badge/estado-en_desarrollo-a87c39) ![Juego](https://img.shields.io/badge/PoE_2-parche_1.0.1-553872) ![PathFinder](https://img.shields.io/badge/PathFinder-0.1.0--alpha.4-20534e) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
+![Estado](https://img.shields.io/badge/estado-en_desarrollo-a87c39) ![Juego](https://img.shields.io/badge/PoE_2-parche_1.0.1-553872) ![PathFinder](https://img.shields.io/badge/PathFinder-0.1.0--alpha.5-20534e) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
 
 </div>
 
@@ -27,7 +27,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 |---|---|---|---|---|
 | [**Guías**](#guías) | Catorce builds de invocaciones en diez clases | 24-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3 | 1.0.1 | Tres nuevos para invocadores, sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
-| [**PathFinder**](pathfinder/README.md) | Desvíos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.4 | 1.0 | La demo web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
+| [**PathFinder**](pathfinder/README.md) | Desvíos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.5 | 1.0 | La demo web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
 | [**Portal**](portal/LEEME.md) | La web que reunirá todo lo anterior | Mockup | 1.0.0 | En construcción, con datos de ejemplo |
 
 Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de cada decisión, en la [bitácora](bitacora.md).

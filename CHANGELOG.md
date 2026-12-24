@@ -2,6 +2,14 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## Sin publicar
+
+### PathFinder · 0.1.0-alpha.5
+
+- La brújula ya no te hace volver atrás cuando tienes la salida delante, y ante una zona abierta apunta de frente. Falta probarla jugando.
+- Una recompensa del registro no se puede contar dos veces.
+- En el Atlas ya se puede marcar que has cruzado a la segunda explanada de la Cantera Mawdun.
+
 ## 24-12-2026 · Runas calculadas y filtros para invocadores
 
 ### Guías

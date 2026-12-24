@@ -91,16 +91,25 @@ Las comprobaciones anteriores contaban lecturas con flecha. Estas miden si la fl
 
 El [explorador](../src/tab-explore.js) trabaja con una sola rejilla de 3 px. Calcula lo que cuesta andar a cada tramo de la línea azul y elige el que más se aleja del terreno ya recorrido, con el camino contando el triple que la distancia ganada. Un peso menor hacía que dos salidas lejanas se turnaran y la flecha mandara de un lado al contrario. Los huecos cerrados quedan para el final. El centro de lo recorrido hace de entrada, porque en las láminas da el mismo resultado y no necesita rótulo.
 
-| 1.092 cruces en 93 láminas | v6.5 | alpha.4 |
-|---|---:|---:|
-| Acerca al destino | 23 % | 76 % |
-| Se desvía | 4 % | 9 % |
-| Sentido opuesto | 9 % | 8 % |
-| Pared | 0 % | 3 % |
-| Sin flecha | 63 % | 3 % |
+| 1.092 cruces en 93 láminas | v6.5 | alpha.4 | alpha.5 |
+|---|---:|---:|---:|
+| Acerca al destino | 23 % | 76 % | 78 % |
+| Se desvía | 4 % | 9 % | 9 % |
+| Sentido opuesto | 9 % | 8 % | 6 % |
+| Pared | 0 % | 3 % | 4 % |
+| Sin flecha | 63 % | 3 % | 3 % |
 
 En 30 capturas reales hay flecha en 28 y una más está ya en el destino. Antes, 19. Se descartó la línea azul de más de 155 px, que es la normal en zonas abiertas, y se exigía un rótulo a la vista.
 
-**Láminas como mapa.** Usar los otros ejemplos de la zona para adivinar el destino no mejora la exploración. Solo sirven si el mapa es uno de ellos. [tab-sheet.js](../src/tab-sheet.js) busca espejo, escala y posición, y solo habla con el 80 % de los muros explicados y 15 puntos sobre el siguiente. Con recorridos simulados reconoce el mapa en el 55 % de los casos tras 500 px, el 86 % tras 800 y el 96 % tras 1.200. Sin la lámina correcta se equivoca en 3 de 80, 1 de 69 y ninguno. En 22 zonas la fuente declara diseños fijos. Falta comprobarlo en partida.
+### Correcciones de alpha.5
+
+- **Salidas cerradas que no lo estaban.** La línea azul real tiene huecos y el terreno recorrido se cuela por ellos. Con suelo a ambos lados, el motor tomaba la salida por un hueco entre dos paseos y la dejaba para el final. En las capturas pasaba con 82 de las 86 marcadas así.
+- **Borde ancho.** En terreno abierto el borde rodea al personaje a la misma distancia. Se elegía el primer punto de la rejilla, sin más motivo. Ahora, entre los que cuestan hasta 30 px más que el más cercano, gana el que más se aleja de lo recorrido.
+
+**Repetir la medida.** `node tools/measure.mjs`, en medio minuto. Necesita las láminas locales de `python tools/sheets.py`. Recorre cada lámina por el camino bueno, la dibuja como TAB hasta ese punto y juzga la flecha contra el mapa entero. Usa pasillos de 29 px, la anchura habitual en las capturas, y con ellos alpha.5 acerca al destino en el 83 % de 1.269 cruces y se opone en el 6 %. Sabiendo de antemano la salida buena se quedaría en el 87 %, así que elegir mejor la salida ya da poco.
+
+**Lo que no mejora.** El recorrido completo sigue en unas 2,8 veces el más corto, igual que alpha.4. Solo conocer el destino lo baja a 1,4.
+
+**Láminas como mapa.** Usar los otros ejemplos de la zona para adivinar el destino no mejora la exploración. Solo sirven si el mapa es uno de ellos. [tab-sheet.js](../src/tab-sheet.js) busca espejo, escala y posición, y solo habla con el 80 % de los muros explicados y 15 puntos sobre el siguiente. Con recorridos simulados reconoce el mapa en el 48 % de los casos tras 300 px, el 74 % tras 500 y el 92 % tras 800. Sin la lámina correcta se equivoca en 5 de 72, 8 de 68 y 4 de 64, casi siempre con otra de la misma serie que comparte el principio. Con el mapa reconocido, el primer tramo es bueno en el 90 % de los casos y ninguno se opone. En 22 zonas la fuente declara diseños fijos. Falta comprobarlo en partida.
 
 **Validación de campo pendiente.** En un cruce natural, observar la zona, el objetivo, si el primer giro tiene paso y si el siguiente lleva hacia la rama esperada. Separar pared, retroceso, giro anunciado demasiado tarde y falta de señal. El recuento de flechas mide disponibilidad. Solo el recorrido real contrasta su utilidad.

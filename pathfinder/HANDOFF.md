@@ -1,6 +1,8 @@
 # AEON POE2 PathFinder · Relevo de desarrollo
 
-**24-12-2026 · 0.1.0-alpha.4 en desarrollo.** F9 usa un motor nuevo, [tab-explore.js](src/tab-explore.js). En los mismos 1.092 cruces simulados la flecha acerca al destino en 76 de cada 100, frente a 23 en la v6.5. [Qué cambió y cómo se midió](docs/motor-v64.md#motor-nuevo-en-alpha4). El motor anterior solo queda para **Analizar PNG**. Falta compilar el ejecutable y probar en partida.
+**24-12-2026 · Ensayo 0.1.0-alpha.5 de Windows.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · SHA-256 `C2E1A9544C296F42C3A17DA7D351156C3C6AF61C5C0E214373CD9B86763132B3`. Es la copia que hay que probar en partida. Lleva las láminas de referencia, así que no se puede distribuir. Sigue al motor nuevo de alpha.4, [tab-explore.js](src/tab-explore.js). En los mismos 1.092 cruces simulados la flecha acerca al destino en 78 de cada 100, frente a 23 en la v6.5. [Qué cambió y cómo se midió](docs/motor-v64.md#motor-nuevo-en-alpha4). El motor anterior solo queda para **Analizar PNG**. **INCONCLUSO en partida.**
+
+**Antes de tocar la brújula**, `node tools/measure.mjs`. Mide aciertos, no flechas. Lo que queda por ganar está en conocer el destino. Elegir mejor la salida ya da poco.
 
 **Mapas de referencia.** [tab-sheet.js](src/tab-sheet.js) reconoce el mapa entre las láminas de Exile-UI y [sheets-panel.js](src/sheets-panel.js) las enseña. Las láminas no están en Git. Para una compilación local, `python tools/sheets.py` y después `node tools/prepare.mjs --native --tab-lab --f9 --sheets`. Pendiente de decidir si se redistribuyen y si F9 puede leer las misiones con el OCR de Windows.
 

@@ -1,5 +1,9 @@
 # Repetir la verificación
 
+## alpha.5 · Medir aciertos, no flechas
+
+`node tools/measure.mjs` dice en cuántos cruces la flecha acerca al destino, cuántas veces reconoce el mapa y cuántas se equivoca. Necesita las láminas locales de `python tools/sheets.py`. Ejecutarlo antes y después de tocar `src/tab-explore.js`, `src/tab-route.js` o `src/tab-sheet.js`. [Última medida](../docs/motor-v64.md#correcciones-de-alpha5).
+
 ## alpha.4 · Explorador y mapas de referencia
 
 `node --test tests/explore.test.js tests/sheet.test.js` usa rejillas y mapas inventados. `python tests/e2e/junction.py --synthetic` recorre 119 escenas por la interfaz. `python tests/e2e/sheets.py` necesita las láminas locales de `python tools/sheets.py` y la edición preparada con `--sheets`. Dibuja la lectura a partir de una lámina, sin capturas. Las repeticiones privadas de `f9.py --dist` y de los cruces de Tumba, Mina y Cantera describen el motor anterior y ya no valen para F9.

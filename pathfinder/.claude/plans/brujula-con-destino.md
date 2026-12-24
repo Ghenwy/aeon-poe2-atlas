@@ -1,6 +1,6 @@
 # Brújula con destino
 
-- **Estado:** 24-12-2026. Hechos los pasos 1, 2, 4, 5, 6 y 7 en local, salvo llevar la simulación a `tools/`. El paso 3 y la publicación de las láminas esperan la decisión del jugador.
+- **Estado:** 24-12-2026. Hechos los pasos 1, 2, 4, 5, 6 y 7 en local. [Resultados](../../docs/motor-v64.md#motor-nuevo-en-alpha4). El recorrido completo mejora menos de lo previsto en el paso 2. El paso 3 y la publicación de las láminas esperan la decisión del jugador.
 - **Objetivo:** que la flecha lleve al objetivo de la zona y que F9 mantenga la guía al día.
 - **Causa que resuelve:** [contraste del 24-12-2026](../../docs/motor-v64.md#contraste-del-24-12-2026).
 - **Partida:** 23 % de cruces acerca al destino, 9 % en sentido opuesto, 63 % sin flecha, recorrido × 3,30.

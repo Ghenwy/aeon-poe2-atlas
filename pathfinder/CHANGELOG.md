@@ -1,6 +1,16 @@
 # CHANGELOG · AEON POE2 PathFinder
 
-## 0.1.0-alpha.4 · EN DESARROLLO
+## 0.1.0-alpha.5 · EN DESARROLLO
+
+### 24-12-2026 · Menos vueltas atrás · ensayo local
+
+- F9 ya no da por cerrada la salida que tienes delante cuando la línea azul tiene huecos. Eso hacía retroceder sin motivo.
+- Ante un borde azul ancho la flecha va de frente. Antes iba al primer punto del borde, que podía quedar a un lado.
+- Un destino a pocos pasos solo cuenta como alcanzado si no hay una pared en medio.
+- Cada línea del registro justifica una sola recompensa. Al aceptar la recuperación, la misma línea podía ofrecer otra que no habías cobrado.
+- La casilla **Ya crucé a la segunda explanada** de la Cantera Mawdun, en el Atlas, estaba siempre desactivada. Ya se puede marcar.
+
+## 0.1.0-alpha.4 · 24-12-2026
 
 ### 24-12-2026 · Brújula que responde siempre · ensayo local
 
