@@ -5,7 +5,7 @@
 
 # AEON POE2 PathFinder · Act I
 
-[Try the demo](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Offline download](https://github.com/Ghenwy/aeon-poe2-pathfinder/archive/refs/heads/gh-pages.zip) · [Map lab](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html)
+[Try the demo](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) · [Offline download](https://github.com/Ghenwy/aeon-poe2-atlas/archive/refs/heads/main.zip) · [Map lab](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/lab.html)
 
 A Spanish-language campaign companion with English zone names. Select your character, pick a zone and press **F8** or **Navegación**. The default route starts in Hunting Grounds. Select **Ver Villafrey** to visit Freythorn. Finish the three rituals, summon the King in the Mists and consume his skull before checking off the **+30 Spirit** reward.
 
@@ -25,6 +25,6 @@ A Spanish-language campaign companion with English zone names. Select your chara
 The guide uses community landmarks rather than your exact location. Directions depend on the entrance or landmark you select. The separate map lab uses a fictional area. Progress stays on this device. No account, AI runtime, automatic gameplay or continuous capture. The optional desktop log reader still needs in-game validation. Never upload your game logs to a public issue.
 
 
-[Try the eight fictional layouts](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants). Pick **Puente → Sur** to see two conflicting first steps. Set **Río → Este** to narrow it down to one. Clear the bridge and both remaining layouts agree on the first step. This is an experiment with a synthetic map. No game screen is captured.
+[Try the eight fictional layouts](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/lab.html#variants). Pick **Puente → Sur** to see two conflicting first steps. Set **Río → Este** to narrow it down to one. Clear the bridge and both remaining layouts agree on the first step. This is an experiment with a synthetic map. No game screen is captured.
 
 [Current status and open requirements](estado.md) · [Windows test checklist](prueba-windows.md) (both in Spanish).

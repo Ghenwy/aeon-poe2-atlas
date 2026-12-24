@@ -1,0 +1,4 @@
+#!/bin/sh
+# Revisa los commits que se van a publicar y corta la subida si llevan datos privados.
+# Se activa una vez en cada copia del repositorio: git config core.hooksPath .githooks
+exec node "$(git rev-parse --show-toplevel)/herramientas/revisar.mjs" --pre-push "$1"

@@ -1,6 +1,6 @@
 # Villafrey desde la entrada y brújula en las tres vistas
 
-22-12-2026 · Revisión local sobre [da3e196](https://github.com/Ghenwy/aeon-poe2-pathfinder/commit/da3e1968332658e22c2f4aa79f47167fa3b28f05) y la v5 de Windows identificada en el [relevo](../HANDOFF.md). Propuesta para RF-001, 003–005, 007–014 y 016–018 del [PRD](PRD.md). El ejecutable y los permisos siguen intactos.
+22-12-2026 · Revisión local sobre [da3e196](https://github.com/Ghenwy/aeon-poe2-atlas/commit/da3e1968332658e22c2f4aa79f47167fa3b28f05) y la v5 de Windows identificada en el [relevo](../HANDOFF.md). Propuesta para RF-001, 003–005, 007–014 y 016–018 del [PRD](PRD.md). El ejecutable y los permisos siguen intactos.
 
 **Objetivo del jugador.** Al entrar, ver qué merece la pena buscar y cómo se relacionan los objetivos. Al llegar al primer cruce, ver el próximo paso transitable si hay evidencia. Poder cambiar de tamaño y seguir jugando sin tener que pulsar de nuevo F9 para recuperar un resultado vigente.
 

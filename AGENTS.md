@@ -1,0 +1,40 @@
+# AEON PoE2 · Atlas · Carpeta principal
+
+Aquí están todos los desarrollos de Path of Exile 2 de Ghenwy. Este archivo es el punto de entrada para cualquier agente: qué hay, dónde se trabaja y cómo se comprueba. Las rutas son relativas a esta carpeta. **El repositorio es público.**
+
+## Mapa
+
+| Carpeta | Qué es | Empieza por |
+|---|---|---|
+| `pathfinder/` | **AEON POE2 PathFinder**, el atlas con brújula. Demo web y aplicación de escritorio (Tauri 2 y JavaScript) que guían la campaña | `HANDOFF.md` y `AGENTS.md` de esa carpeta |
+| `guias/` | Builds de invocaciones para las diez clases, con las herramientas que las calculan y generan. Casi todo es generado | `guias/LEEME.md` |
+| `filtros/1.0.1a/` | Filtros de objetos basados en NeverSink 1.0.1a. Una carpeta por versión | `verificacion.txt` y `bruja/verificacion.md` |
+| `portal/` | Fuente de la web | `LEEME.md` de esa carpeta |
+| `docs/` | Cómo encaja todo, cómo se publica y qué no se publica nunca | `docs/README.md` |
+| `herramientas/` | Control de privacidad y montaje de la web | `docs/publicar.md` |
+| `atlas/` | No es el Atlas que se publica. Solo en el PC de desarrollo, fuera de Git: herramientas aisladas de PathFinder y copias antiguas | `atlas/LEEME.md` |
+
+## Reglas
+
+1. Lee los documentos de «Empieza por» antes de tocar un desarrollo. Si sus reglas son más estrictas, mandan ellas.
+2. Todo commit acabará siendo público. Nada de credenciales, correos, nombres de personas, rutas absolutas, detalles del PC, `local/`, capturas, `Client.txt` ni datos del jugador. Antes de cada commit, `node herramientas/revisar.mjs`. [Política completa](docs/privacidad.md).
+3. Se trabaja en la rama local `trabajo`. Subir, unir a `main` y desplegar, solo si Ghenwy lo pide. [Cómo se publica](docs/publicar.md).
+4. No edites `atlas/historico/` ni `filtros/*/originales/`. Sirven para comparar y volver atrás.
+5. El juego lee los filtros de `Documentos/My Games/Path of Exile 2/`. Un cambio hecho aquí no se nota hasta copiarlo allí, comparar su SHA-256 y recargarlo en Opciones → Juego.
+6. Una guía nueva va en `guias/`. Una versión nueva de NeverSink va en `filtros/<versión>/`.
+7. El aviso **EN DESARROLLO** y el de no afiliación a Grinding Gear Games se quedan en el README y en todas las páginas de la web.
+
+## Estado
+
+La versión y el punto de cada pieza están en la tabla del [README](README.md#qué-hay-y-en-qué-punto-está). Lo pendiente, al final de la [bitácora](bitacora.md) y en `pathfinder/HANDOFF.md`. Actualízalos cuando cambien.
+
+## Comprobaciones
+
+| Qué | Comando desde esta carpeta |
+|---|---|
+| Herramientas, guías y motor de PathFinder | `node --test` |
+| Filtro de Bruja | `node filtros/1.0.1a/bruja/pruebas.cjs` |
+| Privacidad | `node herramientas/revisar.mjs` |
+| Montaje de la web | `node herramientas/componer-web.mjs` |
+
+El resto de pruebas de PathFinder (navegador, Rust y Windows) está en `pathfinder/tests/README.md`.

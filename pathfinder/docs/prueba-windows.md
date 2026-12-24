@@ -6,8 +6,8 @@
 
 ## 1. Abrir y cerrar la guía sin el juego
 
-1. En [Desktop](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/workflows/desktop.yml), abre una ejecución correcta de la rama principal de esta versión y descarga el artefacto **pathfinder-dev-Windows-X64**. GitHub puede pedir iniciar sesión. Descomprime todo en una carpeta nueva. Comprueba la revisión en `revision.txt`.
-2. El ejecutable de desarrollo es x64, sin firma ni instalador. Requiere WebView2. Ejecútalo como usuario normal. Si aparece una restricción de seguridad, detente y anota el mensaje. Puedes seguir con la [demo web](https://ghenwy.github.io/aeon-poe2-pathfinder/).
+1. En [Desktop](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/desktop.yml), abre una ejecución correcta de la rama principal de esta versión y descarga el artefacto **pathfinder-dev-Windows-X64**. GitHub puede pedir iniciar sesión. Descomprime todo en una carpeta nueva. Comprueba la revisión en `revision.txt`.
+2. El ejecutable de desarrollo es x64, sin firma ni instalador. Requiere WebView2. Ejecútalo como usuario normal. Si aparece una restricción de seguridad, detente y anota el mensaje. Puedes seguir con la [demo web](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/).
 3. Abre PowerShell en la carpeta extraída. Este ensayo abre la guía, comprueba que puede reducir la ventana a 400 × 580 y devolverle el tamaño anterior y sale. El resultado esperado es 0. Si se queda abierto más de 45 segundos, ciérralo y anótalo.
 
 ```powershell
@@ -65,4 +65,4 @@ node .\replay.mjs
 | ¿Cambió una recompensa sin confirmación? | |
 | ¿Hubo conflicto de foco, bloqueo o bajada de rendimiento? | |
 
-Una sesión satisfactoria solo acredita ese equipo y ese recorrido. La precisión por zona y el coste en FPS requieren más pruebas. [Plan de validación](https://github.com/Ghenwy/aeon-poe2-pathfinder/blob/main/docs/estado.md).
+Una sesión satisfactoria solo acredita ese equipo y ese recorrido. La precisión por zona y el coste en FPS requieren más pruebas. [Plan de validación](https://github.com/Ghenwy/aeon-poe2-atlas/blob/main/docs/estado.md).

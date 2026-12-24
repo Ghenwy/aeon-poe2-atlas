@@ -1,0 +1,36 @@
+# Cambios
+
+Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
+
+## Sin publicar
+
+### Proyecto
+
+- El proyecto pasa a llamarse **AEON PoE2 · Atlas**. El repositorio, que solo contenía PathFinder, reúne ahora guías, filtros, portal y aplicación.
+- La web abre con dos entradas. Las guías están en `/guias/` y la demo de PathFinder pasa a `/pathfinder/`.
+- Control automático de credenciales, rutas y datos personales antes de cada subida.
+- Nueva documentación del proyecto, créditos de terceros y aviso de no afiliación.
+
+### Guías
+
+- Sitio nuevo con catorce builds de invocaciones para las diez clases, en el parche 1.0.1. Cada una con árbol punto a punto, ascendencia, gemas, objetos y archivo `.build` para el planificador del juego. Son cálculos, sin jugar enteras.
+- Páginas de espectros y bestias, objetos comparados y método.
+- **Bruja invocadora · Nivel 50** y **Legión de fuego**, las guías anteriores. Ruta revisada para el parche 1.0.1. Los puntos 1 a 43 no cambian. Desde el 44 hay ruta nueva, porque la anterior pasaba por pasivas exclusivas del Oráculo.
+- **Duelista de sangrado.** Primeras 51 pasivas, con el árbol 1.0.0.
+
+### Filtros · NeverSink 1.0.1a
+
+- **Bruja.** Marca en morado el nivel de esbirros, en turquesa los dos engarces y en lavanda los candidatos por identificar.
+- **Duelista.** Oculta el equipo blanco y azul.
+
+### PathFinder · 0.1.0-alpha.4
+
+- Abrir el mapa del mundo ya no borra la zona ni los altares.
+- Los pasos que el registro del juego demuestra se marcan solos. El Espíritu, las resistencias y la vida se siguen confirmando a mano.
+- Atlas de los seis actos con 125 esquemas de zona.
+- Tres tamaños de visor en el ensayo de Windows.
+- Motor nuevo para la brújula. En simulación acerca al destino en 76 de cada 100 cruces, frente a 23 antes. Falta probarla en partida.
+
+## 15-12-2026 · PathFinder 0.1.0-alpha.1 a alpha.3
+
+- Primera demo pública: guía del acto I, laboratorio de mapas ficticios y ventana experimental de escritorio.

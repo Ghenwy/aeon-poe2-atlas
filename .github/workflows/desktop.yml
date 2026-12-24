@@ -3,17 +3,20 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'desktop/**'
-      - 'src/**'
-      - 'assets/**'
-      - 'tools/prepare.mjs'
-      - 'tools/replay.mjs'
-      - 'docs/prueba-windows.md'
-      - 'tests/desktop_smoke.py'
-      - '*.html'
+      - 'pathfinder/desktop/**'
+      - 'pathfinder/src/**'
+      - 'pathfinder/assets/**'
+      - 'pathfinder/tools/prepare.mjs'
+      - 'pathfinder/tools/replay.mjs'
+      - 'pathfinder/docs/prueba-windows.md'
+      - 'pathfinder/tests/desktop_smoke.py'
+      - 'pathfinder/*.html'
       - '.github/workflows/desktop.yml'
 permissions:
   contents: read
+defaults:
+  run:
+    working-directory: pathfinder
 jobs:
   reader:
     runs-on: ubuntu-24.04
@@ -42,10 +45,10 @@ jobs:
           path: |
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
-            desktop/target
-          key: pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('desktop/Cargo.toml') }}-${{ github.sha }}
+            pathfinder/desktop/target
+          key: pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pathfinder/desktop/Cargo.toml') }}-${{ github.sha }}
           restore-keys: |
-            pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('desktop/Cargo.toml') }}-
+            pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pathfinder/desktop/Cargo.toml') }}-
       - run: cargo test --locked --manifest-path desktop/Cargo.toml
       - run: cargo build --locked --manifest-path desktop/Cargo.toml
       - if: runner.os == 'Windows'
@@ -55,7 +58,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path kit | Out-Null
-          Copy-Item -Path desktop/target/debug/aeon-pathfinder.exe, desktop/Cargo.lock, docs/prueba-windows.md, tools/replay.mjs, LICENSE -Destination kit
+          Copy-Item -Path desktop/target/debug/aeon-pathfinder.exe, desktop/Cargo.lock, docs/prueba-windows.md, tools/replay.mjs, ../LICENSE -Destination kit
           $hash = (Get-FileHash kit/aeon-pathfinder.exe -Algorithm SHA256).Hash
           @("Commit $env:GITHUB_SHA", "SHA256 aeon-pathfinder.exe $hash") | Set-Content -Path kit/revision.txt -Encoding utf8
           Write-Output "Windows kit SHA256 $hash"
@@ -64,12 +67,12 @@ jobs:
         with:
           name: pathfinder-dev-${{ runner.os }}-${{ runner.arch }}
           if-no-files-found: error
-          path: kit/
+          path: pathfinder/kit/
       - uses: actions/upload-artifact@v4
         if: runner.os == 'macOS'
         with:
           name: pathfinder-dev-${{ runner.os }}-${{ runner.arch }}
           if-no-files-found: error
           path: |
-            desktop/target/debug/aeon-pathfinder
-            desktop/Cargo.lock
+            pathfinder/desktop/target/debug/aeon-pathfinder
+            pathfinder/desktop/Cargo.lock

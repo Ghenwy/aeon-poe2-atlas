@@ -1,0 +1,4 @@
+# Mismo fin de línea en cualquier equipo, para que las huellas y la web publicada coincidan byte a byte
+* text=auto eol=lf
+# Los filtros se comparan por SHA-256 con los instalados en el juego: no tocar ni un byte
+*.filter -text

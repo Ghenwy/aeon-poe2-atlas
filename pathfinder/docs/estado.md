@@ -10,7 +10,7 @@
 
 En Windows con PoE 2, el jugador confirmó que AEON identificó la zona inicial y el cambio al Cementerio y que siguió visible al volver al juego. Sin datos de latencia ni prueba de reinicio en partida. El jugador confirmó en el corte anterior que la ventana fijada permite jugar y que hacer clic en ella quita el foco a PoE 2. La fijación resultó difícil de encontrar. El nuevo [Atlas I–VI](patrones.md) pasó pruebas con WebView2 oculto y perfil temporal. Su precisión y ergonomía en partida siguen sin medir. La guía de objetivos permanece en el acto I. La web es un demostrador.
 
-[Demo del acto I](https://ghenwy.github.io/aeon-poe2-pathfinder/) · [Laboratorio](https://ghenwy.github.io/aeon-poe2-pathfinder/lab.html#variants) · [Requisitos](PRD.md) · [Historial](../bitacora.md) · [Versiones](../CHANGELOG.md)
+[Demo del acto I](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) · [Laboratorio](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/lab.html#variants) · [Requisitos](PRD.md) · [Historial](../bitacora.md) · [Versiones](../CHANGELOG.md)
 
 **Visor de Windows.** [Solo brújula](escritorio.md#solo-brújula-en-windows) en el código local. Paso de clics comprobado por consulta de destino Win32 fuera de pantalla, con contraprueba. Sigue pendiente la experiencia con PoE 2 y la restauración desde la barra de tareas o F8 global.
 
@@ -69,10 +69,10 @@ Esta tabla describe el alcance demostrado. Un requisito con prototipo conserva l
 
 ## Qué se ha comprobado
 
-- [Núcleo y navegador](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247652). 32 pruebas de Node por sistema en Windows, Linux y macOS, entre ellas una que recorre 16 × 23 combinaciones de origen y objetivo confirmando cada paso en una simulación. Chromium comprueba los dos demostradores, F8, cambios de perfil, avisos, descartes, guardado y corrección de pruebas, anchuras de 320 a 1024 px en compacto y ausencia de peticiones HTTP durante el uso local.
-- [Escritorio](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606). Pruebas de extracción y continuidad del registro sintético, compilación Windows x64 y cambio de tamaño real de la ventana en CI. [Paquete de ensayo](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606/artifacts/16893614608) para Windows x64 con guía de prueba y simulador.
-- En [macOS ARM64](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49572247606/job/152640642263) se han superado las dos pruebas del lector y la compilación. Quedan pendientes el arranque de la interfaz en Mac y la sesión en un equipo real.
-- [GitHub Pages](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49573117173/job/152643740975). Los 15 archivos servidos coinciden byte a byte con el paquete de la guía.
+- [Núcleo y navegador](https://github.com/Ghenwy/aeon-poe2-atlas/actions/runs/49572247652). 32 pruebas de Node por sistema en Windows, Linux y macOS, entre ellas una que recorre 16 × 23 combinaciones de origen y objetivo confirmando cada paso en una simulación. Chromium comprueba los dos demostradores, F8, cambios de perfil, avisos, descartes, guardado y corrección de pruebas, anchuras de 320 a 1024 px en compacto y ausencia de peticiones HTTP durante el uso local.
+- [Escritorio](https://github.com/Ghenwy/aeon-poe2-atlas/actions/runs/49572247606). Pruebas de extracción y continuidad del registro sintético, compilación Windows x64 y cambio de tamaño real de la ventana en CI. [Paquete de ensayo](https://github.com/Ghenwy/aeon-poe2-atlas/actions/runs/49572247606/artifacts/16893614608) para Windows x64 con guía de prueba y simulador.
+- En [macOS ARM64](https://github.com/Ghenwy/aeon-poe2-atlas/actions/runs/49572247606/job/152640642263) se han superado las dos pruebas del lector y la compilación. Quedan pendientes el arranque de la interfaz en Mac y la sesión en un equipo real.
+- [GitHub Pages](https://github.com/Ghenwy/aeon-poe2-atlas/actions/runs/49573117173/job/152643740975). Los 15 archivos servidos coinciden byte a byte con el paquete de la guía.
 - Cero instancias reales evaluadas para precisión direccional. La prueba de 368 recorridos comprueba el grafo escrito a mano. No demuestra el acierto de las flechas, la cobertura de una liga ni la existencia de todas las rutas en el cliente actual.
 
 ## Decisiones para la siguiente sesión

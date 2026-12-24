@@ -1,8 +1,8 @@
 # AEON POE2 PathFinder · Fiabilidad de la brújula
 
 **Plan de intervención y relevo para Codex Desktop · 16 de diciembre de 2026**  
-**Rama de trabajo** · [fix/alpha4-fiabilidad-brujula](https://github.com/Ghenwy/aeon-poe2-pathfinder/tree/fix/alpha4-fiabilidad-brujula)  
-**Base revisada** · [da3e196](https://github.com/Ghenwy/aeon-poe2-pathfinder/commit/da3e1968332658e22c2f4aa79f47167fa3b28f05) · [PR #1](https://github.com/Ghenwy/aeon-poe2-pathfinder/pull/1)  
+**Rama de trabajo** · [fix/alpha4-fiabilidad-brujula](https://github.com/Ghenwy/aeon-poe2-atlas/tree/fix/alpha4-fiabilidad-brujula)  
+**Base revisada** · [da3e196](https://github.com/Ghenwy/aeon-poe2-atlas/commit/da3e1968332658e22c2f4aa79f47167fa3b28f05) · [PR #1](https://github.com/Ghenwy/aeon-poe2-atlas/pull/1)  
 **Estado** · En desarrollo. Alpha.4 es el nombre de la iteración propuesta. Este documento no certifica una versión ni ordena cambiar el versionado.
 
 ## 0. Encargo directo para Codex Desktop
@@ -23,7 +23,7 @@ Lee este documento entero y contrástalo con la rama, el entorno Windows y las p
 
 ## 1. Foto inicial y calidad de la evidencia
 
-En la revisión de GitHub pasaron [núcleo e interfaz](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49719354067), [escritorio](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49719354087) y [Pages](https://github.com/Ghenwy/aeon-poe2-pathfinder/actions/runs/49719354101). La entrega integra Atlas editorial en seis actos, visor independiente, panel, lectura de escenas, laboratorio geométrico y estrategia de pruebas. Tres zonas tienen tratamiento visual especializado en el ensayo F9. La cobertura de contenido, la detección de zona y la capacidad de guiar dentro de ella son métricas diferentes.
+En la revisión de GitHub pasaron [núcleo e interfaz](https://github.com/Ghenwy/aeon-poe2-atlas/actions/runs/49719354067), [escritorio](https://github.com/Ghenwy/aeon-poe2-atlas/actions/runs/49719354087) y [Pages](https://github.com/Ghenwy/aeon-poe2-atlas/actions/runs/49719354101). La entrega integra Atlas editorial en seis actos, visor independiente, panel, lectura de escenas, laboratorio geométrico y estrategia de pruebas. Tres zonas tienen tratamiento visual especializado en el ensayo F9. La cobertura de contenido, la detección de zona y la capacidad de guiar dentro de ella son métricas diferentes.
 
 La [bitácora](../bitacora.md) recoge 89 pruebas Node, 10 de Rust de ensayo y 3 ordinarias, Chromium, registro ficticio, ocho regresiones de campaña y WebView2 aislado. La prueba sintética evalúa 38 escenas y 232 solicitudes. Reutiliza geometría entre escenas. No son 232 mapas independientes. CI prepara el adaptador simulado en Chromium. Una ejecución verde no confirma la lectura física de F9, la experiencia del visor durante el juego ni que la flecha alcance a Asinia.
 
@@ -45,10 +45,10 @@ Los enlaces de código apuntan al corte revisado. Las líneas pueden moverse. Bu
 
 | Prioridad | Hallazgo o sospecha | Prueba decisiva |
 |---|---|---|
-| P0 | [once y visit](https://github.com/Ghenwy/aeon-poe2-pathfinder/blob/da3e196/src/tab-panel.js#L143-L193) distinguen Cementerio, Tumba y Mausoleo. Fuera del piloto, la consulta general usa frontera o transportador. El modo y la lista de objetivos no siempre llegan al cálculo | Misma geometría y posición, cambiar solo el objetivo. Si no hay evidencia diferenciadora, exigir una propuesta identificada como exploración o abstención. Si hay dos puertas identificadas, comprobar que el destino sí cambia la elección |
-| P0 | [survey](https://github.com/Ghenwy/aeon-poe2-pathfinder/blob/da3e196/src/tab-route.js#L679-L725) es deliberadamente puntual. Fuera del piloto carece de continuidad de contorno entre lecturas | Dos observaciones compatibles, luego una ajena. Medir repetición de ramal y error por arrastrar memoria. Decidir si recordar algo ayuda realmente |
-| P0 | [render](https://github.com/Ghenwy/aeon-poe2-pathfinder/blob/da3e196/src/guide.js#L160-L185) invoca visit y este llama a clear, que por defecto borra previous. Puede perderse una referencia válida al repintar. El reinicio podría ser correcto si cambia la intención o visita | Reproducir con el panel real, una referencia y un repintado inocuo. Comparar con cambio de objetivo, perfil e instancia. No declarar bug solo por leer el código |
-| P0 | El paso común de [junction y advance](https://github.com/Ghenwy/aeon-poe2-pathfinder/blob/da3e196/src/tab-route.js#L551-L582) puede permitir acercarse al cruce sin distinguir el ramal correcto | Mostrar partes progresivas de mapas distintos y comparar la primera decisión antes de revelar la meta con la ruta real posterior |
+| P0 | [once y visit](https://github.com/Ghenwy/aeon-poe2-atlas/blob/da3e196/src/tab-panel.js#L143-L193) distinguen Cementerio, Tumba y Mausoleo. Fuera del piloto, la consulta general usa frontera o transportador. El modo y la lista de objetivos no siempre llegan al cálculo | Misma geometría y posición, cambiar solo el objetivo. Si no hay evidencia diferenciadora, exigir una propuesta identificada como exploración o abstención. Si hay dos puertas identificadas, comprobar que el destino sí cambia la elección |
+| P0 | [survey](https://github.com/Ghenwy/aeon-poe2-atlas/blob/da3e196/src/tab-route.js#L679-L725) es deliberadamente puntual. Fuera del piloto carece de continuidad de contorno entre lecturas | Dos observaciones compatibles, luego una ajena. Medir repetición de ramal y error por arrastrar memoria. Decidir si recordar algo ayuda realmente |
+| P0 | [render](https://github.com/Ghenwy/aeon-poe2-atlas/blob/da3e196/src/guide.js#L160-L185) invoca visit y este llama a clear, que por defecto borra previous. Puede perderse una referencia válida al repintar. El reinicio podría ser correcto si cambia la intención o visita | Reproducir con el panel real, una referencia y un repintado inocuo. Comparar con cambio de objetivo, perfil e instancia. No declarar bug solo por leer el código |
+| P0 | El paso común de [junction y advance](https://github.com/Ghenwy/aeon-poe2-atlas/blob/da3e196/src/tab-route.js#L551-L582) puede permitir acercarse al cruce sin distinguir el ramal correcto | Mostrar partes progresivas de mapas distintos y comparar la primera decisión antes de revelar la meta con la ruta real posterior |
 | P1 | Los vetos entre rejillas pueden producir silencios excesivos. Una discrepancia también puede indicar un muro real | Mantener el décimo punto como control. Comparar bloqueo, incertidumbre y falta de referencia. Prohibido sustituir consenso por mayoría sin evidencia independiente |
 | P1 | El HUD puede ocultar el sentido de una indicación, conservarla demasiado tiempo o confundir giro próximo y actual | Reproducir el ciclo de solicitud, respuesta, cambio de escena, rechazo y caducidad en src/hud.js y src/play.js. Comprobar qué entiende una persona antes de modificar el diseño |
 
