@@ -54,8 +54,8 @@ test('A reward here or next door comes before any trip',()=>{
 test('Trips are ordered by what they give, then by how long they take',()=>{
   const all=review([...act1,'vastiri','caravan','keth','deshar'],'deshar',{},{level:44});
   // Freythorn and the Hunting Grounds are one trip, as are Clearfell and its burrow.
-  assert.deepEqual(zones(all.behind),['frey','hunt','keth','clear','mud','titans','sekhemas']);
-  const [frey,hunt,keth,clear,mud]=all.behind;
+  assert.deepEqual([zones(all.behind),zones(all.other)],[['keth','titans','sekhemas'],['frey','hunt','clear','mud']]);
+  const [keth]=all.behind,[frey,hunt,clear,mud]=all.other;
   // Never entered: travel to the known waypoint next to it and walk.
   assert.deepEqual([frey.to,frey.walk],['hunt',1]);
   assert.deepEqual([hunt.to,hunt.walk],['hunt',0]);
@@ -69,14 +69,41 @@ test('Done, skipped and not applicable leave the list, pending is certain',()=>{
   const status={spirit:'done',crow:'skip',beira:'na','mission.kabala':'pending'};
   const r=review([...act1,'vastiri','keth','deshar'],'deshar',status);
   assert.deepEqual([r.done,r.total],[1,7]);
-  for(const zone of ['frey','hunt','clear'])assert.ok(!zones(r.behind).includes(zone),zone);
+  assert.deepEqual(zones(r.other),['mud']);
   const keth=r.behind.find(s=>s.zone==='keth');
   assert.equal(keth.items[0].sure,true);
-  assert.equal(r.behind.find(s=>s.zone==='mud').items[0].sure,false);
-  // A whole log without the line of a book settles that book, and nothing else.
+  assert.equal(r.other[0].items[0].sure,false);
+  // A whole log settles a book without its line and what is in a zone never entered.
   const whole=review(act1,'manor',{},{whole:true}).behind;
   assert.deepEqual(whole.flatMap(s=>s.items.map(i=>[i.key,i.sure])),
-    [['spirit',false],['crow',true],['beira',false],['mission.devourer2',false]]);
+    [['spirit',true],['crow',true],['beira',false],['mission.devourer2',true]]);
+});
+
+test('What another act left behind waits apart, wherever the player is',()=>{
+  const third=[...act1,'vastiri','keth','titans','deshar','marsh','jungle','machinery','matlan','drowned','apex'];
+  const real=(here,visited=third,more={})=>Left.review({visited,status:{},...more},here);
+  // The first game: in the third act the first thing on the list was from the first one.
+  const apex=real('apex');
+  assert.deepEqual(zones([...apex.now,...apex.behind]),['azak','jungle','venom','machinery','chaos']);
+  assert.ok(zones(apex.other).includes('clear')&&zones(apex.other).includes('keth'));
+  assert.ok(!zones(apex.other).some(zone=>zones(apex.behind).includes(zone)));
+  // A hideout or a side area of no act: the act the character has reached.
+  for(const here of [null,'azakVillage'])assert.deepEqual(zones(real(here).behind),zones(apex.behind),String(here));
+  // Back in the first one on purpose, its own come first.
+  const back=real('town');
+  assert.ok(zones(back.behind).includes('clear')&&zones(back.other).includes('jungle'));
+  // The numbers of the ring and of what is still ahead do not change.
+  assert.equal(apex.ahead,back.ahead);
+});
+
+test('Only what the log proves is missing is told as missing',()=>{
+  const sure=(whole,visited=['clear','wood','hunt','farms'])=>Object.fromEntries(['now','behind','other']
+    .flatMap(list=>review(visited,'farms',{},{whole})[list]).flatMap(s=>s.items).map(i=>[i.key,i.sure]));
+  // A book without its line and a zone never entered. The cold of Beira leaves
+  // no trace, so it may be taken.
+  assert.deepEqual(sure(true),{spirit:true,crow:true,beira:false,'mission.devourer2':true});
+  // Without the whole story nothing is certain.
+  assert.ok(Object.values(sure(false)).every(one=>!one));
 });
 
 test('Rewards of one zone share one trip and one stop',()=>{
@@ -96,6 +123,11 @@ test('Moving on tells once what stays behind',()=>{
   assert.deepEqual(left(upTo('farms'),'farms'),[]);
   assert.deepEqual(left(upTo('manor'),'hunt'),[]);
   assert.deepEqual(left({visited:[],status:{}},'manor'),[]);
+  // With the log behind, what it cannot know is not told as left.
+  const {visited}=upTo('clear');
+  assert.deepEqual(left({visited,status:{}},'tangle'),['beira','mission.devourer2']);
+  assert.deepEqual(left({visited,status:{},whole:true},'tangle'),['mission.devourer2']);
+  assert.deepEqual(left({visited,status:{beira:'pending'},whole:true},'tangle'),['beira','mission.devourer2']);
 });
 
 test('An empty or unknown past never invents anything',()=>{
@@ -131,8 +163,8 @@ test('Every permanent reward has a place in the order and turns up in time',()=>
     if(at===last)continue;
     // One step later in the campaign, it is on the list with a way to get there.
     const walked=Left.stages.slice(0,at+2).flat();
-    const {now,behind}=Left.review({visited:walked,status:{}},'nowhere');
-    const stop=[...now,...behind].find(s=>s.items.some(i=>i.key===item.key));
+    const {now,behind,other}=Left.review({visited:walked,status:{}},'nowhere');
+    const stop=[...now,...behind,...other].find(s=>s.items.some(i=>i.key===item.key));
     assert.ok(stop?.to&&stop.walk<=1,item.key);
   }
   const {total,ahead}=Left.review({visited:[],status:{}},null);

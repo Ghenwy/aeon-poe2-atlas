@@ -4,6 +4,7 @@
 const Left=(()=>{
   const node=typeof module!=='undefined';
   const areas=node?require('./areas'):Areas;
+  const acts=new Map((node?require('./itineraries'):Itineraries).flatMap((zones,i)=>zones.map(([id])=>[id,i+1])));
   // Zones in the order of the main quest. The zones of a line open together,
   // so a reward is late only once a later line has been reached. The quest
   // can be finished without ever entering the ones marked with "?".
@@ -79,6 +80,10 @@ const Left=(()=>{
   const catalog=()=>node?require('./permanents').list:Permanents.list;
   const tier=stop=>Math.min(...stop.items.map(item=>tiers.indexOf(item.type)));
   const reached=visited=>Math.max(-1,...visited.map(id=>stage.get(id)??-1));
+  // Certainly missing. The player said so or, if the log has followed the
+  // character since the first zone, it lacks the line every book leaves or has
+  // never been where the reward is. Of the rest the log knows nothing.
+  const missing=({status,visited=[],whole},item)=>status[item.key]==='pending'||!!whole&&(item.type==='passive'||!visited.includes(item.zone));
 
   // Nearest zone the player can travel to, and the doors to cross from it.
   function reach(zone,known){
@@ -105,9 +110,7 @@ const Left=(()=>{
       const travel=zone===here?'here':door?'next':at<last?'trip':null;
       if(!travel){ahead++;continue;}
       if(!stops.has(zone))stops.set(zone,{zone,travel,...travel==='trip'?reach(zone,known):{to:null,walk:0},items:[],why:[]});
-      // Every book leaves a line. Without one it is certainly missing, if the
-      // log has followed this character since the first zone.
-      stops.get(zone).items.push({...item,sure:status[item.key]==='pending'||item.type==='passive'&&!!profile.whole});
+      stops.get(zone).items.push({...item,sure:missing(profile,item)});
     }
     const list=[...stops.values()];
     for(const stop of list){
@@ -118,10 +121,14 @@ const Left=(()=>{
     }
     const rank=(a,b)=>tier(a)-tier(b)||a.walk-b.walk||stage.get(a.zone)-stage.get(b.zone);
     // Everything reached from one waypoint is a single trip.
-    const trips=Map.groupBy(list.filter(s=>s.travel==='trip').sort(rank),s=>s.to||s.zone);
+    const trips=[...Map.groupBy(list.filter(s=>s.travel==='trip').sort(rank),s=>s.to||s.zone).values()].flat();
+    // What another act left behind can wait. Where the act of this zone is not
+    // known, such as a hideout, it is the one the character has reached.
+    const act=acts.get(here)??acts.get(stages[last]?.[0]),ofAct=s=>acts.get(s.zone)===act;
     return {
       now:list.filter(s=>s.travel!=='trip').sort((a,b)=>(a.travel==='next')-(b.travel==='next')||rank(a,b)),
-      behind:[...trips.values()].flat(),
+      behind:trips.filter(ofAct),
+      other:trips.filter(s=>!ofAct(s)),
       ahead,
       done:items.filter(item=>status[item.key]==='done').length,
       total:items.filter(item=>status[item.key]!=='na').length
@@ -129,11 +136,13 @@ const Left=(()=>{
   }
 
   // What stays in the stretch the player moves on from. Only the first time a
-  // later one is reached, so a trip to town or back never repeats it.
+  // later one is reached, so a trip to town or back never repeats it. If the
+  // log follows the character, only what is certain: the rest may be taken.
   function leaving(profile,to,items=catalog()){
     const from=reached(profile.visited||[]);
     if(from<0||!(stage.get(to)>from))return [];
-    return items.filter(item=>stage.get(item.zone)>=from&&stage.get(item.zone)<stage.get(to)&&!closed.includes(profile.status[item.key]))
+    return items.filter(item=>stage.get(item.zone)>=from&&stage.get(item.zone)<stage.get(to)&&!closed.includes(profile.status[item.key])&&
+      (!profile.whole||missing(profile,item)))
       .sort((a,b)=>tiers.indexOf(a.type)-tiers.indexOf(b.type));
   }
   return {stages,tiers,ring,review,leaving};

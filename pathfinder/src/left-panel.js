@@ -81,25 +81,39 @@ function createLeftPanel(){
       return line;
     }));
   }
+  // Beside the game there is room for one thing: what is here or certainly
+  // missing in this act. If nothing is, one question about what the log cannot
+  // know, which two buttons settle.
+  function beside(stops){
+    const at=stops.find(stop=>stop.travel==='here'),late=stops.filter(stop=>stop!==at&&stop.items.some(item=>item.sure));
+    const first=at||late[0],doubt=!notice&&!first&&stops[0]?.items[0];
+    $('leftLine').hidden=!first&&!notice;
+    $('leftLine').textContent=notice||first&&(late.length?'Te dejas '+late.length+' · ':'')+
+      (at?'Aquí: '+gains(at.items):zone(first.zone)+': '+gains(first.items.filter(item=>item.sure)));
+    $('leftAsk').hidden=!doubt;
+    if(!doubt)return;
+    $('leftAskText').textContent=doubt.gain+' · '+zone(doubt.zone);
+    $('leftYes').onclick=()=>setStatus(doubt.key,'done');
+    $('leftNo').onclick=()=>setStatus(doubt.key,'pending');
+  }
   function show(profile,here){
-    const {now,behind,ahead,done,total}=Left.review({...profile,visited:[...profile.visited,here]},here);
-    const stops=[...now,...behind];
-    const late=behind.length+now.filter(stop=>stop.travel==='next').length;
+    const {now,behind,other,ahead,done,total}=Left.review({...profile,visited:[...profile.visited,here]},here);
+    const main=[...now,...behind],stops=[...main,...other];
     $('leftCount').textContent=done+' de '+total;
     $('leftMeter').max=total;
     $('leftMeter').value=done;
     $('leftNotice').hidden=!notice;
     $('leftNotice').textContent=notice;
-    $('leftStops').replaceChildren(...stops.map((stop,i)=>row(stop,i+1,i===0)));
-    $('leftOrder').hidden=stops.length<2;
-    $('leftEmpty').textContent=(stops.length?'':'Nada pendiente hasta aquí. ')+
+    $('leftStops').replaceChildren(...main.map((stop,i)=>row(stop,i+1,i===0)));
+    $('leftOrder').hidden=main.length<2;
+    $('leftOther').hidden=!other.length;
+    $('leftOther').firstElementChild.textContent='En otros actos · '+other.length;
+    $('leftOther').lastElementChild.replaceChildren(...other.map((stop,i)=>row(stop,main.length+i+1,false)));
+    $('leftEmpty').textContent=(main.length?'':other.length?'Nada pendiente en este acto. ':'Nada pendiente hasta aquí. ')+
       (ahead===1?'Queda 1 mejora más adelante.':ahead?'Quedan '+ahead+' mejoras más adelante.':'');
     collected(profile);
     compare(profile,stops);
-    const [first]=stops;
-    $('leftLine').hidden=!first&&!notice;
-    $('leftLine').textContent=notice||first&&(late?'Te dejas '+late+' · ':'')+
-      (first.travel==='here'?'Aquí: ':zone(first.zone)+': ')+gains(first.items);
+    beside(main);
   }
   $('leftFile').onclick=()=>$('file').click();
   $('leftLine').onclick=()=>{

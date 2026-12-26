@@ -10,7 +10,9 @@ El panel que abre el lateral de PathFinder. Dice qué mejoras permanentes has de
 | Web | Pulsar **Leer mi Client.txt** y elegir el archivo, aquí o en el optimizador | Lee el registro entero en tu navegador y marca lo que demuestra, también con **Deshacer**. Para ponerlo al día, vuelve a elegirlo |
 | Sin registro | Elegir tu zona | Supone que has pasado por las anteriores y lista sus mejoras para que las confirmes |
 
-Al avanzar a un tramo nuevo de la campaña, un aviso dice lo que se queda en el anterior. Sale una sola vez y no al volver al campamento a vender. En modo compacto queda una línea con cuántas te dejas y cuál es la siguiente.
+Al avanzar a un tramo nuevo de la campaña, un aviso dice lo que se queda en el anterior. Sale una sola vez y no al volver al campamento a vender. En modo compacto queda una línea con cuántas te dejas en este acto y cuál es la siguiente.
+
+**Solo afirma lo que sabe.** «Te dejas» sale con lo que falta seguro: lo que has dicho tú, un libro sin su aviso o algo de una zona en la que nunca has entrado. Lo que el registro no puede saber lo pregunta en modo compacto, de una en una y solo del acto en el que estás: **¿La tienes ya?**, con Sí y No.
 
 ## Qué demuestra el registro
 
@@ -37,8 +39,10 @@ Cada mejora recogida dice de dónde sale la marca: el registro, la lista de misi
 ## En qué orden
 
 1. Lo que está en tu zona y lo que se abre desde ella.
-2. Los viajes, por lo que dan: espíritu, pasivas, resistencias, vida, maná, viales, elecciones y ascendencia. Es el orden del [PRD](PRD.md#diseño-del-centro-y-overlay). La ascendencia va al final porque su prueba es lo que más tarda.
+2. Los viajes dentro del acto en el que estás, por lo que dan: espíritu, pasivas, resistencias, vida, maná, viales, elecciones y ascendencia. Es el orden del [PRD](PRD.md#diseño-del-centro-y-overlay). La ascendencia va al final porque su prueba es lo que más tarda.
 3. A igualdad, el camino más corto desde un punto de ruta. Dos mejoras que se alcanzan desde el mismo punto cuentan como un viaje.
+
+Lo de otros actos va plegado aparte, en **En otros actos**, con el mismo orden, y no sale en modo compacto. En una zona sin acto conocido, como un refugio, cuenta el acto al que has llegado. En la primera prueba en partida, en el acto III, lo primero que salía era una resistencia del acto I que el registro no sabe si está recogida.
 
 Una mejora solo se considera atrás cuando la misión principal ya va por un tramo posterior. Keth y el Valle de los titanes se abren a la vez, así que ir primero a uno no deja atrás el otro.
 
