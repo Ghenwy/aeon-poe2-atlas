@@ -38,6 +38,9 @@ parser.add_argument('--grafica', metavar='TIPO', help='Usa la tarjeta gráfica: 
 op = parser.parse_args()
 if 'TALLER' not in os.environ:
     parser.error('Define TALLER con la carpeta de trabajo, fuera del portal.')
+# Un render se lleva la gráfica entera: con el juego abierto, no
+if os.name == 'nt' and b'PathOfExile' in subprocess.run(['tasklist'], capture_output=True).stdout:
+    parser.error('Path of Exile 2 está abierto. Ciérralo y vuelve a lanzarlo.')
 taller = Path(os.environ['TALLER']).resolve()
 taller.mkdir(parents=True, exist_ok=True)
 os.environ['TALLER'] = str(taller)
