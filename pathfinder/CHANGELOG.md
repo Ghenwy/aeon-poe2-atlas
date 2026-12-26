@@ -4,6 +4,11 @@
 
 La alpha.6 y la alpha.7 fueron ensayos locales.
 
+### 26-12-2026 · Descarga para Windows
+
+- La primera versión que se puede descargar. Un ZIP con el programa, cómo abrirlo y las licencias. No se instala nada y no va firmado. [Qué lleva y qué no](docs/escritorio.md#descargar).
+- Sin la brújula que lee el mapa ni los precios, que siguen en pruebas. Por eso el botón **Solo brújula** no sale: **Ver sin clics** abre el mismo visor.
+
 ### 26-12-2026 · Siguiente pasiva
 
 - Una casilla nueva, apagada de fábrica, dice qué pasiva te toca al subir de nivel, según la guía del ejército que sigues. Con un trozo de tu árbol, lo que da y las tres siguientes. Solo en la aplicación de Windows. [Cómo decide y qué lee](docs/siguiente-pasiva.md).

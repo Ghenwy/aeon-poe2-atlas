@@ -88,7 +88,7 @@
 /* Franja de PathFinder. Está al final y su ilustración pesa 285 KB: portada.js la pide al acercarse */
 .puerta{--vista:none}.puerta.cerca{--vista:url(../img/pathfinder.jpg)}
 .puerta{position:relative;min-height:min(640px,86vh);display:grid;align-items:center;background:linear-gradient(90deg,#060b0be0,#060b0b66 45%,transparent 70%),var(--vista) 70% 50%/cover #060b0b}
-.puerta .dentro{padding:80px 0}.puerta p{margin:18px 0 26px;max-width:38ch;text-shadow:0 1px 10px #000}
+.puerta .dentro{padding:80px 0}.puerta p{margin:18px 0 26px;max-width:38ch;text-shadow:0 1px 10px #000}.puerta p+p{margin-top:-12px}
 
 @media (max-width:1000px){
   .mando{grid-template-columns:112px 1fr}.mando .tropas{grid-column:1/-1;margin-top:6px}.tropas{grid-auto-rows:104px}

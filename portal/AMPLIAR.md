@@ -28,7 +28,7 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 | Grupo de insectos | `enjambre.py` | Dos formaciones y un ciclo de aleteo de 12 fotogramas |
 | Gema, joya o cetro | `relicario.py` | Facetas, engastes y metales |
 | Algo que flota | `crane.py` | Pieza suelta con luz propia |
-| Personaje de una clase | `druida.py` o `bruja.py` | Figura grande que preside la escena |
+| Personaje de una clase | `mercenario.py`, `hechicera.py`, `druida.py` o `bruja.py` | Figura grande que preside la escena. `carne.py` funde los músculos sobre el esqueleto |
 
 **3. Itera en borrador.** Con `TALLER` y el esqueleto preparados, prueba una pose al 50 % y suma las luces. El borrador sustituye los PNG de esa pose en el taller. Vuelve a renderizar en calidad final antes de empaquetar.
 

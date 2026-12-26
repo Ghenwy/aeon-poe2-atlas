@@ -43,14 +43,16 @@ Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruj
 
 - `css/aeon.css`: el estilo común. `css/portal.css`: solo la portada. `css/coleccion.css`: solo el bestiario. `css/guia-visual.css`: solo el catálogo.
 - `js/aeon.js`: luces, muro y cabecera. `js/escena.js`: la nave y el camino con profundidad.
+- Todo lo que se anima pregunta a `Aeon.toca` si le toca dibujar: 60 veces por segundo como mucho y 30 en reposo. Y todo lienzo WebGL se pide con `Aeon.lienzo`, que lo suelta al salir de la página. Sin eso, 24 páginas seguidas ocupaban 1,8 GB de gráfica.
 - `js/talla.js`: el árbol que va tallado en el muro. `js/datos-escenas.js`: las imágenes de las escenas, porque con doble clic el navegador no deja leerlas sueltas.
 - `js/ejercito.js`: nombre, luz y retrato de cada tropa, y el reparto del Espíritu. Es el mismo reparto de `guias/herramientas/ejercito.cjs`.
 - `js/mando.js`: el panel y el orbe. `js/portada.js`: el resto de la portada. Con `?e=bruja-zombis` empieza por ese ejército.
-- `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama con el color de su familia. La luz de cada líder está en `LIDERES`.
+- `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama con el color de su familia. La luz de cada líder está en `LIDERES`. Dibuja con la gráfica, a través de un pincel que entiende las órdenes 2D que usa la escena: `drawImage`, giros, escalas y recortes rectos.
 - `js/coleccion.js`: fichas, poses y efectos del bestiario.
 - `js/arbol.js`: el árbol de la portada y los sellos de ascendencia.
 - `js/resumen.js`: el resumen de `Client.txt` que comparten las páginas, para que el jugador elija el archivo una sola vez. Vuelve a escribir solo las líneas que reconoce, así que el chat no pasa, y cambia los nombres por un número. Quita las zonas y los niveles que se repiten, y no pierde ninguna pasiva ni ningún punto. Guarda hasta 1 MB: si no cabe, deja fuera las partidas más viejas y lo dice en `recortado`, para que nadie cambie un personaje entero por uno a medias. La página que lo use tiene que decirlo y dejar borrarlo.
 - `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
+- `img/legion/media/`: las mismas figuras a mitad de tamaño, para móviles y pantallas de hasta 1080p. `python portal/herramientas/3d/mediana.py` las rehace.
 - `img/legion/`: renders de la nave, la tropa, la Bruja, el Druida y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
 
 Para actualizar el árbol tras un parche, desde la raíz del repositorio. Escribe también `js/talla.js`:
@@ -68,7 +70,8 @@ Si cambia el aspecto de una cabecera, `python -B portal/herramientas/tarjetas.py
 ## Pruebas
 
 - `npm test` comprueba, sin navegador, que cabeceras, avisos, tropas, cuentas y colores coinciden con las guías, los filtros y PathFinder.
-- `python -B portal/herramientas/comprobar-coleccion.py` abre el portal, las guías y PathFinder como con doble clic, a 360, 820 y 1440 px, con y sin movimiento. Pasa revista a todos los ejércitos y a todas las fichas. Necesita Playwright para Python y Chromium.
+- `python -B portal/herramientas/comprobar-coleccion.py` abre el portal, las guías y PathFinder como con doble clic, a 360, 820 y 1440 px, con y sin movimiento. Pasa revista a todos los ejércitos y a todas las fichas. Necesita Playwright para Python y Chromium. Con `MOTOR=firefox` o `MOTOR=webkit` usa ese navegador. En Windows, WebKit dibuja sin gráfica y va lento: pruébalo con `reduce`.
+- `python -B portal/herramientas/comparar-navegadores.py` mide las imágenes, dibujos y campos de todas las páginas en Firefox y en WebKit, y falla si no miden lo mismo que en Chromium o si una página se sale. Antes, `node herramientas/componer-web.mjs`. En cada propuesta se pasa solo la de Firefox. La de WebKit tarda en GitHub más de veinte minutos, así que hazla en local.
 - `node portal/herramientas/cobertura.cjs` cuenta qué tropas de las guías tienen lámina y retrato.
 
 ## Reglas

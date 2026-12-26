@@ -27,10 +27,13 @@ test('the licences are those of the crates inside the program',async()=>{
     'Sin archivo de licencia en su paquete. Valen los textos de esa misma licencia que hay arriba.\n\nhoja 1.0.0 (MPL-2.0), Pepa']);
 });
 
-// What GitHub shows and what goes inside the ZIP tell the same story.
+// The web, GitHub and the file inside the ZIP tell the same story.
 test('the download says how to open it, what it does not carry and who is not behind it',()=>{
-  assert.ok(read('.github/workflows/programa.yml').includes(read('pathfinder/tools/package.mjs').match(/ZIP='([^']+)'/)[1]));
-  for(const name of ['pathfinder/desktop/LEEME.txt','pathfinder/desktop/version.md']){
+  const zip=read('pathfinder/tools/package.mjs').match(/ZIP='([^']+)'/)[1],page=read('pathfinder/index.html');
+  assert.ok(read('.github/workflows/programa.yml').includes(zip));
+  assert.ok(page.includes('href="https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest/download/'+zip+'"'));
+  assert.ok(page.includes('id="programa"')&&read('portal/index.html').includes('href="../pathfinder/index.html#programa"'));
+  for(const name of ['pathfinder/index.html','pathfinder/desktop/LEEME.txt','pathfinder/desktop/version.md']){
     const text=read(name).replace(/\s+/g,' ');
     for(const words of ['La brújula y los precios están en pruebas y no vienen en','no va firmado','Más información','Ejecutar de todas formas',"isn't affiliated with or endorsed by"])assert.ok(text.includes(words),name+': '+words);
     assert.match(text,/en desarrollo/i);

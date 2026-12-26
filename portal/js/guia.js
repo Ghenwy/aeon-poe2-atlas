@@ -8,6 +8,8 @@
     ["Estandarte de guerra", "Brasa. Hace que los demás peguen más.", "var(--brasa)", "estandarte"],
     ["Bruja", "Alma. Ilumina con su cetro.", "#7fe8d0", "invocadora"],
     ["Druida", "Bestia. Las hojas salen de sus manos.", "var(--bestia)", "druida"],
+    ["Hechicera", "Brasa. La arena le obedece.", "var(--brasa)", "hechicera"],
+    ["Mercenario", "Brasa. La chispa está en su granada.", "var(--brasa)", "mercenario"],
     ["Mago de escarcha", "Escarcha. Protege a los demás esbirros.", "var(--escarcha)", "escarcha"],
     ["Guerrero esqueleto", "Alma. Pelea con espada y rodela.", "var(--alma)", "guerrero"],
     ["Bruto esqueleto", "Alma. Un mazo que aturde.", "var(--alma)", "bruto"],

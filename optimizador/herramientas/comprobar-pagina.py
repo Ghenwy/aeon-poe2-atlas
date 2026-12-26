@@ -230,6 +230,8 @@ with sync_playwright() as p:
     for ancho in anchos:
         c = navegador.new_context(viewport={'width': ancho, 'height': 900}, reduced_motion='reduce' if ancho == 820 else 'no-preference', locale='es-ES')
         c.add_init_script('delete window.showSaveFilePicker')  # sin él, guarda con una descarga normal, como Firefox
+        if 'MOTOR' in os.environ:  # Firefox y WebKit siguen deslizando la página cuando Playwright ya está pulsando
+            c.add_init_script("addEventListener('DOMContentLoaded', () => document.documentElement.style.scrollBehavior = 'auto')")
         t = c.new_page()
         t.set_default_timeout(20000)  # con el PC ocupado, las cuentas tardan más
         fallos, pedidos = [], []

@@ -32,6 +32,10 @@ main select,dialog select{appearance:none;padding-right:38px;background:linear-g
 main select:hover,dialog select:hover,main input:hover{border-color:var(--laton)}
 
 /* Paneles */
+/* La descarga: solo en la web */
+.hero .acciones{margin-top:22px}
+#programa{margin-top:clamp(48px,6vw,84px);scroll-margin-top:92px}#programa .opciones{margin:20px 0 26px}#programa .opcion .acciones{margin-top:6px}#programa ol{margin:8px 0 14px;padding-left:1.3em;max-width:74ch}
+
 .columns{display:grid;grid-template-columns:1.92fr 1fr;gap:18px;align-items:start}
 .columns>*,main>details{min-width:0;padding:clamp(16px,2vw,28px);border:1px solid #37453f;border-radius:3px;background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918eb,#0a1010f5);box-shadow:0 26px 50px -26px #000,inset 0 1px 0 #ffffff1f}
 main>details{margin-top:14px;padding:12px 24px 14px}

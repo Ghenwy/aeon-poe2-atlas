@@ -372,7 +372,11 @@ Las Guardias vaal ganan y no entran: son el ejército de la Bruja. La guía lo d
 
 **Comprobado.** Las posiciones de todos los elementos de nueve páginas en los dos motores, comparadas con Chrome a 390 y 1440 píxeles. Y todos los botones de esas páginas en Firefox.
 
-**Sin comprobar.** Un iPhone de verdad, y Firefox con su propia ventana y la gráfica del equipo.
+**Comprobado después.** El optimizador entero en los dos motores y a tres anchos, con personajes inventados. PathFinder: el Atlas, «¿Qué me dejo atrás?» y las mejoras.
+
+**La memoria.** Al pasar de una página a otra, el navegador guarda las anteriores con su gráfica: 24 páginas ocupaban 1,8 GB. Ahora cada una la suelta al salir y se vuelve a cargar si regresas. Se queda en 0,2.
+
+**Sin comprobar.** Un iPhone de verdad, y Firefox con la gráfica del equipo. Sin ventana, Firefox 141 se cierra de vez en cuando al cambiar de página muy deprisa con las luces encendidas, unas decenas de páginas después. Con las luces apagadas no ha pasado.
 
 ## 26-12-2026 · El optimizador, recorrido como un jugador nuevo
 
@@ -417,3 +421,29 @@ Dos niveles más para lo que pide Inteligencia y un 26 % de eficiencia de reserv
 **A tener en cuenta.** El recipiente es translúcido y todo vetas. Con la calidad de los demás pesaría seis veces más, así que `empaqueta.py` lo comprime más.
 
 **Queda.** Quién manda los ejércitos de las demás clases: hoy, salvo el Druida, los encabeza la Bruja.
+
+## 26-12-2026 · La Hechicera y el Mercenario
+
+**Qué se ha hecho.** Los dos encabezan ya sus ejércitos. `carne.py` funde los músculos sobre el esqueleto de siempre y sirve para cualquier personaje. La arena del genio está ahora en `arena.py`, porque la usan dos figuras.
+
+**Decisiones.** Cada uno lleva a la vista de dónde sale su ejército. La Hechicera, la arena de la Discípula de Varashta, que le sube en espiral hasta un disco encendido. El Mercenario, una ristra de granadas con una mecha prendida, que es lo que lanzan sus soldados. Los dos con luz de brasa, para que no se confundan con el alma de la Bruja.
+
+**Queda.** La Cazadora y la Exploradora. Hasta entonces, en la portada las sustituye la Bruja.
+
+## 26-12-2026 · Descargar PathFinder
+
+**Decisión.** El programa de Windows se reparte como versión de GitHub, en un ZIP sin instalador, y la web enlaza siempre la última. Lo compila GitHub desde `main`, porque un ejecutable hecho en casa lleva dentro las carpetas de ese PC.
+
+**Qué se queda fuera de la primera versión.**
+
+- La brújula. Copia la pantalla al pulsar una tecla, el permiso del jugador era para probarla en su PC y el motor nuevo no se ha visto acertar en una partida.
+- El precio de un objeto. poe.ninja pide que los programas de escritorio consulten sus datos a través de un servidor propio. Los cambios de monedas salen de una API pública de GGG que funciona sin cuenta, así que esa parte podría entrar antes.
+- Los dibujos de mapas de Exile-UI, como hasta ahora.
+
+**Qué ha cambiado.** `pathfinder/tools/package.mjs` prepara, compila y monta el ZIP con las licencias de todo lo que lleva dentro. Se para si se cuela una de esas tres cosas o si el programa nombra una carpeta del PC. El flujo **Programa de Windows** hace lo mismo con cada etiqueta y deja un borrador. El botón **Solo brújula** ya no sale donde no hay brújula.
+
+**Comprobado.** En un PC con Windows 11, con el ZIP recién extraído y un registro inventado: arranca, sigue las zonas, marca lo que demuestra, dice la siguiente pasiva y se acuerda al volver a abrir. No abre conexiones a internet, no necesita librerías aparte y Microsoft Defender no encuentra nada. Al abrirlo como recién descargado, Windows dice que «protegió su PC» y deja seguir con «Más información» y «Ejecutar de todas formas».
+
+**Sin comprobar.** Windows 10, el Control inteligente de aplicaciones encendido y, jugando, casi todo.
+
+**Siguiente paso.** La brújula, cuando se la vea acertar en una partida.
