@@ -1,7 +1,9 @@
 """Abre con doble clic, como un jugador, el portal, las guías y PathFinder, y usa la portada y el bestiario.
 Necesita Playwright para Python y Chromium. Sin argumentos prueba tres anchos con y sin movimiento.
-Para repartir el trabajo: comprobar-coleccion.py 360 reduce"""
+Para repartir el trabajo: comprobar-coleccion.py 360 reduce
+Con la variable MOTOR=firefox o MOTOR=webkit prueba ese navegador, si Playwright lo tiene."""
 import json
+import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -102,7 +104,7 @@ PAGINAS = {
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = getattr(p, os.environ.get('MOTOR', 'chromium')).launch()
     for ancho in anchos:
         for modo in modos:
             for pagina, usar in PAGINAS.items():
