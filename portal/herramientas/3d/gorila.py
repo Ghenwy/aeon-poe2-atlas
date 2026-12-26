@@ -50,7 +50,7 @@ for x in (-1,1):
     alto = .10 if x < 0 else 0
     h, c, m = (x*.38,-.02,1.23), (x*.82,-.08,1.30+alto*.7), (x*1.04,-.30,.98+alto*2.1)
     s.tramo(h, c, .152, .100, 11); s.tramo(c, m, .104, .066, 10, .20)
-    uñas += dedos(m, (x*.30,-.52,-.62+alto*2.4), .030, .135, .025)
+    uñas += dedos(m, (x*.16,-.62,-.52+alto*4.6), [.052,.034][x > 0], .150, .026)
     ramas += [(h,c,.19), (c,m,.17)]
     # Patas cortas, dobladas.
     h, r_, t_ = (x*.17,.40,.56), (x*.285,.20,.36), (x*.255,.42,.115)
@@ -101,10 +101,10 @@ o.matrix_world = s.G@T(K(0,-.150,-.092))@cab.to_4x4()@Matrix.Diagonal((.046,.045
 o.data.materials.append(metal('boca', (.115,.018,.014), (.040,.008,.007), .22, .95))
 ojos = [s.ojo(K(x*.040,-.142,.030), .0105, (1,.42,.08), 30) for x in (-1,1)]
 
-plato(alto=1.95, centro=.86, res=(int(1240*esc),int(930*esc)), cam_z=1.0, dist=5.5)
+plato(alto=2.05, centro=.84, res=(int(1440*esc),int(980*esc)), cam_z=1.0, dist=5.5)
 VERDE = (.52,.88,.20)
 luz('AREA', (-.8,-2.2,2.0), 118, (1,.86,.68), 1.5)
-luz('AREA', (.9,-.3,2.1), 34, VERDE, 1.1, (0,0,.8), grupo='f')
+luz('AREA', (.9,-.3,2.1), 26, VERDE, 1.1, (0,0,.8), grupo='f')
 luz('AREA', (-1.5,.4,1.4), 24, VERDE, 1.0, (0,0,.8), grupo='f')
 luz('POINT', s.G@K(0,-.33,.02), .8, (1,.55,.16), .04, grupo='f')
 tomas(f'gorila{i}', spp, {'ojos': ojos, 'fuego': [s.G@K(0,-.142,.030)]})

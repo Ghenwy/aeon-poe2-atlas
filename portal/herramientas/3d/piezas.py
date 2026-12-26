@@ -200,3 +200,50 @@ def luminoso(nombre, color, fuerza):
     b.inputs['Emission Strength'].default_value = fuerza
     m['emite'] = 1
     return m
+
+
+def haz(curvas, radio, m, n=14, seg=5, tonos=None):
+    """Muchos mechones en una sola malla. radio(t) y, si hace falta, un tono 0-1 para cada uno."""
+    vs, fs, tt = [], [], []
+    for c, puntos in enumerate(curvas):
+        o = curva(puntos, n)
+        ref = Vector((.31, .17, .93))
+        e = len(vs)
+        for k, p in enumerate(o):
+            d = (o[min(k+1, n-1)]-o[max(k-1, 0)]).normalized()
+            y = (ref-d*d.dot(ref)).normalized()
+            ref, x, r = y, y.cross(d), radio(k/(n-1))
+            for j in range(seg):
+                a = 2*math.pi*j/seg
+                vs.append(p+(x*math.cos(a)+y*math.sin(a)*.6)*r)
+        tt += [tonos[c] if tonos else .5]*(n*seg)
+        for k in range(n-1):
+            for j in range(seg):
+                fs.append((e+k*seg+j, e+k*seg+(j+1) % seg, e+(k+1)*seg+(j+1) % seg, e+(k+1)*seg+j))
+    o = objeto('haz', vs, fs, m)
+    o.data.attributes.new('tono', 'FLOAT', 'POINT').data.foreach_set('value', tt)
+    return o
+
+
+def hojas(lista, m, dobla=.32, ancho=.34):
+    """Hojas en una sola malla. lista: (punto, hacia dónde, cara, largo, tono)."""
+    vs, fs, tt = [], [], []
+    for p, d, cara, largo, tono in lista:
+        z, d = cara.normalized(), d.normalized()
+        x = d.cross(z).normalized()
+        z = x.cross(d).normalized()
+        e = len(vs)
+        for k in range(7):
+            t = k/6
+            w = ancho*largo*math.sin(math.pi*min(1, t**.72*.97+.03))*(1 if k < 6 else .02)
+            c = p+d*largo*(t-dobla*.28*t*t)-z*largo*dobla*t*t
+            for g in (-1, 0, 1):
+                vs.append(c+x*g*w+z*(abs(g)*w*.38))
+            tt += [tono]*3
+        for k in range(6):
+            for g in (0, 1):
+                fs.append((e+k*3+g, e+k*3+g+1, e+k*3+g+4, e+k*3+g+3))
+    o = objeto('hojas', vs, fs, m)
+    o.data.attributes.new('tono', 'FLOAT', 'POINT').data.foreach_set('value', tt)
+    o.modifiers.new('g', 'SOLIDIFY').thickness = .0012
+    return o

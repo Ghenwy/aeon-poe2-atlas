@@ -38,7 +38,7 @@ for x in (-1,1):
     pata((x*.115,.44,.62), (x*.185,.28-.09*k,.41), (x*.165,.54-.10*k,.235), a, (.135,.074,.040))
     suelas += [(d,1), (a,.74)]
 s.tramo((0,.62,.70), (.03,.74,.55), .030, .016, 6)
-piel = cuero_vivo('piel', (.235,.180,.150), (.080,.056,.048), .55, 46)
+piel = cuero_vivo('piel', (.175,.128,.104), (.058,.040,.034), .55, 46)
 s.piel(piel, .0085, 6, ((.09,.016),(.022,.010)))
 
 adelante = np.array((cab@Vector((0,-1,0)))[:])
@@ -86,17 +86,16 @@ for x in (-1,1):
     o = filo([(0,0),(.045,.055),(.052,.120),(.020,.215),(-.018,.150),(-.030,.060)], .010, piel, s.G@T(K(x*.115,.010,.105))@cab.to_4x4()@rot(-18,x*36,x*24), .5)
     o.data.shade_smooth()
 ojos = [s.ojo(K(x*.088,-.212,.022), .0165, (1,.085,.02), 34) for x in (-1,1)]
-s.bola(K(0,-.50,-.16), 0)
 o = bola((0,0,0), 1)
 o.matrix_world = s.G@T(K(0,-.497,-.163))@cab.to_4x4()@Matrix.Diagonal((.066,.022,.062,1))
 o.data.materials.append(humedo)
 o.data.shade_smooth()
 
 visto = [ojos[1], ojos[0]][i]
-plato(alto=1.62, centro=.66, res=(int(1180*esc),int(860*esc)), cam_z=.95, dist=5.5)
+plato(alto=1.62, centro=.66, res=(int(1360*esc),int(860*esc)), cam_z=.95, dist=5.5)
 luz('AREA', (-.7,-2.1,1.7), 88, (1,.84,.64), 1.4)
 VIOLETA = (.49,.19,1)
-luz('AREA', (.55,-.35,1.85), 40, VIOLETA, 1.0, (0,0,.6), grupo='f')
+luz('AREA', (.55,-.35,1.85), 26, VIOLETA, 1.0, (0,0,.6), grupo='f')
 luz('AREA', (-1.3,.5,1.2), 26, VIOLETA, .9, (0,0,.6), grupo='f')
 luz('POINT', visto+Vector((0,-.10,.02)), .9, (1,.12,.03), .03, grupo='f')
 tomas(f'colmillo{i}', spp, {'ojos': [visto], 'fuego': [visto]})

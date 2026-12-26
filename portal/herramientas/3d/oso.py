@@ -55,8 +55,8 @@ def largo(P, N): return (.046+.034*lomo(P)+.038*collar(P)+.030*suave(-N[:,2],.1,
 def vetas(P, N):
     q = P*np.array((1,.42,1))
     v = np.abs(ruido(q,5.4,21)+.45*ruido(q,12,4))
-    return np.clip(1-v/.085,0,1)*suave(P[:,2],.30,.60)*(1-.75*morro(P))*(s.rng.random(len(P)) < .72)
-pelo = pelaje('pelo', (0,(.012,.009,.008)), (.42,(.050,.034,.026)), (.74,(.135,.092,.064)), (1,(.27,.20,.145)), brasa=(.24,1,.46), fuerza=5.0)
+    return np.clip(1-v/.060,0,1)*suave(P[:,2],.30,.60)*(1-.75*morro(P))*(s.rng.random(len(P)) < .72)
+pelo = pelaje('pelo', (0,(.012,.009,.008)), (.42,(.050,.034,.026)), (.74,(.135,.092,.064)), (1,(.27,.20,.145)), brasa=(.24,1,.46), fuerza=3.4)
 s.pelo(70000, pelo, largo, corriente, lambda P, N: .26+.24*lomo(P)+.20*suave(N[:,2],-.1,.9)+.16*morro(P)+.10*ruido(P,4,2),
        vale=lambda P, N: 1-suave((P-np.array(C))@adelante,.245,.285)*(np.linalg.norm(P-np.array(C),axis=1)<.42), alza=.36, grueso=.95, calor=vetas)
 
