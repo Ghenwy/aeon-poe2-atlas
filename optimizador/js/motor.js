@@ -313,16 +313,16 @@ const NIVEL = { campana: 41, mapas: 64, final: 90 };
 // Lo que pide una habilidad, según su nivel y el reparto entre los tres atributos. Es la fórmula del juego
 const requisito = (parte, nivel) => { const r = parte ? Math.round((5 + (nivel - 3) * 1.7) * (parte / 100) ** .9) + 4 : 0; return r < 8 ? 0 : r; };
 // Nivel de personaje que pide cada nivel de una gema de habilidad, y desde cuál se puede llevar la gema: su grado es el primer nivel al que se talla. El de Vincular espectro no está en la lista
-const NIVEL_GEMA = [1, 1, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64], desde = en => en === 'Spectre: {0}' ? 22 : NIVEL_GEMA[(gema(en) || {}).Tier || 0];
+const NIVEL_GEMA = [1, 1, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64], nivelGema = n => NIVEL_GEMA.findLastIndex(x => x <= n), desde = en => en === 'Spectre: {0}' ? 22 : NIVEL_GEMA[(gema(en) || {}).Tier || 0];
 // El atributo de una asistencia. Cada una que engarzas pide 5, y las de todas tus habilidades se suman
 const color = a => { const g = gema(a); return K.find(k => g[PARTE[k]]) || null; };
 // La gema de la que sale una tropa. Lo que dan el cetro, el arma o la ascendencia no se talla y no pide nada. El estandarte se deja a nivel 4: lo que da no crece con el nivel, y sus 13 de Fuerza y Destreza ya los tienes
 const DE_BALDE = new Set(['guerrero', 'sabueso', 'oso', 'lobazmeri', 'recipiente', 'kelari', 'artilleria', 'estandarte']), deTropa = t => { const u = TROPAS[t]; return DE_BALDE.has(t) ? null : /^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.pct ? 'Tame Beast' : u.en; };
 /* Los días de la campaña que piden atributos antes de tiempo: a nivel 10, el Enjambre voraz, y el día en que se cuelga el arma de subir, el Timbre, el Cetro de augurio y las gemas que ya se pueden llevar.
-   cambio: { nivel, puntos: los que se tienen entonces, deCero: si ese día se devuelven los de antes, luego: gemas que se podrían llevar y se dejan para más tarde }. Sin esto, la Fuerza que piden las asistencias del acto 4 se lleva los primeros nodos y falta Inteligencia para los espectros */
-const CETRO = { F: 12, I: 25 }, dias = (habilidades, equipo, { nivel = 22, puntos = 26, deCero, luego = [] } = {}) => {
-  const pide = (n, pone) => Object.fromEntries(K.map(k => [k, Math.max(pone[k] || 0, ...habilidades.filter(g => desde(g) <= n && !luego.includes(g)).map(g => requisito((gema(g) || {})[PARTE[k]], desde(g))))]));
-  return [...(deCero ? [] : [{ nivel: 10, puntos: 11, pide: pide(10, {}) }]), { nivel, puntos, pide: pide(nivel, { ...CETRO, F: Math.max(CETRO.F, (equipo.pide || {}).F || 0) }) }];
+   cambio: { nivel, puntos: los que se tienen entonces, deCero: si ese día se devuelven los de antes, luego: { gemas, nivel, puntos }, las que ya se podrían llevar y para las que ese día el árbol no llega }. monta marca el día del ejército. Sin esto, la Fuerza que piden las asistencias del acto 4 se lleva los primeros nodos y falta Inteligencia para los espectros */
+const CETRO = { F: 12, I: 25 }, dias = (habilidades, equipo, { nivel = 22, puntos = 26, deCero, luego } = {}) => {
+  const pide = (n, pone, sin = []) => Object.fromEntries(K.map(k => [k, Math.max(pone[k] || 0, ...habilidades.filter(g => desde(g) <= n && !sin.includes(g)).map(g => requisito((gema(g) || {})[PARTE[k]], desde(g))))])), puesto = { ...CETRO, F: Math.max(CETRO.F, (equipo.pide || {}).F || 0) };
+  return [...(deCero ? [] : [{ nivel: 10, puntos: 11, pide: pide(10, {}) }]), { nivel, puntos, monta: 1, pide: pide(nivel, puesto, luego && luego.gemas) }, ...(luego ? [{ nivel: luego.nivel, puntos: luego.puntos, pide: pide(luego.nivel, puesto) }] : [])];
 };
 /* etapas: { etapa: { habilidades: gemas que se tallan, asistencias: todas las engarzadas, pasivas: ids comprados hasta ahí, equipo: { pide, da }, antes: los días que van delante } }, en orden.
    Devuelve por etapa y atributo lo que se pide, lo que ya tienes sin elegir nada, los nodos de atributo puestos ahí y lo que falta en el equipo. Y nodo: qué elegir en cada nodo de atributo de la ruta.
@@ -345,7 +345,7 @@ function atributos(clase, etapas) {
   }
   return { ...r, nodo };
 }
-module.exports = { atributos, dias, desde, color, deTropa, requisito, K, NOMBRE };
+module.exports = { atributos, dias, desde, nivelGema, color, deTropa, requisito, K, NOMBRE };
 },
   };
   const require = (m) => propios[m] ?? hechos[m] ?? (modulos[m]((hechos[m] = { exports: {} }), require), (hechos[m] = hechos[m].exports));

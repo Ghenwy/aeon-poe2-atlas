@@ -163,11 +163,11 @@
   },
   {
    "id": "dexterity82_",
-   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Vínculo del mono\nElige Fuerza"
+   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Vínculo del mono\nElige Inteligencia"
   },
   {
    "id": "dexterity81",
-   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Vínculo del mono\nElige Fuerza"
+   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Vínculo del mono\nElige Inteligencia"
   },
   {
    "id": "companions60",
@@ -183,15 +183,15 @@
   },
   {
    "id": "attributes9",
-   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Aliado nutritivo\nElige Inteligencia"
   },
   {
    "id": "dexterity80",
-   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Aliado nutritivo\nElige Fuerza"
   },
   {
    "id": "attributes37",
-   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
+   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Aliado nutritivo\nElige Fuerza"
   },
   {
    "id": "attributes20-",

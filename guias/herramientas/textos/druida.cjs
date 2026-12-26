@@ -101,7 +101,7 @@ module.exports = {
       fuentes: [WIKI('sun-clan-scavenger-details', 'Saqueador del clan del sol'), ninja('class=Shaman', 'Chamanes'), MAXROLL, SUBIDA],
       ascendencia: CHAMAN, extras: [MALICIA, DESESPERACION], notas: { saqueador: 'Sale en los Alrededores del Vastiri y en La llanura de huesos, en el acto 2. ' + SUBE },
       equipo: EQUIPO,
-      campana: campana({ 22: TALLA + ' Captura un Saqueador del clan del sol en los Alrededores del Vastiri. Con los viales vacíos ya te caben dos o tres.', 60: 'En mapas, cada 70 de Espíritu, más o menos, es una hiena más.' }),
+      campana: campana({ 22: TALLA + ' Captura un Saqueador del clan del sol en los Alrededores del Vastiri. Con los viales vacíos te caben {caben:22}.', 60: 'En mapas, cada 70 de Espíritu, más o menos, es una hiena más.' }),
       mapas: ['Anda y deja que persigan. Cada una tiene el doble de vida que una hormiga.', PASEO],
       jefes: [CERCA, 'Empalan, y el enjambre cobra dos empalamientos con cada golpe. No le quites Escisión.', TRUCO],
       debil: [SIN_PROBAR, 'Son pocas: si cae una, se nota.', 'El Espíritu sobra o falta de golpe, porque cada una cuesta mucho. Un poco más de eficiencia puede darte una hiena entera.', SIN_VIALES]

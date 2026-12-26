@@ -1,7 +1,7 @@
 // Genera la web de guías: índice, una página por clase, objetos, espectros, método, datos del árbol y archivos .build.
 // Uso: node genera-web.cjs. Necesita datos/ y una ruta resuelta por build: ver guias/LEEME.md
 const fs = require('fs'), path = require('path');
-const C = require('./contenido.cjs'), { PROPIAS } = require('./textos/comun.cjs'), { evalua, ascendencias } = require('./evalua.cjs'), { TROPAS } = require('./tropas.cjs'), { builds: plan } = require('./plan-calculo.cjs'), { DATOS, carga, grafo, limpia } = require('./arbol.cjs'), asc = require('./ascendencia.cjs'), nom = require('./nombres.cjs'), gema = require('./fuente-gemas.cjs'), P = require('./paginas.cjs'), { TRAMOS, elige, sube } = require('./equipo.cjs'), { atributos, dias, desde, color, deTropa, NOMBRE } = require('./atributos.cjs'), EQ = require('./lista-equipo.cjs'), O = require('./objetos.cjs');
+const C = require('./contenido.cjs'), { PROPIAS } = require('./textos/comun.cjs'), { evalua, ascendencias } = require('./evalua.cjs'), { subida, deDonde } = require('./subida.cjs'), { TROPAS } = require('./tropas.cjs'), { builds: plan } = require('./plan-calculo.cjs'), { DATOS, carga, grafo, limpia } = require('./arbol.cjs'), asc = require('./ascendencia.cjs'), nom = require('./nombres.cjs'), gema = require('./fuente-gemas.cjs'), P = require('./paginas.cjs'), { TRAMOS, elige, sube } = require('./equipo.cjs'), { atributos, dias, desde, color, deTropa, NOMBRE } = require('./atributos.cjs'), EQ = require('./lista-equipo.cjs'), O = require('./objetos.cjs');
 const RAIZ = path.join(__dirname, '..'), ES = require('./datos/es/arbol_sp.json');
 const escribe = (f, t) => { const r = path.join(RAIZ, f); fs.mkdirSync(path.dirname(r), { recursive: true }); fs.writeFileSync(r, t); return t.length; };
 // Las guías sin ejército que calcular ponen todos sus nodos de atributo en uno
@@ -34,6 +34,7 @@ const elDia = ({ pide, equipo }, clase) => {
   return `Hacen falta ${di(hacen)}. ${faltan.length ? `Con lo que marca el árbol te faltan ${di(faltan)}: sácalos de un anillo o un amuleto.` : 'Si has elegido en cada nodo de atributo lo que marca el árbol, ya los tienes.'}`;
 };
 const cambio = v => Math.abs(v) < 1 ? 'lo mismo' : `un ${Math.abs(Math.round(v))} % ${v > 0 ? 'más' : 'menos'}`;
+// {caben:nivel}: cuántos de la tropa que se lleva el Espíritu caben a ese nivel mientras subes, de subida.cjs
 // {cuesta:objeto} y {hoy}: lo que costaba y cuándo, de precios.json
 const cuesta = n => { const p = O.precio(n); if (!p) throw Error(`Sin precio de ${n}: ejecuta precios.cjs`); return p.texto; }, conPrecio = s => s.replace(/\{cuesta:([^}]+)\}/g, (_, n) => cuesta(n)).replace(/\{hoy\}/g, O.PRECIOS.fecha);
 // {perdida}: en qué huecos rinde más un zafiro perdido en el tiempo que uno raro. Nada, si no se nota
@@ -79,11 +80,11 @@ function monta(id) {
   // Lo que haría falta al final con el Timbre de las etapas anteriores en lugar de Chober Chaber
   const sinChober = hay && eq.final.nivel.some(x => x.de === 'Chober Chaber') ? cuentaAtr({ pide: eq.mapas.pide }).final : null;
   const elegir = Object.fromEntries(ruta.filter(p => p.tipo === 4).map(p => [p.id, atr ? atr.nodo[p.id] : ATRIBUTO[id]]));
-  // Punto de la ruta en que los nodos de atributo dan los 31 de Fuerza del Timbre
-  let fuerza = DATOS.classes.find(c => c.name === claseEN).base_str; const llega = ruta.findIndex(p => p.tipo === 4 && elegir[p.id] === 'F' && (fuerza += 5) >= 31) + 1; t.campana = t.campana.map(s => s.replace('{fuerza}', llega).replace('{dia}', () => elDia(atr.campana.dias.at(-1), claseEN)));
-  // Espíritu: lo que da cada pieza. Lo que falta hasta el total lo pone el árbol
-  const fuentes = Object.fromEntries(Object.keys(TRAMO).map(e => { const plano = eq[e].espiritu.filter(x => x.n), suma = l => l.reduce((s, x) => s + x.n, 0), l = [...plano, ...(eq[e].pctEspiritu || []).map(x => ({ de: x.de, n: Math.round(suma(plano) * x.n / 100) }))], resto = ev.ejercito[e].espiritu - suma(l); return [e, resto > 0 ? [...l, { de: 'arbol', n: resto }] : l]; }));
-  return { id, t, ev, ruta, atr, sinChober, resto: eq.final.plan.some(p => p.n === 'resto'), elegir, fuentes, equipo: eq, tramos, vec, uncion: { ...u, receta: receta(u.receta) }, alternativas: alt.map(x => ({ ...x, receta: receta(x.receta) })), aguante: aguante.map(x => ({ ...x, receta: receta(x.receta) })), asc: nombreAsc(t.asc), pasos, cam, gemas, G };
+  const niveles = hay ? subida(id, ev.seq) : [], caben = n => niveles.find(f => f.nivel === +n).filas.at(-1).uds;
+  // Punto de la ruta en que los nodos de atributo dan los 31 de Fuerza del Timbre, o los 41 de Inteligencia de Vincular espectro
+  const base = DATOS.classes.find(c => c.name === claseEN), llega = (k, n, tiene) => ruta.findIndex(p => p.tipo === 4 && elegir[p.id] === k && (tiene += 5) >= n) + 1; t.campana = t.campana.map(s => s.replace('{fuerza}', () => llega('F', 31, base.base_str)).replace('{inteligencia}', () => llega('I', 41, base.base_int)).replace('{dia}', () => elDia(atr.campana.dias.find(d => d.monta), claseEN)).replace(/\{caben:(\d+)\}/g, (_, n) => caben(n)));
+  const fuentes = Object.fromEntries(Object.keys(TRAMO).map(e => [e, deDonde(eq[e], ev.ejercito[e].espiritu)]));
+  return { id, t, ev, ruta, atr, subida: niveles, sinChober, resto: eq.final.plan.some(p => p.n === 'resto'), elegir, fuentes, equipo: eq, tramos, vec, uncion: { ...u, receta: receta(u.receta) }, alternativas: alt.map(x => ({ ...x, receta: receta(x.receta) })), aguante: aguante.map(x => ({ ...x, receta: receta(x.receta) })), asc: nombreAsc(t.asc), pasos, cam, gemas, G };
 }
 
 /* ---------- Archivo .build del juego (formato oficial de GGG, versión 1) ---------- */

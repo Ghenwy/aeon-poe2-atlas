@@ -21,6 +21,18 @@ test('el día en que se monta el ejército, el árbol cubre el Timbre y Vincular
     assert.ok(f + con('Fuerza') >= 26, `${id}: ${f + con('Fuerza')} de Fuerza`);
     // Alguna pasiva de la ruta también da atributos: se deja un margen de uno o dos nodos
     if (/41 de Inteligencia/.test(paso)) assert.ok(i + con('Inteligencia') >= 31, `${id}: ${i + con('Inteligencia')} de Inteligencia. ${paso}`);
+    // La Cazadora deja los espectros para el acto 3: ahí el árbol ya tiene que dar los 41
+    if (cl === 'cazadora') assert.ok(i + 5 * b.ruta.slice(0, 45).filter(p => b.elegir[p] === 'Inteligencia').length >= 41, id);
+  }
+});
+
+// La tabla de mientras subes y la etapa de campaña son la misma cuenta: la última línea tiene que llevar la misma tropa
+test('la tabla «¿Vas bien?» acaba en el ejército de campaña de cada guía', () => {
+  for (const [id, b] of Object.entries(ventana.ATLAS.builds)) {
+    if (!b.ejercito.campana.filas.length) continue;
+    const html = lee(`clases/${b.clase}.html`), ficha = html.slice(html.indexOf(`<article class="build" id="${id}"`)), filas = [...ficha.match(/<table class="cuentas niveles">[\s\S]*?<\/table>/)[0].matchAll(/<tr><th scope="row">(\d+)<\/th><td><b>(\d+)<\/b>.*?<\/td><td>(.*?)<\/td><\/tr>/g)].map(m => ({nivel: +m[1], espiritu: +m[2], tropa: m[3]}));
+    assert.ok(filas.length > 1 && filas.every((f, i) => !i || f.nivel > filas[i - 1].nivel), id);
+    const {uds} = b.ejercito.campana.filas.findLast(f => f.uds && f.n === 'resto'), ultima = filas.at(-1).tropa.split('<span>')[0]; assert.ok(ultima.endsWith(`<b>${uds}</b> ${ultima.split('</b> ').at(-1)}`), `${id}: ${uds} en campaña y «${ultima}» en la tabla`);
   }
 });
 
@@ -86,14 +98,14 @@ test('un estandarte que no se planta no da nada', {skip: !existsSync(join(RAIZ, 
 });
 
 test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
-  const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|fuerza)|undefined|NaN/);
+  const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|foco|fuerza|inteligencia|dia\}|caben:|perdida|chicas)|undefined|NaN/);
   assert.deepEqual(T.clases.map(c => c.id).sort(), readdirSync(join(RAIZ, 'clases')).map(f => f.replace('.html', '')).sort()); assert.deepEqual(T.clases.flatMap(c => c.builds).sort(), Object.keys(B).sort());
   for (const [id, b] of Object.entries(T.builds)) for (const [e, x] of Object.entries(b.ejercito)) { const gasto = x.filas.reduce((t, f) => t + (f.uds ? f.unico ? f.coste : Math.max(0, f.uds - f.gratis) * f.coste : 0), 0); assert.ok(gasto <= x.espiritu, `${id}, ${e}: gasta ${gasto} de ${x.espiritu}`); }
 });
 
 test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {
   for (const p of paginas) {
-    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|fuerza)|undefined|NaN|\bnull\b/, p);
+    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|foco|fuerza|inteligencia|dia\}|caben:|perdida|chicas)|undefined|NaN|\bnull\b/, p);
     for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${p} → #${id}`);
     for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split(/[?#]/); if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
   }
