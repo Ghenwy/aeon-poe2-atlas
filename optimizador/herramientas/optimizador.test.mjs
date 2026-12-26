@@ -78,6 +78,14 @@ test('con la ficha del personaje, los nodos van primero a la Fuerza y la Destrez
   for (const [e, a] of Object.entries(pobre.tal.atributos)) for (const k of 'FDI') assert.equal(a.equipo[k], Math.max(0, a.pide[k] - a.tiene[k] - 5 * a.nodos[k]), `${e}, ${k}`);
 });
 
+// Los tres números se copian un día, y después se sigue subiendo
+test('lo que se pone después de copiar la ficha cuenta como dice la página, y no se vuelve a pedir', () => {
+  const con = ruta.slice(0, 20), ficha = {F: 7, D: 7, I: 400, con}, al = n => plan({ejercito: WITCH, pasivas: ruta.slice(0, n), ficha, ...rapido}).tal, primero = al(20);
+  for (const n of [21, 30, 45, 60]) assert.deepEqual(al(n).elegir, primero.elegir, `con ${n} puntos`);
+  // Sin saber cuándo se copió, se toma como recién copiada
+  const {con: _, ...suelta} = ficha; assert.deepEqual(plan({ejercito: WITCH, pasivas: con, ficha: suelta, ...rapido}).tal.elegir, primero.elegir);
+});
+
 // Quien se salió de la ruta: un rodeo por el árbol desde el inicio de su clase
 function rodeo(clase, cuantas, semilla) {
   const G = M.grafo(clase), dentro = new Set([G.raiz]), l = []; let s = semilla;
