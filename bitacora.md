@@ -231,6 +231,8 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 
 **Siguiente paso.** Dar figura al resto de tropas y a los personajes de cada clase. Cada una aparece sola en las guías en cuanto tiene render.
 
+**Después de publicarlo.** Ghenwy prefiere las luces encendidas de fábrica. En la web ya lo estaban. En la aplicación las habíamos apagado para no quitarle gráfica al juego: ahora abre encendida, pero solo dibuja mientras la ventana tiene el foco, y el modo compacto va sin luces.
+
 ## 26-12-2026 · Un cetro que hace acertar más
 
 **De dónde sale.** Estudiando a la Exploradora. Una de sus ascendencias, la Tiradora, marca sola y cada marca gastada deja al enemigo con debilidad crítica: todo el que le pega acierta más críticos, esbirros incluidos. Buscando quién más la da apareció Malicia, el aura del Cetro de augurio, que no aparece con ningún coste de Espíritu.

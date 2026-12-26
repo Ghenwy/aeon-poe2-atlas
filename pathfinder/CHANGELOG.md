@@ -25,7 +25,7 @@
 
 - La guía, el laboratorio, la ventana de escritorio y el visor usan los estilos comunes de `portal/css/aeon.css`. Cambian los colores, las letras y los botones. No cambia qué hace cada cosa ni dónde está.
 - En la web, la entrada tiene profundidad y la aguja de la brújula gira hacia el puntero.
-- La aplicación de Windows arranca con las luces apagadas: ni muro ni animaciones mientras juegas. Se pueden encender con la llama de la cabecera.
+- La aplicación de Windows abre con las luces encendidas. Solo se mueven mientras miras la ventana: al volver al juego se quedan quietas y no gastan gráfica. El modo compacto va sin ellas. Se apagan con la llama de la cabecera.
 - Visor sobre el juego: fondo casi opaco, sin texturas ni sombras, y la flecha con el trazo entero.
 
 ### 24-12-2026 · Enlaces a la web
