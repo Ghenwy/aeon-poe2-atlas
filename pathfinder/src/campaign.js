@@ -33,7 +33,7 @@ const Campaign=(()=>{
     return name===undefined?undefined:resolve(name);
   }
   const statuses={unknown:'Sin confirmar',pending:'Pendiente',done:'Completado',skip:'Omitido',locked:'Bloqueado',na:'No aplicable'};
-  const defaults=()=>({zone:'hunt',status:{},filter:Object.keys(types),scope:'zone',sort:'priority',mode:'explore',limit:3,target:'spirit'});
+  const defaults=()=>({zone:'hunt',status:{},filter:Object.keys(types),scope:'zone',sort:'priority',mode:'explore',limit:3,target:'spirit',visited:[],proof:{}});
   const outstanding=(s,g)=>!['done','skip','na'].includes(s.status[g.id]);
   function unmet(s,g){return g.requires.filter(id=>!['done','na'].includes(s.status[id])).map(id=>entries[id]);}
   // Pairs are connections between zones, not a measured map layout.

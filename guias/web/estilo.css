@@ -90,7 +90,7 @@ details.tramos{margin-top:14px}
 .pasos{overflow-x:clip;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:26px 38px;counter-reset:p}
 /* Cada paso de la ascendencia es un nodo encendido, en orden */
 .pasos li{position:relative;counter-increment:p;padding-top:62px}
-.pasos li::before{content:counter(p);position:absolute;left:0;top:0;z-index:1;width:48px;height:48px;display:grid;place-items:center;background:url(../../portal/img/ui/nodo_on.webp) 50%/contain no-repeat;font:600 19px/1 var(--texto);text-shadow:0 1px 3px #000,0 0 6px #000}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;z-index:1;width:48px;height:48px;display:grid;place-items:center;background:radial-gradient(closest-side,#170903ed 44%,#170903a8 56%,transparent 70%),url(../../portal/img/ui/nodo_on.webp) 50%/contain no-repeat;font:600 19px/1 var(--texto);color:#ffe6bd;text-shadow:0 1px 3px #000,0 0 6px #000}
 .pasos li:not(:last-child)::after{content:"";position:absolute;left:46px;right:-38px;top:22px;height:3px;background:linear-gradient(90deg,#ffd9a0,#8a6a36);box-shadow:0 0 10px #ff7a2a80}
 .pasos p+p{margin-top:8px}.pasos h4{margin-bottom:4px}
 .por-etapas,.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 44px}
@@ -173,3 +173,7 @@ details.tramos{margin-top:14px}
   .pestanas .retrato{grid-row:auto;width:100%;margin-bottom:7px}
 }
 @media(forced-colors:active){.barra{background:Highlight;forced-color-adjust:none}}
+
+/* ---------- Equipo por etapa ---------- */
+.lista-equipo .etapas{margin-block:20px 18px}.lista-equipo [data-panel]>.menor{margin-bottom:14px}.lista-equipo .datos>.ancho{grid-template-columns:1fr;gap:2px}.lista-equipo .engarce{display:block;color:var(--ceniza)}.lista-equipo .engarce+.engarce{margin-top:8px}.lista-equipo .engarce b{color:var(--hueso)}.lista-equipo .pieza summary{padding:0;font-size:17px}
+.escalera span{display:inline-block;margin-right:16px;white-space:nowrap}.escalera small{font-size:14px;color:var(--ceniza)}

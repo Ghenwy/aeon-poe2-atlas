@@ -2,7 +2,7 @@
 
 Ejércitos de esbirros para Path of Exile 2, estudiados clase a clase. Se abre con doble clic en `index.html`: no necesita servidor ni instalación.
 
-Tres clases están hechas a fondo, con un árbol común y cada ascendencia comparada: la **Bruja**, con nueve ejércitos; el **Druida**, con cuatro de animales, y la **Cazadora**, con dos de bestias domadas. **Guerrero** y **Duelista** tienen una guía cada una. Las demás clases esperan su turno en `estudio`, dentro de `herramientas/contenido.cjs`.
+Cuatro clases están hechas a fondo, con cada ascendencia comparada y un árbol común a sus ejércitos: la **Bruja**, con nueve; el **Druida**, con cuatro de animales; la **Cazadora**, con dos de bestias domadas, y la **Exploradora**, con uno de hormigas y lobos. **Guerrero** y **Duelista** tienen una guía cada una. Las demás clases esperan su turno en `estudio`, dentro de `herramientas/contenido.cjs`.
 
 ## Criterio
 
@@ -18,7 +18,7 @@ Tres clases están hechas a fondo, con un árbol común y cada ascendencia compa
 | `index.html`, `clases/` | Índice y una página por clase, con sus builds |
 | `objetos.html`, `espectros.html`, `metodo.html` | Objetos comparados, mejores espectros y bestias, y cómo se calcula todo |
 | `builds/*.build` | Un archivo por build para el planificador del juego. Formato oficial de GGG, experimental |
-| `datos/*.js` | Árbol de pasivas y ruta de cada build, listos para el navegador. `atlas.js` es el resumen que lee la portada de la web |
+| `datos/*.js` | Árbol de pasivas y ruta de cada build, listos para el navegador. `atlas.js` es el resumen que lee la portada de la web. `equipo.js`, qué objetos pide cada ejército en cada etapa: de ahí salen los filtros |
 | `web/` | Estilo, visor del árbol y letras |
 | `herramientas/` | Con qué se calcula y se genera todo lo anterior |
 | `COMBOS.md` | Invocaciones que sacan, alimentan o potencian a otras |
@@ -35,6 +35,8 @@ Tres clases están hechas a fondo, con un árbol común y cada ascendencia compa
 | Qué da cada modificador de una bestia domada | `bestias.cjs` |
 | Las demás builds | `plan-calculo.cjs` para el cálculo y `contenido.cjs` para los textos |
 | El equipo de referencia, y qué asistencias se llevan mientras subes | `equipo.cjs`. `TRAMOS` dice en qué nivel cae cada gema sin tallar y cuántos engarces hay |
+| Qué objetos se recomiendan | Las piezas de `equipo` en `textos/` y `contenido.cjs`. El orden, los modificadores, los precios y el filtro salen solos: `lista-equipo.cjs` junta esas piezas con el equipo de referencia, y falla si no llevan lo mismo |
+| Los precios | Ninguno se escribe a mano. `precios.cjs` los baja de poe.ninja. En un texto, `{cuesta:Trenchtimbre}` y `{hoy}` |
 | Cómo se reparten los atributos | `atributos.cjs` |
 | De dónde sale el Espíritu | `ESPIRITU` para las fichas y `FUENTES` para la página de objetos, en `textos/comun.cjs` |
 | Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
@@ -46,12 +48,28 @@ Para una clase nueva, haz como con esas tres: un archivo en `clases/` con el cá
 cd guias/herramientas
 node resuelve-build.cjs bruja-arbol-infernalista 110 1   # árbol común y unción: árbol o build, segundos, semilla
 node evalua.cjs bruja-tormenta                           # ejército, mejoras y objetos en cifras
-node genera-web.cjs                                      # escribe todas las páginas
+node precios.cjs                                         # precios de hoy de lo que nombran las guías
+node genera-web.cjs                                      # escribe todas las páginas. Después, node ../../herramientas/genera-filtros.mjs
 node combos.cjs                                          # cuentas de COMBOS.md
 node legion-de-fuego.cjs                                 # archivo del juego de la guía suelta Legión de fuego
 ```
 
 Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que se rellenan con el cálculo. La lista está en `rellena()`, dentro de `genera-web.cjs`. La generación falla, en vez de publicar un dato falso, si la ruta deja de pasar por una pasiva citada, si una asistencia ya no se consigue en el juego, si no sirve para la tropa que la lleva o si una pieza da Espíritu y nadie ha explicado de dónde sale.
+
+### Qué dice una pieza del equipo
+
+`h`, su hueco; `inv`, el del inventario; `u`, el nombre en inglés si es un único; `es`, el español; `t`, cómo se usa; `desde`, a qué nivel se lleva, y `antes`, qué se lleva hasta entonces. Con eso basta. Lo demás solo hace falta a veces:
+
+| Campo | Para qué |
+|---|---|
+| `base` | Las bases de una pieza rara, una joya o un regalo del Génesis, en inglés |
+| `mejora` | Otra base que al final rinde más, y la variante del cálculo que lo mide |
+| `engarces` | Lo que lleva engarzado y el equipo de referencia no cuenta. Por etapa, si cambia |
+| `alt` | Otros únicos que también valen |
+| `con` | El hueco de la pieza sin la que no sirve |
+| `viales` | Huecos de vial que se dejan vacíos |
+| `mods` | De qué hueco son sus modificadores, si no es el suyo |
+| `clave` | Por qué hace falta, si no se ve en el daño |
 
 ## Datos
 

@@ -337,3 +337,25 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Política de seguridad.** Se añade `font-src 'self'` y se quita `'unsafe-inline'` del laboratorio. Sigue sin haber conexiones.
 - **Evidencia.** 138 pruebas de Node. En Chromium: laboratorio, guía, Companion, panel F9, juego, Atlas y 119 escenas con 719 peticiones sintéticas. Visor a 316 × 108, 354 × 308 y 400 × 410; panel compacto a 340 y 400 px.
 - **Pendiente.** Compilar y verla en WebView2 y en partida, con el juego en ventana sin bordes.
+
+## 26-12-2026 · ¿Qué me dejo atrás?
+
+- **Encargo del jugador.** Que el Companion marque pasos solo a partir del registro y diga la forma más óptima de hacer lo pendiente. Los datos de terceros, como PoE2DB, se siguen usando.
+- **Por qué los objetivos no avanzaban.** La guía no recordaba qué zonas se habían pisado, el marcado acababa al entrar en el acto III y de los actos II a VI faltaban 16 mejoras.
+- **Corrección.** El cliente 1.0 sí deja un rastro del espíritu. Guarda el logro `FRGemSkull1` al usar el cráneo de Villafrey, una vez en la vida de la cuenta. Resistencias, vida, maná y elecciones siguen sin dejar nada. Se comprobó también en las pasivas asignadas.
+- **Anillo.** Las mejoras son nodos del árbol oficial de GGG, a la misma distancia del centro y ordenadas por acto. De ahí sale la confirmación de un vistazo.
+- **Contraste con un registro real.** 39 pasos y 8 de 31 mejoras demostrados sin preguntar.
+- **Descartado.** Leer con F9 otras pantallas del juego. La norma escrita solo admite la lista de misiones y el registro basta para casi todo.
+- **La web, sin pedir el archivo dos veces.** PathFinder guarda y lee el [resumen común](../portal/js/resumen.js) del optimizador. Al abrirse mira lo que otra página haya leído después de tu última respuesta y se coloca en la última zona jugada.
+- **Evidencia.** 166 pruebas del motor, siete del lector en Rust y diez recorridos de navegador. La aplicación compila. **INCONCLUSO en partida.** Falta un ejecutable nuevo y verlo mientras se juega.
+
+## 26-12-2026 · Dónde se consiguen las mejoras permanentes
+
+- **Encargo del jugador.** Completar los actos II a VI con qué mejora es, en qué zona, cómo se consigue y qué da, cada dato con su fuente y el parche actual. Lo que no se pueda confirmar se dice.
+- **Decisión.** Una sola lista, [permanents.js](src/permanents.js). Antes las cantidades estaban repartidas entre `mission.js`, `itineraries.js` y `act1.js`, y un parche obligaba a cambiarlas en tres sitios.
+- **Corrección.** De 19 mejoras a 31. El pantano de los azak y Los canales de Matlan estaban colgados del Yermo, que en la 1.0 no lleva a ninguno de los dos.
+- **Contraste.** Las 19 mejoras que GGG publica en su árbol 1.0.1 dan lo mismo que la lista. Los nombres y las zonas salen de PoE2DB, y los pasos, de varias guías de la 1.0.
+- **Sin confirmar.** El +10 % al rayo de la Bestia ciega, que GGG no incluye en su árbol. Y si el elixir, la lección y los tatuajes se pueden cambiar: las guías no coinciden. [Detalle](docs/mejoras.md#sin-confirmar-o-en-desacuerdo).
+- **Descartado.** Mezclar lo de después de la campaña con los seis actos. El jugador lo vería como olvidado antes de poder conseguirlo.
+- **Evidencia.** 167 pruebas del motor y diez recorridos de navegador, uno nuevo para la ventana a tres anchuras. **INCONCLUSO en partida.**
+- **Siguiente paso.** Ver la ventana en el ejecutable y resolver las dos dudas jugando.

@@ -15,7 +15,8 @@ Responde a «¿dónde pongo el siguiente punto?» con el personaje del jugador d
 El cliente 1.0 escribe en su registro cada pasiva que se pone o se quita, con el mismo identificador que los datos de GGG, y cada subida de nivel. Con eso basta para rehacer el personaje entero: en uno real salieron todas sus pasivas.
 
 - Se lee dentro del navegador. La página lleva una política que le impide enviar nada, y `npm test` lo vigila.
-- El chat se salta sin leerlo. El nombre del personaje solo sirve para juntar sus partidas y no se guarda ni se enseña.
+- La página lee a través del [resumen común](../portal/js/resumen.js), que deja fuera el chat y cambia cada nombre por un número. Ese resumen se queda en el navegador: si lo escribe otra página de AEON, esta se pone al día al abrirse. «Olvidar mi registro» lo borra.
+- El número permite reconocer al personaje al volver a leer. Así conserva los tres atributos que copió el jugador, y lo que se puso después se cuenta como dice la página.
 - Al rehacer el árbol, el juego repite líneas y también apunta lo que se prueba y luego se cancela. Por eso importa cómo queda cada pasiva, no cuántas veces sale. Si algo no cuadra, se corrige tocando el árbol.
 - No dice qué atributo se eligió en cada nodo ni qué pasivas son del segundo set de armas.
 - Hay que elegir el archivo cada vez. Chrome y Edge no dejan guardar el permiso para carpetas de `Archivos de programa`, que es donde Steam instala el juego.

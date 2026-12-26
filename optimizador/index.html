@@ -20,7 +20,7 @@
   <p class="aviso" id="aviso" role="status" hidden></p>
   <section id="entrar" aria-label="Tu personaje">
    <label class="soltar" id="soltar"><input type="file" id="archivo" accept=".txt" class="oculto"><span class="boton">Leer mi personaje</span><span>Elige <b>Client.txt</b> o suéltalo aquí</span></label>
-   <p class="menor">Es el registro que escribe el juego. Se lee en tu navegador y no se envía a ningún sitio. El chat se salta sin leerlo.</p>
+   <p class="menor">Es el registro que escribe el juego. Se lee en tu navegador y no se envía a ningún sitio. Para no pedírtelo otra vez, se guarda aquí un resumen sin nombres ni chat.</p>
    <details><summary>¿Dónde está Client.txt?</summary><p>En Steam, haz clic derecho en Path of Exile 2, elige Administrar, Ver archivos locales, y entra en la carpeta <b>logs</b>. Si usas el cliente de Grinding Gear Games, está en la carpeta donde lo instalaste, también en <b>logs</b>.</p></details>
    <details><summary>Tengo un código de Path of Building</summary><label class="campo">Pega el código entero<textarea id="codigo" rows="3" spellcheck="false" autocomplete="off"></textarea></label><button type="button" class="boton chico" id="usar-codigo">Usar este código</button></details>
    <details id="a-mano"><summary>Prefiero ponerlo a mano</summary><label class="campo">Puntos que llevas de la ruta: <output id="llevas-v">0</output><input type="range" id="llevas" min="0" max="110" value="0"></label><p class="menor">Si no has seguido la ruta, toca las pasivas en el árbol. Se pone el camino entero hasta la que elijas.</p></details>
@@ -31,6 +31,7 @@
   </section>
   <section id="siguiente" aria-live="polite"></section>
   <label class="campo" id="caja-ejercito">Ejército que quieres llevar<select id="ejercito"></select></label>
+  <p class="menor" id="leido" hidden></p>
   <div class="secundarias" id="secundarias" hidden><label class="enlace" for="archivo">Volver a leer</label><button type="button" class="enlace" id="olvidar">Quitar este personaje</button><a class="enlace" id="guia" href="../guias/index.html">Ver la guía entera</a></div>
  </div>
  <section id="devolver" hidden><h2>¿Devuelvo puntos?</h2><p id="veredicto"></p><div class="opciones" id="opciones"></div></section>
@@ -53,6 +54,7 @@
 <p>Los números son cálculos. Ninguna ruta se ha jugado entera. <a href="../guias/metodo.html">Cómo se hacen</a>, <a href="../portal/guia-visual.html">guía visual</a> y <a href="https://github.com/Ghenwy/aeon-poe2-atlas">código del proyecto</a>.</p></div></footer>
 <script src="../guias/datos/atlas.js"></script>
 <script src="../portal/js/aeon.js"></script>
+<script src="../portal/js/resumen.js"></script>
 <script src="../guias/datos/arbol.js"></script>
 <script src="datos/arbol.js"></script>
 <script src="datos/ejercitos.js"></script>

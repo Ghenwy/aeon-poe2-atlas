@@ -26,7 +26,8 @@ const REGLAS = [
   ['ruta de un PC', RUTA_USUARIO],
   ['ruta de un PC', RUTA_WINDOWS],
   ['ruta de un PC', RUTA_UNIX],
-  ['registro del juego', /^\d{4}\/\d\d\/\d\d \d\d:\d\d:\d\d \d{5,} [0-9a-f]{6,} \[[A-Z]+ Client \d{3,}\]/gm],
+  // Sin pedir la fecha: dentro de una prueba la línea va a trozos, y la cabecera sigue siendo la de una partida real
+  ['registro del juego', /(?<!\w)\d{5,} [0-9a-f]{6,} \[\S+ Client \d{3,}\]|(?<!\w)with seed \d{6,}/g],
   ['correo', /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}(?![\w(])/g, m => !CORREO_PUBLICO.test(m)],
   ['identificador personal', /(?<!\d)7656119\d{10}(?!\d)|S-1-5-21(?:-\d+){3,}/g],
   ['identificador personal', /(?<![\p{L}\p{N}_#&/.-])\p{L}[\p{L}\p{N}_]{2,22}#\d{4}(?![\p{L}\p{N}])/gu],
