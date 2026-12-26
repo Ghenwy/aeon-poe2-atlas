@@ -116,6 +116,7 @@ details.tramos{margin-top:14px}
 .cuentas span{display:block;font-weight:400;font-size:16.5px;line-height:1.42;color:var(--ceniza)}.cuentas th span{max-width:78ch}
 .cuentas.pares :is(th[scope=col],td){white-space:nowrap}
 .cuentas tfoot :is(th,td){border:0;color:var(--alma);font-weight:600}
+.cuentas.niveles :is(th,td){width:auto;text-align:left}.cuentas.niveles :first-child{padding-left:0}.cuentas.niveles th[scope=row]{width:52px;color:var(--alma)}.cuentas.niveles :is(th,td):nth-child(2){width:36%}
 .aux.sueltos li{background:none;border:1px solid var(--veta)}
 .equipo dt{color:var(--ceniza)}.equipo dd{grid-column:2}.equipo dd+dd{margin-top:8px}.equipo em{font-style:normal;color:var(--ceniza)}.equipo dd>span:last-child{display:block;font-size:17.5px;line-height:1.42;max-width:74ch}
 /* En texto corrido, la rareza va un punto más clara que en el nombre de un objeto */

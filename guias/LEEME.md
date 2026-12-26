@@ -38,6 +38,7 @@ Siete clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**
 | Qué objetos se recomiendan | Las piezas de `equipo` en `textos/` y `contenido.cjs`. El orden, los modificadores, los precios y el filtro salen solos: `lista-equipo.cjs` junta esas piezas con el equipo de referencia, y falla si no llevan lo mismo |
 | Los precios | Ninguno se escribe a mano. `precios.cjs` los baja de poe.ninja. En un texto, `{cuesta:Trenchtimbre}` y `{hoy}` |
 | Cómo se reparten los atributos | `atributos.cjs` |
+| La tabla «¿Vas bien?»: desde qué nivel pelea cada tropa y cuál hace su papel hasta entonces | `subida.cjs` |
 | De dónde sale el Espíritu | `ESPIRITU` para las fichas y `FUENTES` para la página de objetos, en `textos/comun.cjs` |
 | Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
 | El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css`, que solo coloca lo propio de una guía. Colores, letra y piezas son los de [`portal/css/aeon.css`](../portal/LEEME.md#un-solo-estilo-para-todo). La figura y la luz de cada tropa las pone `retratos.cjs` |

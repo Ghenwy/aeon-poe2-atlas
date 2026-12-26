@@ -494,7 +494,16 @@ El árbol que se buscó para el Adalid les sienta igual o mejor a los otros dos 
 
 **Una prueba nueva** comprueba que el día del cambio el árbol cubre el Timbre y Vincular espectro.
 
-**Sin comprobar.** Cuántos puntos de pasivas se tienen de verdad a nivel 22: contamos 26.
+**Después, la campaña nivel a nivel.** `subida.cjs` repite la cuenta de campaña a los niveles 12, 16, 22, 26, 34, 38 y 45, con los puntos, las gemas, los engarces y el Espíritu que se tienen entonces. Un animal cuenta desde el nivel de la zona donde vive, según poe2db. Salieron cuatro cosas que las guías no decían:
+
+- La Cazadora coge Relación de confianza en el punto 16. Desde ahí el enjambre reserva 38 y no cabe en los 30 del rey de las nieblas. Con Amanecer envolvente, sí.
+- También le sobraban más de 140 de Espíritu entre el nivel 22 y el 34. El Emboscador del risco, el soldado de terracota y el Enjambre de plaga rinden parecido en ese hueco. Va el primero porque sale en la misma zona que su bestia. Sus nodos de atributo dan ahora los 41 de Inteligencia hacia el nivel 34, y no nunca.
+- La Guardia vaal vive en zonas de nivel 43. Hasta entonces, tres guías de la Bruja van con Tiradores.
+- Con Seguimiento gigantesco caben menos esbirros ese día. En la Bruja es el punto 40; en la Hechicera, el 39; en el Druida, el 52.
+
+Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueba que acaba en el ejército de campaña.
+
+**Sin comprobar.** Cuántos puntos de pasivas se tienen de verdad a cada nivel: contamos 26 en el 22 y 49 en el 38. Y si el juego apaga una gema o la deja entrar cuando una pasiva encarece la reserva.
 
 ## 26-12-2026 · Cada personaje, al frente de su ejército
 
