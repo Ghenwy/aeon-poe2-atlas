@@ -2,13 +2,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {createRequire} from 'node:module';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '../..'), lee = f => readFileSync(join(RAIZ, f), 'utf8');
 const ventana = {};
-for (const f of ['guias/datos/atlas.js', 'portal/js/ejercito.js', 'pathfinder/src/act1.js']) new Function('window', lee(f) + (f.endsWith('act1.js') ? ';window.Act1 ??= Act1' : ''))(ventana);
-const {ATLAS, Ejercito, Act1} = ventana, portada = lee('portal/index.html');
+for (const f of ['guias/datos/atlas.js', 'portal/js/ejercito.js']) new Function('window', lee(f))(ventana);
+const {ATLAS, Ejercito} = ventana, portada = lee('portal/index.html');
+const Permanents = createRequire(import.meta.url)('../../pathfinder/src/permanents.js');
 const paginas = readdirSync(join(RAIZ, 'portal')).filter(f => f.endsWith('.html')).map(f => 'portal/' + f);
 const conMedidas = Object.entries(ATLAS.builds).filter(([, b]) => Ejercito.MEDIDAS.every(([k]) => b[k] !== null));
 const etapas = ([id, b]) => Object.entries(b.ejercito).map(([e, x]) => ({donde: `${id}, ${e}`, b, e, ...x}));
@@ -58,7 +60,7 @@ test('las cuentas escritas en la portada son las de las guías y PathFinder', ()
   for (const frase of [
     `${Ejercito.lista(guias)} tienen guía. Las otras ${NUMERO[9 - guias.length]} clases esperan su estudio.`, `${Mayuscula(NUMERO[guias.length])} clases listas`,
     `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja y ${NUMERO[druida]} de Druida`, `${Mayuscula(NUMERO[bruja + druida])} ejércitos`, `Para los ${NUMERO[bruja]} ejércitos de Bruja y los ${NUMERO[druida]} de Druida`,
-    `las ${Object.keys(Act1.atlas).length} zonas del acto I y sus ${NUMERO[Act1.critical.length]} mejoras`,
+    `Son ${Permanents.list.length} en los seis actos y ${Permanents.after.length} más al terminar.`,
   ]) assert.ok(portada.includes(frase), `portal/index.html ya no dice: ${frase}`);
 });
 
