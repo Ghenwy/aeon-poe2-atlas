@@ -670,3 +670,22 @@ Ghenwy miró la web en su móvil: se ve muy bien, pero no encontraba qué monstr
 - Tu nivel lo pone `web/guia.js`: el último que diste en una guía o el del registro que leyó el optimizador. La página lo lee y no lo cambia.
 
 **Sin comprobar.** Ninguna de estas capturas la hemos hecho nosotros. Los costes de la 1.0 de los espectros pequeños los ha medido la wiki, no hay lista oficial.
+
+## 26-12-2026 · El Prisma de creencia y la cuarta ascendencia
+
+**Prisma de creencia.** Lo llevan ejércitos de la clasificación y no estaba en las guías. Da de 1 a 3 niveles a una habilidad al azar, y solo cabe uno. `evalua.cjs` le da 2 a la tropa que más los agradece y le quita al ejército un zafiro raro, que es el hueco que ocupa.
+
+| Ejércitos | Con +2 |
+|---|---|
+| De espectros | Entre un 11 y un 19 % más de daño |
+| De zombis | Un 16 % |
+| De brutos, desgarradores o tiradores | Entre un 6 y un 8 %: su daño se reparte más |
+| De bestias domadas | Nada: el zafiro les da crítico a todas |
+
+- La lista de habilidades que puede dar está en poe2db. Las que se tallan están todas; los Guerreros del cetro y lo que da una ascendencia, no. La primera cuenta se los daba también a los Guerreros.
+- Con +3, los de espectros suben entre un 19 y un 30 %. Las guías dicen la cifra de +2.
+- No sabemos lo que cuesta el que lleva los niveles que tú quieres. El precio que da poe.ninja es el del más barato de todos, así que no lo ponemos.
+
+**La cuarta ascendencia.** La etapa de mapas cuenta con las cuatro, y «A tu nivel» la enseñaba desde el 65. La cuarta pide una barya de genio de nivel 75. De lo que cambia el tamaño del ejército, solo sale de ella Voluntad de Beidat, con unos 70 de Espíritu. `deMapas`, en `subida.cjs`, hace la misma cuenta sin ella hasta el 75. Las notas del ejército no cambian: salen de la campaña y del final.
+
+**Sin comprobar.** El Prisma no lo hemos llevado. Que sus niveles se sumen a los del cetro y el amuleto lo dice su texto, y así lo cuenta Path of Building.

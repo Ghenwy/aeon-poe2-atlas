@@ -2,6 +2,14 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Una joya que da niveles, y la cuarta ascendencia a su hora
+
+### Guías
+
+- **Prisma de creencia.** Un diamante único que da de uno a tres niveles a una sola habilidad y va en el hueco de un zafiro. Con dos niveles para tu criatura, un ejército de espectros hace entre un 11 y un 19 % más de daño. Cada guía dice cuánto le da al suyo, y en [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#prisma) está para quién compensa.
+- **«A tu nivel» contaba la cuarta ascendencia desde el 65, y llega hacia el 75.** A la Bruja le salían dos o tres esbirros que todavía no le caben. Ahora hay una fila para cada momento.
+- **La tercera y la cuarta van en pasos distintos.** Al Druida se le decía que ungiera Furia dominante con la tercera, y hasta la cuarta no le da nada.
+
 ## 26-12-2026 · Los mejores espectros y dónde encontrarlos
 
 ### Guías

@@ -92,7 +92,7 @@ module.exports = {
         22: 'Nivel 22, primera ascendencia: Buscador de caminos, con el Camino de la hechicera. Hasta hoy no podías comprar en su zona. Devuelve tus puntos al Encapuchado, que cobra en oro, y empieza la ruta de esta guía desde el punto 1.',
         23: 'Ese día deja el arco por Timbre de trinchera y un Cetro de augurio. {dia} Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.',
         26: 'Nivel 26: Manada de lobos.', 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 38: 'Segunda ascendencia: Sabiduría del trotamundos. De camino hay otro punto de pasivas.',
-        64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.', 66: 'Tercera ascendencia: Persecución implacable. La cuarta, Asalto a la carrera.'
+        64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.', 66: 'Tercera ascendencia: Persecución implacable.', 75: 'Cuarta ascendencia, hacia el nivel 75: Asalto a la carrera.'
       }),
       mapas: ['Anda. Ellas van solas: según la wiki de espectros corren bastante y se cuelan un poco entre los enemigos.', 'No las dejes muy atrás: lo que da tu cetro solo llega a unos 4 metros de ti.', 'Si los grupos grandes tardan en caer, cambia Peso por Daño colateral de esbirros II. Contra un solo enemigo pierdes {quita:picadora:Heft} del daño, y a cambio cada mordisco alcanza a los de al lado.'],
       jefes: ['Desesperación y quédate cerca.', 'Es su punto flojo. Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.'],

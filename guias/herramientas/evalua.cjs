@@ -1,7 +1,9 @@
 // Convierte una ruta resuelta en cifras: ejército por etapa, valor de cada mejora y comparación de objetos por hueco.
-const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita, conEstandarte, conChober } = require('./equipo.cjs'), { prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs');
+const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita, conEstandarte, conChober } = require('./equipo.cjs'), { TROPAS, prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs'), nom = require('./nombres.cjs');
 // solo, mano y choque no son cifras de una lista: a quién llega, si depende de lo que señales tú y qué electrocución permite esa pieza
 const lista = (x, de) => Object.fromEntries(Object.entries(x).filter(([k]) => !['solo', 'mano', 'choque'].includes(k)).map(([k, n]) => [k, [{ de, ...(typeof n === 'object' ? n : { n }), ...(x.solo ? { solo: x.solo } : {}), ...(x.mano ? { mano: 1 } : {}) }]]));
+// A quién puede dar niveles un Prisma de creencia, según poe2db: a lo que se talla. Los Guerreros del cetro y lo que da una ascendencia no están
+const CON_PRISMA = u => u.pct || /^(Spectre: |Skeletal (?!Warrior)|Raise Zombie$|Ravenous Swarm$|Raging Spirits$|Unearth$|Wolf Pack$)/.test(u.en);
 // Mejoras sueltas: cuánto sube el ejército final si añades solo eso
 const MEJORAS = [
   ['+1 nivel a las habilidades de esbirros', { nivel: 1 }], ['+50 de Espíritu', { espiritu: 50 }], ['10 % de eficiencia de reserva', { efi: 10 }], ['20 % del daño como caos adicional', { extra: 20 }],
@@ -79,6 +81,10 @@ function evalua(id) {
   if (base && tipo === 'muertos' && etapa.final.G) mejoras.push({ n: 'Exigencia del Soberano pálido con Liderazgo mayor', v: sube({ ...mezcla(final, lista(EXIGENCIA, 'm')), gigante: 1 }, { ...etapa.final, G: 0, Em: etapa.final.Em - 25 }) });
   const joyas = base ? perdidas(G, seq, etapa.final, s => nota(mide(final, s))) : [];
   if (joyas.length) mejoras.push({ n: `Zafiro perdido en el tiempo en el punto ${joyas[0].punto}, en lugar de uno raro`, v: ((100 + joyas[0].v) / (100 + joyas[0].rara) - 1) * 100 });
+  // Prisma de creencia: de 1 a 3 niveles a una sola habilidad. Contamos 2, en la tropa que más los agradece, y que ocupa el hueco de un zafiro raro
+  const prisma = base && etapa.final.J ? final.plan.filter(g => CON_PRISMA(TROPAS[g.t])).map(g => ({ t: g.t, v: sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, nivel: (x.nivel || ejercito.final.nivel) + 2 } : x) }, { ...etapa.final, J: etapa.final.J - 1 }) })).sort((a, c) => c.v - a.v)[0] : null;
+  // El de los espectros vale para cualquiera que hayas capturado, y el de las bestias, para cualquiera que hayas domado
+  if (prisma) { const u = TROPAS[prisma.t]; prisma.a = /^Espectro: /.test(u.es) ? 'los espectros' : u.pct ? 'las bestias domadas' : nom(u.en) || u.es; if (prisma.v >= 3) mejoras.push({ n: `Prisma de creencia con +2 a ${prisma.a}, en lugar de un zafiro`, v: prisma.v }); }
   const conChoque = (q, choque) => choque === undefined ? q : { ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, choque } } }, propio = ((final.enemigo || {}).siempre || {}).choque;
   const huecos = base ? HUECOS[tipo].filter(h => !h.lleva || final.nivel.some(x => x.de === h.lleva)).map(h => ({ hueco: h.hueco, ref: h.ref, op: h.op.map(([n, x]) => ({ n, v: sube(conChoque(mezcla(quita(final, h.de), lista(x, n)), propio ? x.choque ?? h.choque : undefined)) })) })) : [];
   const L = RUNAS[tipo], pelado = conChoque(quita(final, L.quita), L.choque), sinRunas = base && nota(mide(pelado, etapa.final));
@@ -93,7 +99,7 @@ function evalua(id) {
   const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
   // Nota del ejército en una etapa con otro equipo: con ella se ordena la lista de la compra
   const notaEn = (e, q) => nota(mide(q, etapa[e]));
-  return { id, alDomar, joyas, notaEn, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
+  return { id, alDomar, joyas, prisma, etapa, notaEn, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
 // El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {

@@ -34,7 +34,7 @@ const SUBIR = subir('the-shapeshift-druid-leveling-guide', 'Druida');
 const campana = pasos => porNivel({
   1: 'Niveles 1 a 21: sube como lobo, con un talismán. Antes de entrar en un grupo, levanta un Volcán: tus embates le sacan más fuego.', 6: 'Nivel 6: Acometida. Marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco. También hace escupir al Volcán.', 10: 'Nivel 10: Enjambre voraz. Pide 21 de Inteligencia y empiezas con 11: el árbol te marca en qué nodos cogerla.',
   21: 'Acto 2: recoge el medallón del Valle de los titanes, que da un hueco de vial. Primera ascendencia: Flujo sagrado. Engarza la Runa de liberación, busca un cinturón con dos huecos y no te pongas ningún vial.',
-  26: 'Nivel 26: Manada de lobos.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera y cuarta ascendencia: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
+  26: 'Nivel 26: Manada de lobos.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera ascendencia: Campeón druídico. Está de camino y no ayuda a tus animales.', 75: 'Cuarta ascendencia, hacia el nivel 75: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
 });
 const TALLA = 'Nivel 22: deja el talismán por Timbre de trinchera y un cetro, ponte Amanecer envolvente, que da 100 de Espíritu, y talla Vincular espectro. {dia} Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
 const PASEO = 'Andando no lances nada. Cada habilidad tuya gasta 5 de furia, y tarda unos dos segundos en volver.';

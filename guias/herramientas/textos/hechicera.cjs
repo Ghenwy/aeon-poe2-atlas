@@ -44,7 +44,7 @@ const SUBIR = { t: 'All Things How, subir de Hechicera en la 1.0', u: 'https://a
 const campana = pasos => porNivel({
   1: 'Niveles 1 a 21: sube con tus hechizos. Levanta un Muro de fuego y lanza Chispa a través: cada una se lleva fuego. Bomba de escarcha, contra lo que aguante más: le baja las resistencias. Los puntos del árbol ya van en esta ruta: el primero que ayuda a tus esbirros es el {primera}.', 10: 'Nivel 10: Enjambre voraz, con los 30 de Espíritu del Rey de las nieblas.', 14: 'Nivel 14: Orbe de tormentas, siempre puesto contra jefes, y Arco eléctrico, que pega más fuerte con lo que deja el orbe al acabarse.',
   22: 'Nivel 22, primera ascendencia: Barya de Kelari y Engaño de Kelari. Ese día deja los hechizos y ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. {dia} No te pongas antes Amanecer: la Inteligencia deja de darte maná.',
-  38: 'Segunda ascendencia: La cuarta enseñanza.', 66: 'Tercera ascendencia: Rituales sagrados. La cuarta, Barya de Navira y Maldición de Kelari.', ...pasos
+  38: 'Segunda ascendencia: La cuarta enseñanza.', 66: 'Tercera ascendencia: Rituales sagrados.', 75: 'Cuarta ascendencia, hacia el nivel 75: Barya de Navira y Maldición de Kelari.', ...pasos
 });
 const TALLA = 'Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
 const CERCA = 'No te separes mucho de tu ejército: lo que da tu cetro solo llega a unos 4 metros de ti.', RARO = 'Cuando salga un raro, gasta los tres usos de Engaño seguidos y, si ya tienes la Maldición, manda también los escarabajos.';

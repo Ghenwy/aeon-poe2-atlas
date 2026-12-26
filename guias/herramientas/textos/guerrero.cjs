@@ -118,7 +118,7 @@ module.exports = {
       fuentes: [ninja('class=Titan', 'Titanes', '26-12-2026'), DB('Hulking_Form', 'Forma descomunal'), DB('Earthshatter', 'Foco sísmico'), DB('Skittering_Stone_II', 'Roca escurridiza II'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), WIKI, video('mmXUR-4mou0', 'GhazzyTV, Titán con esbirros en la 0.1, de donde sale la idea'), cc('warrior'), SUBIR],
       contado: CONTADO, ascendencia: TITAN, extras: [MALICIA, foco('Lo usan dos de cada tres Titanes.'), GRITO], notas: NOTA,
       equipo: equipo(TUNICA),
-      campana: campana({ 24: 'Primera ascendencia: Capacidad colosal.', 38: 'Segunda ascendencia: Forma descomunal. Ese día todo tu árbol da un salto.', 66: 'Tercera ascendencia: Linaje misterioso. La cuarta, Rompesuelos.' }),
+      campana: campana({ 24: 'Primera ascendencia: Capacidad colosal.', 38: 'Segunda ascendencia: Forma descomunal. Ese día todo tu árbol da un salto.', 66: 'Tercera ascendencia: Linaje misterioso.', 75: 'Cuarta ascendencia, hacia el nivel 75: Rompesuelos.' }),
       mapas: MAPAS, jefes: JEFES,
       debil: [SIN_PROBAR, PRECIO, 'Andando es de los ejércitos más flojos de la web. Lo suyo es estar delante y aguantar.', CON_ESTANDARTE, PEGAR, DESPACIO, INTELIGENCIA]
     },
@@ -129,7 +129,7 @@ module.exports = {
       fuentes: [ninja('class=Smith+of+Kitava', 'Herreros de Kitava', '26-12-2026'), DB('Tribute_to_Utula', 'Tributo a Utula'), DB('Living_Weapon', 'Arma viviente'), DB('Coal_Stoker', 'Carbonero'), DB('Earthshatter', 'Foco sísmico'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), WIKI, cc('warrior'), SUBIR],
       contado: CONTADO, ascendencia: HERRERO, extras: [MALICIA, foco('Es el mismo golpe que usan dos de cada tres Titanes.'), GRITO], notas: NOTA,
       equipo: equipo(NORMAL),
-      campana: campana({ 24: 'Primera ascendencia: Arma viviente. Desde ese día pelea contigo una copia de tu maza, gratis.', 38: 'Segunda ascendencia: Obra maestra del herrero y Tributo a Utula. Quítate Amanecer envolvente y ponte una armadura normal, la de más escudo de energía que encuentres. Pierdes un soldado; ganas defensa, y la Inteligencia te vuelve a dar maná.', 66: 'Tercera ascendencia: Aleación de tántalo y Grabado de Kitava. La cuarta, Carbonero.' }),
+      campana: campana({ 24: 'Primera ascendencia: Arma viviente. Desde ese día pelea contigo una copia de tu maza, gratis.', 38: 'Segunda ascendencia: Obra maestra del herrero y Tributo a Utula. Quítate Amanecer envolvente y ponte una armadura normal, la de más escudo de energía que encuentres. Pierdes un soldado; ganas defensa, y la Inteligencia te vuelve a dar maná.', 66: 'Tercera ascendencia: Aleación de tántalo y Grabado de Kitava.', 75: 'Cuarta ascendencia, hacia el nivel 75: Carbonero.' }),
       mapas: MAPAS, jefes: JEFES,
       debil: [SIN_PROBAR, PRECIO, 'Pega algo menos que el Titán. Tributo a Utula trae más soldados, pero Forma descomunal sube a todos.', 'El arma viviente suma alrededor de un 1 % al final. Está porque al principio ayuda y porque no gasta Espíritu.', CON_ESTANDARTE, PEGAR, DESPACIO, INTELIGENCIA]
     }

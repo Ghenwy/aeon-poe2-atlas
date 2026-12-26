@@ -136,7 +136,7 @@ test('«A tu nivel» tiene las cuentas de los 90 niveles, no baja al subir y aca
 const ficha = id => {
   const f = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0], limpio = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   const pasos = [...f.split('Tu ejército')[0].matchAll(/<li data-n="(\d+)">([^<]+)</g)].map(m => ({n: +m[1], t: m[2]}));
-  const filas = [...f.matchAll(/<div class="tropa-de" data-n="(\d+)">([\s\S]*?)<\/div>/g)].map(([, n, x]) => ({n: +n, tropa: limpio(x.match(/<p>([\s\S]*?)<\/p>/)[1]), espiritu: +x.match(/<b>(\d+)<\/b> de Espíritu/)?.[1] || 0, jefes: +x.match(/jefes&nbsp;(\d+)/)?.[1] || 0}));
+  const filas = [...f.matchAll(/<div class="tropa-de" data-n="(\d+)">([\s\S]*?)<\/div>/g)].map(([, n, x]) => ({n: +n, tropa: limpio(x.match(/<p>([\s\S]*?)<\/p>/)[1]), espiritu: +x.match(/<b>(\d+)<\/b> de Espíritu/)?.[1] || 0, jefes: +x.match(/jefes&nbsp;(\d+)/)?.[1] || 0, ascendencia: +x.match(/ascendencia&nbsp;(\d+)/)?.[1] || 0}));
   return {pasos, filas, a: n => filas.findLast(x => x.n <= n) ?? filas[0]};
 };
 const conFicha = Object.keys(ventana.ATLAS.builds).filter(id => ventana.ATLAS.builds[id].ejercito.campana.filas.length);
@@ -168,6 +168,13 @@ test('el Espíritu de cada jefe cuenta desde el nivel de su zona', () => {
   for (const id of conFicha) { const {a} = ficha(id); for (let n = 1; n < 65; n++) { const f = a(n); if (f.espiritu) assert.ok(f.jefes >= hasta(n) && f.jefes <= hasta(n + 1), `${id}, nivel ${n}: ${f.jefes}`); } }
 });
 
+// Pasó: a la Bruja le salían desde el 65 los dos esbirros que caben con Voluntad de Beidat, que da la cuarta
+test('«A tu nivel» no cuenta la cuarta ascendencia hasta el 75, y ese día lo dice un paso', () => {
+  const conBeidat = conFicha.filter(id => lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-ascendencia"`)[1].split('</section>')[0].includes('Voluntad de Beidat')); assert.equal(conBeidat.length, 8);
+  for (const id of conBeidat) { const {a} = ficha(id); assert.deepEqual([65, 74].map(n => a(n).ascendencia), [0, 0], id); assert.equal(a(75).espiritu - a(74).espiritu, a(75).ascendencia, id); assert.ok(a(75).ascendencia > 60, id); }
+  for (const id of conFicha) assert.deepEqual(ficha(id).pasos.filter(p => /cuarta ascendencia/i.test(p.t)).map(p => p.n), [75], id);
+});
+
 // «Tus gemas»: qué habilidades y qué asistencias hay puestas a un nivel
 const va = (x, n) => x.va.split(' ').some(r => { const [a, z] = r.split('-'); return +a <= n && n <= +z; });
 const gemasDe = id => { const f = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0]; return [...f.matchAll(/<li data-va="([^"]+)"><b data-en="([^"]+)">([^<]+)<\/b>(.*?)<\/li>/g)].map(([, v, en, es, l]) => ({va: v, en, es, sop: [...l.matchAll(/data-va="([^"]+)" data-en="([^"]+)"/g)].map(m => ({va: m[1], en: m[2].replace(/&#39;/g, "'")}))})); };
@@ -195,6 +202,13 @@ test('el archivo del juego y «Tus gemas» ponen las mismas asistencias a cada n
     const s = skills.find(x => x.id === (g.en === 'Bind Spectre' ? 'Metadata/Items/Gems/SkillGemBindSpectre' : gema(g.en.replace(/&#39;/g, "'"))?.gameId)); if (!s || /^Tame Beast/.test(g.en)) continue;
     for (let n = 1; n <= 90; n++) if (va(g, n)) { assert.deepEqual(s.support_skills.filter(x => x.level_interval[0] <= n && n <= x.level_interval[1]).map(x => x.id).sort(), g.sop.filter(x => va(x, n)).map(x => gema(x.en).gameId).sort(), `${id}, nivel ${n}: ${g.es}`); vistas++; } } }
   assert.ok(vistas > 5000, `solo ${vistas}`);
+});
+
+test('el Prisma de creencia sale en Objetos con las cifras de las guías, y la Cazadora no lo lleva', () => {
+  const v = paginas.filter(p => p.startsWith('clases/')).flatMap(p => [...lee(p).matchAll(/Prisma de creencia con niveles para los espectros: con \+2, el daño sube un (\d+)\s%/g)].map(m => +m[1])), [, a, z] = lee('objetos.html').match(/Espectros<\/dt><dd>De un (\d+) a un (\d+)\s%/);
+  assert.ok(v.length > 10); assert.deepEqual([Math.min(...v), Math.max(...v)], [+a, +z]); assert.doesNotMatch(lee('clases/cazadora.html'), /Prisma de creencia/);
+  // Los Guerreros los da el cetro: no están entre lo que puede tocar
+  for (const p of paginas) assert.doesNotMatch(lee(p), /Prisma de creencia con \+2 a Guerrero/, p);
 });
 
 // Golpe de gracia II salía para campaña, y pide una gema sin tallar que no cae hasta el acto 5
