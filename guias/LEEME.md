@@ -38,7 +38,7 @@ Siete clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**
 | Qué objetos se recomiendan | Las piezas de `equipo` en `textos/` y `contenido.cjs`. El orden, los modificadores, los precios y el filtro salen solos: `lista-equipo.cjs` junta esas piezas con el equipo de referencia, y falla si no llevan lo mismo |
 | Los precios | Ninguno se escribe a mano. `precios.cjs` los baja de poe.ninja. En un texto, `{cuesta:Trenchtimbre}` y `{hoy}` |
 | Cómo se reparten los atributos | `atributos.cjs` |
-| La tabla «¿Vas bien?»: desde qué nivel pelea cada tropa y cuál hace su papel hasta entonces | `subida.cjs` |
+| Qué ejército cabe a cada nivel hasta mapas: desde cuándo pelea cada tropa, cuál hace su papel hasta entonces y cuándo da su Espíritu cada jefe. De ahí salen «¿Vas bien?» y «A tu nivel» | `subida.cjs` |
 | La ficha «A tu nivel» | `a-tu-nivel.cjs` junta los datos, `paginas-nivel.cjs` la escribe y `../web/guia.js` la mueve. El nivel de cada paso es su clave en `campana`, en `textos/` |
 | «Cómo aguantas tú»: qué ropa conviene y qué hacer si te matan | El bloque `defensa` de su clase en `textos/`. Las cuentas, y lo que significa cada campo, en `defensa.cjs` |
 | De dónde sale el Espíritu | `ESPIRITU` para las fichas y `FUENTES` para la página de objetos, en `textos/comun.cjs` |

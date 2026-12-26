@@ -117,7 +117,7 @@ module.exports = {
         'Mano secundaria': { u: 'Hand of Weeping Black', es: 'Mano de lágrimas negras', t: 'Desde nivel 26. Levantar zombi no pide cadáver, los zombis salen potenciados y duran para siempre. También da los dos guerreros gratis. Lo malo: no tiene Espíritu. Engarza Ídolos del primate.' },
         Cinturón: { u: 'Umbilicus Immortalis', es: 'Umbilicus Immortalis', clave: 'Sin él, los zombis mueren.', t: 'Desde nivel 24. Tus no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte, así que úsalo.' }
       }),
-      campana: campana({ 1: 'Niveles 1 a 25: Tiradores esqueleto y Exhumar.', 22: 'Primera ascendencia: Vasallo de K\'Tash. El Magus maldice y expone por ti. Corta Espíritus encolerizados cuando te quepan: el enjambre va antes.', 26: 'Nivel 26: ponte la Mano de lágrimas negras y el Umbilicus Immortalis. Levanta los zombis de uno en uno, con el frasco de vida a mano.', 43: KAMASA + ', para el Espíritu que sobre.' }),
+      campana: campana({ 1: 'Niveles 1 a 25: Tiradores esqueleto y Exhumar.', 22: 'Primera ascendencia: Vasallo de K\'Tash. El Magus maldice y expone por ti. Corta Espíritus encolerizados cuando te quepan: el enjambre va antes.', 26: 'Nivel 26: ponte la Mano de lágrimas negras y el Umbilicus Immortalis. Levanta los zombis de uno en uno, con el frasco de vida a mano.', 43: KAMASA + ', para el Espíritu que sobre.', 52: 'Nivel 52: Clérigo. El Bruto te cabe en el 58, con el Espíritu del Corazón de la plaga.' }),
       mapas: ['Anda. Los zombis van delante y nadie puede quitártelos. Cuando los veas con poca vida, bebe.', 'No tengas prisa por cambiar. Con un cetro raro de +4 a esbirros y el resto del equipo al día, los espectros hacen casi el doble y casi todos los esqueletos lo pasan.'],
       jefes: ['No pueden morir, así que sirven de muro en cualquier pelea. Ofrenda de dolor y orden del Bruto.', 'No llevas Exhumar: si nadie tuyo cae, contra un jefe solo no saca nada.'],
       debil: ['Sin probar en partida. No sabemos si los zombis te siguen al cambiar de zona o hay que volver a levantarlos.', 'Contamos que pegan un 20 % menos por ir heridos. Si fuera la mitad, en campaña aún matarían algo más que los esqueletos.', 'Levantar los {uds:eterno} cuesta casi dos veces y media tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'El cetro no da Espíritu: te quedas con el de las misiones y el resto del equipo.', VIDA]
@@ -166,7 +166,7 @@ module.exports = {
       fuentes: [ninja('skills=Skeletal+Warrior,Skeletal+Sniper'), video('Lt5RgPlmC0M', 'Action RPG, ejército sin botones'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { guerrero: 'Salen del Cetro traqueteante, no de una gema, así que no gastan hueco. Los dos primeros son gratis. Aquí llevan gemas de daño, no de escudo.', tirador: 'Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre.' },
       equipo: equipo(),
-      campana: campana({ 1: 'Nivel 1: con cualquier Cetro traqueteante ya tienes tu tropa. Mete todo el Espíritu en Guerreros y usa Exhumar sobre los que caigan.', 60: 'En mapas, añade los Tiradores.' }),
+      campana: campana({ 1: 'Nivel 1: con cualquier Cetro traqueteante ya tienes tu tropa. Mete todo el Espíritu en Guerreros y usa Exhumar sobre los que caigan.', 65: 'En mapas, añade los Tiradores.' }),
       mapas: ['Anda. La fila ocupa todo el pasillo y tú vas detrás, con los arqueros.', 'Solo con Guerreros mata {va:solos} andando, y {vj:solos} contra jefes. Si no vas a hacer jefes, quita los Tiradores.'],
       jefes: ['Alrededor de un jefe no caben todos: calculamos que unos 24. Por eso el resto del Espíritu va a Tiradores, que no ocupan sitio.', 'Ofrenda de dolor y orden del Bruto.'],
       debil: ['En pasillos estrechos se estorban.', 'Es la que más cuerpos mueve. Si el juego te va a tirones, elige Brutos.', VIDA]
@@ -190,7 +190,7 @@ module.exports = {
       fuentes: [ninja('skills=Raging+Spirits'), video('1awF_ieNx-s', 'FIDISTI, Fábrica de bombas'), video('2xLQLTvN7mo', 'KadachiPOE2, horda infernal con Inmolar'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { piromano: PIROMANO },
       equipo: equipo(),
-      campana: campana({ 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.', 60: 'Si vienes de nuestra guía Legión de fuego hasta el nivel 50, sigue por aquí: es la misma idea, terminada.' }),
+      campana: campana({ 1: 'Niveles 1 a 5: Guerreros del cetro, con todo el Espíritu.', 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.', 60: 'Si vienes de nuestra guía Legión de fuego hasta el nivel 50, sigue por aquí: es la misma idea, terminada.' }),
       mapas: ['Anda y no te pares. El sabueso prende al grupo y las bombas caen encima.', 'El Magus gasta tu maná. Si te quedas sin él, quítale Bomba de escarcha.'],
       jefes: ['Ofrenda de dolor y Exhumar. El Magus maldice y expone: eso es lo que baja la resistencia al fuego.', 'Contra un jefe quieto, cambia Disparo múltiple II de los Pirómanos por Área concentrada: una bomba en lugar de tres, pero más fuerte.'],
       debil: ['Los jefes finales resisten un 50 % del daño elemental, y aquí hay mucho fuego.', 'Si muere el sabueso, el enemigo se apaga e Inmolar deja de sumar hasta que resucite.', VIDA]

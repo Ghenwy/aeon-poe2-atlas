@@ -52,7 +52,7 @@ const campana = x => porNivel({
   10: 'Nivel 10: con los 30 de Espíritu del Rey de las nieblas, Estandarte de guerra. Mientras pegues tú, ese 25 % más es para ti. Pide 13 de Destreza y empiezas con 7. Desde el 15, engarza la Runa de renombre en los guantes.',
   22: 'Nivel 22, La ciudad perdida: talla Vincular espectro y captura un Soldado de terracota. Hoy montas el ejército: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1. {dia} Ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. Cambia el estandarte por el Enjambre voraz.',
   23: 'Desde el mismo nivel 22, Foco sísmico. Es tu golpe hasta el final. Con Roca escurridiza I ya salen rocas al gritar, hasta ocho.',
-  55: 'Acto 5: con el Espíritu del Corazón de la plaga, vuelve a poner el estandarte.', ...x
+  58: 'Acto 5: con el Espíritu del Corazón de la plaga, vuelve a poner el estandarte.', ...x
 });
 const MAPAS = ['Anda. El enjambre llega primero y los soldados rematan. No corras tanto que los dejes atrás: van despacio.', 'Al entrar en un grupo grande, un golpe y un grito: ya tienes unas rocas contigo.', 'Cuando salga un raro, planta el estandarte si está cargado.'];
 const JEFES = ['Pega con Foco sísmico y planta el estandarte en cuanto esté cargado. A los siete u ocho golpes, grita: salen las rocas. Repite.', 'No te muevas más de lo justo: el estandarte llega a unos cinco metros y medio con Área magnificada, y los soldados tardan en volver a su sitio.', 'Si no puedes acercarte, no pasa nada: ellos siguen. Pierdes el estandarte, algo más de la cuarta parte del daño.'];
