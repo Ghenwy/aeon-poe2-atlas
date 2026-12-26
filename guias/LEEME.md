@@ -2,7 +2,7 @@
 
 Ejércitos de esbirros para Path of Exile 2, estudiados clase a clase. Se abre con doble clic en `index.html`: no necesita servidor ni instalación.
 
-Tres clases están hechas a fondo, con un árbol común y cada ascendencia comparada: la **Bruja**, con nueve ejércitos; el **Druida**, con cuatro de animales, y la **Cazadora**, con dos de bestias domadas. **Guerrero** y **Duelista** tienen una guía cada una. Las demás clases esperan su turno en `estudio`, dentro de `herramientas/contenido.cjs`.
+Cuatro clases están hechas a fondo, con cada ascendencia comparada y un árbol común a sus ejércitos: la **Bruja**, con nueve; el **Druida**, con cuatro de animales; la **Cazadora**, con dos de bestias domadas, y la **Exploradora**, con uno de hormigas y lobos. **Guerrero** y **Duelista** tienen una guía cada una. Las demás clases esperan su turno en `estudio`, dentro de `herramientas/contenido.cjs`.
 
 ## Criterio
 

@@ -2,10 +2,12 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## Sin publicar · Cambia de cetro
+## Sin publicar · Cambia de cetro, y la Exploradora
 
 ### Guías
 
+- **La Exploradora ya tiene ejército: La marabunta.** Hormigas, lobos y un enjambre con la Rastreadora, que empieza el árbol por dos sitios y a la que nada ralentiza. Hace 60 sobre 100 andando, 44 contra jefes y 58 en campaña. Falta probarla en partida.
+- **Con su arco no llega, y la guía dice cuánto falta.** Los enjambres azmerianos de Periferia y el carcaj Lluvia de espinas se quedan entre una quinta parte y un 40 %, porque sin cetro ni mazo los esbirros pierden seis niveles.
 - **El Cetro de augurio sustituye al temporal.** Da Malicia, un aura que no gasta Espíritu y con la que casi todos tus esbirros pasan del 5 al 15 % de críticos. Sale desde el nivel 16, así que sirve también en campaña. El gorila mata un 18 % más y los cuatro ejércitos del Druida, un 8 %.
 - **En la Bruja es opcional y solo al final.** Gana entre un 4 y un 8 % andando, a cambio de los dos guerreros que regala el Cetro traqueteante. Sus builds no cambian.
 - **El truco para jefes sale mejor y más barato.** Ya no pide otro cetro: tallas un esqueleto, le clavas la Ofrenda de dolor y tu ejército hace alrededor de un 40 % más de daño al jefe. Vale para el Druida y la Cazadora.

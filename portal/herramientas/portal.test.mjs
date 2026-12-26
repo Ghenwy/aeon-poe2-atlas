@@ -65,12 +65,12 @@ test('la escena guarda sitio para cada tropa de cada etapa y suma las que compar
 });
 
 test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {
-  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
-  const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora] = ['bruja', 'druida', 'cazadora'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
+  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
+  const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora, exploradora] = ['bruja', 'druida', 'cazadora', 'exploradora'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
   // El juego tiene diez clases y la Sombra se queda fuera, porque su camino no lleva ejército.
   for (const frase of [
     `${Ejercito.lista(guias)} tienen guía. Las otras ${NUMERO[9 - guias.length]} clases esperan su estudio.`, `${Mayuscula(NUMERO[guias.length])} clases listas`,
-    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida y ${NUMERO[cazadora]} de Cazadora`, `${Mayuscula(NUMERO[bruja + druida + cazadora])} ejércitos`, `Para los ${NUMERO[bruja]} ejércitos de Bruja y los ${NUMERO[druida]} de Druida`,
+    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora y ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora])} ejércitos`, `Para los ${NUMERO[bruja]} ejércitos de Bruja y los ${NUMERO[druida]} de Druida`,
     `las ${Object.keys(Act1.atlas).length} zonas del acto I y sus ${NUMERO[Act1.critical.length]} mejoras`,
   ]) assert.ok(portada.includes(frase), `portal/index.html ya no dice: ${frase}`);
 });

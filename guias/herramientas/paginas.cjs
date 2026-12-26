@@ -28,7 +28,8 @@ ${scripts}
 </html>
 `;
 const gemaES = (es, en) => `<b>${h(es)}</b>${en && en !== es ? ` <span class="en">${h(en)}</span>` : ''}`;
-const ETAPA = { campana: ['Campaña', '60 puntos, hacia el nivel 45'], mapas: ['Mapas', '85 puntos, hacia el nivel 65'], final: ['Final', 'todos los puntos y equipo de referencia'] };
+// La segunda parte recibe los puntos de campaña: 60, o más si la ascendencia regala alguno
+const ETAPA = { campana: ['Campaña', n => `${n} puntos, hacia el nivel 45`], mapas: ['Mapas', n => `${n + 25} puntos, hacia el nivel 65`], final: ['Final', () => 'todos los puntos y equipo de referencia'] };
 const CIFRA = ['', '', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
 const barra = (v, cls, t) => `<span class="barra ${cls}" style="--v:${Math.max(1, v)}%" title="${h(t)}"></span>`;
 
@@ -52,7 +53,7 @@ ${porEtapas(filas)}${b.sinChober ? `
 }
 function ejercito(b, C) {
   const e = b.ev.ejercito; if (!b.hay) return '';
-  return `<section class="bloque"><h3>Tu ejército en cada etapa</h3><div class="etapas">${Object.keys(ETAPA).map(k => { const x = e[k]; return `<div class="etapa"><h4>${ETAPA[k][0]}</h4><p class="menor">${ETAPA[k][1]}</p><dl><div><dt>Espíritu</dt><dd>${num(x.espiritu)}</dd></div><div><dt>Nivel de gema</dt><dd>${x.nivel}</dd></div></dl><ul class="tropas">${x.filas.filter(f => f.uds).map(f => `<li><b>${f.uds}</b> ${h(f.es)}${f.gasto ? ` <span class="menor">${f.gasto} de Espíritu</span>` : ''}</li>`).join('')}</ul></div>`; }).join('')}</div>
+  return `<section class="bloque"><h3>Tu ejército en cada etapa</h3><div class="etapas">${Object.keys(ETAPA).map(k => { const x = e[k]; return `<div class="etapa"><h4>${ETAPA[k][0]}</h4><p class="menor">${ETAPA[k][1](b.ev.N1)}</p><dl><div><dt>Espíritu</dt><dd>${num(x.espiritu)}</dd></div><div><dt>Nivel de gema</dt><dd>${x.nivel}</dd></div></dl><ul class="tropas">${x.filas.filter(f => f.uds).map(f => `<li><b>${f.uds}</b> ${h(f.es)}${f.gasto ? ` <span class="menor">${f.gasto} de Espíritu</span>` : ''}</li>`).join('')}</ul></div>`; }).join('')}</div>
 <p class="nota">El reparto sale de sumar el Espíritu y la eficiencia de reserva del equipo de referencia y del árbol. El equipo de cada etapa está en <a href="../metodo.html#equipo">el método</a>.</p>
 ${espiritu(b, C)}
 ${atributos(b)}</section>`;
@@ -100,10 +101,10 @@ ${mejoras(b)}
 </article>`;
 }
 /* Lo que comparten los ejércitos de una clase estudiada a fondo: tabla para elegir, núcleo y ascendencias */
-const elegir = bs => `<section class="bloque" id="ejercitos"><h2>Elige tu ejército</h2><p>100 es el mejor de todas las clases en cada columna. <b>Campaña</b> es lo que mata andando hacia el nivel 45. <b>Andando</b> es lo mismo con el ejército terminado: tú solo caminas. <b>Contra jefes</b> cuenta además lo que haces tú: ofrendas, órdenes y maldiciones.</p>
+const elegir = bs => `<section class="bloque" id="ejercitos"><h2>${bs.length > 1 ? 'Elige tu ejército' : 'Cuánto mata'}</h2><p>100 es el mejor de todas las clases en cada columna. <b>Campaña</b> es lo que mata andando hacia el nivel 45. <b>Andando</b> es lo mismo con el ejército terminado: tú solo caminas. <b>Contra jefes</b> cuenta además lo que haces tú: ofrendas, órdenes y maldiciones.</p>
 <table class="ejercitos"><thead><tr><th>Ejército</th><th>Es el tuyo si</th>${CON_CAMPANA.map(([, , n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>${bs.map(b => `<tr><th scope="row"><a href="#${b.id}">${h(b.t.nombre)}</a><span>${h(b.t.tropa)} · ${h(b.asc)}</span></th><td class="para">${h(b.t.para)}</td>${CON_CAMPANA.map(([k, s, n]) => `<td class="medida"><div data-n="${n}">${barra(b[k], s, b.t.nombre + ', ' + n.toLowerCase() + ': ' + b[k])}<span>${b[k]}</span></div></td>`).join('')}</tr>`).join('')}</tbody></table>
 <p class="nota">Son cálculos, no pruebas en partida, y no cuentan supervivencia ni precio. Una diferencia de menos de 10 puntos es un empate. <a href="../metodo.html#medidas">Cómo se hacen</a>.</p></section>`;
-const nucleo = k => `<section class="bloque" id="nucleo"><h2>Lo que llevan todos</h2><p>${h(k.nucleo.intro)}</p><ul class="nucleo">${k.piezas.map(p => `<li><p class="papel">${h(p.papel)}</p><h3>${gemaES(p.es, p.en)}</h3><p class="coste">${h(p.n)}</p><p>${h(p.d)}</p></li>`).join('')}</ul></section>`;
+const nucleo = k => `<section class="bloque" id="nucleo"><h2>${k.builds.length > 1 ? 'Lo que llevan todos' : 'De qué está hecho'}</h2><p>${h(k.nucleo.intro)}</p><ul class="nucleo">${k.piezas.map(p => `<li><p class="papel">${h(p.papel)}</p><h3>${gemaES(p.es, p.en)}</h3><p class="coste">${h(p.n)}</p><p>${h(p.d)}</p></li>`).join('')}</ul></section>`;
 // Lo que la clase también puede invocar y no recomendamos, con el motivo. Los textos traen sus propios enlaces
 const fuera = f => `<section class="bloque" id="fuera"><h2>Lo que probamos y no entra</h2><p>${h(f.intro)}</p><dl class="tipos">${f.lista.map(([n, d]) => `<div><dt>${h(n)}</dt><dd>${d}</dd></div>`).join('')}</dl></section>`;
 /* Qué vale cada modificador que conserva una bestia al domarla, de un ejército al otro */
@@ -128,7 +129,7 @@ ${pie(C)}`, `<script src="../datos/arbol.js"></script>\n${bs.map(b => `<script s
 exports.indice = (C, B) => {
   const m = B['bruja-tormenta'], ref = m.ev, vale = n => ref.mejoras.find(x => x.n === n).v, nivel = vale('+1 nivel a las habilidades de esbirros'), aumento = vale('50 % de daño aumentado'), escudo = ref.huecos.find(x => x.hueco === 'Pareja del cetro').op[0].v, timbre = ref.huecos.find(x => x.hueco === 'Mano principal').op[0].v, calc = Object.values(B).filter(b => b.hay).sort((a, b) => b.andando - a.andando), W = C.clases.bruja, Dr = C.clases.druida, Ca = C.clases.cazadora, hormigas = B['druida-hormiguero'], gorila = B['cazadora-gorila'], zoo = B['cazadora-zoo'], fila = id => W.matriz.find(f => f.id === id).v, chispa = W.builds.map(i => B[i].ev.sin.tormenta);
   return doc(`Ejércitos de invocaciones, clase a clase · Path of Exile 2 ${C.parche}`, 'Builds de esbirros para Path of Exile 2, estudiadas clase a clase: árbol punto a punto, cálculos propios y archivo para cargar en el juego.', '', `${cab('', 'index.html')}
-<main id="contenido"><div class="portada"><h1>Que peleen ellos</h1><p class="entrada">Ejércitos que andan contigo y matan solos. Estudiamos Path of Exile 2 clase a clase, y cada una va por su camino. Ya están la Bruja, con ${CIFRA[W.builds.length]} ejércitos, el Druida, con ${CIFRA[Dr.builds.length]} de animales, y la Cazadora, con ${CIFRA[Ca.builds.length]} de bestias domadas, calculados con cada una de sus ascendencias.</p></div>
+<main id="contenido"><div class="portada"><h1>Que peleen ellos</h1><p class="entrada">Ejércitos que andan contigo y matan solos. Estudiamos Path of Exile 2 clase a clase, y cada una va por su camino. Ya están la Bruja, con ${CIFRA[W.builds.length]} ejércitos, el Druida, con ${CIFRA[Dr.builds.length]} de animales, la Cazadora, con ${CIFRA[Ca.builds.length]} de bestias domadas, y la Exploradora, con uno que no se para, calculados con cada una de sus ascendencias.</p></div>
 
 <section class="bloque"><h2>Elige clase</h2><div class="clases">${Object.entries(C.clases).map(([k, c]) => `<a class="clase${c.nucleo ? ' mayor' : ''}" href="clases/${k}.html"><h3>${h(c.n)}</h3><p>${h(c.lema)}</p><ul>${c.builds.map(i => `<li>${h(B[i].t.nombre)} <span>${h(B[i].t.tropa || B[i].asc)}</span>${B[i].t.prueba === 'propia' ? sello('propia') : ''}</li>`).join('')}</ul></a>`).join('')}</div></section>
 
@@ -140,9 +141,10 @@ exports.indice = (C, B) => {
 <p class="nota">Son cálculos, no pruebas en partida. No cuentan supervivencia, comodidad ni precio. El Escudero y el Arma viviente no aparecen porque dependen de tu arma y tus habilidades. <a href="metodo.html">Cómo se hacen</a>.</p></section>
 
 <section class="bloque"><h2>Lo que hemos encontrado</h2><ul class="hallazgos">
+<li><b>Un cetro de nivel 16 gana al de nivel 58.</b> El Cetro de augurio da Malicia, un aura que no gasta Espíritu y con la que casi todos tus esbirros pasan del 5 al 15 % de críticos. Con un Cetro temporal, El gorila haría un ${Math.round(-gorila.ev.variantes.temporal.andando)} % menos de daño y El hormiguero, un ${Math.round(-hormigas.ev.variantes.temporal.andando)} %.</li>
 <li><b>Un golpe crítico vale más que otra bestia.</b> El gorila que se doma acierta el triple de críticos que las demás. Si además trae Críticos adicionales, todo el ejército hace un ${Math.round(gorila.ev.alDomar.find(x => x.en === 'Extra Crits').unica)} % más de daño: <a href="clases/cazadora.html#cazadora-gorila">El gorila</a> mata andando ${gorila.andando} de 100 con cinco clases de tropa.</li>
 <li><b>La mitad del daño de un zoo es tu maza.</b> La Caminante espiritual presta a cada compañero un 60 % de su arma. Marohi Erqi costaba 1 orbe de caos, y con ella hacen un ${Math.round((1 / (1 + zoo.ev.huecos.find(x => x.hueco === 'Mano principal').op[0].v / 100) - 1) * 100)} % más de daño que con El martillo de la fe, que lleva el 74 %.</li>
-<li><b>Un hueco de vial vacío vale 40 de Espíritu.</b> El Chamán los cobra. Con cinco sin llenar y su furia repartida, <a href="clases/druida.html#druida-hormiguero">un ejército de hormigas</a> mata andando ${hormigas.andando} de 100, casi como los espectros de la Bruja. Sin los viales vacíos perdería un ${Math.round(hormigas.ev.pierde('Flujo sagrado'))} %. Falta probarlo en partida.</li>
+<li><b>Un hueco de vial vacío vale 40 de Espíritu.</b> El Chamán los cobra. Con cinco sin llenar y su furia repartida, <a href="clases/druida.html#druida-hormiguero">un ejército de hormigas</a> mata andando ${hormigas.andando} de 100, tanto como los espectros de la Bruja. Sin los viales vacíos perdería un ${Math.round(hormigas.ev.pierde('Flujo sagrado'))} %. Falta probarlo en partida.</li>
 <li><b>La mejor hormiga está en el acto 6.</b> Entre los animales pequeños que trajo la 1.0, el Serrated Vermin es el que más pega por Espíritu, y casi nadie lo lleva todavía.</li>
 <li><b>Zombis que no mueren.</b> Con la Mano de lágrimas negras no caducan, con el Umbilicus Immortalis no mueren, y no gastan Espíritu. En campaña mata andando ${B['bruja-zombis'].campana} de 100, a la altura de la Legión vaal, que hace ${m.campana}. Falta probarlo en partida.</li>
 <li><b>La mejor armadura para subir cuesta un orbe exaltado.</b> Amanecer envolvente no pide nivel y da 100 de Espíritu: lo mismo que los tres jefes de la campaña que lo regalan. A cambio, la Inteligencia deja de darte maná.</li>

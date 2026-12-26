@@ -211,3 +211,24 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Comprobado.** Los textos de Malicia y de la debilidad crítica, en poe2db y en los datos de Path of Building. Ahí consta también que un crítico de esbirro pega el doble.
 
 **Sin comprobar.** En partida, que la debilidad se mantiene en diez acumulaciones contra un jefe. Y que el planificador marca ahora las primeras pasivas de la Bruja.
+
+## 26-12-2026 · La Exploradora
+
+**Decisión.** Tiene guía, con un solo ejército y sin arco. Su invocación propia sí es de arco: Periferia saca enjambres azmerianos, y con los guantes Atadura solemne la cadena se alimenta sola. Se midió con cariño y no llega: el mejor ejército con arco hace un 40 % de lo que hace con cetro y mazo. Lo que la distingue de verdad es la Rastreadora, que compra también desde el inicio de la Hechicera, tiene seis puntos de más y no se frena con nada.
+
+**Qué se probó.** Trece ejércitos: con Periferia, con Granizo de viuda y Lluvia de espinas, con hormigas, avispas, hienas, lobos, rhoa y bestias domadas, con las dos ascendencias y los dos caminos de la Rastreadora.
+
+| Ejército | Comparado con La marabunta |
+|---|---|
+| La marabunta por el Camino del guerrero | 96 |
+| La marabunta con la Tiradora | 78 |
+| Lobos, saqueador domado y hormigas | 85 |
+| Lobos y avispas | 73 |
+| Granizo de viuda y Lluvia de espinas | 39 |
+| Periferia, con o sin La calamidad en camino | entre 20 y 30 |
+
+**A tener en cuenta.** Hasta la primera ascendencia no se puede comprar en la zona de la Hechicera, que es por donde empieza la ruta. La guía manda subir con el arco y devolver los puntos ese día. Los puntos de cada etapa son 66, 91 y 116, porque los seis de la ascendencia ya se tienen en campaña.
+
+**Sin comprobar.** Nada se ha jugado. El ejército es el del Hormiguero del Druida, así que lo que se vea en uno vale para el otro.
+
+**Siguiente paso.** La Hechicera y sus tres genios.

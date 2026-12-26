@@ -62,7 +62,7 @@ function monta(id) {
   // Deseo de sacrificio pide dos ofrendas distintas: la ficha tiene que llevarlas si la build lo usa, y solo entonces
   const pide = [...ruta, u].some(p => p.en === 'Lust for Sacrifice'), lleva = gemas.some(g => g.en === 'Bone Offering'); if (pide !== lleva) throw Error(`${id}: Deseo de sacrificio ${pide ? 'sí' : 'no'}, segunda ofrenda ${lleva ? 'sí' : 'no'}`);
   // Lo que pide cada etapa: las gemas que se tallan, sus asistencias y el equipo de referencia
-  const eq = plan[id].equipo, hay = !!ev.base && t.tipo !== 'arma', deApoyo = (t.extras || t.gemas || []).filter(g => !g.sueltos && !g.t), hasta = { campana: ev.N1, mapas: 85, final: ruta.length };
+  const eq = plan[id].equipo, hay = !!ev.base && t.tipo !== 'arma', deApoyo = (t.extras || t.gemas || []).filter(g => !g.sueltos && !g.t), hasta = { campana: ev.N1, mapas: ev.N1 + 25, final: ruta.length };
   const cuentaAtr = final => atributos(claseEN, Object.fromEntries(Object.keys(TRAMO).map(e => [e, { habilidades: [...eq[e].plan.flatMap(p => [deTropa(p.t), ...(p.sop || []).filter(a => !esAsistencia(a))]), ...deApoyo.map(g => g.g).filter(g => !PROPIAS.includes(g))].filter(Boolean), asistencias: [...eq[e].plan.flatMap(p => (p.sop || []).length ? p.sop.filter(esAsistencia) : elige(C.APOYO[p.t] || [], TRAMO[e])), ...deApoyo.flatMap(g => elige(g.aux || [], TRAMO[e]))], pasivas: ev.seq.slice(0, hasta[e]), equipo: (e === 'final' && final) || eq[e] }]))), atr = hay ? cuentaAtr() : null;
   // Lo que haría falta al final con el Timbre de las etapas anteriores en lugar de Chober Chaber
   const sinChober = hay && eq.final.nivel.some(x => x.de === 'Chober Chaber') ? cuentaAtr({ pide: eq.mapas.pide }).final : null;
