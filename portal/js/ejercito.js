@@ -1,7 +1,7 @@
 /* Lo que el portal sabe de un ejército. Las cifras son las de las guías (guias/datos/atlas.js): lo que cuesta cada
    tropa con el equipo de su etapa y cuánto pega el conjunto. Aquí solo se reparte el Espíritu y se dibuja. */
 (() => {
-  // Nombre en las guías -> cómo se cuenta aquí. escena: su clave en legion.js, si es otra. lamina: tiene retrato.
+  // Nombre en las guías -> cómo se cuenta aquí. escena: su clave en legion.js, si es otra. cara: la de su retrato, si no es la de la escena. lamina: tiene retrato.
   const TROPAS = {
     piromano: { uno: "pirómano", varios: "pirómanos", luz: "brasa", escena: "piromanos", lamina: true },
     espiritus: { uno: "calavera", varios: "calaveras", luz: "brasa", fem: true, lamina: true },
@@ -19,7 +19,7 @@
     tormenta: { uno: "mago de tormentas", varios: "magos de tormentas", luz: "escarcha", lamina: true },
     lobos: { uno: "lobo", varios: "lobos", luz: "bestia", lamina: true },
     picadora: { uno: "hormiga del acto 6", varios: "hormigas del acto 6", luz: "espectro", fem: true, escena: "hormigas", lamina: true },
-    hormiga: { uno: "hormiga del acto 3", varios: "hormigas del acto 3", luz: "espectro", fem: true, escena: "hormigas", lamina: true },
+    hormiga: { uno: "hormiga del acto 3", varios: "hormigas del acto 3", luz: "espectro", fem: true, escena: "hormigas", cara: "hormigaRoja", lamina: true },
     saqueador: { uno: "hiena centauro", varios: "hienas centauro", luz: "espectro", fem: true, lamina: true },
     avispon: { uno: "avispa abrumadora", varios: "avispas abrumadoras", luz: "espectro", fem: true, escena: "avispa", lamina: true },
     plaga: { uno: "enjambre de plaga", varios: "enjambres de plaga", luz: "espectro", escena: "avispa", lamina: true },
@@ -33,6 +33,11 @@
     hormigaDomada: { uno: "hormiga domada", varios: "hormigas domadas", luz: "bestia", fem: true, escena: "hormigasB", lamina: true },
     sangre: { uno: "elemental de sangre", varios: "elementales de sangre", luz: "espectro", lamina: true },
     terracota: { uno: "soldado de terracota", varios: "soldados de terracota", luz: "espectro", lamina: true },
+    recolector: { uno: "cosechador", varios: "cosechadores", luz: "espectro", escena: "cosechador", lamina: true },
+    fanatico: { uno: "fanático de caos", varios: "fanáticos de caos", luz: "espectro", lamina: true },
+    orok: { uno: "asesino orok", varios: "asesinos orok", luz: "espectro", lamina: true },
+    cultista: { uno: "arquera cultista", varios: "arqueras cultistas", luz: "espectro", fem: true, lamina: true },
+    cangrejo: { uno: "cangrejo tropical", varios: "cangrejos tropicales", luz: "espectro", lamina: true },
     arma: { uno: "maza viviente", varios: "mazas vivientes", luz: "brasa", fem: true, lamina: true },
     kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa", lamina: true },
     artilleria: { uno: "escuadra de artillería", varios: "escuadras de artillería", luz: "brasa", fem: true, lamina: true },
@@ -41,6 +46,7 @@
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
   const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
   const enEscena = (t) => TROPAS[t].escena ?? t;
+  const enRetrato = (t) => TROPAS[t].cara ?? enEscena(t);
   const nombre = (t, n) => TROPAS[t][n === 1 ? "uno" : "varios"];
   const clase = (ej) => ATLAS.clases.find((c) => c.id === ej.clase).n;
   const lista = (l) => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
@@ -93,5 +99,5 @@
   const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["jefe", "Contra jefes"]];
   const medidas = (ej) => `<dl class="medidas">${MEDIDAS.filter(([k]) => ej[k] !== null).map(([k, n]) => `<div class="${k}" style="--v:${ej[k]}%"><dt>${n}</dt><dd>${ej[k]}</dd></div>`).join("")}</dl>`;
 
-  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, manda, medidas };
+  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, enRetrato, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, manda, medidas };
 })();
