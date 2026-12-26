@@ -26,7 +26,7 @@ test('el menú de las guías lleva a los mismos sitios que el del portal', () =>
 });
 
 test('cada tropa de un ejército con medidas tiene nombre, luz y retrato en el portal', () => {
-  const css = lee('portal/css/portal.css');
+  const css = lee('portal/css/aeon.css');
   for (const {donde, filas} of conMedidas.flatMap(etapas)) for (const {t} of filas) {
     const tropa = Ejercito.TROPAS[t];
     assert.ok(tropa, `${donde}: falta «${t}» en portal/js/ejercito.js`);
@@ -80,7 +80,7 @@ test('la portada ofrece el filtro de cada clase que tiene guía', () => {
 });
 
 test('la muestra de botín lleva los colores de los filtros que se descargan', () => {
-  const filtro = decodeURIComponent(portada.match(/href="\.\.\/(filtros\/[^"]+)" download>Bruja/)[1]), reglas = lee(filtro), css = lee('portal/css/portal.css');
+  const filtro = decodeURIComponent(portada.match(/href="\.\.\/(filtros\/[^"]+)" download>Bruja/)[1]), reglas = lee(filtro), css = lee('portal/css/aeon.css');
   const rgb = hex => (hex.length === 4 ? [...hex.slice(1)].map(c => c + c) : hex.slice(1).match(/../g)).map(c => parseInt(c, 16)).join(' ');
   const muestras = [...css.matchAll(/\.botin\.(\w+)\{[^}]*background:(#\w+);border-color:(#\w+)/g)];
   assert.equal(muestras.length, 4);

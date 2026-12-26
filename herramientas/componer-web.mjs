@@ -1,4 +1,4 @@
-// Reúne en _web/ lo que se publica: el portal en la raíz, PathFinder en pathfinder/, las guías en guias/ y sus filtros en filtros/.
+// Reúne en _web/ lo que se publica: el portal en la raíz, PathFinder en pathfinder/, las guías en guias/, el optimizador en optimizador/ y los filtros en filtros/.
 //   node herramientas/componer-web.mjs
 // Cada pieza enlaza a las demás por su carpeta del repositorio, así todo se puede abrir con doble clic. Aquí se quita portal/ de esos enlaces.
 import {spawnSync} from 'node:child_process';
@@ -21,7 +21,7 @@ function copiar(origen, destino, [busca, pone]) {
     if (texto !== antes) writeFileSync(archivo, texto);
   }
 }
-const DESDE_EL_PORTAL = [/\.\.\/(?=(?:guias|pathfinder|filtros)\/)/g, ''], HACIA_EL_PORTAL = ['../portal/', '../'];
+const DESDE_EL_PORTAL = [/\.\.\/(?=(?:guias|optimizador|pathfinder|filtros)\/)/g, ''], HACIA_EL_PORTAL = ['../portal/', '../'];
 
 export function enlacesRotos(web) {
   const rotos = [];
@@ -41,7 +41,7 @@ export function enlacesRotos(web) {
 }
 
 export function componer(raiz) {
-  const web = join(raiz, '_web'), portal = join(raiz, 'portal'), guias = join(raiz, 'guias'), pathfinder = join(raiz, 'pathfinder'), filtros = join(raiz, 'filtros');
+  const web = join(raiz, '_web'), portal = join(raiz, 'portal'), guias = join(raiz, 'guias'), optimizador = join(raiz, 'optimizador'), pathfinder = join(raiz, 'pathfinder'), filtros = join(raiz, 'filtros');
   rmSync(web, {recursive: true, force: true});
   mkdirSync(join(web, 'guias'), {recursive: true});
   writeFileSync(join(web, '.nojekyll'), '');
@@ -51,6 +51,7 @@ export function componer(raiz) {
 
   for (const nombre of readdirSync(guias))
     if (!FUERA_DE_LA_WEB.includes(nombre) && !nombre.endsWith('.md')) copiar(join(guias, nombre), join(web, 'guias', nombre), HACIA_EL_PORTAL);
+  for (const nombre of existsSync(optimizador) ? ['index.html', 'css', 'js', 'datos'] : []) copiar(join(optimizador, nombre), join(web, 'optimizador', nombre), HACIA_EL_PORTAL);
   for (const clase of RETIRADAS) {
     const pagina = join(web, 'guias/clases', clase + '.html');
     if (!existsSync(pagina)) writeFileSync(pagina, REDIRIGE);

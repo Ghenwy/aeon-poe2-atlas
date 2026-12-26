@@ -18,7 +18,6 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **El truco para jefes sale mejor y más barato.** Ya no pide otro cetro: tallas un esqueleto, le clavas la Ofrenda de dolor y tu ejército hace alrededor de un 40 % más de daño al jefe. Vale para el Druida, la Cazadora y la Exploradora.
 - **El árbol del Druida cambia** a partir de la campaña, porque ahora el daño crítico cuenta.
 - **Las notas sobre 100 se mueven.** El gorila es ahora el que más mata andando, y los demás se comparan con él: Legión vaal pasa de 100 a 89 sin haber perdido nada.
-- **Corregido en los archivos para el planificador del juego.** Las 13 primeras pasivas de la Bruja, y entre una y tres de las demás clases, llevaban un identificador que el juego acepta pero que no es el de su sitio en el árbol. Si al abrir una build no te salían marcadas, descárgala otra vez.
 
 ### Filtros · NeverSink 1.0.3a
 
@@ -27,6 +26,28 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Nuevos avisos:** tu cetro con dos engarces, las gemas de linaje que usas y, en la Cazadora, cualquier ídolo.
 - **Corregido.** El del Escudero buscaba Restricción de hierro en una base que cambió en la 1.0. Y los tres anunciaban las runas más caras con menos ruido que NeverSink.
 - Ninguno se ha cargado todavía en el juego.
+
+## 26-12-2026 · Tu próximo punto
+
+### Optimizador · 0.1.0
+
+- **Una página nueva para tu propio personaje.** Le das el registro del juego, `Client.txt`, y sabe qué pasivas llevas. Enciende tu árbol y te marca dónde va el siguiente punto y todos los que vienen después.
+- El registro se lee en tu navegador y no se envía a ningún sitio. El chat se salta sin leerlo.
+- También entra un código de Path of Building, o puedes tocar las pasivas en el árbol.
+- **Si te saliste de la ruta**, busca otra desde donde estás y te dice si te compensa devolver puntos, cuáles y cuánto ganas.
+- **Qué atributo elegir en cada nodo**, según las gemas de asistencia que lleva tu ejército. Si copias tus tres números, lo ajusta a tu equipo.
+- Los pasos de ascendencia que te faltan, en orden.
+- Tu ruta se guarda como archivo para el planificador del juego.
+- Las cuentas usan el equipo de referencia de cada guía, no el tuyo. Ningún reparto se ha jugado todavía.
+
+### Guías
+
+- **Corregido en los archivos para el planificador del juego.** Las 13 primeras pasivas de la Bruja, y entre una y tres de las demás clases, llevaban un identificador que el juego acepta pero que no es el de su sitio en el árbol. Si al abrir una build no te salían marcadas, descárgala otra vez.
+
+### Portal · 0.3.1
+
+- «¿Cómo distribuyo mis puntos?» lleva al optimizador.
+- Cabecera nueva, con los cuatro sitios colgados de una misma línea. En el móvil ocupa dos filas y ya no se aprieta.
 
 ## 26-12-2026 · La Cazadora a fondo
 

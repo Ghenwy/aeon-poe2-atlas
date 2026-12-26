@@ -195,6 +195,25 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 
 **Siguiente paso.** La Exploradora. En el portal faltan las figuras del gorila, el oso y la hiena centauro.
 
+## 26-12-2026 · Tu próximo punto
+
+**Decisión.** Una página que responda a «¿cómo distribuyo mis puntos?» con el personaje de quien pregunta, y con lo mínimo que hacer a mano. No es otro árbol para planear: de eso ya hay. Esta sabe lo que llevas puesto y da un paso cada vez.
+
+**Qué hemos descubierto.** El cliente 1.0 escribe en `Client.txt` cada pasiva que se pone o se quita, con el identificador de los datos oficiales, y cada subida de nivel. De un personaje real salieron todas sus pasivas, sin escribir nada. PathFinder ya lee ese archivo, así que puede seguir el árbol en directo con el mismo lector.
+
+**Cómo está hecho.**
+
+- Usa el motor de las guías tal cual, empaquetado para el navegador. Quien sigue la ruta de la guía recibe la misma ruta. Solo se busca otra para quien se salió.
+- Devolver puntos se propone si cada uno rinde al menos un 0,5 % al final. En cuatro personajes de prueba, buscar siete veces más tiempo mejoró como mucho un 2 % lo que la página encuentra en unos segundos.
+- La página no puede enviar nada: se lo impide su propia política, y las pruebas lo vigilan.
+- El archivo hay que elegirlo cada vez. Chrome y Edge no dejan guardar el permiso para `Archivos de programa`, donde Steam instala el juego. Lo automático del todo tiene que venir de PathFinder.
+
+**Comprobado.** El motor da las mismas cuentas en el navegador que en las guías, con todos los ejércitos. Cada reparto se puede comprar punto a punto. La página entera, usada a 360, 820 y 1440 píxeles en Chromium.
+
+**Sin comprobar.** Ningún reparto se ha jugado, ni se ha cargado en el juego un archivo personalizado. Tampoco en Firefox, en Safari ni en un teléfono de verdad.
+
+**Siguiente paso.** Que PathFinder use el lector y siga el árbol sin tocar nada.
+
 ## 26-12-2026 · Un cetro que hace acertar más
 
 **De dónde sale.** Estudiando a la Exploradora. Una de sus ascendencias, la Tiradora, marca sola y cada marca gastada deja al enemigo con debilidad crítica: todo el que le pega acierta más críticos, esbirros incluidos. Buscando quién más la da apareció Malicia, el aura del Cetro de augurio, que no aparece con ningún coste de Espíritu.
