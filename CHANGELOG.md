@@ -14,6 +14,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Portal · 0.10.0
 
+- **Eliges clase viendo a quién vas a llevar.** La página de las guías se abre con los siete personajes juntos, y cada clase enseña el suyo en su tarjeta.
 - **Ya no queda ninguna tropa sin figura.** La última era la escuadra de artillería del Mercenario: tres arqueros con flechas encendidas. El bestiario llega a treinta fichas.
 
 ## 26-12-2026 · El Guerrero y sus soldados de barro

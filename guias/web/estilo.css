@@ -4,7 +4,7 @@
 .guia>.umbral{margin-inline:calc(-1*var(--margen));margin-bottom:22px}
 /* En una clase, su figura preside la entrada y detrás está su ejército */
 .umbral[data-lider]{min-height:clamp(560px,82svh,760px);align-content:center;padding-block:150px 90px}
-.umbral[data-lider] .entrada{max-width:34ch}
+.umbral[data-lider] .entrada{max-width:34ch}.umbral[data-lider=todos] h1{max-width:5.4em}
 .umbral[data-lider]>.escena-fondo::after{background:linear-gradient(90deg,#05090af0 4%,#05090a99 34%,transparent 60%),linear-gradient(#05090ab3,transparent 190px)}
 .escena-fondo>.nave{position:absolute;background:url(../../portal/img/legion/nave_f.webp) 50%/100% 100%}.escena-fondo>.nave.encendida{background-image:url(../../portal/img/legion/nave_h.webp);mix-blend-mode:plus-lighter}
 .nota,.uso{font-size:16.5px;line-height:1.42;color:var(--ceniza)}
@@ -20,13 +20,21 @@
 .lista li::marker{color:var(--oro)}
 
 /* Índice */
-.clases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
-.clase{display:flex;flex-direction:column;gap:8px;padding:24px 28px 28px;border:1px solid #37453f;border-radius:3px;background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918e6,#0a1010f0);box-shadow:inset 0 1px 0 #ffffff1f;color:inherit;text-decoration:none;transition:border-color var(--prende)}
+.clases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:16px}
+.clase{--quien:min(42%,270px);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px 28px 28px;border:1px solid #37453f;border-radius:3px;background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918e6,#0a1010f0);box-shadow:inset 0 1px 0 #ffffff1f;color:inherit;text-decoration:none;transition:border-color var(--prende)}
 .clase h3{font:520 40px/1 var(--titulo);color:var(--oro)}
 .clase:hover{border-color:var(--laton)}.clase:hover h3{color:var(--hueso)}
 .clase p{color:var(--ceniza);font-size:17.5px;line-height:1.4}
 .clase ul{list-style:none;padding:0;margin-top:10px;display:grid;gap:10px 26px}
-.clase.mayor{grid-column:1/-1}.clase.mayor ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.clase.mayor{grid-column:1/-1;--quien:min(38%,330px)}.clase.mayor ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+/* Su personaje, a la derecha de la tarjeta */
+.quien{position:absolute;z-index:-1;inset:0 0 auto auto;width:var(--quien);height:100%;object-fit:cover;object-position:50% 16%;mask-image:linear-gradient(90deg,transparent,#000 48%);transition:filter var(--prende)}.clase:hover>.quien{filter:brightness(1.3)}
+.quien~*{margin-right:calc(var(--quien)*.88)}
+@media (max-width:600px){
+  /* En el móvil se queda arriba, y la lista recupera todo el ancho */
+  .clase,.clase.mayor{--quien:46%}.quien{height:250px;object-position:50% 0;mask-image:linear-gradient(90deg,transparent,#000 60%),linear-gradient(#000 62%,transparent);mask-composite:intersect}
+  .quien~h3{min-height:44px}.quien~p{min-height:112px}.quien~ul{margin-right:0}
+}
 .clase li{position:relative;display:grid;grid-template-columns:auto 1fr;align-content:center;gap:0 14px;min-height:52px;line-height:1.25}
 .clase li>.retrato{grid-row:1/span 3;width:92px;align-self:center}
 .clase li>b{align-self:end}.clase li>:not(.retrato){grid-column:2}.clase li:not(:has(.retrato))>*{grid-column:1/-1}

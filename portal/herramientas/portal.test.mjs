@@ -80,6 +80,17 @@ test('la escena guarda sitio para cada tropa de cada etapa y suma las que compar
   }
 });
 
+test('cada personaje con figura encabeza su ejército, su tarjeta y la página donde se elige clase', () => {
+  new Function('window', lee('portal/js/datos-renders.js'))(ventana);
+  const juntos = lee('portal/js/legion.js').match(/const JUNTOS = \{(.*?)\};/)[1], indice = lee('guias/index.html');
+  for (const {id, builds} of ATLAS.clases) {
+    if (!builds.some(b => conMedidas.some(([x]) => x === b))) continue;
+    assert.ok(ventana.LEGION[id], `${id} no tiene figura`);
+    assert.match(juntos, new RegExp(`\\b${id === 'guerrero' ? 'titan' : id}:`), `${id} no sale con los demás`);
+    assert.match(indice, new RegExp(`href="clases/${id}\\.html"><img class="quien"`), `${id} no sale en su tarjeta`);
+  }
+});
+
 test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {
   const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiún', 'veintidós'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
   const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora, exploradora, hechicera, mercenario, guerrero] = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera', 'mercenario', 'guerrero'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);

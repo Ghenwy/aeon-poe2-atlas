@@ -278,6 +278,9 @@ void main(){
     kelari: "brasa", sangre: "espectro", recipiente: "espectro", estandarte: "brasa", terracota: "espectro", arma: "brasa", artilleria: "brasa" };
   // La luz que lleva quien manda el ejército. Quien no esté aquí lleva la del alma.
   const LIDERES = { druida: "bestia", cazadora: "bestia", exploradora: "espectro", hechicera: "brasa", mercenario: "brasa", guerrero: "brasa" };
+  // Los siete personajes juntos, para la página donde se elige clase. El Guerrero va como «titan»: «guerrero» es la tropa.
+  const JUNTOS = { hechicera: [3, -.135], bruja: [3, .001], titan: [3, .14], cazadora: [2, -.2], mercenario: [2, -.07], druida: [2, .073], exploradora: [2, .19] };
+  for (const k in JUNTOS) { const quien = k === "titan" ? "guerrero" : k; PUESTOS[k] = [JUNTOS[k]]; MODELOS[k] = [quien]; FAMILIA[k] = LIDERES[quien] ?? "alma"; }
 
   function montar(caja, opciones = {}) {
     const cfg = { foco: 0.64, mando: null, libre: -1, lider: "bruja", suelo: 0.8, ...opciones };
@@ -662,8 +665,8 @@ void main(){
 
   /* La entrada de una clase: su figura delante de la nave y su tropa detrás, ya en pie. */
   for (const u of document.querySelectorAll(".umbral[data-lider]")) {
-    const tropa = (u.dataset.tropa ?? "").split(",").filter(Boolean).map((x) => x.split(":")).map(([k, n]) => [k, +n]);
-    const escena = montar(u.querySelector(".escena-fondo"), { foco: 0.7, libre: -0.2, suelo: 0.94, sinTexto: true, lider: D[u.dataset.lider] ? u.dataset.lider : null, plan: tropa });
+    const todos = u.dataset.lider === "todos", tropa = todos ? Object.keys(JUNTOS).map((k) => [k, 1]) : (u.dataset.tropa ?? "").split(",").filter(Boolean).map((x) => x.split(":")).map(([k, n]) => [k, +n]);
+    const escena = montar(u.querySelector(".escena-fondo"), { foco: todos ? 0.73 : 0.7, libre: -0.2, suelo: 0.94, sinTexto: true, lider: D[u.dataset.lider] ? u.dataset.lider : null, ...(todos ? { familias: Object.keys(JUNTOS) } : { plan: tropa }) });
     setTimeout(() => escena.poner(Object.fromEntries(tropa)), 350);
   }
 })();

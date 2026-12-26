@@ -1,7 +1,7 @@
 // Plantillas HTML. Reciben los datos ya calculados y devuelven la página completa.
 const { equipoPorEtapa } = require('./paginas-equipo.cjs'), { TABLA, PRECIOS, precio } = require('./objetos.cjs'), cuesta = n => `${precio(n).texto} el ${PRECIOS.fecha}`;
 // El aspecto es el común de AEON (portal/css/aeon.css). Aquí solo se elige qué pieza lleva cada cosa. El catálogo es portal/guia-visual.html
-const { retrato, lamina, suyas, luz, entrada } = require('./retratos.cjs');
+const { retrato, lamina, suyas, luz, entrada, personaje } = require('./retratos.cjs');
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = n => Math.round(n).toLocaleString('es-ES'), pc = (v, d = 0) => (v >= 0 ? '+' : '−') + Math.abs(v).toLocaleString('es-ES', { maximumFractionDigits: d }) + ' %';
 const SELLO = { publicada: ['Publicada', 'Hay jugadores y guías que ya la usan. La ruta de pasivas es nuestra.'], propia: ['Propia, sin probar', 'Sale de nuestros cálculos. Nadie la ha publicado ni la hemos jugado todavía.'] };
@@ -145,11 +145,11 @@ ${pie(C)}`, `<script src="../datos/arbol.js"></script>\n${bs.map(b => `<script s
 };
 
 exports.indice = (C, B) => {
-  const m = B['bruja-tormenta'], ref = m.ev, vale = n => ref.mejoras.find(x => x.n === n).v, nivel = vale('+1 nivel a las habilidades de esbirros'), aumento = vale('50 % de daño aumentado'), escudo = ref.huecos.find(x => x.hueco === 'Pareja del cetro').op[0].v, timbre = ref.huecos.find(x => x.hueco === 'Mano principal').op[0].v, calc = Object.values(B).filter(b => b.hay).sort((a, b) => b.andando - a.andando), W = C.clases.bruja, Dr = C.clases.druida, Ca = C.clases.cazadora, He = C.clases.hechicera, Me = C.clases.mercenario, cohorte = B['mercenario-cohorte'], hormigas = B['druida-hormiguero'], gorila = B['cazadora-gorila'], zoo = B['cazadora-zoo'], fila = id => W.matriz.find(f => f.id === id).v, chispa = W.builds.map(i => B[i].ev.sin.tormenta);
+  const m = B['bruja-tormenta'], ref = m.ev, vale = n => ref.mejoras.find(x => x.n === n).v, nivel = vale('+1 nivel a las habilidades de esbirros'), aumento = vale('50 % de daño aumentado'), escudo = ref.huecos.find(x => x.hueco === 'Pareja del cetro').op[0].v, timbre = ref.huecos.find(x => x.hueco === 'Mano principal').op[0].v, calc = Object.values(B).filter(b => b.hay).sort((a, b) => b.andando - a.andando), W = C.clases.bruja, cohorte = B['mercenario-cohorte'], hormigas = B['druida-hormiguero'], gorila = B['cazadora-gorila'], zoo = B['cazadora-zoo'], fila = id => W.matriz.find(f => f.id === id).v, chispa = W.builds.map(i => B[i].ev.sin.tormenta);
   return doc(`Ejércitos de invocaciones, clase a clase · Path of Exile 2 ${C.parche}`, 'Builds de esbirros para Path of Exile 2, estudiadas clase a clase: árbol punto a punto, cálculos propios y archivo para cargar en el juego.', '', `${cab('', 'index.html')}
-<main id="contenido" class="guia" data-espina>${umbral(`Que peleen ellos`, `Ejércitos que andan contigo y matan solos. Estudiamos Path of Exile 2 clase a clase, y cada una va por su camino. Ya están la Bruja, con ${CIFRA[W.builds.length]} ejércitos, el Druida, con ${CIFRA[Dr.builds.length]} de animales, la Cazadora, con ${CIFRA[Ca.builds.length]} de bestias domadas, la Exploradora, con uno que no se para, la Hechicera, con ${CIFRA[He.builds.length]} y un genio, el Mercenario, con ${CIFRA[Me.builds.length]} de granaderos, y el Guerrero, con ${CIFRA[C.clases.guerrero.builds.length]} de barro, calculados con cada una de sus ascendencias.`)}
+<main id="contenido" class="guia" data-espina>${umbral(`Que peleen ellos`, `Ejércitos que andan contigo y matan solos. Cada clase va por su camino: ${calc.length} ejércitos, calculados con cada una de sus ascendencias.`, 'data-lider="todos" data-luz="brasa"')}
 
-<section class="bloque"><h2>Elige clase</h2><div class="clases">${Object.entries(C.clases).map(([k, c]) => `<a class="clase${c.nucleo ? ' mayor' : ''}" href="clases/${k}.html"><h3>${h(c.n)}</h3><p>${h(c.lema)}</p><ul>${c.builds.map(i => `<li>${retrato(suyas(i)[0], '')}<b>${h(B[i].t.nombre)}</b><span>${h(B[i].t.tropa || B[i].asc)}</span>${B[i].t.prueba === 'propia' ? sello('propia') : ''}</li>`).join('')}</ul></a>`).join('')}</div></section>
+<section class="bloque"><h2>Elige clase</h2><div class="clases">${Object.entries(C.clases).map(([k, c]) => `<a class="clase${c.builds.length > 6 ? ' mayor' : ''}" href="clases/${k}.html">${personaje(k, '')}<h3>${h(c.n)}</h3><p>${h(c.lema)}</p><ul>${c.builds.map(i => `<li>${retrato(suyas(i)[0], '')}<b>${h(B[i].t.nombre)}</b><span>${h(B[i].t.tropa || B[i].asc)}</span>${B[i].t.prueba === 'propia' ? sello('propia') : ''}</li>`).join('')}</ul></a>`).join('')}</div></section>
 
 <section class="bloque"><h2>En estudio</h2><p>Estas clases también invocan, y no queremos darles los esqueletos de la Bruja. Cada una saldrá cuando la hayamos calculado por su propio camino.</p><dl class="tipos">${C.estudio.map(([n, d]) => `<div><dt>${h(n)}</dt><dd>${h(d[0].toUpperCase() + d.slice(1))}.</dd></div>`).join('')}</dl></section>
 
@@ -178,7 +178,7 @@ exports.indice = (C, B) => {
 <section class="bloque"><h2>O elige qué quieres invocar</h2><dl class="tipos">${Object.entries(C.tipos).map(([k, t]) => { const l = Object.values(B).filter(b => b.t.tipo === k); return l.length ? `<div><dt>${h(t.n)}</dt><dd><p>${h(t.d)}</p><p>${l.map(b => `<a href="clases/${b.cl}.html#${b.id}">${h(b.t.nombre)}</a> <span class="menor">${h(b.claseES)}</span>`).join('<span class="sep"> · </span>')}</p></dd></div>` : ''; }).join('')}</dl></section>
 
 <section class="bloque"><h2>Otras guías</h2><p><a href="PoE%202%20-%20Bruja%20invocadora%20-%20Legion%20de%20fuego.html">Bruja, Legión de fuego</a>, con calculadora de ejército, y su <a href="PoE%202%20-%20Bruja%20invocadora%20-%20Nivel%2050.html">versión hasta nivel 50</a>.</p></section></main>
-${pie(C)}`, '<script src="web/guia.js"></script>');
+${pie(C)}`, LEGION('') + '\n<script src="web/guia.js"></script>');
 };
 
 exports.objetos = (C, B) => {
