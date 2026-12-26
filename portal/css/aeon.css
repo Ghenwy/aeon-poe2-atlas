@@ -119,6 +119,7 @@ button,summary,select{cursor:pointer}
 .boton:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--alma)}
 .boton:disabled{filter:grayscale(.8) brightness(.6);cursor:default}
 .boton.chico{--c:7px;min-height:40px;padding:6px 16px 8px;font-size:18px}
+.boton.chico:not(.hueco){background:linear-gradient(#fff0cc99,#ffdf9a66 60%,#ffcf7a2e),url(../img/ui/placa.webp) 50%/cover var(--oro)}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .enlace{padding:9px 0;border:0;background:none;color:var(--oro);text-decoration:underline;text-decoration-color:#776042;text-decoration-thickness:1px;text-underline-offset:.23em}
 .enlace:hover{color:var(--hueso)}
@@ -248,6 +249,15 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
 .opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
 .opcion{position:relative;display:grid;gap:10px;align-content:start;padding:18px 22px 20px;border:1px solid #33403b;box-shadow:inset 0 1px 0 #ffffff14;border-radius:3px;background:linear-gradient(#121b1ae6,#0b1111f2)}
 .opcion.recomendada{border-color:var(--oro);background:linear-gradient(#2a221399,#0f0f0bf2 130px);box-shadow:inset 0 1px 0 #ffe6b04d,0 0 34px -16px var(--oro)}
+
+/* ---------- La tropa: --f es la luz de su familia ---------- */
+.retrato{position:relative;display:block;width:84px;aspect-ratio:300/170;overflow:hidden;background:#060a0a;border:1px solid color-mix(in srgb,var(--f,var(--oro)) 46%,#1c1710);box-shadow:inset 0 0 14px #000}
+.retrato img{display:block;width:100%;height:100%;object-fit:cover}
+/* La que aún no tiene figura sale como una llama de su color, igual que en la escena */
+.retrato.llama::before{content:"";position:absolute;left:50%;top:-6%;translate:-50%;height:112%;aspect-ratio:128/208;background:url(../img/legion/llama.webp) 0 0/2400% 100%;filter:grayscale(1) brightness(1.5)}
+.retrato.llama::after{content:"";position:absolute;inset:0;background:var(--f,var(--alma));mix-blend-mode:multiply}
+.lamina{position:relative;overflow:hidden;background:linear-gradient(#0a1010,color-mix(in srgb,var(--f) 22%,#0a1010));border-bottom:3px solid var(--f)}
+.lamina img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 
 /* ---------- Objetos: --r es la rareza ---------- */
 .objeto{text-align:center;--r:var(--unico);line-height:1.35}

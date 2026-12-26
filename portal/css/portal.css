@@ -1,14 +1,14 @@
 /* Lo propio del portal: la escena, el panel de mando y las secciones de la portada. Todo lo demás está en aeon.css, que va antes. */
 
 /* Escena: los renders de la nave y de la tropa. Lo mueve js/legion.js */
-.escena{position:absolute;inset:0;overflow:hidden;background:#05090a}
+.escena{position:absolute;inset:0;overflow:hidden;background:#05090a;mask-image:linear-gradient(#000 calc(var(--fin,97%) - 24%),transparent calc(var(--fin,97%) - 2%))}
 .escena>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .escena>*{opacity:0;transition:opacity 1.1s}
 .escena.lista>*{opacity:1}
 .nave{position:absolute;background:url(../img/legion/nave_f.webp) 50%/100% 100%}
 .nave.encendida{background-image:url(../img/legion/nave_h.webp);mix-blend-mode:plus-lighter;transition:none;will-change:opacity}
 .escena::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(transparent calc(var(--fin,97%) - 26%),var(--noche) calc(var(--fin,97%) - 1%)),linear-gradient(90deg,#030607c4,#03060780 28%,transparent 52%),radial-gradient(120% 95% at var(--foco,64%) 46%,transparent 42%,#030606d9)}
+  background:linear-gradient(90deg,#030607c4,#03060780 28%,transparent 52%),radial-gradient(120% 95% at var(--foco,64%) 46%,transparent 42%,#030606d9)}
 
 /* Portada */
 .portada{position:relative;min-height:max(720px,100svh);display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(104px,11vh,170px) var(--margen) 18px;isolation:isolate}
@@ -99,7 +99,7 @@
 @media (max-width:760px){
   .portada{min-height:max(820px,100svh);padding-top:112px;padding-bottom:14px}
   .portada .lema{display:contents}.portada .lema h1,.portada .lema p,.portada .acciones{position:relative;z-index:3}.portada h1{order:0}.portada .lema p{order:1}.portada .acciones{order:2;margin-bottom:auto}.portada .mando{order:3;margin-top:290px}
-  .portada{gap:12px}.portada .escena::after{background:linear-gradient(#050909 15%,#05090900 34%),linear-gradient(transparent calc(var(--fin,80%) - 16%),var(--noche) calc(var(--fin,80%) - 1%))}
+  .portada{gap:12px}.portada .escena::after{background:linear-gradient(#050909 15%,#05090900 34%)}
   .portada .lema p{margin-top:2px;max-width:34ch}
   .portada .boton{padding-inline:20px;min-height:48px}
   .mando{grid-template-columns:74px 1fr;gap:8px 14px}
