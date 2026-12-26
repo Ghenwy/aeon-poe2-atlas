@@ -2,7 +2,7 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## Sin publicar · La Cazadora a fondo
+## 26-12-2026 · La Cazadora a fondo
 
 ### Guías
 
@@ -14,7 +14,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Corregido en Espectros y bestias.** Los gorilas salían al doble de su daño, porque sumábamos dos veces el mismo golpe. Los que lanzan hechizos, como el Excavador fervoroso o la Avispa ninfa, también salían de más. La Guardia vaal y las hormigas no cambian.
 - **Corregido en los archivos para el planificador del juego.** Las 13 primeras pasivas de la Bruja, y entre una y tres de las demás clases, llevaban un identificador que el juego acepta pero que no es el de su sitio en el árbol. Si al abrir una build no te salían marcadas, descárgala otra vez.
 
-### Portal
+### Portal · 0.3.0
 
 - Los dos ejércitos de la Cazadora se pueden poner en pie y comparar con los demás. Las bestias domadas reservan una parte de tu Espíritu, así que su coste se mueve con él.
 
