@@ -65,16 +65,24 @@
     const resto = filas.map((f) => f.t).filter((t) => !propias.includes(t)).sort((a, b) => (b === "sabueso") - (a === "sabueso") || (a === "osamenta") - (b === "osamenta"));
     return { propias, resto, tarjetas: [...propias, ...TARJETAS.filter((t) => resto.includes(t))].slice(0, 4) };
   }
-  // Cuántos salen como mucho en la escena. La tropa que solo manda en campaña se conforma con seis sitios.
+  // Cuántos salen como mucho en la escena. Hay tropas que solo van en una etapa y otras que comparten figura.
+  // La tropa que solo manda en campaña se conforma con seis sitios.
   function plan(ej) {
-    const { propias, resto } = orden(ej);
-    const sitio = (t) => ETAPAS.map(([e]) => { const f = ej.ejercito[e].filas.find((x) => x.t === t); return !f ? 0 : f.n !== "resto" ? f.uds : e === "final" ? 17 : 6; });
-    return [...propias, ...resto].map((t) => [enEscena(t), Math.min(17, Math.max(...sitio(t)))]);
+    const { propias, resto } = orden(ej), etapas = ETAPAS.map(([e]) => [e, ej.ejercito[e].filas]);
+    const figuras = new Set([...propias, ...resto, ...etapas.flatMap(([, filas]) => filas.map((f) => f.t))].map(enEscena));
+    const sitio = (e, f) => f.n !== "resto" ? f.uds : e === "final" ? 17 : 6;
+    return [...figuras].map((k) => [k, Math.min(17, Math.max(...etapas.map(([e, filas]) => filas.filter((f) => enEscena(f.t) === k).reduce((s, f) => s + sitio(e, f), 0))))]);
+  }
+  // Cuántos hay en pie de cada figura. Las que no van en esta etapa se quedan a cero.
+  function enPie(ej, uds) {
+    const cuenta = Object.fromEntries(plan(ej).map(([k]) => [k, 0]));
+    for (const t in uds) cuenta[enEscena(t)] += uds[t];
+    return cuenta;
   }
 
   /* Las tres medidas de las guías. 100 es el ejército más fuerte en cada una. */
   const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["jefe", "Contra jefes"]];
   const medidas = (ej) => `<dl class="medidas">${MEDIDAS.filter(([k]) => ej[k] !== null).map(([k, n]) => `<div class="${k}" style="--v:${ej[k]}%"><dt>${n}</dt><dd>${ej[k]}</dd></div>`).join("")}</dl>`;
 
-  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, medidas };
+  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, medidas };
 })();
