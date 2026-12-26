@@ -25,6 +25,14 @@ test('todas las piezas llevan el mismo menú', () => {
   for (const f of ['guias/index.html', 'guias/clases/bruja.html', 'optimizador/index.html', 'pathfinder/index.html', 'pathfinder/lab.html']) assert.deepEqual(menu(f), menu('portal/index.html'), f);
 });
 
+// Un guion repetido declara dos veces lo mismo y para la página entera. Pasa al unir dos ramas
+test('ninguna página carga dos veces el mismo guion', () => {
+  for (const f of [...paginas, 'guias/index.html', 'guias/clases/bruja.html', 'optimizador/index.html', 'pathfinder/index.html', 'pathfinder/lab.html']) {
+    const guiones = [...lee(f).matchAll(/<script[^>]* src="([^"]+)"/g)].map(([, u]) => u);
+    assert.deepEqual(guiones, [...new Set(guiones)], f);
+  }
+});
+
 test('cada tropa de un ejército con medidas tiene nombre, luz y retrato en el portal', () => {
   const css = lee('portal/css/aeon.css');
   for (const {donde, filas} of conMedidas.flatMap(etapas)) for (const {t} of filas) {
