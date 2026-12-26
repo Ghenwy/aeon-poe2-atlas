@@ -2,11 +2,13 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## 26-12-2026 · La campaña de la Bruja
+## 26-12-2026 · Tus gemas, a tu nivel
 
 ### Guías
 
-- **Los nueve ejércitos de la Bruja cuentan ya con su Mago de tormentas en campaña.** Está desde el nivel 41, ocupa el sitio de uno y electrocuta por todos: entre un 3 y un 14 % más de daño. «A tu nivel», «¿Vas bien?», las gemas, los objetos y los archivos `.build` lo llevan.
+- **«A tu nivel» te dice también qué engarzar.** Cada habilidad que llevas a ese nivel, con sus asistencias por orden de importancia: solo las que ya se pueden tallar y las que te caben. Del nivel 1 al 90, en los veintidós ejércitos.
+- **Los nueve ejércitos de la Bruja cuentan ya con su Mago de tormentas en campaña.** Está desde el nivel 41, ocupa el sitio de uno y electrocuta por todos: entre un 4 y un 14 % más de daño. «A tu nivel», «¿Vas bien?», las gemas, los objetos y los archivos `.build` lo llevan.
+- **El archivo del juego acierta con la gema del espectro mientras subes.** En las guías que cambian de criatura por el camino llevaba desde el principio las asistencias de la última. Ahora, a cada nivel, las de la que toca.
 
 ## 26-12-2026 · A tu nivel
 

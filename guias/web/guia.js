@@ -26,6 +26,9 @@
     e.querySelector('.origen').innerHTML = delJuego ? `El de tu personaje, según el registro que leíste el ${fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}.` : '¿Que salga solo? <a href="../../optimizador/index.html">Lee tu registro en el optimizador</a>.';
     // Los dos últimos pasos que ya deberías haber dado, y el siguiente
     const pasos = todos('.toca li'), dados = ya(pasos), sigue = pasos[dados.length]; for (const p of pasos) { p.hidden = p !== sigue && !dados.slice(-2).includes(p); p.classList.toggle('luego', p === sigue); }
+    // Cada gema y cada asistencia dice en qué niveles va puesta, como «1-21 58-90»
+    for (const x of todos('[data-va]')) x.hidden = !x.dataset.va.split(' ').some(r => { const [a, z] = r.split('-'); return a <= nivel && nivel <= z; });
+    const engarces = e.querySelector('.engarces'); engarces.parentElement.hidden = !engarces.querySelector('li:not([hidden])');
     const filas = todos('.tropa-de'), fila = ya(filas).at(-1) || filas[0]; for (const f of filas) f.hidden = f !== fila;
     e.querySelector('.tu').innerHTML = punto === undefined ? `Todavía juegas con tus propios puntos. Esta ruta empieza en el nivel ${e.dataset.dia}.` : [`Punto <b>${punto}</b> de ${e.dataset.puntos}`, `<b>${num(vida)}</b> de vida, sin contar la del equipo`, 'De ' + defensas.map((n, i) => `<b>${num(d[2 * i])}</b> a <b>${num(d[2 * i + 1])}</b> de ${n}`).join(' y de ') + ', según tu ropa'].join('<br>');
     e.querySelector('[data-ver]').hidden = punto === undefined;

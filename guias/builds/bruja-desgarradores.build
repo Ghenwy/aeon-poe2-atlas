@@ -881,7 +881,7 @@
    "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
    "level_interval": [
     1,
-    44
+    30
    ],
    "additional_text": "Tus arqueros de los dos primeros actos. Se tallan desde el nivel 1 y disparan de lejos. Cuando tengas tu tropa, quítalos y dale a ella todo el Espíritu.",
    "support_skills": [
@@ -897,7 +897,7 @@
      "id": "Metadata/Items/Gems/SupportGemDeceleration",
      "level_interval": [
       1,
-      32
+      30
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
     },
@@ -905,7 +905,7 @@
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
       16,
-      44
+      30
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
@@ -913,25 +913,9 @@
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
      "level_interval": [
       25,
-      32
+      30
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
-     "level_interval": [
-      33,
-      44
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemDecelerationTwo",
-     "level_interval": [
-      33,
-      44
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
     }
    ]
   },
