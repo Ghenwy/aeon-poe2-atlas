@@ -43,6 +43,19 @@ test('What could not be confirmed says why, and nothing else carries a doubt',()
   for(const p of Permanents.list)assert.equal(!!p.doubt,!p.verified,p.id);
 });
 
+test('What comes after the campaign stays apart and is never owed before',()=>{
+  const {list,after,pending,totals}=Permanents;
+  assert.deepEqual(after.map(p=>p.id).sort(),['ascend3','ascend4','martyr','medved','olroth','uhtred','vorana']);
+  assert.equal(new Set([...list,...after].map(p=>p.key)).size,list.length+after.length);
+  for(const p of after){
+    assert.equal(p.act,7,p.id);
+    assert.ok(!p.zone&&!p.area&&p.gain&&p.source&&p.why&&p.how.length>=2&&p.how.every(step=>/[.]$/.test(step)),p.id);
+    assert.match(p.link,/^https:\/\/poe2db\.tw\/sp\/\w+$/);
+  }
+  assert.deepEqual(totals({'mission.uhtred':'done','mission.olroth':'done'}),totals({}));
+  assert.ok(!pending({}).some(p=>after.includes(p)));
+});
+
 test('Pending and totals follow the marks of the player and never change them',()=>{
   const {list,pending,totals}=Permanents;
   const status={spirit:'done','mission.kabala':'done','mission.jaw':'skip','mission.navali':'na','mission.ignagduk':'locked'};

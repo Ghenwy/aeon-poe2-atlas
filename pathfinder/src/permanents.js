@@ -138,6 +138,30 @@ const Permanents=(()=>{
       source:'Legado de los precursores',page:'Legacy_of_the_Precursors',boss:true,
       how:['Derrota a la Bestia en el Nexo de pesadilla.','Viaja a El refugio del zigurat y habla con Doryani.',use]}
   ];
+  // What is left once the campaign is over. It has no zone of ours, so nothing
+  // here counts in the totals or as left behind. act 7 only keeps it apart.
+  const remnant=name=>['Busca en el Atlas una expedición de nivel 78 o más.','Abre un remanente de verisium de diez espacios. Es raro.',
+    'Si ofrece la '+name+', elígela, derrota a las oleadas y úsala con clic derecho.'];
+  const either='Elige entre la Prueba de las sekhemas y la Prueba de Caos. Con una basta.';
+  const after=[
+    {id:'ascend3',type:'ascendancy',value:2,gain:'+2 puntos de ascendencia, seis en total',source:'Tercera prueba',page:'Trial_of_the_Sekhemas',boss:true,
+      how:[either,'En la primera, completa los tres pisos con una barya de genio de nivel 60 o más.',
+        'En la segunda, completa un ultimátum inscrito de diez pruebas.']},
+    {id:'ascend4',type:'ascendancy',value:2,gain:'+2 puntos de ascendencia, ocho en total',source:'Cuarta prueba',page:'Trial_of_the_Sekhemas',boss:true,needs:['ascend3'],
+      how:[either,'En la primera, completa los cuatro pisos con una barya de genio de nivel 75 o más y derrota a Zarokh, el Temporal.',
+        'En la segunda, completa un ultimátum inscrito de diez pruebas, abre la puerta final con los tres destinos y derrota al Maestro de pruebas.']},
+    {id:'uhtred',type:'spirit',value:10,gain:'+10 de espíritu',tree:7753,source:'Bendición de Uhtred',page:'Uhtreds_Boon',how:remnant('Bendición de Uhtred')},
+    {id:'vorana',type:'resistance',value:5,gain:'+5 % a todas las resistencias elementales',tree:44745,source:'Bendición de Vorana',page:'Voranas_Boon',how:remnant('Bendición de Vorana')},
+    {id:'medved',type:'life',value:5,gain:'Vida y maná máximos aumentados un 5 %',tree:57906,source:'Bendición de Medved',page:'Medveds_Boon',how:remnant('Bendición de Medved'),
+      why:'Vida y maná que no dependen del equipo.'},
+    {id:'olroth',type:'passive',value:1,gain:'+1 pasiva de set de armas',source:'Bendición de Olroth',page:'Olroths_Boon',how:remnant('Bendición de Olroth'),
+      why:'Un punto más para el árbol, aparte de los que dan los niveles.'},
+    {id:'martyr',type:'passive',value:1,gain:'+1 pasiva',source:'El sitio del elegido',page:'Site_of_the_Chosen',
+      why:'Un punto más para el árbol, aparte de los que dan los niveles.',
+      how:['Comprueba en la clasificación que alguien de tu liga y modo se haya sacrificado al nivel 100. El 16-12-2026 solo había pasado en la liga normal con comercio.',
+        'Llega en el Atlas a El sitio del elegido, al pie de La torre del origen.',
+        'Toca la mota que flota en la sala de arriba. No aceptes el sacrificio: borra a tu personaje.']}
+  ].map(p=>({act:7,...p}));
   const act1=typeof module==='undefined'?Act1:require('./act1');
   const key=id=>Object.hasOwn(act1.entries,id)?id:'mission.'+id;
   const why={
@@ -150,7 +174,7 @@ const Permanents=(()=>{
     choice:'Elige según tu build. Solo cuenta una opción a la vez.',
     ascendancy:'Abre tu ascendencia o la hace crecer.'
   };
-  for(const p of list)Object.assign(p,{key:key(p.id),needs:(p.needs||[]).map(key),verified:p.verified!==false,patch,why:why[p.type],
+  for(const p of [...list,...after])Object.assign(p,{key:key(p.id),needs:(p.needs||[]).map(key),verified:p.verified!==false,patch,why:p.why||why[p.type],
     options:(p.options||[]).map(([name,gain])=>({name,gain})),changeable:!!p.changeable,claim:p.claim||null,
     effort:{boss:!!p.boss,side:!!p.side},link:'https://poe2db.tw/sp/'+p.page});
   const closed=['done','skip','na'];
@@ -163,6 +187,6 @@ const Permanents=(()=>{
     const got=list.filter(p=>status[p.key]==='done');
     return Object.fromEntries(['spirit','passive'].map(type=>[type,{got:sum(type,got),total:sum(type,list)}]));
   }
-  return {list,key,byAct,byZone,pending,totals};
+  return {list,after,key,byAct,byZone,pending,totals};
 })();
 if(typeof module!=='undefined')module.exports=Permanents;
