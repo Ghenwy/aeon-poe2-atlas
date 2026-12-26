@@ -181,6 +181,7 @@ with sync_playwright() as p:
                 if usar:
                     usar(t,modo=='reduce')
                 assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), (pagina,ancho)
+                assert t.evaluate("[...document.querySelectorAll('.cabecera nav a')].every(a => a.scrollWidth <= a.clientWidth)"), (pagina, ancho, 'Los nombres del menú se pisan')
                 assert not fallos, (pagina,ancho,modo,fallos)
                 t.close()
                 print(pagina,ancho,modo,'OK',flush=True)

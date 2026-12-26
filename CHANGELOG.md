@@ -14,6 +14,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 ### Portal · 0.13.0
 
 - **La portada se acuerda de ti.** Si ya has puesto tu nivel en una guía, o has leído tu registro en el optimizador, se abre con tu ejército y un botón te lleva a lo que te toca. Lo guarda tu navegador y no sale de él.
+- En los móviles estrechos, los nombres del menú ya no se pisan.
 
 ## 26-12-2026 · Un índice a mano
 
