@@ -37,7 +37,7 @@ exports.equipoPorEtapa = (b, C, filtro) => {
   const t = b.t, panel = e => { const x = b.lista[e], principales = x.filas.filter(f => f.clase !== 'engarce'); return `<div data-panel="${e}"><p class="menor"><b>${ETAPA[e][0]}.</b> ${ETAPA[e][1]}${b.hay ? ETAPA[e][2] : ''}</p>
 <div class="opciones">${principales.map(f => tarjeta(f, f.inv ? x.filas.filter(g => g.clase === 'engarce' && g.inv === f.inv) : [])).join('\n')}</div>
 ${pieDeEtapa(x)}</div>`; };
-  return `<section class="bloque lista-equipo" data-equipo><h3>Qué objetos necesitas</h3>
+  return `<section class="bloque lista-equipo" id="${b.id}-objetos" data-equipo><h3>Qué objetos necesitas</h3>
 <p>${b.hay ? 'Van en orden: lo primero es lo que más se nota. El porcentaje es el daño que le falta a tu ejército si vas sin esa pieza.' : 'Aquí no hay porcentajes: el daño depende de tu arma y de tus habilidades más que del ejército.'} El <a href="${h(filtro)}" download>filtro ${{ bruja: 'la Bruja', druida: 'el Druida', cazadora: 'la Cazadora', exploradora: 'la Exploradora', hechicera: 'la Hechicera', mercenario: 'el Mercenario', guerrero: 'el Guerrero', duelista: 'el Duelista' }[b.cl].replace(/^el /, 'del ').replace(/^la /, 'de la ')}</a> te lo señala en el suelo con estos mismos colores. Y con la build cargada, el juego te dice qué buscar en cada hueco del inventario según tu nivel.</p>
 <div class="etapas" role="group" aria-label="Etapa" hidden>${Object.keys(ETAPA).map((e, i) => `<button type="button" data-etapa="${e}" aria-pressed="${!i}">${ETAPA[e][0]}</button>`).join('')}</div>
 ${Object.keys(ETAPA).map(panel).join('\n')}

@@ -42,7 +42,7 @@ Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruj
 ## Archivos
 
 - `css/aeon.css`: el estilo común. `css/portal.css`: solo la portada. `css/coleccion.css`: solo el bestiario. `css/guia-visual.css`: solo el catálogo.
-- `js/aeon.js`: luces, muro y cabecera. `js/escena.js`: la nave y el camino con profundidad.
+- `js/aeon.js`: luces, muro, cabecera y el índice de las páginas largas. `js/escena.js`: la nave y el camino con profundidad.
 - Todo lo que se anima pregunta a `Aeon.toca` si le toca dibujar: 60 veces por segundo como mucho y 30 en reposo. Y todo lienzo WebGL se pide con `Aeon.lienzo`, que lo suelta al salir de la página. Sin eso, 24 páginas seguidas ocupaban 1,8 GB de gráfica.
 - `js/talla.js`: el árbol que va tallado en el muro. `js/datos-escenas.js`: las imágenes de las escenas, porque con doble clic el navegador no deja leerlas sueltas.
 - `js/ejercito.js`: nombre, luz y retrato de cada tropa, y el reparto del Espíritu. Es el mismo reparto de `guias/herramientas/ejercito.cjs`.

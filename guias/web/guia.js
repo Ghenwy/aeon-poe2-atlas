@@ -2,9 +2,10 @@
 (() => {
   const builds = [...document.querySelectorAll('.build')], barra = document.querySelector('.pestanas'); let actual = builds[0];
   const muestra = () => {
-    const v = builds.find(b => '#' + b.id === decodeURIComponent(location.hash)); actual = v || actual;
-    if (barra) { builds.forEach(b => b.hidden = b !== actual); barra.querySelectorAll('a').forEach(a => a.hash === '#' + actual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); if (v) barra.scrollIntoView(); }
-    else if (v) scrollTo(0, 0);
+    // La dirección puede nombrar una guía o una de sus partes, como #bruja-liche-gemas
+    const meta = document.getElementById(decodeURIComponent(location.hash.slice(1))), v = meta && meta.closest('.build'); actual = v || actual;
+    if (barra) { builds.forEach(b => b.hidden = b !== actual); barra.querySelectorAll('a').forEach(a => a.hash === '#' + actual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
+    if (v) (barra && v === meta ? barra : meta).scrollIntoView();
     window.montarVisores && window.montarVisores();
   };
   if (builds.length) { addEventListener('hashchange', muestra); muestra(); }

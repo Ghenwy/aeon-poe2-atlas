@@ -112,6 +112,14 @@ test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', 
   }
 });
 
+// El índice de la página y los enlaces a una parte de una guía, como bruja.html#bruja-liche-gemas
+test('cada parte de una guía tiene su propia dirección', () => {
+  for (const {id, builds} of ventana.ATLAS.clases) {
+    const h = lee(`clases/${id}.html`), ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, id);
+    for (const b of builds) for (const parte of ['arbol', 'ascendencia', 'gemas', 'objetos', 'jugar', 'debil']) assert.ok(ids.includes(`${b}-${parte}`), `${b}-${parte}`);
+  }
+});
+
 // Golpe de gracia II salía para campaña, y pide una gema sin tallar que no cae hasta el acto 5
 test('cada asistencia sale en el archivo del juego cuando ya se puede tallar, y nunca hay más de las que caben', () => {
   const desde = {1: 1, 2: 16, 3: 33, 4: 45, 5: 55}, huecos = n => n < 25 ? 2 : n < 45 ? 3 : n < 65 ? 4 : 5; let vistas = 0;

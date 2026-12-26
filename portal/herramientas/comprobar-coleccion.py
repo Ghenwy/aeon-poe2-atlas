@@ -73,6 +73,28 @@ def comprobar_coleccion(t, reducido):
     t.locator('#conjunto summary').click()
 
 
+def comprobar_indice(t, reducido):
+    # Al lado en el PC. En lo demás, detrás de un botón que dice en qué parte estás
+    boton, lista = t.locator('.aqui'), t.locator('.espina')
+    estrecha = t.viewport_size['width'] < 1380
+    aqui = "document.querySelector('.espina [aria-current]')?.textContent === '%s'"
+    assert lista.locator('a', has_text='Gemas').count() == 1  # solo cuenta la guía que se ve
+    assert lista.is_visible() != estrecha
+    if estrecha:
+        assert not boton.is_visible()  # no tapa la entrada
+        t.evaluate("document.getElementById('nucleo').scrollIntoView()")
+        boton.click()
+        assert lista.is_visible()
+    lista.locator('a', has_text='Gemas').click()
+    t.wait_for_function(aqui % 'Gemas')
+    assert t.url.endswith('#bruja-tormenta-gemas')
+    if estrecha:
+        assert boton.inner_text() == 'Gemas' and not lista.is_visible()
+    t.evaluate("location.hash = 'bruja-liche-objetos'")  # un enlace a una parte de otra guía
+    t.wait_for_function(aqui % 'Qué objetos necesitas')
+    assert t.locator('#bruja-liche').is_visible() and not t.locator('#bruja-tormenta').is_visible()
+
+
 def comprobar_portada(t, reducido):
     t.locator('.escena.lista').wait_for()
     assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/(escarcha|lobo|avispa)\\d_/.test(r.name))"), 'La portada carga modelos que no usa'
@@ -105,7 +127,7 @@ def comprobar_portada(t, reducido):
 
 PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None,
-    'guias/index.html': None, 'guias/clases/bruja.html': None, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
+    'guias/index.html': None, 'guias/clases/bruja.html': comprobar_indice, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
     'pathfinder/lab.html': None,
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])

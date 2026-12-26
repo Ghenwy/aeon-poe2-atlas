@@ -305,7 +305,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
 .sobre-juego.objeto{padding:14px 16px 15px}.sobre-juego.objeto header{margin:-14px -16px 8px;padding:8px 10px 9px}.sobre-juego.objeto header b{font-size:20px}
 .sobre-juego .cifra{font-size:38px}.sobre-juego small,.sobre-juego .menor{font-size:15px}
 
-/* ---------- Espina: en las páginas largas, dónde estás. La monta js/aeon.js con los h2 ---------- */
+/* ---------- Espina: en las páginas largas, dónde estás. La monta js/aeon.js con sus títulos ---------- */
 .espina{position:fixed;left:calc(var(--margen) - 62px);top:50%;translate:0 -50%;z-index:4;display:grid;gap:0;list-style:none;padding:0}
 .espina a{position:relative;display:block;width:34px;height:30px;text-decoration:none;color:var(--hueso);font-size:16px;line-height:30px}
 .espina a::after{content:"";position:absolute;left:12px;top:10px;width:9px;height:9px;rotate:45deg;border:1px solid #8a6f42;background:#0b1110;transition:background var(--prende),box-shadow var(--prende)}
@@ -315,7 +315,23 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
 .espina .pasada a::before,.espina [aria-current]::before{background:#ffc98a}
 .espina .pasada a::after{background:#8a6a36;border-color:#c79d5c}
 .espina [aria-current]::after{background:#ffd9a0;border-color:#fff0cf;box-shadow:0 0 12px 1px #ff9a4d,0 0 24px #ff7a2a}
-@media(max-width:1379px){.espina{display:none}}
+.espina .menor{height:24px;color:var(--hueso)}.espina .menor::after{left:14px;top:9px;width:5px;height:5px}.espina li+li .menor::before{height:18px}
+.aqui{display:none}
+/* Donde no cabe al lado: un botón abajo, a mano del pulgar, que dice en qué parte estás y abre la lista */
+@media(max-width:1379px){
+  .aqui,.espina{position:fixed;left:var(--canal);border:1px solid var(--bronce);border-radius:3px;background:#0a1010;box-shadow:0 10px 34px #000c}
+  .aqui{z-index:15;bottom:calc(14px + env(safe-area-inset-bottom));display:block;max-width:calc(100vw - 2*var(--canal));padding:10px 42px 11px 40px;color:var(--hueso);font:600 18px/1.3 var(--texto);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;opacity:0;visibility:hidden;translate:0 10px;transition:opacity var(--prende),translate var(--prende),visibility var(--prende)}
+  .a-mano .aqui,.abierta .aqui{opacity:1;visibility:visible;translate:0}
+  .aqui::before{content:"";position:absolute;left:17px;top:18px;width:9px;height:9px;rotate:45deg;border:1px solid #fff0cf;background:#ffd9a0;box-shadow:0 0 12px 1px #ff9a4d,0 0 24px #ff7a2a}
+  .aqui::after{content:"";position:absolute;right:18px;top:21px;width:8px;height:8px;rotate:45deg;border:solid var(--oro);border-width:2px 0 0 2px;transition:rotate var(--prende),top var(--prende)}.abierta .aqui::after{rotate:225deg;top:16px}
+  .espina{z-index:14;top:auto;bottom:calc(72px + env(safe-area-inset-bottom));translate:none;width:min(400px,100vw - 2*var(--canal));max-height:min(70vh,620px);overflow-y:auto;overscroll-behavior:contain;padding-block:8px;display:none}
+  .abierta .espina{display:grid}
+  .espina :is(a,.menor){width:auto;height:auto;padding:10px 16px 11px 42px;font-size:18px;line-height:1.3}.espina .menor{padding-left:58px;color:var(--ceniza)}
+  .espina a::after{left:18px;top:18px}.espina .menor::after{left:38px;top:20px}
+  .espina li+li :is(a,.menor)::before{left:22px;top:-50%;height:100%}.espina li{position:relative}
+  .espina a span{position:static;padding:0;border:0;background:none;opacity:1;visibility:visible;translate:none;white-space:normal}
+  .espina [aria-current]{color:var(--hueso)}
+}
 
 /* ---------- Muro vivo ---------- */
 .muro{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s}
@@ -353,6 +369,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
 @supports(corner-shape:bevel){
   .losa,dialog,.pieza,.pestanas>*,.sobre-juego{border-radius:var(--corte);corner-shape:bevel}
   .opcion{border-radius:var(--corte);corner-shape:bevel}
+  @media(max-width:1379px){.aqui,.espina{border-radius:var(--corte);corner-shape:bevel}}
   .etapas button,.redondo,.zoom button,.soltar,.fase,.sello,kbd,fieldset,.campo :is(select,input,textarea),.control{border-radius:6px;corner-shape:bevel}
 }
 /* Pasar de una parte a otra sin parpadeo: la cabecera se queda y cambia lo demás */
