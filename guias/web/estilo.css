@@ -178,6 +178,10 @@ details.tramos{margin-top:14px}
 }
 /* En el móvil los ejércitos van en una tira que se desliza con el dedo, como una mano de cartas */
 @media(max-width:600px){
+  /* apila: cada fila, con el nombre y su cifra arriba y lo demás debajo, a todo el ancho. t: el nombre; n o lado: lo que va a su derecha; data-t: el título de su columna, donde haga falta, delante; data-l, detrás */
+  .apila,.apila tbody{display:block}.apila thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .apila tr{display:grid;grid-template-columns:1fr auto;gap:3px 18px;padding:12px 0;border-bottom:1px solid #26312e}.apila :is(td,th){padding:0;border:0;grid-column:1/-1}
+  .apila .t{grid-area:1/1;font-weight:600}.apila :is(.n,.lado):not([data-t]){grid-area:1/2;max-width:44vw;text-align:right}.apila .n[data-t]{text-align:left}.apila [data-t]::before{content:attr(data-t) ": ";color:var(--ceniza)}.apila [data-l]::after{content:" " attr(data-l);color:var(--ceniza);font-size:16px}
   /* Lo que explica cada fila pasa por debajo de sus cifras, a todo el ancho: al lado se quedaba en una columna de tres palabras */
   .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal));margin-right:-100vw}.cuentas.pares th .en{display:block}
   .guia>.pestanas{display:flex;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
