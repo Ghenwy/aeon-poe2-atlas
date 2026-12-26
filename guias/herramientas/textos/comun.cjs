@@ -70,4 +70,6 @@ const FUENTES = [
   ]],
   ['Ascendencias', [['Voluntad de Beidat', '1 por cada 25 de vida máxima', 'Infernalista. Te reserva un tercio de la vida.'], ['Flujo sagrado', '40 por cada hueco de vial vacío', 'Chamán.']]]
 ];
-module.exports = { PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };
+// Los pasos de la campaña: { 16: 'Nivel 16: Timbre de trinchera' }. La clave es el nivel en que toca cada uno, y de ahí los coge «A tu nivel». Las claves enteras de un objeto salen ya ordenadas
+const porNivel = pasos => Object.entries(pasos).map(([n, t]) => ({ n: +n, t }));
+module.exports = { porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };

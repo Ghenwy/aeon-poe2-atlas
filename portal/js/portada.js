@@ -1,9 +1,17 @@
 (() => {
   const $ = (id) => document.getElementById(id), guia = (id) => `../guias/clases/${ATLAS.builds[id].clase}.html#${id}`;
 
-  /* Escena y panel, con los ejércitos que ya tienen las tres medidas. Se empieza por el de fuego, o por el que diga ?e=, y se pasa revista con las flechas. */
+  /* Escena y panel, con los ejércitos que ya tienen las tres medidas. Se empieza por el que diga ?e=, por el tuyo o por el de fuego, y se pasa revista con las flechas. */
   const ids = ATLAS.clases.flatMap((c) => c.builds).filter((id) => Ejercito.MEDIDAS.every(([k]) => ATLAS.builds[id][k] !== null));
-  const pedido = new URLSearchParams(location.search).get("e"), inicial = ids.includes(pedido) ? pedido : "bruja-fuego";
+  const lee = (clave) => { try { return JSON.parse(localStorage.getItem(clave)) || {}; } catch { return {}; } };
+  /* Por dónde ibas: el nivel que pusiste en una guía o el de tu personaje en el optimizador, lo último de los dos */
+  function ibas() {
+    const { personajes = [], cual, ejercito, leido } = lee("aeon-optimizador-v1");
+    return [...Object.values(lee("aeon-nivel")), { nivel: personajes[cual]?.nivel, guia: ejercito, cuando: +new Date(leido) }]
+      .filter((x) => x.nivel && ids.includes(x.guia)).sort((a, b) => b.cuando - a.cuando)[0];
+  }
+  const tuyo = ibas(), pedido = new URLSearchParams(location.search).get("e"), inicial = ids.includes(pedido) ? pedido : tuyo?.guia ?? "bruja-fuego";
+  if (tuyo) Object.assign($("empezar"), { href: `${guia(tuyo.guia)}-nivel`, textContent: `Seguir a nivel ${tuyo.nivel}` });
   const escena = Legion.montar($("escena"), { foco: 0.655, libre: -0.34, mando: $("mando"), lider: Ejercito.manda(ATLAS.builds[inicial]), plan: Ejercito.plan(ATLAS.builds[inicial]) });
   const mando = Mando.montar(escena, {
     ids, inicial,

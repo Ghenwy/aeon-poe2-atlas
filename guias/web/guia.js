@@ -1,16 +1,3 @@
-// Una clase con varias guías enseña solo la elegida. Sin JavaScript se ven todas seguidas.
-(() => {
-  const builds = [...document.querySelectorAll('.build')], barra = document.querySelector('.pestanas'); let actual = builds[0];
-  const muestra = () => {
-    // La dirección puede nombrar una guía o una de sus partes, como #bruja-liche-gemas
-    const meta = document.getElementById(decodeURIComponent(location.hash.slice(1))), v = meta && meta.closest('.build'); actual = v || actual;
-    if (barra) { builds.forEach(b => b.hidden = b !== actual); barra.querySelectorAll('a').forEach(a => a.hash === '#' + actual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
-    // Antes de bajar: el árbol de la guía que aparece empuja lo que tiene debajo, y se llegaría a otra parte
-    window.montarVisores && window.montarVisores();
-    if (v) (barra && v === meta ? barra : meta).scrollIntoView();
-  };
-  if (builds.length) { addEventListener('hashchange', muestra); muestra(); }
-})();
 // La lista de objetos enseña una etapa cada vez y se acuerda de la tuya en todas las guías. Sin JavaScript se ven las tres seguidas.
 (() => {
   const CLAVE = 'aeon-etapa', listas = [...document.querySelectorAll('[data-equipo]')], etapas = ['campana', 'mapas', 'final'];
@@ -26,4 +13,49 @@
   const pinta = () => { for (const { e, es } of nombres) { e.textContent = en ? e.dataset.en : es; e.lang = en ? 'en' : 'es'; } for (const b of botones) { b.hidden = false; b.textContent = `Ver los nombres en ${en ? 'español' : 'inglés'}`; } };
   for (const b of botones) b.onclick = () => { en = !en; try { localStorage.setItem(CLAVE, en ? 'en' : 'es'); } catch {} pinta(); };
   if (botones.length) pinta();
+})();
+// «A tu nivel». Lo coge del optimizador, si allí ya se leyó el registro del juego, o del último que pusiste. Vale para todas las guías de la clase
+(() => {
+  const CLAVE = 'aeon-nivel', fichas = [...document.querySelectorAll('.a-tu-nivel')].map(e => ({ e, cifras: JSON.parse(e.dataset.cifras), defensas: e.dataset.defensas.split('|') })); if (!fichas.length) return;
+  const lee = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, num = n => n.toLocaleString('es-ES', { useGrouping: 'always' }), clase = fichas[0].e.dataset.clase, tope = fichas[0].cifras.length;
+  const puesto = lee(CLAVE)[clase], { personajes = [], cual, leido } = lee('aeon-optimizador-v1'), suyo = [personajes[cual], ...personajes].find(p => p && p.clase === clase && p.nivel && p.cuando), fecha = suyo ? new Date(leido) : null;
+  let delJuego = !!suyo && !(puesto && puesto.cuando > fecha), nivel = Math.min(tope, delJuego ? suyo.nivel : puesto ? puesto.nivel : 1);
+  const pinta = () => { for (const { e, cifras, defensas } of fichas) {
+    const ya = l => l.filter(x => +x.dataset.n <= nivel), todos = s => [...e.querySelectorAll(s)], rango = e.querySelector('input'), [punto, vida, ...d] = cifras[nivel - 1];
+    e.hidden = false; e.querySelector('output').textContent = rango.value = nivel; rango.style.setProperty('--p', (nivel - 1) / (tope - 1) * 100 + '%');
+    e.querySelector('.origen').innerHTML = delJuego ? `El de tu personaje, según el registro que leíste el ${fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}.` : '¿Que salga solo? <a href="../../optimizador/index.html">Lee tu registro en el optimizador</a>.';
+    // Los dos últimos pasos que ya deberías haber dado, y el siguiente
+    const pasos = todos('.toca li'), dados = ya(pasos), sigue = pasos[dados.length]; for (const p of pasos) { p.hidden = p !== sigue && !dados.slice(-2).includes(p); p.classList.toggle('luego', p === sigue); }
+    const filas = todos('.tropa-de'), fila = ya(filas).at(-1) || filas[0]; for (const f of filas) f.hidden = f !== fila;
+    e.querySelector('.tu').innerHTML = punto === undefined ? `Todavía juegas con tus propios puntos. Esta ruta empieza en el nivel ${e.dataset.dia}.` : [`Punto <b>${punto}</b> de ${e.dataset.puntos}`, `<b>${num(vida)}</b> de vida, sin contar la del equipo`, 'De ' + defensas.map((n, i) => `<b>${num(d[2 * i])}</b> a <b>${num(d[2 * i + 1])}</b> de ${n}`).join(' y de ') + ', según tu ropa'].join('<br>');
+    e.querySelector('[data-ver]').hidden = punto === undefined;
+    const etapa = nivel < 65 ? 'campana' : nivel < 87 ? 'mapas' : 'final'; for (const l of todos('.llevar')) { l.hidden = l.dataset.etapa !== etapa; const o = [...l.children], puedes = ya(o).slice(0, 4), luego = o.filter(x => +x.dataset.n > nivel).sort((a, b) => a.dataset.n - b.dataset.n)[0]; for (const x of o) { x.hidden = x !== luego && !puedes.includes(x); x.classList.toggle('luego', x === luego); } }
+  } };
+  // guia: la que mirabas al ponerlo. La portada se abre con ella
+  const pon = (n, guia) => { nivel = Math.max(1, Math.min(tope, n)); delJuego = false; try { localStorage.setItem(CLAVE, JSON.stringify({ ...lee(CLAVE), [clase]: { nivel, guia, cuando: Date.now() } })); } catch {} pinta(); };
+  for (const { e, cifras } of fichas) {
+    const { id } = e.closest('.build'); e.querySelector('input').addEventListener('input', ev => pon(+ev.target.value, id)); for (const b of e.querySelectorAll('[data-p]')) b.onclick = () => pon(nivel + +b.dataset.p, id);
+    e.querySelector('[data-ver]').onclick = () => { const arbol = document.getElementById(e.id.replace(/nivel$/, 'arbol')), r = arbol.querySelector('input[type=range]'); r.value = cifras[nivel - 1][0]; r.dispatchEvent(new Event('input')); arbol.scrollIntoView(); };
+  }
+  pinta();
+})();
+// Una clase con varias guías enseña solo la elegida. Sin JavaScript se ven todas seguidas.
+// Va lo último: lo de arriba enseña y esconde partes, y si se bajara antes se llegaría a otro sitio
+(() => {
+  const builds = [...document.querySelectorAll('.build')], barra = document.querySelector('.pestanas'); let actual = builds[0];
+  if (!builds.length) return;
+  // Al abrir un enlace se baja hasta su parte, de golpe. Al recargar o volver atrás no: el navegador ya te devuelve a donde estabas
+  let baja = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+  const muestra = salto => {
+    // La dirección puede nombrar una guía o una de sus partes, como #bruja-liche-gemas
+    const meta = document.getElementById(decodeURIComponent(location.hash.slice(1))), v = meta && meta.closest('.build'); actual = v || actual;
+    if (barra) { builds.forEach(b => b.hidden = b !== actual); barra.querySelectorAll('a').forEach(a => a.hash === '#' + actual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
+    // Antes de bajar: el árbol de la guía que aparece empuja lo que tiene debajo, y se llegaría a otra parte
+    window.montarVisores && window.montarVisores();
+    if (v && (salto || baja)) (barra && v === meta ? barra : meta).scrollIntoView(salto ? {} : { behavior: 'instant' });
+  };
+  addEventListener('hashchange', muestra); muestra();
+  // La letra llega después y cambia el alto de lo que hay encima: se vuelve a bajar, si nadie ha tocado la página
+  for (const s of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(s, () => baja = false, { once: true, passive: true });
+  document.fonts.ready.then(() => muestra());
 })();

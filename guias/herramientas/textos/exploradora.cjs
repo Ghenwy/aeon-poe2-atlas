@@ -1,6 +1,6 @@
 // Textos de la Exploradora. Las tropas, sus asistencias y cuántas caben salen de clases/exploradora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO } = require('./comun.cjs');
+const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 
 const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro.' };
@@ -86,7 +86,7 @@ module.exports = {
       fuentes: [ninja('class=Pathfinder', 'Rastreadoras'), DB('Path_Seeker', 'Buscador de caminos'), WIKI('serrated-vermin-details', 'la hormiga del acto 6'), WIKI('nettle-ant-details', 'la hormiga del acto 3'), DB('Malice', 'Malicia')],
       ascendencia: RASTREADORA, extras: [MALICIA, DESESPERACION], notas: { picadora: 'Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. Un espectro sube con su gema: no hace falta volver a capturarlo.' },
       equipo: EQUIPO,
-      campana: Object.values({
+      campana: porNivel({
         1: 'Niveles 1 a 21: sube como arquera. Desde el nivel 10, con Enjambre voraz: pide 21 de Inteligencia y empiezas con 7, así que búscala en el equipo o en tres nodos de atributo. Los puntos del árbol, donde quieras cerca de tu inicio: luego los devuelves.', 2: 'Antes del nivel 22, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo. Hasta ese día no los necesitas.',
         22: 'Nivel 22, primera ascendencia: Buscador de caminos, con el Camino de la hechicera. Hasta hoy no podías comprar en su zona. Devuelve tus puntos al Encapuchado, que cobra en oro, y empieza la ruta de esta guía desde el punto 1.',
         23: 'Ese día deja el arco por Timbre de trinchera y un Cetro de augurio. {dia} Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.',

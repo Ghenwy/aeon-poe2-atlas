@@ -349,8 +349,9 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
   .marca{font-size:20px;gap:8px;letter-spacing:.1em}.marca svg{width:22px;height:22px}
   .fase{margin-left:auto;margin-right:0}
   .luces{order:1;width:34px;height:34px}
-  /* El menú pasa a una segunda fila que se desliza con el dedo: cabe cualquier número de destinos */
-  .cabecera nav{order:2;flex:1 0 100%;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);gap:22px;overflow-x:auto;scrollbar-width:none;font-size:18px}
+  /* El menú pasa a una segunda fila que se desliza con el dedo: cabe cualquier número de destinos. Los cinco de ahora entran enteros desde 320 píxeles */
+  .cabecera nav{order:2;flex:1 0 100%;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);gap:clamp(6px,25vw - 86.5px,22px);overflow-x:auto;scrollbar-width:none;font-size:min(18px,4.6vw)}
+  .cabecera nav a{flex:none}
   .cabecera nav::before{inset:auto 0 7px;background:#6d5631}
   .umbral{min-height:420px;padding:150px var(--canal) 72px}
   .umbral>.escena-fondo::after{background:linear-gradient(#05090ae6 60px,#05090a66 240px,#05090a99)}
@@ -363,7 +364,8 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
   .tabla{display:block;overflow-x:auto}
 }
 @media(max-width:360px){.cabecera,.viva .cabecera{column-gap:8px}.marca{font-size:17px;gap:6px;letter-spacing:.06em}.fase{padding:3px 7px 4px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* Cero, y no casi cero: con cualquier duración, lo que cambia de sitio tarda un fotograma y los saltos caen donde estaba */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:0s!important;animation-duration:.01ms!important}}
 @media(forced-colors:active){.medidas div::after,.pierde::after{background:Highlight;forced-color-adjust:none}}
 /* Esquina cortada de verdad donde el navegador ya sabe hacerla */
 @supports(corner-shape:bevel){

@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO } = require('./comun.cjs');
+const { ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -52,7 +52,7 @@ const INFERNALISTA = [
 const AMANECER1 = 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo.', ENJAMBRE10 = 'Nivel 10: Enjambre voraz.', TIMBRE16 = 'Nivel 16: Timbre de trinchera en una mano y el cetro en la otra. Pide 31 de Fuerza: con los nodos de atributo la tienes en el punto {fuerza}; antes, si tu equipo lleva algo.';
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const MAGO41 = 'Nivel 41: un Mago de tormentas. Ocupa el sitio de uno de tu tropa, y a cambio electrocuta por todos.', KAMASA = 'Nivel 43, al final del acto 3: captura una Guardia vaal en la Biblioteca de Kamasa o en Utzaal';
-const campana = pasos => Object.values({ 2: AMANECER1, 10: ENJAMBRE10, 16: TIMBRE16, 20: 'Primera ascendencia: Vasallo de K\'Tash. Corta Espíritus encolerizados y dale al Magus un hechizo de fuego: las calaveras saldrán solas.', 38: 'Segunda ascendencia: Cancerbero leal, tu sabueso.', 41: MAGO41, 52: 'Nivel 52: Clérigo y Bruto.', ...pasos });
+const campana = pasos => porNivel({ 2: AMANECER1, 10: ENJAMBRE10, 16: TIMBRE16, 22: 'Primera ascendencia: Vasallo de K\'Tash. Corta Espíritus encolerizados y dale al Magus un hechizo de fuego: las calaveras saldrán solas.', 38: 'Segunda ascendencia: Cancerbero leal, tu sabueso.', 41: MAGO41, 52: 'Nivel 52: Clérigo y Bruto.', 66: 'Tercera ascendencia, ya en mapas: Carne alterada. La cuarta, Voluntad de Beidat.', ...pasos });
 const VIDA = 'La Voluntad de Beidat te reserva un tercio de la vida. Si te matan, cámbiala por dos sabuesos más y conserva la vida entera.';
 const PIROMANO = 'Con Disparo múltiple II tira tres bombas en lugar de una, algo más flojas. Con Inmolar no prende al enemigo, pero de eso se encarga el sabueso.';
 const GUARDIA = 'Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base.';
@@ -117,7 +117,7 @@ module.exports = {
         'Mano secundaria': { u: 'Hand of Weeping Black', es: 'Mano de lágrimas negras', t: 'Desde nivel 26. Levantar zombi no pide cadáver, los zombis salen potenciados y duran para siempre. También da los dos guerreros gratis. Lo malo: no tiene Espíritu. Engarza Ídolos del primate.' },
         Cinturón: { u: 'Umbilicus Immortalis', es: 'Umbilicus Immortalis', clave: 'Sin él, los zombis mueren.', t: 'Desde nivel 24. Tus no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte, así que úsalo.' }
       }),
-      campana: campana({ 1: 'Niveles 1 a 25: Tiradores esqueleto y Exhumar.', 20: 'Primera ascendencia: Vasallo de K\'Tash. El Magus maldice y expone por ti. Corta Espíritus encolerizados cuando te quepan: el enjambre va antes.', 24: 'Nivel 26: ponte la Mano de lágrimas negras y el Umbilicus Immortalis. Levanta los zombis de uno en uno, con el frasco de vida a mano.', 43: KAMASA + ', para el Espíritu que sobre.' }),
+      campana: campana({ 1: 'Niveles 1 a 25: Tiradores esqueleto y Exhumar.', 22: 'Primera ascendencia: Vasallo de K\'Tash. El Magus maldice y expone por ti. Corta Espíritus encolerizados cuando te quepan: el enjambre va antes.', 26: 'Nivel 26: ponte la Mano de lágrimas negras y el Umbilicus Immortalis. Levanta los zombis de uno en uno, con el frasco de vida a mano.', 43: KAMASA + ', para el Espíritu que sobre.', 52: 'Nivel 52: Clérigo. El Bruto te cabe en el 58, con el Espíritu del Corazón de la plaga.' }),
       mapas: ['Anda. Los zombis van delante y nadie puede quitártelos. Cuando los veas con poca vida, bebe.', 'No tengas prisa por cambiar. Con un cetro raro de +4 a esbirros y el resto del equipo al día, los espectros hacen casi el doble y casi todos los esqueletos lo pasan.'],
       jefes: ['No pueden morir, así que sirven de muro en cualquier pelea. Ofrenda de dolor y orden del Bruto.', 'No llevas Exhumar: si nadie tuyo cae, contra un jefe solo no saca nada.'],
       debil: ['Sin probar en partida. No sabemos si los zombis te siguen al cambiar de zona o hay que volver a levantarlos.', 'Contamos que pegan un 20 % menos por ir heridos. Si fuera la mitad, en campaña aún matarían algo más que los esqueletos.', 'Levantar los {uds:eterno} cuesta casi dos veces y media tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'El cetro no da Espíritu: te quedas con el de las misiones y el resto del equipo.', VIDA]
@@ -142,7 +142,7 @@ module.exports = {
       ascendencia: [[26085, 'Poder profano para ti y tus aliados. A cambio pierdes un 5 % del maná por segundo.'], [33570, 'Regenera maná a partir de tu vida y tapa la pérdida del Conducto. Cógela la segunda.'], [2877, 'Con 1.500 de maná, el Poder profano sube de 30 a 48 %.'], [17788, 'Un hueco para una joya rara con el doble de efecto. Una de esbirros con daño y velocidad.']],
       extras: [DOLOR, DESESPERACION], subida: ['tirador'], notas: { guardia: GUARDIA },
       equipo: equipo({ Armadura: { es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu e Inteligencia. No uses Vis Mortis: ya tienes Poder profano y no se suma.' } }),
-      campana: ['Niveles 1 a 10: Exhumar y Tirador esqueleto.', AMANECER1, ENJAMBRE10, TIMBRE16, 'Primera ascendencia: Conducto nigromántico. Hasta la segunda, Forma sin alma, lleva siempre un frasco de maná.', MAGO41, KAMASA + ', y pásale todo el Espíritu de los Tiradores.', 'Nivel 52: Clérigo y Bruto.'],
+      campana: porNivel({ 1: 'Niveles 1 a 10: Exhumar y Tirador esqueleto.', 2: AMANECER1, 10: ENJAMBRE10, 16: TIMBRE16, 22: 'Primera ascendencia: Conducto nigromántico. Hasta la segunda, Forma sin alma, lleva siempre un frasco de maná.', 38: 'Segunda ascendencia: Forma sin alma. Tapa la pérdida de maná del Conducto.', 41: MAGO41, 43: KAMASA + ', y pásale todo el Espíritu de los Tiradores.', 52: 'Nivel 52: Clérigo y Bruto.', 66: 'Tercera ascendencia, ya en mapas: Corazón ennegrecido. La cuarta, Filacteria cristalina, es un hueco para una joya rara.' }),
       mapas: ['Ofrenda de dolor en los grupos duros y seguir. El Poder profano funciona mientras no estés con poco maná.', 'Quédate a menos de 4 metros de tus esbirros: el efecto solo llega a tu presencia.'],
       jefes: ['Desesperación, ofrenda, orden del Bruto y Exhumar.', 'Si el maná se hunde, para de lanzar un segundo.'],
       debil: ['Con poco maná se apaga el Poder profano, y con él un {pierde:Poder profano} % del daño.', 'Sin Magus maldices tú.', 'Tiene su propio árbol: no puedes saltar de aquí a los otros siete cambiando gemas.', 'Necesita maná en anillos, amuleto y árbol, además de lo de siempre.']
@@ -166,7 +166,7 @@ module.exports = {
       fuentes: [ninja('skills=Skeletal+Warrior,Skeletal+Sniper'), video('Lt5RgPlmC0M', 'Action RPG, ejército sin botones'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { guerrero: 'Salen del Cetro traqueteante, no de una gema, así que no gastan hueco. Los dos primeros son gratis. Aquí llevan gemas de daño, no de escudo.', tirador: 'Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre.' },
       equipo: equipo(),
-      campana: campana({ 1: 'Nivel 1: con cualquier Cetro traqueteante ya tienes tu tropa. Mete todo el Espíritu en Guerreros y usa Exhumar sobre los que caigan.', 60: 'En mapas, añade los Tiradores.' }),
+      campana: campana({ 1: 'Nivel 1: con cualquier Cetro traqueteante ya tienes tu tropa. Mete todo el Espíritu en Guerreros y usa Exhumar sobre los que caigan.', 65: 'En mapas, añade los Tiradores.' }),
       mapas: ['Anda. La fila ocupa todo el pasillo y tú vas detrás, con los arqueros.', 'Solo con Guerreros mata {va:solos} andando, y {vj:solos} contra jefes. Si no vas a hacer jefes, quita los Tiradores.'],
       jefes: ['Alrededor de un jefe no caben todos: calculamos que unos 24. Por eso el resto del Espíritu va a Tiradores, que no ocupan sitio.', 'Ofrenda de dolor y orden del Bruto.'],
       debil: ['En pasillos estrechos se estorban.', 'Es la que más cuerpos mueve. Si el juego te va a tirones, elige Brutos.', VIDA]
@@ -190,7 +190,7 @@ module.exports = {
       fuentes: [ninja('skills=Raging+Spirits'), video('1awF_ieNx-s', 'FIDISTI, Fábrica de bombas'), video('2xLQLTvN7mo', 'KadachiPOE2, horda infernal con Inmolar'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { piromano: PIROMANO },
       equipo: equipo(),
-      campana: campana({ 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.', 60: 'Si vienes de nuestra guía Legión de fuego hasta el nivel 50, sigue por aquí: es la misma idea, terminada.' }),
+      campana: campana({ 1: 'Niveles 1 a 5: Guerreros del cetro, con todo el Espíritu.', 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.', 60: 'Si vienes de nuestra guía Legión de fuego hasta el nivel 50, sigue por aquí: es la misma idea, terminada.' }),
       mapas: ['Anda y no te pares. El sabueso prende al grupo y las bombas caen encima.', 'El Magus gasta tu maná. Si te quedas sin él, quítale Bomba de escarcha.'],
       jefes: ['Ofrenda de dolor y Exhumar. El Magus maldice y expone: eso es lo que baja la resistencia al fuego.', 'Contra un jefe quieto, cambia Disparo múltiple II de los Pirómanos por Área concentrada: una bomba en lugar de tres, pero más fuerte.'],
       debil: ['Los jefes finales resisten un 50 % del daño elemental, y aquí hay mucho fuego.', 'Si muere el sabueso, el enemigo se apaga e Inmolar deja de sumar hasta que resucite.', VIDA]

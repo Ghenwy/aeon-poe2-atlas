@@ -1,7 +1,7 @@
 /* Cómo aguantas tú: la vida y las defensas que dan la ropa y el árbol a cada nivel, y qué tipo de ropa resiste más con cada árbol.
    Fórmulas del juego, según Path of Building. Vida: 16, 12 por nivel y 2 por punto de Fuerza. Maná: 30, 4 por nivel y 2 por punto de Inteligencia.
    De un golpe físico, la armadura quita A / (A + 10 veces el golpe). La evasión libra de 0,95 E / (E + 4 veces la precisión) de los golpes. El caos quita el doble de escudo de energía */
-const fs = require('fs'), path = require('path'), L = require('./lua.cjs'), { MD } = require('./dps.cjs'), O = require('./objetos.cjs'), { DATOS, suma } = require('./arbol.cjs'), { grafo } = require('./motor.cjs'), { toca } = require('./lista-equipo.cjs'), { puntos } = require('./subida.cjs');
+const fs = require('fs'), path = require('path'), L = require('./lua.cjs'), { MD } = require('./dps.cjs'), O = require('./objetos.cjs'), { DATOS, suma, grafoFijo } = require('./arbol.cjs'), { toca } = require('./lista-equipo.cjs'), { puntos } = require('./subida.cjs');
 const misc = fs.readFileSync(path.join(__dirname, 'datos/pob/Misc.lua'), 'utf8'), PRECISION = L(misc, misc.indexOf('data.monsterAccuracyTable = ') + 28).v;
 // Los seis tipos de ropa: su clase en los datos, la etiqueta de sus modificadores y los dos que la refuerzan, el fijo y el de porcentaje
 const TIPOS = {
@@ -10,22 +10,22 @@ const TIPOS = {
   AE: { es: 'armadura y escudo de energía', clase: 'Armour/Energy Shield', tag: 'str_int_armour', mods: ['LocalBaseArmourAndEnergyShield', 'LocalArmourAndEnergyShield'] }, VE: { es: 'evasión y escudo de energía', clase: 'Evasion/Energy Shield', tag: 'dex_int_armour', mods: ['LocalBaseEvasionRatingAndEnergyShield', 'LocalEvasionAndEnergyShield'] }
 };
 const SITIO = { Helm1: ['Helmet', 'helmet'], BodyArmour1: ['Body Armour', 'body_armour'], Gloves1: ['Gloves', 'gloves'], Boots1: ['Boots', 'boots'] }, K = ['A', 'V', 'E'], CALIDAD = 1.2;
-const media = s => { const [a, b = a] = s.match(/\d+/g).map(Number); return (a + b) / 2; };
+const media = s => { const [a, b = a] = s ? s.match(/\d+/g).map(Number) : [0]; return (a + b) / 2; }; // a nivel bajo aún no sale ninguno
 // La mejor tirada de un modificador que puede salir a ese nivel, a la mitad de su recorrido
 const tirada = (inv, tag, grupo, nivel) => { const m = O.MODS.filter(m => m.group === grupo && m.level <= nivel && O.pesa(m, `${SITIO[inv][1]} ${tag}`)).sort((a, b) => a.level - b.level).at(-1); return m ? [m[1], m[2]].filter(x => typeof x === 'string') : []; };
 /* Lo que protege una pieza: un único, con lo que trae a media tirada, o la mejor base de ese tipo que se puede llevar a ese nivel.
-   buena: con los dos modificadores de defensa y un 20 % de calidad. Una armadura normal no admite modificadores */
+   Si a ese nivel aún no hay ninguna, no protege. buena: con los dos modificadores de defensa y un 20 % de calidad. Una armadura normal no admite modificadores */
 function pieza(inv, o, tipo, nivel, buena) {
-  const u = o.u && O.unico(o.u), { clase, tag, mods: [fijo, pct] } = TIPOS[tipo], b = u ? O.BASES[u.base].protege : Object.entries(O.BASES).filter(([n, x]) => x.tipo === SITIO[inv][0] && x.clase === clase && x.nivel <= nivel && !x.deUnico && !/^Runeforged /.test(n)).map(([, x]) => x.protege).sort((x, y) => K.reduce((s, k) => s + y[k] - x[k], 0))[0], d = { ...b }; let por = 1 + (u ? u.refuerza : 0) / 100;
+  const u = o.u && O.unico(o.u), { clase, tag, mods: [fijo, pct] } = TIPOS[tipo], b = u ? O.BASES[u.base].protege : Object.entries(O.BASES).filter(([n, x]) => x.tipo === SITIO[inv][0] && x.clase === clase && x.nivel <= nivel && !x.deUnico && !/^Runeforged /.test(n)).map(([, x]) => x.protege).sort((x, y) => K.reduce((s, k) => s + y[k] - x[k], 0))[0], d = { A: 0, V: 0, E: 0, ...b }; let por = 1 + (u ? u.refuerza : 0) / 100;
   if (buena && !u && !o.normal) { for (const t of tirada(inv, tag, fijo, nivel)) d[/Energy Shield/.test(t) ? 'E' : /Evasion/.test(t) ? 'V' : 'A'] += media(t); por = 1 + media(tirada(inv, tag, pct, nivel)[0]) / 100; }
   for (const k of K) d[k] *= por * (buena ? CALIDAD : 1); return d;
 }
 /* Lo que pone la ascendencia cuando la tienes entera: vida, cuánta más; plana, armadura; deEscudo, qué parte del escudo de energía cuenta también como armadura */
 const ASCENDENCIA = { Warrior1: { vida: 1.15 }, Warrior3: { vida: 1.15, plana: 600 }, Sorceress3: { deEscudo: .6 }, };
 /* b: una build ya montada. Vida, maná, armadura, evasión y escudo de energía a un nivel, con ropa de ese tipo. Con compañeros, cuenta lo que dan las pasivas que piden tenerlos cerca */
-const LLENO = 87, pasivas = (b, nivel) => b.ev.seq.slice(0, nivel >= LLENO ? undefined : nivel >= 65 ? b.ev.N1 + 25 : nivel >= 45 ? b.ev.N1 : puntos(nivel));
+const LLENO = 87, pasivas = (b, nivel) => b.ev.seq.slice(0, nivel >= LLENO ? undefined : puntos(nivel) + (nivel >= 45 ? b.ev.N1 - 60 : 0));
 function defensas(b, nivel, tipo, buena) {
-  const { clase, op } = b.ev, G = grafo(clase, { ...op, ...(nivel < 38 ? { titan: 0 } : {}) }), ids = pasivas(b, nivel), S = ids.reduce((s, i) => suma(s, G.st[G.ix[String(i)]]), {}), c = DATOS.classes.find(x => x.name === clase), nodos = k => 5 * ids.filter(i => b.elegir[i] === k).length, a = nivel >= LLENO && ASCENDENCIA[b.t.asc] || {}, t = { A: a.plana || 0, V: 7, E: 0 };
+  const { clase, op } = b.ev, G = grafoFijo(clase, { ...op, ...(nivel < 38 ? { titan: 0 } : {}) }), ids = pasivas(b, nivel), S = ids.reduce((s, i) => suma(s, G.st[G.ix[String(i)]]), {}), c = DATOS.classes.find(x => x.name === clase), nodos = k => 5 * ids.filter(i => b.elegir[i] === k).length, a = nivel >= LLENO && ASCENDENCIA[b.t.asc] || {}, t = { A: a.plana || 0, V: 7, E: 0 };
   for (const inv in SITIO) { const o = b.t.equipo.find(x => x.inv === inv), p = pieza(inv, toca(o, nivel) || o, tipo, nivel, buena); for (const k of K) t[k] += p[k]; }
   const sube = { A: S.Ha, V: S.Hv, E: S.He }, por = k => 1 + ((sube[k] || 0) + (b.ev.tipo === 'companeros' ? S.Hk || 0 : 0)) / 100;
   return { vida: (16 + 12 * nivel + 2 * (c.base_str + (S.Fu || 0) + nodos('F'))) * (1 + (S.Vi || 0) / 100) * (a.vida || 1), mana: 30 + 4 * nivel + 2 * (c.base_int + nodos('I')), por: Object.fromEntries(K.map(k => [k, por(k)])), ...Object.fromEntries(K.map(k => [k, t[k] * por(k)])) };
@@ -64,4 +64,4 @@ function seccion(d, bs, rango) {
     .replace('{gema}', gema).replace('{raraD}', raraD).replace('{anillo}', anillo).replace(/\{(rara|prisma|foco)\}/g, (_, k) => pct(k)).replace('{prismaD}', () => num(suelta(b0, 'Offhand1', { u: 'Prism Guardian' }, d.ropa, LLENO, 1).E)).replace('{mana}', () => num(defensas(b0, LLENO, d.ropa, 0).mana)).replace('{velo}', () => num(defensas(b0, LLENO, d.ropa, 1).V * .08)).replace(/\{lejos:(\d+)\}/g, (_, n) => lejos(n));
   return { intro: pon(d.intro), bastante: pon(d.bastante), columnas: con.map(k => NOMBRE[k]), filas: NIVELES.map(n => { const [a, z] = [0, 1].map(q => defensas(b0, n, d.ropa, q)); return [n, num(a.vida), con.map(k => `${num(a[k])} a ${num(z[k])}`)]; }), orden: d.orden.map(([t, x]) => [t, pon(x)]), no: d.no && pon(d.no) };
 }
-module.exports = { TIPOS, defensas, resiste, cuesta, seccion };
+module.exports = { TIPOS, NOMBRE, pasivas, defensas, resiste, cuesta, seccion };

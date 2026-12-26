@@ -2,6 +2,22 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · A tu nivel
+
+### Guías
+
+- **Dices tu nivel y la guía te enseña solo lo de ahora.** Una ficha nueva al principio de los veintidós ejércitos: qué toca hacer, cuántos esbirros llevar, con su retrato, y con qué Espíritu, por qué punto del árbol deberías ir, cuánta vida y defensa tener y qué piezas se notan más. Del nivel 1 al 90.
+- **Si ya has leído tu registro en el optimizador, tu nivel sale solo.** Si lo cambias a mano, la página se acuerda.
+- **Las tablas de Objetos y de Espectros se leen en el móvil.** Cuatro columnas no cabían. Ahora cada fila lleva arriba el nombre y la cifra, y debajo lo demás, a todo el ancho.
+- Los pasos de la Bruja llegan ya hasta su cuarta ascendencia. Se paraban en el nivel 52.
+- Un enlace a una parte de la guía cae justo en ella. A veces se pasaba o se quedaba corto.
+- **Corregido el nivel 38 de «¿Vas bien?».** Contaba ya el Espíritu de Ignagduk, y su pantano es de nivel 40. Salían uno o dos esbirros de más.
+
+### Portal · 0.13.0
+
+- **La portada se acuerda de ti.** Si ya has puesto tu nivel en una guía, o has leído tu registro en el optimizador, se abre con tu ejército y un botón te lleva a lo que te toca. Lo guarda tu navegador y no sale de él.
+- En los móviles estrechos, los nombres del menú ya no se pisan.
+
 ## 26-12-2026 · Un índice a mano
 
 ### Guías

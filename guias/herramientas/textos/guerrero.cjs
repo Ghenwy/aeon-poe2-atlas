@@ -1,6 +1,6 @@
 // Textos del Guerrero. Las tropas, sus asistencias y cuántas caben salen de clases/guerrero.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, cc, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR } = require('./comun.cjs');
+const { ninja, cc, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , porNivel } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = { t: 'Wiki de espectros de Truditoru, Soldado de terracota', u: 'https://poe2spectrewiki.com/terracotta-soldier-details/' };
 
 const NOTA = {
@@ -47,12 +47,12 @@ const HERRERO = [
 const CON_ESTANDARTE = 'Su número contra jefes ya cuenta el estandarte. Para casi todos los demás es un truco opcional que no entra en la tabla: con él suben entre un 12 y un 43 %.';
 const SIN_PROBAR = 'Sin probar en partida. El daño base de los espectros sí coincide con medidas del juego: ver el método.', PRECIO = 'El precio en Espíritu del soldado, 36 de base, es una estimación. La 1.0 abarató los espectros pequeños y la wiki ha medido otros de su tamaño, pero no este.', PEGAR = 'Contra jefes hay que pegar. Estas dos son las únicas guías de esbirros que te piden ir cuerpo a cuerpo.', DESPACIO = 'Los soldados andan despacio. Si cruzas el mapa corriendo, llegas solo.', INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tus pasivas de esbirros están lejos, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.';
 // El camino es el mismo hasta las ascendencias: cada una pone las suyas
-const campana = x => Object.values({
+const campana = x => porNivel({
   1: 'Niveles 1 a 21: juega de Guerrero de maza, con los puntos cerca de tu inicio. Luego los devuelves: hasta el punto {primera} esta ruta casi solo da atributos.',
   10: 'Nivel 10: con los 30 de Espíritu del Rey de las nieblas, Estandarte de guerra. Mientras pegues tú, ese 25 % más es para ti. Pide 13 de Destreza y empiezas con 7. Desde el 15, engarza la Runa de renombre en los guantes.',
   22: 'Nivel 22, La ciudad perdida: talla Vincular espectro y captura un Soldado de terracota. Hoy montas el ejército: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1. {dia} Ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. Cambia el estandarte por el Enjambre voraz.',
   23: 'Desde el mismo nivel 22, Foco sísmico. Es tu golpe hasta el final. Con Roca escurridiza I ya salen rocas al gritar, hasta ocho.',
-  55: 'Acto 5: con el Espíritu del Corazón de la plaga, vuelve a poner el estandarte.', ...x
+  58: 'Acto 5: con el Espíritu del Corazón de la plaga, vuelve a poner el estandarte.', ...x
 });
 const MAPAS = ['Anda. El enjambre llega primero y los soldados rematan. No corras tanto que los dejes atrás: van despacio.', 'Al entrar en un grupo grande, un golpe y un grito: ya tienes unas rocas contigo.', 'Cuando salga un raro, planta el estandarte si está cargado.'];
 const JEFES = ['Pega con Foco sísmico y planta el estandarte en cuanto esté cargado. A los siete u ocho golpes, grita: salen las rocas. Repite.', 'No te muevas más de lo justo: el estandarte llega a unos cinco metros y medio con Área magnificada, y los soldados tardan en volver a su sitio.', 'Si no puedes acercarte, no pasa nada: ellos siguen. Pierdes el estandarte, algo más de la cuarta parte del daño.'];

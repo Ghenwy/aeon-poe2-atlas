@@ -590,3 +590,32 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 **Y dos posturas más.** `vaal.py` y `rodelero.py` admiten la 2. En `empaqueta.py`, `variantes` acepta ya varias por ficha.
 
 **Pendiente.** En la página de objetos, las tablas de cuatro columnas quedan muy estrechas en el móvil.
+
+## 26-12-2026 · A tu nivel
+
+**De dónde sale.** Una guía ocupa más de veinte pantallas en el móvil, y quien está jugando solo necesita una: la de su nivel. Casi todo estaba ya calculado, pero repartido.
+
+**Qué junta.** `a-tu-nivel.cjs` monta los datos y `paginas-nivel.cjs` la ficha. `web/guia.js` enseña lo que toca.
+
+| En la ficha | De dónde sale |
+|---|---|
+| Qué toca | Los pasos de la campaña. En `textos/`, `porNivel` guarda ahora con cada uno el nivel en que toca. Se ven los dos últimos y el siguiente |
+| Tu ejército | La cuenta de «¿Vas bien?», en los 64 niveles hasta mapas en lugar de siete, y las de mapas y del final. Solo sale una fila donde cambia algo |
+| Tú | `defensa.cjs`, nivel a nivel, y el punto de la ruta |
+| Qué llevar | La lista de objetos de cada etapa: las cuatro piezas que más daño dan de las que ya puedes ponerte, y la próxima |
+
+**Decisiones.**
+
+- Tu nivel sale de lo que guardó el optimizador en tu navegador al leer el registro, si es de esa clase. Si después lo cambias a mano, manda lo tuyo. Nada sale del navegador.
+- Hasta el día en que montas el ejército vas con tu arma y tus puntos: la ficha no enseña piezas ni defensa que todavía no te sirven.
+- Sin JavaScript la ficha no sale. Todo lo que dice está también más abajo.
+- La tropa lleva su retrato, menos la que solo hace el papel de otra hasta que llega la buena: saldría con la cara equivocada.
+- Con el nivel se guarda también la guía. Quien vuelve a la portada se encuentra su ejército en la escena y «Seguir a nivel 22» donde antes ponía «Elegir ejército».
+
+**Del 1 al 11 y del 46 al 64.** La primera versión empezaba en el 12 y saltaba del 45 al 65. A nivel 1 enseñaba un Enjambre voraz que aún no se puede tener, y en el 52 seguía con la tropa del acto 3 mientras el paso de al lado decía otra cosa. Desde el 52, `subida.cjs` suma al ejército de campaña lo que ya se puede llevar del de mapas, con la cuarta asistencia: está en `LUEGO`. Una prueba comprueba que ninguna tropa sale antes de tiempo y que todas llegan el mismo día que el paso que lo dice.
+
+**El Espíritu de los jefes.** «¿Vas bien?» contaba los 30 de Ignagduk desde el 37, y su pantano es de nivel 40: en el 38 salían uno o dos esbirros de más. Los 40 del Corazón de la plaga llegan en el 58, no en el 55. Otra prueba compara esos niveles con las zonas de PathFinder.
+
+**Pendiente.** El Mago de tormentas se puede tallar desde el 41. Con una primera cuenta, sube entre un 15 y un 25 % el daño de los nueve ejércitos de la Bruja en campaña. La etapa de campaña todavía no lo lleva: solo lo dice el paso.
+
+**Sin comprobar.** Cuántos puntos de pasivas se tienen entre el 45 y el 87. Contamos los 24 de las misiones repartidos hasta el 87.

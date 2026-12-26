@@ -1,6 +1,6 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO } = require('./comun.cjs');
+const { ninja, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
 
@@ -30,7 +30,7 @@ const CHAMAN = [
   [35762, 'Cuesta los cuatro últimos puntos. Tu furia se queda en 43 sin que hagas nada. Por sí sola no ayuda a tus animales: la reparte la unción, Furia dominante. No la unjas hasta tener esto.']
 ];
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
-const campana = pasos => Object.values({
+const campana = pasos => porNivel({
   1: 'Niveles 1 a 21: sube como lobo, con un talismán. Desde el nivel 6, Acometida marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco.', 10: 'Nivel 10: Enjambre voraz. Pide 21 de Inteligencia y empiezas con 11: el árbol te marca en qué nodos cogerla.',
   21: 'Acto 2: recoge el medallón del Valle de los titanes, que da un hueco de vial. Primera ascendencia: Flujo sagrado. Engarza la Runa de liberación, busca un cinturón con dos huecos y no te pongas ningún vial.',
   26: 'Nivel 26: Manada de lobos.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera y cuarta ascendencia: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
@@ -116,7 +116,7 @@ module.exports = {
       fuentes: [WIKI('sun-clan-scavenger-details', 'Saqueador del clan del sol'), ninja('class=Shaman', 'Chamanes'), MAXROLL, SUBIDA],
       ascendencia: CHAMAN, extras: [MALICIA, DESESPERACION], notas: { saqueador: 'Sale en los Alrededores del Vastiri y en La llanura de huesos, en el acto 2. ' + SUBE },
       equipo: EQUIPO,
-      campana: campana({ 22: TALLA + ' Captura un Saqueador del clan del sol en los Alrededores del Vastiri. Con los viales vacíos te caben {caben:22}.', 60: 'En mapas, cada 70 de Espíritu, más o menos, es una hiena más.' }),
+      campana: campana({ 22: TALLA + ' Captura un Saqueador del clan del sol en los Alrededores del Vastiri. Con los viales vacíos te caben {caben:22}.', 65: 'En mapas, cada 70 de Espíritu, más o menos, es una hiena más.' }),
       mapas: ['Anda y deja que persigan. Cada una tiene el doble de vida que una hormiga.', PASEO],
       jefes: [CERCA, 'Empalan, y el enjambre cobra dos empalamientos con cada golpe. No le quites Escisión.', TRUCO],
       debil: [SIN_PROBAR, 'Son pocas: si cae una, se nota.', 'El Espíritu sobra o falta de golpe, porque cada una cuesta mucho. Un poco más de eficiencia puede darte una hiena entera.', SIN_VIALES]
@@ -140,7 +140,7 @@ module.exports = {
       fuentes: [WIKI('diretusk-boar-details', 'Jabalí colmillo siniestro'), ninja('class=Shaman', 'Chamanes'), SUBIDA],
       ascendencia: CHAMAN, extras: [MALICIA, DESESPERACION], notas: { colmillo: 'Sale en el Yermo infestado y en los Humedales de las quimerinas, en el acto 3. ' + SUBE },
       equipo: EQUIPO,
-      campana: campana({ 22: TALLA + ' Captura un Emboscador del risco en los Alrededores del Vastiri mientras esperas.', 35: 'Acto 3: captura un Jabalí colmillo siniestro y pásale todo el Espíritu.' }),
+      campana: campana({ 22: TALLA + ' Captura un Emboscador del risco en los Alrededores del Vastiri mientras esperas.', 36: 'Acto 3: captura un Jabalí colmillo siniestro y pásale todo el Espíritu.' }),
       mapas: ['Anda. Embisten y muerden solos, sin que les des ninguna orden.', PASEO],
       jefes: [CERCA, 'Empalan, y el enjambre cobra dos empalamientos con cada golpe. No le quites Escisión.', TRUCO],
       debil: [SIN_PROBAR, 'Es el que menos pega de los cuatro, aunque la diferencia con la jauría y la nube es de empate.', 'La wiki dice que hacen sangrar. No lo contamos: no hemos encontrado cuánto.', SIN_VIALES]

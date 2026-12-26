@@ -99,6 +99,21 @@ def comprobar_indice(t, reducido):
     assert gema.inner_text() == gema.get_attribute('data-en') != espanol
 
 
+def comprobar_nivel(t, reducido):
+    # La ficha «A tu nivel»: el nivel sale de lo que guardó el optimizador y se puede cambiar
+    t.evaluate("""localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Druid', nivel: 41, cuando: '2026/12/26 19:00:00' }] }))""")
+    t.reload(wait_until='load')
+    ficha = t.locator('#druida-hormiguero-nivel')
+    assert ficha.locator('output').inner_text() == '41' and 'tu personaje' in ficha.locator('.origen').inner_text()
+    ficha.locator('[data-p="1"]').click()
+    t.reload(wait_until='load')
+    assert ficha.locator('output').inner_text() == '42'  # manda lo último que pones
+    assert t.evaluate("JSON.parse(localStorage.getItem('aeon-nivel')).Druid.guia") == 'druida-hormiguero'
+    ficha.locator('[data-ver]').click()
+    assert t.locator('#druida-hormiguero-arbol output').inner_text() == ficha.locator('.tu b').first.inner_text()
+    assert ficha.locator('.tropa-de:visible').count() == 1 and ficha.locator('.toca li:visible').count() == 3
+
+
 def comprobar_portada(t, reducido):
     t.locator('.escena.lista').wait_for()
     assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/(escarcha|lobo|avispa)\\d_/.test(r.name))"), 'La portada carga modelos que no usa'
@@ -133,11 +148,24 @@ def comprobar_portada(t, reducido):
     t.reload(wait_until='load')
     assert t.locator('#mejoras li').all_inner_texts() == ['Espíritu: 30 de 100', 'Pasivas de set de armas: 0 de 24', 'Mejoras permanentes: 1 de 30']
     assert '«Prueba»' in t.locator('#pendiente').inner_text()
+    # Quien vuelve se encuentra su ejército y un botón a lo que le toca. Manda lo último: aquí, lo que puso a mano
+    t.evaluate("""localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, ejercito: 'bruja-liche', leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Witch', nivel: 30 }] }));
+        localStorage.setItem('aeon-nivel', JSON.stringify({ Druid: { nivel: 42, guia: 'druida-jauria', cuando: +new Date('2026/12/27') } }))""")
+    t.reload(wait_until='load')
+    assert t.locator('#ejercito').get_attribute('href').endswith('druida.html#druida-jauria')
+    assert t.locator('#empezar').inner_text() == 'Seguir a nivel 42'
+    t.locator('#empezar').click()
+    t.wait_for_url('**/guias/clases/druida.html#druida-jauria-nivel')
+    t.wait_for_load_state('load')
+    t.evaluate('document.fonts.ready')
+    t.wait_for_timeout(300)
+    arriba, margen = t.evaluate("[document.getElementById('druida-jauria-nivel').getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)]")
+    assert abs(arriba - margen) < 3, ('No cae en la ficha', arriba, margen)
 
 
 PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None,
-    'guias/index.html': None, 'guias/clases/bruja.html': comprobar_indice, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
+    'guias/index.html': None, 'guias/clases/bruja.html': comprobar_indice, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
     'pathfinder/lab.html': None,
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])
@@ -152,12 +180,14 @@ with sync_playwright() as p:
                     t.add_init_script("localStorage.setItem('aeon-luces', 'apagadas')")
                 fallos = []
                 t.on('pageerror', lambda e: fallos.append(str(e)))
-                t.on('requestfailed', lambda r: fallos.append(r.url))
+                # Al recargar se corta lo que estaba a medias, y eso no es un fallo
+                t.on('requestfailed', lambda r: None if any(x in (r.failure or '').lower() for x in ('abort', 'cancel')) else fallos.append(r.url))
                 t.goto((portal.parent / pagina).as_uri(),wait_until='load')
                 t.evaluate('document.fonts.ready')
                 if usar:
                     usar(t,modo=='reduce')
                 assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), (pagina,ancho)
+                assert t.evaluate("[...document.querySelectorAll('.cabecera nav a')].every(a => a.scrollWidth <= a.clientWidth)"), (pagina, ancho, 'Los nombres del menú se pisan')
                 assert not fallos, (pagina,ancho,modo,fallos)
                 t.close()
                 print(pagina,ancho,modo,'OK',flush=True)

@@ -130,7 +130,9 @@ function grafo(clase, op = {}) {
   return { ...t, ids, ix, adj, entra, st, raiz: ix[raiz] };
 }
 const suma = (a, b, f = 1) => { if (b) for (const k in b) a[k] = (a[k] || 0) + f * b[k]; return a; };
-module.exports = { DATOS, carga, grafo, lee, suma, limpia };
+// El mismo grafo sin volver a montarlo, que son 50 ms cada vez. Solo para leerlo: quien lo cambie, que pida el suyo
+const montados = {}, grafoFijo = (clase, op = {}) => montados[clase + JSON.stringify(op)] ||= grafo(clase, op);
+module.exports = { grafoFijo, DATOS, carga, grafo, lee, suma, limpia };
 },
 // ---------- guias/herramientas/ejercito.cjs
 "./ejercito.cjs"(module, require) {

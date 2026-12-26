@@ -103,7 +103,7 @@
   .portada .lema{display:contents}.portada .lema h1,.portada .lema p,.portada .acciones{position:relative;z-index:3}.portada h1{order:0}.portada .lema p{order:1}.portada .acciones{order:2;margin-bottom:auto}.portada .mando{order:3;margin-top:290px}
   .portada{gap:12px}.portada .escena::after{background:linear-gradient(#050909 15%,#05090900 34%)}
   .portada .lema p{margin-top:2px;max-width:34ch}
-  .portada .boton{padding-inline:20px;min-height:48px}
+  .portada .boton{flex:1 0 auto;padding-inline:12px;min-height:48px}
   .mando{grid-template-columns:74px 1fr;gap:8px 14px}
   .mando .orbe{width:124px;margin:-52px 0 -14px -34px}.mando .orbe output{font-size:32px}
   .mando .menor{font-size:15px}
