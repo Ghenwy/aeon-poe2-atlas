@@ -5,6 +5,7 @@ on:
     paths:
       - 'portal/**'
       - 'guias/**'
+      - 'optimizador/**'
       - 'filtros/*/invocador/**'
       - 'pathfinder/*.html'
       - 'pathfinder/src/**'

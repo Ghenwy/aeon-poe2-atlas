@@ -87,7 +87,7 @@ function Registro(A) {
       cierra();
       return [...porNombre.values()].map((p) => {
         const ascendencia = [...p.ascendencia], { clase, asc } = A.quien(p.clase, ascendencia), pasivas = [...p.pasivas];
-        return { clase, asc, nivel: p.nivel, puntos: Math.max(p.nivel - 1 + p.misiones, pasivas.length), pasivas, ascendencia, cuando: p.cuando, entero: p.primero <= 2, desconocidas: p.desconocidas.size };
+        return { clase, asc, nivel: p.nivel, misiones: p.misiones, puntos: Math.max(p.nivel - 1 + p.misiones, pasivas.length), pasivas, ascendencia, cuando: p.cuando, entero: p.primero <= 2, desconocidas: p.desconocidas.size };
       }).filter((p) => p.pasivas.length).sort((a, b) => (a.cuando < b.cuando ? 1 : -1));
     },
     // Cambios de alguien que no se ha podido reconocer

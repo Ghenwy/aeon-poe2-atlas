@@ -17,6 +17,7 @@
  <h1>Tu próximo punto</h1>
  <p class="entrada" id="entrada">Dinos qué personaje llevas. El árbol te enseña dónde va el siguiente punto y todos los que vienen después.</p>
  <div class="mando-puntos marco">
+  <p class="aviso" id="aviso" role="status" hidden></p>
   <section id="entrar" aria-label="Tu personaje">
    <label class="soltar" id="soltar"><input type="file" id="archivo" accept=".txt" class="oculto"><span class="boton">Leer mi personaje</span><span>Elige <b>Client.txt</b> o suéltalo aquí</span></label>
    <p class="menor">Es el registro que escribe el juego. Se lee en tu navegador y no se envía a ningún sitio. El chat se salta sin leerlo.</p>
@@ -30,11 +31,11 @@
   </section>
   <section id="siguiente" aria-live="polite"></section>
   <label class="campo" id="caja-ejercito">Ejército que quieres llevar<select id="ejercito"></select></label>
-  <p class="aviso" id="aviso" role="status" hidden></p>
   <div class="secundarias" id="secundarias" hidden><label class="enlace" for="archivo">Volver a leer</label><button type="button" class="enlace" id="olvidar">Quitar este personaje</button><a class="enlace" id="guia" href="../guias/index.html">Ver la guía entera</a></div>
  </div>
  <section id="devolver" hidden><h2>¿Devuelvo puntos?</h2><p id="veredicto"></p><div class="opciones" id="opciones"></div></section>
  <section id="despues"><h3 class="filete">Lo que viene después<span id="quedan"></span></h3><ol class="renglones" id="pasos"></ol><button type="button" class="enlace" id="mas" hidden></button></section>
+ <section id="ascendencia" hidden><h3 class="filete">Ascendencia<span id="van"></span></h3><ol class="renglones" id="pasos-ascendencia"></ol></section>
  <section id="atributos" hidden><h2>Qué atributo elegir</h2><p id="elige"></p><p class="menor">Cada gema de asistencia pide 5 de su atributo, y se suman todas. Por eso no da igual qué pones en cada nodo.</p>
   <div class="tres-campos"><label class="campo">Fuerza<input type="number" class="control" id="tiene-F" min="0" max="999" inputmode="numeric"></label><label class="campo">Destreza<input type="number" class="control" id="tiene-D" min="0" max="999" inputmode="numeric"></label><label class="campo">Inteligencia<input type="number" class="control" id="tiene-I" min="0" max="999" inputmode="numeric"></label></div>
   <p class="menor" id="de-ficha">Copia los tres números de tu ficha del juego, que se abre con la tecla C, y ajustamos la cuenta a tu equipo. Sin ellos damos por hecho que elegiste los nodos anteriores como dice la guía.</p>

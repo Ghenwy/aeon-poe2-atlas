@@ -29,6 +29,7 @@
 .mando-puntos details+details{margin-top:2px}.mando-puntos details>*+*{margin-top:8px}
 .mando-puntos details p{font-size:17.5px;line-height:1.42}
 .soltar{padding:20px 18px 16px}
+.soltar:focus-within,label.enlace:has(+*):focus-within{outline:2px solid var(--alma);outline-offset:3px}
 .quien{display:grid;grid-template-columns:104px 1fr;gap:6px 18px;align-items:center}
 .nombre{font:600 27px/1.14 var(--texto);color:var(--oro)}
 .quien p{margin-block:2px 5px}
@@ -52,7 +53,9 @@ select.nombre{min-height:46px;padding-block:5px 8px;font-size:24px;color:var(--o
 .botones{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
 .secundarias{display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid #2f3b37;padding-top:6px}
 .secundarias .enlace{font-size:17.5px;cursor:pointer}
-.calculando #siguiente,.calculando #despues{opacity:.55;transition:opacity .3s}
+.calculando :is(#siguiente,#despues,#devolver,#atributos){opacity:.5;transition:opacity .3s .15s}
+#pasos-ascendencia .renglon{grid-template-columns:auto 1fr auto}
+#pasos-ascendencia .hecha :is(b,p){color:var(--ceniza)}
 
 #pasos .renglon:hover{background:linear-gradient(90deg,#e2bf8414,transparent)}
 #pasos .renglon .menor{font-size:16px}

@@ -8,7 +8,9 @@
   const puntosDe = (n) => `${n} ${n === 1 ? "punto" : "puntos"}`, efecto = (p) => p.txt.replace(/\n/g, ". ");
 
   /* ---------- Lo que se recuerda ---------- */
-  let memoria = { personajes: [], cual: 0, ejercito: null };
+  // aProposito: el ejército lo ha escogido el jugador, y no la página
+  const NADA = { personajes: [], cual: 0, ejercito: null, aProposito: false };
+  let memoria = { ...NADA };
   try { memoria = { ...memoria, ...JSON.parse(localStorage.getItem(GUARDADO)) }; } catch { /* sin memoria se empieza de cero */ }
   const recuerda = () => { try { localStorage.setItem(GUARDADO, JSON.stringify(memoria)); } catch { /* navegación privada */ } };
   const pj = () => memoria.personajes[memoria.cual] ?? null;
@@ -19,8 +21,9 @@
   // El que mejor casa con lo que ya tienes. Si varios comparten árbol, el que más mata andando
   function elegido(p) {
     const l = compatibles(p), pedido = new URLSearchParams(location.search).get("e");
-    if (l.includes(memoria.ejercito)) return memoria.ejercito;
+    // Quien llega desde una guía quiere ese ejército
     if (l.includes(pedido)) return pedido;
+    if (memoria.aProposito && l.includes(memoria.ejercito)) return memoria.ejercito;
     if (!p) return "bruja-tormenta";
     const casan = (id) => { const ruta = new Set(delMotor(id).ruta); return p.pasivas.filter((x) => ruta.has(x)).length + (ATLAS.builds[id].ascId === p.asc ? 1000 : 0); };
     return l.sort((a, b) => casan(b) - casan(a) || (ATLAS.builds[b].andando ?? 0) - (ATLAS.builds[a].andando ?? 0))[0] ?? null;
@@ -98,7 +101,7 @@
   }
 
   /* ---------- Cuentas ---------- */
-  let aviso = 0;
+  let espera = 0;
   function avisa(texto) { $("aviso").hidden = !texto; $("aviso").textContent = texto ?? ""; }
   async function actualiza(encuadra, estreno) {
     recuerda();
@@ -107,15 +110,17 @@
     const p = pj();
     // El árbol se enciende ya: mientras lo recorre la chispa, da tiempo a hacer las cuentas
     if (encuadra && p) { plan = null; mapa.poner({ inicio: inicio(), tiene: p.pasivas, ruta: p.pasivas, nombre }); mapa.ver(); if (estreno) mapa.encender(); }
-    if (!memoria.ejercito) { plan = null; pintaSinEjercito(p); return; }
-    clearTimeout(aviso);
-    aviso = setTimeout(() => avisa("Buscando el mejor reparto…"), 180);
-    document.body.classList.add("calculando");
+    if (!memoria.ejercito) { plan = null; pintaSinEjercito(p); $("siguiente").ariaBusy = "false"; return; }
+    // Si va a tardar, se dice donde saldrá la nota. Casi siempre es inmediato
+    $("siguiente").ariaBusy = "true";
+    clearTimeout(espera);
+    espera = setTimeout(() => { document.body.classList.add("calculando"); $("nota").textContent = "…"; $("nota-texto").textContent = "Buscando el mejor reparto para ti. Son unos segundos."; }, 160);
     let r;
-    try { r = await calculo.plan({ ejercito: memoria.ejercito, pasivas: p?.pasivas ?? [], puntos: p?.puntos ?? 0, ficha: p?.ficha ?? null, segs: 0.9 }); } catch (e) { console.error(e); clearTimeout(aviso); return avisa("Las cuentas han fallado. Recarga la página y prueba otra vez."); }
+    try { r = await calculo.plan({ ejercito: memoria.ejercito, pasivas: p?.pasivas ?? [], puntos: p?.puntos ?? 0, ficha: Object.keys(NOMBRE).every((k) => Number.isFinite(p?.ficha?.[k])) ? p.ficha : null, segs: 0.9 }); } catch (e) { console.error(e); clearTimeout(espera); return avisa("Las cuentas han fallado. Recarga la página y prueba otra vez."); }
     if (!r) return; // lo ha cancelado otro cambio
-    clearTimeout(aviso); avisa(null);
+    clearTimeout(espera);
     document.body.classList.remove("calculando");
+    $("siguiente").ariaBusy = "false";
     plan = r;
     if (!plan.devolver) camino = "tal";
     pinta(encuadra);
@@ -132,11 +137,12 @@
     const libres = p.puntos - p.pasivas.length;
     $("puntos").textContent = `${puntosDe(p.pasivas.length)} en el árbol${hay ? libres ? ` y ${libres} sin gastar` : ", todos gastados" : ""}`;
     $("personajes").replaceChildren(...memoria.personajes.map((x, i) => { const o = crea("option", "", `${comoSeLlama(x)}, nivel ${x.nivel}`); o.value = i; o.selected = i === memoria.cual; return o; }));
-    $("llevas").value = p.pasivas.length;
+    ponBarra(p.pasivas.length);
   }
+  function ponBarra(n) { $("llevas").value = n; $("llevas-v").textContent = $("llevas").value; $("llevas").style.setProperty("--p", ($("llevas").value / $("llevas").max) * 100 + "%"); }
   function pintaSinEjercito(p) {
     $("siguiente").replaceChildren(crea("p", "", `Todavía no hemos calculado ningún ejército para ${PASIVAS.clases.find((c) => c.en === p.clase)?.es ?? "esa clase"}. Estas son las clases que ya lo tienen: ${ATLAS.clases.map((c) => c.n).join(", ")}.`));
-    for (const id of ["devolver", "despues", "atributos", "al-juego"]) $(id).hidden = true;
+    for (const id of ["devolver", "despues", "ascendencia", "atributos", "al-juego"]) $(id).hidden = true;
     $("caja-ejercito").hidden = true;
     $("nota").textContent = "?"; $("nota-texto").textContent = "";
   }
@@ -158,7 +164,7 @@
     /* La nota: tu árbol frente al mejor reparto que conocemos con los mismos puntos */
     if (p) {
       $("nota").textContent = v.nota.ahora; $("orbe").style.setProperty("--nivel", v.nota.ahora + "%");
-      $("nota-texto").textContent = !n ? "" : `Tu árbol sobre 100, frente al mejor reparto de ${puntosDe(plan.puntos)} que conocemos. Si sigues la ruta, acabas en ${v.nota.final}.`;
+      $("nota-texto").textContent = !n ? "" : `Tu árbol sobre 100, frente al mejor reparto de ${puntosDe(p.pasivas.length)} que conocemos. Si sigues la ruta, acabas en ${v.nota.final}.`;
     }
 
     /* Lo que toca */
@@ -178,6 +184,7 @@
 
     pintaPasos(v, n + (toca.length <= DE_UNO_EN_UNO ? toca.length : 0));
     pintaOpciones();
+    pintaAscendencia(p);
     pintaAtributos(v, p);
     $("nombre-archivo").textContent = nombreArchivo();
   }
@@ -185,9 +192,10 @@
   function avisos(p) {
     if (!p) return [];
     const b = ATLAS.builds[memoria.ejercito], l = [];
-    if (!p.entero && !p.tocado) l.push("El registro no llega al principio de este personaje, así que puede faltar alguna pasiva. Toca en el árbol las que falten.");
+    if (!p.entero && !p.tocado && p.pasivas.length < p.nivel - 1) l.push("El registro no llega al principio de este personaje y faltan pasivas. Toca en el árbol las que tengas.");
+    else if (p.nivel && p.puntos > p.pasivas.length + 3) l.push(`Según el registro tienes ${p.puntos - p.pasivas.length} puntos sin gastar. Si en el juego no es así, toca en el árbol las pasivas que falten.`);
+    if (p.nivel && p.entero && !p.tocado && p.pasivas.length > p.nivel - 1 + p.misiones) l.push("Llevas más pasivas que puntos. Las que sobran serán del otro set de armas: tócalas en el árbol para quitarlas de la cuenta.");
     if (plan.supuestas.length) l.push(`Para que todo quede unido hemos añadido ${puntosDe(plan.supuestas.length)} que el registro no trae.`);
-    if (p.nivel && p.puntos > p.pasivas.length + 3) l.push("Si en el juego no te quedan tantos puntos sin gastar, cierra el juego y vuelve a leer el archivo.");
     if (p.asc && p.asc !== b.ascId) l.push(`Esta ruta se calculó para ${b.asc}. El árbol te sirve igual, pero la guía cuenta con esa ascendencia.`);
     return l;
   }
@@ -234,6 +242,22 @@
       return crea("article", `opcion${buena ? " recomendada" : ""}${activa ? " activa" : ""}`, crea("h3", "", titulo), crea("dl", "medidas", medida("Ahora", x.nota.ahora, "--laton"), medida("Al terminar", x.nota.final, "--oro")), b);
     };
     $("opciones").replaceChildren(opcion("tal", "Seguir como vas", t, !compensa), opcion("devolver", `Devolver ${cuantos}`, d, compensa));
+  }
+
+  // Los ocho puntos de ascendencia de la guía, y por dónde vas. El registro también los trae
+  function pintaAscendencia(p) {
+    const l = delMotor(memoria.ejercito).ascendencia, suya = !p?.asc || p.asc === ATLAS.builds[memoria.ejercito].ascId, tiene = new Set(p?.ascendencia ?? []), total = l.reduce((s, x) => s + x[4], 0);
+    $("ascendencia").hidden = !suya;
+    if (!suya) return;
+    $("van").textContent = `${l.filter((x) => tiene.has(x[0])).reduce((s, x) => s + x[4], 0)} de ${total} puntos`;
+    let punto = 0, desde = 1;
+    $("pasos-ascendencia").replaceChildren(...l.flatMap(([clave, n, txt, notable, gasta]) => {
+      punto += gasta;
+      if (!notable) return [];
+      const li = crea("li", `renglon${tiene.has(clave) ? " hecha" : ""}`, crea("span", "tramo", desde === punto ? String(punto) : `${desde} y ${punto}`), crea("div", "", crea("b", "", n), txt && crea("p", "", txt + ".")), tiene.has(clave) && crea("span", "estado firme", "La tienes"));
+      desde = punto + 1;
+      return [li];
+    }));
   }
 
   function pintaAtributos(v, p) {
@@ -283,14 +307,21 @@
   for (const s of ["dragleave", "drop"]) addEventListener(s, () => $("soltar").classList.remove("encima"));
   addEventListener("drop", (e) => { e.preventDefault(); leeArchivo(e.dataTransfer.files[0]); });
   $("usar-codigo").onclick = async () => { try { estrena([await deCodigo($("codigo").value, A)]); $("codigo").value = ""; } catch (e) { avisa(e.message); } };
-  $("llevas").oninput = () => { $("llevas-v").textContent = $("llevas").value; $("llevas").style.setProperty("--p", ($("llevas").value / $("llevas").max) * 100 + "%"); aMano(+$("llevas").value); actualiza(); };
-  $("personajes").onchange = (e) => { memoria.cual = +e.target.value; memoria.ejercito = null; cambiaPersonaje(true); };
-  $("ejercito").onchange = (e) => { memoria.ejercito = e.target.value; camino = "tal"; const p = pj(); if (p?.aMano) { const n = p.pasivas.length; aMano(p.tocado ? 0 : n); } actualiza(true); };
-  $("olvidar").onclick = () => { memoria = { personajes: [], cual: 0, ejercito: null }; memoria.ejercito = elegido(null); camino = "tal"; actualiza(true); };
+  $("llevas").oninput = () => { aMano(+$("llevas").value); actualiza(); };
+  $("personajes").onchange = (e) => { memoria.cual = +e.target.value; cambiaPersonaje(true); };
+  $("ejercito").onchange = (e) => {
+    memoria.ejercito = e.target.value; memoria.aProposito = true; camino = "tal";
+    // A mano, los puntos son los primeros de la ruta. Los que se hayan tocado uno a uno se respetan si la clase es la misma
+    const p = pj(); if (p?.aMano && (!p.tocado || p.clase !== suClase())) aMano(p.tocado ? 0 : p.pasivas.length);
+    actualiza(true);
+  };
+  $("olvidar").onclick = () => { memoria = { ...NADA }; memoria.ejercito = elegido(null); camino = "tal"; actualiza(true); };
   $("mas").onclick = () => { desplegado = !desplegado; pintaPasos(vista()); };
-  for (const k of Object.keys(NOMBRE)) $("tiene-" + k).onchange = () => { const l = Object.keys(NOMBRE).map((x) => $("tiene-" + x).value); const p = pj() ?? aMano(0); p.ficha = l.every((x) => x !== "") ? { F: +l[0], D: +l[1], I: +l[2] } : null; actualiza(); };
+  // Se guarda cada número según se escribe. La cuenta no los usa hasta que están los tres
+  for (const k of Object.keys(NOMBRE)) $("tiene-" + k).onchange = (e) => { const p = pj() ?? aMano(0), f = { ...p.ficha }; if (e.target.value === "") delete f[k]; else f[k] = +e.target.value; p.ficha = f; actualiza(); };
   $("bajar").onclick = baja;
 
+  ponBarra(0);
   memoria.ejercito = elegido(pj());
   actualiza(true, !!pj());
 })();

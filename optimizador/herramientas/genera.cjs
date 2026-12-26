@@ -48,10 +48,11 @@ function apuntaTropas(TROPAS) {
 }
 
 /* ---------- El árbol ---------- */
+// Escritura española de los textos del juego: mayúscula inicial, coma decimal y espacio fijo antes de %
+const cifra = (s) => (s[0].toUpperCase() + s.slice(1)).replace(/(\d)\.(\d)/g, "$1,$2").replace(/(\d) ?%/g, "$1\u00a0%");
 // El dibujo ya está en guias/datos/arbol.js. Aquí va lo que falta para calcular y para reconocer cada pasiva en el juego
 function arbol(dibujo) {
   const { DATOS, lee, limpia } = deGuias("arbol.cjs"), ES = deGuias("datos/es/arbol_sp.json"), N = DATOS.nodes, ids = Object.keys(dibujo.n);
-  const cifra = (s) => (s[0].toUpperCase() + s.slice(1)).replace(/(\d)\.(\d)/g, "$1,$2").replace(/(\d) ?%/g, "$1\u00a0%");
   // Solo las líneas que el motor sabe leer, y las que suman atributos
   const cuenta = (stats) => (stats || []).flatMap((s) => limpia(s).split("\n")).filter((l) => Object.keys(lee({ txt: [l] })).length || /^\+\d+ to (?:Strength|Dexterity|Intelligence|all Attributes)/.test(l));
   const EMOCIONES = { Ire: "Ira", Guilt: "Culpa", Greed: "Codicia", Paranoia: "Paranoia", Envy: "Envidia", Disgust: "Disgusto", Despair: "Desesperación", Fear: "Miedo", Suffering: "Sufrimiento", Isolation: "Aislamiento", Ferocity: "Ferocidad", Contempt: "Desprecio", Melancholy: "Melancolía" };
@@ -78,7 +79,7 @@ function arbol(dibujo) {
 /* ---------- Los ejércitos ---------- */
 function ejercitos(ventana) {
   const { TROPAS } = deGuias("tropas.cjs"), tablaTropas = apuntaTropas(TROPAS), M = deGuias("motor.cjs"), { calcula } = deGuias("ejercito.cjs"), { evalua } = deGuias("evalua.cjs");
-  const plan = deGuias("plan-calculo.cjs").builds, C = deGuias("contenido.cjs"), gema = deGuias("fuente-gemas.cjs"), { TRAMOS, elige } = deGuias("equipo.cjs"), { atributos, deTropa, NOMBRE } = deGuias("atributos.cjs");
+  const plan = deGuias("plan-calculo.cjs").builds, C = deGuias("contenido.cjs"), { camino } = deGuias("ascendencia.cjs"), { DATOS } = deGuias("arbol.cjs"), gema = deGuias("fuente-gemas.cjs"), { TRAMOS, elige } = deGuias("equipo.cjs"), { atributos, deTropa, NOMBRE } = deGuias("atributos.cjs");
   const TRAMO = { campana: TRAMOS[3], mapas: TRAMOS[5], final: TRAMOS[6] }, usadas = new Set(), gemas = {}, builds = {};
   for (const id of Object.values(C.clases).flatMap((c) => c.builds)) {
     const b = plan[id], t = C.builds[id], ev = evalua(id), publicada = ventana.BUILDS[id];
@@ -101,7 +102,9 @@ function ejercitos(ventana) {
       for (const n of Object.values(pide).flatMap((x) => [...x.habilidades, ...x.asistencias])) { const g = gema(n) || {}; gemas[n] = Object.fromEntries(["reqStr", "reqDex", "reqInt"].filter((k) => g[k]).map((k) => [k, g[k]])); }
     } else assert(todoA, `${id}: sus nodos de atributo no van todos al mismo`);
     const { clase, perfil, wDef1, N2, op, arbol } = b;
-    builds[id] = { clase, perfil, op, wDef1, N1: ev.N1, N2: N2 || 110, arbol, equipo: b.equipo, ruta: ev.seq, uncion: ev.uncion.id, unciones: ev.unciones.map((x) => x.id), ...(conCuenta ? { pide } : { todoA }) };
+    // Los ocho puntos de ascendencia, en orden: clave en el juego, nombre, texto y si gasta punto. Las opciones que se eligen dentro de una pasiva no lo gastan
+    const ascendencia = camino(t.asc, t.ascendencia.map((x) => x[0])).map((x) => [DATOS.nodes[x.id].id, x.es.trim(), x.txt.map((s) => cifra(s.replace(/<[^>]*>|[{}]/g, "").replace(/\\/g, ". ").replace(/\n/g, " "))).join(". "), x.notable ? 1 : 0, x.gratis ? 0 : 1]);
+    builds[id] = { clase, perfil, op, wDef1, N1: ev.N1, N2: N2 || 110, arbol, equipo: b.equipo, ruta: ev.seq, uncion: ev.uncion.id, unciones: ev.unciones.map((x) => x.id), ascendencia, ...(conCuenta ? { pide } : { todoA }) };
     guardar(`datos/juego/${id}.js`, `// ${AVISO} El archivo del planificador de esta guía, con sus pasivas de ascendencia y sin las del árbol\n(window.JUEGO ??= {})[${JSON.stringify(id)}] = ${JSON.stringify(deArchivo(id, ev.seq.length))};\n`);
   }
   return { tablas: { tropas: tablaTropas(usadas), gemas }, builds };

@@ -44,15 +44,17 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
   function mide() {
     const r = caja.getBoundingClientRect();
     if (!r.width) return;
-    const primera = !W;
+    const encuadra = !W || !movida;
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
     for (const c of [fondo, vivo]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
     minimo = Math.min(W, H) / 27500;
-    if (primera) ver(null, true);
+    if (encuadra) ver(null, true);
     repinta(true);
   }
+  let movida = false; // si el jugador ha movido el árbol, cambiar el tamaño de la ventana no se lo recoloca
   function ver(ids, alMomento) {
+    movida = !!ids?.length;
     const l = (ids?.length ? ids : [estado.inicio, ...estado.ruta].filter((x) => x !== undefined)).map((id) => por.get(id)).filter(Boolean);
     if (!l.length) { meta = { x: 0, y: 0, z: minimo }; } else {
       const xs = l.map((n) => n.x), ys = l.map((n) => n.y), aire = ids?.length ? 900 : 420, [x0, x1, y0, y1] = [Math.min(...xs) - aire, Math.max(...xs) + aire, Math.min(...ys) - aire, Math.max(...ys) + aire];
@@ -64,6 +66,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
     repinta(true);
   }
   function acerca(factor, px = W / 2, py = H / 2) {
+    movida = true;
     const z = limita(meta.z * factor), x = cam.x + (px - W / 2) / cam.z, y = cam.y + (py - H / 2) / cam.z;
     meta = { x: x - (px - W / 2) / z, y: y - (py - H / 2) / z, z };
     if (quieto.matches) cam = { ...meta };
@@ -100,8 +103,8 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
       if (deCerca) { for (const n of nodos) if (seVe(n) && n.tipo !== INICIO) engasta(f, apagado, n, RADIO[n.tipo] * 1.25); } else { f.fillStyle = "#3a4744"; f.fill(puntos); }
     }
     pintaLoTuyo(t, fino, seVe, deCerca);
-    const sigue = mueve || prende || (!quieto.matches && estado.ruta.length > estado.tiene.size);
-    if (sigue) repinta();
+    // El latido se para cuando la ventana pierde el foco: con el juego delante, la página no gasta nada
+    if (mueve || prende || (!quieto.matches && document.hasFocus() && estado.ruta.length > estado.tiene.size)) repinta();
   }
 
   function pintaLoTuyo(t, fino, seVe, deCerca) {
@@ -194,7 +197,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
     if (punteros.size === 2) {
       const otro = [...punteros].find(([k]) => k !== e.pointerId)[1], antes = Math.hypot(a[0] - otro[0], a[1] - otro[1]), ahora = Math.hypot(p[0] - otro[0], p[1] - otro[1]);
       if (antes) { acerca(ahora / antes, (p[0] + otro[0]) / 2, (p[1] + otro[1]) / 2); cam = { ...meta }; }
-    } else { meta.x = cam.x -= (p[0] - a[0]) / cam.z; meta.y = cam.y -= (p[1] - a[1]) / cam.z; meta.z = cam.z; }
+    } else { meta.x = cam.x -= (p[0] - a[0]) / cam.z; meta.y = cam.y -= (p[1] - a[1]) / cam.z; meta.z = cam.z; movida = true; }
     punteros.set(e.pointerId, p);
     if (movido > 6) esconde();
     repinta(true);
@@ -221,6 +224,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
 
   new ResizeObserver(mide).observe(caja);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) repinta(true); }).observe(caja);
+  addEventListener("focus", () => repinta());
   document.fonts?.ready.then(() => repinta());
   mide();
 
