@@ -99,12 +99,18 @@ def comprobar_indice(t, reducido):
     assert gema.inner_text() == gema.get_attribute('data-en') != espanol
 
 
+def recargar_con(t, guardado):
+    # Se guarda antes de que arranque la página. Escrito en la que estaba abierta, en GitHub se perdía al recargar una de cada cuatro veces
+    t.add_init_script(guardado)
+    t.reload(wait_until='load')
+
+
 def comprobar_nivel(t, reducido):
     # La ficha «A tu nivel»: el nivel sale de lo que guardó el optimizador y se puede cambiar
-    t.evaluate("""localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Druid', nivel: 41, cuando: '2026/12/26 19:00:00' }] }))""")
-    t.reload(wait_until='load')
+    recargar_con(t, """localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Druid', nivel: 41, cuando: '2026/12/26 19:00:00' }] }))""")
     ficha = t.locator('#druida-hormiguero-nivel')
-    assert ficha.locator('output').inner_text() == '41' and 'tu personaje' in ficha.locator('.origen').inner_text()
+    nivel, origen = ficha.locator('output').inner_text(), ficha.locator('.origen').inner_text()
+    assert nivel == '41' and 'tu personaje' in origen, (nivel, origen)
     ficha.locator('[data-p="1"]').click()
     t.reload(wait_until='load')
     assert ficha.locator('output').inner_text() == '42'  # manda lo último que pones
@@ -143,15 +149,14 @@ def comprobar_portada(t, reducido):
     t.locator('#etapas button').first.click()
     assert int(t.locator('#espiritu').input_value()) > 0, 'Cada etapa trae su Espíritu'
     # Lo que se marca en PathFinder se lee en la portada.
-    t.evaluate("""localStorage.setItem('aeon-campaign-act1-v1', JSON.stringify(
+    recargar_con(t, """localStorage.setItem('aeon-campaign-act1-v1', JSON.stringify(
         {profiles: [{name: 'Prueba', zone: 'frey', status: {spirit: 'done'}}], active: 0}))""")
-    t.reload(wait_until='load')
-    assert t.locator('#mejoras li').all_inner_texts() == ['Espíritu: 30 de 100', 'Pasivas de set de armas: 0 de 24', 'Mejoras permanentes: 1 de 30']
+    mejoras = t.locator('#mejoras li').all_inner_texts()
+    assert mejoras == ['Espíritu: 30 de 100', 'Pasivas de set de armas: 0 de 24', 'Mejoras permanentes: 1 de 30'], mejoras
     assert '«Prueba»' in t.locator('#pendiente').inner_text()
     # Quien vuelve se encuentra su ejército y un botón a lo que le toca. Manda lo último: aquí, lo que puso a mano
-    t.evaluate("""localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, ejercito: 'bruja-liche', leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Witch', nivel: 30 }] }));
+    recargar_con(t, """localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, ejercito: 'bruja-liche', leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Witch', nivel: 30 }] }));
         localStorage.setItem('aeon-nivel', JSON.stringify({ Druid: { nivel: 42, guia: 'druida-jauria', cuando: +new Date('2026/12/27') } }))""")
-    t.reload(wait_until='load')
     assert t.locator('#ejercito').get_attribute('href').endswith('druida.html#druida-jauria')
     assert t.locator('#empezar').inner_text() == 'Seguir a nivel 42'
     t.locator('#empezar').click()
