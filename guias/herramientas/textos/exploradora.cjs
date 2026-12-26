@@ -1,6 +1,6 @@
 // Textos de la Exploradora. Las tropas, sus asistencias y cuántas caben salen de clases/exploradora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel } = require('./comun.cjs');
+const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, subir } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 
 const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro.' };
@@ -26,6 +26,7 @@ const RASTREADORA = [
 ];
 RASTREADORA.splice(1, 0, [12795, 'Camino de la hechicera.']);
 
+const SUBIR = subir('lightning-arrow-deadeye-leveling-build-guide', 'arquera');
 module.exports = {
   clase: {
     n: 'Exploradora', en: 'Ranger', lema: 'Una marabunta que corre contigo: hormigas, lobos y un enjambre. La Rastreadora empieza el árbol por dos sitios y nada la frena.',
@@ -83,11 +84,11 @@ module.exports = {
       nombre: 'La marabunta', asc: 'Ranger3', tipo: 'animales', prueba: 'propia', tropa: 'Hormigas picadoras', para: 'Quieres correr por los mapas sin que nada te frene, con el suelo lleno de hormigas detrás.',
       resumen: '{uds:picadora} hormigas gigantes, una manada de lobos y un enjambre por encima. Muerden cada 0,69 segundos: de los animales que se pueden capturar, ninguno ataca más deprisa.',
       uso: 'En la clasificación hay 2.165 Rastreadoras, y solo tres llevan la Manada de lobos. El ejército es primo de El hormiguero del Druida, que pega más. Lo que da esta clase son piernas y un árbol con dos comienzos.',
-      fuentes: [ninja('class=Pathfinder', 'Rastreadoras'), DB('Path_Seeker', 'Buscador de caminos'), WIKI('serrated-vermin-details', 'la hormiga del acto 6'), WIKI('nettle-ant-details', 'la hormiga del acto 3'), DB('Malice', 'Malicia')],
+      fuentes: [ninja('class=Pathfinder', 'Rastreadoras'), DB('Path_Seeker', 'Buscador de caminos'), WIKI('serrated-vermin-details', 'la hormiga del acto 6'), WIKI('nettle-ant-details', 'la hormiga del acto 3'), DB('Malice', 'Malicia'), SUBIR],
       ascendencia: RASTREADORA, extras: [MALICIA, DESESPERACION], notas: { picadora: 'Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. Un espectro sube con su gema: no hace falta volver a capturarlo.' },
       equipo: EQUIPO,
       campana: porNivel({
-        1: 'Niveles 1 a 21: sube como arquera. Desde el nivel 10, con Enjambre voraz: pide 21 de Inteligencia y empiezas con 7, así que búscala en el equipo o en tres nodos de atributo. Los puntos del árbol, donde quieras cerca de tu inicio: luego los devuelves.', 2: 'Antes del nivel 22, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo. Hasta ese día no los necesitas.',
+        1: 'Niveles 1 a 21: sube como arquera. Flecha de rayo para los grupos. Contra uno solo, clava antes Pararrayos a su lado: cada Flecha de rayo los hace descargar. Los puntos del árbol, donde quieras cerca de tu inicio: luego los devuelves.', 10: 'Nivel 10: Enjambre voraz. Pide 21 de Inteligencia y empiezas con 7: búscala en el equipo o en tres nodos de atributo.', 14: 'Nivel 14: Aluvión. Contra jefes, úsalo justo antes de la Flecha de rayo: sale repetida.', 2: 'Antes del nivel 22, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo. Hasta ese día no los necesitas.',
         22: 'Nivel 22, primera ascendencia: Buscador de caminos, con el Camino de la hechicera. Hasta hoy no podías comprar en su zona. Devuelve tus puntos al Encapuchado, que cobra en oro, y empieza la ruta de esta guía desde el punto 1.',
         23: 'Ese día deja el arco por Timbre de trinchera y un Cetro de augurio. {dia} Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.',
         26: 'Nivel 26: Manada de lobos.', 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 38: 'Segunda ascendencia: Sabiduría del trotamundos. De camino hay otro punto de pasivas.',

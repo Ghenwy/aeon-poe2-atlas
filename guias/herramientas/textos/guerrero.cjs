@@ -1,6 +1,6 @@
 // Textos del Guerrero. Las tropas, sus asistencias y cuántas caben salen de clases/guerrero.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, cc, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , porNivel } = require('./comun.cjs');
+const { ninja, cc, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , porNivel, subir } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = { t: 'Wiki de espectros de Truditoru, Soldado de terracota', u: 'https://poe2spectrewiki.com/terracotta-soldier-details/' };
 
 const NOTA = {
@@ -48,8 +48,9 @@ const CON_ESTANDARTE = 'Su número contra jefes ya cuenta el estandarte. Para ca
 const SIN_PROBAR = 'Sin probar en partida. El daño base de los espectros sí coincide con medidas del juego: ver el método.', PRECIO = 'El precio en Espíritu del soldado, 36 de base, es una estimación. La 1.0 abarató los espectros pequeños y la wiki ha medido otros de su tamaño, pero no este.', PEGAR = 'Contra jefes hay que pegar. Estas dos son las únicas guías de esbirros que te piden ir cuerpo a cuerpo.', DESPACIO = 'Los soldados andan despacio. Si cruzas el mapa corriendo, llegas solo.', INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tus pasivas de esbirros están lejos, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.';
 // El camino es el mismo hasta las ascendencias: cada una pone las suyas
 const campana = x => porNivel({
-  1: 'Niveles 1 a 21: juega de Guerrero de maza, con los puntos cerca de tu inicio. Luego los devuelves: hasta el punto {primera} esta ruta casi solo da atributos.',
+  1: 'Niveles 1 a 21: juega de Guerrero de maza. Embate rodante aturde; cuando a un enemigo le salga una luz encima, Destrozahuesos lo revienta con todo lo que tenga al lado. Pon los puntos cerca de tu inicio. Luego los devuelves: hasta el punto {primera} esta ruta casi solo da atributos.',
   10: 'Nivel 10: con los 30 de Espíritu del Rey de las nieblas, Estandarte de guerra. Mientras pegues tú, ese 25 % más es para ti. Pide 13 de Destreza y empiezas con 7. Desde el 15, engarza la Runa de renombre en los guantes.',
+  6: 'Nivel 6: Tótem de onda sísmica, para jefes. Clávalo a su espalda y durará más.', 14: 'Nivel 14: Golpe perfecto, tu pegada contra jefes. Mantén el botón y suéltalo justo cuando el arma se ponga roja.',
   22: 'Nivel 22, La ciudad perdida: talla Vincular espectro y captura un Soldado de terracota. Hoy montas el ejército: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1. {dia} Ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. Cambia el estandarte por el Enjambre voraz.',
   23: 'Desde el mismo nivel 22, Foco sísmico. Es tu golpe hasta el final. Con Roca escurridiza I ya salen rocas al gritar, hasta ocho.',
   58: 'Acto 5: con el Espíritu del Corazón de la plaga, vuelve a poner el estandarte.', ...x
@@ -57,6 +58,7 @@ const campana = x => porNivel({
 const MAPAS = ['Anda. El enjambre llega primero y los soldados rematan. No corras tanto que los dejes atrás: van despacio.', 'Al entrar en un grupo grande, un golpe y un grito: ya tienes unas rocas contigo.', 'Cuando salga un raro, planta el estandarte si está cargado.'];
 const JEFES = ['Pega con Foco sísmico y planta el estandarte en cuanto esté cargado. A los siete u ocho golpes, grita: salen las rocas. Repite.', 'No te muevas más de lo justo: el estandarte llega a unos cinco metros y medio con Área magnificada, y los soldados tardan en volver a su sitio.', 'Si no puedes acercarte, no pasa nada: ellos siguen. Pierdes el estandarte, algo más de la cuarta parte del daño.'];
 
+const SUBIR = subir('boneshatter-warbringer-leveling-guide', 'Guerrero de maza');
 module.exports = {
   clase: {
     n: 'Guerrero', en: 'Warrior', lema: 'Un ejército de barro que sigue a tu maza. Con el Titán pega más; con el Herrero de Kitava son más, y cuesta menos equiparlo.',
@@ -113,7 +115,7 @@ module.exports = {
       nombre: 'Guerreros de terracota', asc: 'Warrior1', tipo: 'espectros', prueba: 'propia', tropa: 'Soldados de terracota', para: 'Quieres ir delante, pegar con la maza y que tu ejército pegue contigo.',
       resumen: '{uds:terracota} soldados de barro, un enjambre que les abre la armadura y un Titán en primera fila. Andando matan ellos. Contra un jefe, tus golpes cargan un estandarte que los acelera y tus gritos levantan rocas.',
       uso: 'En la clasificación hay 5.573 Titanes. El 65 % usa Foco sísmico y el 15 % planta el Estandarte de guerra, pero solo tres llevan el Enjambre voraz. En la 0.1 el Titán invocador sí se jugó: el vídeo de GhazzyTV pasa de las 100.000 visitas. En la 1.0 no hemos encontrado ninguna guía, así que esta es cuenta nuestra.',
-      fuentes: [ninja('class=Titan', 'Titanes', '26-12-2026'), DB('Hulking_Form', 'Forma descomunal'), DB('Earthshatter', 'Foco sísmico'), DB('Skittering_Stone_II', 'Roca escurridiza II'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), WIKI, video('mmXUR-4mou0', 'GhazzyTV, Titán con esbirros en la 0.1, de donde sale la idea'), cc('warrior')],
+      fuentes: [ninja('class=Titan', 'Titanes', '26-12-2026'), DB('Hulking_Form', 'Forma descomunal'), DB('Earthshatter', 'Foco sísmico'), DB('Skittering_Stone_II', 'Roca escurridiza II'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), WIKI, video('mmXUR-4mou0', 'GhazzyTV, Titán con esbirros en la 0.1, de donde sale la idea'), cc('warrior'), SUBIR],
       contado: CONTADO, ascendencia: TITAN, extras: [MALICIA, foco('Lo usan dos de cada tres Titanes.'), GRITO], notas: NOTA,
       equipo: equipo(TUNICA),
       campana: campana({ 24: 'Primera ascendencia: Capacidad colosal.', 38: 'Segunda ascendencia: Forma descomunal. Ese día todo tu árbol da un salto.', 66: 'Tercera ascendencia: Linaje misterioso. La cuarta, Rompesuelos.' }),
@@ -124,7 +126,7 @@ module.exports = {
       nombre: 'La forja de terracota', asc: 'Warrior3', tipo: 'espectros', prueba: 'propia', tropa: 'Soldados de terracota', para: 'Quieres más soldados, y que la ascendencia te resuelva la armadura y buena parte de las resistencias.',
       resumen: '{uds:terracota} soldados de barro, uno más que el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias.',
       uso: 'En la clasificación hay 1.314 Herreros de Kitava. El 72 % lleva Obra maestra del herrero y 133 usan el arma viviente, pero solo cuatro llevan el Enjambre voraz. Tampoco hemos encontrado ninguna guía de este ejército: es cuenta nuestra.',
-      fuentes: [ninja('class=Smith+of+Kitava', 'Herreros de Kitava', '26-12-2026'), DB('Tribute_to_Utula', 'Tributo a Utula'), DB('Living_Weapon', 'Arma viviente'), DB('Coal_Stoker', 'Carbonero'), DB('Earthshatter', 'Foco sísmico'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), WIKI, cc('warrior')],
+      fuentes: [ninja('class=Smith+of+Kitava', 'Herreros de Kitava', '26-12-2026'), DB('Tribute_to_Utula', 'Tributo a Utula'), DB('Living_Weapon', 'Arma viviente'), DB('Coal_Stoker', 'Carbonero'), DB('Earthshatter', 'Foco sísmico'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), WIKI, cc('warrior'), SUBIR],
       contado: CONTADO, ascendencia: HERRERO, extras: [MALICIA, foco('Es el mismo golpe que usan dos de cada tres Titanes.'), GRITO], notas: NOTA,
       equipo: equipo(NORMAL),
       campana: campana({ 24: 'Primera ascendencia: Arma viviente. Desde ese día pelea contigo una copia de tu maza, gratis.', 38: 'Segunda ascendencia: Obra maestra del herrero y Tributo a Utula. Quítate Amanecer envolvente y ponte una armadura normal, la de más escudo de energía que encuentres. Pierdes un soldado; ganas defensa, y la Inteligencia te vuelve a dar maná.', 66: 'Tercera ascendencia: Aleación de tántalo y Grabado de Kitava. La cuarta, Carbonero.' }),

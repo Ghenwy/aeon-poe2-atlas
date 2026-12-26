@@ -621,4 +621,6 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 
 **La gema del espectro en el archivo del juego.** Es la misma para todas las criaturas de una guía. El `.build` llevaba siempre las asistencias de la última, también en los niveles de la primera. Ahora las coge de «Tus gemas», y una prueba compara las dos cosas nivel a nivel. La tropa que solo sirve hasta que llega la tuya sale en el juego justo esos niveles, y no hasta el 44.
 
+**Del 1 al 21.** Seis clases empiezan sin ejército y la guía no decía con qué subir. Las habilidades salen de las guías de subida de la 1.0 de Maxroll y, para la Hechicera, de All Things How: la de Maxroll es de 2025. Lo que hace cada una y desde qué nivel se talla, de los datos del 1.0.1. Una prueba comprueba que ningún paso nombra una habilidad antes de tiempo.
+
 **Sin comprobar.** Cuántos puntos de pasivas se tienen entre el 45 y el 87. Contamos los 24 de las misiones repartidos hasta el 87.

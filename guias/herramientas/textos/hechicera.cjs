@@ -39,9 +39,10 @@ const DISCIPULA = [
   [32705, 'Un solo punto por la burbuja. Vale la pena.'],
   [36109, 'El último punto. Los escarabajos se juntan solos mientras andas, y una orden los manda a explotar todos a la vez.']
 ];
+const SUBIR = { t: 'All Things How, subir de Hechicera en la 1.0', u: 'https://allthings.how/path-of-exile-2-sorceress-leveling-build/' };
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => porNivel({
-  1: 'Niveles 1 a 21: sube con tus hechizos y, desde el nivel 10, con Enjambre voraz. Los puntos del árbol ya van en esta ruta: el primero que ayuda a tus esbirros es el {primera}.',
+  1: 'Niveles 1 a 21: sube con tus hechizos. Levanta un Muro de fuego y lanza Chispa a través: cada una se lleva fuego. Bomba de escarcha, contra lo que aguante más: le baja las resistencias. Los puntos del árbol ya van en esta ruta: el primero que ayuda a tus esbirros es el {primera}.', 10: 'Nivel 10: Enjambre voraz, con los 30 de Espíritu del Rey de las nieblas.', 14: 'Nivel 14: Orbe de tormentas, siempre puesto contra jefes, y Arco eléctrico, que pega más fuerte con lo que deja el orbe al acabarse.',
   22: 'Nivel 22, primera ascendencia: Barya de Kelari y Engaño de Kelari. Ese día deja los hechizos y ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. {dia} No te pongas antes Amanecer: la Inteligencia deja de darte maná.',
   38: 'Segunda ascendencia: La cuarta enseñanza.', 66: 'Tercera ascendencia: Rituales sagrados. La cuarta, Barya de Navira y Maldición de Kelari.', ...pasos
 });
@@ -111,7 +112,7 @@ module.exports = {
       nombre: 'La plaga', asc: 'Sorceress3', tipo: 'animales', prueba: 'propia', tropa: 'Hormigas picadoras', para: 'Quieres llenar el suelo de bichos, no parar de andar y guardarte un genio para los jefes.',
       resumen: '{uds:picadora} hormigas gigantes y un enjambre por encima. Cuando algo aguanta, señalas y Kelari explota allí, cada vez más fuerte.',
       uso: 'En la clasificación hay 998 Discípulas, y 206 mandan a Kelari. De ellas, el 92 % lleva también su Engaño y el 85 %, un Enjambre voraz. Las hormigas a su lado son cosa nuestra.',
-      fuentes: [DE_KELARI, MAXROLL, DB('Kelaris_Deception', 'Engaño de Kelari'), DB('Beetle_Swarm', 'Enjambre de escarabajos'), WIKI('serrated-vermin-details', 'la hormiga del acto 6'), WIKI('nettle-ant-details', 'la hormiga del acto 3')],
+      fuentes: [DE_KELARI, MAXROLL, DB('Kelaris_Deception', 'Engaño de Kelari'), DB('Beetle_Swarm', 'Enjambre de escarabajos'), WIKI('serrated-vermin-details', 'la hormiga del acto 6'), WIKI('nettle-ant-details', 'la hormiga del acto 3'), SUBIR],
       contado: CONTADO, ascendencia: DISCIPULA, extras: [MALICIA, ...GENIOS, DESESPERACION], notas: { picadora: 'Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. ' + SUBE },
       equipo: EQUIPO,
       campana: campana({ 23: TALLA, 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.' }),
@@ -123,7 +124,7 @@ module.exports = {
       nombre: 'Arena y sangre', asc: 'Sorceress3', tipo: 'espectros', prueba: 'propia', tropa: 'Elementales de sangre', para: 'Prefieres pocos y grandes, que aguanten delante de un jefe mientras Kelari lo revienta.',
       resumen: '{uds:sangre} elementales de sangre, cada uno con más del triple de vida que una hormiga, y un enjambre por encima. La arena la pone Kelari.',
       uso: 'De las 206 Discípulas que mandan a Kelari, el 92 % lleva también su Engaño y el 85 %, un Enjambre voraz. Los elementales son cosa nuestra: hacen casi el mismo daño que las hormigas de La plaga, y cada uno aguanta más del triple.',
-      fuentes: [DE_KELARI, MAXROLL, DB('Kelaris_Deception', 'Engaño de Kelari'), WIKI('blood-elemental-details', 'cómo se saca el Elemental de sangre'), DB('Blood_Priestess', 'Sacerdotisa de sangre')],
+      fuentes: [DE_KELARI, MAXROLL, DB('Kelaris_Deception', 'Engaño de Kelari'), WIKI('blood-elemental-details', 'cómo se saca el Elemental de sangre'), DB('Blood_Priestess', 'Sacerdotisa de sangre'), SUBIR],
       contado: CONTADO, ascendencia: DISCIPULA, extras: [MALICIA, ...GENIOS, DESESPERACION], notas: { sangre: 'No anda suelto: hay que sacarlo. En Aggorat, al final del acto 3, lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que lo apuñale. Lo que sale es el elemental: mátalo y captúralo. Lo cuenta la wiki de espectros. Pega un golpe grande cada segundo y medio, y por eso empala él. ' + SUBE },
       equipo: EQUIPO,
       campana: campana({ 23: TALLA, 24: 'En Keth, también en el acto 2, cambia el Emboscador por una Serpiente del clan. Cuesta más del doble, pero aguanta mucho mejor.', 44: 'Final del acto 3: el Elemental de sangre, en Aggorat. En la ficha de su gema está cómo sacarlo. Pásale todo el Espíritu.' }),
