@@ -23,9 +23,11 @@ recetas = {
     **{k: [(k, 0, 48, 1)] for k in ('gorila','oso','recipiente','estandarte')},
     'kelari': [('genio', 0, 48, 1)],
     'sangre': [('elemental', i, 48, 1) for i in range(2)],
-    **{k: [(k, 48, 1)] for k in ('druida','mercenario','hechicera')},
+    'terracota': [('terracota', i, 48, 1) for i in range(2)],
+    'arma': [('viviente', 0, 48, 1)],
+    **{k: [(k, 48, 1)] for k in ('druida','mercenario','hechicera','cazadora','exploradora','titan')},
 }
-CON_HUESOS = {'escarcha','guerrero','guardia','cetro','bruto','clerigo','tormenta','segador','tirador','zombi','druida','mercenario','hechicera','kelari','sangre'}
+CON_HUESOS = {'escarcha','guerrero','guardia','cetro','bruto','clerigo','tormenta','segador','tirador','zombi','druida','mercenario','hechicera','cazadora','exploradora','titan','kelari','sangre','terracota'}
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('fichas', nargs='+', choices=[*recetas,'todas'])
 parser.add_argument('--blender', default='blender')

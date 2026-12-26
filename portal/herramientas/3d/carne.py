@@ -70,3 +70,98 @@ class Carne:
             s.tramo(q[-1], q[-1]+(q[-1]-q[-2]).normalized()*.026, .0090*r, .0068*r)
         q = [w(f'd{d}0.{lado}') for d in range(1,5)]
         for a, b in zip(q, q[1:]): s.tramo(a, b, .0120*r, .0120*r)
+
+
+def rostro(t, m, infla=.0028, recio=0):
+    """Cabeza sobre el cráneo: cejas, párpados, nariz, labios, pómulos, mandíbula, orejas y el arranque del cuello.
+    recio va de 0, facciones finas, a 1, ceño y quijada de guerrero. Lo de abajo sigue a la mandíbula: si se abre, grita."""
+    K, P, c, Rc = t.cara, t.pecho, Carne(), t.giro('craneo')
+    J, gozne = t.E.J['mandibula'].matrix_world, t.E.P['mandibula'][0]
+    B = lambda x, y, z: J@(Vector((x,y,z))-gozne)
+    g = lambda a, b: a+(b-a)*recio
+    for s in (-1,1):
+        c.bola(K(s*.031,-.058,1.533), .0180)
+        c.arco([K(s*.0145,-.0805,1.5375), K(s*.030,-.0880,1.5465), K(s*.0480,-.0750,1.5385)], .0034)
+        c.arco([K(s*.0145,-.0795,1.5300), K(s*.030,-.0845,1.5215), K(s*.0475,-.0730,1.5305)], .0031)
+        c.arco([K(s*.008,-.0955-.004*recio,1.5520-.007*recio), K(s*.028,-.0935-.004*recio,1.5640-.009*recio), K(s*.051,-.0780,1.5605-.004*recio)], g(.0068,.0100))
+        c.bola(K(s*g(.0112,.0132),-.1030-.004*recio,1.5050), g(.0070,.0092))
+        c.bola(K(s*.012,-.0905,1.5150), g(.0118,.0128))
+        c.bola(K(s*.012,-.0890,1.5020), g(.0130,.0138))
+        c.arco([K(s*.0170,-.0845,1.5080), K(s*.0330,-.0800,1.5115), K(s*.0490,-.0670,1.5135), K(s*.0590,-.0400,1.5160)], g(.0130,.0142))
+        c.arco([K(s*.0180,-.0850,1.4940), K(s*.0320,-.0760,1.4930), K(s*.0440,-.0590,1.4920), K(s*.0510,-.0350,1.4920)], .0140)
+        c.arco([B(s*.0200,-.0800,1.4780), B(s*.0330,-.0670,1.4760), B(s*.0430,-.0460,1.4750), B(s*.0480,-.0210,1.4740)], g(.0150,.0175))
+        # Lo que va entre arco y arco, para que la mejilla no haga pliegues.
+        c.arco([K(s*.0178,-.0845,1.5010), K(s*.0328,-.0782,1.5022), K(s*.0468,-.0632,1.5028), K(s*.0552,-.0375,1.5040)], .0137)
+        c.arco([B(s*g(.0192,.0290),-.0825+.010*recio,1.4860), B(s*g(.0327,.0370),-.0716+.006*recio,1.4845), B(s*.0437,-.0526,1.4835), B(s*.0496,-.0280,1.4830)], .0146)
+        c.arco([B(s*.0170,-.0805,1.4700), B(s*.0300,-.0655,1.4672), B(s*.0402,-.0445,1.4666), B(s*.0462,-.0205,1.4666)], g(.0136,.0165))
+        c.tramo(B(s*.045,-.0190,1.4590), B(s*g(.012,.018),-.0800,1.4440), g(.0110,.0140), g(.0110,.0145))
+        c.bola(K(s*.015,-.0905,1.4885), .0105)
+        c.bola(K(s*.053,-.0380,1.5600), .0180)
+        c.bola(K(s*.056,-.0080,1.5450), .0170)
+        c.bola(K(s*.075,.0120,1.5250), g(.0150,.0172), (.5,.95,1.7), Rc)
+        c.tramo(K(s*.052,.014,1.486), P(s*.018,-.046,1.355), g(.0125,.0190), g(.0105,.0165))
+    c.tramo(K(0,-.0955,1.5500), K(0,-.1070,1.5300), g(.0062,.0080), g(.0070,.0092))
+    c.tramo(K(0,-.1070,1.5300), K(0,-.1170-.003*recio,1.5090), g(.0070,.0092), g(.0088,.0118))
+    c.bola(K(0,-.1070,1.5020), .0058)
+    c.bola(K(0,-.0955,1.4910), .0096)
+    c.arco([K(-.0210,-.0895,1.4790), K(-.0085,-.1010,1.4832), K(0,-.1012,1.4812), K(.0085,-.1010,1.4832), K(.0210,-.0895,1.4790)], .0056)
+    c.arco([B(-.0180,-.0895,1.4710), B(0,-.1010,1.4664), B(.0180,-.0895,1.4710)], .0068)
+    c.bola(B(0,-.0920,1.4475), g(.0128,.0165))
+    c.bola(B(0,-.0560,1.4420), g(.0200,.0240))
+    c.tramo(K(0,.004,1.480), P(0,.010,1.380), g(.046,.066), g(.050,.074))
+    return c.funde('cabeza', m, .0019, 14, infla, huesos(t.E, 'frontal|parietal|occipital|temporal|zygom|nasal|maxilla|palat|lacrimal|sphenoid|ethmoid|vomer|mandible'), ((.012,.0010),))
+
+
+def dentadura(t, m, hondo):
+    """Los dientes del esqueleto y el hueco de la boca, para quien grita. Antes de quitar los huesos."""
+    me = bpy.data.meshes.new('dientes')
+    bm = huesos(t.E, 'tooth')
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new('dientes', me)
+    sc().collection.objects.link(o)
+    me.materials.append(m)
+    me.shade_smooth()
+    o = bola((0,0,0), 1)
+    o.matrix_world = T(t.cara(0,-.066,1.470))@t.giro('craneo').to_4x4()@Matrix.Diagonal((.026,.022,.020,1))
+    o.data.materials.append(hondo)
+
+
+def mira(t, color, fuerza=9, globo=(.62,.58,.50)):
+    """Los dos ojos, con el iris encendido. Devuelve sus puntos."""
+    K, Rc, o_ = t.cara, t.giro('craneo'), []
+    blanco, iris = metal('globo', globo, (.40,.30,.24), .12, .95), luminoso('iris', color, fuerza)
+    for s in (-1,1):
+        remache(K(s*.0305,-.0720,1.5340), .0128, blanco)
+        p = K(s*.0300,-.0845,1.5342)
+        o = bola((0,0,0), 1)
+        o.matrix_world = T(p)@Rc.to_4x4()@Matrix.Diagonal((.0056,.0020,.0056,1))
+        o.data.materials.append(iris)
+        o_.append(p+Rc@Vector((0,-.004,0)))
+    return o_
+
+
+def pelambre(sup, fuera, n, largo, m, alza=.55, cae=.35, tono=None, r=.0019):
+    """Pelo sembrado sobre sup(a, v), con a y v de 0 a 1, y peinado hacia donde crece v. fuera(p) dice hacia dónde sale."""
+    curvas, tonos = [], []
+    u = random.uniform
+    for _ in range(n):
+        a, v = u(0,1), u(0,1)
+        p = sup(a, v)
+        d = (sup(a, min(1,v+.03))-sup(a, max(0,v-.03))).normalized()
+        g = fuera(p)
+        d = (d+Vector((u(-.35,.35),u(-.35,.35),u(-.2,.2)))).normalized()
+        lo = largo(a, v)*u(.55,1.3)
+        curvas.append([p-g*.004, p+(d*.75+g*alza)*lo*.5, p+(d+g*alza*.8)*lo-Vector((0,0,lo*cae))])
+        tonos.append(max(0,min(1,(tono(a, v) if tono else .5)+u(-.34,.34))))
+    return haz(curvas, lambda f: r*(1-f)**.6+.0002, m, 6, 4, tonos)
+
+
+def tapiz(sup, m, na=90, nv=24, cierra=True):
+    """La malla de debajo del pelo, para que no se vea el hueco."""
+    vs = [sup(k/na, j/nv) for j in range(nv+1) for k in range(na+(not cierra))]
+    w = na if cierra else na+1
+    fs = [(j*w+k, j*w+(k+1)%w, (j+1)*w+(k+1)%w, (j+1)*w+k) for j in range(nv) for k in range(na)]
+    o = objeto('tapiz', vs, fs, m)
+    o.modifiers.new('g', 'SOLIDIFY').thickness = .004
+    return o

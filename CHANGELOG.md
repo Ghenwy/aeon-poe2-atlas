@@ -17,9 +17,14 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Corregido: qué atributo elegir en los primeros nodos del árbol.** Marcaba toda la Fuerza primero, y a nivel 22 faltaba Inteligencia para llevar los espectros. Pasaba sobre todo con la Exploradora y la Cazadora. Ahora reparte lo que pide cada momento, y cada guía dice qué hace falta el día en que montas el ejército.
 - Cada gema dice desde qué nivel de personaje se puede llevar.
 
-### Portal, optimizador y filtros
+### Portal · 0.9.0
 
-- El Guerrero sale en la portada con sus dos ejércitos, que ya son veintidós. Sus soldados y su maza viviente son todavía una llama.
+- **Todas las clases con ejército tienen ya a su personaje al frente.** Llegan el Guerrero, la Cazadora y la Exploradora, en la portada y en sus páginas.
+- El Guerrero sale en la portada con sus dos ejércitos, que ya son veintidós.
+- **Dos figuras más.** El soldado de terracota y la maza viviente. El bestiario pasa de veintisiete a veintinueve fichas.
+
+### Optimizador y filtros
+
 - El optimizador reparte los puntos de los dos, y el filtro del Guerrero señala lo que piden.
 - El optimizador elige los atributos con el mismo orden que las guías.
 

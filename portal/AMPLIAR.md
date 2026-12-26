@@ -24,11 +24,13 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 | La misma bestia, domada y de espectro | `hormiga.py` o `saqueador.py` | Una pose más con la luz verde de los compañeros |
 | Enemigo, bestia y espectro de la misma especie | `avispa.py` | Una anatomía con tres posturas y materiales |
 | Algo líquido, de arena o translúcido | `elemental.py`, `genio.py` o `recipiente.py` | El material, los goterones, los granos y la parte que se deshace |
+| Una estatua o algo de barro | `terracota.py` | Barro agrietado con la luz dentro, láminas cosidas, casco, escudo y hoz |
+| Un arma suelta | `viviente.py` | Hierro al rojo, cadenas y chispas. Flota por encima de la tropa |
 | Un paño con dibujo | `estandarte.py` | El emblema se calcula en el material, y las ondas no hace falta simularlas |
 | Grupo de insectos | `enjambre.py` | Dos formaciones y un ciclo de aleteo de 12 fotogramas |
 | Gema, joya o cetro | `relicario.py` | Facetas, engastes y metales |
 | Algo que flota | `crane.py` | Pieza suelta con luz propia |
-| Personaje de una clase | `mercenario.py`, `hechicera.py`, `druida.py` o `bruja.py` | Figura grande que preside la escena. `carne.py` funde los músculos sobre el esqueleto |
+| Personaje de una clase | `cazadora.py`, `mercenario.py` o `titan.py`, que es el Guerrero | Figura grande que preside la escena. `carne.py` funde los músculos sobre el esqueleto, hace la cara y siembra el pelo y las pieles |
 
 **3. Itera en borrador.** Con `TALLER` y el esqueleto preparados, prueba una pose al 50 % y suma las luces. El borrador sustituye los PNG de esa pose en el taller. Vuelve a renderizar en calidad final antes de empaquetar.
 

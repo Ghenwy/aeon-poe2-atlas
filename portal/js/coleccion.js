@@ -79,12 +79,26 @@
       nota: "Solo actúa cuando se lo mandas. Señalas, explota allí y deja un clon de arena que explota con la orden siguiente.",
       rasgos: [["Ascendencia", "Discípula de Varashta, de la Hechicera."], ["En tu ejército", "No gasta Espíritu y nada puede herirlo."]]
     },
+    arma: {
+      nombre: "Arma viviente", corto: "Arma", tipo: "Invocación · Arma",
+      luz: "brasa", modelos: ["viviente0"],
+      alt: "Maza de guerra que flota sola, con la cabeza de hierro al rojo, un ojo abierto en el centro y cadenas rotas.",
+      nota: "Es una copia de tu maza y pelea sin nadie que la lleve. Cuando mejoras la tuya, mejora también la suya.",
+      rasgos: [["Ascendencia", "Herrero de Kitava, del Guerrero."], ["En tu ejército", "No gasta Espíritu y no puede morir."]]
+    },
     guardia: {
       nombre: "Guardia vaal", corto: "Guardia", tipo: "Espectro · Bombardero",
       luz: "espectro", modelos: ["guardia0","guardia1"],
       alt: "Guardia con máscara de bronce, tocado en abanico y una bomba levantada.",
       nota: "En Utzaal hay varios guardias con el mismo nombre. Observa cómo ataca cada uno antes de elegir.",
       rasgos: [["Variante", "El que lanza bombas"], ["Al vincular", "Sigue al bombardero hasta que caiga para distinguir su cadáver del arquero y del combatiente cuerpo a cuerpo."]]
+    },
+    terracota: {
+      nombre: "Soldado de terracota", corto: "Terracota", tipo: "Espectro · Constructo",
+      luz: "espectro", modelos: ["terracota0","terracota1"],
+      alt: "Soldado de barro agrietado con casco y coraza de láminas, una hoz en alto y un escudo ovalado. Por las grietas sale luz violeta.",
+      nota: "Guarda una tumba y anda despacio, pero tiene un 54 % más de vida que una Guardia vaal. Si corres, llegas solo.",
+      rasgos: [["Dónde", "La ciudad perdida, en el acto 2. El de Las puertas de Halani pide el doble de Espíritu: ese no."], ["En tu guía", "Es la tropa de los dos ejércitos del Guerrero."]]
     },
     sangre: {
       nombre: "Elemental de sangre", corto: "Sangre", tipo: "Espectro · Elemental",
@@ -168,7 +182,7 @@
       luz: "brasa", modelos: ["estandarte0"],
       alt: "Estandarte rojo y rasgado, con un astro dorado de cuatro puntas y un brasero encendido en lo alto.",
       nota: "No pelea, pero quien lo tenga cerca pega más fuerte. Plántalo entre los tuyos, no encima del jefe.",
-      rasgos: [["Gema", "Estandarte de guerra"], ["En tu guía", "Está en La compañía, del Mercenario. Con Quien pague mejor se carga solo."]]
+      rasgos: [["Gema", "Estandarte de guerra"], ["En tu guía", "En los ejércitos del Guerrero lo cargan tus golpes. En La compañía, del Mercenario, se carga solo con Quien pague mejor."]]
     },
     gema: {
       nombre: "Gema de habilidad", corto: "Gema", tipo: "Gema · Habilidad",

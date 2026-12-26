@@ -495,3 +495,18 @@ El árbol que se buscó para el Adalid les sienta igual o mejor a los otros dos 
 **Una prueba nueva** comprueba que el día del cambio el árbol cubre el Timbre y Vincular espectro.
 
 **Sin comprobar.** Cuántos puntos de pasivas se tienen de verdad a nivel 22: contamos 26.
+
+## 26-12-2026 · Cada personaje, al frente de su ejército
+
+**Qué se ha hecho.** La Cazadora, la Exploradora y el Guerrero tienen figura y encabezan sus ejércitos. También el soldado de terracota y la maza viviente. Como llama queda solo la escuadra de artillería del Mercenario.
+
+**Decisiones.**
+
+- Cada uno en el gesto por el que se le reconoce, aunque nuestras guías les pidan otra arma: la Cazadora alza la lanza y la Exploradora tensa el arco. El Guerrero grita con el mazo en las manos, que es lo que hace en su guía.
+- La luz es la de su ejército: bestia, espectro y brasa.
+- Los soldados de barro están huecos, con la luz del espectro dentro. Así se distinguen de cualquier otro a tamaño de escena.
+- La maza viviente flota por encima de los soldados. A su altura no se veía.
+
+**A tener en cuenta.** `guerrero` ya era el esqueleto. La receta del personaje es `titan.py` y su lámina, `lamina-titan.webp`, pero el modelo se llama `guerrero`, sin número, porque es lo que busca la escena. En `carne.py`, `rostro()` hace las caras: con `recio` pasan de finas a curtidas, y si se abre la mandíbula, gritan.
+
+**Queda.** La artillería del Mercenario.
