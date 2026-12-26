@@ -133,7 +133,7 @@ test('cada ejército tiene su archivo para el juego, sin las pasivas del árbol 
   const claves = new Set(PASIVAS.claves.split(' ')); new Function('window', builds.map(([id]) => lee(`optimizador/datos/juego/${id}.js`)).join('\n'))(ventana);
   for (const [id] of builds) { const f = ventana.JUEGO[id]; assert.ok(f.passives.length >= 8 && f.passives.every(p => p.id.startsWith('Ascendancy')), id); assert.ok(f.skills.length && f.ascendancy, id); assert.ok(!f.passives.some(p => claves.has(p.id))); }
   // El juego llama a cada pasiva por la clave de su clase, y así van en los archivos de las guías
-  const guia = JSON.parse(lee(`guias/builds/${WITCH}.build`)).passives.slice(0, ruta.length).map(p => p.id); assert.deepEqual(ruta.map(i => A.clave(i, 'Witch')), guia);
+  const guia = JSON.parse(lee(`guias/builds/${WITCH}.build`)).passives.slice(0, ruta.length).map(p => p.id); assert.deepEqual(ruta.map(i => A.clave(i)), guia);
 });
 
 test('la página lleva la cabecera, los avisos y el pie del portal, y no puede enviar nada', () => {

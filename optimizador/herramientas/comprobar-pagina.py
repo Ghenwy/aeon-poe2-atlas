@@ -3,6 +3,7 @@ Necesita Playwright para Python y Chromium. Sin argumentos prueba tres anchos, u
 Para repartir el trabajo: comprobar-pagina.py 360"""
 import base64
 import json
+import re
 import sys
 import zlib
 from pathlib import Path
@@ -58,11 +59,13 @@ def comprobar(t, ancho):
     t.mouse.click(x, y)
     t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('55')")
 
-    # La ficha manda en los atributos
+    # Sin ficha dice con qué atributos cuenta en lo ya puesto. Con ella, manda la ficha
+    assert re.search(r'pusiste \d+ en Fuerza', t.locator('#de-ficha').inner_text())
     for k, v in (('F', '7'), ('D', '7'), ('I', '400')):
         t.locator('#tiene-' + k).fill(v)
         t.locator('#tiene-' + k).blur()
     t.wait_for_function("document.querySelector('#elige').textContent.startsWith('Elige Fuerza en')")
+    assert 'pusiste' not in t.locator('#de-ficha').inner_text()
     t.locator('#mas').click()
     assert t.locator('#pasos li').count() > 6
 

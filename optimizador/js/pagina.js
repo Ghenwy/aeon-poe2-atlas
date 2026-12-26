@@ -67,7 +67,7 @@
   function dice(id, fijo) {
     const p = A.pasiva(id, claseActual()), tengo = tuyas().includes(id), l = tengo ? null : hasta(id), v = plan && vista(), lugar = v ? v.ruta.indexOf(id) + 1 : 0, faltan = l ? l.filter((x) => x !== inicio() && !tuyas().includes(x)).length : 0;
     const cae = tengo ? tuyas().length - sinElla(id).length : 0, haz = tengo ? (cae > 1 ? `Quitarla, con ${cae - 1} que cuelgan de ella` : "Quitarla") : `Ponerla, ${puntosDe(faltan)}`;
-    const fuera = camino === "devolver" && plan.devolver.quita.includes(id), estado = [fuera ? (lugar ? "Devuélvela: se queda sin camino. Volverás a ponerla en el punto " + lugar : "Devuélvela") : tengo ? "La tienes" : lugar ? `Punto ${lugar} de tu ruta` : l ? "Fuera de tu ruta" : "No se llega desde lo tuyo", v?.elegir[id] && !tengo ? `Elige ${NOMBRE[v.elegir[id]]}` : ""].filter(Boolean).join(". ");
+    const fuera = camino === "devolver" && plan.devolver.quita.includes(id), estado = [fuera ? (lugar ? "Devuélvela: se queda sin camino. Volverás a ponerla en el punto " + lugar : "Devuélvela") : tengo ? "La tienes" : lugar ? `Punto ${lugar} de tu ruta` : l ? "Fuera de tu ruta" : "No se llega desde lo tuyo", v?.elegir[id] ? `${tengo ? "Cuenta como" : "Elige"} ${NOMBRE[v.elegir[id]]}` : ""].filter(Boolean).join(". ");
     return { camino: faltan > 1 ? l.slice(l.findIndex((x) => !tuyas().includes(x) && x !== inicio()) - 1) : [], contenido: [crea("b", "", p.es), crea("span", "menor", estado), p.txt && crea("p", "", p.txt), (tengo || l) && (fijo ? boton(haz, "boton chico", () => toca(id)) : crea("span", "menor", `Clic: ${haz[0].toLowerCase()}${haz.slice(1)}`))].filter(Boolean) };
   }
 
@@ -267,6 +267,9 @@
     // Fuerza y Destreza, punto a punto. La Inteligencia, que es lo demás, basta con decirla
     const lugares = (k) => v.ruta.map((id, i) => [id, i + 1]).filter(([id, i]) => i > v.desde && v.elegir[id] === k).map(([, i]) => i), dicho = ["F", "D"].map((k) => [NOMBRE[k], lugares(k)]).filter(([, l]) => l.length).map(([n, l]) => `${n} en ${l.length > 1 ? "los puntos" : "el punto"} ${enLista(l)}`);
     $("elige").textContent = dicho.length ? `Elige ${enLista(dicho)}.${lugares("I").length ? " En los demás, Inteligencia." : ""}` : lugares("I").length ? "Elige Inteligencia en todos los nodos de atributo que te quedan." : "No te quedan nodos de atributo en la ruta.";
+    // Lo que se eligió en los que ya tiene no sale en el registro. Se dice con qué contamos, para que lo compruebe
+    const puestos = Object.keys(NOMBRE).map((k) => [v.ruta.slice(0, v.desde).filter((id) => v.elegir[id] === k).length, NOMBRE[k]]).filter(([c]) => c).map(([c, n]) => `${c} en ${n}`);
+    $("de-ficha").textContent = `Copia los tres números de tu ficha del juego, que se abre con la tecla C, y ajustamos la cuenta a tu equipo.${puestos.length ? ` Sin ellos contamos con que, de los nodos de atributo que ya tienes, pusiste ${enLista(puestos)}.` : ""}`;
     const ETAPA = { campana: "En campaña", mapas: "En mapas", final: "Al final" }, etapas = Object.entries(v.atributos);
     $("cuenta-atributos").replaceChildren(...etapas.map(([e, x]) => {
       const falta = Object.keys(NOMBRE).filter((k) => x.equipo[k] > 0).map((k) => `${x.equipo[k]} de ${NOMBRE[k]}`);
@@ -278,12 +281,12 @@
   const nombreArchivo = () => `${ATLAS.builds[memoria.ejercito].n}, tu ruta`;
   const carga = (id) => window.JUEGO?.[id] ? Promise.resolve() : new Promise((bien, mal) => { const s = crea("script"); s.src = `datos/juego/${id}.js`; s.onload = bien; s.onerror = mal; document.head.append(s); });
   async function archivo() {
-    const id = memoria.ejercito, v = vista(), clase = claseActual(), total = v.ruta.length;
+    const id = memoria.ejercito, v = vista(), total = v.ruta.length;
     await carga(id);
     const f = JUEGO[id], tramo = (k) => v.tramos.find((t) => k >= t.de && k <= t.a), pasivas = v.ruta.map((x, i) => {
       const t = tramo(i + 1), lineas = [`<gold>{Punto ${i + 1} de ${total}}`, t ? `Tramo: ${seLlama(t.meta, v)}` : "Ya la tenías"];
       if (v.elegir[x] && t) lineas.push(`Elige ${NOMBRE[v.elegir[x]]}`);
-      return { id: A.clave(x, clase), additional_text: lineas.join("\n") };
+      return { id: A.clave(x), additional_text: lineas.join("\n") };
     });
     return JSON.stringify({ ...f, name: `${nombreArchivo()} (${claseES()}, ${ATLAS.builds[id].asc})`, description: `Ruta calculada a partir de ${puntosDe(v.desde)}. ${f.description}`, passives: [...pasivas, ...f.passives] }, null, 1);
   }

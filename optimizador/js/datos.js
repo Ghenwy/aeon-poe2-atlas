@@ -46,9 +46,9 @@ function Arbol(dibujo, pasivas) {
   }
   return {
     motor: { classes, nodes, skillOverrides }, vecinos, clase, quien, pasiva,
-    // Clave del juego, que es la que sale en Client.txt y en los archivos .build
+    // Clave del juego, que es la que sale en Client.txt y en los archivos .build. Siempre la del árbol base, aunque la clase cambie la pasiva
     id: (claveJuego) => porClave.get(claveJuego),
-    clave: (id, en) => clase(en).cambios[id]?.[0] ?? nodes[id].id,
+    clave: (id) => nodes[id].id,
     // Las del árbol común que alguien puede comprar: ni inicios de clase ni ascendencias
     sePuedePoner: (id) => id in dibujo.n && dibujo.n[id][2] !== INICIO,
     // Las que dan nombre a un tramo de la ruta
