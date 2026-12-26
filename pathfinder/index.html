@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="src/guide.css">
 <link rel="stylesheet" href="src/companion.css">
 <link rel="stylesheet" href="src/mission.css">
+<link rel="stylesheet" href="src/permanents.css">
 </head>
 <body>
 <header>
@@ -266,6 +267,12 @@
 </dialog>
 <dialog id="warning"><h2>Antes de avanzar</h2><p id="unclaimed"></p>
 <div class="row"><button id="back">Volver</button><button id="prioritize">Ver permanentes</button><button class="gold" id="leave">Continuar</button></div></dialog>
+<dialog id="permanents" aria-labelledby="permanentsTitle">
+  <div class="row"><h2 id="permanentsTitle">Mejoras permanentes</h2><button type="button" id="closePermanents">Cerrar</button></div>
+  <p id="permanentTotals" role="status"></p>
+  <div id="permanentActs"></div>
+  <small>Comprobadas el 26-12-2026 con el juego 1.0.1, PoE2DB y el árbol de pasivas de GGG. <a class="web" href="https://github.com/Ghenwy/aeon-poe2-atlas/blob/main/pathfinder/docs/mejoras.md">Fuentes y dudas ↗</a></small>
+</dialog>
 <dialog id="create"><form id="profileForm">
 <h2>Nuevo personaje</h2><p>Usa un alias local, por ejemplo «Bruja · Liga 1».</p>
 <input id="alias" required maxlength="40" placeholder="Alias y liga" aria-label="Alias y liga">
@@ -274,5 +281,5 @@
 <script src="src/navigation.js"></script><script src="src/catalog.js"></script><script src="src/atlas-panel.js"></script>
 <script src="src/act1.js"></script><script src="src/areas.js"></script><script src="src/permanents.js"></script><script src="src/progress.js"></script><script src="src/journal.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
 <script src="src/itineraries.js"></script><script src="src/mission.js"></script><script src="src/left.js"></script><script src="src/left-panel.js"></script>
-<script src="src/instrument.js"></script><script src="src/companion.js"></script><script src="src/guide.js"></script>
+<script src="src/instrument.js"></script><script src="src/companion.js"></script><script src="src/guide.js"></script><script src="src/permanents-panel.js"></script>
 </body></html>

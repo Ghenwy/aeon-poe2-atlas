@@ -89,7 +89,7 @@ function createCompanion(){
         b.append(element('i',item.status==='done'?'✓':'◇'),text);
         rewards.append(b);
       }
-      rewards.append(element('small','Selección de mejoras. Abre un esquema sin cambiar de zona. Confirma la recompensa en «Revisar pasos».'));
+      rewards.append(element('small','Abre un esquema sin cambiar de zona. Confirma la recompensa en «Revisar pasos».'));
     }
     examples.hidden=plan?.id!=='frey';
     if(!examples.hidden&&!examples.childElementCount){
