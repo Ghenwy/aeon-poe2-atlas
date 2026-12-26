@@ -45,7 +45,7 @@ function carga(clase) {
 }
 // Radio «muy grande» en el árbol, en sus unidades: 1500 por el factor 0,84, como en Path of Building
 const MUY_GRANDE = 1260;
-// Grafo de lo que una clase puede comprar. opciones: oraculo, entrelaza (Realidades entrelazadas), raices (inicios extra), titan (pasivas pequeñas +50 %)
+// Grafo de lo que una clase puede comprar. opciones: oraculo, entrelaza (Realidades entrelazadas), raices (inicios extra), titan (pasivas pequeñas +50 %, menos las de atributo, como en Path of Building)
 function grafo(clase, op = {}) {
   const t = carga(clase), N = t.N, ok = {}; let raiz = null;
   for (const id in N) if ((N[id].classStartIndex || []).includes(t.indice)) raiz = id;
@@ -59,7 +59,7 @@ function grafo(clase, op = {}) {
   const adj = ids.map(id => [...t.vec[id]].filter(j => ok[j] && !(N[id].isMastery || N[j].isMastery)).map(j => ix[j]));
   const entra = ids.map(() => []); // claves que dejan comprar la pasiva sin conexión
   if (op.entrelaza) ids.forEach((id, i) => { const c = N[id]; if (!c.isKeystone) return; ids.forEach((j, k) => { const n = N[j]; if (k !== i && !n.isKeystone && !n.isMastery && !n.classStartIndex && Math.hypot(n.x - c.x, n.y - c.y) <= MUY_GRANDE && !adj[i].includes(k)) { adj[i].push(k); entra[k].push(i); } }); });
-  const st = ids.map(id => { const o = lee(N[id]); if (op.titan && !N[id].isNotable && !N[id].isKeystone && !N[id].isJewelSocket) for (const k in o) o[k] *= 1.5; return Object.keys(o).length ? o : null; });
+  const st = ids.map(id => { const o = lee(N[id]); if (op.titan && !N[id].isNotable && !N[id].isKeystone && !N[id].isJewelSocket && !N[id].isGenericAttribute) for (const k in o) o[k] = Math.floor(o[k] * 1.5); return Object.keys(o).length ? o : null; });
   for (const cl of op.raices || []) { const k = DATOS.classes.findIndex(x => x.name === cl); for (const id in N) if ((N[id].classStartIndex || []).includes(k)) for (const j of t.vec[id]) if (ix[j] !== undefined && !N[j].isMastery) { adj[ix[raiz]].push(ix[j]); adj[ix[j]].push(ix[raiz]); } }
   return { ...t, ids, ix, adj, entra, st, raiz: ix[raiz] };
 }

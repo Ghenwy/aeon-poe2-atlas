@@ -89,7 +89,7 @@ function evalua(id) {
 // El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {
   const { conOtra } = require(`./clases/${clase}.cjs`), S = {}, todo = b => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', b.arbol + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}); return r.seq.reduce((s, i) => suma(s, G.st[G.ix[i]]), { ...lee(G.N[b.uncion || r.uncion]) }); };
-  const filas = ids.map(id => ({ id, v: Object.fromEntries(variantes.map(a => [a, Math.max(...conOtra(id, a).map(b => nota(prepara({ ...b.equipo.final, fino: 1 }, b.perfil)(S[b.arbol + (b.uncion || '')] ||= todo(b)))))])) }));
+  const filas = ids.map(id => ({ id, v: Object.fromEntries(variantes.map(a => [a, Math.max(...conOtra(id, a).map(b => nota(prepara({ ...b.equipo.final, fino: 1 }, b.perfil)(S[b.arbol + (b.uncion || '') + JSON.stringify(b.op || {})] ||= todo(b)))))])) }));
   const tope = Math.max(...filas.flatMap(f => Object.values(f.v))); return filas.map(f => ({ id: f.id, v: Object.fromEntries(Object.entries(f.v).map(([k, x]) => [k, Math.round(x / tope * 100)])) }));
 }
 module.exports = { evalua, nota, ascendencias };

@@ -121,7 +121,7 @@ Show # AEON - runa o ídolo de sus guías, de lo más caro
 
 Show # AEON - runa o ídolo de sus guías, de lo caro
 	Class == "Augment"
-	BaseType == "Atziri's Soul Core of Devotion" "Idol of Ralakesh" "Rabbit Idol"
+	BaseType == "Atziri's Soul Core of Devotion" "Idol of Ralakesh" "Rabbit Idol" "Rune of Renown"
 	SetFontSize 45
 	SetTextColor 255 255 255 255
 	SetBorderColor 90 240 220 255
@@ -152,7 +152,7 @@ Show # AEON - gema de asistencia de linaje, de lo caro
 	MinimapIcon 0 Cyan Hexagon
 
 Show # AEON - gema de asistencia de linaje
-	BaseType == "Kurgal's Leash"
+	BaseType == "Daresso's Passion" "Kurgal's Leash"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 90 240 220 255

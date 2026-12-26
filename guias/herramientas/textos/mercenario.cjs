@@ -9,17 +9,17 @@ const NOTA = {
 const CAPTURA = 'Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Captúrala antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base, y sube con su gema: no hace falta volver a por ella.';
 // Lo que da cada ascendencia y no es una tropa
 const BARRERA = { g: 'Virtuous Barrier', n: 'La da la ascendencia, sin Espíritu', aux: [], nota: 'Enciéndela y olvídate. Junta motas sola, y pierde una cada vez que te golpean. Las de Fuerza dan un 2 % de vida cada una; las de Destreza, un 5 % de armadura y evasión; las de Inteligencia, un 5 % de regeneración. Caben más de un color cuantas más habilidades lleves de ese atributo.' };
-const ESTANDARTE = 'Quien pague mejor le da 5 de gloria por segundo, así que plantas uno cada 20 segundos sin pegar a nadie. Dura 10, y 13 y medio con Duración prolongada. A quien tenga cerca le da un 25 % más de daño de ataques. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza. Plántalo entre tus granaderos, no encima del jefe.';
+const ESTANDARTE = 'Quien pague mejor le da 5 de gloria por segundo: se carga solo, sin pegar a nadie. Pide 100. En mapas, con la Runa de renombre en los guantes, los junta en algo más de 13 segundos; al final, Pasión de Daresso pide la mitad y la runa ya no hace falta. Dura 10 segundos, y 13 y medio con Duración prolongada: el siguiente está listo antes de que se acabe. A quien tenga cerca le da un 25 % más de daño de ataques. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza. Plántalo entre tus granaderos, no encima del jefe.';
 const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro.' };
 
 // Los campos están explicados en textos/bruja.cjs. contado: de cuándo son sus porcentajes de uso, si no son los del resto de guías
 const CONTADO = { fecha: '26-12-2026', poblacion: 124027 };
-const equipo = arma => [
+const equipo = (arma, guantes = '') => [
   { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 85, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: TIMBRE + ' En mapas, engarza una Runa de liderazgo mayor.' }, t: CHOBER + LIDERAZGO + arma },
   { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro de augurio raro', base: ['Omen Sceptre'], t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. ' + AUGURIO + ' Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional.' },
   { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias, armadura y evasión. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
   { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu, armadura y evasión', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Es la pieza que más te protege: el árbol sube a la vez la armadura y la evasión.' },
-  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 85, con: 'Weapon1', antes: { es: 'Raros', t: 'Resistencias, y los atributos que te falten.' }, t: 'Te dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta.' },
+  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 85, con: 'Weapon1', antes: { es: 'Raros', t: 'Resistencias, y los atributos que te falten.' + guantes }, t: 'Te dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta.' },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
@@ -65,7 +65,7 @@ module.exports = {
         { t: 'enjambre', papel: 'El que abre brecha', d: 'No es un soldado, pero nadie puede apuntarle y rompe la armadura: con ella rota, el enemigo recibe un 25 % más de daño físico de cada granada. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
         { es: 'Taumaturgia avanzada', en: 'Advanced Thaumaturgy', n: 'Solo La cohorte', papel: 'Más hombres', d: 'La calidad de cada gema tiene un segundo efecto que solo saca el Legionario gemita. En un espectro es un 1 % de eficiencia de reserva por cada 1 % de calidad. Súbele la calidad a esa gema lo primero.' },
         { t: 'artilleria', papel: 'Solo La compañía: la artillería', d: 'La única tropa que trae el propio Mercenario. Señalas y caen seis salvas. No gasta Espíritu, así que se suma entera.' },
-        { t: 'estandarte', papel: 'Solo La compañía: el estandarte', d: 'Un 25 % más de daño de ataques para quien esté al lado, dos de cada tres segundos. Solo lo contamos contra jefes, porque lo plantas tú.' },
+        { t: 'estandarte', papel: 'Solo La compañía: el estandarte', d: 'Un 25 % más de daño de ataques para quien esté al lado. Se carga solo, y con una pieza barata no se cae nunca: en mapas, la Runa de renombre; al final, Pasión de Daresso. Solo lo contamos contra jefes, porque lo plantas tú.' },
         { es: 'Dos Runas de liderazgo mayores', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tu ejército gana un 20 % de su daño físico como rayo y electrocuta solo: según nuestras cuentas, algo más de la mitad del tiempo en mapas, donde solo cabe una, y casi siempre al final. Mientras dura, todos hacen un 20 % más.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus granaderos pasan del 5 al 15 %.' },
         { es: 'Momento de necesidad', en: 'Time of Need', n: 'Opcional, 30 de Espíritu', papel: 'La segunda vida', d: 'Cada ocho o nueve segundos te cura y te quita maldiciones, quemaduras y hielo. Lo llevan seis de cada diez Estrategas con enjambre, porque a ellos les cuesta 15: menos que un granadero. Si te matan, es lo primero que tienes que añadir.' },
@@ -78,7 +78,7 @@ module.exports = {
       de: ['mercenario-cohorte'], columnas: [['gemita', 'Legionario gemita'], ['estratega', 'Estratega'], ['cazador', 'Cazador de brujas']],
       textos: [
         ['Legionario gemita', 'La que más daño da, y casi nadie la juega para esto. No habla de esbirros: habla de gemas. Pero dos niveles más y un segundo efecto de calidad, puestos en un espectro, son más granaderos y más fuertes. Con otra ascendencia la calidad no da ese efecto.'],
-        ['Estratega', 'La única con tropa propia. Se queda por detrás porque su artillería y su estandarte solo cuentan contra jefes: ahí casi la alcanza. A cambio, sus auras cuestan la mitad, así que puede llevar más defensas.'],
+        ['Estratega', 'La única con tropa propia. Se queda por detrás porque su artillería y su estandarte solo cuentan contra jefes: ahí la iguala. A cambio, sus auras cuestan la mitad, así que puede llevar más defensas.'],
         ['Cazador de brujas', 'Remata, revienta cadáveres y rompe la concentración del enemigo. Todo eso lo hacen tus golpes. A un esbirro no le llega nada.']
       ]
     },
@@ -110,13 +110,13 @@ module.exports = {
       nombre: 'La compañía', asc: 'Mercenary1', tipo: 'espectros', prueba: 'propia', tropa: 'Granaderos y artillería', para: 'Te gusta dar órdenes, plantar un estandarte y ver caer todo donde señalas.',
       resumen: '{uds:guardia} granaderos, un enjambre a mitad de precio, una escuadra de arqueros detrás y un estandarte en medio.',
       uso: 'En la clasificación hay 1.640 Estrategas. Unos 90 llevan Fuego de apoyo, y casi la mitad de ellos suma el Enjambre voraz. El 62 % de los que llevan enjambre planta también el Estandarte de guerra. Los granaderos son cosa nuestra.',
-      fuentes: [ninja('class=Tactician&skills=Supporting+Fire', 'Estrategas con artillería', '26-12-2026'), DB('Supporting_Fire', 'Fuego de apoyo'), DB('War_Banner', 'Estandarte de guerra'), GRANADERO, LUGO],
+      fuentes: [ninja('class=Tactician&skills=Supporting+Fire', 'Estrategas con artillería', '26-12-2026'), DB('Supporting_Fire', 'Fuego de apoyo'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), GRANADERO, LUGO],
       contado: CONTADO, ascendencia: ESTRATEGA, extras: [MALICIA, DESESPERACION], notas: { guardia: CAPTURA },
-      equipo: equipo(' Tus granaderos suman además un cuarto de su daño.'),
+      equipo: equipo(' Tus granaderos suman además un cuarto de su daño.', ' Engarza la Runa de renombre: un 50 % más de gloria para tu estandarte.'),
       campana: campana({ 22: 'Nivel 22, primera ascendencia: ¡Desata el infierno! La artillería ya sirve con la ballesta en la mano, y crece con tu Fuerza.', 38: 'Nivel 38, segunda ascendencia: Un buen plan. El enjambre pasa a costar la mitad.' + OFICIO, 66: 'Tercera ascendencia: Quien pague mejor. Talla el Estandarte de guerra. La cuarta, Mira cómo lo hago.' }),
       mapas: ['Anda. El enjambre va por delante y los granaderos tiran desde donde estés.', MECHA, 'Cuando salga un raro, planta el estandarte y manda la artillería.'],
       jefes: ['Desesperación, estandarte entre los tuyos y artillería sobre el jefe. Repite en cuanto vuelvan.', QUIETO, TRUCO],
-      debil: [SIN_PROBAR, TARDE, INTELIGENCIA, 'Andando hace una cuarta parte menos que La cohorte. Lo suyo son los jefes, y ahí queda cerca.', 'El estandarte llega a unos cinco metros y medio con Área magnificada. Si el jefe os separa, se pierde.']
+      debil: [SIN_PROBAR, TARDE, INTELIGENCIA, 'Andando hace una cuarta parte menos que La cohorte. Lo suyo son los jefes: ahí hacen lo mismo.', 'El estandarte llega a unos cinco metros y medio con Área magnificada. Si el jefe os separa, se pierde.', 'Contamos que la Runa de renombre acelera también la gloria que el estandarte gana solo. Si no fuera así, en mapas estaría plantado dos de cada tres segundos. Al final no cambia nada: basta con Pasión de Daresso.']
     }
   }
 };

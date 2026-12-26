@@ -100,11 +100,11 @@ function ejercitos(ventana) {
     const deApoyo = (t.extras || t.gemas || []).filter((g) => !g.sueltos && !g.t), hasta = { campana: ev.N1, mapas: ev.N1 + 25, final: ev.seq.length };
     const pide = Object.fromEntries(Object.entries(TRAMO).map(([e, tramo]) => { const { plan: tropas, pide, da } = b.equipo[e]; return [e, {
       // Lo que da la ascendencia no se talla, así que no pide atributos
-      habilidades: [...tropas.map((p) => deTropa(p.t)), ...deApoyo.map((g) => g.g).filter((g) => !PROPIAS.includes(g))].filter(Boolean),
+      habilidades: [...tropas.map((p) => deTropa(p.t)), ...deApoyo.filter((g) => !g.bajo).map((g) => g.g).filter((g) => !PROPIAS.includes(g))].filter(Boolean),
       asistencias: [...tropas.flatMap((p) => ((p.sop || []).length ? p.sop : elige(C.APOYO[p.t] || [], tramo))), ...deApoyo.flatMap((g) => elige(g.aux || [], tramo))],
       equipo: { pide, da } }]; }));
     // Las guías sin ejército que calcular ponen todos sus nodos de atributo en uno
-    const conCuenta = !!ev.base && t.tipo !== "arma", todoA = conCuenta ? null : Object.keys(NOMBRE).find((k) => Object.values(publicada.elegir).every((n) => n === NOMBRE[k]));
+    const conCuenta = !!ev.base, todoA = conCuenta ? null : Object.keys(NOMBRE).find((k) => Object.values(publicada.elegir).every((n) => n === NOMBRE[k]));
     if (conCuenta) {
       const { nodo } = atributos(b.clase, Object.fromEntries(Object.entries(pide).map(([e, x]) => [e, { ...x, pasivas: ev.seq.slice(0, hasta[e]) }])));
       assert.deepEqual(Object.fromEntries(Object.entries(nodo).map(([i, k]) => [i, NOMBRE[k]])), publicada.elegir, `${id}: los atributos no salen como en su guía`);

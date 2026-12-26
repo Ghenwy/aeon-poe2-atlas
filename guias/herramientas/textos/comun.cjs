@@ -21,6 +21,8 @@ const ESPIRITU = {
   'Efigie de Sylvan': ['Efigie de Sylvan', 'Un cetro único, desde el nivel 62. Trae de 50 a 75 % de Espíritu aumentado.'],
   'Voluntad de Beidat': ['Voluntad de Beidat', 'Una pasiva de tu ascendencia. Uno por cada 25 de vida máxima, y te reserva un tercio de la vida.'],
   'nodo del Caminante': ['Camino a Idolatría', 'Una pasiva pequeña de tu ascendencia.'],
+  'nodo del Estratega': ['Camino a Un buen plan', 'Una pasiva pequeña de tu ascendencia.'],
+  'Tributo a Utula': ['Tributo a Utula', 'Una pasiva de tu ascendencia: un 30 % sobre todo lo demás. Pide llevar una armadura normal.'],
   'Flujo sagrado': ['Huecos de vial vacíos', 'Flujo sagrado, de tu ascendencia, da 40 por cada hueco que dejes sin llenar.'],
   arbol: ['Tu árbol', 'Las pasivas de la ruta que suben el Espíritu.']
 };

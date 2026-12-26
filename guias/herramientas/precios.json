@@ -87,14 +87,6 @@
    "caos": 420,
    "ex": 5860
   },
-  "Chernobog's Pillar": {
-   "div": 0.158,
-   "caos": 4,
-   "ex": 54.9,
-   "base": "Blacksteel Tower Shield",
-   "nivel": 65,
-   "enVenta": 6903
-  },
   "Chober Chaber": {
    "div": 0.0028,
    "caos": 0.0698,
@@ -110,6 +102,11 @@
    "base": "Vermeil Circlet",
    "nivel": 45,
    "enVenta": 3177
+  },
+  "Daresso's Passion": {
+   "div": 0.0154,
+   "caos": 0.378,
+   "ex": 5.34
   },
   "Enfolding Dawn": {
    "div": 0.00288,
@@ -215,14 +212,6 @@
    "nivel": 60,
    "enVenta": 2456
   },
-  "Oro's Sacrifice": {
-   "div": 0.0401,
-   "caos": 1,
-   "ex": 14.3,
-   "base": "Twilight Longsword",
-   "nivel": 54,
-   "enVenta": 7583
-  },
   "Primate Idol": {
    "div": 0.35,
    "caos": 8.61,
@@ -250,6 +239,11 @@
    "div": 0.0506,
    "caos": 1.24,
    "ex": 17.4
+  },
+  "Rune of Renown": {
+   "div": 0.138,
+   "caos": 3.4,
+   "ex": 48
   },
   "Rune of the Blossom": {
    "div": 0.0202,
