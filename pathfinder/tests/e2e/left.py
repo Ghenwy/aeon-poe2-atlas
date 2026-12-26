@@ -62,6 +62,18 @@ def exercise(page):
     # Both ways of settling a reward say where the mark comes from.
     send(page, None, [], [], ["FRGemSkull1@G1_12"])
     expect(page.locator("#leftCount")).to_contain_text("2 de ")
+    # The ring of the passive tree settles at a glance what the log cannot prove.
+    check = page.locator("#leftCheck > summary")
+    expect(check).to_have_text("Confirmar 1 de un vistazo")
+    check.click()
+    ring = page.locator("#leftRing")
+    assert ring.locator("button").count() >= 16
+    expect(ring.get_by_label("Villafrey")).to_have_attribute("aria-pressed", "true")
+    ring.get_by_label("Sierraclara").click()
+    expect(page.locator("#leftCount")).to_contain_text("3 de ")
+    expect(check).to_have_text("Todo confirmado")
+    ring.get_by_label("Sierraclara").click()
+    expect(page.locator("#leftCount")).to_contain_text("2 de ")
     page.locator("#leftStops > li").filter(has_text="Sierraclara").locator("summary").click()
     page.locator("#leftStops > li").filter(has_text="Sierraclara").get_by_role("button", name="Ya la tengo").click()
     page.locator("#leftDone summary").click()

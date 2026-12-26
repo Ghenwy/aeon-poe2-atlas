@@ -19,6 +19,12 @@
 .mejora{display:grid;gap:6px;margin:12px 0;padding-left:14px;border-left:1px solid var(--veta,#33433f)}
 .mejora p{margin:0}
 .mejora .pasos{margin:0;padding-left:20px;display:grid;gap:3px}
+#leftRing{position:relative;width:min(330px,100%);aspect-ratio:1;margin:14px auto 6px;display:grid;place-items:center}
+#leftRing::before{content:"";position:absolute;inset:5%;border:1px solid var(--bronce,#5d4b2c);border-radius:50%}
+#leftRing kbd{margin:0}
+.hito{position:absolute;translate:-50% -50%;width:23px;height:23px;padding:0;border-radius:50%;font:600 13px/1 var(--texto,Georgia,serif);color:var(--oro,#e2bf84);background:#0b1110;border:1px solid var(--oro,#e2bf84);cursor:pointer}
+.hito.hecho{color:#211405;background:var(--oro,#e2bf84)}
+.hito.lejos{width:15px;height:15px;border-color:var(--veta,#33433f)}
 #leftDone ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 #leftDone .estado{align-items:baseline}
 /* Solo hace falta cuando el lateral está escondido */

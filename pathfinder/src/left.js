@@ -70,6 +70,11 @@ const Left=(()=>{
   // Order of importance of docs/PRD.md. A trial is last because it is the
   // only one which can take longer than everything else together.
   const tiers=['spirit','passive','resistance','life','mana','charm','choice','ascendancy'];
+  // Degrees clockwise from the top. GGG's passive tree 1.0.1 draws the rewards
+  // of the campaign around its centre, by node number. Neighbours are up to
+  // seven degrees further apart than there, so that each one can be pressed.
+  const ring={34570:20,46213:30,17386:40,22820:84,49308:94,52660:140,49123:150,14354:160,64768:186,61963:196,9654:205,
+    30762:215,61559:224,7855:233,48343:266,55625:276,44745:320,7753:330,57906:340};
   const closed=['done','skip','na'];
   const catalog=()=>node?require('./permanents').list:Permanents.list;
   const tier=stop=>Math.min(...stop.items.map(item=>tiers.indexOf(item.type)));
@@ -131,6 +136,6 @@ const Left=(()=>{
     return items.filter(item=>stage.get(item.zone)>=from&&stage.get(item.zone)<stage.get(to)&&!closed.includes(profile.status[item.key]))
       .sort((a,b)=>tiers.indexOf(a.type)-tiers.indexOf(b.type));
   }
-  return {stages,tiers,review,leaving};
+  return {stages,tiers,ring,review,leaving};
 })();
 if(typeof module!=='undefined')module.exports=Left;

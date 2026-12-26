@@ -46,6 +46,26 @@ function createLeftPanel(){
     item.append(element('span',String(number),'nodo'),more);
     return item;
   }
+  // The same ring the game draws in the middle of the passive tree. What the
+  // log cannot prove is settled by comparing one with the other.
+  function compare(profile,stops){
+    const drawn=Permanents.list.filter(item=>item.tree in Left.ring);
+    const doubts=stops.flatMap(stop=>stop.items).filter(item=>item.tree in Left.ring&&!item.sure).length;
+    $('leftCheck').hidden=!doubts&&!$('leftCheck').open;
+    $('leftCheck').querySelector('summary').textContent=doubts?'Confirmar '+doubts+' de un vistazo':'Todo confirmado';
+    $('leftRing').replaceChildren(element('kbd','P'),...drawn.map(item=>{
+      const angle=Left.ring[item.tree]*Math.PI/180,done=profile.status[item.key]==='done';
+      const at=stops.findIndex(stop=>stop.zone===item.zone);
+      const node=button(done?'✓':at<0?'':String(at+1),()=>setStatus(item.key,done?'unknown':'done'));
+      node.className='hito'+(done?' hecho':at<0?' lejos':'');
+      node.title=zone(item.zone)+' · '+item.gain;
+      node.setAttribute('aria-label',node.title);
+      node.setAttribute('aria-pressed',String(done));
+      node.style.left=50+45*Math.sin(angle)+'%';
+      node.style.top=50-45*Math.cos(angle)+'%';
+      return node;
+    }));
+  }
   function collected(profile){
     const items=Permanents.list.filter(item=>profile.status[item.key]==='done');
     $('leftDone').hidden=!items.length;
@@ -71,6 +91,7 @@ function createLeftPanel(){
     $('leftEmpty').textContent=(stops.length?'':'Nada pendiente hasta aquí. ')+
       (ahead===1?'Queda 1 mejora más adelante.':ahead?'Quedan '+ahead+' mejoras más adelante.':'');
     collected(profile);
+    compare(profile,stops);
     const [first]=stops;
     $('leftLine').hidden=!first&&!notice;
     $('leftLine').textContent=notice||first&&(late?'Te dejas '+late+' · ':'')+

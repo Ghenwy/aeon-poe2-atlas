@@ -114,6 +114,15 @@ test('Every stage is a zone of the game and appears once',()=>{
   for(const id of flat)assert.ok(Areas.ids.includes(id),id);
 });
 
+test('The ring has a place for every reward the passive tree draws',()=>{
+  const drawn=Permanents.list.filter(item=>item.tree);
+  assert.ok(drawn.length>=16);
+  for(const {tree,key} of drawn)assert.ok(Left.ring[tree]>=0&&Left.ring[tree]<360,key);
+  // Clockwise, act by act.
+  const angles=drawn.map(item=>[item.act,Left.ring[item.tree]]);
+  for(const [act,angle] of angles)for(const [other,next] of angles)if(act<other)assert.ok(angle<next,act+' '+other);
+});
+
 test('Every permanent reward has a place in the order and turns up in time',()=>{
   const last=Left.stages.length-1;
   for(const item of Permanents.list){

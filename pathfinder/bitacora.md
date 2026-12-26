@@ -329,3 +329,13 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Evidencia.** Última edición del autor, 9-5-2026. La 0.5.0, del 29-5-2026, acortó áreas sin nombrarlas. En siete vistas de las cinco zonas capturadas, las láminas de otras zonas encajan igual o mejor que las propias.
 - **Corrección.** Las 22 zonas que se daban por fijas tienen en realidad pistas para elegir entre variantes. Las láminas del Mausoleo son un esquema y no se pueden comparar con los muros.
 - **Siguiente paso.** Si F9 reconoce una lámina en partida, esa sí se puede proponer.
+
+## 26-12-2026 · ¿Qué me dejo atrás?
+
+- **Encargo del jugador.** Que el Companion marque pasos solo a partir del registro y diga la forma más óptima de hacer lo pendiente. Los datos de terceros, como PoE2DB, se siguen usando.
+- **Por qué los objetivos no avanzaban.** La guía no recordaba qué zonas se habían pisado, el marcado acababa al entrar en el acto III y de los actos II a VI faltaban 16 mejoras.
+- **Corrección.** El cliente 1.0 sí deja un rastro del espíritu. Guarda el logro `FRGemSkull1` al usar el cráneo de Villafrey, una vez en la vida de la cuenta. Resistencias, vida, maná y elecciones siguen sin dejar nada. Se comprobó también en las pasivas asignadas.
+- **Anillo.** Las mejoras son nodos del árbol oficial de GGG, a la misma distancia del centro y ordenadas por acto. De ahí sale la confirmación de un vistazo.
+- **Contraste con un registro real.** Del personaje principal, 39 pasos y 8 de 31 mejoras demostrados sin preguntar. Siete por comprobar y 16 por delante.
+- **Descartado.** Leer con F9 otras pantallas del juego. La norma escrita solo admite la lista de misiones y el registro basta para casi todo.
+- **Evidencia.** 166 pruebas del motor, siete del lector en Rust y diez recorridos de navegador. La aplicación compila. **INCONCLUSO en partida.** Falta un ejecutable nuevo y verlo mientras se juega.

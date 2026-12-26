@@ -22,9 +22,13 @@ Al avanzar a un tramo nuevo de la campaña, un aviso dice lo que se queda en el 
 | `FRAct1Complete` a `FRAct6Complete` | El final de cada acto |
 | `FRAscend1` y siguientes | La Prueba de las sekhemas o la de Caos, según dónde se escribió |
 
-**Los logros salen una vez en la vida de la cuenta.** Con el primer personaje el espíritu se marca solo. Con el segundo hay que confirmarlo. `FRGemSkull3` se ha deducido por el orden y no se ha visto en ningún registro.
+**Los logros salen una vez en la vida de la cuenta.** Con el primer personaje el espíritu se marca solo. Con el segundo hay que confirmarlo. Los dos primeros cráneos se han visto en un registro propio. El tercero lo documenta [otro rastreador](https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/pull/97) con un registro 1.0.
 
 **Resistencias, vida, maná y elecciones no dejan rastro.** Salen como «Sin confirmar» y con un clic se quedan como recogidas. Los libros sí dejan rastro siempre. Si el registro sigue al personaje desde la primera zona y falta el aviso de uno, el panel lo da por pendiente.
+
+**Confirmar de un vistazo.** En el árbol oficial de GGG, las mejoras de campaña que no son libros están en un anillo alrededor del centro, ordenadas por acto. El panel dibuja ese mismo anillo con el número de cada parada. Se abre el árbol en el juego, se compara y se pulsan las que ya se tienen. Las posiciones salen del árbol 1.0.1. Falta ver en partida cómo distingue el juego las recogidas de las que no.
+
+**Un libro usado en otra zona** se marca solo si no puede ser otro. Con dos posibles no se marca ninguno, para no dar por cobrado el que falta.
 
 Cada mejora recogida dice de dónde sale la marca: el registro, la lista de misiones de F9 o tú.
 
@@ -47,6 +51,7 @@ La pantalla no interviene. La única lectura de pantalla sigue siendo F9, una po
 | Dato | Fuente | Dónde está |
 |---|---|---|
 | Mejoras, pasos y opciones | PoE2DB, contrastado con el árbol de GGG | [permanents.js](../src/permanents.js) |
+| Posición de cada mejora en el anillo | Árbol de pasivas de GGG, 1.0.1 | [left.js](../src/left.js) |
 | Código, nivel, punto de ruta y conexiones de cada zona | Tabla de zonas del juego publicada por [RePoE](https://repoe-fork.github.io/poe2/) | [areas.js](../src/areas.js), generado |
 | Pasos obligatorios | Estados de misión de [PoE2DB](https://poe2db.tw/us/Quest), leídos el 26-12-2026 | [progress.js](../src/progress.js) |
 | Nombres de los logros | [Estadísticas públicas de Steam](https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=2694490) y un registro real | [progress.js](../src/progress.js) |

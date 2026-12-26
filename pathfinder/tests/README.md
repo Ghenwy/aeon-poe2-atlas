@@ -1,5 +1,13 @@
 # Repetir la verificación
 
+## ¿Qué me dejo atrás?
+
+`node --test tests/left.test.js tests/journal.test.js tests/areas.test.js tests/progress.test.js` cubre el orden, el lector de la web, los códigos de zona y qué demuestra cada línea. `python tests/e2e/left.py` necesita `dist/` (preparado con `--native --tab-lab --f9`) y `site/`. Recorre la aplicación con un lector simulado y la web con un `Client.txt` inventado, a dos anchuras. El lector nativo se prueba suelto, sin compilar la aplicación:
+
+```bash
+rustc --edition 2021 --test desktop/src/log.rs -A dead_code -o local/log_test.exe && local/log_test.exe
+```
+
 ## alpha.5 · Lista de misiones con F9
 
 `node --test tests/quests.test.js` comprueba las reglas y que ninguna frase se confunda con otra. `python tests/e2e/missions.py` recorre la marca, la flecha, el fallo de lectura y la corrección del jugador con un lector simulado. En Rust, `a_drawn_list_is_copied_and_read_by_windows` dibuja una lista en memoria y la pasa por la copia, el filtro y el lector de Windows. Si el PC no tiene el idioma español, esa prueba no comprueba la lectura.
