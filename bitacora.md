@@ -503,6 +503,8 @@ El árbol que se buscó para el Adalid les sienta igual o mejor a los otros dos 
 
 Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueba que acaba en el ejército de campaña.
 
+**Y el precio.** La suma de la etapa final salía a 16 divinos, y 14 eran dos piezas: el Ídolo de Ralakesh, que da entre un 0 y un 6 % de daño, y la Mirada de Amanamu, que solo hace correr más. La Cazadora llevaba además en mapas la Majestad grabada: 17 divinos por un 5 %. Ahora es un lujo lo que cuesta un divino o más y medio, como poco, por cada 1 % de daño. Los lujos van aparte, no entran en la suma y ninguno sale antes del final. Sin ellos, un ejército terminado cuesta entre 1,4 y 2,2 divinos.
+
 **Sin comprobar.** Cuántos puntos de pasivas se tienen de verdad a cada nivel: contamos 26 en el 22 y 49 en el 38. Y si el juego apaga una gema o la deja entrar cuando una pasiva encarece la reserva.
 
 ## 26-12-2026 · Cada personaje, al frente de su ejército

@@ -35,7 +35,7 @@ const deQue = (o, inv) => o.mods || ((inv === 'Offhand1' && !esCetro(o)) || (/^(
 const conVial = (q, n) => ({ ...q, viales: q.viales - n, espiritu: q.espiritu.map(x => x.de === 'Flujo sagrado' ? { ...x, n: x.n - POR_VIAL * n } : x) });
 
 /* b: una build ya montada por genera-web.cjs. Devuelve por etapa { filas, luego, resto, faltan, total }.
-   filas, de más a menos daño: { h: hueco, inv, clase: 'unico' | 'raro' | 'normal' | 'engarce' | 'joya', es, en, base, bases, nivel, nivelVenta, precio, busca: [{ t, o }], efecto, n: copias, pierde: % del daño que falta sin ella, clave: por qué hace falta si no se ve en el daño, otras, t: el texto de la guía }
+   filas, de más a menos daño: { h: hueco, inv, clase: 'unico' | 'raro' | 'normal' | 'engarce' | 'joya', es, en, base, bases, nivel, nivelVenta, precio, busca: [{ t, o }], efecto, n: copias, pierde: % del daño que falta sin ella, clave: por qué hace falta si no se ve en el daño, lujo: cara para lo que da, otras, t: el texto de la guía }
    luego: lo que se cambia dentro de la misma etapa. resto: huecos sin nada concreto que buscar. faltan: atributos que tiene que poner el equipo */
 function lista(b) {
   const { ev, t, equipo } = b, hay = !!ev.base, piezas = t.equipo.filter(o => o.inv), nota = Object.fromEntries(ETAPAS.map(e => [e, hay ? ev.notaEn(e, equipo[e]) : 0])), usa = etiquetas(equipo.final);
@@ -75,7 +75,9 @@ function lista(b) {
     for (const f of filas) if (f.clase !== 'engarce') for (const x of (en(f.inv).o.alt || []).map(O.unico)) if (x.nivel <= nivel) (f.otras ||= []).push({ en: x.en, es: x.es, nivel: x.nivel });
     for (const o of t.equipo) if (!o.inv && e !== 'campana') filas.push({ h: o.h, clase: 'joya', es: o.es, t: o.t, bases: (o.base || []).map(en => ({ en, es: O.nombre(en) })) });
     filas.sort((x, y) => (y.pierde ?? -1) - (x.pierde ?? -1));
-    const total = filas.reduce((s, f) => s + (f.precio ? f.precio.div * (f.n || 1) : 0), 0);
+    // Un lujo cuesta un divino o más, y medio como poco por cada 1 % de daño. No entra en la suma de la etapa
+    for (const f of filas) { const div = f.precio ? f.precio.div * (f.n || 1) : 0; if (hay && div >= 1 && div >= .5 * (f.pierde || 0)) f.lujo = 1; }
+    const total = filas.reduce((s, f) => s + (f.precio && !f.lujo ? f.precio.div * (f.n || 1) : 0), 0);
     return [e, { filas, luego, resto: [...new Set(resto.map((h, i) => resto.indexOf(h) !== i || resto.lastIndexOf(h) !== i ? h + 's' : h))], faltan: b.atr ? b.atr[e].equipo : null, total: total ? O.enMoneda(total) : null }];
   }));
 }
