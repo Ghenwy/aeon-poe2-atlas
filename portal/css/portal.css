@@ -39,6 +39,7 @@
 
 /* Todos los ejércitos en cada medida */
 .ranking{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,58px);margin-bottom:26px}
+.medida{display:none;margin-bottom:18px}
 .ranking h3+p{margin-top:4px;color:var(--ceniza);font-size:17px}
 .ranking ol{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--veta)}
 .ranking a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:7px 12px 9px;color:var(--hueso);text-decoration:none;border-bottom:1px solid #26312e;
@@ -93,6 +94,7 @@
 @media (max-width:1000px){
   .mando{grid-template-columns:112px 1fr}.mando .tropas{grid-column:1/-1;margin-top:6px}.tropas{grid-auto-rows:104px}
   .parte,.ranking{grid-template-columns:1fr}.mando .parte{grid-column:1/-1}
+  .medida{display:flex}.ranking>.fuera,.con-raton{display:none}
   .eleccion .dentro{grid-template-columns:1fr}.suelo{grid-template-columns:1fr 1fr}.camino li{grid-template-columns:1fr}
   .eleccion .lienzo{order:-1;top:0;height:54svh;margin:0 calc(-1*var(--canal));z-index:1;background:radial-gradient(#13201f,var(--noche) 78%)}
 }

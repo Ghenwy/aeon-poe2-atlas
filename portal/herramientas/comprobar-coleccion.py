@@ -73,12 +73,44 @@ def comprobar_coleccion(t, reducido):
     t.locator('#conjunto summary').click()
 
 
+def comprobar_indice(t, reducido):
+    # Al lado en el PC. En lo demás, detrás de un botón que dice en qué parte estás
+    boton, lista = t.locator('.aqui'), t.locator('.espina')
+    estrecha = t.viewport_size['width'] < 1380
+    aqui = "document.querySelector('.espina [aria-current]')?.textContent === '%s'"
+    assert lista.locator('a', has_text='Gemas').count() == 1  # solo cuenta la guía que se ve
+    assert lista.is_visible() != estrecha
+    if estrecha:
+        assert not boton.is_visible()  # no tapa la entrada
+        t.evaluate("document.getElementById('nucleo').scrollIntoView()")
+        boton.click()
+        assert lista.is_visible()
+    lista.locator('a', has_text='Gemas').click()
+    t.wait_for_function(aqui % 'Gemas')
+    assert t.url.endswith('#bruja-tormenta-gemas')
+    if estrecha:
+        assert boton.inner_text() == 'Gemas' and not lista.is_visible()
+    t.evaluate("location.hash = 'bruja-liche-objetos'")  # un enlace a una parte de otra guía
+    t.wait_for_function(aqui % 'Qué objetos necesitas')
+    assert t.locator('#bruja-liche').is_visible() and not t.locator('#bruja-tormenta').is_visible()
+    gema = t.locator('#bruja-liche-gemas [data-en]').first
+    espanol = gema.inner_text()
+    t.locator('#bruja-liche [data-nombres]').click()
+    assert gema.inner_text() == gema.get_attribute('data-en') != espanol
+
+
 def comprobar_portada(t, reducido):
     t.locator('.escena.lista').wait_for()
     assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/(escarcha|lobo|avispa)\\d_/.test(r.name))"), 'La portada carga modelos que no usa'
     ejercitos = t.evaluate("""Object.values(ATLAS.builds).filter(b => b.campana !== null && b.andando !== null && b.jefe !== null)
         .map(b => [b.n, b.ejercito.final.filas.reduce((s, f) => s + (f.t === 'osamenta' ? 0 : f.uds), 0)])""")
     assert t.locator('#tablas li').count() == 3 * len(ejercitos)
+    # Donde no caben las tres listas, sale una y se elige cuál
+    una = t.viewport_size['width'] <= 1000
+    assert t.locator('#tablas ol:visible').count() == (1 if una else 3)
+    if una:
+        t.locator('#medida button', has_text='Contra jefes').click()
+        assert t.locator('#tablas .jefe').is_visible() and t.locator('#tablas ol:visible').count() == 1
     # El ejército se levanta solo al poco de abrir. Después, la flecha los enseña todos y vuelve al primero.
     t.wait_for_function("document.querySelector('#espiritu').value !== '0'")
     vistos = {}
@@ -105,7 +137,7 @@ def comprobar_portada(t, reducido):
 
 PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None,
-    'guias/index.html': None, 'guias/clases/bruja.html': None, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
+    'guias/index.html': None, 'guias/clases/bruja.html': comprobar_indice, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
     'pathfinder/lab.html': None,
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])

@@ -18,7 +18,7 @@
     },
     guerrero: {
       nombre: "Guerrero esqueleto", corto: "Guerrero", tipo: "Invocación · No muerto",
-      luz: "alma", modelos: ["guerrero0","guerrero1"],
+      luz: "alma", modelos: ["guerrero0","guerrero1","guerrero2"],
       alt: "Esqueleto con casco de nasal y crin, medio peto sobre las costillas, espada mellada y rodela de tablas.",
       nota: "La rodela y la espada te permiten localizarlo entre los esqueletos de primera línea.",
       rasgos: [["Equipo", "Cetro traqueteante"], ["En tu guía", "Comprueba qué guerreros aporta el cetro antes de reservar Espíritu para más unidades."]]
@@ -95,7 +95,7 @@
     },
     guardia: {
       nombre: "Guardia vaal", corto: "Guardia", tipo: "Espectro · Bombardero",
-      luz: "espectro", modelos: ["guardia0","guardia1"],
+      luz: "espectro", modelos: ["guardia0","guardia1","guardia2"],
       alt: "Guardia a pecho descubierto, con casco de fiera, penacho de plumas verdeazuladas, collar y faldar de oro. Levanta una vasija agrietada por la que sale luz violeta.",
       nota: "En Utzaal hay varios guardias con el mismo nombre. Observa cómo ataca cada uno antes de elegir.",
       rasgos: [["Variante", "El que lanza bombas"], ["Al vincular", "Sigue al bombardero hasta que caiga para distinguir su cadáver del arquero y del combatiente cuerpo a cuerpo."]]

@@ -12,7 +12,8 @@
    En el HTML:
      data-luz="bestia"          tiñe la página o el bloque con la luz de esa familia
      data-foco                  la pieza alumbra el muro con su luz (--f o --luz) mientras se ve
-     data-espina en <main>      en pantallas anchas, un índice lateral con sus h2
+     data-espina en <main>      un índice con sus h2 y con los h3 que titulan un bloque con id. En pantallas anchas va al lado;
+                                en las demás, detrás de un botón abajo que dice en qué parte estás
      data-reposo="sin-foco"     en <html>: la luz se queda quieta mientras la ventana no tiene el foco. Es lo que lleva la
                                 aplicación de escritorio, para que el juego tenga la gráfica entera
      data-muro="no"             sin muro, para una página con su propio fondo, como el árbol del optimizador */
@@ -76,43 +77,64 @@
     baja();
   }
 
-  /* ---------- Espina: índice lateral de las páginas largas ---------- */
+  /* ---------- Espina: el índice de las páginas largas ---------- */
   const cuerpo = document.querySelector("[data-espina]");
   if (cuerpo) {
-    const lista = document.createElement("ol");
+    const lista = document.createElement("ol"), nav = document.createElement("nav"), boton = document.createElement("button");
     lista.className = "espina";
+    lista.id = "espina";
+    boton.type = "button";
+    boton.className = "aqui";
+    boton.setAttribute("aria-controls", "espina");
     let hitos = [];
+    // El bloque con id al que da título, si es su primer título
+    const bloque = (h) => { const caja = h.closest("[id]"); return caja && caja !== cuerpo && cuerpo.contains(caja) && caja.querySelector("h2,h3") === h ? caja : null; };
     const montar = () => {
-      hitos = [...cuerpo.querySelectorAll("h2")].filter((h) => h.offsetParent && !h.closest(".umbral,dialog,details"));
-      lista.replaceChildren(...hitos.map((h, i) => {
-        const caja = h.closest("[id]"), id = caja && cuerpo.contains(caja) && caja !== cuerpo && caja.querySelector("h2") === h ? caja.id : (h.id ||= "parte-" + (i + 1));
+      let suelto = 0;
+      hitos = [...cuerpo.querySelectorAll("h2,h3")].filter((h) => h.offsetParent && !h.closest(".umbral,dialog,details") && (h.tagName === "H2" || bloque(h)));
+      lista.replaceChildren(...hitos.map((h) => {
+        if (h.tagName === "H2") suelto++;
+        const id = bloque(h)?.id ?? (h.id ||= "parte-" + suelto);
         const li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span");
         a.href = "#" + id;
+        if (h.tagName === "H3") a.className = "menor";
         s.textContent = h.textContent;
         a.append(s);
         li.append(a);
         return li;
       }));
-      lista.hidden = hitos.length < 3;
+      nav.hidden = hitos.length < 3;
       marcar();
     };
     const marcar = () => {
       const linea = innerHeight * 0.42;
       let aqui = -1;
-      hitos.forEach((h, i) => { if (h.getBoundingClientRect().top < linea) aqui = i; });
+      hitos.forEach((h, i) => { if ((bloque(h) ?? h).getBoundingClientRect().top < linea) aqui = i; });
       [...lista.children].forEach((li, i) => {
         li.className = i < aqui ? "pasada" : "";
         i === aqui ? li.firstChild.setAttribute("aria-current", "true") : li.firstChild.removeAttribute("aria-current");
       });
+      boton.textContent = hitos[aqui]?.textContent ?? "En esta página";
+      nav.classList.toggle("a-mano", aqui >= 0);
     };
-    const nav = document.createElement("nav");
+    const abrir = (si) => {
+      nav.classList.toggle("abierta", si);
+      boton.setAttribute("aria-expanded", si);
+      if (si) lista.querySelector("[aria-current]")?.scrollIntoView({ block: "center", behavior: "instant" });
+    };
+    boton.onclick = () => abrir(!nav.classList.contains("abierta"));
+    lista.addEventListener("click", (e) => { if (e.target.closest("a")) abrir(false); });
+    addEventListener("pointerdown", (e) => { if (!nav.contains(e.target)) abrir(false); }, { passive: true });
+    nav.addEventListener("keydown", (e) => { if (e.key === "Escape") { abrir(false); boton.focus(); } });
     nav.setAttribute("aria-label", "En esta página");
-    nav.append(lista);
+    nav.append(boton, lista);
     document.body.append(nav);
+    abrir(false);
     addEventListener("scroll", marcar, { passive: true });
     addEventListener("hashchange", () => setTimeout(montar));
     addEventListener("resize", marcar);
-    montar();
+    // Después de los demás programas de la página: el de las guías esconde las que no has elegido
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", montar) : montar();
   }
 
   /* ---------- Puntero compartido: lo siguen el muro y las escenas ---------- */
