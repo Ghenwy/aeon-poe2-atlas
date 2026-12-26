@@ -110,7 +110,8 @@
 
   /* ---------- WebGL2, lo justo ---------- */
   function lienzo(canvas, opciones) {
-    const gl = canvas.getContext("webgl2", { antialias: false, depth: false, stencil: false, powerPreference: "low-power", ...opciones });
+    // Sin gráfica de verdad, el navegador lo calcularía con el procesador: mejor la imagen fija
+    const gl = canvas.getContext("webgl2", { antialias: false, depth: false, stencil: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true, ...opciones });
     if (!gl) return null;
     const programa = (vs, fs, atributos = []) => {
       const p = gl.createProgram();

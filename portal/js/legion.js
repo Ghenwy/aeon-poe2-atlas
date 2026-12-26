@@ -194,6 +194,8 @@ void main(){
   const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2 }; // las demás, 1
   const FAMILIA = { escarcha: "escarcha", lobos: "bestia", avispa: "espectro", avispaB: "bestia",
     guerrero: "alma", guardia: "espectro", enjambre: "bestia" };
+  // La luz que lleva quien manda el ejército. Quien no esté aquí lleva la del alma.
+  const LIDERES = { druida: "bestia", cazadora: "bestia" };
 
   function montar(caja, opciones = {}) {
     const cfg = { foco: 0.64, mando: null, libre: -1, lider: "bruja", suelo: 0.8, ...opciones };
@@ -218,12 +220,15 @@ void main(){
     const cuenta = Object.fromEntries(Object.keys(sitios).map(k => [k, 0])), img = {};
     const paleta = getComputedStyle(caja);
     const colores = Object.fromEntries(Object.entries(FAMILIA).map(([k, v]) => [k, paleta.getPropertyValue("--"+v).trim()]));
-    const alma = paleta.getPropertyValue("--alma").trim();
+    // De qué color es la luz de una tropa. La que aún no tiene cuerpo la toma de ejercito.js o, en una guía, de su página.
+    const familia = (k) => FAMILIA[k] ?? (MODELOS[k] ? "brasa" : window.Ejercito?.TROPAS[k]?.luz ?? caja.closest("[data-luz]")?.dataset.luz ?? "alma");
+    const llamas = { alma: { luz: LUZ.alma } };
+    const llamaDe = (f) => llamas[f] ??= ((color) => ({ luz: brillo(128, [[0, "rgba(255,255,255,.85)"], [0.12, color + "80"], [0.45, color + "20"], [1, color + "00"]]) }))(paleta.getPropertyValue("--" + f).trim());
     const arde = (k) => !MODELOS[k] || ["piromanos", "sabuesos", "espiritus"].includes(k);
-    // La luz de la nave es la de la primera tropa: brasa si arde, alma si aún no tiene cuerpo y, si no, la de su familia.
+    // La luz de la nave es la de la primera tropa
     function teñir(directo) {
       const [primera] = Object.keys(sitios);
-      if (fondo && primera) fondo.teñir(Aeon.color(caja, "--" + (!MODELOS[primera] ? "alma" : FAMILIA[primera] ?? "brasa")), directo);
+      if (fondo && primera) fondo.teñir(Aeon.color(caja, "--" + familia(primera)), directo);
     }
     const chispas = Array.from({ length: 80 }, (_, i) => ({ s: (i * 0.618) % 1, x: (i * 0.37) % 1, v: 0.5 + ((i * 0.77) % 1), a: (i * 0.53) % 1 }));
 
@@ -315,27 +320,27 @@ void main(){
       c.globalAlpha = a;
       c.drawImage(tira, k * L.w, 0, L.w, L.h, x - w / 2, y - alto * 0.93, w, alto);
     }
-    // La misma llama con la luz del alma, para la tropa que aún no tiene cuerpo.
-    function teñida(tira) {
+    // La misma llama con la luz de su familia, para la tropa que aún no tiene cuerpo.
+    function teñida(tira, color) {
       const l = Object.assign(document.createElement("canvas"), { width: tira.width, height: tira.height }), g = l.getContext("2d");
-      for (const [modo, que] of [["source-over", tira], ["color", alma], ["destination-in", tira]]) {
+      for (const [modo, que] of [["source-over", tira], ["color", null], ["destination-in", tira]]) {
         g.globalCompositeOperation = modo;
-        if (que === alma) { g.fillStyle = alma; g.fillRect(0, 0, l.width, l.height); } else g.drawImage(que, 0, 0);
+        if (que) g.drawImage(que, 0, 0); else { g.fillStyle = color; g.fillRect(0, 0, l.width, l.height); }
       }
       return l;
     }
     function pintarAlma(f, t, e) {
-      const alto = f.talla * 1.05 * e, y = f.y - f.talla * (0.34 + Math.sin(t * 1.3 + f.fase) * 0.05) * e, pulso = temblor(t, f.fase);
+      const alto = f.talla * 1.05 * e, y = f.y - f.talla * (0.34 + Math.sin(t * 1.3 + f.fase) * 0.05) * e, pulso = temblor(t, f.fase), suya = llamaDe(familia(f.tipo));
       c.save();
       c.globalCompositeOperation = "lighter";
       c.save();
       c.translate(f.x, f.y);
       c.scale(1, 0.2);
-      luz(LUZ.alma, 0, 0, f.talla * 0.7, 0.55 * e * pulso);
+      luz(suya.luz, 0, 0, f.talla * 0.7, 0.55 * e * pulso);
       c.restore();
-      luz(LUZ.alma, f.x, y - alto * 0.3, f.talla * 0.8, 0.42 * e * pulso);
-      llama(f.x, y, alto, t * 0.75, f.fase, e, img.almas);
-      luz(LUZ.alma, f.x, y - alto * 0.16, f.talla * 0.24, 0.9 * e * pulso);
+      luz(suya.luz, f.x, y - alto * 0.3, f.talla * 0.8, 0.42 * e * pulso);
+      llama(f.x, y, alto, t * 0.75, f.fase, e, suya.tira);
+      luz(suya.luz, f.x, y - alto * 0.16, f.talla * 0.24, 0.9 * e * pulso);
       c.restore();
     }
     function cuerpo(s, a, calor) {
@@ -369,7 +374,7 @@ void main(){
     }
 
     function pintarLider(t) {
-      const { x, y, s, talla } = lider, propia = luces.get("lider:" + quien) ?? LUZ.alma, pulso = 0.84 + Math.sin(t * 1.7) * 0.12 + Math.sin(t * 5.3) * 0.04;
+      const { x, y, s, talla } = lider, propia = llamaDe(LIDERES[quien] ?? "alma").luz, pulso = 0.84 + Math.sin(t * 1.7) * 0.12 + Math.sin(t * 5.3) * 0.04;
       apoyo({ s, x, y, talla, fila: 3, voltea: false }, 1, 0.9);
       c.save();
       c.translate(x, y);
@@ -508,7 +513,7 @@ void main(){
     const traer = async (tropas) => {
       const pedidos = [...(quien ? [quien] : []), ...tropas.flatMap((k) => MODELOS[k] ?? [])];
       await Promise.allSettled([...(tropas.some(arde) ? [cargar("llama")] : []), ...pedidos.map((n) => Promise.all([cargar(n + "_f"), cargar(n + "_h")]))]);
-      if (img.llama && tropas.some((k) => !MODELOS[k])) img.almas ??= teñida(img.llama);
+      if (img.llama) for (const k of tropas) if (!MODELOS[k]) { const f = familia(k); llamaDe(f).tira ??= teñida(img.llama, paleta.getPropertyValue("--" + f).trim()); }
     };
     const primera = traer(Object.keys(sitios)).then(() => {
       listo = true;

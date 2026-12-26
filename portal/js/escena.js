@@ -7,6 +7,7 @@
      const fondo = Escena.montar(caja, { escena: "nave", mano: true });
      fondo.medir({ x, y, ancho, alto }); fondo.pintar(segundos, vida); fondo.camara -> { x, y, z } en metros
 
+   La que se monta sola queda en la entrada, para cambiarle la luz: entrada.escena.teñir(Aeon.color(entrada, "--luz")).
    Escenas: "nave", la catedral del portal, y "camino", la ilustración de PathFinder. La profundidad no se guarda
    en una imagen: la nave se calcula con las mismas medidas de herramientas/3d/nave.py y el camino, con siluetas.
    Sin WebGL2, o con las luces apagadas, se queda la imagen fija que pone aeon.css. */
@@ -73,7 +74,7 @@ vec3 pinta(vec2 p,vec2 q,float s){
  vec3 f=texture(uF,q).rgb,h=texture(uH,q).rgb; float alb=dot(f,vec3(.5))+dot(h,vec3(.4,.3,.1));
  // El fuego de la tropa enciende la nave; con otra familia, la nave toma su color
  float late=.9+.07*sin(uT*7.3+q.x*9.)+.06*n(vec2(uT*3.1,q.x*5.));
- h=mix(h,dot(h,vec3(.62,.4,.1))*1.5*uLuz,uTinte); vec3 c=f+h*uVida*late;
+ h=mix(h,dot(h,vec3(.62,.4,.1))*.72*uLuz/dot(uLuz,vec3(.2126,.7152,.0722)),uTinte); vec3 c=f+h*uVida*late;
  // Haces desde el rosetón: solo pasa la luz que no tapan columnas ni estandartes
  float r=0.,j=azar(gl_FragCoord.xy);vec2 paso=(SOL-p)/18.;for(int i=0;i<18;i++){vec2 u=p+paso*(float(i)+j);r+=smoothstep(.078,.066,hondo(u))*dot(textureLod(uF,u,2.).rgb,vec3(.4));}
  float lejos=length((p-SOL)*vec2(2.5,1.)),polvo=fbm(vec2(p.x*7.-uT*.05,p.y*3.+uT*.02));
@@ -300,7 +301,7 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
   window.Escena = { montar, nombres: Object.keys(ESCENAS) };
   const empezar = () => {
     if (Aeon.nivel() === "apagadas") return;
-    for (const u of document.querySelectorAll("[data-escena]:not([data-lider])")) if (!u.dataset.montada) { u.dataset.montada = "si"; montar(u.querySelector(".escena-fondo"), { escena: u.dataset.escena }); }
+    for (const u of document.querySelectorAll("[data-escena]:not([data-lider])")) if (!u.dataset.montada) { u.dataset.montada = "si"; u.escena = montar(u.querySelector(".escena-fondo"), { escena: u.dataset.escena }); }
   };
   empezar();
   avisos.addEventListener("luces", empezar);
