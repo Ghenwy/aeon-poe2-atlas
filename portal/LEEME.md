@@ -63,6 +63,8 @@ El archivo de origen es el `data.json` de [poe2-skilltree-export](https://github
 
 Si cambia un render de la nave o la ilustración de PathFinder, `node portal/herramientas/datos-escenas.mjs` rehace `js/datos-escenas.js`.
 
+Si cambia el aspecto de una cabecera, `python -B portal/herramientas/tarjetas.py` rehace `img/tarjetas/`, la imagen que sale al pegar un enlace, y `img/icono.png`. Al montar la web, cada página recibe la que se llama como ella.
+
 ## Pruebas
 
 - `npm test` comprueba, sin navegador, que cabeceras, avisos, tropas, cuentas y colores coinciden con las guías, los filtros y PathFinder.

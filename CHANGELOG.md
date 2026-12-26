@@ -8,6 +8,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 - **Si el equipo va justo, la luz se para un rato y vuelve sola.** Antes se quedaba quieta hasta recargar la página.
 - La aplicación de Windows abre con las luces encendidas, como la web.
+- Al pegar un enlace en Discord, Reddit o WhatsApp sale una imagen de esa página, y cada pestaña lleva el icono de AEON.
 
 ## 26-12-2026 · Qué objetos necesitas y qué te dejas atrás
 
