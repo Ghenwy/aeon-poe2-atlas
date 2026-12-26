@@ -5,6 +5,7 @@ import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {runInNewContext} from 'node:vm';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '../..'), lee = f => readFileSync(join(RAIZ, f), 'utf8');
 const ventana = {};
@@ -110,6 +111,12 @@ test('las cuentas escritas en la portada son las de las guías y PathFinder', ()
     `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora, ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora, ${NUMERO[hechicera]} de Hechicera, ${NUMERO[mercenario]} de Mercenario y ${guerrero === 1 ? 'uno' : NUMERO[guerrero]} de Guerrero`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora + hechicera + mercenario + guerrero])} ejércitos`, `Para sus ${NUMERO[bruja]} ejércitos.`, `Para sus ${NUMERO[druida]} ejércitos de animales.`, `Para sus ${NUMERO[cazadora]} ejércitos de bestias.`, `Para ${exploradora === 1 ? 'su ejército' : `sus ${NUMERO[exploradora]} ejércitos`} de hormigas y lobos.`, `Para sus ${NUMERO[hechicera]} ejércitos con genio.`, `Para sus ${NUMERO[mercenario]} ejércitos de granaderos.`, `Para ${guerrero === 1 ? 'su ejército' : `sus ${NUMERO[guerrero]} ejércitos`} de terracota.`,
     `Son ${Permanents.list.length} en los seis actos y ${Permanents.after.length} más al terminar.`,
   ]) assert.ok(portada.includes(frase), `portal/index.html ya no dice: ${frase}`);
+});
+
+test('la portada carga todos los guiones de PathFinder que hacen falta para decir qué se deja atrás', () => {
+  const guiones = [...portada.matchAll(/<script src="\.\.\/(pathfinder\/[^"]+)"/g)].map(m => lee(m[1]));
+  const {behind, other} = runInNewContext(guiones.join('\n') + '\nLeft.review({status: {}, visited: ["frey"]}, null)');
+  assert.ok(behind.length + other.length);
 });
 
 test('la portada ofrece el filtro de cada clase que tiene guía', () => {
