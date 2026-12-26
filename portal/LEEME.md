@@ -34,7 +34,7 @@ El portal no guarda cifras propias. Si cambia la fuente, cambia la portada.
 | Árbol, pasivas de esbirros y cercanía de cada clase | `js/datos-arbol.js`, generado con el árbol oficial |
 | Mejoras permanentes de los seis actos | `pathfinder/src/permanents.js` |
 | Qué ha quedado atrás | `pathfinder/src/left.js`, con las zonas de `areas.js` |
-| Lo que ya has recogido | El navegador del jugador, donde lo guarda PathFinder. No sale de ahí |
+| Lo que ya has recogido, tu ejército y tu nivel | El navegador del jugador, donde lo guardan PathFinder, el optimizador y las guías. No sale de ahí |
 | Colores del botín | Los filtros de `filtros/1.0.3a/invocador/` |
 
 Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruja». Si dejan de ser verdad, falla `npm test` y dice cuál.
@@ -46,7 +46,7 @@ Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruj
 - Todo lo que se anima pregunta a `Aeon.toca` si le toca dibujar: 60 veces por segundo como mucho y 30 en reposo. Y todo lienzo WebGL se pide con `Aeon.lienzo`, que lo suelta al salir de la página. Sin eso, 24 páginas seguidas ocupaban 1,8 GB de gráfica.
 - `js/talla.js`: el árbol que va tallado en el muro. `js/datos-escenas.js`: las imágenes de las escenas, porque con doble clic el navegador no deja leerlas sueltas.
 - `js/ejercito.js`: nombre, luz y retrato de cada tropa, y el reparto del Espíritu. Es el mismo reparto de `guias/herramientas/ejercito.cjs`.
-- `js/mando.js`: el panel y el orbe. `js/portada.js`: el resto de la portada. Con `?e=bruja-zombis` empieza por ese ejército.
+- `js/mando.js`: el panel y el orbe. `js/portada.js`: el resto de la portada. Con `?e=bruja-zombis` empieza por ese ejército. Sin nada, por el tuyo: el último que miraste al poner tu nivel en una guía o al leer tu registro en el optimizador. El botón te lleva a su ficha «A tu nivel».
 - `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama con el color de su familia. La luz de cada líder está en `LIDERES`, y el sitio de cada uno cuando salen juntos, en `JUNTOS`. Dibuja con la gráfica, a través de un pincel que entiende las órdenes 2D que usa la escena: `drawImage`, giros, escalas y recortes rectos.
 - `js/coleccion.js`: fichas, poses y efectos del bestiario.
 - `js/arbol.js`: el árbol de la portada y los sellos de ascendencia.
