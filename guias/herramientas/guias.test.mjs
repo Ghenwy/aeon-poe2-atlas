@@ -65,6 +65,13 @@ test('una tropa que no cabe no cambia el daño de las demás', {skip: !existsSyn
     const s = calcula({...q, plan: q.plan.filter(g => !sobran.includes(g.t))}, {}, b.perfil); assert.deepEqual([r.andando, r.jefe], [s.andando, s.jefe], sobran.join()); }
   assert.ok(vistas, 'ninguna etapa deja tropas fuera: esta prueba ya no prueba nada');
 });
+test('un estandarte que no se planta no da nada', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {calcula} = (await import('./ejercito.cjs')).default, {builds} = (await import('./plan-calculo.cjs')).default; let vistas = 0;
+  for (const b of Object.values(builds)) for (const x of Object.values(b.equipo)) { if (!x.estandarte) continue; vistas++;
+    const sinEl = {...x, plan: x.plan.filter(g => g.t !== 'estandarte')}, nada = {...sinEl, estandarte: undefined}, jefe = q => calcula(q, {}, b.perfil).jefe;
+    assert.equal(jefe(sinEl), jefe(nada)); assert.equal(jefe({...x, espiritu: []}), jefe({...nada, espiritu: []})); assert.ok(jefe(x) > jefe(nada)); }
+  assert.ok(vistas, 'ninguna guía lleva estandarte');
+});
 
 test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
   const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|fuerza)|undefined|NaN/);
