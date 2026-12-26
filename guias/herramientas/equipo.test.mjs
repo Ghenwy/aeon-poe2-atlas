@@ -18,6 +18,7 @@ test('nadie pide en una etapa algo que todav√≠a no puede llevar o que no cae ah√
   for (const [donde, {filas, luego}, {nivel, a}, , e] of etapas) {
     for (const f of filas) {
       const o = EQUIPO.objetos[f.en], tope = e === 'final' ? 82 : a; if (f.en) assert.ok(o && o.es && o.nivel <= nivel, `${donde}: ${f.en}`); else assert.ok(f.es, donde); if (f.clase === 'unico') assert.ok(o.base.en && o.base.es, f.en); if (f.clase === 'engarce') assert.ok(f.efecto, `${donde}: ${f.en || f.es}`);
+      for (const x of f.otras || []) assert.ok(!(EQUIPO.objetos[x.en]?.nivel > nivel) && !(x.nivel > nivel), `${donde}: ${x.es}, desde ${x.nivel}`);
       for (const [texto, objeto] of f.busca || []) assert.ok(objeto <= tope, `${donde}: ${texto} sale desde ${objeto}`);
     }
     for (const x of luego) assert.ok(x.nivel > nivel && x.nivel <= a, `${donde}: ${x.es}`);

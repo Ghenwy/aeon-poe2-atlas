@@ -70,7 +70,7 @@ function lista(b) {
     if (hay && e === 'final') for (const x of ev.huecos) for (const { n, v } of x.op) { const u = (n.match(/\(([^)]+)\)$/) || [])[1], f = u && v >= CASI_IGUAL && filas.find(f => f.inv === HUECO[x.hueco] && f.clase !== 'engarce'); if (f) (f.otras ||= []).push({ en: u, es: O.unico(u).es, v: Math.round(v) }); }
     // Otra base que al final mejora la de siempre. variante: la del plan de cálculo que la lleva
     if (hay && e === 'final') for (const f of filas) { const { base, variante } = en(f.inv).o.mejora || {}, x = f.clase === 'raro' && ev.variantes[variante]; if (x) (f.otras ||= []).push({ en: base, es: O.nombre(base), v: Math.round((Math.sqrt((1 + x.andando / 100) * (1 + x.jefe / 100)) - 1) * 100), base: 1 }); }
-    for (const f of filas) if (f.clase !== 'engarce') for (const u of en(f.inv).o.alt || []) (f.otras ||= []).push({ en: u, es: O.unico(u).es });
+    for (const f of filas) if (f.clase !== 'engarce') for (const x of (en(f.inv).o.alt || []).map(O.unico)) if (x.nivel <= nivel) (f.otras ||= []).push({ en: x.en, es: x.es, nivel: x.nivel });
     for (const o of t.equipo) if (!o.inv && e !== 'campana') filas.push({ h: o.h, clase: 'joya', es: o.es, t: o.t, bases: (o.base || []).map(en => ({ en, es: O.nombre(en) })) });
     filas.sort((x, y) => (y.pierde ?? -1) - (x.pierde ?? -1));
     const total = filas.reduce((s, f) => s + (f.precio ? f.precio.div * (f.n || 1) : 0), 0);
