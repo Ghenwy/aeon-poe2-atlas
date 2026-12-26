@@ -49,6 +49,8 @@ El montaje se detiene si un enlace interno no existe o si una página usa la dir
 
 La demo guarda el progreso en el navegador, asociado al dominio `ghenwy.github.io`, y la portada lo lee para recordarte qué mejora te falta. Cambiar el nombre del repositorio o la carpeta no lo borra. Cambiar de dominio sí.
 
+El registro del juego se pide una vez. La página que lee `Client.txt` deja en el navegador un resumen sin nombres ni chat, y las demás lo recogen al abrirse. Lo escribe [`portal/js/resumen.js`](../portal/js/resumen.js).
+
 ## Lo que no está en el repositorio
 
 Las herramientas de compilación, las copias antiguas, los ejecutables de ensayo y las muestras de partida se quedan en el PC, en `atlas/` y en `pathfinder/local/`. El motivo está en [Privacidad](privacidad.md).
