@@ -9,7 +9,8 @@ ALTO=dict(piro=2.15,arana=1.56,sabueso=1.52,crane=.34,bruja=2.75,
           escarcha=2.24,lobo=1.65,avispa=1.72,gema=1.96,zafiro=1.96,cetro=1.96,
           guerrero=2.2,guardia=2.2,enjambre=2.12,
           bruto=2.3,clerigo=2.15,tormenta=2.52,desgarrador=2.3,tirador=2.6,zombi=2.05,
-          hormiga=1.62,saqueador=2.42,colmillo=1.62,gorila=2.05,oso=1.72,druida=2.42)
+          hormiga=1.62,saqueador=2.42,colmillo=1.62,gorila=2.05,oso=1.72,druida=2.42,
+          genio=2.72,elemental=1.78,recipiente=2.36,estandarte=2.74)
 # Modelo, fondo de lámina, brillo de ojos, encuadre de retrato. Quien manda el ejército no lleva retrato.
 FICHAS={
     'guerrero': ('guerrero0',(30,50,45),(117,211,182),(.441,.322,.41)),
@@ -36,9 +37,13 @@ FICHAS={
     'colmillo': ('colmillo0',(60,36,72),(255,176,112),(.36,.42,.62)),
     'gorila': ('gorila0',(45,57,25),(236,232,120),(.42,.36,.46)),
     'oso': ('oso0',(26,60,42),(150,240,186),(.36,.33,.52)),
+    'kelari': ('genio0',(74,50,20),(255,96,52),(.47,.27,.36)),
+    'sangre': ('elemental0',(72,18,24),(255,84,52),(.52,.24,.46)),
+    'recipiente': ('recipiente0',(44,36,86),(214,200,255),(.36,.36,.56)),
+    'estandarte': ('estandarte0',(74,30,14),None,(.5,.36,.50)),
     'druida': ('druida',(45,57,25),(190,250,130),None),
 }
-variantes={'escarcha':'escarcha1','lobos':'lobo0','guerrero':'guerrero1','guardia':'guardia1','enjambre':'enjambre1','segador':'desgarrador1','hormigas':'hormiga1',
+variantes={'escarcha':'escarcha1','sangre':'elemental1','lobos':'lobo0','guerrero':'guerrero1','guardia':'guardia1','enjambre':'enjambre1','segador':'desgarrador1','hormigas':'hormiga1',
            **{k:k+'1' for k in ('bruto','clerigo','tormenta','tirador','zombi','saqueador','colmillo')}}
 coleccion='--coleccion' in sys.argv
 elegidas=sys.argv[sys.argv.index('--coleccion')+1:] if coleccion else []
@@ -77,9 +82,11 @@ for j in sorted(glob.glob(S+'*.json')):
         # pie: centro horizontal del encuadre y apoyo a la altura del suelo (los cráneos, su centro)
         p['pie']=[[.5,.5]] if base=='crane' else [[.5,(a[3]-(.02*H if base!='sabueso' else .045*H))/H]]
     D[n]=dict(w=w,h=al,alto=round(ALTO[base]*al/H,4),**{k:[[round((x*W-b[0])/w,4),round((y*H-b[1])/al,4)] for x,y in v] for k,v in p.items()})
-    f.crop(b).save(O+n+'_f.webp',quality=82,method=6,alpha_quality=90);guarda(f.crop(b),n+'_f')
+    # El recipiente es translúcido y todo vetas: con la calidad de los demás pesaría seis veces más
+    veteado=base=='recipiente'
+    f.crop(b).save(O+n+'_f.webp',quality=60 if veteado else 82,method=6,alpha_quality=45 if veteado else 90);guarda(f.crop(b),n+'_f')
     # la toma de fuego se suma: basta el color sobre negro, con su alfa para que no manche
-    h.crop(b).save(O+n+'_h.webp',quality=80,method=6,alpha_quality=80);guarda(h.crop(b),n+'_h')
+    h.crop(b).save(O+n+'_h.webp',quality=60 if veteado else 80,method=6,alpha_quality=45 if veteado else 80);guarda(h.crop(b),n+'_h')
 L=[] if coleccion else sorted(glob.glob(TALLER+'/out/ll/*.png'))
 if L:
     fr=[Image.open(x).convert('RGB') for x in L];w,h=fr[0].size;t=Image.new('RGBA',(w*len(fr),h))

@@ -407,3 +407,13 @@ Dos niveles más para lo que pide Inteligencia y un 26 % de eficiencia de reserv
 **Sin comprobar.** Nada se ha jugado. Lo primero que hay que mirar: cuántas granadas dan de verdad al mismo enemigo.
 
 **Siguiente paso.** El Guerrero. Primer vistazo: su arma viviente sola pega muy poco, y sus piedras y espíritus ancestrales piden atacar o plantar tótems sin parar. Hay que buscarle tropa.
+
+## 26-12-2026 · Las últimas llamas
+
+**Qué se ha hecho.** Kelari, el elemental de sangre, el recipiente de espíritu y el estandarte de guerra tienen figura. De las tropas que usan las guías solo falta la escuadra de artillería del Mercenario.
+
+**Decisiones.** El elemental parte del esqueleto de siempre con sangre por encima, porque el primer intento, hecho solo de bolas, parecía de plástico. Del recipiente no hay una forma única en el juego: toma la del guiverno, que es lo que engarza nuestra guía, y lleva dentro la vasija que le da nombre. El estandarte lleva el astro de AEON, no un escudo del juego.
+
+**A tener en cuenta.** El recipiente es translúcido y todo vetas. Con la calidad de los demás pesaría seis veces más, así que `empaqueta.py` lo comprime más.
+
+**Queda.** Quién manda los ejércitos de las demás clases: hoy, salvo el Druida, los encabeza la Bruja.

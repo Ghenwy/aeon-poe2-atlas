@@ -23,6 +23,8 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 | Bestia de carne o pelo | `oso.py`, `gorila.py` o `colmillo.py` | `bestia.py` funde esferas en una piel y siembra el pelo, los cuernos, las garras y los ojos |
 | La misma bestia, domada y de espectro | `hormiga.py` o `saqueador.py` | Una pose más con la luz verde de los compañeros |
 | Enemigo, bestia y espectro de la misma especie | `avispa.py` | Una anatomía con tres posturas y materiales |
+| Algo líquido, de arena o translúcido | `elemental.py`, `genio.py` o `recipiente.py` | El material, los goterones, los granos y la parte que se deshace |
+| Un paño con dibujo | `estandarte.py` | El emblema se calcula en el material, y las ondas no hace falta simularlas |
 | Grupo de insectos | `enjambre.py` | Dos formaciones y un ciclo de aleteo de 12 fotogramas |
 | Gema, joya o cetro | `relicario.py` | Facetas, engastes y metales |
 | Algo que flota | `crane.py` | Pieza suelta con luz propia |
