@@ -69,7 +69,12 @@ test('señala identificadores de jugador, de Windows y de red', () => {
 
 test('señala líneas reales de Client.txt y admite las ficticias de las pruebas', () => {
   señala('2026/12/24 10:49:06 10495' + '6093 cffb0716 [INFO Client 23708] : Pepa', 'registro del juego');
+  // También a trozos, dentro del código de una prueba
+  señala('`2026/12/26 ${hora} 1234567' + '89 0a1b2c3d [${nivel} Client 12345] ${texto}`', 'registro del juego');
+  señala('Generating level 9 area "G1_2" with seed 1234' + '5678', 'registro del juego');
   deja('2026/12/15 12:00:00 123 abc [INFO Client 42] [SCENE] Set Source [Freythorn]');
+  deja('`2026/12/26 ${hora} 98765 abc [${nivel} Client 777] ${texto}`');
+  deja('Generating level 9 area "G1_2" with seed 54321');
 });
 
 test('da la línea y no repite el dato encontrado', () => {
