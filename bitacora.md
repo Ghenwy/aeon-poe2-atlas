@@ -531,3 +531,18 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 **Después, la artillería.** Tres arqueros, porque la gema dice que son una escuadra que dispara a la vez. Se viste uno y se copia. Van a la derecha y algo más grandes, para que se vean las flechas por encima de los granaderos.
 
 **Y la página donde se elige clase.** Era la única entrada sin nadie, y sus tarjetas tenían media anchura vacía. Ahora salen los siete juntos (`data-lider="todos"`) y cada tarjeta enseña a su personaje. El texto de la entrada enumeraba las clases: sobra, están justo debajo.
+
+## 26-12-2026 · Las dos figuras más antiguas y la entrada del bestiario
+
+**Qué se ha hecho.** La Guardia vaal y el Guerrero esqueleto eran de la primera tanda, con cascos y hombreras a facetas, y son las que más salen: el Guerrero, en casi toda la Bruja; la Guardia, en los ejércitos más fuertes. Las dos tienen receta nueva, `vaal.py` y `rodelero.py`. `centinelas.py` se retira.
+
+**Decisiones.**
+
+- La Guardia vestía una coraza que no lleva en el juego. Allí va a pecho descubierto, con casco dorado en forma de fiera, penacho verdeazulado y paño con flecos. Se imita la silueta y el tono; las piezas y los dibujos son propios.
+- Pinta de violeta solo su carga y los ojos. Con más luz violeta la piel se veía rosa.
+- El Guerrero enseña las costillas por el lado de la espada. El otro lo tapa el escudo, así que ahí va el peto. En la rodela lleva la estrella de AEON.
+- **La tropa principal se ve siempre delante**, aunque pelee de lejos. En un móvil solo caben los dos sitios junto a quien manda, y los ocupaban las de apoyo. Si hay sabueso, uno es suyo.
+- Un Bruto que va solo y lejos del centro lleva la maza hacia dentro. Hacia fuera se salía de la pantalla.
+- La entrada del bestiario era la última vacía. Ahora salen seis criaturas (`data-lider="tropa"`, en `GRUPOS`, de `legion.js`). Las reglas de las entradas con gente pasan de `guias/web/estilo.css` a `aeon.css`, porque ya las usan dos sitios.
+
+**A tener en cuenta.** Las plumas son pelo: un cañón y unas ciento cincuenta barbas por pluma larga. El faldar busca con rayos el borde de los muslos, y por eso vale para cualquier postura. Las capturas con la gráfica simulada necesitan unos 25 segundos: antes, la tropa aún está saliendo del suelo.

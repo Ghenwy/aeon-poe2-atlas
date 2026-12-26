@@ -2,6 +2,15 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Las dos tropas que más se ven
+
+### Portal · 0.11.0
+
+- **La Guardia vaal se parece por fin a la del juego.** Pecho descubierto, casco de fiera, penacho de plumas, collar y faldar de oro. Una está a punto de lanzar la vasija y otra la hace girar con una cuerda. Sale en diez de los veintidós ejércitos.
+- **El Guerrero esqueleto también es nuevo.** Casco con nasal y crin, medio peto con las costillas a la vista, espada mellada y rodela de tablas.
+- **La tropa que da nombre al ejército va siempre delante.** En el móvil, en Legión vaal o en Lluvia de flechas solo se veían las de apoyo.
+- **El bestiario se abre con seis de sus criaturas.** Antes, la entrada estaba vacía.
+
 ## 26-12-2026 · Tu ejército, nivel a nivel
 
 ### Guías
