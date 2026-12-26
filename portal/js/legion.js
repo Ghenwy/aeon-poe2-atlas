@@ -274,7 +274,7 @@ void main(){
     hormigas: "espectro", hormigasB: "bestia", saqueador: "espectro", saqueadorB: "bestia", colmillo: "espectro", gorila: "bestia", oso: "bestia",
     kelari: "brasa", sangre: "espectro", recipiente: "espectro", estandarte: "brasa" };
   // La luz que lleva quien manda el ejército. Quien no esté aquí lleva la del alma.
-  const LIDERES = { druida: "bestia", cazadora: "bestia" };
+  const LIDERES = { druida: "bestia", cazadora: "bestia", hechicera: "brasa", mercenario: "brasa" };
 
   function montar(caja, opciones = {}) {
     const cfg = { foco: 0.64, mando: null, libre: -1, lider: "bruja", suelo: 0.8, ...opciones };
