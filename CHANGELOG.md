@@ -2,7 +2,7 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## Sin publicar · La Cazadora a fondo
+## 26-12-2026 · La Cazadora a fondo
 
 ### Guías
 
@@ -13,7 +13,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Caminante espiritual, Ritualista y Amazona, comparadas con los dos ejércitos. Y lo que probamos y no entra, con el motivo: el alfa, otros jefes, la montura de rhoa y el Recolector de plagas.
 - **Corregido en Espectros y bestias.** Los gorilas salían al doble de su daño, porque sumábamos dos veces el mismo golpe. Los que lanzan hechizos, como el Excavador fervoroso o la Avispa ninfa, también salían de más. La Guardia vaal y las hormigas no cambian.
 
-### Portal
+### Portal · 0.3.0
 
 - Los dos ejércitos de la Cazadora se pueden poner en pie y comparar con los demás. Las bestias domadas reservan una parte de tu Espíritu, así que su coste se mueve con él.
 
