@@ -1,13 +1,17 @@
 # Cómo encaja todo
 
-AEON PoE2 · Atlas son cuatro piezas en un repositorio. El portal es la entrada y lee los datos de las otras. Las guías y PathFinder toman de él los estilos y las imágenes. Los filtros no necesitan a nadie para funcionar.
+AEON PoE2 · Atlas son cinco piezas en un repositorio. El portal es la entrada y lee los datos de las otras. Las guías, el optimizador y PathFinder toman de él los estilos y las imágenes. Los filtros no necesitan a nadie para funcionar.
 
 ```mermaid
 flowchart LR
   guias["guias/"] -- "ejércitos y medidas" --> portal["portal/"]
+  guias -- "motor, rutas y ejércitos" --> optimizador["optimizador/"]
+  registro["Client.txt del jugador"] -- "sin salir del navegador" --> optimizador
+  optimizador -- "archivo .build" --> planificador["Planificador del juego"]
   demo["pathfinder/ · demo"] -- "mejoras y progreso" --> portal
   portal --> web["GitHub Pages"]
   guias --> web
+  optimizador --> web
   demo --> web
   filtros --> web
   app["pathfinder/ · escritorio"] --> win["Aplicación de Windows"]
@@ -18,11 +22,12 @@ flowchart LR
 |---|---|---|
 | `guias/` | HTML generado con Node.js, sin dependencias | `node --test "guias/herramientas/*.test.mjs"` y abrir `guias/index.html` |
 | `filtros/` | Texto con las reglas de filtro del juego | `node filtros/1.0.3/bruja/pruebas.cjs` y `herramientas/genera-filtros.test.mjs` |
+| `optimizador/` | HTML, CSS y JavaScript sin dependencias, con el motor de las guías dentro | `node --test "optimizador/herramientas/*.test.mjs"` y [en el navegador](../optimizador/LEEME.md#pruebas) |
 | `portal/` | HTML, CSS y JavaScript sin dependencias | `node --test "portal/herramientas/*.test.mjs"` y [en el navegador](../portal/LEEME.md#pruebas) |
 | `pathfinder/` | JavaScript y Tauri 2 (Rust) | `pathfinder/tests/README.md` |
 | `herramientas/` | Node.js sin dependencias | `node --test "herramientas/*.test.mjs"` |
 
-`npm test` pasa a la vez las pruebas de herramientas, guías, portal y PathFinder.
+`npm test` pasa a la vez las pruebas de herramientas, guías, portal, optimizador y PathFinder.
 
 ## El aspecto
 
@@ -38,6 +43,7 @@ PathFinder tiene que poder ir solo, porque es una aplicación. Al empaquetarlo, 
 |---|---|
 | `/` | `portal/`: la portada, el bestiario y la guía visual |
 | `/guias/` | `guias/`, menos sus herramientas y la guía del Duelista de sangrado, que no es de invocaciones |
+| `/optimizador/` | `optimizador/`, menos sus herramientas |
 | `/pathfinder/` | La demo y el laboratorio que empaqueta `pathfinder/tools/prepare.mjs` |
 | `/filtros/` | Los tres filtros de invocador de `filtros/<versión>/invocador/` |
 

@@ -19,12 +19,9 @@
 .elige{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .elige p{flex:1;text-align:center;line-height:1.15}.elige a{display:block;font:600 25px/1.1 var(--texto);text-decoration-color:#7d653f}.elige span{font-size:16px;color:var(--ceniza)}
 .elige .redondo{width:44px;height:44px;flex:none}
-.orbe{position:relative;width:184px;aspect-ratio:1;margin:-92px 0 -34px -50px;display:grid;place-items:center;filter:drop-shadow(0 8px 16px #000)}
-.orbe::before{content:"";position:absolute;inset:16%;border-radius:50%;background:linear-gradient(0deg,#3fc4ab var(--nivel,0%),#050b0b 0)}
+.mando .orbe{width:184px;margin:-92px 0 -34px -50px}.mando .orbe output{font-size:46px}
 .orbe.vivo::before{content:none}
 .orbe canvas{position:absolute;inset:15%;width:70%;height:70%;border-radius:50%}
-.orbe::after{content:"";position:absolute;inset:0;background:url(../img/ui/orbe.webp) 50%/contain no-repeat}
-.orbe output{position:relative;z-index:1;font:600 46px/1 var(--titulo);color:#f2fffb;text-shadow:0 0 14px #001c18,0 2px 3px #000,0 0 3px #000}
 .tropas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;align-self:stretch}
 .tropa-b{position:relative;display:grid;align-content:end;justify-items:start;text-align:left;padding:8px 11px 8px;min-height:92px;overflow:hidden;cursor:pointer;color:var(--ceniza);font-size:17px;line-height:1.1;text-shadow:0 1px 3px #000,0 0 8px #000;
   background:linear-gradient(0deg,#050909f2 8%,#05090966 48%,transparent),var(--retrato) 50% 30%/cover #050909;border:2px solid;border-color:#5d4b2c #2b2215 #171209 #41341f;box-shadow:inset 0 0 0 1px #000,inset 0 0 22px #000}
@@ -103,7 +100,7 @@
   .portada .lema p{margin-top:2px;max-width:34ch}
   .portada .boton{padding-inline:20px;min-height:48px}
   .mando{grid-template-columns:74px 1fr;gap:8px 14px}
-  .orbe{width:124px;margin:-52px 0 -14px -34px}.orbe output{font-size:32px}
+  .mando .orbe{width:124px;margin:-52px 0 -14px -34px}.mando .orbe output{font-size:32px}
   .mando .menor{font-size:15px}
   .camino svg{width:64px}.camino li{padding-left:80px}
   .tropas{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:6px}.tropa-b:last-child:nth-child(odd){grid-column:1/-1}.tropa-b{min-height:66px;padding:5px 9px 6px}.tropa-b b{font-size:27px}

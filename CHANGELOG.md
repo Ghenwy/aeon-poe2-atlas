@@ -2,6 +2,19 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## Sin publicar · Tu próximo punto
+
+### Optimizador · 0.1.0
+
+- **Una página nueva para tu propio personaje.** Le das el registro del juego, `Client.txt`, y sabe qué pasivas llevas. Enciende tu árbol y te marca dónde va el siguiente punto y todos los que vienen después.
+- El registro se lee en tu navegador y no se envía a ningún sitio. El chat se salta sin leerlo.
+- También entra un código de Path of Building, o puedes tocar las pasivas en el árbol.
+- **Si te saliste de la ruta**, busca otra desde donde estás y te dice si te compensa devolver puntos, cuáles y cuánto ganas.
+- **Qué atributo elegir en cada nodo**, según las gemas de asistencia que lleva tu ejército. Si copias tus tres números, lo ajusta a tu equipo.
+- Los pasos de ascendencia que te faltan, en orden.
+- Tu ruta se guarda como archivo para el planificador del juego.
+- Las cuentas usan el equipo de referencia de cada guía, no el tuyo. Ningún reparto se ha jugado todavía.
+
 ## 26-12-2026 · Una sola cara
 
 ### Todo AEON
@@ -25,6 +38,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 - Ahora es el catálogo de todas las piezas, con la clase que lleva cada una, y explica cómo funciona la luz.
 
+
 ## 26-12-2026 · La Cazadora a fondo
 
 ### Guías
@@ -35,6 +49,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Marohi Erqi en lugar de El martillo de la fe. Presta más daño a tus bestias y costaba 1 orbe de caos.
 - Caminante espiritual, Ritualista y Amazona, comparadas con los dos ejércitos. Y lo que probamos y no entra, con el motivo: el alfa, otros jefes, la montura de rhoa y el Recolector de plagas.
 - **Corregido en Espectros y bestias.** Los gorilas salían al doble de su daño, porque sumábamos dos veces el mismo golpe. Los que lanzan hechizos, como el Excavador fervoroso o la Avispa ninfa, también salían de más. La Guardia vaal y las hormigas no cambian.
+- **Corregido en los archivos para el planificador del juego.** Las 13 primeras pasivas de la Bruja, y entre una y tres de las demás clases, llevaban un identificador que el juego acepta pero que no es el de su sitio en el árbol. Si al abrir una build no te salían marcadas, descárgala otra vez.
 
 ### Portal · 0.3.0
 

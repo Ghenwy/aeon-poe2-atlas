@@ -20,9 +20,9 @@ test('todas las páginas llevan la cabecera y el pie de la portada, con sus dos 
   assert.match(trozo('portal/index.html', 'footer'), /no está afiliado a Grinding Gear Games/);
 });
 
-test('el menú de las guías lleva a los mismos sitios que el del portal', () => {
+test('todas las piezas llevan el mismo menú', () => {
   const menu = f => [...lee(f).match(/<header class="cabecera">[\s\S]*?<\/header>/)[0].matchAll(/href="([^"]+)"[^>]*>([^<]*)/g)].map(([, destino, texto]) => [texto, join(dirname(f), destino)]);
-  for (const f of ['guias/index.html', 'guias/clases/bruja.html']) assert.deepEqual(menu(f), menu('portal/index.html'), f);
+  for (const f of ['guias/index.html', 'guias/clases/bruja.html', 'optimizador/index.html', 'pathfinder/index.html', 'pathfinder/lab.html']) assert.deepEqual(menu(f), menu('portal/index.html'), f);
 });
 
 test('cada tropa de un ejército con medidas tiene nombre, luz y retrato en el portal', () => {

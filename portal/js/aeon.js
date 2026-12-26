@@ -11,7 +11,8 @@
    En el HTML:
      data-luz="bestia"          tiñe la página o el bloque con la luz de esa familia
      data-foco                  la pieza alumbra el muro con su luz (--f o --luz) mientras se ve
-     data-espina en <main>      en pantallas anchas, un índice lateral con sus h2 */
+     data-espina en <main>      en pantallas anchas, un índice lateral con sus h2
+     data-muro="no"             sin muro, para una página con su propio fondo, como el árbol del optimizador */
 (() => {
   const raiz = document.documentElement, RUTA = new URL("..", document.currentScript.src).href;
   const reducido = matchMedia("(prefers-reduced-motion: reduce)"), NIVELES = ["plenas", "suaves", "apagadas"], CLAVE = "aeon-luces";
@@ -389,7 +390,7 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
   }
 
   let puesto = null;
-  const empezar = () => { if (!puesto && nivel() !== "apagadas") try { puesto = muro(); } catch (e) { console.warn("Muro sin luz:", e.message); } };
+  const empezar = () => { if (!puesto && nivel() !== "apagadas" && !document.querySelector("[data-muro=no]")) try { puesto = muro(); } catch (e) { console.warn("Muro sin luz:", e.message); } };
   empezar();
   avisos.addEventListener("luces", empezar);
 })();
