@@ -5,6 +5,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
 import {deflateSync} from 'node:zlib';
 
 const AQUI = dirname(fileURLToPath(import.meta.url)), RAIZ = join(AQUI, '../..'), lee = f => readFileSync(join(RAIZ, f), 'utf8'), pide = createRequire(import.meta.url);
@@ -78,6 +79,14 @@ test('con la ficha del personaje, los nodos van primero a la Fuerza y la Destrez
   for (const [e, a] of Object.entries(pobre.tal.atributos)) for (const k of 'FDI') assert.equal(a.equipo[k], Math.max(0, a.pide[k] - a.tiene[k] - 5 * a.nodos[k]), `${e}, ${k}`);
 });
 
+// Los tres números se copian un día, y después se sigue subiendo
+test('lo que se pone después de copiar la ficha cuenta como dice la página, y no se vuelve a pedir', () => {
+  const con = ruta.slice(0, 20), ficha = {F: 7, D: 7, I: 400, con}, al = n => plan({ejercito: WITCH, pasivas: ruta.slice(0, n), ficha, ...rapido}).tal, primero = al(20);
+  for (const n of [21, 30, 45, 60]) assert.deepEqual(al(n).elegir, primero.elegir, `con ${n} puntos`);
+  // Sin saber cuándo se copió, se toma como recién copiada
+  const {con: _, ...suelta} = ficha; assert.deepEqual(plan({ejercito: WITCH, pasivas: con, ficha: suelta, ...rapido}).tal.elegir, primero.elegir);
+});
+
 // Quien se salió de la ruta: un rodeo por el árbol desde el inicio de su clase
 function rodeo(clase, cuantas, semilla) {
   const G = M.grafo(clase), dentro = new Set([G.raiz]), l = []; let s = semilla;
@@ -122,6 +131,16 @@ test('cada partida va a su personaje, también si solo entró a recolocar puntos
   assert.ok(!JSON.stringify(l).includes('Uno'), 'el nombre del personaje no sale del lector');
 });
 
+test('a través del resumen común sale lo mismo, y cada personaje con su número', () => {
+  const Resumen = vm.runInNewContext(lee('portal/js/resumen.js') + ';Resumen', {TextEncoder}), pasa = texto => { const r = Resumen(); r.anota(texto); return personajes(r.texto()); };
+  const texto = entra() + sube('Uno', 'Bruja', 2) + ruta.slice(0, 9).map(pone).join('') + quita(ruta[8]) + linea(': Has recibido 2 puntos de habilidades pasivas.') + pone('AscendancyWitch1Notable10') + linea('#Otro: hola') + entra() + sube('Dos', 'Duelist', 7) + pone(EJERCITOS.builds['duelista-escudero'].ruta[0]) + entra() + pone(ruta[8]) + entra() + sube('Uno', 'Infernalista', 9);
+  const directo = personajes(texto), resumido = pasa(texto);
+  assert.deepEqual(resumido.map(({id, ...p}) => p), directo.map(({id, ...p}) => p)); assert.equal(directo.length, 2);
+  assert.deepEqual(directo.map(p => p.id), [null, null], 'leído sin resumir, el nombre no se da ni cambiado'); assert.ok(resumido.every(p => /^[0-9a-f]{16}$/.test(p.id))); assert.notEqual(resumido[0].id, resumido[1].id);
+  // El número es siempre el mismo: así se reconoce a cada uno al volver a leer
+  assert.equal(pasa(texto + entra() + sube('Uno', 'Infernalista', 10) + sube('Vecino', 'Monje', 80))[0].id, resumido[0].id);
+});
+
 test('un registro que empieza tarde lo dice', () => { assert.equal(personajes(entra() + sube('Uno', 'Witch', 40) + pone(ruta[0]))[0].entero, false); });
 
 test('un código de Path of Building trae el personaje y su ficha', async () => {
@@ -135,7 +154,7 @@ test('un código de Path of Building trae el personaje y su ficha', async () => 
 test('cada ejército tiene su archivo para el juego, sin las pasivas del árbol y con las de su ascendencia', () => {
   const claves = new Set(PASIVAS.claves.split(' ')); new Function('window', builds.map(([id]) => lee(`optimizador/datos/juego/${id}.js`)).join('\n'))(ventana);
   for (const [id] of builds) { const f = ventana.JUEGO[id]; assert.ok(f.passives.length >= 8 && f.passives.every(p => p.id.startsWith('Ascendancy')), id); assert.ok(f.skills.length && f.ascendancy, id); assert.ok(!f.passives.some(p => claves.has(p.id))); }
-  // El juego llama a cada pasiva por la clave de su clase, y así van en los archivos de las guías
+  // El juego llama a cada pasiva por la clave del árbol base, y así van en los archivos de las guías
   const guia = JSON.parse(lee(`guias/builds/${WITCH}.build`)).passives.slice(0, ruta.length).map(p => p.id); assert.deepEqual(ruta.map(i => A.clave(i)), guia);
 });
 

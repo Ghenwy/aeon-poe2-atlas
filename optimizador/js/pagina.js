@@ -8,8 +8,8 @@
   const puntosDe = (n) => `${n} ${n === 1 ? "punto" : "puntos"}`, efecto = (p) => p.txt.replace(/\n/g, ". ");
 
   /* ---------- Lo que se recuerda ---------- */
-  // aProposito: el ejército lo ha escogido el jugador, y no la página
-  const NADA = { personajes: [], cual: 0, ejercito: null, aProposito: false };
+  // aProposito: el ejército lo ha escogido el jugador, y no la página. leido: de cuándo es el registro del que salen los personajes
+  const NADA = { personajes: [], cual: 0, ejercito: null, aProposito: false, leido: null };
   let memoria = { ...NADA };
   try { memoria = { ...memoria, ...JSON.parse(localStorage.getItem(GUARDADO)) }; } catch { /* sin memoria se empieza de cero */ }
   const recuerda = () => { try { localStorage.setItem(GUARDADO, JSON.stringify(memoria)); } catch { /* navegación privada */ } };
@@ -79,16 +79,24 @@
   }
   const comoSeLlama = (p) => { const c = PASIVAS.clases.find((x) => x.en === p.clase)?.es ?? "Clase desconocida"; return PASIVAS.ascendencias[p.asc]?.[0] ?? c; };
 
+  // El registro se lee siempre a través del resumen común: del archivo o de lo que guardó otra página sale lo mismo
+  function personajesDe(texto) { const registro = Registro(A); registro.lee(texto); return registro.personajes(); }
   async function leeArchivo(archivo) {
     if (!archivo) return;
-    const registro = Registro(A), lector = archivo.stream().pipeThrough(new TextDecoderStream()).getReader();
+    const resumen = Resumen(), lector = archivo.stream().pipeThrough(new TextDecoderStream()).getReader();
     avisa(`Leyendo ${archivo.name}…`);
-    try { for (let leido = 0; ;) { const { value, done } = await lector.read(); if (done) break; registro.lee(value); leido += value.length; if (archivo.size > 3e7) avisa(`Leyendo… ${Math.min(99, Math.round((leido / archivo.size) * 100))} %`); } } catch { return avisa("El navegador no ha podido abrir ese archivo. Prueba otra vez."); }
-    const l = registro.personajes();
+    try { for (let leido = 0; ;) { const { value, done } = await lector.read(); if (done) break; resumen.anota(value); leido += value.length; if (archivo.size > 3e7) avisa(`Leyendo… ${Math.min(99, Math.round((leido / archivo.size) * 100))} %`); } } catch { return avisa("El navegador no ha podido abrir ese archivo. Prueba otra vez."); }
+    const l = personajesDe(resumen.texto());
     if (!l.length) return avisa("Ahí no hay ningún personaje. Tiene que ser Client.txt, de la carpeta logs del juego.");
-    estrena(l);
+    estrena(l, resumen.guarda() ?? new Date().toISOString());
   }
-  function estrena(personajes) {
+  function estrena(personajes, leido = null) {
+    // Los tres números los escribió el jugador: al volver a leer, siguen con su personaje
+    for (const p of personajes) {
+      p.ficha ??= memoria.personajes.find((x) => x.id && x.id === p.id)?.ficha;
+      if (p.ficha) p.ficha.con ??= p.pasivas;
+    }
+    memoria.leido = leido;
     memoria.personajes = personajes;
     memoria.cual = Math.max(0, personajes.findIndex((p) => compatibles(p).length));
     avisa(null);
@@ -98,6 +106,17 @@
     camino = "tal"; desplegado = false;
     memoria.ejercito = elegido(pj());
     actualiza(true, estreno);
+  }
+
+  // Los tres números de la ficha, si están los tres
+  const fichaDe = (p) => Object.keys(NOMBRE).every((k) => Number.isFinite(p?.ficha?.[k])) ? p.ficha : null;
+
+  // Lo último que se ha leído, aquí o en otra página de AEON. Lo que se puso a mano o con un código no se pisa
+  function empieza() {
+    const p = pj(), guardado = !p || p.cuando ? Resumen.lee() : null, l = guardado && guardado.cuando > (memoria.leido ?? "") ? personajesDe(guardado.texto) : [];
+    if (l.length) return estrena(l, guardado.cuando);
+    memoria.ejercito = elegido(p);
+    actualiza(true, !!p);
   }
 
   /* ---------- Cuentas ---------- */
@@ -116,7 +135,7 @@
     clearTimeout(espera);
     espera = setTimeout(() => { document.body.classList.add("calculando"); $("nota").textContent = "…"; $("nota-texto").textContent = "Buscando el mejor reparto para ti. Son unos segundos."; }, 160);
     let r;
-    try { r = await calculo.plan({ ejercito: memoria.ejercito, pasivas: p?.pasivas ?? [], puntos: p?.puntos ?? 0, ficha: Object.keys(NOMBRE).every((k) => Number.isFinite(p?.ficha?.[k])) ? p.ficha : null, segs: 0.9 }); } catch (e) { console.error(e); clearTimeout(espera); return avisa("Las cuentas han fallado. Recarga la página y prueba otra vez."); }
+    try { r = await calculo.plan({ ejercito: memoria.ejercito, pasivas: p?.pasivas ?? [], puntos: p?.puntos ?? 0, ficha: fichaDe(p), segs: 0.9 }); } catch (e) { console.error(e); clearTimeout(espera); return avisa("Las cuentas han fallado. Recarga la página y prueba otra vez."); }
     if (!r) return; // lo ha cancelado otro cambio
     clearTimeout(espera);
     document.body.classList.remove("calculando");
@@ -129,11 +148,13 @@
   /* ---------- Pintar ---------- */
   function pintaPersonaje() {
     const p = pj(), hay = !!p && !p.aMano;
-    $("entrar").hidden = hay; $("entrada").hidden = hay; $("ficha").hidden = !p; $("secundarias").hidden = !p;
+    $("entrar").hidden = hay; $("entrada").hidden = hay; $("ficha").hidden = !p; $("secundarias").hidden = !p; $("leido").hidden = !p?.cuando || !memoria.leido;
     if (!p) return;
     const varios = memoria.personajes.length > 1;
     $("nombre").hidden = varios; $("personajes").hidden = !varios;
     $("nombre").textContent = hay ? `${comoSeLlama(p)}, nivel ${p.nivel}` : comoSeLlama(p);
+    if (memoria.leido) $("leido").textContent = `Registro leído el ${new Date(memoria.leido).toLocaleString("es-ES", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" })}. Cuando subas, vuelve a leerlo.`;
+    $("olvidar").textContent = p.cuando ? "Olvidar mi registro" : "Quitar este personaje";
     const libres = p.puntos - p.pasivas.length;
     $("puntos").textContent = `${puntosDe(p.pasivas.length)} en el árbol${hay ? libres ? ` y ${libres} sin gastar` : ", todos gastados" : ""}`;
     $("personajes").replaceChildren(...memoria.personajes.map((x, i) => { const o = crea("option", "", `${comoSeLlama(x)}, nivel ${x.nivel}`); o.value = i; o.selected = i === memoria.cual; return o; }));
@@ -269,7 +290,9 @@
     $("elige").textContent = dicho.length ? `Elige ${enLista(dicho)}.${lugares("I").length ? " En los demás, Inteligencia." : ""}` : lugares("I").length ? "Elige Inteligencia en todos los nodos de atributo que te quedan." : "No te quedan nodos de atributo en la ruta.";
     // Lo que se eligió en los que ya tiene no sale en el registro. Se dice con qué contamos, para que lo compruebe
     const puestos = Object.keys(NOMBRE).map((k) => [v.ruta.slice(0, v.desde).filter((id) => v.elegir[id] === k).length, NOMBRE[k]]).filter(([c]) => c).map(([c, n]) => `${c} en ${n}`);
-    $("de-ficha").textContent = `Copia los tres números de tu ficha del juego, que se abre con la tecla C, y ajustamos la cuenta a tu equipo.${puestos.length ? ` Sin ellos contamos con que, de los nodos de atributo que ya tienes, pusiste ${enLista(puestos)}.` : ""}`;
+    $("de-ficha").textContent = fichaDe(p)
+      ? `${puestos.length ? `Desde que copiaste estos números contamos con que has puesto ${enLista(puestos)}. ` : ""}Si cambias de equipo, cópialos otra vez.`
+      : `Copia los tres números de tu ficha del juego, que se abre con la tecla C, y ajustamos la cuenta a tu equipo.${puestos.length ? ` Sin ellos contamos con que, de los nodos de atributo que ya tienes, pusiste ${enLista(puestos)}.` : ""}`;
     const ETAPA = { campana: "En campaña", mapas: "En mapas", final: "Al final" }, etapas = Object.entries(v.atributos);
     $("cuenta-atributos").replaceChildren(...etapas.map(([e, x]) => {
       const falta = Object.keys(NOMBRE).filter((k) => x.equipo[k] > 0).map((k) => `${x.equipo[k]} de ${NOMBRE[k]}`);
@@ -318,13 +341,13 @@
     const p = pj(); if (p?.aMano && (!p.tocado || p.clase !== suClase())) aMano(p.tocado ? 0 : p.pasivas.length);
     actualiza(true);
   };
-  $("olvidar").onclick = () => { memoria = { ...NADA }; memoria.ejercito = elegido(null); camino = "tal"; actualiza(true); };
+  // Olvidar borra también el resumen que comparten las páginas. Al quitar un personaje puesto a mano vuelven los del registro, si los hay
+  $("olvidar").onclick = () => { if (pj()?.cuando) Resumen.olvida(); memoria = { ...NADA }; camino = "tal"; empieza(); };
   $("mas").onclick = () => { desplegado = !desplegado; pintaPasos(vista()); };
   // Se guarda cada número según se escribe. La cuenta no los usa hasta que están los tres
-  for (const k of Object.keys(NOMBRE)) $("tiene-" + k).onchange = (e) => { const p = pj() ?? aMano(0), f = { ...p.ficha }; if (e.target.value === "") delete f[k]; else f[k] = +e.target.value; p.ficha = f; actualiza(); };
+  for (const k of Object.keys(NOMBRE)) $("tiene-" + k).onchange = (e) => { const p = pj() ?? aMano(0), f = { ...p.ficha }; if (e.target.value === "") delete f[k]; else f[k] = +e.target.value; p.ficha = { ...f, con: p.pasivas }; actualiza(); };
   $("bajar").onclick = baja;
 
   ponBarra(0);
-  memoria.ejercito = elegido(pj());
-  actualiza(true, !!pj());
+  empieza();
 })();

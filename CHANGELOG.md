@@ -15,6 +15,14 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Tu ruta se guarda como archivo para el planificador del juego.
 - Las cuentas usan el equipo de referencia de cada guía, no el tuyo. Ningún reparto se ha jugado todavía.
 
+## Sin publicar · El registro, una sola vez
+
+### Optimizador
+
+- **Se acuerda de tu registro.** En tu navegador queda un resumen sin nombres ni chat. Dice de cuándo es y puedes borrarlo con «Olvidar mi registro».
+- Al volver a leerlo ya no pierde los tres atributos que copiaste, y cuenta los nodos que hayas puesto desde entonces.
+- En el móvil, el nombre del personaje ya no se corta.
+
 ## Sin publicar · Cambia de cetro
 
 ### Guías
