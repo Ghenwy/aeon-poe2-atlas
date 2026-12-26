@@ -5,8 +5,9 @@
     // La dirección puede nombrar una guía o una de sus partes, como #bruja-liche-gemas
     const meta = document.getElementById(decodeURIComponent(location.hash.slice(1))), v = meta && meta.closest('.build'); actual = v || actual;
     if (barra) { builds.forEach(b => b.hidden = b !== actual); barra.querySelectorAll('a').forEach(a => a.hash === '#' + actual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
-    if (v) (barra && v === meta ? barra : meta).scrollIntoView();
+    // Antes de bajar: el árbol de la guía que aparece empuja lo que tiene debajo, y se llegaría a otra parte
     window.montarVisores && window.montarVisores();
+    if (v) (barra && v === meta ? barra : meta).scrollIntoView();
   };
   if (builds.length) { addEventListener('hashchange', muestra); muestra(); }
 })();
