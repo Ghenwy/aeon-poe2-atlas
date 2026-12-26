@@ -2,7 +2,7 @@
  "name": "La forja de terracota (Guerrero, Herrero de Kitava)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/guerrero.html#guerrero-herrero",
- "description": "15 soldados de barro, dos más que el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
+ "description": "15 soldados de barro, dos más que el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Warrior3",
  "passives": [
   {
@@ -35,23 +35,23 @@
   },
   {
    "id": "strength6",
-   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
+   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Enjambre mortal\nElige Inteligencia"
   },
   {
    "id": "strength7",
-   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
+   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Enjambre mortal\nElige Inteligencia"
   },
   {
    "id": "strength8",
-   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
+   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Enjambre mortal\nElige Inteligencia"
   },
   {
    "id": "intelligence34",
-   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
+   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Enjambre mortal\nElige Inteligencia"
   },
   {
    "id": "intelligence33_",
-   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
+   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Enjambre mortal\nElige Inteligencia"
   },
   {
    "id": "minion_offence1",
@@ -67,23 +67,23 @@
   },
   {
    "id": "intelligence40",
-   "additional_text": "<gold>{Punto 16 de 110}\nTramo: Liderazgo audaz\nElige Fuerza"
+   "additional_text": "<gold>{Punto 16 de 110}\nTramo: Liderazgo audaz\nElige Inteligencia"
   },
   {
    "id": "intelligence39",
-   "additional_text": "<gold>{Punto 17 de 110}\nTramo: Liderazgo audaz\nElige Destreza"
+   "additional_text": "<gold>{Punto 17 de 110}\nTramo: Liderazgo audaz\nElige Inteligencia"
   },
   {
    "id": "intelligence37",
-   "additional_text": "<gold>{Punto 18 de 110}\nTramo: Liderazgo audaz\nElige Destreza"
+   "additional_text": "<gold>{Punto 18 de 110}\nTramo: Liderazgo audaz\nElige Fuerza"
   },
   {
    "id": "intelligence83",
-   "additional_text": "<gold>{Punto 19 de 110}\nTramo: Liderazgo audaz\nElige Destreza"
+   "additional_text": "<gold>{Punto 19 de 110}\nTramo: Liderazgo audaz\nElige Fuerza"
   },
   {
    "id": "intelligence35_",
-   "additional_text": "<gold>{Punto 20 de 110}\nTramo: Liderazgo audaz\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 20 de 110}\nTramo: Liderazgo audaz\nElige Fuerza"
   },
   {
    "id": "spells53",
@@ -103,15 +103,15 @@
   },
   {
    "id": "intelligence88",
-   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
    "id": "intelligence16",
-   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
    "id": "intelligence86",
-   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
    "id": "minion_defence20",
@@ -159,15 +159,15 @@
   },
   {
    "id": "intelligence38",
-   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Carne cristalina\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Carne cristalina\nElige Destreza"
   },
   {
    "id": "intelligence2",
-   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Carne cristalina\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Carne cristalina\nElige Destreza"
   },
   {
    "id": "intelligence49",
-   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Carne cristalina\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Carne cristalina\nElige Destreza"
   },
   {
    "id": "minion_offence41",

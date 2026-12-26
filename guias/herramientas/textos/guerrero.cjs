@@ -37,7 +37,7 @@ const TITAN = [
   [24807, 'Un 50 % más de la armadura que lleves en el pecho.']
 ];
 const HERRERO = [
-  [47184, 'Una copia de tu maza que pelea sola. Va primera porque se nota cuando más falta hace: al empezar, con pocos soldados. Al final suma {sin:arma}, así que si necesitas dos puntos, son los primeros que puedes devolver.'],
+  [47184, 'Una copia de tu maza que pelea sola, sin gastar Espíritu. Va primera porque la otra rama te obliga a quitarte Amanecer envolvente, y todavía te hace falta. Al final suma {sin:arma}: si necesitas dos puntos, son los primeros que puedes devolver.'],
   [9988, 'Abre las tres que siguen. Desde aquí, en el pecho solo puedes llevar una armadura normal, y cada una de las tres le suma 200 de armadura.'],
   [22908, 'Un 30 % más de Espíritu. Descontando el que daría una armadura rara, son dos soldados más que el Titán.'],
   [61039, 'Un 75 % de resistencia al fuego, de golpe. Con tanto único, las resistencias son lo que más cuesta encontrar.'],
@@ -50,7 +50,7 @@ const SIN_PROBAR = 'Sin probar en partida. El daño base de los espectros sí co
 const campana = x => Object.values({
   1: 'Niveles 1 a 21: juega de Guerrero de maza, con los puntos cerca de tu inicio. Luego los devuelves: hasta el punto {primera} esta ruta casi solo da atributos.',
   10: 'Nivel 10: con los 30 de Espíritu del Rey de las nieblas, Estandarte de guerra. Mientras pegues tú, ese 25 % más es para ti. Pide 13 de Destreza y empiezas con 7. Desde el 15, engarza la Runa de renombre en los guantes.',
-  22: 'Nivel 22, La ciudad perdida: talla Vincular espectro y captura un Soldado de terracota. Hoy montas el ejército: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1. Ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. Cambia el estandarte por el Enjambre voraz.',
+  22: 'Nivel 22, La ciudad perdida: talla Vincular espectro y captura un Soldado de terracota. Hoy montas el ejército: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1. {dia} Ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. Cambia el estandarte por el Enjambre voraz.',
   23: 'Desde el mismo nivel 22, Foco sísmico. Es tu golpe hasta el final. Con Roca escurridiza I ya salen rocas al gritar, hasta ocho.',
   55: 'Acto 5: con el Espíritu del Corazón de la plaga, vuelve a poner el estandarte.', ...x
 });

@@ -42,7 +42,7 @@ const DISCIPULA = [
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => Object.values({
   1: 'Niveles 1 a 21: sube con tus hechizos y, desde el nivel 10, con Enjambre voraz. Los puntos del árbol ya van en esta ruta: el primero que ayuda a tus esbirros es el {primera}.',
-  22: 'Nivel 22, primera ascendencia: Barya de Kelari y Engaño de Kelari. Ese día deja los hechizos y ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. El Timbre pide 31 de Fuerza: con los nodos de atributo la tienes en el punto {fuerza}. No te pongas antes Amanecer: la Inteligencia deja de darte maná.',
+  22: 'Nivel 22, primera ascendencia: Barya de Kelari y Engaño de Kelari. Ese día deja los hechizos y ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. {dia} No te pongas antes Amanecer: la Inteligencia deja de darte maná.',
   38: 'Segunda ascendencia: La cuarta enseñanza.', 66: 'Tercera ascendencia: Rituales sagrados. La cuarta, Barya de Navira y Maldición de Kelari.', ...pasos
 });
 const TALLA = 'Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';

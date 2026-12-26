@@ -44,7 +44,7 @@ const ESTRATEGA = [
 const campana = pasos => Object.values({
   1: 'Niveles 1 a 37: juega de ballestero, con Granada explosiva y, desde el nivel 31, Granada de aceite. Pon los puntos cerca de tu inicio: luego los devuelves. Aquí el camino hasta las pasivas de esbirros es largo, y hasta el punto {primera} la ruta solo da atributos.',
   10: 'Nivel 10: Enjambre voraz. Funciona igual con la ballesta en la mano. Pide 21 de Inteligencia y empiezas con 7: búscala en el equipo o en tres nodos de atributo.',
-  39: 'Cuelga la ballesta y ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. El Timbre pide 31 de Fuerza: el árbol te marca en qué nodos cogerla.',
+  39: 'Cuelga la ballesta y ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. {dia}',
   40: 'Al final del acto 3, en la Biblioteca de Kamasa, captura con Vincular espectro una Guardia vaal de las que tiran granadas. Hasta que llegues, un Arbalestero levantado de El pasaje de la traidora, en el acto 2, hace el apaño.', ...pasos
 });
 const OFICIO = ' Hoy cambias de oficio: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1.';

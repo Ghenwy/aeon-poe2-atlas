@@ -3,7 +3,8 @@
 const { ninja, mob, cc, JOYAS_COMP, ESPIRITU, FUENTES } = require('./textos/comun.cjs'), bruja = require('./textos/bruja.cjs'), druida = require('./textos/druida.cjs'), cazadora = require('./textos/cazadora.cjs'), exploradora = require('./textos/exploradora.cjs'), hechicera = require('./textos/hechicera.cjs'), mercenario = require('./textos/mercenario.cjs'), guerrero = require('./textos/guerrero.cjs');
 
 module.exports = {
-  fecha: '24-12-2026', parche: '1.0.1', poblacion: 124057, NOTA: { ...bruja.NOTA, ...druida.NOTA, ...hechicera.NOTA, ...mercenario.NOTA }, ANTES: { ...bruja.ANTES, ...druida.ANTES }, APOYO: bruja.APOYO, ESPIRITU, FUENTES,
+  // fecha: la de los porcentajes de uso de poe.ninja. revisada: la última vez que se repasaron las guías enteras
+  fecha: '24-12-2026', revisada: '26-12-2026', parche: '1.0.1', poblacion: 124057, NOTA: { ...bruja.NOTA, ...druida.NOTA, ...hechicera.NOTA, ...mercenario.NOTA }, ANTES: { ...bruja.ANTES, ...druida.ANTES }, APOYO: bruja.APOYO, ESPIRITU, FUENTES,
   // Carpeta de filtros/ y el archivo de cada clase. Los genera herramientas/genera-filtros.mjs, en la raíz
   filtros: { version: '1.0.3a', bruja: 'AEON - Bruja', druida: 'AEON - Druida', cazadora: 'AEON - Cazadora', exploradora: 'AEON - Exploradora', hechicera: 'AEON - Hechicera', mercenario: 'AEON - Mercenario', guerrero: 'AEON - Guerrero', duelista: 'AEON - Duelista' },
   tipos: {

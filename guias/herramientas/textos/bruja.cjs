@@ -93,7 +93,7 @@ module.exports = {
   builds: {
     'bruja-zombis': {
       nombre: 'Los que no mueren', asc: 'Witch1', tipo: 'zombis', prueba: 'propia', tropa: 'Zombis', para: 'Estás en campaña o en los primeros mapas y quieres andar y no hacer nada más.',
-      resumen: '{uds:eterno} zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña matan {campana:bruja-guerreros} andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro.',
+      resumen: '{uds:eterno} zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: el {hoy} costaban {cuesta:Hand of Weeping Black} y {cuesta:Umbilicus Immortalis}. En campaña matan {campana:bruja-guerreros} andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro.',
       uso: '38 personajes llevan la Mano de lágrimas negras y el 82 % levanta zombis con ella. 14 llevan el Umbilicus Immortalis. No hemos encontrado a nadie que junte los dos: lo demás es cuenta nuestra.',
       fuentes: [ninja('items=Hand+of+Weeping+Black', 'quién lleva la Mano,'), ninja('items=Umbilicus+Immortalis', 'quién lleva el Umbilicus,'), { t: 'poe2db, Mano de lágrimas negras', u: 'https://poe2db.tw/sp/Hand_of_Weeping_Black' }, { t: 'poe2db, Umbilicus Immortalis', u: 'https://poe2db.tw/sp/Umbilicus_Immortalis' }],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador'], notas: { guardia: GUARDIA + ' Se llevan el Espíritu que los zombis no gastan.' },

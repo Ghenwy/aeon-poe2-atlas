@@ -12,6 +12,18 @@ const {ARBOL: A, BUILDS: B} = ventana, OCULTA = 7, NOMBRE = 3;
 const vecinos = {}; for (let i = 0; i < A.e.length; i += 2) { const [a, b] = [A.e[i], A.e[i + 1]]; (vecinos[a] ??= []).push(b); (vecinos[b] ??= []).push(a); }
 const paginas = ['index.html', 'objetos.html', 'espectros.html', 'metodo.html', ...readdirSync(join(RAIZ, 'clases')).map(f => 'clases/' + f)];
 
+// El fallo que hubo: la Fuerza de las asistencias del acto 4 se llevaba los primeros nodos, y a nivel 22 no se podía llevar Vincular espectro
+test('el día en que se monta el ejército, el árbol cubre el Timbre y Vincular espectro, o la guía dice cuánto falta', () => {
+  const BASE = {druida: [11, 11], cazadora: [7, 7], exploradora: [7, 7], hechicera: [7, 15], mercenario: [11, 7], guerrero: [15, 7]}, PUNTOS = {mercenario: 49};
+  for (const [id, b] of Object.entries(B)) {
+    const cl = id.split('-')[0]; if (!BASE[cl]) continue;
+    const primeros = b.ruta.slice(0, PUNTOS[cl] || 26), con = a => primeros.filter(p => b.elegir[p] === a).length * 5, [f, i] = BASE[cl], html = lee(`clases/${cl}.html`), ficha = html.slice(html.indexOf(`<article class="build" id="${id}"`)), paso = ficha.match(/Hacen falta [^<]*?(?:ya los tienes|amuleto)\./)[0];
+    assert.ok(f + con('Fuerza') >= 26, `${id}: ${f + con('Fuerza')} de Fuerza`);
+    // Alguna pasiva de la ruta también da atributos: se deja un margen de uno o dos nodos
+    if (/41 de Inteligencia/.test(paso)) assert.ok(i + con('Inteligencia') >= 31, `${id}: ${i + con('Inteligencia')} de Inteligencia. ${paso}`);
+  }
+});
+
 for (const [id, b] of Object.entries(B)) {
   test(`${id}: cada punto se puede comprar en su orden`, () => {
     const tiene = new Set(b.inicio); assert.ok(b.inicio.length >= 1);

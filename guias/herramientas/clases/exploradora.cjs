@@ -16,7 +16,7 @@ const g = (e, t, x) => ({ t, ...x, sop: engarces(e, SOP[t], t) });
 const plan = (e, ofrenda) => [g(e, 'enjambre'), g(e, 'lobos'), ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []), g(e, e === 'campana' ? 'hormiga' : 'picadora', { n: 'resto' })];
 /* rastreadora: Buscador de caminos deja empezar también por el inicio de la Hechicera y da cuatro puntos; con los dos nodos pequeños son seis, y los seis se tienen ya en campaña. tiradora: ninguno de sus notables llega a los esbirros */
 const ASC = { rastreadora: { op: { raices: ['Sorceress'] }, N1: 66, N2: 116, arbol: 'exploradora-arbol' }, guerrero: { op: { raices: ['Warrior'] }, N1: 66, N2: 116, arbol: 'exploradora-arbol-guerrero' }, tiradora: { arbol: 'exploradora-arbol-tiradora' } };
-const build = o => ({ clase: 'Ranger', o, con: x => build({ ...o, ...x }), perfil: {}, ...ASC[o.asc], equipo: etapa(e => ({ ...base(e, o.ofrenda), plan: plan(e, o.ofrenda) })) });
+const build = o => ({ clase: 'Ranger', cambio: { deCero: 1 }, o, con: x => build({ ...o, ...x }), perfil: {}, ...ASC[o.asc], equipo: etapa(e => ({ ...base(e, o.ofrenda), plan: plan(e, o.ofrenda) })) });
 const con = asc => ({ 'exploradora-marabunta': build({ asc, variantes: { ofrenda: { ofrenda: 1 } } }) });
 module.exports = {
   SOP, build, builds: con('rastreadora'),

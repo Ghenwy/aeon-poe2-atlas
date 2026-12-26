@@ -29,7 +29,7 @@ const plan = (e, { asc, lobos, ofrenda }) => [g(e, 'enjambre', asc === 'estrateg
   g(e, 'guardia', { n: 'resto', ...(asc === 'gemita' ? { factor: CALIDAD(e) } : {}) })];
 // mandos: una orden cada diez segundos, menos lo que ahorra la recuperación. tipos: el enjambre, los granaderos y la artillería, para la pasiva A tus órdenes
 const PERFIL = { gemita: {}, estratega: { mandos: .15, tipos: 3 }, cazador: {} }, VARIANTES = { lobos: { lobos: 1 }, ofrenda: { ofrenda: 1 } };
-const build = o => ({ clase: 'Mercenary', o, con: x => build({ ...o, ...x }), perfil: PERFIL[o.asc], arbol: o.asc === 'cazador' ? 'mercenario-arbol-cazador' : 'mercenario-arbol', equipo: etapa(e => ({ ...mezcla(base(e, o.ofrenda), ASC[o.asc](e)), plan: plan(e, o) })) });
+const build = o => ({ clase: 'Mercenary', cambio: { nivel: 38, puntos: 49, deCero: 1 }, o, con: x => build({ ...o, ...x }), perfil: PERFIL[o.asc], arbol: o.asc === 'cazador' ? 'mercenario-arbol-cazador' : 'mercenario-arbol', equipo: etapa(e => ({ ...mezcla(base(e, o.ofrenda), ASC[o.asc](e)), plan: plan(e, o) })) });
 module.exports = {
   SOP, build, builds: { 'mercenario-cohorte': build({ asc: 'gemita', variantes: VARIANTES }), 'mercenario-compania': build({ asc: 'estratega', variantes: VARIANTES }) },
   // El mismo ejército con la otra ascendencia: solo sirve para buscar su árbol y comparar

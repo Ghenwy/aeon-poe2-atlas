@@ -72,9 +72,9 @@ module.exports = {
       ascendencia: RASTREADORA, extras: [MALICIA, DESESPERACION], notas: { picadora: 'Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. Un espectro sube con su gema: no hace falta volver a capturarlo.' },
       equipo: EQUIPO,
       campana: Object.values({
-        1: 'Niveles 1 a 21: sube como arquera. Desde el nivel 10, con Enjambre voraz. Los puntos del árbol, donde quieras cerca de tu inicio: luego los devuelves.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo.',
+        1: 'Niveles 1 a 21: sube como arquera. Desde el nivel 10, con Enjambre voraz: pide 21 de Inteligencia y empiezas con 7, así que búscala en el equipo o en tres nodos de atributo. Los puntos del árbol, donde quieras cerca de tu inicio: luego los devuelves.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo.',
         22: 'Nivel 22, primera ascendencia: Buscador de caminos, con el Camino de la hechicera. Hasta hoy no podías comprar en su zona. Devuelve tus puntos al Encapuchado, que cobra en oro, y empieza la ruta de esta guía desde el punto 1.',
-        23: 'Ese día deja el arco por Timbre de trinchera y un Cetro de augurio. El Timbre pide 31 de Fuerza: con los nodos de atributo la tienes en el punto {fuerza}. Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.',
+        23: 'Ese día deja el arco por Timbre de trinchera y un Cetro de augurio. {dia} Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.',
         26: 'Nivel 26: Manada de lobos.', 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 38: 'Segunda ascendencia: Sabiduría del trotamundos. De camino hay otro punto de pasivas.',
         64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.', 66: 'Tercera ascendencia: Persecución implacable. La cuarta, Prácticas sostenibles.'
       }),

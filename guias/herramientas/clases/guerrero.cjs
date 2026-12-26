@@ -26,7 +26,7 @@ const g = (e, t, x) => ({ t, ...x, sop: engarces(e, SOP[t], t) });
 const plan = (e, { asc, rocas, tropa = 'terracota' }) => [g(e, 'enjambre'), ...(asc === 'herrero' ? [g(e, 'arma')] : []), ...(e === 'campana' ? [] : [g(e, 'estandarte')]), ...(rocas ? [{ t: 'piedras', nivel: 20, sop: ['Brutality II', 'Heft', 'Rapid Attacks II'] }] : []), g(e, tropa, { n: 'resto' })];
 const VARIANTES = { rocas: { rocas: 1 } };
 // golpeas: contra jefes pegas tú, así que cuentan las pasivas que lo piden
-const build = o => ({ clase: 'Warrior', o, con: x => build({ ...o, ...x }), op: o.asc === 'titan' ? { titan: 1 } : {}, perfil: { golpeas: 1 }, arbol: 'guerrero-arbol', equipo: etapa(e => ({ ...ASC[o.asc](base(e), e), plan: plan(e, o) })) });
+const build = o => ({ clase: 'Warrior', cambio: { deCero: 1 }, o, con: x => build({ ...o, ...x }), op: o.asc === 'titan' ? { titan: 1 } : {}, perfil: { golpeas: 1 }, arbol: 'guerrero-arbol', equipo: etapa(e => ({ ...ASC[o.asc](base(e), e), plan: plan(e, o) })) });
 module.exports = {
   SOP, build, builds: { 'guerrero-terracota': build({ asc: 'titan', variantes: VARIANTES }), 'guerrero-herrero': build({ asc: 'herrero', variantes: VARIANTES }) },
   // El mismo ejército con la otra, para comparar. Las tres comparten árbol: el que se buscó para el Adalid les sale igual o mejor que los suyos

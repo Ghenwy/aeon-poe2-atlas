@@ -482,4 +482,16 @@ El árbol que se buscó para el Adalid les sienta igual o mejor a los otros dos 
 
 **Sin comprobar.** Cuántas Explosiones fundidas acierta un personaje sin precisión, y qué cuestan los viales de sangre: poe.ninja no los lista.
 
-**Siguiente paso.** Un repaso de calidad de las guías publicadas: los mismos supuestos en todas, y que la campaña de cada una se pueda seguir paso a paso.
+## 26-12-2026 · Repaso de las guías publicadas
+
+**Qué se ha mirado.** Los supuestos de los veintidós ejércitos, uno al lado de otro. Desde qué nivel se puede llevar cada gema y dónde vive cada monstruo, contra los datos del juego. Y si los atributos del árbol llegan a tiempo para cada paso de la campaña.
+
+**Los supuestos son los mismos en todas.** Cambia lo que tiene que cambiar: el cetro, la ascendencia, la maldición y si llevan ofrenda, orden o estandarte.
+
+**El fallo.** El reparto de los nodos de atributo cubría primero toda la Fuerza que piden las asistencias del acto 4. A los 26 puntos, hacia el nivel 22, el Guerrero tenía 75 de Fuerza y 17 de Inteligencia, y Vincular espectro pide 41. La Exploradora y la Cazadora también se quedaban cortas. Con la guía en la mano, el ejército no se podía montar el día que decía.
+
+**Decisión.** `atributos.cjs` cubre antes los días que aprietan: el Enjambre voraz a nivel 10 y, el día del cambio de oficio, el Timbre, el cetro y las gemas que ya se pueden llevar. Cada clase dice cuándo cambia y si ese día devuelve sus puntos. El total de cada etapa no se mueve. El optimizador usa la misma cuenta.
+
+**Una prueba nueva** comprueba que el día del cambio el árbol cubre el Timbre y Vincular espectro.
+
+**Sin comprobar.** Cuántos puntos de pasivas se tienen de verdad a nivel 22: contamos 26.

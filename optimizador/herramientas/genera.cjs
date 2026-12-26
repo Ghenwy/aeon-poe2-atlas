@@ -86,7 +86,7 @@ function conRutasPublicadas(BUILDS, plan) {
 }
 function ejercitos(ventana) {
   const { TROPAS } = deGuias("tropas.cjs"), tablaTropas = apuntaTropas(TROPAS), M = deGuias("motor.cjs"), { calcula } = deGuias("ejercito.cjs"), { evalua } = deGuias("evalua.cjs");
-  const plan = deGuias("plan-calculo.cjs").builds, C = deGuias("contenido.cjs"), { camino } = deGuias("ascendencia.cjs"), { DATOS } = deGuias("arbol.cjs"), gema = deGuias("fuente-gemas.cjs"), { TRAMOS, elige } = deGuias("equipo.cjs"), { atributos, deTropa, NOMBRE } = deGuias("atributos.cjs"), { PROPIAS } = deGuias("textos/comun.cjs");
+  const plan = deGuias("plan-calculo.cjs").builds, C = deGuias("contenido.cjs"), { camino } = deGuias("ascendencia.cjs"), { DATOS } = deGuias("arbol.cjs"), gema = deGuias("fuente-gemas.cjs"), { TRAMOS, elige } = deGuias("equipo.cjs"), { atributos, dias, deTropa, NOMBRE } = deGuias("atributos.cjs"), { PROPIAS } = deGuias("textos/comun.cjs");
   const TRAMO = { campana: TRAMOS[3], mapas: TRAMOS[5], final: TRAMOS[6] }, usadas = new Set(), gemas = {}, builds = {};
   conRutasPublicadas(ventana.BUILDS, plan);
   for (const id of Object.values(C.clases).flatMap((c) => c.builds)) {
@@ -103,6 +103,7 @@ function ejercitos(ventana) {
       habilidades: [...tropas.map((p) => deTropa(p.t)), ...deApoyo.filter((g) => !g.bajo).map((g) => g.g).filter((g) => !PROPIAS.includes(g))].filter(Boolean),
       asistencias: [...tropas.flatMap((p) => ((p.sop || []).length ? p.sop : elige(C.APOYO[p.t] || [], tramo))), ...deApoyo.flatMap((g) => elige(g.aux || [], tramo))],
       equipo: { pide, da } }]; }));
+    pide.campana.antes = dias(pide.campana.habilidades, b.equipo.campana, b.cambio);
     // Las guías sin ejército que calcular ponen todos sus nodos de atributo en uno
     const conCuenta = !!ev.base, todoA = conCuenta ? null : Object.keys(NOMBRE).find((k) => Object.values(publicada.elegir).every((n) => n === NOMBRE[k]));
     if (conCuenta) {

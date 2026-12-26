@@ -39,8 +39,8 @@ const CAMINANTE = [
 ];
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => Object.values({
-  1: 'Niveles 1 a 21: sube con tu lanza. Desde el nivel 10, con Enjambre voraz.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo.', 20: 'Acto 2, primera ascendencia: Protector salvaje.',
-  22: 'Nivel 22: deja la lanza por Timbre de trinchera y un cetro. El Timbre pide 31 de Fuerza: con los nodos de atributo la tienes en el punto {fuerza}. Talla Domar bestia y ve a los Alrededores del Vastiri: el Saqueador del clan del sol te sirve hasta el acto 3.', 26: 'Nivel 26: Manada de lobos. Con Relación de confianza, en el punto {p:Relación de confianza} del árbol, caben los lobos y una bestia. El oso no cuenta.',
+  1: 'Niveles 1 a 21: sube con tu lanza. Desde el nivel 10, con Enjambre voraz. Pide 21 de Inteligencia y empiezas con 7: el árbol te marca en qué nodos cogerla.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo.', 20: 'Acto 2, primera ascendencia: Protector salvaje.',
+  22: 'Nivel 22: deja la lanza por Timbre de trinchera y un cetro. {dia} Talla Domar bestia y ve a los Alrededores del Vastiri: el Saqueador del clan del sol te sirve hasta el acto 3.', 26: 'Nivel 26: Manada de lobos. Con Relación de confianza, en el punto {p:Relación de confianza} del árbol, caben los lobos y una bestia. El oso no cuenta.',
   38: 'Acto 3, segunda ascendencia: El orden natural. Vuelve a las Ruinas de la jungla y doma a Puñoplateado poderoso, el gorila de la campaña.', 40: 'Con el Espíritu que sobre, Vincular espectro: Hormigas picadoras, que salen en la misma zona.',
   65: 'Tercera ascendencia, ya en mapas: Equilibrio de Mórrigan. Ese día ponte Marohi Erqi y Dedos de árbol. La cuarta es Idolatría.', ...pasos
 });

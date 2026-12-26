@@ -31,11 +31,11 @@ const CHAMAN = [
 ];
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => Object.values({
-  1: 'Niveles 1 a 21: sube como lobo, con un talismán. Desde el nivel 6, Acometida marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco.', 10: 'Nivel 10: Enjambre voraz.',
+  1: 'Niveles 1 a 21: sube como lobo, con un talismán. Desde el nivel 6, Acometida marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco.', 10: 'Nivel 10: Enjambre voraz. Pide 21 de Inteligencia y empiezas con 11: el árbol te marca en qué nodos cogerla.',
   21: 'Acto 2: recoge el medallón del Valle de los titanes, que da un hueco de vial. Primera ascendencia: Flujo sagrado. Engarza la Runa de liberación, busca un cinturón con dos huecos y no te pongas ningún vial.',
   26: 'Nivel 26: Manada de lobos.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera y cuarta ascendencia: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
 });
-const TALLA = 'Nivel 22: deja el talismán por Timbre de trinchera y un cetro, ponte Amanecer envolvente, que da 100 de Espíritu, y talla Vincular espectro. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
+const TALLA = 'Nivel 22: deja el talismán por Timbre de trinchera y un cetro, ponte Amanecer envolvente, que da 100 de Espíritu, y talla Vincular espectro. {dia} Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
 const PASEO = 'Andando no lances nada. Cada habilidad tuya gasta 5 de furia, y tarda unos dos segundos en volver.';
 const CERCA = 'Desesperación y quédate cerca: lo que da tu cetro solo llega a unos 4 metros.', TRUCO = 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.';
 const SIN_VIALES = 'No llevas viales: el hielo, el sangrado y el veneno te duran lo que duran. Cuidado con las cajas fuertes.', SIN_PROBAR = 'Sin probar en partida. El daño base de los animales sí coincide con medidas del juego: ver el método.';

@@ -2,7 +2,7 @@
  "name": "La marabunta (Exploradora, Rastreadora)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/exploradora.html#exploradora-marabunta",
- "description": "14 hormigas gigantes, una manada de lobos y un enjambre por encima. Muerden cada 0,69 segundos: de los animales que se pueden capturar, ninguno ataca más deprisa. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
+ "description": "14 hormigas gigantes, una manada de lobos y un enjambre por encima. Muerden cada 0,69 segundos: de los animales que se pueden capturar, ninguno ataca más deprisa. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Ranger3",
  "passives": [
   {
@@ -31,11 +31,11 @@
   },
   {
    "id": "intelligence16",
-   "additional_text": "<gold>{Punto 7 de 116}\nTramo: Fuerzas armadas\nElige Fuerza"
+   "additional_text": "<gold>{Punto 7 de 116}\nTramo: Fuerzas armadas\nElige Inteligencia"
   },
   {
    "id": "intelligence86",
-   "additional_text": "<gold>{Punto 8 de 116}\nTramo: Fuerzas armadas\nElige Fuerza"
+   "additional_text": "<gold>{Punto 8 de 116}\nTramo: Fuerzas armadas\nElige Inteligencia"
   },
   {
    "id": "minion_defence20",
@@ -111,11 +111,11 @@
   },
   {
    "id": "intelligence2",
-   "additional_text": "<gold>{Punto 27 de 116}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 27 de 116}\nTramo: Señor de los horrores\nElige Fuerza"
   },
   {
    "id": "intelligence49",
-   "additional_text": "<gold>{Punto 28 de 116}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 28 de 116}\nTramo: Señor de los horrores\nElige Fuerza"
   },
   {
    "id": "attributes14",

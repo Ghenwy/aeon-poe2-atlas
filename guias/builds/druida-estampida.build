@@ -2,7 +2,7 @@
  "name": "La estampida (Druida, Chamán)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html#druida-estampida",
- "description": "10 jabalíes, una manada de lobos y el enjambre. Cada cuatro segundos y medio embisten, y ese golpe pega un 43 % más. Atacan rápido para lo grandes que son. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
+ "description": "10 jabalíes, una manada de lobos y el enjambre. Cada cuatro segundos y medio embisten, y ese golpe pega un 43 % más. Atacan rápido para lo grandes que son. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Druid2",
  "passives": [
   {
@@ -11,11 +11,11 @@
   },
   {
    "id": "intelligence31",
-   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "intelligence30",
-   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
+   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "intelligence29",
@@ -51,11 +51,11 @@
   },
   {
    "id": "attributes14",
-   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
   },
   {
    "id": "attributes13",
-   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
   },
   {
    "id": "attributes83",
