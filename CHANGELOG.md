@@ -2,6 +2,22 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Primero, lo de tu acto
+
+### PathFinder, en la web
+
+- **[«¿Qué me dejo atrás?»](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/index.html) empieza por el acto en el que estás.** En el acto III salía delante una mejora del I. Lo de otros actos queda plegado aparte.
+- **Ya no dice que te dejas algo que puede que tengas.** Las resistencias, la vida y las elecciones no quedan en tu registro: en la ventana compacta te pregunta si la tienes, con Sí y No.
+
+### Portal · 0.15.1
+
+- **En el móvil, la lista de espectros baja la mitad de figuras al abrirse, y la portada, una cuarta parte menos.** Las escenas pedían todas las poses de cada criatura, aunque solo enseñaran una.
+
+### Guías
+
+- El Cosechador de plaga es el espectro más usado y no lo ponemos el primero. Su ficha explica ahora por qué.
+- Las fichas del Rompecostillas y del Entusiasta portaestandarte dicen qué engarzarles.
+
 ## 27-12-2026 · Los espectros ya tienen cara
 
 ### Portal · 0.15.0

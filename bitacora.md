@@ -733,3 +733,16 @@ Seis de las quince criaturas de la lista salían con una llama. Ya tienen figura
 - El recorrido del portal en Chromium se pasaba solo en el PC de desarrollo. Ahora lo pasa también GitHub en cada propuesta, a tres anchos.
 
 **Sin comprobar.** Ninguna de las cinco se ha comparado con la criatura en partida, solo con capturas.
+
+## 27-12-2026 · Escenas más ligeras
+
+La entrada de la lista de espectros enseña nueve criaturas, una de cada, y bajaba las diecinueve poses que tienen entre todas. `traer()`, en `legion.js`, pide ahora tantas poses como unidades caben en la escena. Lo que se ve no cambia: con una unidad siempre salía la primera pose.
+
+| Figuras y fondo de la escena, en un móvil de 390 px | Antes | Ahora |
+|---|---|---|
+| Lista de espectros | 1.253 KB | 662 KB |
+| Portada | 1.095 KB | 797 KB |
+| Bestiario | 865 KB | 688 KB |
+| Guía de la Bruja | 645 KB | 553 KB |
+
+El lanzador de las figuras se niega a arrancar en Windows con el juego abierto. Un render se lleva la gráfica entera, y se había colado uno durante una partida.
