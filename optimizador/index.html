@@ -5,9 +5,9 @@
 <!-- Esta página abre un archivo con tu chat dentro. El propio navegador le impide enviar nada fuera -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
 <link rel="stylesheet" href="../portal/css/aeon.css"><link rel="stylesheet" href="css/optimizador.css"></head>
-<body data-luz="alma">
+<body data-luz="alma" data-muro="no">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera"><a class="marca" href="../portal/index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="../portal/index.html#filtros">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="../portal/bestiario.html">Bestiario</a></nav></header>
+<header class="cabecera"><a class="marca" href="../portal/index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="./index.html" aria-current="page">Optimizador</a><a href="../portal/index.html#filtros">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="../portal/bestiario.html">Bestiario</a></nav></header>
 <main id="contenido" class="mesa">
 <div class="arbol" id="arbol"><canvas aria-hidden="true"></canvas><canvas tabindex="0" role="img" aria-label="Árbol de pasivas"></canvas>
  <div class="zoom"><button type="button" data-zoom="1" aria-label="Acercar">+</button><button type="button" data-zoom="-1" aria-label="Alejar">−</button><button type="button" data-zoom="0">Encajar</button></div>
@@ -54,6 +54,7 @@
 <p>Los números son cálculos. Ninguna ruta se ha jugado entera. <a href="../guias/metodo.html">Cómo se hacen</a>, <a href="../portal/guia-visual.html">guía visual</a> y <a href="https://github.com/Ghenwy/aeon-poe2-atlas">código del proyecto</a>.</p></div></footer>
 <script src="../portal/js/resumen.js"></script>
 <script src="../guias/datos/atlas.js"></script>
+<script src="../portal/js/aeon.js"></script>
 <script src="../guias/datos/arbol.js"></script>
 <script src="datos/arbol.js"></script>
 <script src="datos/ejercitos.js"></script>

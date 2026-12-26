@@ -1,0 +1,39 @@
+/* Laboratorio: un valle inventado y ocho planos. Va después de aeon.css y de guide.css, que ponen casi todo.
+   El camino elegido lleva luz y los objetivos, el color de lo que dan: apagados si faltan, llenos si ya los tienes. */
+.lab .umbral{min-height:0;margin:0 calc(-1*var(--margen));padding-bottom:104px}
+.lab>.losa{margin-top:18px}
+[data-id]{--c:#93a89f}[data-id=spirit]{--c:var(--alma)}[data-id=passive]{--c:var(--oro)}[data-id=boss]{--c:var(--demonio)}[data-id=quest]{--c:var(--escarcha)}[data-id=exit]{--c:var(--hueso)}[data-id=event]{--c:var(--brasa)}
+[data-mark=start]{--c:var(--alma)}[data-mark=river]{--c:var(--escarcha)}[data-mark=exit]{--c:var(--oro)}
+.lab svg{display:block;width:100%}
+.lab svg text,#inspect text{fill:var(--hueso);font:600 16px var(--texto);text-anchor:middle;paint-order:stroke;stroke:#0a1110;stroke-width:5px}
+.curva{fill:none;stroke:#2a3b36}
+.agua{fill:none;stroke:#1f5563;stroke-width:10}.orilla{fill:none;stroke:#6fb3c4}
+.senda{fill:none;stroke:#6d8a80;stroke-width:3;stroke-dasharray:4 5}
+.tramo{fill:none;stroke:#ffd9a0;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 0 5px #ff7a2a)}
+.punto{fill:#0c1514;stroke:var(--c,#93a89f);stroke-width:3}
+.hecho .punto,svg:not(#map) .punto{fill:var(--c,#93a89f)}
+.aqui{fill:none;stroke:var(--alma);stroke-width:2.5;filter:drop-shadow(0 0 6px var(--alma))}
+.aqui+text{fill:var(--alma)!important}
+#map{margin:12px 0}
+#map [role]{cursor:pointer}
+#map [role]:is(:hover,:focus-visible) .punto{stroke:#fff;stroke-width:4}
+.route{display:flex;align-items:center;gap:14px;padding:13px 0 14px;border-bottom:1px solid #26312e}
+.route b,.route small{display:block}.route b{font-size:18px}
+.route button{margin-left:auto;min-height:38px;padding:5px 14px 7px;font-size:16px}
+.arrow{min-width:34px;font:28px/1 "Segoe UI Symbol",sans-serif;color:var(--c)}
+#notice{margin-top:18px;color:var(--oro);font-size:17px}#unknown{margin-top:8px;color:var(--ceniza);font-size:16px}
+#done label{display:inline-flex;align-items:center;gap:5px;margin:10px 22px 10px 0;font-size:17px;cursor:pointer}
+#variants{scroll-margin-top:90px}
+#variants p{margin:10px 0}
+.pistas{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}.pistas .campo{width:min(210px,100%)}
+.verdict{margin:14px 0;padding:12px 18px;border-left:3px solid var(--laton);background:#070d0db3}
+#verdict{font:600 23px/1.2 var(--texto);color:var(--oro)}
+.verdict p{color:var(--ceniza)}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-top:16px}
+#cards button{display:grid;justify-items:center;padding:8px 10px 12px;border-color:#33403b;background:#070d0dcc;color:var(--oro)}
+#cards button:hover{border-color:var(--oro)}
+#cards svg{max-width:270px}
+#diagram{overflow:auto;max-height:58vh;margin:14px 0;background:#070d0d;border:1px solid #26312e}
+#diagram.large svg{width:155%}
+#inspectHint{display:block;margin-top:12px}
+@media(max-width:600px){#cards{grid-template-columns:1fr 1fr;gap:8px}#cards button{padding:4px 4px 9px}}

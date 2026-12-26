@@ -25,7 +25,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 
 | Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
 |---|---|---|---|---|
-| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los nueve ejércitos de Bruja, los cuatro de Druida, los dos de Cazadora y el de Exploradora, los ordena por daño y te lleva a lo que necesitas | 0.3.1 | 1.0.1 | Publicado, con los datos de las guías. Trece tropas salen todavía como llamas, sin figura propia. |
+| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los nueve ejércitos de Bruja, los cuatro de Druida, los dos de Cazadora y el de Exploradora, los ordena por daño y te lleva a lo que necesitas | 0.4.0 | 1.0.1 | Publicado, con los datos de las guías. Trece tropas salen todavía como llamas, sin figura propia |
 | [**Guías**](#guías) | Nueve ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora y una guía de Guerrero y Duelista. Las demás clases, en estudio | 26-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Optimizador**](https://ghenwy.github.io/aeon-poe2-atlas/optimizador/) | Lee tu personaje y te dice dónde va el siguiente punto del árbol, qué atributo elegir y si te compensa devolver alguno | 0.1.0 | 1.0.1 | Nuevo. Reparte puntos para las seis clases con guía. Ningún reparto suyo se ha jugado todavía |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3a | 1.0.1 | Uno por clase, generado desde las guías y sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |

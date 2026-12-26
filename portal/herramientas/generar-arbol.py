@@ -3,10 +3,13 @@
 Uso: python generar-arbol.py ruta/1.0.1.json ruta/js/datos-arbol.js
 
 La versión del parche es el nombre del archivo. Solo guarda geometría, nombres y qué
-pasivas mencionan esbirros. No copia arte.
+pasivas mencionan esbirros. No copia arte. Al lado deja talla.js: el mismo dibujo, sin
+nombres y en binario, para que js/aeon.js lo talle en el muro de todas las páginas.
 """
+import base64
 import json
 import re
+import struct
 import sys
 from collections import deque
 from pathlib import Path
@@ -72,6 +75,20 @@ def cerca(inicio, familias, vecinos, pasos=15):
     return [sum(familias[n] == f for n in lejos) for f in (1, 2)]
 
 
+def talla(puntos, aristas):
+    """El árbol en base64. Cada punto, 4 bytes: x e y de 0 a 16383 y el tamaño en los dos bits altos de x.
+    Cada unión, dos índices de punto; si es un arco, el primero lleva el bit 15 y detrás va su centro."""
+    def par(x, y):
+        return [max(0, min(16383, round((v + 13600) * 16383 / 27200))) for v in (x, y)]
+    orden = {p[0]: i for i, p in enumerate(puntos)}
+    nudos = b"".join(struct.pack("<2H", x | t << 14, y) for (x, y), t in ((par(p[1], p[2]), p[3]) for p in puntos))
+    trazos = b"".join(
+        struct.pack("<2H", orden[a[0]] | (len(a) > 6) << 15, orden[a[1]]) + (struct.pack("<2H", *par(*a[6:8])) if len(a) > 6 else b"")
+        for a in aristas
+    )
+    return [base64.b64encode(b).decode() for b in (nudos, trazos)]
+
+
 def main(origen, salida):
     datos = json.load(open(origen, encoding="utf-8"))
     nodos, grupos = datos["nodes"], datos["groups"]
@@ -105,6 +122,9 @@ def main(origen, salida):
     with open(salida, "w", encoding="utf-8", newline="\n") as f:
         f.write("// Generado con herramientas/generar-arbol.py. No editar a mano.\n")
         f.write("window.ARBOL = " + json.dumps(arbol, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    with open(Path(salida).with_name("talla.js"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("// Generado con herramientas/generar-arbol.py. No editar a mano.\n")
+        f.write("window.TALLA = " + json.dumps(talla(puntos, aristas)) + ";\n")
     esb = sum(p[4] == 1 for p in puntos)
     com = sum(p[4] == 2 for p in puntos)
     print(len(puntos), "pasivas;", len(aristas), "conexiones;", esb, "de esbirros;", com, "de compañeros")

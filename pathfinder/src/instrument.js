@@ -96,7 +96,7 @@ const Instrument=(()=>{
   // subsequent task outside this zone. Nothing here provides a compass angle.
   function diamond(diagram){
     const [[entry],[boss],[camp]]=diagram;
-    const root=svg('svg',{viewBox:'0 0 360 112',role:'img',
+    const root=svg('svg',{viewBox:'0 0 360 116',role:'img',
       'aria-label':'Patrón orientativo. Entrada por un lado o por abajo, Rudja suele estar arriba. Después, caravana.'});
     const outline=svg('g',{'class':'links'});
     outline.append(svg('path',{d:'M23 52L117 15 211 52 117 88Z','class':boss.state}),

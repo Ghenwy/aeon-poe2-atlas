@@ -1,7 +1,9 @@
 /* Solo guia-visual.html: cómo se colocan las muestras del catálogo. Las piezas son las de aeon.css */
 code{font:400 .9em/1.4 var(--texto);color:var(--oro)}
 .seccion+.seccion{border-top:1px solid #2a3330}
-.reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:34px 44px}.reglas h3{margin-bottom:6px}
+.prueba-luz{flex-wrap:wrap;gap:6px;margin-top:26px;max-width:640px}.prueba-luz button{flex:0 1 auto}
+.prueba-luz [aria-pressed=true]{border-color:var(--luz);background:#0b1312;box-shadow:inset 0 0 18px color-mix(in srgb,var(--luz) 34%,transparent);color:var(--luz)}
+.reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:34px 44px}.reglas h3{margin-bottom:6px}.reglas.cuatro{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:28px}
 .muestras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 26px}
 .muestras div{min-height:124px;padding:14px;display:grid;align-content:end;line-height:1.25;font-size:16px}.muestras b{font-size:20px}
 .escala>div{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--veta)}

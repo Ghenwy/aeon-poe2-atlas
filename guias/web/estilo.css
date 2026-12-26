@@ -1,168 +1,106 @@
-/* Guías de invocaciones. Misma identidad que el portal: la explica ../../portal/guia-visual.html. Las imágenes son las suyas. */
-@font-face{font-family:"Grenze Gotisch";src:url(fonts/grenze-gotisch.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Grenze;src:url(fonts/grenze-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Grenze;src:url(fonts/grenze-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{
-  color-scheme:dark;
-  --noche:#080c0c;--cripta:#0e1616;--losa:#18211f;--veta:#33433f;
-  --hueso:#ece3cc;--ceniza:#a9b8b0;--oro:#e2bf84;--alma:#7fe8d0;
-  --unico:#e08a4a;--raro:#f3ec83;--gema:#5fd0c5;
-  --serie-a:#d08a35;--serie-b:#2fa892;--serie-c:#8b9c94;
-  --titulo:"Grenze Gotisch",Grenze,Georgia,serif;--texto:Grenze,Georgia,serif;--canal:clamp(18px,4.4vw,64px);
-  --margen:max(var(--canal),50vw - 620px)
-}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--noche);scroll-padding-top:20px}
-/* La losa no se repite sin costura: va quieta detrás de la página */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#070b0bdb,#070b0be8),url(../../portal/img/ui/losa.webp) 50%/cover}
-body{margin:0;color:var(--hueso);font:400 19px/1.5 var(--texto);font-variant-numeric:lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,h5,p,ul,ol,dl,dd{margin:0}
-h1{font:560 clamp(54px,8vw,112px)/.9 var(--titulo);text-wrap:balance}
-h2{font:520 clamp(36px,4.4vw,58px)/1 var(--titulo);text-wrap:balance}
-/* Títulos fundidos: metal gastado dentro de la letra */
-h1,h2{color:transparent;background:linear-gradient(#fff3d8 8%,#d9bd8c 52%,#8d6a3c 96%);background-clip:text;-webkit-background-clip:text;padding-block:.06em .16em;filter:drop-shadow(0 1px 0 #2b1a0a) drop-shadow(0 3px 1px #000) drop-shadow(0 8px 26px #000b)}
-h3{font:600 27px/1.15 var(--texto);text-wrap:balance}
-h4,h5{font:600 20px/1.25 var(--texto)}
-p{max-width:66ch;text-wrap:pretty}
-a{color:var(--oro);text-underline-offset:.18em;text-decoration-thickness:1px}
-a:hover{color:var(--hueso)}
-b{font-weight:600}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--alma);outline-offset:3px}
-[hidden]{display:none!important}
-.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.saltar{position:absolute;left:-999px}.saltar:focus{left:12px;top:12px;z-index:9;background:var(--noche);padding:10px}
-.menor,.nota,.en,.uso{font-size:16.5px;line-height:1.42;color:var(--ceniza)}
-.en{font-weight:400;font-style:normal}
+/* Lo propio de las guías: cómo se colocan sus tablas, su árbol y sus fichas.
+   Colores, letra, cabecera, botones, paneles y barras son los comunes, de ../../portal/css/aeon.css, que va antes. */
+.guia{padding-inline:var(--margen)}
+.guia>.umbral{margin-inline:calc(-1*var(--margen));margin-bottom:22px}
+/* En una clase, su figura preside la entrada y detrás está su ejército */
+.umbral[data-lider]{min-height:clamp(560px,82svh,760px);align-content:center;padding-block:150px 90px}
+.umbral[data-lider] .entrada{max-width:34ch}
+.umbral[data-lider]>.escena-fondo::after{background:linear-gradient(90deg,#05090af0 4%,#05090a99 34%,transparent 60%),linear-gradient(#05090ab3,transparent 190px)}
+.escena-fondo>.nave{position:absolute;background:url(../../portal/img/legion/nave_f.webp) 50%/100% 100%}.escena-fondo>.nave.encendida{background-image:url(../../portal/img/legion/nave_h.webp);mix-blend-mode:plus-lighter}
+.nota,.uso{font-size:16.5px;line-height:1.42;color:var(--ceniza)}
 .nota{margin-top:16px}
 .ruta{font-size:17px;color:var(--ceniza)}
-.entrada{font-size:clamp(20px,1.7vw,23px);line-height:1.45;max-width:58ch}
-
-main,.pie{padding-inline:var(--margen)}
-.cabecera{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;gap:8px clamp(16px,3vw,40px);padding:16px var(--canal)}
-.marca{display:flex;align-items:center;gap:10px;font:600 25px/1 var(--texto);letter-spacing:.14em;color:var(--oro);text-decoration:none;white-space:nowrap}
-.marca i{color:#7d8a80;font-weight:400}.marca svg{width:28px;height:28px}
-.fase{margin-right:auto;padding:4px 10px 5px;font-size:15px;line-height:1.1;color:#efd19c;background:#1e211dcc;border:1px solid #826637;border-radius:3px;white-space:nowrap}
-.cabecera nav{display:flex;gap:clamp(14px,2.4vw,34px)}
-.cabecera nav a,.secciones a{color:var(--hueso);text-decoration:none;padding:10px 0;border-bottom:1px solid transparent}
-.cabecera nav a:hover,.cabecera nav a[aria-current],.secciones a:hover,.secciones a[aria-current]{border-color:var(--oro)}
-.secciones{position:absolute;inset:92px 0 auto;z-index:3;display:flex;flex-wrap:wrap;gap:0 28px;padding-inline:var(--margen);font-size:18px}
-.secciones a{padding:6px 0;color:var(--ceniza)}.secciones a[aria-current]{color:var(--hueso)}
-.pie{border-top:1px solid var(--losa);margin-top:90px;padding-block:30px 60px;color:var(--ceniza);font-size:16px}
-.pie p+p{margin-top:8px}
-
-/* La nave del portal, de lado a lado, que se deshace en la piedra */
-.portada,.portada-clase{position:relative;isolation:isolate;margin-inline:calc(-1*var(--margen));padding:clamp(170px,17vw,230px) var(--margen) 96px;mask-image:linear-gradient(#000 calc(100% - 84px),transparent)}
-:is(.portada,.portada-clase)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05090af2 12%,#05090a80 60%,transparent),url(../../portal/img/legion/nave_h.webp) 50% 45%/cover,url(../../portal/img/legion/nave_f.webp) 50% 45%/cover;background-blend-mode:normal,screen}
-.portada .entrada,.portada-clase .entrada{margin-top:22px;text-shadow:0 1px 3px #000,0 1px 12px #000}
-/* En la clase que ya tiene figura, ella la preside delante del rosetón: --alto es la altura de la cabecera y --eje, a cuánto queda del borde derecho */
-.portada-clase.bruja{--alto:clamp(600px,88vh,740px);--eje:calc(var(--margen) + 5vw + .22*var(--alto));height:var(--alto);display:grid;align-content:center;padding-bottom:0}
-.portada-clase.bruja::before{background:linear-gradient(90deg,#05090ae0 6%,#05090a59 46%,transparent 62%),url(../../portal/img/legion/nave_f.webp) right calc(var(--eje) - 1.6*var(--alto)) top 0/calc(3.2*var(--alto)) auto no-repeat #05090a;background-blend-mode:normal}
-/* El render ocupa dos tercios de la caja: el resto deja sitio al resplandor del báculo y de la mano */
-.portada-clase.bruja::after{content:"";position:absolute;z-index:-1;right:var(--eje);translate:50%;bottom:4%;height:calc(.98*var(--alto));aspect-ratio:921/1316;
-  background:radial-gradient(circle at 29.4% 22.7%,#e8fff9b0,#7fe8d05c 4%,#7fe8d024 11%,transparent 21%),radial-gradient(circle at 78.3% 48.5%,#e8fff99c,#7fe8d04d 3.5%,transparent 12%),url(../../portal/img/legion/bruja_h.webp) 50% 100%/66.67% auto no-repeat,url(../../portal/img/legion/bruja_f.webp) 50% 100%/66.67% auto no-repeat;background-blend-mode:screen}
 .bloque{padding-block:34px}
 .bloque>h2+*,.bloque>h3+*{margin-top:16px}
 .bloque>p+.tipos,.bloque>p+.visor,.bloque>.tipos+p{margin-top:20px}.bloque>*+h4{margin-top:28px}.bloque>p+h3{margin-top:26px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}
 .dos h2{font-size:clamp(30px,3vw,42px);margin-bottom:16px}.dos h3{margin-bottom:12px}.dos .lista+.menor{margin-top:14px}
-.lista+p{margin-top:16px}
-.lista{padding-left:1.1em;display:grid;gap:8px;max-width:70ch}
+:is(ul,ol).lista+p{margin-top:16px}
+:is(ul,ol).lista{padding-left:1.1em;display:grid;gap:8px;max-width:70ch}
 .lista li::marker{color:var(--oro)}
 
 /* Índice */
-.clases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:0 44px}
-.clase{display:flex;flex-direction:column;gap:8px;padding-block:22px;border-top:1px solid var(--veta);color:inherit;text-decoration:none}
-.clase h3{font:520 38px/1 var(--titulo);color:var(--oro)}
-.clase:hover h3{color:var(--hueso)}
+.clases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
+.clase{display:flex;flex-direction:column;gap:8px;padding:24px 28px 28px;border:1px solid #37453f;border-radius:3px;background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918e6,#0a1010f0);box-shadow:inset 0 1px 0 #ffffff1f;color:inherit;text-decoration:none;transition:border-color var(--prende)}
+.clase h3{font:520 40px/1 var(--titulo);color:var(--oro)}
+.clase:hover{border-color:var(--laton)}.clase:hover h3{color:var(--hueso)}
 .clase p{color:var(--ceniza);font-size:17.5px;line-height:1.4}
-.clase ul{list-style:none;padding:0;margin-top:4px;display:grid;gap:4px 44px}
-.clase.mayor{grid-column:1/-1}.clase.mayor ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr))}
-.clase li span:not(.sello){color:var(--ceniza);font-size:16.5px}
+.clase ul{list-style:none;padding:0;margin-top:10px;display:grid;gap:10px 26px}
+.clase.mayor{grid-column:1/-1}.clase.mayor ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.clase li{position:relative;display:grid;grid-template-columns:auto 1fr;align-content:center;gap:0 14px;min-height:52px;line-height:1.25}
+.clase li>.retrato{grid-row:1/span 3;width:92px;align-self:center}
+.clase li>b{align-self:end}.clase li>:not(.retrato){grid-column:2}.clase li:not(:has(.retrato))>*{grid-column:1/-1}
+.clase li>span:not(.sello,.retrato){color:var(--ceniza);font-size:16.5px}
+.clase .sello{justify-self:start;margin-top:3px;font-size:15px}
 .tipos,.equipo{display:grid;gap:0}
-.tipos>div,.equipo>div{display:grid;grid-template-columns:minmax(150px,250px) 1fr;gap:4px 32px;padding-block:14px;border-top:1px solid var(--losa)}
+.tipos>div,.equipo>div{display:grid;grid-template-columns:minmax(150px,250px) 1fr;gap:4px 32px;padding-block:14px;border-top:1px solid #26312e}
 .tipos dt{font-weight:600}.tipos dd p+p{margin-top:4px}
 .sep{color:var(--veta)}
-.hallazgos{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 52px}
+.hallazgos{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 52px}
 .hallazgos b{display:block;color:var(--oro);font-size:21px;line-height:1.25;margin-bottom:4px}
 
-.sello{display:inline-block;font-size:15px;line-height:1;padding:4px 8px;border:1px solid var(--veta);border-radius:3px;color:var(--hueso);white-space:nowrap}
-.sello.propia{border-color:var(--oro);color:var(--oro)}
-.clase .sello{margin-left:6px;vertical-align:1px}
-
-/* Gráficos de barras */
+/* Gráficos de barras. Las tres series son las medidas comunes */
+.barra{height:14px;width:var(--v);border-radius:0 4px 4px 0;background:linear-gradient(#ffffff2e,transparent 60%),var(--andando)}
+.barra.b{background:linear-gradient(#ffffff2e,transparent 60%),var(--jefe)}.barra.c{background:linear-gradient(#ffffff2e,transparent 60%),var(--campana)}.barra:hover{filter:brightness(1.18)}
 .grafico{border-collapse:collapse;width:100%;max-width:760px}
 .grafico th{font-weight:400;text-align:left;padding:5px 18px 5px 0;width:44%;vertical-align:middle;line-height:1.3}
 .grafico td{display:grid;grid-template-columns:1fr 62px;align-items:center;gap:3px 10px;padding:5px 0}
 .grafico td>span:not(.barra){font-variant-numeric:lining-nums tabular-nums}
-.barra{height:14px;width:var(--v);border-radius:0 4px 4px 0;background:var(--serie-a)}
-.barra.b{background:var(--serie-b)}.barra.c{background:var(--serie-c)}.barra:hover{filter:brightness(1.18)}
 .grafico.ancho{max-width:980px}.grafico.ancho .barra{height:11px}.grafico.ancho td{padding:9px 0;line-height:1.05}
 .leyenda{display:flex;gap:26px;font-size:17px;margin-block:18px 6px}
-.leyenda span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:8px;background:var(--serie-a)}
-.leyenda .b::before{background:var(--serie-b)}
+.leyenda span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:8px;background:var(--andando)}
+.leyenda .b::before{background:var(--jefe)}
 
 /* Clase y ficha */
-.pestanas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,260px),1fr));gap:10px;margin-block:44px 26px;scroll-margin-top:16px}
-.pestanas a{display:grid;align-content:start;padding:10px 18px 12px;border:1px solid var(--veta);border-radius:4px;color:var(--hueso);text-decoration:none;line-height:1.25}
-.pestanas a span{color:var(--ceniza);font-size:16px}
-.pestanas a:hover,.pestanas a[aria-current]{border-color:var(--oro);background:var(--cripta)}
-.pestanas a[aria-current] b{color:var(--oro)}
+.guia>.pestanas{margin-block:54px 30px}
+.pestanas>:has(.retrato){grid-template-columns:78px 1fr;gap:0 14px;align-items:center;align-content:center;padding:9px 16px 9px 9px}
+.pestanas .retrato{grid-row:1/span 2;width:78px}.pestanas>:has(.retrato) b{align-self:end}.pestanas>:has(.retrato) span:not(.retrato){align-self:start}
 .build:not([hidden])~.build:not([hidden]){border-top:1px solid var(--veta);padding-top:40px}
-.ficha{display:grid;grid-template-columns:1.45fr 1fr;gap:34px 64px;padding-block:26px 20px;border-top:1px solid var(--veta)}
-.ficha h2{margin-block:6px 16px}.ficha .uso{margin-top:14px}
-.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}
-.boton{--c:11px;display:inline-flex;align-items:center;min-height:52px;padding:10px 28px 12px;text-decoration:none;font:600 21px/1.1 var(--texto);color:#1d1206;text-shadow:0 1px 0 #ffe6b070;background:linear-gradient(#ffe9bd66,transparent 45%,#3a1c0666),url(../../portal/img/ui/placa.webp) 50%/cover var(--oro);
-  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
-.boton:hover{color:#1d1206;filter:brightness(1.18)}.boton:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--alma)}
-.ficha-d dl>div{display:grid;grid-template-columns:140px 1fr;gap:12px;padding-block:8px;border-bottom:1px solid var(--losa)}
+.ficha{display:grid;grid-template-columns:1.45fr 1fr;gap:34px 56px;align-items:start;padding-block:26px 20px}
+.ficha:has(>.lamina){grid-template-columns:minmax(190px,250px) 1.45fr 1fr;gap:34px 44px}
+.ficha h2{margin-block:6px 16px}.ficha .uso{margin-top:14px}.ficha .para{margin-top:14px}
+.ficha .acciones{margin-top:24px;gap:12px 22px}
+.ficha-d dl>div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding-block:8px;border-bottom:1px solid #26312e}
 .ficha-d dt{color:var(--ceniza)}
 .indices{margin-top:18px}.indices p{font-size:16.5px;line-height:1.4;color:var(--ceniza);margin-bottom:8px}
 
-/* Árbol */
-.visor{display:grid;grid-template-columns:1.9fr 1fr;border:1px solid var(--losa);border-radius:6px;overflow:hidden;background:var(--cripta)}
-.lienzo{position:relative;height:min(74vh,680px);background:radial-gradient(ellipse at 50% 45%,#121c1b,var(--noche) 78%)}
+/* Árbol: es el panel de mando de la build, por eso lleva marco */
+.visor{display:grid;grid-template-columns:1.9fr 1fr}
+.lienzo{position:relative;height:min(74vh,680px);background:radial-gradient(ellipse at 50% 45%,#121c1bcc,#060a0ae6 78%)}
 .lienzo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .lienzo canvas:active{cursor:grabbing}
-.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}
-.zoom button,.mando button{background:var(--losa);border:1px solid var(--veta);border-radius:4px;min-width:40px;height:40px;padding:0 12px;cursor:pointer;line-height:1}
-.zoom button:hover,.mando button:hover{border-color:var(--oro)}
-.globo{position:absolute;z-index:2;max-width:300px;padding:10px 13px;background:#0b1110f2;border:1px solid var(--veta);border-radius:4px;font-size:16.5px;line-height:1.35;pointer-events:none}
-.globo b{display:block;color:var(--oro)}.globo .menor{font-size:15px}.globo p{white-space:pre-line;margin-top:4px}
-.panel{padding:18px 22px;display:flex;flex-direction:column;gap:16px;height:min(74vh,680px);overflow:auto}
-.mando{display:flex;align-items:end;gap:10px}
-.mando label{flex:1}
-.mando input{--p:50%;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
-.mando input::-webkit-slider-runnable-track{height:14px;border:2px solid;border-color:#201a12 #6d5631 #a58348 #4a3a20;border-radius:8px;background:linear-gradient(#ffffff59,transparent 45%,#0006),linear-gradient(90deg,#0d4a45,var(--alma)) 0/var(--p) 100% no-repeat,#030606;box-shadow:0 0 22px -5px var(--alma),0 2px 6px #000}
-.mando input::-moz-range-track{height:10px;border:2px solid #6d5631;border-radius:8px;background:linear-gradient(90deg,#0d4a45,var(--alma)) 0/var(--p) 100% no-repeat,#030606}
-.mando input::-webkit-slider-thumb{appearance:none;width:42px;height:44px;margin-top:-18px;border:0;background:url(../../portal/img/ui/calavera.webp) 50%/contain no-repeat;filter:drop-shadow(0 0 9px var(--alma)) drop-shadow(0 2px 3px #000)}
-.mando input::-moz-range-thumb{width:42px;height:44px;border:0;background:url(../../portal/img/ui/calavera.webp) 50%/contain no-repeat;filter:drop-shadow(0 0 9px var(--alma))}
-.mando output{font-weight:600;color:var(--alma);font-variant-numeric:lining-nums tabular-nums}
+.panel{padding:12px 8px 12px 26px;display:flex;flex-direction:column;gap:16px;height:min(74vh,680px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--bronce) transparent}
+.paso{display:flex;align-items:end;gap:10px}.paso label{flex:1}
+.paso output{font-weight:600;color:var(--alma);font-variant-numeric:lining-nums tabular-nums}
 .ahora{min-height:6.2em;font-size:18px;line-height:1.4}.ahora b{color:var(--oro)}
 .sumas{list-style:none;padding:0;display:grid;font-size:17px;line-height:1.3}
-.sumas li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:5px 0;border-top:1px solid var(--losa)}
+.sumas li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:5px 0;border-top:1px solid #26312e}
 .sumas b{font-variant-numeric:lining-nums tabular-nums;text-align:right}
 .sumas span{color:var(--ceniza)}
 details.tramos{margin-top:14px}
-summary{cursor:pointer;color:var(--oro);padding:8px 0}
 .tramos ol{list-style:none;padding:0;columns:2;column-gap:52px;margin-top:8px}
-.tramos li{display:grid;grid-template-columns:98px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--losa);break-inside:avoid;font-size:17px;line-height:1.38}
+.tramos li{display:grid;grid-template-columns:98px 1fr;gap:12px;padding:8px 0;border-top:1px solid #26312e;break-inside:avoid;font-size:17px;line-height:1.38}
 .tramos li span{color:var(--ceniza)}.tramos li span b{color:var(--hueso)}.tramos li i{display:block;color:var(--oro)}
-.tramos button{background:none;border:0;padding:0;text-align:left;color:var(--oro);cursor:pointer;font-variant-numeric:lining-nums tabular-nums;align-self:start}
+.tramos button{background:none;border:0;padding:0;text-align:left;color:var(--oro);font-variant-numeric:lining-nums tabular-nums;align-self:start}
 .tramos button:hover{text-decoration:underline}
 .tramos li.activo{box-shadow:inset 3px 0 var(--alma);padding-left:12px;margin-left:-12px}
-.uncion{margin-top:20px;padding:18px 22px;background:var(--cripta);border-radius:6px}.uncion h4{color:var(--oro);margin-bottom:4px}.uncion .menor{margin-top:6px}
+.uncion,.aparte{margin-top:20px;padding:22px 28px;border:1px solid #37453f;border-radius:3px;background:linear-gradient(#101918e6,#0a1010f0);box-shadow:inset 0 1px 0 #ffffff1f}
+.uncion h4{color:var(--oro);margin-bottom:4px}.uncion .menor{margin-top:6px}.aparte{margin-top:30px}.aparte p{margin-top:10px}
 
-.pasos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:26px 38px;counter-reset:p}
-.pasos li{counter-increment:p;border-top:2px solid var(--veta);padding-top:12px}
-.pasos h4::before{content:counter(p) ". ";color:var(--oro)}
+.pasos{overflow-x:clip;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:26px 38px;counter-reset:p}
+/* Cada paso de la ascendencia es un nodo encendido, en orden */
+.pasos li{position:relative;counter-increment:p;padding-top:62px}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;z-index:1;width:48px;height:48px;display:grid;place-items:center;background:url(../../portal/img/ui/nodo_on.webp) 50%/contain no-repeat;font:600 19px/1 var(--texto);text-shadow:0 1px 3px #000,0 0 6px #000}
+.pasos li:not(:last-child)::after{content:"";position:absolute;left:46px;right:-38px;top:22px;height:3px;background:linear-gradient(90deg,#ffd9a0,#8a6a36);box-shadow:0 0 10px #ff7a2a80}
 .pasos p+p{margin-top:8px}.pasos h4{margin-bottom:4px}
-.etapas,.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 44px}
-.etapa dl{display:flex;gap:26px;margin-block:12px}.etapa dt{font-size:16px;color:var(--ceniza)}.etapa dd{font:520 34px/1 var(--titulo);color:var(--oro)}
-.tropas{list-style:none;padding:0;font-size:17.5px;line-height:1.3}
-.tropas li{padding:6px 0;border-top:1px solid var(--losa)}.tropas b{display:inline-block;min-width:26px;color:var(--alma);font-variant-numeric:lining-nums tabular-nums}
+.por-etapas,.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 44px}
+.etapa dl{display:flex;gap:26px;margin-block:12px}.etapa dt{font-size:16px;color:var(--ceniza)}.etapa dd{font:520 36px/1 var(--titulo);color:var(--oro)}
+.tropas{list-style:none;padding:0;font-size:17.5px;line-height:1.25}
+.tropas li{display:grid;grid-template-columns:62px 34px 1fr;gap:0 10px;align-items:center;min-height:46px;padding:5px 0;border-top:1px solid #26312e}
+.tropas .retrato{width:62px}.tropas li:not(:has(.retrato)){grid-template-columns:34px 1fr}
+.tropas b{color:var(--alma);text-align:right;font-variant-numeric:lining-nums tabular-nums}.tropas .menor{display:block;line-height:1.2}
 .gemas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:30px 46px}
-.gema h5 b,.nucleo h3 b{color:var(--gema)}
+.gema h5 b,.nucleo h3 b{color:#5fd0c5}
 .grupo{margin-block:30px 16px;padding-bottom:8px;border-bottom:1px solid var(--veta);font-size:21px;color:var(--oro)}.gema .coste{font-size:16.5px;color:var(--ceniza)}
 .gema>p:last-child{font-size:17.5px;line-height:1.42}
 .aux{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
@@ -173,87 +111,69 @@ summary{cursor:pointer;color:var(--oro);padding:8px 0}
 .clave .atr{margin-inline:3px 4px}.clave span{white-space:nowrap}
 /* Cuentas por etapas: Espíritu y atributos */
 .cuentas{border-collapse:collapse;width:100%;margin-top:10px;font-size:17.5px;line-height:1.35;font-variant-numeric:lining-nums tabular-nums}
-.cuentas th,.cuentas td{padding:10px 0 10px 28px;border-bottom:1px solid var(--losa);vertical-align:top;font-weight:400;text-align:right;width:15%}
+.cuentas th,.cuentas td{padding:10px 0 10px 28px;border-bottom:1px solid #26312e;vertical-align:top;font-weight:400;text-align:right;width:15%}
 .cuentas :is(th[scope=row],thead td){padding-left:0;text-align:left;font-weight:600;width:auto}.cuentas thead th{color:var(--ceniza);font-size:16px}
 .cuentas span{display:block;font-weight:400;font-size:16.5px;line-height:1.42;color:var(--ceniza)}.cuentas th span{max-width:78ch}
 .cuentas.pares :is(th[scope=col],td){white-space:nowrap}
 .cuentas tfoot :is(th,td){border:0;color:var(--alma);font-weight:600}
 .aux.sueltos li{background:none;border:1px solid var(--veta)}
 .equipo dt{color:var(--ceniza)}.equipo dd{grid-column:2}.equipo dd+dd{margin-top:8px}.equipo em{font-style:normal;color:var(--ceniza)}.equipo dd>span:last-child{display:block;font-size:17.5px;line-height:1.42;max-width:74ch}
-.unico{color:var(--unico)}.raro{color:var(--raro)}
+/* En texto corrido, la rareza va un punto más clara que en el nombre de un objeto */
+.unico{color:#e08a4a}.raro{color:#f3ec83}
 .tres h4{margin-bottom:8px}.tres ol{padding-left:1.1em;display:grid;gap:8px}.tres p+p{margin-top:10px}.tres{font-size:18px;line-height:1.45}
-.aparte{margin-top:30px;padding:26px 30px;background:var(--cripta);border-radius:6px}.aparte p{margin-top:10px}
-.otras{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:50px;padding-top:22px;border-top:1px solid var(--losa)}
+.otras{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:50px;padding-top:22px;border-top:1px solid #26312e}
 
 /* Clase con varios ejércitos: tabla para elegir, núcleo común y ascendencias */
-.ficha .para{margin-top:14px}
 .ejercitos{border-collapse:collapse;width:100%;margin-top:26px;font-size:18px;line-height:1.35}
-.ejercitos th,.ejercitos td{text-align:left;font-weight:400;vertical-align:middle;padding:13px 26px 13px 0;border-top:1px solid var(--losa)}
+.ejercitos th,.ejercitos td{text-align:left;font-weight:400;vertical-align:middle;padding:12px 26px 12px 0;border-top:1px solid #26312e}
 .ejercitos thead th{border:0;padding-block:0 8px;color:var(--ceniza);font-size:16px}
-.ejercitos th a{display:block;font-weight:600;font-size:21px}.ejercitos th span{color:var(--ceniza);font-size:16.5px}
+.ejercitos th[scope=row]{position:relative;min-width:300px;height:86px;padding-left:122px}
+.ejercitos .retrato{position:absolute;left:0;top:50%;translate:0 -50%;width:104px;transition:filter var(--prende)}
+.ejercitos th a{display:block;font-weight:600;font-size:21px}.ejercitos th>span{color:var(--ceniza);font-size:16.5px}
+.ejercitos tbody tr{transition:background var(--prende)}.ejercitos tbody tr:hover{background:linear-gradient(90deg,#e2bf8417,transparent 70%)}.ejercitos tr:hover .retrato{filter:brightness(1.25)}
 .ejercitos .medida{width:14.5%;padding-right:0}.medida div{display:grid;grid-template-columns:1fr 40px;align-items:center;gap:8px;font-variant-numeric:lining-nums tabular-nums}
-.nucleo{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:30px 46px}
-.nucleo li{border-top:2px solid var(--veta);padding-top:12px;font-size:18px;line-height:1.45}
+.nucleo{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:34px 46px}
+.nucleo li{font-size:18px;line-height:1.45}.nucleo li:not(:has(.retrato)){border-top:1px solid var(--veta);padding-top:12px}
+.nucleo .retrato{width:100%;height:92px;aspect-ratio:auto;margin-bottom:12px}.nucleo .retrato img{object-position:50% 32%}
 .nucleo .papel{color:var(--oro);font-size:17px}.nucleo h3{font-size:22px;margin-top:2px}.nucleo .coste{font-size:16.5px;color:var(--ceniza);margin-bottom:8px}
 .matriz{border-collapse:separate;border-spacing:3px;width:100%;margin:24px 0 30px;font-size:18px;line-height:1.25}
 .matriz th{text-align:left;font-weight:400;padding:8px 14px 8px 0}.matriz thead th{color:var(--ceniza);font-size:16px;text-align:center;padding:0 6px 6px;vertical-align:bottom;width:15%}.matriz thead th:first-child{width:auto}
-.matriz td{text-align:center;padding:10px 6px;border-radius:3px;background:color-mix(in srgb,var(--serie-b) calc((var(--v) - 40)*1.05%),var(--cripta));font-variant-numeric:lining-nums tabular-nums}
+.matriz td{text-align:center;padding:10px 6px;border-radius:3px;background:color-mix(in srgb,var(--jefe) calc((var(--v) - 40)*1.05%),var(--cripta));font-variant-numeric:lining-nums tabular-nums}
 .matriz .mejor{font-weight:600;box-shadow:inset 0 0 0 2px var(--oro)}
 
-/* Objetos y tablas */
+/* Objetos */
 .huecos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:34px 52px;margin-top:22px}
 .huecos .ref{display:flex;justify-content:space-between;gap:12px;color:var(--oro);margin-block:6px}.huecos .ref b{flex:1 1 0}.huecos .ref span{color:var(--ceniza);font-size:16px}
-.huecos ul{list-style:none;padding:0}.huecos li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--losa);font-size:17.5px;line-height:1.35}
+.huecos ul{list-style:none;padding:0}.huecos li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid #26312e;font-size:17.5px;line-height:1.35}
 .huecos li b{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;font-weight:400;color:var(--ceniza)}.huecos li.sube b{color:var(--alma);font-weight:600}
-.tabla{border-collapse:collapse;width:100%;font-size:17.5px;line-height:1.35}
-.tabla th,.tabla td{text-align:left;padding:9px 18px 9px 0;border-bottom:1px solid var(--losa);vertical-align:top;font-weight:400}
-.tabla thead th{color:var(--ceniza);font-size:16px}.tabla .n{text-align:right;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
-.tabla abbr{text-decoration:none;color:var(--oro);cursor:help}
 .bloque>h3+.tabla{margin-bottom:26px}.tabla+h3{margin-top:34px}
 
-@media(max-width:1020px){.visor{grid-template-columns:1fr}.lienzo{height:58vh}.panel{height:auto}.ahora{min-height:0}.tramos ol{columns:1}}
+@supports(corner-shape:bevel){.clase,.uncion,.aparte{border-radius:var(--corte);corner-shape:bevel}}
+@media(max-width:1100px){.ficha:has(>.lamina){grid-template-columns:200px 1fr}.ficha:has(>.lamina) .ficha-d{grid-column:1/-1}}
+@media(max-width:1020px){.visor{grid-template-columns:1fr}.lienzo{height:58vh}.panel{height:auto;padding:16px 6px}.ahora{min-height:0}.tramos ol{columns:1}}
 @media(max-width:820px){
-  body{font-size:18px}
-  .cabecera{padding-block:12px;gap:8px 12px}.marca{margin-right:auto;font-size:18px;gap:7px;letter-spacing:.09em}.marca svg{width:22px;height:22px}.cabecera nav a{font-size:17px}
-  .fase{position:absolute;left:var(--canal);top:52px;margin:0;padding:2px 8px 3px}
-  .secciones{inset:86px 0 auto;gap:0 18px;font-size:17px}
-  :is(.portada,.portada-clase)::before{background:linear-gradient(#05090ae6 70px,#05090a59 210px),url(../../portal/img/legion/nave_h.webp) 50% 45%/cover,url(../../portal/img/legion/nave_f.webp) 50% 45%/cover}
-  .portada-clase.bruja{--alto:min(150vw,640px);--eje:50vw;height:auto;padding-top:calc(.86*var(--alto) + 56px);padding-bottom:84px}
-  .portada-clase.bruja::before{background:linear-gradient(#05090a 40px,#05090ad9 84px,#05090a26 210px,#05090a26 45%,#05090a 77%),url(../../portal/img/legion/nave_f.webp) 50% 40px/auto calc(var(--alto) + 50px) no-repeat #05090a}
-  .portada-clase.bruja::after{bottom:auto;top:112px;height:calc(.78*var(--alto))}
-  .dos,.ficha,.etapas,.tres{grid-template-columns:1fr}
+  .umbral[data-lider]{min-height:0;padding-block:min(118vw,520px) 64px}
+  .umbral[data-lider]>.escena-fondo::after{background:linear-gradient(#05090ae0 96px,#05090a8c 134px,transparent 230px,transparent 46%,#05090af2 80%)}
+  .dos,.ficha,.ficha:has(>.lamina),.por-etapas,.tres{grid-template-columns:1fr}
+  .ficha>.lamina img{aspect-ratio:4/3;object-position:50% 22%}
+  .pasos li:not(:last-child)::after{left:22px;right:auto;top:46px;width:3px;height:auto;bottom:-26px;background:linear-gradient(#ffd9a0,#8a6a36)}.pasos li{padding:8px 0 0 64px}
   .tipos>div,.equipo>div{grid-template-columns:1fr}.equipo dd{grid-column:1}
   .cuentas th,.cuentas td{padding-left:12px;width:18%}.cuentas td span{font-size:15px}
   .grafico tr{display:block;padding-block:6px}.grafico th{display:block;width:auto;padding:0 0 2px}
-  .tabla{display:block;overflow-x:auto}
   .matriz{table-layout:fixed;border-spacing:2px;font-size:16px}.matriz th{padding:6px 4px 6px 0}.matriz thead th,.matriz thead th:first-child{width:auto;padding:0 0 4px;font-size:13.5px}.matriz thead th:first-child{width:28%}.matriz td{padding:9px 0}
   .ejercitos thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .ejercitos tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;padding-block:16px;border-top:1px solid var(--losa)}
-  .ejercitos th,.ejercitos td{border:0;padding:0;width:auto!important}.ejercitos th,.ejercitos .para{grid-column:1/-1}
+  .ejercitos tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;padding-block:16px;border-top:1px solid #26312e}
+  .ejercitos th,.ejercitos td{border:0;padding:0;width:auto!important}.ejercitos th[scope=row]{min-width:0;height:auto;min-height:60px;padding:4px 0 0 118px}.ejercitos th,.ejercitos .para{grid-column:1/-1}
   .medida div::before{content:attr(data-n);grid-column:1/-1;margin-bottom:-6px;color:var(--ceniza);font-size:16px}
-  .zoom button{height:44px}
 }
-@media(max-width:420px){.marca{font-size:16px;letter-spacing:.05em}.marca svg{width:19px;height:19px}.cabecera{gap:8px}.cabecera nav{gap:11px}.cabecera nav a{font-size:15px;white-space:nowrap}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* En el móvil los ejércitos van en una tira que se desliza con el dedo, como una mano de cartas */
+@media(max-width:600px){
+  .guia>.pestanas{display:flex;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+  .pestanas>:has(.retrato){flex:0 0 158px;grid-template-columns:1fr;gap:0;padding:8px 10px 11px;scroll-snap-align:center}
+  .pestanas .retrato{grid-row:auto;width:100%;margin-bottom:7px}
+}
 @media(forced-colors:active){.barra{background:Highlight;forced-color-adjust:none}}
 
-/* ---------- Equipo por etapa ----------
-   Las mismas piezas que portal/css/aeon.css: opciones, pieza, pierde, datos, mods, botin y los botones de etapas. Cuando esa hoja se cargue aquí, este bloque sobra salvo las dos últimas reglas */
-.lista-equipo .etapas{display:flex;gap:2px}
-.etapas button{flex:1;min-height:40px;padding:4px 14px 6px;border:1px solid var(--veta);border-radius:0;background:#0b1312;font-size:17px;line-height:1;color:var(--ceniza);cursor:pointer}
-.etapas button:hover{color:var(--hueso);border-color:#96794a}
-.etapas [aria-pressed=true]{color:var(--hueso);border-color:var(--oro);background:linear-gradient(#3a2d16,#231b0e);box-shadow:inset 0 0 18px #e2bf841f}
-.opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
-.botin{display:inline-block;padding:2px 9px 4px;font:600 16px/1.15 var(--texto);border:1px solid}
-.botin.unico{color:#fff;background:#6e2d0a;border-color:#ff963c}.botin.nivel{color:var(--raro);background:#340d4d;border-color:#db7aff}.botin.runa{color:#fff;background:#084642;border-color:#5af0dc}
-.pieza{--magico:#8f8fff;--r:var(--raro);display:grid;gap:10px;align-content:start;padding:16px 20px 18px;border:1px solid color-mix(in srgb,var(--r) 24%,#2c3733);border-radius:3px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--r) 34%,transparent);background:linear-gradient(color-mix(in srgb,var(--r) 9%,transparent),transparent 84px),linear-gradient(#101817eb,#0a1010f5)}
-.pieza h4{color:var(--r)}
-.pierde{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:17px;max-width:none}
-.pierde b{font-variant-numeric:lining-nums tabular-nums;color:var(--alma)}
-.pierde::after{content:"";height:9px;width:var(--v);background:linear-gradient(#ffffff2e,transparent 60%),var(--serie-a);border-radius:0 3px 3px 0}
-.datos{display:grid;font-size:17.5px;line-height:1.35}
-.datos>div{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:12px;padding-block:7px 8px;border-bottom:1px solid #222c29}
-.datos dt{color:var(--ceniza)}
-.mods{list-style:none;padding:0;color:#a5a5ff;font-size:17.5px;line-height:1.35;display:grid;gap:3px}.mods small{margin-left:8px;font-size:15px;color:var(--ceniza)}
+/* ---------- Equipo por etapa ---------- */
 .lista-equipo .etapas{margin-block:20px 18px}.lista-equipo [data-panel]>.menor{margin-bottom:14px}.lista-equipo .datos>.ancho{grid-template-columns:1fr;gap:2px}.lista-equipo .engarce{display:block;color:var(--ceniza)}.lista-equipo .engarce+.engarce{margin-top:8px}.lista-equipo .engarce b{color:var(--hueso)}.lista-equipo .pieza summary{padding:0;font-size:17px}
 .escalera span{display:inline-block;margin-right:16px;white-space:nowrap}.escalera small{font-size:14px;color:var(--ceniza)}

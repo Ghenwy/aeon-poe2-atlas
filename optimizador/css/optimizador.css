@@ -34,11 +34,7 @@
 .nombre{font:600 27px/1.14 var(--texto);color:var(--oro)}
 .quien p{margin-block:2px 5px}
 select.nombre{min-height:46px;padding-block:5px 8px;font-size:24px;color:var(--oro);margin-bottom:5px}
-/* El orbe de la portada, aquí con la nota del árbol */
-.orbe{position:relative;width:116px;aspect-ratio:1;margin:-6px 0 -6px -10px;display:grid;place-items:center;filter:drop-shadow(0 8px 16px #000)}
-.orbe::before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 34% 26%,#d8fff52e,transparent 40%),linear-gradient(0deg,#0c4f47,#3fc4ab var(--nivel,0%),#050b0b 0);transition:background .5s}
-.orbe::after{content:"";position:absolute;inset:0;background:url(../../portal/img/ui/orbe.webp) 50%/contain no-repeat}
-.orbe output{position:relative;z-index:1;font:600 38px/1 var(--titulo);color:#f2fffb;text-shadow:0 0 14px #001c18,0 2px 3px #000,0 0 3px #000}
+.quien .orbe{width:116px;margin:-6px 0 -6px -10px}
 
 #siguiente{padding-top:16px;border-top:1px solid #2f3b37}
 #siguiente>*+*{margin-top:10px}
@@ -77,7 +73,7 @@ select.nombre{min-height:46px;padding-block:5px 8px;font-size:24px;color:var(--o
 @media(max-width:520px){
   /* El nombre va encima, a todo lo ancho: al lado del orbe se cortaba el nivel */
   .quien{grid-template-columns:84px 1fr;gap:0 12px}.quien>div:last-child{display:contents}.quien .nombre{grid-area:1/1/2/3}select.nombre{font-size:19px;margin-bottom:12px}
-  .quien>.orbe{grid-area:2/1/4/2}#puntos{align-self:end}#nota-texto{align-self:start}.orbe{width:96px}.orbe output{font-size:31px}
+  .quien>.orbe{grid-area:2/1/4/2}#puntos{align-self:end}#nota-texto{align-self:start}.quien .orbe{width:96px}.quien .orbe output{font-size:31px}
   .renglon{grid-template-columns:auto 1fr auto;gap:2px 12px}.renglon>.enlace{grid-column:2;justify-self:start;padding-block:4px}.renglon>.tramo{min-width:44px}
   .mando-puntos{margin-inline:-8px}
 }

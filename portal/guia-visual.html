@@ -7,10 +7,11 @@
 <link rel="stylesheet" href="css/guia-visual.css"></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="index.html#filtros">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="bestiario.html">Bestiario</a></nav></header>
+<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="../optimizador/index.html">Optimizador</a><a href="index.html#filtros">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="bestiario.html">Bestiario</a></nav></header>
 <main id="contenido">
 <section class="umbral" data-escena="nave" data-luz="brasa"><div class="escena-fondo" aria-hidden="true"></div><div><h1>La luz la ponen los muertos</h1>
-<p class="entrada">La piedra, el metal y el texto apenas brillan. Si algo arde en pantalla, es una invocación o algo que la mejora.</p></div></section>
+<p class="entrada">La piedra, el metal y el texto apenas brillan. Si algo arde en pantalla, es una invocación o algo que la mejora.</p>
+<div class="etapas prueba-luz" role="group" aria-label="Cambiar la familia que alumbra la nave"><button data-luz="brasa" aria-pressed="true">Brasa</button><button data-luz="alma" aria-pressed="false">Alma</button><button data-luz="escarcha" aria-pressed="false">Escarcha</button><button data-luz="bestia" aria-pressed="false">Bestia</button><button data-luz="espectro" aria-pressed="false">Espectro</button><button data-luz="demonio" aria-pressed="false">Demonio</button></div></div></section>
 
 <section class="seccion"><div class="dentro"><h2>Cinco reglas</h2><p>Si una pantalla nueva las cumple, parecerá de aquí.</p>
 <div class="reglas"><div><h3>El color luminoso tiene dueño</h3><p>Brasa, alma, escarcha, bestia, espectro y demonio marcan familias de invocaciones. No se usan para decorar.</p></div>
@@ -25,6 +26,24 @@
 <div class="muestras"><div style="background:#ff9a4d;color:#080c0c"><b>brasa</b>#ff9a4d<br>Pirómanos y espíritus</div><div style="background:#7fe8d0;color:#080c0c"><b>alma</b>#7fe8d0<br>Tu Espíritu e invocadora</div><div style="background:#71baff;color:#080c0c"><b>escarcha</b>#71baff<br>Magos de hielo</div><div style="background:#b9a0ff;color:#080c0c"><b>espectro</b>#b9a0ff<br>Espectros</div><div style="background:#a9cf5a;color:#080c0c"><b>bestia</b>#a9cf5a<br>Compañeros</div><div style="background:#ff6a55;color:#080c0c"><b>demonio</b>#ff6a55<br>Sabuesos y demonios</div></div>
 <p class="menor">Rareza de objetos: <b style="color:var(--normal)">normal</b>, <b style="color:var(--magico)">magico</b>, <b style="color:var(--raro)">raro</b>, <b style="color:var(--unico)">unico</b> y <b style="color:var(--gema)">gema</b>. Solo en objetos. Las barras de daño usan siempre <b style="color:var(--campana)">campana</b>, <b style="color:var(--andando)">andando</b> y <b style="color:var(--jefe)">jefe</b>.</p></div></section>
 
+<section class="seccion" id="luz"><div class="dentro"><h2>Luz</h2><p>Cuatro capas, de la más lejana a la más cercana. Las pone <code>js/aeon.js</code> en cualquier página que lo enlace.</p>
+<div class="reglas cuatro"><div><h3>El muro</h3><p>Está detrás de todo. Es piedra con relieve y lleva tallado el árbol de pasivas de verdad. Tu puntero lo alumbra con la luz del alma.</p></div>
+<div><h3>La escena</h3><p>Solo en la entrada. Al mover el ratón, las columnas de la nave se desplazan más que el fondo, y la brújula de PathFinder busca tu puntero.</p></div>
+<div><h3>Las piezas</h3><p>Cada losa proyecta su sombra en el muro. Un nodo encendido y una opción recomendada, además, lo alumbran.</p></div>
+<div><h3>Polvo y pavesas</h3><p>Lo que pasa por delante. Poco, pequeño y solo donde ya hay luz.</p></div></div>
+<h3 style="margin:44px 0 10px">Tres niveles</h3><p>Los cambia el jugador con la llama de la cabecera y su navegador los recuerda. Si el equipo va justo, bajan solos.</p>
+<table class="tabla" style="margin-top:14px"><tbody>
+<tr><th scope="row">Plenas</th><td>Las cuatro capas en movimiento. Así abre la web.</td></tr>
+<tr><th scope="row">Suaves</th><td>La misma luz, quieta. También para quien pide menos movimiento en su sistema.</td></tr>
+<tr><th scope="row">Apagadas</th><td>Una imagen fija, sin usar la gráfica. Así van la aplicación de Windows y todo lo que se pone encima del juego.</td></tr></tbody></table>
+<details><summary>Cómo se pide en una página</summary><table class="tabla"><tbody>
+<tr><th scope="row"><code>data-luz="bestia"</code></th><td>La familia que manda en la página, en un bloque o en una pieza.</td></tr>
+<tr><th scope="row"><code>data-escena="nave"</code></th><td>En <code>.umbral</code>. La otra es <code>camino</code>. Necesita <code>js/escena.js</code>.</td></tr>
+<tr><th scope="row"><code>data-lider="bruja"</code></th><td>En <code>.umbral</code>. Pone al personaje con su tropa, que va en <code>data-tropa="guardia:9,lobos:4"</code>. Necesita <code>js/legion.js</code>.</td></tr>
+<tr><th scope="row"><code>data-foco="0.8"</code></th><td>Esta pieza alumbra el muro mientras se ve.</td></tr>
+<tr><th scope="row"><code>data-espina</code></th><td>En <code>main</code>. Un índice lateral con sus títulos, para las páginas largas.</td></tr>
+<tr><th scope="row"><code>data-luces="apagadas"</code></th><td>En <code>html</code>. El nivel con el que abre si el jugador no ha elegido otro.</td></tr></tbody></table></details></div></section>
+
 <section class="seccion"><div class="dentro"><h2>Letra</h2><p>Dos hermanas de Omnibus-Type con licencia libre OFL. Los archivos van dentro del proyecto, sin depender de Google.</p>
 <div class="escala"><div><span class="menor">Grenze Gotisch 560<br>Título de página</span><span style="font:560 clamp(58px,8vw,112px)/.9 var(--titulo)">Que peleen ellos</span></div>
 <div><span class="menor">Grenze Gotisch 520<br>Sección</span><span style="font:520 52px/1 var(--titulo)">Cuenta tu ejército</span></div>
@@ -37,7 +56,7 @@
 <div><h3>Botones</h3><div class="acciones"><button class="boton">Elegir ejército</button><button class="boton hueco">Abrir PathFinder</button></div><div class="acciones"><button class="boton chico">Ya la tengo</button><button class="boton chico hueco">La dejo</button><button class="enlace">Ver los pasos</button><button class="redondo" aria-label="Siguiente">›</button></div><code>boton · hueco · chico · enlace · redondo</code></div>
 <div><h3>Elegir uno de varios</h3><div class="etapas" role="group" aria-label="Ejemplo"><button aria-pressed="false">Campaña</button><button aria-pressed="false">Mapas</button><button aria-pressed="true">Final</button></div><div class="pestanas" style="margin-top:12px"><button aria-pressed="true"><b>Legión vaal</b><span>Guardias vaal</span></button><button aria-pressed="false"><b>Muro de brutos</b><span>Brutos</span></button></div><code>etapas · pestanas</code></div>
 <div><h3>Campos</h3><div class="dos-campos"><label class="campo">Zona<select><option>Terrenos de caza</option><option>Villafrey</option></select></label><label class="campo">Personaje<input value="Bruja · Liga 1"></label></div><div class="acciones"><label class="casilla"><input type="checkbox" checked>Siempre visible</label><label class="casilla"><input type="checkbox">F8 en todo el PC</label><label class="casilla"><input type="radio" name="g" checked>Explorar</label><label class="casilla"><input type="radio" name="g">Permanentes</label></div><code>campo · control · casilla</code></div>
-<div><h3>Canal y progreso</h3><label class="oculto" for="demo">Ejemplo de deslizador</label><input type="range" id="demo" value="62" style="--p:62%"><progress max="5" value="3" aria-label="Ejemplo"></progress><code>input range (Espíritu o puntos) · progress</code></div>
+<div><h3>Canal y progreso</h3><label class="oculto" for="demo">Ejemplo de deslizador</label><input type="range" id="demo" value="62" style="--p:62%"><progress max="5" value="3" aria-label="Ejemplo"></progress><code>input range (Espíritu o puntos) · progress</code><div class="orbe" style="--nivel:62%"><output>62</output></div></div>
 <div><h3>Estados</h3><div class="columna"><span class="estado firme">Hecha. El registro lo demuestra</span><span class="estado">Pendiente, seguro</span><span class="estado duda">Sin confirmar</span><span class="estado firme gris">Publicada por otros</span></div><p class="acciones"><span class="sello propia">Propia, sin probar</span><span class="sello">Publicada</span></p><code>estado · firme · duda · gris · sello</code></div>
 <div><h3>Aviso y atajo</h3><p class="aviso">Te dejas +30 de Espíritu en Villafrey.</p><p>Pulsa <kbd>F9</kbd> con el mapa abierto.</p><details><summary>Revisar los pasos</summary><p class="menor">Lo que se despliega no empuja una losa nueva: sigue en el mismo sitio.</p></details><code>aviso · kbd · details</code></div>
 </div></div></section>
@@ -58,7 +77,8 @@
 
 <section class="seccion"><div class="dentro"><h2>Encima del juego</h2><p>La clase <code>sobre-juego</code> apaga texturas, sombras grandes y movimiento. Así se ven sobre una zona clara, que es el caso difícil.</p>
 <div class="juego"><article class="objeto precio sobre-juego" style="--r:var(--raro)"><header><b>Nombre de ejemplo</b>Cetro traqueteante</header><p class="cifra">≈ 3 div</p><p class="rango">2,5 a 5 div</p><p class="estado firme">Confianza alta</p><p class="menor">38 anuncios, hace 40 min</p></article>
-<article class="objeto precio sobre-juego" style="--r:var(--magico)"><header><b>Buscando</b>Zafiro</header><p class="cifra texto">Un momento…</p><p class="rango">&nbsp;</p><p class="estado duda">Sin datos todavía</p></article></div><code>objeto precio sobre-juego · cifra · rango · cifra texto</code></div></section>
+<article class="objeto precio sobre-juego" style="--r:var(--magico)"><header><b>Buscando</b>Zafiro</header><p class="cifra texto">Un momento…</p><p class="rango">&nbsp;</p><p class="estado duda">Sin datos todavía</p></article>
+<article class="objeto precio sobre-juego" style="--r:var(--raro)"><header><b>Mástil de ejemplo</b>Bastón siniestro</header><p class="cifra texto">2 modificadores altos de 6</p><p class="rango">Daño por segundo 498, físico 439</p><ul class="mods"><li>+4 al nivel de tus habilidades<small>grado 2</small></li><li>Daño físico aumentado un 156 %<small>grado 1</small></li></ul><p class="estado duda">Sin precio en AEON</p></article></div><code>objeto precio sobre-juego · cifra · rango · cifra texto</code></div></section>
 
 <section class="seccion"><div class="dentro"><h2>La tropa</h2><p>Los huesos parten de modelos anatómicos y el sabueso lleva 46.000 mechones de pelo carbonizado. Cada figura tiene dos tomas. La luz fría dibuja la silueta y la segunda ilumina los materiales desde el interior de la escena. De cerca, en el <a href="bestiario.html">bestiario</a>.</p><div class="familias" id="familias"></div></div></section>
 <section class="seccion"><div class="dentro"><h2>Un sello por ascendencia</h2><p>Es la forma real de su árbol. Hay sellos para las 26 ascendencias que traen los datos 1.0.1, así que ninguna página de clase tendrá que esperar a una ilustración.</p><ul class="sellos" id="sellos"></ul></div></section>
@@ -78,6 +98,8 @@
 <p>Path of Exile 2 y sus nombres pertenecen a Grinding Gear Games. Geometría del árbol: <a href="https://github.com/grindinggear/poe2-skilltree-export">datos oficiales 1.0.1</a>. Escenas y criaturas: renders 3D propios.</p>
 <p>Los huesos parten de <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © The Database Center for Life Science, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Están modificados.</p>
 <p>Los números son cálculos. Ninguna ruta se ha jugado entera. <a href="../guias/metodo.html">Cómo se hacen</a>, <a href="guia-visual.html">guía visual</a> y <a href="https://github.com/Ghenwy/aeon-poe2-atlas">código del proyecto</a>.</p></div></footer>
+<script src="js/aeon.js"></script>
+<script src="js/escena.js"></script>
 <script src="js/datos-arbol.js"></script>
 <script src="js/arbol.js"></script>
 <script src="js/datos-renders.js"></script>
