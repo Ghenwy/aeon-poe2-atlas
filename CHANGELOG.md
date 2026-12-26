@@ -11,6 +11,9 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Un estandarte que no se cae.** Con una Runa de renombre en los guantes y Pasión de Daresso basta un golpe cada cuatro segundos. Las dos juntas costaban menos de cuatro orbes de caos.
 - **La compañía del Mercenario sube de 55 a 59 contra jefes** con esas mismas piezas: su estandarte se carga solo y ahora está siempre plantado.
 - La guía de Arma viviente pasa a ser la del Herrero. La copia de tu maza sigue ahí, pero ahora con un ejército al lado.
+- **Un truco nuevo para jefes en todas las clases.** El mismo estandarte, cargado desde lejos con Explosión fundida: casi todas las guías llevan ya una maza. Sube el daño contra jefes entre un 12 y un 43 %, según el ejército. Es opcional y no entra en la tabla, porque obliga a pegar.
+- **Marcas de sangre, en Objetos.** Qué son, de dónde salen y las dos que sirven a un invocador. Cada guía dice cuánto le suben.
+- El método explica qué cuenta en «Contra jefes» y qué no.
 
 ### Portal, optimizador y filtros
 

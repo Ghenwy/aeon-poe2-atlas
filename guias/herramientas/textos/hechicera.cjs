@@ -1,6 +1,6 @@
 // Textos de la Hechicera. Las tropas, sus asistencias y cuántas caben salen de clases/hechicera.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO } = require('./comun.cjs');
+const { ninja, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, ESTANDARTE_JEFES } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const DE_KELARI = ninja('class=Disciple+of+Varashta&skills=Kelari%27s+Brutality', 'Discípulas que mandan a Kelari', '26-12-2026'), MAXROLL = { t: 'Maxroll, esbirros con Discípula de Varashta', u: 'https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide' };
 
@@ -67,7 +67,8 @@ module.exports = {
         { es: 'Convalecencia', en: 'Convalescence', n: 'Opcional, 30 de Espíritu', papel: 'La segunda vida', d: 'Pone tu escudo de energía a recargarse cuando quieras, y los golpes no lo paran hasta que se llena. La llevan tres de cada cuatro de las que mandan a Kelari. En Arena y sangre cabe sin quitar ningún elemental; en La plaga te cuesta dos hormigas. Si te matan, es lo primero que tienes que añadir.' },
         { es: 'Manada de lobos', en: 'Wolf Pack', n: 'Opcional', papel: 'Más cuerpos', d: 'La lleva el 61 % de las que mandan a Kelari. Haces {va:lobos} andando y {vj:lobos} contra jefes, y los lobos se llevan golpes que no te llevas tú. No la contamos porque es el camino del Druida. Tú decides.' },
         { es: 'Picada de escarabajo', en: 'Beetlebite', n: 'Opcional, unas botas', papel: 'El combo que se alimenta solo', d: 'Cada dos segundos sale un escarabajo, corre hacia el enemigo y explota. Cada cadáver da dos más: ellos matan, salen otros, y vuelta a empezar sin que pulses nada. A cambio te quitas los Huesos de Ullr, que dan mucha reserva. Haces {va:botas} andando, o {va:cebadas} si nunca faltan cadáveres. Donde menos se nota es en campaña, y costaban {cuesta:Beetlebite} el {hoy}.' },
-        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Aquí no lo contamos, porque nuestra Hechicera va sin esqueletos. Tú decides.' }
+        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Aquí no lo contamos, porque nuestra Hechicera va sin esqueletos. Tú decides.' },
+        ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran. A Kelari no le da nada: lanza hechizos.')
       ]
     },
     ascendencias: {

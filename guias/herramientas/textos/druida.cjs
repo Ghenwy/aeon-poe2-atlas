@@ -1,6 +1,6 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO } = require('./comun.cjs');
+const { ninja, video, JOYAS, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, ESTANDARTE_JEFES } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
 
@@ -55,7 +55,8 @@ module.exports = {
         { es: 'Runa de liderazgo mayor', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tus animales ganan un 10 % de su daño físico como rayo. Con tantos golpes electrocutan solos: según nuestras cuentas, algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Mientras dura, todo el ejército hace un 20 % más. No necesitas ningún mago.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus animales pasan del 5 al 15 %. Con un Cetro temporal, que acelera un 8 %, haces {va:temporal} de daño.' },
         { g: 'Despair', papel: 'Tu mano contra jefes', d: 'Lo único que lanzas tú, y solo contra lo duro.' },
-        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Gastan dos huecos de gema: el suyo y el de la ofrenda. Aquí no lo contamos, porque nuestro Druida va solo con animales. Tú decides.' }
+        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Gastan dos huecos de gema: el suyo y el de la ofrenda. Aquí no lo contamos, porque nuestro Druida va solo con animales. Tú decides.' },
+        ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran.')
       ]
     },
     ascendencias: {

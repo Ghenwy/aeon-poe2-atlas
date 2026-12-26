@@ -166,6 +166,19 @@ Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los soldados 
 
 **También en el Mercenario.** El estandarte de La compañía se carga solo, a 5 de gloria por segundo. Con cualquiera de las dos piezas pasa de estar dos de cada tres segundos a estar siempre: un 8 % más contra jefes. [Cálculo] Que la runa acelere también esa gloria lo suponemos. [Jugando]
 
+**En los demás ejércitos.** Casi todas las guías llevan una maza, así que cualquiera puede cargar el estandarte: con Explosión fundida, a nivel 5, desde lejos. [Dato] Con Pasión de Daresso y Duración prolongada II bastan cinco aciertos por estandarte, más o menos uno cada tres segundos. Gasta 30 de Espíritu y dos huecos de gema; la Bruja, que los tiene llenos, deja el Clérigo y el Bruto. En las guías es opcional y no cuenta en la tabla. [Cálculo]
+
+| Ejército | Contra jefes | Andando |
+|---|---|---|
+| Druida | De un 38 a un 43 % más | Un 4 % menos |
+| Cazadora | De un 38 a un 40 % más | Igual en El zoo, un 1 % menos en El gorila |
+| Exploradora | Un 37 % más | Un 6 % menos |
+| Hechicera | Un 27 % más | De un 6 a un 7 % menos |
+| Mercenario, La cohorte | Un 19 % más | Un 7 % menos |
+| Bruja | De un 12 a un 26 % más | De un 7 a un 11 % menos |
+
+De 6.203 personajes con Enjambre voraz, el 26-12-2026 lo plantaban unos tres de cada cien. Un acierto de un personaje sin precisión no siempre entra: habrá que lanzar alguna de más. [Jugando]
+
 ## Semillas para las demás clases
 
 Salen de los textos del juego. Sin calcular, para cuando toque cada una.
@@ -175,8 +188,7 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 | Bruja, Maga de sangre | **Dominar**: maldices una zona y lo que muere dentro se levanta de tu lado 15 segundos, hasta 12 monstruos. Contra un jefe solo no da nada |
 | Bruja, con espectros físicos | **Empalar**: un espectro empala y el enjambre lo revienta. Cada golpe extraído de un enemigo envenenado salpica alrededor, y el enjambre envenena siempre. El que empala no puede extraer, así que hacen falta los dos. Es la base de la build actual de FIDISTI |
 | Exploradora | **Arco Periferia**: al golpear enemigos quemados, helados o electrizados salen hasta 8 enjambres azmerianos. Marcan al objetivo y todo lo que le pega, también tus otros esbirros, gana hasta un 20 % |
-| Cualquier ejército que ataque | **El estandarte del Guerrero**: con las dos piezas de arriba basta un golpe tuyo cada cuatro segundos, y Chober Chaber ya es una maza. A cambio hay que acercarse al jefe |
-| Quien ya lo tenga todo | **Marcas de sangre**, nuevas en la 1.0. Cambian un sufijo de una pieza rara. En un anillo, de un 5 a un 10 % de eficiencia de reserva; en un cinturón, un hueco de vial más, que al Chamán le da 40 de Espíritu. Lo que sale es al azar |
+| Quien dé muchas órdenes | **Una marca de sangre en el cetro**: siempre sale de un 20 a un 30 % más de efecto de Titiritero. A nuestros ejércitos de ahora no les cambia nada, porque mandan poco |
 
 ## Descartados
 

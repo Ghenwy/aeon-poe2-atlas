@@ -33,6 +33,9 @@ const DOLOR = { g: 'Pain Offering', n: 'Sin Espíritu', aux: ['Danse Macabre', '
 const MALICIA = { g: 'Malice', grupo: 'nucleo', n: 'La da el cetro, sin Espíritu', aux: ['Prolonged Duration II'], nota: 'Un aura: la enciendes una vez y se queda. Debilita, unas dos veces por segundo, a todo lo que tienes cerca, y tus esbirros aciertan más críticos: casi todos pasan del 5 al 15 %. Duración prolongada mantiene las diez acumulaciones, que es el tope. No le hace falta nada más.' };
 const AUGURIO = 'Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos.';
 
+// El truco para jefes que vale para casi todos. huecos: de dónde salen los dos de gema
+const ESTANDARTE_JEFES = huecos => ({ es: 'Estandarte de guerra y Explosión fundida', en: 'War Banner', n: 'Opcional, 30 de Espíritu', papel: 'Otro truco para jefes', d: `Quien esté a su lado hace un 25 % más de daño de ataques y ataca un 25 % más rápido. Contra jefes haces {vj:estandarte} de daño; andando, {va:estandarte}. Se carga cuando tú aciertas con un ataque, y ya llevas una maza: lanza Explosión fundida desde lejos, con la gema a nivel 5. Con Pasión de Daresso y Duración prolongada II basta un acierto cada tres segundos. Plántalo entre los tuyos. ${huecos} Aquí no lo contamos, porque te obliga a pegar.` });
+
 // Las da un objeto o la ascendencia. No se tallan de una gema, así que no van en los archivos .build
 const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Spirit Vessel', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Virtuous Barrier', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', "Kelari's Deception", "Kelari's Malediction", 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield', 'Malice'];
 
@@ -56,4 +59,4 @@ const FUENTES = [
   ]],
   ['Ascendencias', [['Voluntad de Beidat', '1 por cada 25 de vida máxima', 'Infernalista. Te reserva un tercio de la vida.'], ['Flujo sagrado', '40 por cada hueco de vial vacío', 'Chamán.']]]
 ];
-module.exports = { FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, CHOBER, ESPIRITU, DOLOR, MALICIA, AUGURIO, PROPIAS };
+module.exports = { FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };

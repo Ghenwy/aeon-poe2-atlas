@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, mob, cc, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, DOLOR } = require('./comun.cjs');
+const { ninja, mob, cc, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, DOLOR, ESTANDARTE_JEFES } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -73,7 +73,8 @@ module.exports = {
         { t: 'bruto', papel: 'El grito', d: 'Solo hace falta contra jefes. Sin él pierdes {sin:bruto}.' },
         { t: 'osamenta', papel: 'Tu mano contra jefes', d: 'Andando no la necesitas. Contando los jefes, sin ella pierdes {sin:osamenta}.' },
         { g: 'Pain Offering', papel: 'El tambor', d: 'La clavas en un guerrero cada 6 segundos en las peleas largas.' },
-        { es: 'Cetro de augurio', en: 'Malice', n: 'Opcional, y solo al final', papel: 'Lo que queda por mejorar', d: 'Con todo lo demás hecho, ponlo en lugar del Cetro traqueteante. Da Malicia, un aura sin Espíritu: tu ejército pasa del 5 al 15 % de críticos. A cambio pierdes los dos guerreros, y la ofrenda se clava en otro de tus esqueletos. Haces {va:augurio} andando y {vj:augurio} contra jefes. Quédate con el tuyo si los guerreros son tu tropa o si llevas la Mano de lágrimas negras.' }
+        { es: 'Cetro de augurio', en: 'Malice', n: 'Opcional, y solo al final', papel: 'Lo que queda por mejorar', d: 'Con todo lo demás hecho, ponlo en lugar del Cetro traqueteante. Da Malicia, un aura sin Espíritu: tu ejército pasa del 5 al 15 % de críticos. A cambio pierdes los dos guerreros, y la ofrenda se clava en otro de tus esqueletos. Haces {va:augurio} andando y {vj:augurio} contra jefes. Quédate con el tuyo si los guerreros son tu tropa o si llevas la Mano de lágrimas negras.' },
+        { ...ESTANDARTE_JEFES('Para hacerles sitio, deja el Clérigo y el Bruto; en Muro de brutos, el Clérigo y el Desgarrador.'), n: 'Opcional, 30 de Espíritu y dos huecos' }
       ]
     },
     ascendencias: {

@@ -1,6 +1,6 @@
 // Textos de la Cazadora. Las tropas, sus asistencias y cuántas caben salen de clases/cazadora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO } = require('./comun.cjs');
+const { ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES } = require('./comun.cjs');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Caminante espiritual (HelmBreaker)', u: 'https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide' }, CAMINANTES = ninja('class=Spirit+Walker', 'Caminantes espirituales'), DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u });
 const NOTAS_1_0 = { t: 'Notas oficiales de la 1.0', u: 'https://pathofexile2.com/news/683' };
 
@@ -64,7 +64,8 @@ module.exports = {
         { es: 'Relación de confianza', en: 'Trusted Kinship', n: 'Lo primero del árbol', papel: 'La correa', d: 'Dos clases de compañero en lugar de una, y un 30 % más de eficiencia de reserva para todos ellos. A cambio, lo demás reserva más caro.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. En El gorila, con un Cetro temporal en su lugar, que acelera un 8 %, haces {va:temporal} de daño. El zoo solo la tiene en campaña, porque después lleva la Efigie de Sylvan en esa mano.' },
         { g: 'Freezing Mark', papel: 'Tu mano contra jefes', d: 'Lo único que lanzas. Con la Majestad grabada en los guantes, señalar al jefe acelera un 20 % a tus bestias, y la Efigie de Sylvan les sube el daño. Si no señalas, contra jefes haces {vj:callada}.' },
-        { es: 'Un esqueleto y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Talla un Clérigo esqueleto, que además cura: en los dos ejércitos cuesta poco más de 20 de Espíritu. Contra jefes haces {vj:ofrenda} de daño, y andando, {va:ofrenda}. La usa el 38 % de los Caminantes espirituales. Aquí no la contamos, porque nuestra Cazadora va solo con bestias. Tú decides.' }
+        { es: 'Un esqueleto y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Talla un Clérigo esqueleto, que además cura: en los dos ejércitos cuesta poco más de 20 de Espíritu. Contra jefes haces {vj:ofrenda} de daño, y andando, {va:ofrenda}. La usa el 38 % de los Caminantes espirituales. Aquí no la contamos, porque nuestra Cazadora va solo con bestias. Tú decides.' },
+        ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran. En El zoo sale gratis: te sobra también el Espíritu.')
       ]
     },
     domar: {

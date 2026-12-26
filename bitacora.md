@@ -470,4 +470,16 @@ El árbol que se buscó para el Adalid les sienta igual o mejor a los otros dos 
 
 **Sin comprobar.** Nada se ha jugado. El coste del soldado, 36 de Espíritu, es una estimación.
 
-**Siguiente paso.** Dos mejoras que valen para casi todas las guías y todavía no están en ellas: las marcas de sangre de la 1.0 y el estandarte en ejércitos que atacan de cerca. Después, ver si el Duelista tiene ejército propio con los gladiadores de La Gran Arena, y el Monje.
+## 26-12-2026 · El estandarte para todos, y las marcas de sangre
+
+**De dónde sale.** Al calcular el estandarte del Guerrero se vio que casi todas las guías llevan una maza en la mano, así que cualquiera puede cargarlo.
+
+**Decisión.** Entra en cada clase como truco opcional, con su cifra, y no en los índices. Las guías siguen midiendo lo mismo: lo que hacen los esbirros y lo que tú lanzas con las gemas recomendadas. En las del Guerrero y en La compañía sí cuenta, porque es parte del ejército. El método lo dice.
+
+**Cómo se calcula.** `conEstandarte`, en `equipo.cjs`, lo añade al ejército final. Cuatro aciertos cada diez segundos contra un único, 50 de gloria con Pasión de Daresso. `deja` dice qué dos gemas quita la Bruja, que no tiene huecos libres.
+
+**Marcas de sangre.** Solo dos mueven la cuenta: la del anillo, de 5 a 10 % de eficiencia de reserva, y la del cinturón, un hueco de vial para el Chamán. La del cetro no cambia nada en nuestros ejércitos. La de la maza, que levanta rocas, compite con Chober Chaber y pierde.
+
+**Sin comprobar.** Cuántas Explosiones fundidas acierta un personaje sin precisión, y qué cuestan los viales de sangre: poe.ninja no los lista.
+
+**Siguiente paso.** Un repaso de calidad de las guías publicadas: los mismos supuestos en todas, y que la campaña de cada una se pueda seguir paso a paso.
