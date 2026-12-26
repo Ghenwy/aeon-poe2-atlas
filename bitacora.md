@@ -743,4 +743,10 @@ Las guías decían desde qué nivel se talla cada esbirro y no con qué. Hay dos
 - Las tres gemas de espíritu seguras de la campaña salen de las páginas de secretos de Maxroll, revisadas para la 1.0: el Rey de las nieblas, la Tumba dorada e Ignagduk. La Bruja necesita la primera a nivel 10, para el Enjambre voraz, y otra con la primera ascendencia, para los Espíritus encolerizados.
 - Desde la 1.0, el Encapuchado devuelve sin tallar una gema ya tallada, a cambio de oro. Se pierden la calidad y los engarces abiertos.
 
-**Sin comprobar.** No hemos visto el panel en el juego: el nombre en español de cada pestaña es el que da poe2db.
+Buscando más respuestas que faltaran, han salido otras dos.
+
+- **La calidad de las gemas.** Las cuentas la ponen al 20 % y solo lo decía el método. En un espectro es un 20 % más de daño, y para el ejército entero, entre un 10 y un 15 %. `evalua.cjs` lo mide ahora por tropa, y la ficha lo dice si pasa de un 5 %. Los Desgarradores se quedan en un 4 %.
+- **Dónde se compra.** Las guías daban precios sin decir el sitio. Los únicos, las raras y las joyas van al mercado; las runas, los ídolos, los orbes, las gemas y las asistencias de linaje, al intercambio de divisas. La lista del intercambio es la del 1.0 en poe2db. Ange y sus fechas los cuentan Maxroll y MGN.
+- Cuatro piezas de las guías solo las suelta un jefe, según sus fichas: el Prisma de creencia, la Exigencia del Soberano pálido, la Efigie de Sylvan y el Guardián olvidado.
+
+**Sin comprobar.** No hemos visto el panel de tallado en el juego: el nombre en español de cada pestaña es el que da poe2db. Las fuentes no coinciden en si el intercambio se abre antes del acto 4 en alguna ciudad, así que la guía dice lo seguro. Tampoco decimos cuánta calidad da cada prisma: en 2024 pasó de un 1 a un 5 %, y no hay nada escrito sobre la 1.0.

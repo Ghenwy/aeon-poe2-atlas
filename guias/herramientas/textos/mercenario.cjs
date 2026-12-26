@@ -115,7 +115,7 @@ module.exports = {
       resumen: '{uds:guardia} granaderos con dos niveles más que en cualquier otra clase. Cada uno lanza tres granadas cada dos segundos, y un enjambre les abre la armadura. Tú andas.',
       uso: 'En la clasificación hay 6.728 Legionarios gemita, y tres de cada cuatro lanzan Granada de aceite con sus manos. Con esbirros casi no hay: 31 llevan el Enjambre voraz. Lo demás es cuenta nuestra.',
       fuentes: [ninja('class=Gemling+Legionnaire', 'Legionarios gemita', '26-12-2026'), DB('Advanced_Thaumaturgy', 'lo que saca de cada gema Taumaturgia avanzada'), DB('Bind_Spectre', 'Vincular espectro'), GRANADERO, LUGO, SUBIR],
-      contado: CONTADO, ascendencia: GEMITA, extras: [MALICIA, BARRERA, DESESPERACION], notas: { guardia: CAPTURA + ' Ponle calidad cuanto antes: cada punto da daño y ahorra Espíritu.' },
+      contado: CONTADO, ascendencia: GEMITA, extras: [MALICIA, BARRERA, DESESPERACION], notas: { guardia: CAPTURA + ' Contigo, la calidad de la gema da daño y además ahorra Espíritu.' },
       equipo: equipo(''),
       campana: campana({ 22: 'Nivel 22, primera ascendencia: Esencia de virtud. La coraza te sirve desde hoy.', 38: 'Nivel 38, segunda ascendencia: Gemas implantadas, con Implantes neurológicos.' + OFICIO, 66: 'Tercera ascendencia: Taumaturgia avanzada. Ese día te caben tres granaderos más.', 75: 'Cuarta ascendencia, hacia el nivel 75: Adornado con gemas.' }),
       mapas: ['Anda. El enjambre va por delante y los granaderos tiran desde donde estés.', MECHA, CERCA],

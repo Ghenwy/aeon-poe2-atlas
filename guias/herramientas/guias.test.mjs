@@ -82,6 +82,20 @@ test('cada habilidad que se talla dice de qué gema sale, y el archivo del juego
   for (const id of Object.keys(B)) for (const s of JSON.parse(lee(`builds/${id}.build`)).skills) assert.equal(/^Gema de (?:habilidad|espíritu) sin tallar de nivel \d+, pestaña /.test(s.additional_text), !/SummonSpectre$/.test(s.id), `${id}: ${s.id}`);
 });
 
+// Las cuentas dan por hecho un 20 % de calidad, y ninguna guía mandaba subirla: en la gema de un espectro son más de la décima parte del daño
+test('la calidad de la gema de la tropa sale en su ficha, y en Objetos con las mismas cifras', () => {
+  const v = []; for (const p of paginas) for (const [, es, t] of lee(p).matchAll(/<div class="gema"><h5><b>([^<]*)<\/b>([\s\S]*?)<\/div>/g)) { const m = t.match(/Prismas del tallador de gemas: sin ella, tu ejército pierde un (\d+)\s% del daño/); if (m) v.push([es, +m[1]]); }
+  const n = v.filter(([es]) => /^Espectro: /.test(es)).map(x => x[1]); assert.ok(n.length >= 13, `solo ${n.length}`); assert.ok(Math.min(...n) >= 5 && Math.max(...n) < 100 / 6, n.join());
+  assert.match(lee('objetos.html'), new RegExp(`si son espectros, vale entre un ${Math.min(...n)} y un ${Math.max(...n)}\\s% del daño`));
+});
+test('cada lista de objetos lleva a dónde se compran, y también el paso que manda comprar', () => {
+  assert.ok(lee('objetos.html').includes(' id="comprar"'));
+  for (const {id, builds} of ventana.ATLAS.clases) {
+    const h = lee(`clases/${id}.html`); assert.equal([...h.matchAll(/<section class="bloque lista-equipo"[\s\S]*?<\/section>/g)].filter(([s]) => s.includes('objetos.html#comprar')).length, builds.length, id);
+    for (const [, paso] of h.matchAll(/<li data-n="\d+">([\s\S]*?)<\/li>/g)) if (/\bcompra /i.test(paso)) assert.ok(paso.includes('objetos.html#comprar'), `${id}: ${paso.slice(0, 80)}`);
+  }
+});
+
 // Con 0 Guardias vaal, los zombis cobraban en campaña el bono de Congregación de llevarlas. Necesita los datos descargados, que no están en Git
 // Algunos nodos cambian de nombre y de efecto según la clase, pero el juego los reconoce por el identificador del árbol base
 test('los archivos del juego nombran cada nodo como el árbol base', {skip: !existsSync(join(RAIZ, 'herramientas/datos/arbol')) && 'faltan los datos del juego'}, () => {

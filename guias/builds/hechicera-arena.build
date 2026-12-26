@@ -653,7 +653,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Elemental de sangre. No anda suelto: hay que sacarlo. En Aggorat, al final del acto 3, lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que lo apuñale. Lo que sale es el elemental: mátalo y captúralo. Lo cuenta la wiki de espectros. Pega un golpe grande cada segundo y medio, y por eso empala él. Un espectro sube con su gema: no hace falta volver a capturarlo.",
+   "additional_text": "Espectro: Elemental de sangre. No anda suelto: hay que sacarlo. En Aggorat, al final del acto 3, lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que lo apuñale. Lo que sale es el elemental: mátalo y captúralo. Lo cuenta la wiki de espectros. Pega un golpe grande cada segundo y medio, y por eso empala él. Un espectro sube con su gema: no hace falta volver a capturarlo. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 12 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
