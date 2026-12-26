@@ -174,7 +174,7 @@ test('«A tu nivel» no cuenta la cuarta ascendencia hasta el 75, y ese día lo 
   for (const id of conBeidat) { const {a} = ficha(id); assert.deepEqual([65, 74].map(n => a(n).ascendencia), [0, 0], id); assert.equal(a(75).espiritu - a(74).espiritu, a(75).ascendencia, id); assert.ok(a(75).ascendencia > 60, id); }
   for (const id of conFicha) assert.deepEqual(ficha(id).pasos.filter(p => /cuarta ascendencia/i.test(p.t)).map(p => p.n), [75], id);
   // Y cada paso de ascendencia lleva a dónde se hace la prueba, que cuenta PathFinder
-  for (const id of conFicha) { const h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`); assert.equal((h.split(`id="${id}-nivel"`)[1].split('</section>')[0].match(/>Dónde se hace</g) || []).length, 4, id); assert.match(h.split(`id="${id}-ascendencia"`)[1].split('</section>')[0], /pathfinder\/index\.html#mejoras/, id); }
+  for (const id of conFicha) { const h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`); assert.equal((h.split(`id="${id}-nivel"`)[1].split('</section>')[0].match(/>Dónde se hace la prueba</g) || []).length, 4, id); assert.match(h.split(`id="${id}-ascendencia"`)[1].split('</section>')[0], /pathfinder\/index\.html#mejoras/, id); }
 });
 
 // «Tus gemas»: qué habilidades y qué asistencias hay puestas a un nivel
