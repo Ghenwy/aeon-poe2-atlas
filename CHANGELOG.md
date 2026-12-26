@@ -9,7 +9,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **¿Vas bien? Una tabla nueva en cada guía.** Del nivel 12 al 45: cuánto Espíritu deberías tener, de dónde sale y cuántos esbirros te caben.
 - **La Cazadora ya no deja medio Espíritu sin usar.** Del nivel 22 al 34 lo llena con espectros: al empezar, un 32 % más de daño. Y la guía avisa de la pasiva que deja sin sitio al enjambre si no llevas Amanecer envolvente.
 - La Guardia vaal de la Bruja no llega al empezar el acto 3, sino al final, hacia el nivel 43. La guía lo dice, y dónde se captura.
-- Al Druida de la jauría le caben siete hienas el primer día, no «dos o tres».
+- Al Druida de la jauría le caben seis hienas el primer día, no «dos o tres».
 - **Lo que cuesta de verdad un ejército.** Terminado, unos dos orbes divinos en únicos y engarces. Antes ponía dieciséis, porque sumaba dos piezas que casi no dan daño. Ahora esos lujos van aparte, con lo que aporta cada uno, y a la Cazadora ya no se le pide en mapas una runa de diecisiete divinos.
 
 ### Portal · 0.10.0
