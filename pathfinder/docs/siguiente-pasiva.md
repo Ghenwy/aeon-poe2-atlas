@@ -15,6 +15,7 @@ Lo dorado del dibujo es lo que ya tienes. Lo que toca va en verde claro y el cam
 
 Todo sale del [optimizador](../../optimizador/LEEME.md): su lector del registro, su motor y las rutas de las [guías](../../guias/LEEME.md). [next.js](../src/next.js) solo le pregunta.
 
+- **De quién.** Del personaje del perfil abierto, aunque no haya puesto ninguna pasiva. Si no se sabe con cuál has entrado, espera a que suba de nivel.
 - **Qué ejército.** El de tu clase con el que más pasivas compartes. Si varios comparten árbol, el que más mata andando. Se puede cambiar y se acuerda para cada clase.
 - **Qué punto.** Si vas por la ruta de la guía, el siguiente de la guía. Si te has salido, la busca desde donde estás y lo dice. Tarda un par de segundos.
 - **Cuántos te quedan.** Los del nivel y los que dan los libros, menos los que ya has puesto.

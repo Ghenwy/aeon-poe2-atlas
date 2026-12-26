@@ -88,6 +88,17 @@ def exercise(page):
     done = page.locator("#leftDone li")
     expect(done.filter(has_text="espíritu")).to_contain_text("Lo dice el registro")
     expect(done.filter(has_text="hielo")).to_contain_text("Lo marcaste tú")
+    # The game draws a question mark on what is missing. With none of them, one press settles all.
+    everything = page.locator("#leftAll")
+    expect(everything).to_be_hidden()
+    for name in ("Villafrey", "Sierraclara"):
+        ring.get_by_label(name).click()
+    expect(check).to_have_text("Confirmar 2 de un vistazo")
+    expect(everything).to_have_text("Tengo las 2")
+    everything.click()
+    expect(check).to_have_text("Todo confirmado")
+    expect(everything).to_be_hidden()
+    expect(page.locator("#leftCount")).to_contain_text("3 de ")
 
     # Opened again, the character is recognised and nothing is asked.
     later = WITCH[:1] + [16, ACT1 + ["G1_13_1", "G1_13_2", "G1_14"], ["G1_11", "G1_13_1"], []] + WITCH[5:]

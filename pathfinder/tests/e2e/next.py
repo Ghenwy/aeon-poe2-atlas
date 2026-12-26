@@ -116,6 +116,17 @@ def exercise(page, address, route, aside, shots=None):
     log(*lines("85944171f73967e8", "Bruja", 21, route[:20]))
     expect(page.locator("#nextArmy")).to_have_value("bruja-liche")
 
+    # Someone new without a single passive: never the point of the one before.
+    log(*lines("85944171f73967e8", "Bruja", 21, route[:20]), *lines("0000000000000001", "Monje", 2, []))
+    expect(state).to_contain_text("Todavía no hay guía para Monje")
+    # The open profile says whose point it is. While nobody knows who has entered, nobody's.
+    page.evaluate("()=>{current().hero='85944171f73967e8';dispatchEvent(new Event('aeon-grown'))}")
+    expect(state).to_contain_text("Bruja de nivel 21")
+    page.evaluate("()=>{stranger=true;dispatchEvent(new Event('aeon-grown'))}")
+    expect(state).to_contain_text("No se sabe con qué personaje has entrado")
+    expect(line).to_be_hidden()
+    page.evaluate("()=>{stranger=false;delete current().hero}")
+
     # No guide, nobody yet, and off again: nothing else is read.
     log(*lines("0000000000000001", "Monje", 9, [aside]))
     expect(state).to_contain_text("Todavía no hay guía para Monje")
@@ -153,7 +164,10 @@ def native(runtime, folder, executable, route):
         write(*put(route[20:21]))
         expect(page.locator("#nextState")).to_contain_text("21 de 110 puntos. El siguiente")
         assert "Prueba" not in page.evaluate("invoke('log_trees')")
-    print("OK: real reader, new level and point spent on a fake log, without the name")
+        # Another character that has just been created.
+        write(*lines("Otra", "Monje", 2, []))
+        expect(page.locator("#nextState")).to_contain_text("Todavía no hay guía para Monje")
+    print("OK: real reader, new level, point spent and new character on a fake log, without the name")
 
 
 if __name__ == "__main__":
@@ -176,4 +190,4 @@ if __name__ == "__main__":
                 page.close()
             browser.close()
             server.shutdown()
-        print("OK: off by default, next point, new level, point spent, own route, army, no guide and three widths")
+        print("OK: off by default, next point, new level, point spent, own route, army, new character, no guide and three widths")

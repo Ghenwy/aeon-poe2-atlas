@@ -12,10 +12,13 @@ function Next({ARBOL,PASIVAS,EJERCITOS,ATLAS,Arbol,Registro,Motor,Plan}){
     .map(([id,[x,y,type,,,group,orbit]])=>({id:+id,x,y,type,group,orbit}));
   const at=new Map(all.map(node=>[node.id,node]));
 
-  function character(text){
+  // hero: the number of the character of the open profile. Without it, the last
+  // one played. A new one has no passives yet, and the one before is not it.
+  function character(text,hero){
     const reader=Registro(tree);
     reader.lee(text);
-    return reader.personajes()[0]||null;
+    const everyone=reader.personajes(true);
+    return (hero?everyone.find(one=>one.id===hero):everyone[0])||null;
   }
   // Armies with a guide for that class. First, the one which shares more with
   // the character. Several share a whole tree: then, the one that clears best.
@@ -81,8 +84,8 @@ function Next({ARBOL,PASIVAS,EJERCITOS,ATLAS,Arbol,Registro,Motor,Plan}){
   }
 
   // armies: the one the player chose for each class, if any.
-  return function answer({text,armies:chosen={}}){
-    const who=character(text);
+  return function answer({text,hero,armies:chosen={}}){
+    const who=character(text,hero);
     if(!who)return {state:'nobody'};
     const {clase,asc}=who,start=tree.clase(clase)?.inicio;
     const name=PASIVAS.ascendencias[asc]?.[0]??PASIVAS.clases.find(one=>one.en===clase)?.es??'Personaje';

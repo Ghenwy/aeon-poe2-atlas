@@ -73,6 +73,8 @@
     const mine=++turn;
     drop();
     if(!on)return quiet('Apagada. AEON no mira tus pasivas.');
+    // The guide knows who is playing. Another character's point would be a lie.
+    if(stranger)return quiet('No se sabe con qué personaje has entrado. En cuanto suba de nivel, saldrá su siguiente pasiva.');
     if($('nextBody').hidden)quiet('Buscando tu siguiente punto…');
     try{
       const text=await invoke('log_trees');
@@ -83,7 +85,7 @@
         worker.onmessage=e=>done(e.data);
         worker.onerror=e=>{e.preventDefault();fail(e);};
         // The army is chosen for each class, which only the thread knows.
-        worker.postMessage({text,armies});
+        worker.postMessage({text,armies,hero:current().hero});
       });
       if(mine!==turn)return;
       show(answer);
@@ -95,6 +97,7 @@
   $('nextOn').checked=on;
   $('nextOn').onchange=e=>{on=e.target.checked;last=null;remember();refresh();};
   $('nextArmy').onchange=e=>{armies[last.who.clase]=e.target.value;remember();refresh();};
+  $('profile').addEventListener('change',()=>{if(on)refresh();});
   // Several passives in a row are a single change.
   window.addEventListener('aeon-grown',()=>{if(!on)return;clearTimeout(wait);wait=setTimeout(refresh,700);});
   refresh();

@@ -240,19 +240,34 @@ fn level_up(body: &str) -> Option<(&str, &str, u32)> {
 
 // Read the whole log once, on request. Most recently played character last.
 // The game only names it when it levels up. Otherwise the login belongs to the
-// one character that was last seen where it begins. With two of them it is
-// left out, and so is the first zone, where every character starts.
+// one character that was last seen where it begins, except on the first shore,
+// where all of them start. That only holds while the log has seen everybody
+// start there and come back to where they were. Anything else means that it is
+// missing a character or a visit, and then nobody is taken for another.
 pub fn history(path: &Path) -> io::Result<Vec<Run>> {
     let mut runs: Vec<Run>=vec![];
     let mut login=Run::default();
+    // Where the logins given to nobody ended.
+    let mut adrift: Vec<String>=vec![];
+    let mut whole=true;
     let mut close=|mut login: Run| {
-        if login.name.is_empty() {
-            let Some(first)=login.areas.first() else {return;};
-            let mut here=runs.iter().filter(|r|r.last==*first && first!="G1_1");
-            match (here.next(),here.next()) {
-                (Some(run),None)=>login.name=run.name.clone(),
-                _=>{for run in &mut runs {run.now=false;} return;}
-            }
+        if login.name.is_empty() && login.areas.is_empty() {return;}
+        let first=login.areas.first().cloned().unwrap_or_default();
+        let shore=first=="G1_1";
+        let stray=adrift.iter().position(|end|*end==first);
+        let here: Vec<&Run>=runs.iter().filter(|r|r.last==first).collect();
+        let expected=if login.name.is_empty() {shore || !here.is_empty()}
+            else if runs.iter().any(|r|r.name==login.name) {here.iter().any(|r|r.name==login.name)}
+            else {shore};
+        if !expected && stray.is_none() {whole=false;}
+        if !login.name.is_empty() {
+            if let (false,Some(i))=(expected,stray) {adrift.remove(i);}
+        } else if whole && !shore && here.len()==1 && stray.is_none() {
+            login.name=here[0].name.clone();
+        } else {
+            adrift.push(login.last);
+            for run in &mut runs {run.now=false;}
+            return;
         }
         let mut run=match runs.iter().position(|r|r.name==login.name) {
             Some(i)=>runs.remove(i),
@@ -485,29 +500,40 @@ mod tests {
         let area=|id:&str| format!("2026/12/14 01:00:01 1 a [DEBUG Client 7] Generating level 9 area \"{id}\" with seed 3\n");
         let level=|who:&str,class:&str,n:u32| format!("2026/12/14 01:00:02 1 a [INFO Client 7] : {who} ({class}) es ahora nivel {n}\n");
         let points="2026/12/14 01:00:03 1 a [INFO Client 7] : Has recibido 2 puntos de habilidad pasiva de set de armas.\n";
-        let log=[login,&area("G1_11"),points,&level("Uno","Duelista",12),
-            login,&area("G1_1"),&level("Dos","Bruja",2),
-            // Same character after choosing an ascendancy, then an unknown one.
+        let skull="2026/12/14 01:00:05 1 a [INFO Client 7] Achivement stored: FRGemSkull1\n";
+        let one=[login,&area("G1_1"),&area("G1_11"),points,&level("Uno","Duelista",12)].concat();
+        let two=[one.as_str(),login,&area("G1_1"),&area("G1_town"),&level("Dos","Bruja",2),
+            // Same character after choosing an ascendancy.
             login,&area("G1_town"),points,&level("Dos","Infernalista",24),
-            "2026/12/14 01:00:04 1 a [INFO Client 7] Achivement stored: FRAct1Complete\n",
-            login,&area("G2_8"),points].concat();
-        write(&path,&log)?;
+            "2026/12/14 01:00:04 1 a [INFO Client 7] Achivement stored: FRAct1Complete\n"].concat();
+        let stranger=[login,&area("G2_8"),points].concat();
+        write(&path,two.clone()+&stranger)?;
         let runs=history(&path)?;
         assert_eq!(runs.len(),2);
         // Nobody was in that zone. It could be anyone.
         assert!(!runs[0].now && !runs[1].now);
         // The game does not say who enters. Where it begins does, if only one was there.
-        let next=[log.as_str(),login,&area("G1_11"),&area("G1_12"),"2026/12/14 01:00:05 1 a [INFO Client 7] Achivement stored: FRGemSkull1\n"].concat();
-        write(&path,&next)?;
+        let enters=[login,&area("G1_11"),&area("G1_12"),skull].concat();
+        write(&path,two.clone()+&enters)?;
         let known=history(&path)?;
         assert_eq!((known[1].class.as_str(),known[1].level,known[1].now,known[0].now),("Duelista",12,true,false));
-        assert_eq!(known[1].areas,["G1_11","G1_12"]);
+        assert_eq!(known[1].areas,["G1_1","G1_11","G1_12"]);
         assert_eq!(known[1].feats,["FRGemSkull1@G1_12"]);
-        // Two of them in the same place, or a new character on the shore.
-        for start in ["G1_town","G1_1"] {
-            write(&path,[next.as_str(),login,&area("G1_town"),&level("Uno","Duelista",13),login,&area(start)].concat())?;
-            assert!(history(&path)?.iter().all(|run|!run.now),"{start}");
+        // Two of them in the same place, or a new character on the shore. And a log
+        // that starts halfway, has seen a stranger or is missing a visit.
+        let moved=[two.as_str(),login,&area("G1_11"),&area("G1_town"),&level("Uno","Duelista",13)].concat();
+        for (why,log) in [("two",moved.clone()+login+&area("G1_town")),("shore",moved+login+&area("G1_1")),
+            ("halfway",[login,&area("G1_11"),&level("Uno","Duelista",12),enters.as_str()].concat()),
+            ("stranger",two.clone()+&stranger+&enters),
+            ("visit",[two.as_str(),login,&area("G2_1"),&level("Uno","Duelista",13),login,&area("G2_1"),&area("G1_12")].concat())] {
+            write(&path,log)?;
+            assert!(history(&path)?.iter().all(|run|!run.now && !run.areas.contains(&"G1_12".into())),"{why}");
         }
+        // The one of two that goes on from where it was left settles who it had been.
+        write(&path,[one.as_str(),login,&area("G1_1"),&area("G1_11"),&level("Dos","Bruja",9),login,&area("G1_11"),&area("G1_9"),
+            login,&area("G1_9"),&area("G1_town"),&level("Uno","Duelista",13),login,&area("G1_town"),&area("G1_12")].concat())?;
+        let settled=history(&path)?;
+        assert_eq!((settled[1].class.as_str(),settled[1].now,settled[1].last.as_str()),("Duelista",true,"G1_12"));
         assert_eq!((runs[0].class.as_str(),runs[0].level,&runs[0].points),("Duelista",12,&vec!["G1_11".to_string()]));
         assert_eq!((runs[1].class.as_str(),runs[1].level),("Infernalista",24));
         assert_eq!(runs[1].areas,["G1_1","G1_town"]);

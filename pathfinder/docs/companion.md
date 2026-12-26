@@ -28,7 +28,7 @@ Al avanzar a un tramo nuevo de la campaña, un aviso dice lo que se queda en el 
 
 **No hay otra vía hoy.** El registro no guarda los diálogos. GGG da la lista exacta en su API, pero no admite aplicaciones nuevas.
 
-**Confirmar de un vistazo.** En el árbol oficial de GGG, las mejoras de campaña que no son libros están en un anillo alrededor del centro, ordenadas por acto. El panel dibuja ese mismo anillo con el número de cada parada. Se abre el árbol en el juego, se compara y se pulsan las que ya se tienen. Las posiciones salen del árbol 1.0.1. Falta ver en partida cómo distingue el juego las recogidas de las que no.
+**Confirmar de un vistazo.** En el árbol oficial de GGG, las mejoras de campaña que no son libros están en un anillo alrededor del centro, ordenadas por acto. El panel dibuja ese mismo anillo con el número de cada parada. Se abre el árbol en el juego y se compara. Las que faltan salen con una interrogación, según [un vídeo de la 1.0](https://www.youtube.com/watch?v=J7gWiWPJEG4). Si no hay ninguna, **Tengo las 6**, o las que sean, las confirma de una vez. Las posiciones salen del árbol 1.0.1. Falta ver la interrogación en partida.
 
 **Un libro usado en otra zona** se marca solo si no puede ser otro. Con dos posibles no se marca ninguno, para no dar por cobrado el que falta.
 
@@ -69,7 +69,7 @@ node tools/areas.mjs local/world_areas.json
 
 ## Límites
 
-- El juego no dice con qué personaje entras. AEON lo deduce de la zona donde lo dejaste. Con dos en la misma, o al empezar uno nuevo, espera a que suba de nivel.
+- El juego no dice con qué personaje entras. AEON lo deduce de la zona donde lo dejaste, y solo si el registro ha visto empezar a todos tus personajes y no le falta ninguna visita. Con dos en la misma zona, al empezar uno nuevo o si al registro le falta algo, espera a que suba de nivel.
 - El primer nombre que sube de nivel en una sesión da nombre a esa sesión. En grupo puede ser el de un compañero.
 - El viaje cuenta puertas entre zonas, no metros. Da por activados los puntos de ruta de las zonas que has pisado.
 - **INCONCLUSO en partida.** Se ha probado con registros simulados y con un registro real ya escrito, no mientras se juega.
