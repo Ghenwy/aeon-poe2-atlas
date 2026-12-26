@@ -62,8 +62,11 @@ test('los atributos salen como en la guía si no se sabe nada más', () => {
   const NOMBRE = {F: 'Fuerza', D: 'Destreza', I: 'Inteligencia'}, guias = {};
   for (const [id, b] of builds) {
     new Function('window', lee(`guias/datos/${id}.js`))(guias);
-    const {tal} = plan({ejercito: id, pasivas: b.ruta.slice(0, 20), ...rapido}), deLaGuia = Object.entries(tal.elegir).filter(([i]) => b.ruta.includes(+i));
-    assert.deepEqual(Object.fromEntries(deLaGuia.map(([i, k]) => [i, NOMBRE[k]])), guias.BUILDS[id].elegir, id);
+    // También a mitad de camino: lo que eligió en una etapa que ya pasó cuenta para lo que falta
+    for (const n of [20, 64, 90]) {
+      const {tal} = plan({ejercito: id, pasivas: b.ruta.slice(0, n), ...rapido}), deLaGuia = Object.entries(tal.elegir).filter(([i]) => b.ruta.includes(+i));
+      assert.deepEqual(Object.fromEntries(deLaGuia.map(([i, k]) => [i, NOMBRE[k]])), guias.BUILDS[id].elegir, `${id} con ${n} puntos`);
+    }
   }
 });
 
