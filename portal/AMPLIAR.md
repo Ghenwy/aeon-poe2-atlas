@@ -60,7 +60,7 @@ La página de la clase la escribe el [generador de guías](../guias/LEEME.md#cam
 
 1. Dar nombre y luz a sus tropas en `TROPAS`, de `js/ejercito.js`. Cada familia lleva el color de lo que invoca. El color luminoso no decora.
 2. Cambiar las cuentas escritas en `index.html`. `npm test` falla y dice cuáles.
-3. Modelar su personaje, con el nombre de la clase: `druida0`. En cuanto está en `js/datos-renders.js` encabeza la entrada de su guía. Su luz se elige en `LIDERES`, de `js/legion.js`. Hasta entonces, su guía enseña la tropa sin nadie delante.
+3. Modelar su personaje, con el nombre de la clase y sin número, como `bruja` o `druida`. En cuanto está en `js/datos-renders.js` encabeza la entrada de su guía. Su luz se elige en `LIDERES`, de `js/legion.js`. Hasta entonces, su guía enseña la tropa sin nadie delante.
 
 Los sellos no hay que dibujarlos: `Arbol.sello` los saca del árbol y ya están las 26 ascendencias.
 

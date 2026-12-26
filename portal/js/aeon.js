@@ -6,12 +6,15 @@
    Tres niveles de luz, que el jugador cambia en la cabecera y se recuerdan en su navegador:
      plenas    el muro responde al ratón, hay polvo, bruma y sombras
      suaves    la misma luz, quieta. Es lo que se usa si el sistema pide menos movimiento
-     apagadas  sin WebGL. Es lo que lleva la aplicación de escritorio, que comparte gráfica con el juego
+     apagadas  sin WebGL. Es lo que lleva todo lo que va encima del juego: el visor, el panel compacto y los precios
+   De fábrica van plenas en todas partes. Aeon.calma(true) las apaga mientras haga falta sin tocar lo que eligió el jugador.
 
    En el HTML:
      data-luz="bestia"          tiñe la página o el bloque con la luz de esa familia
      data-foco                  la pieza alumbra el muro con su luz (--f o --luz) mientras se ve
      data-espina en <main>      en pantallas anchas, un índice lateral con sus h2
+     data-reposo="sin-foco"     en <html>: la luz se queda quieta mientras la ventana no tiene el foco. Es lo que lleva la
+                                aplicación de escritorio, para que el juego tenga la gráfica entera
      data-muro="no"             sin muro, para una página con su propio fondo, como el árbol del optimizador */
 (() => {
   const raiz = document.documentElement, RUTA = new URL("..", document.currentScript.src).href;
@@ -21,8 +24,8 @@
   /* ---------- Niveles de luz ---------- */
   const avisos = new EventTarget();
   const leer = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } };
-  let elegido = [leer(), raiz.dataset.luces].find((n) => NIVELES.includes(n)) ?? "plenas", forzado = null;
-  const nivel = () => forzado ?? (elegido === "plenas" && reducido.matches ? "suaves" : elegido);
+  let elegido = [leer(), raiz.dataset.luces].find((n) => NIVELES.includes(n)) ?? "plenas", forzado = null, calma = false, tregua = 20000;
+  const nivel = () => calma ? "apagadas" : forzado ?? (elegido === "plenas" && reducido.matches ? "suaves" : elegido);
   /* Se usa como un matchMedia: .matches es verdad cuando no hay que mover nada. */
   const quieto = {
     get matches() { return nivel() !== "plenas"; },
@@ -32,6 +35,14 @@
     raiz.dataset.luces = nivel();
     avisos.dispatchEvent(new Event("luces"));
   }
+  // Si el equipo va justo, la luz se queda quieta un rato y lo vuelve a intentar, cada vez más tarde: puede que solo fuera el juego cargando.
+  function descansar() {
+    forzado = "suaves";
+    aplicar();
+    setTimeout(() => { if (forzado) { forzado = null; aplicar(); } }, tregua);
+    tregua = Math.min(tregua * 3, 600000);
+  }
+  const ausente = () => raiz.dataset.reposo === "sin-foco" && !document.hasFocus();
   raiz.dataset.luces = nivel();
   reducido.addEventListener("change", aplicar);
 
@@ -49,8 +60,8 @@
       b.setAttribute("aria-label", b.title);
     };
     b.onclick = () => {
-      forzado = null;
       const n = nivel();
+      forzado = null;
       elegido = NIVELES[(NIVELES.indexOf(n) + 1) % NIVELES.length];
       // Quien pide menos movimiento en su sistema solo alterna entre quietas y apagadas.
       if (elegido === "plenas" && reducido.matches) elegido = "suaves";
@@ -156,7 +167,7 @@
     return [1, 0.33, 0.08];
   };
 
-  window.Aeon = { RUTA, nivel, quieto, puntero, lienzo, color, TODO, avisos };
+  window.Aeon = { RUTA, nivel, quieto, puntero, lienzo, color, TODO, avisos, calma: (si) => { if (calma !== !!si) { calma = !!si; aplicar(); } } };
 
   /* ---------- El muro ---------- */
   // La piedra se calcula una vez al abrir y se guarda como textura: relieve, grietas y un ruido suave para la bruma.
@@ -254,7 +265,7 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
     gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
     gl.bindVertexArray(null);
 
-    let W = 0, H = 0, E = 1, calidad = 1, antes = 0, pedido = 0, lentos = 0, medidos = 0, t0 = performance.now(), luz = [1, 0.33, 0.08], alma = [0.21, 0.8, 0.63], actividad = 0;
+    let W = 0, H = 0, E = 1, calidad = 1, antes = 0, pedido = 0, lentos = 0, medidos = 0, pintados = 0, perdido = false, t0 = performance.now(), luz = [1, 0.33, 0.08], alma = [0.21, 0.8, 0.63], actividad = 0;
     const ant = { x: puntero.x, y: puntero.y, w: 0 }, pos = { x: 0, y: 0 }, focos = new Float32Array(24), focosC = new Float32Array(18), losas = new Float32Array(40);
     const vistos = new Set(), ojo = new IntersectionObserver((l) => { for (const e of l) e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target); pedir(); });
     const LOSAS = ".losa,.marco,.pieza,.opcion,dialog[open],.visor", FOCOS = "[data-foco],.nodo.vivo,.opcion.recomendada,.tropa-b[aria-pressed=true]";
@@ -275,7 +286,8 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
     }
     function pintar(ahora) {
       pedido = 0;
-      if (document.hidden || nivel() === "apagadas") return;
+      // Sin el foco se queda el último fotograma, cuando ya se ha encendido del todo
+      if (perdido || document.hidden || nivel() === "apagadas" || (pintados > 60 && ausente())) return;
       const plenas = nivel() === "plenas", dt = Math.min(0.1, (ahora - antes) / 1000);
       // Si nadie toca nada, a la mitad de fotogramas: la bruma y el polvo van despacio y no se nota.
       const activo = ahora - Math.max(puntero.visto, actividad) < 1500;
@@ -285,7 +297,7 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
         if (ahora - antes > 26) lentos++;
         if (medidos > 90) {
           // Un equipo justo baja primero la resolución y, si no basta, deja la luz quieta.
-          if (lentos > 45) { if (calidad > 0.55) { calidad *= 0.72; medir(); } else { forzado = "suaves"; aplicar(); } }
+          if (lentos > 45) { if (calidad > 0.55) { calidad *= 0.72; medir(); } else descansar(); }
           medidos = lentos = 0;
         }
       }
@@ -337,6 +349,7 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
         gl.bindVertexArray(null);
       }
       c.classList.add("listo");
+      pintados++;
       if (plenas) pedir();
     }
     function pedir() { if (!pedido) pedido = requestAnimationFrame(pintar); }
@@ -344,8 +357,10 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
     addEventListener("scroll", toca, { passive: true });
     addEventListener("resize", () => { medir(); toca(); });
     document.addEventListener("visibilitychange", () => { antes = 0; pedir(); });
+    addEventListener("focus", () => { antes = 0; pedir(); });
     avisos.addEventListener("luces", () => { antes = 0; pedir(); });
-    c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); c.classList.remove("listo"); forzado = "apagadas"; aplicar(); });
+    // La gráfica puede quitarnos el sitio, por ejemplo al abrir el juego. Queda la piedra fija y se intenta otra vez más tarde
+    c.addEventListener("webglcontextlost", () => { perdido = true; c.remove(); puesto = null; if (reintentos-- > 0) setTimeout(empezar, 8000); });
     medir();
     censar();
     pedir();
@@ -389,7 +404,7 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
     return l;
   }
 
-  let puesto = null;
+  let puesto = null, reintentos = 2;
   const empezar = () => { if (!puesto && nivel() !== "apagadas" && !document.querySelector("[data-muro=no]")) try { puesto = muro(); } catch (e) { console.warn("Muro sin luz:", e.message); } };
   empezar();
   avisos.addEventListener("luces", empezar);
