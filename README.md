@@ -39,9 +39,9 @@ Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de ca
 
 ### Guías
 
-Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bruja ya tiene nueve; el Druida, cuatro de animales; la Cazadora, dos de bestias domadas; la Exploradora, uno de hormigas y lobos; la Hechicera, dos con un genio de arena, y el Mercenario, dos de granaderos. Todos se comparan en campaña, andando y contra jefes, con cada una de sus ascendencias. Cada guía trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego.
+Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bruja ya tiene nueve; el Druida, cuatro de animales; la Cazadora, dos de bestias domadas; la Exploradora, uno de hormigas y lobos; la Hechicera, dos con un genio de arena; el Mercenario, dos de granaderos, y el Guerrero, dos de soldados de barro. Todos se comparan en campaña, andando y contra jefes, con cada una de sus ascendencias. Cada guía trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego.
 
-<a href="https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html"><img src="docs/img/guias.jpg" alt="Tabla de la página de la Bruja. Compara sus ejércitos en campaña, andando y contra jefes. Legión vaal y Hueste impía van en cabeza"></a>
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/guias/"><img src="docs/img/guias.jpg" alt="Página donde se elige clase. Cazadora, Hechicera, Mercenario, Bruja, Druida, Guerrero y Exploradora, juntos delante de una nave en ruinas"></a>
 
 - [**Elegir ejército de Bruja**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html) · [**De Druida**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html) · [**De Cazadora**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html) · [**De Exploradora**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/exploradora.html) · [**De Hechicera**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html) · [**De Mercenario**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/mercenario.html) · [Todas las clases](https://ghenwy.github.io/aeon-poe2-atlas/guias/)
 - [Mejores espectros y bestias](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) · [Objetos comparados](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html)
