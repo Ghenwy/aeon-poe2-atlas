@@ -33,6 +33,8 @@
     hormigaDomada: { uno: "hormiga domada", varios: "hormigas domadas", luz: "bestia", fem: true, escena: "hormigasB", lamina: true },
     sangre: { uno: "elemental de sangre", varios: "elementales de sangre", luz: "espectro" },
     kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa" },
+    artilleria: { uno: "escuadra de artillería", varios: "escuadras de artillería", luz: "brasa", fem: true },
+    estandarte: { uno: "estandarte de guerra", varios: "estandartes de guerra", luz: "brasa" },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
   const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];

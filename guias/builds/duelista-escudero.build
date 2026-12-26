@@ -459,7 +459,7 @@
   },
   {
    "id": "AscendancyDuelist2Notable6",
-   "additional_text": "<gold>{Ascendencia, paso 4}"
+   "additional_text": "<gold>{Ascendencia, paso 4}\nEliges una bandera propia. El 31 % lleva la kalgurana y el 30 % la ezomita."
   },
   {
    "id": "AscendancyDuelist2Small1_",
@@ -467,7 +467,7 @@
   },
   {
    "id": "AscendancyDuelist2Notable9",
-   "additional_text": "<gold>{Ascendencia, paso 6}"
+   "additional_text": "<gold>{Ascendencia, paso 6}\nLos estandartes generan gloria solos, así que están siempre puestos."
   },
   {
    "id": "AscendancyDuelist2Small2",

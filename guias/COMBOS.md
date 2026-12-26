@@ -132,6 +132,26 @@ Las botas cuestan un orbe exaltado. En poe.ninja, el 26-12-2026, las llevaban 51
 
 **Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, cerca de un 36 % más de daño contra jefes. [Cálculo]
 
+## Mercenario: lo que esconde la calidad de una gema
+
+Es la base de sus [dos ejércitos](clases/mercenario.html). Taumaturgia avanzada, del Legionario gemita, da a cada gema un segundo efecto según su calidad. poe2db lo pone junto al normal con la marca «Alternate quality». Nadie más lo tiene. [Dato]
+
+| Invocación | Qué gana con un 20 % de calidad |
+|---|---|
+| Espectros | Un 20 % de eficiencia de reserva. El Legionario llega al 26 %, porque tres nodos de camino suben la calidad de todo |
+| Espíritus encolerizados | Un 50 % más de daño |
+| Pirómanos | Dos bombas más cada uno |
+| Zombis | Cuatro más |
+| Magos de escarcha | Un 20 % de eficiencia de reserva |
+| Magos de tormentas | Un 20 % de velocidad de lanzamiento |
+| Manada de lobos | Un 20 % más de velocidad de ataque |
+| Exhumar | Un 30 % más de velocidad de ataque |
+| Clérigos y Brutos | Un 20 % menos de daño recibido, y un 30 % más de vida |
+
+A eso se suman dos niveles para todo lo que pida Inteligencia, con Implantes neurológicos. Con granaderos, el Legionario hace un 18 % más que el Estratega y casi un 60 % más que un Cazador de brujas, a quien nada de lo suyo le llega a un esbirro. [Cálculo]
+
+**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 15 % más de daño contra jefes. [Cálculo]
+
 ## Semillas para las demás clases
 
 Salen de los textos del juego. Sin calcular, para cuando toque cada una.
@@ -163,6 +183,7 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 4. Con Furia III, ¿el enjambre muestra Furia?
 5. Con el Chamán, ata dos animales distintos y ponles Congregación. ¿Sube el daño en la ficha al sacar el segundo?
 6. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
+7. En La ciudad perdida, en el acto 2, captura un Soldado de terracota de los que saltan en emboscada. ¿Cuánto Espíritu pide? Path of Building dice 16 para esa versión y 53 para la normal, y con la rebaja de la 1.0 quedaría en unos 10: cabrían más de cincuenta. Mira también si te siguen, porque en los datos son muy lentos.
 
 ## Para quien mantiene las guías
 

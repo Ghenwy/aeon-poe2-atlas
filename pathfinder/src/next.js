@@ -55,7 +55,13 @@ function Next({ARBOL,PASIVAS,EJERCITOS,ATLAS,Arbol,Registro,Motor,Plan}){
     // lost. A long way ahead may leave the picture, but never the next point.
     const high=Math.min(1700,Math.max(1050,bottom-top+420,(right-left+520)/1.8)),wide=high*1.8;
     const hold=(centre,point,size)=>Math.max(point-size*.32,Math.min(point+size*.32,centre));
-    const middle=[hold((left+right)/2,first.x,wide),hold((top+bottom)/2,first.y,high)];
+    // The nearest passive the character has stays too, if both fit: without it
+    // there is no telling where the next one hangs from.
+    const beside=(centre,point,own,size)=>{
+      const low=Math.max(point,own)-size/2+60,top=Math.min(point,own)+size/2-60;
+      return low>top?centre:Math.min(top,Math.max(low,centre));
+    };
+    const middle=[beside(hold((left+right)/2,first.x,wide),first.x,near[0].x,wide),beside(hold((top+bottom)/2,first.y,high),first.y,near[0].y,high)];
     const box=[middle[0]-wide/2,middle[1]-high/2,wide,high].map(Math.round);
     const inside=(node,edge=0)=>Math.abs(node.x-middle[0])<wide/2+edge&&Math.abs(node.y-middle[1])<high/2+edge;
     const own=new Set([start,...mine]),next=new Set(now),later=new Set(ahead);
