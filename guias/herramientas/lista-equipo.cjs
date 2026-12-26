@@ -105,6 +105,7 @@ function paraFiltro(listas) {
   const suma = en => { const { base, es } = O.unico(en); (unicos[base] ||= new Set()).add(es); };
   for (const f of filas) { if (f.clase === 'unico') suma(f.en); for (const o of f.otras || []) if (!o.base && (o.v === undefined || o.v >= 0)) suma(o.en); }
   for (const [b] of listas) { for (const o of b.t.equipo) for (const p of [o, o.antes]) if (p && p.u) suma(p.u); for (const en of b.t.escuderoLleva || []) suma(en); }
+  if (unicos[O.unico('Chober Chaber').base]) suma('Treefingers'); // sin ellos no cabe en una mano
   const bases = c => junta(listas.flatMap(([b]) => b.t.equipo.flatMap(o => [o, o.antes]).filter(p => p && p.base && c(p)).flatMap(p => p.base)));
   return {
     unicos: Object.fromEntries(Object.entries(unicos).sort(([a], [b]) => a < b ? -1 : 1).map(([k, v]) => [k, [...v].sort()])),

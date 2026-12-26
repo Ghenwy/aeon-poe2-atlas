@@ -2,7 +2,7 @@
  "name": "La jauría del sol (Druida, Chamán)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html#druida-jauria",
- "description": "8 hienas centauro con lanza y una manada de lobos. Tienen el doble de vida que un espectro normal, corren y, más o menos una vez por pelea, arrojan la lanza. Las capturas en el acto 2 y llegan hasta el final. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
+ "description": "7 hienas centauro con lanza y una manada de lobos. Tienen el doble de vida que un espectro normal, corren y, más o menos una vez por pelea, arrojan la lanza. Las capturas en el acto 2 y llegan hasta el final. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Druid2",
  "passives": [
   {
@@ -351,15 +351,15 @@
   },
   {
    "id": "intelligence15",
-   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Caídos implacables\nElige Destreza"
+   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
    "id": "intelligence16",
-   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Caídos implacables\nElige Destreza"
+   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
    "id": "intelligence86",
-   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Caídos implacables\nElige Destreza"
+   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
    "id": "minion_defence20",
@@ -419,11 +419,11 @@
   },
   {
    "id": "intelligence39",
-   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Espiral de depresión\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Espiral de depresión\nElige Destreza"
   },
   {
    "id": "intelligence40",
-   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Espiral de depresión\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Espiral de depresión\nElige Destreza"
   },
   {
    "id": "energy_shield_and_armour20",
@@ -875,19 +875,10 @@
    "inventory_id": "Weapon1",
    "level_interval": [
     1,
-    84
-   ],
-   "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Solo le cabe una runa: mientras subes, la de liberación; en mapas, una de liderazgo mayor."
-  },
-  {
-   "inventory_id": "Weapon1",
-   "level_interval": [
-    85,
     100
    ],
-   "unique_name": "Chober Chaber",
-   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un 8 % de daño. Le caben dos: una Runa de liberación, que da un hueco de vial, y una Runa de liderazgo mayor."
+   "unique_name": "Trenchtimbre",
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Solo le cabe una runa: mientras subes, la de liberación, que da un hueco de vial; desde mapas, una de liderazgo mayor. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 11 % más de daño, y contra jefes, un 10 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
   },
   {
    "inventory_id": "Offhand1",
@@ -1014,18 +1005,9 @@
    "inventory_id": "Gloves1",
    "level_interval": [
     1,
-    84
-   ],
-   "additional_text": "<gold>{Guantes raros}\nResistencias, y los atributos que te falten."
-  },
-  {
-   "inventory_id": "Gloves1",
-   "level_interval": [
-    85,
     100
    ],
-   "unique_name": "Treefingers",
-   "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta."
+   "additional_text": "<gold>{Guantes raros}\nResistencias, y los atributos que te falten."
   },
   {
    "inventory_id": "Boots1",

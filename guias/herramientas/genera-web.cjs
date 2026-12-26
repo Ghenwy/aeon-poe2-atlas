@@ -77,14 +77,14 @@ function monta(id) {
   const eq = plan[id].equipo, hay = !!ev.base, deApoyo = (t.extras || t.gemas || []).filter(g => !g.sueltos && !g.t), hasta = { campana: ev.N1, mapas: ev.N1 + 25, final: ruta.length };
   const seTallan = e => [...eq[e].plan.flatMap(p => [deTropa(p.t), ...(p.sop || []).filter(a => !esAsistencia(a))]), ...deApoyo.filter(g => !g.bajo).map(g => g.g).filter(g => !PROPIAS.includes(g))].filter(Boolean), antes = dias(seTallan('campana'), eq.campana, plan[id].cambio);
   const cuentaAtr = final => atributos(claseEN, Object.fromEntries(Object.keys(TRAMO).map(e => [e, { ...(e === 'campana' ? { antes } : {}), habilidades: seTallan(e), asistencias: [...eq[e].plan.flatMap(p => (p.sop || []).length ? p.sop.filter(esAsistencia) : elige(C.APOYO[p.t] || [], TRAMO[e])), ...deApoyo.flatMap(g => elige(g.aux || [], TRAMO[e]))], pasivas: ev.seq.slice(0, hasta[e]), equipo: (e === 'final' && final) || eq[e] }]))), atr = hay ? cuentaAtr() : null;
-  // Lo que haría falta al final con el Timbre de las etapas anteriores en lugar de Chober Chaber
-  const sinChober = hay && eq.final.nivel.some(x => x.de === 'Chober Chaber') ? cuentaAtr({ pide: eq.mapas.pide }).final : null;
+  // Lo que haría falta en el equipo al final con el otro mazo: con el Timbre, si la guía acaba en Chober Chaber, y al revés
+  const sinChober = hay && eq.final.nivel.some(x => x.de === 'Chober Chaber') ? cuentaAtr({ pide: eq.mapas.pide }).final : null, conChober = hay && eq.final.nivel.some(x => x.de === 'Trenchtimbre') ? cuentaAtr({ pide: { I: 300 }, da: { F: 17 } }).final.equipo.I : 0;
   const elegir = Object.fromEntries(ruta.filter(p => p.tipo === 4).map(p => [p.id, atr ? atr.nodo[p.id] : ATRIBUTO[id]]));
   const niveles = hay ? subida(id, ev.seq) : [], caben = n => niveles.find(f => f.nivel === +n).filas.at(-1).uds;
   // Punto de la ruta en que los nodos de atributo dan los 31 de Fuerza del Timbre, o los 41 de Inteligencia de Vincular espectro
   const base = DATOS.classes.find(c => c.name === claseEN), llega = (k, n, tiene) => ruta.findIndex(p => p.tipo === 4 && elegir[p.id] === k && (tiene += 5) >= n) + 1; t.campana = t.campana.map(s => s.replace('{fuerza}', () => llega('F', 31, base.base_str)).replace('{inteligencia}', () => llega('I', 41, base.base_int)).replace('{dia}', () => elDia(atr.campana.dias.find(d => d.monta), claseEN)).replace(/\{caben:(\d+)\}/g, (_, n) => caben(n)));
   const fuentes = Object.fromEntries(Object.keys(TRAMO).map(e => [e, deDonde(eq[e], ev.ejercito[e].espiritu)]));
-  return { id, t, ev, ruta, atr, subida: niveles, sinChober, resto: eq.final.plan.some(p => p.n === 'resto'), elegir, fuentes, equipo: eq, tramos, vec, uncion: { ...u, receta: receta(u.receta) }, alternativas: alt.map(x => ({ ...x, receta: receta(x.receta) })), aguante: aguante.map(x => ({ ...x, receta: receta(x.receta) })), asc: nombreAsc(t.asc), pasos, cam, gemas, G };
+  return { id, t, ev, ruta, atr, subida: niveles, sinChober, conChober, resto: eq.final.plan.some(p => p.n === 'resto'), elegir, fuentes, equipo: eq, tramos, vec, uncion: { ...u, receta: receta(u.receta) }, alternativas: alt.map(x => ({ ...x, receta: receta(x.receta) })), aguante: aguante.map(x => ({ ...x, receta: receta(x.receta) })), asc: nombreAsc(t.asc), pasos, cam, gemas, G };
 }
 
 /* ---------- Archivo .build del juego (formato oficial de GGG, versión 1) ---------- */

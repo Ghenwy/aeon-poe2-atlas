@@ -6,11 +6,11 @@ const SOP = {
   hormiga: ['Feeding Frenzy II', 'Rage III', 'Brutality II', 'Heavy Swing', 'Heft'], picadora: ['Feeding Frenzy II', 'Rage III', 'Brutality II', 'Heavy Swing', 'Heft']
 };
 const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
-/* El equipo de referencia sin esqueletos: un Cetro de augurio excepcional, con dos Ídolos del primate, y dos Runas de liderazgo en Chober Chaber. La electrocución sale con la misma cuenta que en el Druida. Contra jefes, además, Desesperación a mano.
+/* El equipo de referencia sin esqueletos: un Cetro de augurio excepcional, con dos Ídolos del primate, y una Runa de liderazgo en el Timbre. La electrocución sale con la misma cuenta que en el Druida. Contra jefes, además, Desesperación a mano.
    ofrenda: la variante que gasta algo de Espíritu en dos guerreros */
 const base = (e, ofrenda) => mezcla(quita(E.muertos[e], ['ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo', ...(ofrenda ? [] : ['Ofrenda de dolor'])]), {
-  extra: tarde(e, [{ de: 'Runas de liderazgo', n: porEtapa(0, 10, 20)(e), como: 'ray', base: 'fis' }]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]),
-  enemigo: { siempre: { critico: MALICIA[e], ...(e === 'campana' ? {} : { choque: porEtapa(0, 11, 19)(e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) }
+  extra: tarde(e, [{ de: 'Runa de liderazgo', n: 10, como: 'ray', base: 'fis' }]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]),
+  enemigo: { siempre: { critico: MALICIA[e], ...(e === 'campana' ? {} : { choque: porEtapa(0, 11, 16)(e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) }
 });
 const g = (e, t, x) => ({ t, ...x, sop: engarces(e, SOP[t], t) });
 const plan = (e, ofrenda) => [g(e, 'enjambre'), g(e, 'lobos'), ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []), g(e, e === 'campana' ? 'hormiga' : 'picadora', { n: 'resto' })];

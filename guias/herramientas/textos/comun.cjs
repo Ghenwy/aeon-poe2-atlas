@@ -4,11 +4,13 @@ const mob = (s, t) => ({ t, u: 'https://mobalytics.gg/poe-2/builds/' + s }), cc 
 
 const JOYAS = { h: 'Joyas', es: 'Zafiros raros', base: ['Sapphire'], t: 'Huecos en la ruta final: {joyas}. Busca daño de esbirros, velocidad de ataque y lanzamiento de esbirros y sus resistencias. La vida y el área de esbirros salen en rubíes.{perdida}' };
 const JOYAS_COMP = { h: 'Joyas', es: 'Esmeraldas o zafiros raros', base: ['Emerald', 'Sapphire'], t: 'Huecos en la ruta final: {joyas}. Esmeraldas con daño y vida de compañeros, o zafiros con daño, velocidad y resistencias de esbirros. Rinden casi lo mismo.' };
-const LIDERAZGO = ' Engarza dos Runas de liderazgo mayores.';
+const LIDERAZGO = ' Engarza dos Runas de liderazgo mayores.', RUNA = ' Desde mapas, engarza una Runa de liderazgo mayor.';
 // Armadura y mazo para subir, que valen para cualquier clase de esbirros
 const AMANECER = 'Da 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos.';
 const TIMBRE = 'Desde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo.';
 const CHOBER = '+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un {timbre} % de daño.';
+// Para quien termina con el Timbre
+const ULTIMA = ' La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces {va:chober} de daño, y contra jefes, {vj:chober}. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias.';
 /* De dónde sale el Espíritu de cada etapa: nombre y cómo se consigue. Las claves son las de equipo.cjs y clases/. arbol: lo que ponen las pasivas de la ruta */
 const ESPIRITU = {
   misiones: ['Tres jefes de la campaña', 'Cada uno suelta un cráneo. Haz clic derecho sobre él, o no cuenta. El rey de las nieblas, en Villafrey, acto 1: 30. Ignagduk, en El pantano de los azak, acto 3: 30. El corazón de la plaga, en la Cripta infestada, acto 5: 40. Los 10 últimos llegan en mapas, con la Bendición de Uhtred de una Expedición.'],
@@ -49,7 +51,7 @@ const FUENTES = [
     ['Cetro', '100, y hasta un 65 % más', 'Todos traen 100. El modificador de Espíritu aumentado da de 33 a 38 % desde nivel de objeto 16, de 45 a 50 % desde 46, de 51 a 55 % desde 60 y de 61 a 65 % desde 82.'],
     ['Amanecer envolvente', '100', 'Armadura única, sin nivel mínimo. A cambio, la Inteligencia deja de darte maná.'], ['Manto de almas', '75', 'Armadura única, desde nivel 36.'],
     ['Armadura rara', 'Hasta 61', 'De 30 a 33 desde nivel de objeto 16, de 43 a 46 desde 46, de 51 a 53 desde 60 y de 57 a 61 desde 78.'], ['Amuleto raro', 'Hasta 50', 'De 30 a 33 desde nivel de objeto 16, de 38 a 42 desde 33 y de 47 a 50 desde 54.'],
-    ['Aullido del alfa', '60', 'Casco único, desde nivel 61. Pide 86 de Destreza.'], ['Chober Chaber', '50', 'Mazo de dos manos. Con Dedos de árbol va a una mano, y entonces pide 300 de Inteligencia.'],
+    ['Aullido del alfa', '60', 'Casco único, desde nivel 61. Pide 86 de Destreza.'], ['Chober Chaber', '50', 'Mazo de dos manos. Con Dedos de árbol va a una mano, y entonces pide 300 de Inteligencia. Es la última mejora, no la primera.'],
     ['Guardián prismático', '50', 'Escudo único, desde nivel 65. Pide 50 de Fuerza y 50 de Inteligencia.'], ['Efigie de Sylvan', 'De 50 a 75 % más', 'Cetro único, desde nivel 62.'],
     ['Aleación mística', 'De 10 a 15', 'En unas botas raras: quita un modificador al azar y pone ese. En unos Huesos de Ullr no se puede, porque son un objeto único.']
   ]],
@@ -59,4 +61,4 @@ const FUENTES = [
   ]],
   ['Ascendencias', [['Voluntad de Beidat', '1 por cada 25 de vida máxima', 'Infernalista. Te reserva un tercio de la vida.'], ['Flujo sagrado', '40 por cada hueco de vial vacío', 'Chamán.']]]
 ];
-module.exports = { FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };
+module.exports = { FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };

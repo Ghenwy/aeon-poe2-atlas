@@ -1,5 +1,5 @@
 // Las builds del Mercenario: qué calcula el simulador. Los textos están en textos/mercenario.cjs.
-const { E, MALICIA, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
+const { E, MALICIA, conChober, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
 /* Asistencias desde el acto 4, de más a menos importantes: en mapas caben cuatro y al final, cinco. Las de antes están en equipo.cjs.
    Empala el enjambre y cobran las granadas. Peso, y no Proyectiles pesados II, que daría un 1 % más: las granadas no vuelan más despacio y las asistencias rojas ganan con holgura, que es lo que pide Adornado con gemas */
 const SOP = {
@@ -7,11 +7,11 @@ const SOP = {
   estandarte: ['Prolonged Duration II', "Daresso's Passion", 'Magnified Area II'], artilleria: ["Master's Will", 'Brutality II', 'Heft', 'Chaos Attunement', "Kurgal's Leash"], lobos: ['Feeding Frenzy II', 'Rage III', 'Impale', 'Brutality II', 'Heavy Swing']
 };
 const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
-/* El equipo de referencia sin esqueletos, el mismo que el de la Exploradora: un Cetro de augurio excepcional con dos Ídolos del primate, y dos Runas de liderazgo en Chober Chaber. Contra jefes, además, Desesperación a mano.
+/* El equipo de referencia sin esqueletos, el mismo que el de la Exploradora: un Cetro de augurio excepcional con dos Ídolos del primate, y una Runa de liderazgo en el Timbre. Al final, Chober Chaber con dos: su árbol cruza más de treinta nodos de atributo, y le llega. Contra jefes, además, Desesperación a mano.
    ofrenda: la variante que gasta algo de Espíritu en dos guerreros */
 const base = (e, ofrenda) => mezcla(quita(E.muertos[e], ['ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo', ...(ofrenda ? [] : ['Ofrenda de dolor'])]), {
-  extra: tarde(e, [{ de: 'Runas de liderazgo', n: porEtapa(0, 10, 20)(e), como: 'ray', base: 'fis' }]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]),
-  enemigo: { siempre: { critico: MALICIA[e], ...(e === 'campana' ? {} : { choque: porEtapa(0, 11, 19)(e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) }
+  extra: tarde(e, [{ de: 'Runa de liderazgo', n: 10, como: 'ray', base: 'fis' }]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]),
+  enemigo: { siempre: { critico: MALICIA[e], ...(e === 'campana' ? {} : { choque: porEtapa(0, 11, 16)(e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) }
 });
 /* Lo que da cada ascendencia al ejército. En campaña hay cuatro puntos; en mapas, seis.
    gemita: Gemas implantadas, y desde mapas Taumaturgia avanzada, que da al espectro un 1 % de eficiencia de reserva por cada 1 % de calidad. Los tres nodos pequeños suman un 6 % de calidad al 20 % de la gema.
@@ -29,7 +29,7 @@ const plan = (e, { asc, lobos, ofrenda }) => [g(e, 'enjambre', asc === 'estrateg
   g(e, 'guardia', { n: 'resto', ...(asc === 'gemita' ? { factor: CALIDAD(e) } : {}) })];
 // mandos: una orden cada diez segundos, menos lo que ahorra la recuperación. tipos: el enjambre, los granaderos y la artillería, para la pasiva A tus órdenes
 const PERFIL = { gemita: {}, estratega: { mandos: .15, tipos: 3 }, cazador: {} }, VARIANTES = { lobos: { lobos: 1 }, ofrenda: { ofrenda: 1 } };
-const build = o => ({ clase: 'Mercenary', cambio: { nivel: 38, puntos: 49, deCero: 1 }, o, con: x => build({ ...o, ...x }), perfil: PERFIL[o.asc], arbol: o.asc === 'cazador' ? 'mercenario-arbol-cazador' : 'mercenario-arbol', equipo: etapa(e => ({ ...mezcla(base(e, o.ofrenda), ASC[o.asc](e)), plan: plan(e, o) })) });
+const build = o => ({ clase: 'Mercenary', cambio: { nivel: 38, puntos: 49, deCero: 1 }, o, con: x => build({ ...o, ...x }), perfil: PERFIL[o.asc], arbol: o.asc === 'cazador' ? 'mercenario-arbol-cazador' : 'mercenario-arbol', equipo: etapa(e => ({ ...mezcla((e === 'final' ? conChober : q => q)(base(e, o.ofrenda)), ASC[o.asc](e)), plan: plan(e, o) })) });
 module.exports = {
   SOP, build, builds: { 'mercenario-cohorte': build({ asc: 'gemita', variantes: VARIANTES }), 'mercenario-compania': build({ asc: 'estratega', variantes: VARIANTES }) },
   // El mismo ejército con la otra ascendencia: solo sirve para buscar su árbol y comparar

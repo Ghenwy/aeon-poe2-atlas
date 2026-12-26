@@ -1,6 +1,6 @@
 // Textos del Guerrero. Las tropas, sus asistencias y cuántas caben salen de clases/guerrero.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, cc, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO } = require('./comun.cjs');
+const { ninja, cc, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = { t: 'Wiki de espectros de Truditoru, Soldado de terracota', u: 'https://poe2spectrewiki.com/terracotta-soldier-details/' };
 
 const NOTA = {
@@ -15,11 +15,11 @@ const GRITO = { g: 'Intimidate', bajo: 1, n: 'Tu grito, sin Espíritu', aux: ['C
 // Los campos están explicados en textos/bruja.cjs. contado: de cuándo son sus porcentajes de uso, si no son los del resto de guías
 const CONTADO = { fecha: '26-12-2026', poblacion: 124027 }, RENOMBRE = ' Engarza la Runa de renombre: un 50 % más de gloria para tu estandarte.';
 const equipo = armadura => [
-  { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 85, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: TIMBRE + ' En mapas, engarza una Runa de liderazgo mayor.' }, t: CHOBER + LIDERAZGO + ' Los dos son mazas, así que con cualquiera das tus golpes.' },
+  { h: 'Mano principal', inv: 'Weapon1', u: 'Trenchtimbre', es: 'Timbre de trinchera', t: TIMBRE + RUNA + ' Es también con lo que pegas tú.' + ULTIMA },
   { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro de augurio raro', base: ['Omen Sceptre'], t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. ' + AUGURIO + ' Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional.' },
   { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, vida, resistencias y armadura. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
   armadura,
-  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 85, con: 'Weapon1', antes: { es: 'Raros', t: 'Vida, resistencias y los atributos que te falten.' + RENOMBRE }, t: 'Te dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta.' + RENOMBRE },
+  { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Vida, resistencias y los atributos que te falten.' + RENOMBRE },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
@@ -39,7 +39,7 @@ const TITAN = [
 const HERRERO = [
   [47184, 'Una copia de tu maza que pelea sola, sin gastar Espíritu. Va primera porque la otra rama te obliga a quitarte Amanecer envolvente, y todavía te hace falta. Al final suma {sin:arma}: si necesitas dos puntos, son los primeros que puedes devolver.'],
   [9988, 'Abre las tres que siguen. Desde aquí, en el pecho solo puedes llevar una armadura normal, y cada una de las tres le suma 200 de armadura.'],
-  [22908, 'Un 30 % más de Espíritu. Descontando el que daría una armadura rara, son dos soldados más que el Titán.'],
+  [22908, 'Un 30 % más de Espíritu. Descontando el que daría una armadura rara, es un soldado más que el Titán.'],
   [61039, 'Un 75 % de resistencia al fuego, de golpe. Con tanto único, las resistencias son lo que más cuesta encontrar.'],
   [60913, 'Un 15 % de vida máxima.'],
   [57959, 'Lo que te dé resistencia al fuego da también la mitad a hielo y a rayo. Junto con Aleación de tántalo, un 41 % a cada una sin llevar nada encima. La lleva el 94 % de los Herreros.']
@@ -65,11 +65,11 @@ module.exports = {
       intro: 'Un Guerrero no se queda detrás. Va el primero, golpea el suelo y grita, y eso es lo que mueve a este ejército. En el acto 2, en La ciudad perdida, unos soldados de barro guardan una tumba. Son lentos, duros y pegan fuerte: su tropa natural. Andando matan solos. Contra un jefe, cada cosa que haces con la maza les da algo.',
       piezas: [
         { es: 'Forma descomunal', en: 'Hulking Form', n: 'La da el Titán', papel: 'El árbol entero, más grande', d: 'Todas las pasivas pequeñas dan un 50 % más. Ninguna otra ascendencia sube así un árbol de esbirros, y casi nadie lo aprovecha: el 99 % de los Titanes la lleva, y de 5.573 solo tres usan el Enjambre voraz.' },
-        { es: 'Tributo a Utula', en: 'Tribute to Utula', n: 'La da el Herrero de Kitava', papel: 'Más soldados', d: 'Un 30 % más de Espíritu, a cambio de llevar en el pecho una armadura normal, sin modificadores. Caben dos soldados más que con el Titán.' },
+        { es: 'Tributo a Utula', en: 'Tribute to Utula', n: 'La da el Herrero de Kitava', papel: 'Más soldados', d: 'Un 30 % más de Espíritu, a cambio de llevar en el pecho una armadura normal, sin modificadores. Cabe un soldado más que con el Titán.' },
         { t: 'estandarte', papel: 'Tu maza, para todos', d: 'Cada golpe tuyo carga gloria. Plantas el estandarte y todo el que esté al lado hace un 25 % más de daño y ataca un 25 % más rápido. Contra jefes es un tercio de tu daño. Con dos piezas baratas, la Runa de renombre y Pasión de Daresso, basta un golpe cada cuatro segundos para que no se caiga nunca. Andando no lo contamos.' },
         { es: 'Golpea, grita y salen rocas', en: 'Skittering Stone', n: 'Sin Espíritu', papel: 'El combo', d: 'Foco sísmico deja pilares de tierra. Intimidación los revienta, y con Roca escurridiza II cada uno suelta una roca que pelea sola 20 segundos. Siete golpes, un grito y otra vez: en dos vueltas tienes las doce que caben. Con ellas haces {vj:rocas} contra jefes. No las contamos en la tabla.' },
         { t: 'enjambre', papel: 'El que abre brecha', d: 'Los soldados son lentos; él no. Llega primero, nadie puede apuntarle y rompe la armadura: con ella rota, el enemigo recibe un 25 % más de daño físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
-        { es: 'Dos Runas de liderazgo mayores', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tu ejército gana un 20 % de su daño físico como rayo y electrocuta solo: según nuestras cuentas, algo más de la mitad del tiempo en mapas, donde solo cabe una, y casi siempre al final. Mientras dura, todos hacen un 20 % más.' },
+        { es: 'Runa de liderazgo mayor', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tu ejército gana un 10 % de su daño físico como rayo y electrocuta solo: según nuestras cuentas, algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Mientras dura, todos hacen un 20 % más.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus soldados pasan del 5 al 15 %.' }
       ]
     },
@@ -88,7 +88,7 @@ module.exports = {
         ['El arma viviente, sola', 'La llevan 133 de los 1.314 Herreros, y la 1.0 le subió el daño un 50 %. Es una copia de tu maza: una buena compañera para quien pega con sus manos, no un ejército. Al lado de los soldados suma alrededor de un 1 %. Hasta ahora era nuestra única guía de Guerrero; ahora va incluida en la del Herrero.'],
         ['Otras tropas de piedra y metal', 'Hemos medido una docena. Kinarhas y Gólems de pantano hacen un 5 % menos, y los Gólems escurridizos, un 8 %: si los encuentras antes, valen. Los Soldados desenterrados, un 12 % menos. Gárgolas, Caballeros de la muerte y Goliats impresionan más de lo que pegan: entre un 25 y un 37 % menos.'],
         ['Guerreros ancestrales', 'Los karui de El ojo de Hinekora serían perfectos para él. Hacen un 31 % menos.'],
-        ['Rocas en cada golpe', 'Una marca de sangre en la maza levanta una roca con cada mazazo, y con el nivel de tus esbirros. Pero una maza rara ocupa el sitio de Chober Chaber: contra jefes sales igual, y andando pierdes un tercio.'],
+        ['Rocas en cada golpe', 'Una marca de sangre en la maza levanta una roca con cada mazazo, y con el nivel de tus esbirros. Pero una maza rara ocupa el sitio del Timbre de trinchera: contra jefes sales igual, y andando pierdes un quinto.'],
         ['Elementales de sangre y Hormigas', 'Hacen un 19 y un 38 % más. Son el ejército de la <a href="hechicera.html">Hechicera</a> y del <a href="druida.html">Druida</a>, y no piden que tú pegues. Si solo te importa el número, cámbialos por los soldados: el árbol es el mismo.']
       ]
     }
@@ -107,7 +107,7 @@ module.exports = {
     },
     'guerrero-herrero': {
       nombre: 'La forja de terracota', asc: 'Warrior3', tipo: 'espectros', prueba: 'propia', tropa: 'Soldados de terracota', para: 'Quieres más soldados, y que la ascendencia te resuelva la armadura y buena parte de las resistencias.',
-      resumen: '{uds:terracota} soldados de barro, dos más que el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias.',
+      resumen: '{uds:terracota} soldados de barro, uno más que el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias.',
       uso: 'En la clasificación hay 1.314 Herreros de Kitava. El 72 % lleva Obra maestra del herrero y 133 usan el arma viviente, pero solo cuatro llevan el Enjambre voraz. Tampoco hemos encontrado ninguna guía de este ejército: es cuenta nuestra.',
       fuentes: [ninja('class=Smith+of+Kitava', 'Herreros de Kitava', '26-12-2026'), DB('Tribute_to_Utula', 'Tributo a Utula'), DB('Living_Weapon', 'Arma viviente'), DB('Coal_Stoker', 'Carbonero'), DB('Earthshatter', 'Foco sísmico'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), WIKI, cc('warrior')],
       contado: CONTADO, ascendencia: HERRERO, extras: [MALICIA, foco('Es el mismo golpe que usan dos de cada tres Titanes.'), GRITO], notas: NOTA,
