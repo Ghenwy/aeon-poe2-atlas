@@ -111,7 +111,7 @@ if L:
         # la llama se suma: alfa = canal más vivo, color sin premultiplicar
         v=np.asarray(x).astype('uint16');a=v.max(2);a=np.where(a<7,0,a);c=np.where(a[...,None]>0,v*255//np.maximum(a,1)[...,None],0)
         t.paste(Image.fromarray(np.dstack([c,a]).astype('uint8'),'RGBA'),(i*w,0))
-    t.save(O+'llama.webp',quality=82,method=6);D['llama']=dict(w=w,h=h,n=len(fr))
+    t.save(O+'llama.webp',quality=60,alpha_quality=70,method=6);D['llama']=dict(w=w,h=h,n=len(fr))
 indice.write_text('// Medidas de los renders de img/legion. Lo escribe herramientas/3d/empaqueta.py. No editar a mano.\nwindow.LEGION = '+json.dumps(D,separators=(',',':'))+';\n',encoding='utf8',newline='\n')
 print(list(D),sum(os.path.getsize(x) for x in glob.glob(O+'*'))//1024,'KB')
 # --- láminas y retratos (las dos tomas ya sumadas, con llama)
