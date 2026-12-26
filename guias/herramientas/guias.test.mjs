@@ -313,3 +313,10 @@ test('«A tu nivel» manda a cada criatura a su sitio, también a las de paso', 
   }
   assert.equal(vistos.size, SITIO.length);
 });
+// PathFinder avisa con esto al entrar en la zona de tu criatura: los nombres tienen que ser los de su tabla
+test('las capturas de cada ejército nombran zonas de PathFinder y cubren los niveles en que se llevan', async () => {
+  const zonas = new Set((await import('../../pathfinder/src/itineraries.js')).default.flatMap(a => a.map(([, , en]) => en))).add('Library of Kamasa'), {CAPTURAS} = ventana;
+  assert.deepEqual(Object.keys(CAPTURAS).filter(id => !conFicha.includes(id)), []); assert.ok(Object.keys(CAPTURAS).length >= 13);
+  for (const [id, l] of Object.entries(CAPTURAS)) for (const c of l) { assert.ok(c.es && c.en && /^\d+-\d+( \d+-\d+)*$/.test(c.va), `${id}: ${JSON.stringify(c)}`); for (const z of c.zonas) assert.ok(zonas.has(z), `${id}: ${z}`); assert.ok(c.zonas.length || c.en === 'Quadrilla Sergeant', `${id}: ${c.en} sin zona`); }
+  const guardia = CAPTURAS['bruja-tormenta'].find(c => c.en === 'Vaal Guard'); assert.deepEqual([guardia.zonas[0], guardia.va], ['Utzaal', '43-90']);
+});

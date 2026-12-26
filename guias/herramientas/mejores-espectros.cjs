@@ -67,5 +67,8 @@ const DE_PASO = { 'Crag Leaper': { es: 'Emboscador del risco', zonas: ['Vastiri 
 for (const c of Object.values(DE_PASO)) c.sitios = c.zonas.map(zona);
 // De qué criatura sale cada tropa, por su clave en tropas.cjs o, si es de paso, por su nombre en inglés: dónde está y en qué parte de la página se cuenta. Los gorilas no se capturan: solo se doman
 const DOMADAS = { sargento: { donde: 'el mapa Ciudad vaal' }, punoplateado: { sitios: [zona('Jungle Ruins')] } }, CAPTURAS = Object.fromEntries(LISTA.flatMap(x => x.quienes.flatMap(c => (c.t || []).map(t => [t, { ...c, ficha: x.id }]))));
-const captura = t => { if (DE_PASO[t]) return { es: DE_PASO[t].es, doma: false, sitio: sitio(DE_PASO[t]), ficha: null }; const c = DOMADAS[t] || CAPTURAS[t]; return c ? { es: TROPAS[t].es.replace('Espectro: ', ''), doma: !!TROPAS[t].pct, sitio: sitio(c), ficha: c.ficha || 'domar' } : null; };
+const captura = t => {
+  const c = DE_PASO[t] || DOMADAS[t] || CAPTURAS[t], tropa = TROPAS[t]; if (!c) return null;
+  return { es: DE_PASO[t] ? c.es : tropa.es.replace('Espectro: ', ''), en: DE_PASO[t] ? t : tropa.en.replace('Spectre: ', ''), doma: !!tropa?.pct, sitio: sitio(c), zonas: (c.sitios || []).map(z => z.en), ficha: DE_PASO[t] ? null : c.ficha || 'domar' };
+};
 module.exports = { GRUPOS, LISTA, NO, GENTE, DESDE, captura, sitio, enumera };
