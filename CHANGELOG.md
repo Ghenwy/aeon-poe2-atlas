@@ -19,6 +19,12 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **El árbol del Druida cambia** a partir de la campaña, porque ahora el daño crítico cuenta.
 - **Las notas sobre 100 se mueven.** El gorila es ahora el que más mata andando, y los demás se comparan con él: Legión vaal pasa de 100 a 89 sin haber perdido nada.
 
+### Optimizador
+
+- **Se acuerda de tu registro.** En tu navegador queda un resumen sin nombres ni chat. Dice de cuándo es y puedes borrarlo con «Olvidar mi registro».
+- Al volver a leerlo ya no pierde los tres atributos que copiaste, y cuenta los nodos que hayas puesto desde entonces.
+- En el móvil, el nombre del personaje ya no se corta.
+
 ### Filtros · NeverSink 1.0.3a
 
 - **Uno por clase, y sale de sus guías.** Bruja, Druida, Cazadora, Exploradora, Guerrero y Duelista. Sustituyen a los de no muertos, bestias, y Escudero y arma viviente.

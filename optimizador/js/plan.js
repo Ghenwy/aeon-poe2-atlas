@@ -112,7 +112,7 @@ function Plan(M, A, E) {
   /* Qué elegir en cada nodo de atributo que falta. Con la ficha se parte de lo que el personaje tiene de verdad.
      Sin ella, y para lo que se puso después de copiarla, se da por hecho que se eligió como dice la página. */
   function atributos(c, ruta, desde, ficha) {
-    const { b, G } = c, ids = ruta.map((i) => G.ids[i]), hasta = { campana: b.N1, mapas: 85, final: ruta.length };
+    const { b, G } = c, ids = ruta.map((i) => G.ids[i]), hasta = { campana: b.N1, mapas: b.N1 + 25, final: ruta.length };
     if (!b.pide) return { elegir: Object.fromEntries(ids.filter((i) => G.N[i].isGenericAttribute).map((i) => [i, b.todoA])), atributos: null };
     const base = c.base ??= M.DATOS.classes.find((x) => x.name === b.clase), menos = ficha && { F: ficha.F - base.base_str, D: ficha.D - base.base_dex, I: ficha.I - base.base_int };
     const sumadas = new Set(ficha ? ficha.con ?? ids.slice(0, desde).map(Number) : []);

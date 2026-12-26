@@ -1,6 +1,7 @@
 /* Reconstruye los personajes a partir de Client.txt, el registro que escribe el juego.
    Solo mira cuatro mensajes suyos: pasiva puesta, pasiva quitada, subida de nivel y puntos de misión. El chat se salta sin leerlo.
-   El nombre del personaje se usa para juntar sus partidas y no sale de aquí. No necesita navegador, así que también le sirve a PathFinder.
+   El nombre del personaje se usa para juntar sus partidas y no sale de aquí. Si el texto viene del resumen común (portal/js/resumen.js), en su lugar hay
+   un número que no cambia, y ese sí se da: sirve para reconocerlo al volver a leer. No necesita navegador, así que también le sirve a PathFinder.
 
    const registro = Registro(A);          A: el árbol de js/datos.js
    registro.lee(trozo);                   tantas veces como haga falta, aunque corte una línea por la mitad
@@ -85,9 +86,9 @@ function Registro(A) {
     personajes() {
       if (resto) { linea(resto); resto = ""; }
       cierra();
-      return [...porNombre.values()].map((p) => {
+      return [...porNombre].map(([nombre, p]) => {
         const ascendencia = [...p.ascendencia], { clase, asc } = A.quien(p.clase, ascendencia), pasivas = [...p.pasivas];
-        return { clase, asc, nivel: p.nivel, misiones: p.misiones, puntos: Math.max(p.nivel - 1 + p.misiones, pasivas.length), pasivas, ascendencia, cuando: p.cuando, entero: p.primero <= 2, desconocidas: p.desconocidas.size };
+        return { id: /^[0-9a-f]{16}$/.test(nombre) ? nombre : null, clase, asc, nivel: p.nivel, misiones: p.misiones, puntos: Math.max(p.nivel - 1 + p.misiones, pasivas.length), pasivas, ascendencia, cuando: p.cuando, entero: p.primero <= 2, desconocidas: p.desconocidas.size };
       }).filter((p) => p.pasivas.length).sort((a, b) => (a.cuando < b.cuando ? 1 : -1));
     },
     // Cambios de alguien que no se ha podido reconocer

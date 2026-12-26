@@ -37,6 +37,13 @@ def comprobar(t, ancho):
     assert t.locator('#ejercito option').count() == t.evaluate('Object.keys(ATLAS.builds).length')
     assert t.locator('#ficha').is_hidden()
 
+    # La Rastreadora compra desde el inicio de otra clase, pero no antes de ascender
+    t.locator('#ejercito').select_option('exploradora-marabunta')
+    lista(t)
+    assert 'hasta tu primera ascendencia' in t.locator('#siguiente').inner_text()
+    t.locator('#ejercito').select_option('bruja-tormenta')
+    assert lista(t) == [como(0)] and 'ascendencia' not in t.locator('#siguiente').inner_text()
+
     # Un registro con dos personajes. Sale el último que tiene ejército y se puede cambiar
     sube(t, [['Sombra', 5, 0, [], []], ['Infernalista', 44, 5, ruta[:53], ['AscendancyWitch1Small7', 'AscendancyWitch1Notable7']]])
     t.locator('#ficha').wait_for()
@@ -89,6 +96,17 @@ def comprobar(t, ancho):
     lista(t)
     assert t.locator('#puntos').inner_text().startswith(str(antes[0]))
 
+    # Al volver a leer, los tres números siguen con su personaje. Y si lo lee otra página, esta se entera sola
+    sube(t, [['Infernalista', 47, 5, ruta[:56], ['AscendancyWitch1Small7', 'AscendancyWitch1Notable7']]])
+    t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('56')")
+    lista(t)
+    assert t.locator('#tiene-I').input_value() == '400' and re.search(r'Registro leído el \d+ de \w+, \d+:\d\d', t.locator('#leido').inner_text())
+    t.evaluate(f"(casos) => {{ const r = Resumen(); r.anota(({REGISTRO})(casos)); r.guarda(); }}", [['Infernalista', 48, 5, ruta[:57], []]])
+    t.reload()
+    lista(t)
+    assert t.locator('#puntos').inner_text().startswith('57') and t.locator('#tiene-I').input_value() == '400'
+    assert 'Zutano' not in t.evaluate('JSON.stringify(localStorage)')
+
     # Alguien que se salió de la ruta: dos caminos, y el que se elige se ve en el árbol
     fuera = t.evaluate("() => { const A = Arbol(ARBOL, PASIVAS), T = [A.clase('Witch').inicio]; for (const x of T) for (const v of A.vecinos[x]) if (T.length < 36 && !T.includes(v) && A.sePuedePoner(v)) T.push(v); return T.slice(1); }")
     sube(t, [['Bruja', 36, 0, fuera, []]])
@@ -112,9 +130,15 @@ def comprobar(t, ancho):
     t.wait_for_timeout(5000)
     assert 'Todavía no hemos calculado' in t.locator('#siguiente').inner_text() and t.locator('#nota').inner_text() == '?' and t.locator('#al-juego').is_hidden()
 
-    # Un código de Path of Building, y uno que no lo es
-    t.locator('#olvidar').click()
+    # Olvidar lo borra todo, también lo que leerían las demás páginas
+    assert t.evaluate('!!Resumen.lee()')
+    t.get_by_role('button', name='Olvidar mi registro').click()
     t.locator('#entrar').wait_for()
+    assert t.locator('#leido').is_hidden() and not t.evaluate('!!Resumen.lee()')
+    t.reload()
+    t.locator('#entrar').wait_for()
+
+    # Un código de Path of Building, y uno que no lo es
     t.get_by_text('Tengo un código').click()
     t.locator('#codigo').fill('esto no es un código')
     t.locator('#usar-codigo').click()

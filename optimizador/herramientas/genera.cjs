@@ -77,19 +77,25 @@ function arbol(dibujo) {
 }
 
 /* ---------- Los ejércitos ---------- */
+// Quien resuelve una ruta la guarda en su equipo, en datos/res. Aquí vale la publicada, que es la que tiene que salir en la página
+function conRutasPublicadas(BUILDS, plan) {
+  const deRes = Object.fromEntries(Object.keys(BUILDS).map((id) => [plan[id].arbol || id, BUILDS[id].ruta])), lee = fs.readFileSync;
+  fs.readFileSync = (f, ...x) => { const seq = deRes[/datos[\\/]res[\\/](.+)\.json$/.exec(f)?.[1]]; return seq ? JSON.stringify({ seq }) : lee(f, ...x); };
+}
 function ejercitos(ventana) {
   const { TROPAS } = deGuias("tropas.cjs"), tablaTropas = apuntaTropas(TROPAS), M = deGuias("motor.cjs"), { calcula } = deGuias("ejercito.cjs"), { evalua } = deGuias("evalua.cjs");
   const plan = deGuias("plan-calculo.cjs").builds, C = deGuias("contenido.cjs"), { camino } = deGuias("ascendencia.cjs"), { DATOS } = deGuias("arbol.cjs"), gema = deGuias("fuente-gemas.cjs"), { TRAMOS, elige } = deGuias("equipo.cjs"), { atributos, deTropa, NOMBRE } = deGuias("atributos.cjs");
   const TRAMO = { campana: TRAMOS[3], mapas: TRAMOS[5], final: TRAMOS[6] }, usadas = new Set(), gemas = {}, builds = {};
+  conRutasPublicadas(ventana.BUILDS, plan);
   for (const id of Object.values(C.clases).flatMap((c) => c.builds)) {
     const b = plan[id], t = C.builds[id], ev = evalua(id), publicada = ventana.BUILDS[id];
-    assert.deepEqual(ev.seq, publicada.ruta, `${id}: la ruta de guias/datos no es la que sale del cálculo. Genera antes las guías`);
+    assert.deepEqual(ev.seq, publicada.ruta, `${id}: comparte árbol con otra guía que lleva otra ruta`);
     assert.deepEqual(JSON.parse(JSON.stringify(b.equipo)), b.equipo, `${id}: el equipo lleva algo que no se puede guardar`);
     for (const q of Object.values(b.equipo)) for (const g of q.plan) usadas.add(g.t);
     // Hacer aquí las mismas cuentas que hará el navegador deja apuntadas las cifras de cada tropa
     for (const [e, p] of [["campana", { ...b.perfil, wDef: b.wDef1 ?? 0.3 }], ["mapas", b.perfil], ["final", b.perfil]]) { M.utilidad(b.equipo[e], p, b.clase)({}); if (b.equipo[e].plan.length) calcula(b.equipo[e], {}, b.perfil); }
     // Lo que se talla y se engarza en cada etapa, como en la ficha de la guía
-    const deApoyo = (t.extras || t.gemas || []).filter((g) => !g.sueltos && !g.t), hasta = { campana: ev.N1, mapas: 85, final: ev.seq.length };
+    const deApoyo = (t.extras || t.gemas || []).filter((g) => !g.sueltos && !g.t), hasta = { campana: ev.N1, mapas: ev.N1 + 25, final: ev.seq.length };
     const pide = Object.fromEntries(Object.entries(TRAMO).map(([e, tramo]) => { const { plan: tropas, pide, da } = b.equipo[e]; return [e, {
       habilidades: [...tropas.map((p) => deTropa(p.t)), ...deApoyo.map((g) => g.g)].filter(Boolean),
       asistencias: [...tropas.flatMap((p) => ((p.sop || []).length ? p.sop : elige(C.APOYO[p.t] || [], tramo))), ...deApoyo.flatMap((g) => elige(g.aux || [], tramo))],
