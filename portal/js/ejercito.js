@@ -24,6 +24,13 @@
     avispon: { uno: "avispa abrumadora", varios: "avispas abrumadoras", luz: "espectro", fem: true, escena: "avispa", lamina: true },
     plaga: { uno: "enjambre de plaga", varios: "enjambres de plaga", luz: "espectro", escena: "avispa", lamina: true },
     colmillo: { uno: "jabalí", varios: "jabalíes", luz: "espectro" },
+    oso: { uno: "oso", varios: "osos", luz: "bestia" },
+    lobazmeri: { uno: "lobo azmeriano", varios: "lobos azmerianos", luz: "bestia" },
+    recipiente: { uno: "recipiente de espíritu", varios: "recipientes de espíritu", luz: "espectro" },
+    sargento: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila" },
+    punoplateado: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila" },
+    carronero: { uno: "hiena centauro", varios: "hienas centauro", luz: "bestia", fem: true },
+    hormigaDomada: { uno: "hormiga domada", varios: "hormigas domadas", luz: "bestia", fem: true, escena: "hormigas" },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
   const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
@@ -34,6 +41,8 @@
 
   /* Reparte el Espíritu en el orden de la guía, igual que guias/herramientas/ejercito.cjs. fuera: tropas que el jugador ha apagado. */
   function repartir(filas, espiritu, fuera = new Set()) {
+    // Un compañero domado reserva una parte del Espíritu, no una cantidad: su coste sube y baja con él
+    filas = filas.map((f) => f.pct ? { ...f, coste: Math.round(f.coste * espiritu / f.total) } : f);
     let libre = espiritu;
     const uds = {};
     for (const f of filas) {
@@ -47,25 +56,33 @@
   }
 
   // Las filas de una etapa. A un grupo que no cabía en su Espíritu (0 unidades) se le dan las que trae en la siguiente.
-  const filasDe = (ej, etapa) => ej.ejercito[etapa].filas.map((f) => ({ ...f, cabe: f.uds || Math.max(...ETAPAS.map(([e]) => ej.ejercito[e].filas.find((x) => x.t === f.t)?.uds ?? 0)) }));
+  const filasDe = (ej, etapa) => ej.ejercito[etapa].filas.map((f) => ({ ...f, total: ej.ejercito[etapa].espiritu, cabe: f.uds || Math.max(...ETAPAS.map(([e]) => ej.ejercito[e].filas.find((x) => x.t === f.t)?.uds ?? 0)) }));
 
-  /* La tropa que da nombre al ejército va primero: la que se lleva el Espíritu que sobra y las que se piden de tres en tres o más. */
+  /* La tropa que da nombre al ejército va primero: la que se lleva el Espíritu que sobra, las que se piden de tres en tres o más y las bestias domadas. */
   function orden(ej, etapa = "final") {
-    const filas = ej.ejercito[etapa].filas, suya = (f) => f.t === "eterno" || f.n === "resto" || (!f.unico && f.n > 2);
+    const filas = ej.ejercito[etapa].filas, suya = (f) => f.t === "eterno" || f.pct || f.n === "resto" || (!f.unico && f.n > 2);
     const propias = filas.filter(suya).map((f) => f.t).sort((a, b) => DE_CERCA.includes(b) - DE_CERCA.includes(a));
     const resto = filas.map((f) => f.t).filter((t) => !propias.includes(t)).sort((a, b) => (b === "sabueso") - (a === "sabueso") || (a === "osamenta") - (b === "osamenta"));
     return { propias, resto, tarjetas: [...propias, ...TARJETAS.filter((t) => resto.includes(t))].slice(0, 4) };
   }
-  // Cuántos salen como mucho en la escena. La tropa que solo manda en campaña se conforma con seis sitios.
+  // Cuántos salen como mucho en la escena. Hay tropas que solo van en una etapa y otras que comparten figura.
+  // La tropa que solo manda en campaña se conforma con seis sitios.
   function plan(ej) {
-    const { propias, resto } = orden(ej);
-    const sitio = (t) => ETAPAS.map(([e]) => { const f = ej.ejercito[e].filas.find((x) => x.t === t); return !f ? 0 : f.n !== "resto" ? f.uds : e === "final" ? 17 : 6; });
-    return [...propias, ...resto].map((t) => [enEscena(t), Math.min(17, Math.max(...sitio(t)))]);
+    const { propias, resto } = orden(ej), etapas = ETAPAS.map(([e]) => [e, ej.ejercito[e].filas]);
+    const figuras = new Set([...propias, ...resto, ...etapas.flatMap(([, filas]) => filas.map((f) => f.t))].map(enEscena));
+    const sitio = (e, f) => f.n !== "resto" ? f.uds : e === "final" ? 17 : 6;
+    return [...figuras].map((k) => [k, Math.min(17, Math.max(...etapas.map(([e, filas]) => filas.filter((f) => enEscena(f.t) === k).reduce((s, f) => s + sitio(e, f), 0))))]);
+  }
+  // Cuántos hay en pie de cada figura. Las que no van en esta etapa se quedan a cero.
+  function enPie(ej, uds) {
+    const cuenta = Object.fromEntries(plan(ej).map(([k]) => [k, 0]));
+    for (const t in uds) cuenta[enEscena(t)] += uds[t];
+    return cuenta;
   }
 
   /* Las tres medidas de las guías. 100 es el ejército más fuerte en cada una. */
   const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["jefe", "Contra jefes"]];
   const medidas = (ej) => `<dl class="medidas">${MEDIDAS.filter(([k]) => ej[k] !== null).map(([k, n]) => `<div class="${k}" style="--v:${ej[k]}%"><dt>${n}</dt><dd>${ej[k]}</dd></div>`).join("")}</dl>`;
 
-  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, medidas };
+  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, medidas };
 })();

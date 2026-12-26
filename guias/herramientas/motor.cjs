@@ -7,7 +7,7 @@ function utilidad(b, p, clase, soloDano = false) {
   const def = DEFENSA[clase], f = b.plan.length ? prepara({ ...b, fino: 1 }, p) : suelta(p), k = p.comp || 0, wV = soloDano ? 0 : p.wVida ?? .22, wR = soloDano ? 0 : p.wRes ?? 1, wv = soloDano ? 0 : p.wRev ?? .1, wA = soloDano ? .1 : p.wArea ?? .25, wD = soloDano ? 0 : p.wDef ?? .35;
   const vida = (b.vida || []).reduce((t, x) => t + x.n, 0);
   return s => { const r = f(s), J = Math.min(JOYA.tope, s.J || 0);
-    return .5 * L(r.andando) + .5 * L(r.jefe) + wV * (L(1 + (vida + (s.L || 0) + k * (s.Kl || 0)) / 100) + (s.G && !b.gigante ? L(1.2) : 0)) + wR * (.003 * Math.min(40, (s.Re || 0) + 7 * J + k * (s.Kr || 0)) + .006 * (s.Rm || 0) + .0025 * (s.Df || 0)) + wv * L(1 + (s.R || 0) / 100)
+    return .5 * L(r.andando) + .5 * L(r.jefe) + wV * (L(1 + (vida + (s.L || 0) + k * (s.Kl || 0)) / 100) + (s.G && !b.gigante ? L(1.2) : 0)) + wR * (.003 * Math.min(40, (s.Re || 0) + (p.joyaCrit ? 0 : 7) * J + k * (s.Kr || 0)) + .006 * (s.Rm || 0) + .0025 * (s.Df || 0)) + wv * L(1 + (s.R || 0) / 100)
       + wA * L(1 + ((s.A || 0) + k * (s.Ka || 0)) / 100) + .05 * L(1 + (s.C || 0) / 100) + .02 * L(1 + (s.P || 0) / 100) + wD * L(1 + (def(s) + (k ? s.Hk || 0 : 0)) / 200) + (soloDano ? 0 : .25 * L(1 + (s.Vi || 0) / 100)); };
 }
 // Builds sin ejército que calcular, como la del Escudero: se valora cada pasiva a partir de lo que ya aporta el equipo (g, sg y eg)

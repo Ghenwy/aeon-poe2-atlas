@@ -176,3 +176,21 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 - Cuatro comprobaciones salían en rojo en las etiquetas de versión. No fallaba el código: cada etiqueta repetía todas las pruebas y GitHub canceló las de macOS por falta de máquina. Las etiquetas ya no las lanzan.
 
 **Pendiente.** Terminar la Cazadora, dar figura a las nueve tropas que salen como llamas y al Druida, y probar en partida ejércitos, filtros y brújula.
+
+## 26-12-2026 · La Cazadora a fondo
+
+**Decisión.** Su camino son las bestias domadas, con el Caminante espiritual. Son dos ejércitos y no más: hemos probado en cada sitio todas las bestias que se pueden domar, y siempre gana el mismo gorila. Lo que cambia es si va con una escolta corta o con todas las clases de compañero a la vez.
+
+**Qué ha cambiado.**
+
+- El cálculo aprende tres cosas: el golpe crítico de los esbirros, las auras que conserva una bestia al domarla y que, desde la 1.0, quien más pega aprovecha mejor el daño de tu maza.
+- El gorila acierta un 15 % de críticos cuando casi todos aciertan un 5 %. Con Críticos adicionales y la gema Supercrítico, más de la mitad de sus golpes son críticos.
+- Las tres clases de gorila son el mismo animal. El Sargento cuadrila, jefe de la Ciudad vaal, reserva menos que Zekoa, que es el que lleva el 84 % de los jugadores.
+- Mientras subes, el Enjambre voraz y las hormigas van sin asistencias de Fuerza. Domar pide 74 de Destreza y el enjambre, 74 de Inteligencia: no quedaba de dónde sacar más. Cuesta un 4 % de daño.
+- Corregido un fallo que ya estaba publicado: la tabla de bestias daba a los gorilas el doble de daño, por sumar dos veces el mismo golpe, y a varios que lanzan hechizos, también alrededor del doble.
+
+**Comprobado.** Cuatro búsquedas del árbol, cada una desde un punto distinto, llegan a la misma nota. Las cifras de los textos se han vuelto a calcular una a una con las etapas del 24.
+
+**Sin comprobar.** Nada se ha jugado. Lo que más conviene mirar: cuánto tiempo pasa disparando el recipiente de espíritu, si las bestias grandes se estorban alrededor de un jefe y si el planificador del juego entiende varias bestias con la misma gema.
+
+**Siguiente paso.** La Exploradora. En el portal faltan las figuras del gorila, el oso y la hiena centauro.

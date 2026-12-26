@@ -2,7 +2,7 @@
 
 Ejércitos de esbirros para Path of Exile 2, estudiados clase a clase. Se abre con doble clic en `index.html`: no necesita servidor ni instalación.
 
-Dos clases están hechas a fondo, con un árbol común y cada ascendencia comparada: la **Bruja**, con nueve ejércitos, y el **Druida**, con cuatro de animales. **Cazadora**, **Guerrero** y **Duelista** tienen una guía cada una. Las demás clases esperan su turno en `estudio`, dentro de `herramientas/contenido.cjs`.
+Tres clases están hechas a fondo, con un árbol común y cada ascendencia comparada: la **Bruja**, con nueve ejércitos; el **Druida**, con cuatro de animales, y la **Cazadora**, con dos de bestias domadas. **Guerrero** y **Duelista** tienen una guía cada una. Las demás clases esperan su turno en `estudio`, dentro de `herramientas/contenido.cjs`.
 
 ## Criterio
 
@@ -30,8 +30,9 @@ Dos clases están hechas a fondo, con un árbol común y cada ascendencia compar
 
 | Quieres cambiar | Toca, dentro de `herramientas/` |
 |---|---|
-| Qué tropas y asistencias lleva un ejército de Bruja o de Druida, o su ascendencia | `clases/bruja.cjs` o `clases/druida.cjs`, y vuelve a resolver el árbol |
-| Lo que cuenta su guía | `textos/bruja.cjs` o `textos/druida.cjs` |
+| Qué tropas y asistencias lleva un ejército, o su ascendencia | Su clase en `clases/`, y vuelve a resolver el árbol |
+| Lo que cuenta su guía | Su clase en `textos/` |
+| Qué da cada modificador de una bestia domada | `bestias.cjs` |
 | Las demás builds | `plan-calculo.cjs` para el cálculo y `contenido.cjs` para los textos |
 | El equipo de referencia, y qué asistencias se llevan mientras subes | `equipo.cjs`. `TRAMOS` dice en qué nivel cae cada gema sin tallar y cuántos engarces hay |
 | Cómo se reparten los atributos | `atributos.cjs` |
@@ -39,7 +40,7 @@ Dos clases están hechas a fondo, con un árbol común y cada ascendencia compar
 | Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
 | El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css`. La cabecera es la del portal: si cambias una, cambia la otra |
 
-Para una clase nueva, haz como con esas dos: un archivo en `clases/` con el cálculo y otro en `textos/`. El primero exporta `builds` y `conOtra(id, ascendencia)`; el segundo, `clase`, con su `nucleo`, sus `ascendencias` y lo que se queda `fuera`, y `builds`. Añádelos a `plan-calculo.cjs` y a `contenido.cjs`. Después, [lo que queda por hacer en la portada](../portal/AMPLIAR.md#una-clase-nueva).
+Para una clase nueva, haz como con esas tres: un archivo en `clases/` con el cálculo y otro en `textos/`. El primero exporta `builds` y `conOtra(id, ascendencia)`; el segundo, `clase`, con su `nucleo`, sus `ascendencias` y lo que se queda `fuera`, y `builds`. Añádelos a `plan-calculo.cjs` y a `contenido.cjs`. Después, [lo que queda por hacer en la portada](../portal/AMPLIAR.md#una-clase-nueva).
 
 ```sh
 cd guias/herramientas

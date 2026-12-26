@@ -39,7 +39,7 @@
     const li = document.createElement("li"), el = document.createElement(clase ? "a" : "button");
     if (clase) el.href = `../guias/clases/${clase.id}.html`; else el.type = "button";
     const estado = !clase ? "En estudio" : clase.builds.length > 1 ? `${clase.builds.length} ejércitos` : "Una guía";
-    const texto = clase ? clase.builds.length > 1 ? "Espectros, esqueletos, fuego y zombis" : ATLAS.builds[clase.builds[0]].n : estudio[0].toUpperCase() + estudio.slice(1);
+    const texto = clase ? clase.builds.length > 1 ? ((t) => t[0] + t.slice(1).toLowerCase())(Ejercito.lista([...new Set(clase.builds.map((b) => ATLAS.tipos[ATLAS.builds[b].tipo].replace(/ y .*/, "")))])) : ATLAS.builds[clase.builds[0]].n : estudio[0].toUpperCase() + estudio.slice(1);
     el.innerHTML = `<span class="n">${nombre}</span><span class="c${clase ? " lista" : ""}">${estado}</span><span class="menor">${texto}</span><span class="barra" aria-hidden="true"><i style="width:${(e / tope) * 100}%;--f:var(--brasa)"></i><i style="width:${(c / tope) * 100}%;--f:var(--bestia)"></i></span><span class="oculto">${e} pasivas de esbirros y ${c} de compañeros cerca del inicio</span>`;
     for (const suceso of ["pointerenter", "focus", "click"]) el.addEventListener(suceso, () => enfocar(el, zona));
     li.append(el);

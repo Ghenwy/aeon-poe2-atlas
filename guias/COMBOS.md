@@ -100,6 +100,22 @@ Son 19 animales por 60 de Espíritu. A cambio, la manada solo ataca si has pegad
 
 El casco cuesta 3,8 orbes de caos y el talismán 0,08. Diez personajes de poe.ninja llevan los dos. Con su propio árbol ya buscado se queda en 18 sobre 100 andando y en 22 contra jefes, así que no tiene guía. [Cálculo]
 
+## Cazadora: cada bestia mejora a las demás
+
+Es la base de sus [dos ejércitos](clases/cazadora.html). Nada de esto se lanza, salvo la señal. El primer número es el de El gorila y el segundo, el de El zoo: lo que perdería el ejército sin esa pieza. [Cálculo]
+
+| Pieza | Qué pasa | Sin ella |
+|---|---|---|
+| Equilibrio de Mórrigan | Cada golpe de cada compañero suma el 60 % del daño de tu maza. Desde la 1.0, los que más pegan multiplican además ese añadido. [Dato] | 38 y 51 % menos |
+| Enjambre voraz | Rompe la armadura y remata, y nadie puede tocarlo. Las bestias pegan físico, que es lo que más se nota con la armadura rota. [Dato] | 28 % menos en los dos |
+| Protector salvaje | Ruge cada 12 segundos e intimida durante 8: el enemigo recibe un 10 % más. No gasta ni ocupa sitio. [Dato] | 17 y 15 % menos, contando sus golpes |
+| Lobo azmeriano | Aúlla cada 20 segundos: durante 8, todos ganan un 20 % de su daño como físico. Lo da la Efigie de Sylvan. [Dato] | 18 % menos en El zoo, contando sus mordiscos |
+| Aura de celeridad | Un modificador que conserva la bestia al domarla: 20 % de velocidad para todos. [Dato] | Da un 10 u 11 % más |
+| Dos Runas de liderazgo | Un 20 % del daño físico como rayo. Electrocuta casi siempre, y el enemigo recibe un 20 % más. [Dato] | Nadie más electrocuta |
+| Majestad grabada en los guantes, y una señal | Tus compañeros ganan Fervor, un 20 % de velocidad, al golpear a lo que has señalado. [Dato] | Contra jefes, 8 y 20 % menos sin señal. En El zoo cuenta también la Efigie |
+
+**Truco para jefes.** Un esqueleto al que clavar la Ofrenda de dolor sube el daño un 35 y un 42 %. [Cálculo]
+
 ## Semillas para las demás clases
 
 Salen de los textos del juego. Sin calcular, para cuando toque cada una.
@@ -108,7 +124,6 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 |---|---|
 | Bruja, Maga de sangre | **Dominar**: maldices una zona y lo que muere dentro se levanta de tu lado 15 segundos, hasta 12 monstruos. Contra un jefe solo no da nada |
 | Bruja, con espectros físicos | **Empalar**: un espectro empala y el enjambre lo revienta. Cada golpe extraído de un enemigo envenenado salpica alrededor, y el enjambre envenena siempre. El que empala no puede extraer, así que hacen falta los dos. Es la base de la build actual de FIDISTI |
-| Cazadora, Caminante espiritual | **Equilibrio de Mórrigan**: cada compañero suma el 60 % del daño de tu arma. Rinde más cuantos más atacantes lleves |
 | Exploradora | **Arco Periferia**: al golpear enemigos quemados, helados o electrizados salen hasta 8 enjambres azmerianos. Marcan al objetivo y todo lo que le pega, también tus otros esbirros, gana hasta un 20 % |
 | Guerrero, Adalid de guerra | **Acudir a la llamada**: cada tótem trae un espíritu ancestral, con un 1 % más de daño por punto de Fuerza. Hay que ver si los pedazos de Tótem de astillas II cuentan como tótems nuevos |
 
