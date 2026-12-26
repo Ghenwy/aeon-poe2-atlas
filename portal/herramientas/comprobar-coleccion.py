@@ -180,7 +180,8 @@ with sync_playwright() as p:
                     t.add_init_script("localStorage.setItem('aeon-luces', 'apagadas')")
                 fallos = []
                 t.on('pageerror', lambda e: fallos.append(str(e)))
-                t.on('requestfailed', lambda r: fallos.append(r.url))
+                # Al recargar se corta lo que estaba a medias, y eso no es un fallo
+                t.on('requestfailed', lambda r: None if any(x in (r.failure or '').lower() for x in ('abort', 'cancel')) else fallos.append(r.url))
                 t.goto((portal.parent / pagina).as_uri(),wait_until='load')
                 t.evaluate('document.fonts.ready')
                 if usar:

@@ -10,6 +10,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Si ya has leído tu registro en el optimizador, tu nivel sale solo.** Si lo cambias a mano, la página se acuerda.
 - **Las tablas de Objetos y de Espectros se leen en el móvil.** Cuatro columnas no cabían. Ahora cada fila lleva arriba el nombre y la cifra, y debajo lo demás, a todo el ancho.
 - Los pasos de la Bruja llegan ya hasta su cuarta ascendencia. Se paraban en el nivel 52.
+- Un enlace a una parte de la guía cae justo en ella. A veces se pasaba o se quedaba corto.
 - **Corregido el nivel 38 de «¿Vas bien?».** Contaba ya el Espíritu de Ignagduk, y su pantano es de nivel 40. Salían uno o dos esbirros de más.
 
 ### Portal · 0.13.0
