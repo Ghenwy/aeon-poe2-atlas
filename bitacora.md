@@ -520,4 +520,4 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 
 **A tener en cuenta.** `guerrero` ya era el esqueleto. La receta del personaje es `titan.py` y su lámina, `lamina-titan.webp`, pero el modelo se llama `guerrero`, sin número, porque es lo que busca la escena. En `carne.py`, `rostro()` hace las caras: con `recio` pasan de finas a curtidas, y si se abre la mandíbula, gritan.
 
-**Queda.** La artillería del Mercenario.
+**Después, la artillería.** Tres arqueros, porque la gema dice que son una escuadra que dispara a la vez. Se viste uno y se copia. Van a la derecha y algo más grandes, para que se vean las flechas por encima de los granaderos.
