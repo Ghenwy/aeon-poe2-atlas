@@ -2,7 +2,7 @@
    El orden lo ponen las cuentas de espectros.cjs: daño por punto de Espíritu, y 100 es la Guardia vaal. En «sin-medir» están los que tienen un ataque que no sale en los datos, o cuyo daño depende de cuántos proyectiles acierten: esos no llevan número.
    Cada sitio está en los datos del juego y en la hoja de la wiki de espectros, que lo ha comprobado en partida. La nota resume lo que cuentan sus probadores y lo que dicen los datos.
    En «ayudan» están los que no van por lo que pegan: tampoco llevan número.
-   quienes: la criatura y, si la hay, otra con los mismos números. t: sus claves en tropas.cjs. zonas: por su nombre en inglés, como en lugares.cjs. donde: si no sale en la campaña */
+   quienes: la criatura y, si la hay, otra con los mismos números. t: sus claves en tropas.cjs. figura: la de portal/js/ejercito.js, si no es tropa de ninguna guía. zonas: por su nombre en inglés, como en lugares.cjs. donde: si no sale en la campaña */
 const S = require('./espectros.cjs'), { zona } = require('./lugares.cjs'), { TROPAS } = require('./tropas.cjs');
 const GRUPOS = {
   mejor: ['El mejor', ''],
@@ -22,7 +22,7 @@ const LISTA = [
     nota: 'La hermana pequeña, treinta niveles antes. Muerde igual de deprisa y con menos fuerza. Cámbiala por la pálida cuando llegues al acto 6.' },
   { grupo: 'muy-buenos', id: 'elemental-de-sangre', quienes: [{ es: 'Elemental de sangre', en: 'Blood Elemental', de: 'LiquidElementalBlood', t: ['sangre'], zonas: ['Aggorat'] }],
     nota: 'No anda suelto. Lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que ella lo apuñale: lo que sale es él. Pega despacio y durísimo, y tiene más del triple de vida que una Guardia.' },
-  { grupo: 'a-mano', id: 'asesino-orok', quienes: [{ es: 'Asesino orok', en: 'Orok Throatcutter', de: 'CannibalTribeDagger', zonas: ['Sandswept Marsh', 'The Venom Crypts'] }, { es: 'Asesino azak', en: 'Azak Throatcutter', de: 'VaalSavageDagger_', zonas: ['The Matlan Waterways', 'The Azak Bog'] }],
+  { grupo: 'a-mano', id: 'asesino-orok', quienes: [{ es: 'Asesino orok', en: 'Orok Throatcutter', de: 'CannibalTribeDagger', figura: 'orok', zonas: ['Sandswept Marsh', 'The Venom Crypts'] }, { es: 'Asesino azak', en: 'Azak Throatcutter', de: 'VaalSavageDagger_', zonas: ['The Matlan Waterways', 'The Azak Bog'] }],
     nota: 'Corre y ataca deprisa. No tiene nada más que su golpe normal, y le basta.' },
   { grupo: 'a-mano', id: 'saqueador-del-clan-del-sol', quienes: [{ es: 'Saqueador del clan del sol', en: 'Sun Clan Scavenger', de: 'HyenaCentaurSpear', t: ['saqueador', 'carronero'], zonas: ['Vastiri Outskirts', 'The Bone Pits'] }],
     nota: 'Mitad hiena, con lanza. Tiene el doble de vida que una Guardia, corre y arroja la lanza más o menos una vez por pelea. Es de los primeros que puedes llevar.' },
@@ -40,13 +40,13 @@ const LISTA = [
     nota: 'Planta un estandarte que cura un 5 % de la vida por segundo a los aliados que estén al lado. Dura poco, y para que lo plante otra vez hay que volver a invocarlo: quien lo usa cambia de juego de armas. El Portador embalsamado vaal, de La cámara fundida, en el mismo acto, cura solo un 1 %, pero sin que hagas nada.' },
   { grupo: 'sin-medir', id: 'cosechador-de-plaga', gente: 1455, quienes: [{ es: 'Cosechador de plaga', en: 'Plague Harvester', de: 'PlagueBringer', t: ['recolector'], zonas: ['Dreadnought', 'Mawdun Quarry'] }, { es: 'Avispa gigante', en: 'Gargantuan Wasp', de: 'TwilightOrderPlagueBringer', zonas: ['Arastas'] }],
     nota: 'El que más llevan los ejércitos de la clasificación. Corre, tiene el doble de vida que una Guardia y se cura al pegar. Es para el final del todo: Maxroll cambia la Guardia por él desde el nivel 92, con un cinturón del Árbol del Génesis que hace que los golpes de tus esbirros alcancen a los de al lado.' },
-  { grupo: 'sin-medir', id: 'fanatico-de-la-chispa', lejos: 1, gente: 404, quienes: [{ es: 'Fanático de caos', en: 'Chaos Zealot', de: 'VaalFlayedSpearLightningUltimatium_', zonas: ['The Temple of Chaos'] }, { es: 'Fanático potenciado', en: 'Powered Zealot', de: 'VaalZealotSpearLightning', zonas: [], donde: 'mapas con grupos de vaal' }],
+  { grupo: 'sin-medir', id: 'fanatico-de-la-chispa', lejos: 1, gente: 404, quienes: [{ es: 'Fanático de caos', en: 'Chaos Zealot', de: 'VaalFlayedSpearLightningUltimatium_', figura: 'fanatico', zonas: ['The Temple of Chaos'] }, { es: 'Fanático potenciado', en: 'Powered Zealot', de: 'VaalZealotSpearLightning', zonas: [], donde: 'mapas con grupos de vaal' }],
     nota: 'Lanza Chispa. Casi todos le ponen {Wildshards II} y {Pierce III}, para que atraviese grupos enteros. Hay varios con el mismo nombre, que van con dagas, bastón o lanza: el bueno suelta chispas y, de vez en cuando, una bola grande de rayo azul.' },
   { grupo: 'sin-medir', id: 'subordinado', gente: 119, quienes: [{ es: 'Subordinado', en: 'Subservant', coste: 32, zonas: ['Den of Pleasure'] }],
     nota: 'Nuevo en la 1.0. Salta encima del enemigo una y otra vez, y ese salto no está en los datos. La wiki de espectros lo tiene entre sus diez mejores.' },
-  { grupo: 'sin-medir', id: 'arquera-cultista', lejos: 1, gente: 7, quienes: [{ es: 'Arquera cultista', en: 'Cultist Archer', de: 'PictFemaleBow', zonas: ['Freythorn'] }],
+  { grupo: 'sin-medir', id: 'arquera-cultista', lejos: 1, gente: 7, quienes: [{ es: 'Arquera cultista', en: 'Cultist Archer', de: 'PictFemaleBow', figura: 'cultista', zonas: ['Freythorn'] }],
     nota: 'Hace daño de caos desde lejos y deja caer flechas tóxicas sobre todo el grupo. También está entre los diez de la wiki. Vive en el acto 1, así que tocará volver a por ella.' },
-  { grupo: 'sin-medir', id: 'cangrejo-tropical', lejos: 1, gente: 39, quienes: [{ es: 'Cangrejo tropical, el grande', en: 'Quill Crab', de: 'QuillCrabBigTropical', zonas: ['Whakapanu Island'] }],
+  { grupo: 'sin-medir', id: 'cangrejo-tropical', lejos: 1, gente: 39, quienes: [{ es: 'Cangrejo tropical, el grande', en: 'Quill Crab', de: 'QuillCrabBigTropical', figura: 'cangrejo', zonas: ['Whakapanu Island'] }],
     nota: 'Dispara ráfagas de púas que congelan. Hay dos tamaños: el grande tiene más vida y pega más.' }
 ];
 // Los que salen altos en la tabla o en la clasificación y no te sirven

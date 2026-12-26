@@ -1,11 +1,11 @@
 // La página de espectros y bestias: los mejores en orden, dónde está cada uno y cómo se captura. La lista es de mejores-espectros.cjs; aquí solo se pinta. Tu nivel lo pone web/guia.js
-const S = require('./espectros.cjs'), M = require('./mejores-espectros.cjs'), { ZONAS, MAPAS } = require('./lugares.cjs'), { retrato } = require('./retratos.cjs'), nom = require('./nombres.cjs');
+const S = require('./espectros.cjs'), M = require('./mejores-espectros.cjs'), { ZONAS, MAPAS } = require('./lugares.cjs'), { enBestiario } = require('./retratos.cjs'), nom = require('./nombres.cjs');
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), num = n => n.toLocaleString('es-ES', { useGrouping: 'always' }), una = n => n.toFixed(1).replace('.', ',');
 const enIngles = ({ es, en }) => es === en ? h(es) : `<span data-en="${h(en)}">${h(es)}</span>`;
 // Las zonas de una criatura, una por línea, con su acto y su nivel
 const donde = c => c.donde ? h(c.donde[0].toUpperCase() + c.donde.slice(1)) : c.sitios.map(z => `<b>${enIngles(z)}</b>, acto ${z.acto}, nivel ${z.nivel}`).join('<br>');
 function ficha(x, B) {
-  const [q, igual] = x.quienes, t = x.quienes.flatMap(c => c.t || []), con = Object.values(B).filter(b => b.nivel?.ejercito.some(e => e.filas.some(f => f.grueso && t.includes(f.t)))), cara = q.t && retrato(q.t[0], '');
+  const [q, igual] = x.quienes, t = x.quienes.flatMap(c => c.t || []), con = Object.values(B).filter(b => b.nivel?.ejercito.some(e => e.filas.some(f => f.grueso && t.includes(f.t)))), cara = (q.figura || q.t) && enBestiario(q.figura || q.t[0], '', h(q.es));
   const datos = [x.daño ? `Daño <b>${x.daño}</b>` : '', `<b>${x.coste}</b> de Espíritu`, x.grupo === 'ayudan' ? 'ayuda, no pega' : x.lejos ? 'pega de lejos' : 'cuerpo a cuerpo', x.gente ? `lo llevan ${num(x.gente)} personajes` : ''].filter(Boolean).join(' · ');
   return `<li class="criatura" id="${x.id}" data-n="${x.desde}"${x.daño ? ` data-sitio="${h(M.sitio(q))}"` : ''}>${cara || '<span class="retrato llama" style="--f:var(--espectro)"></span>'}
 <div><h3>${x.puesto ? `<span class="puesto">${x.puesto}</span> ` : ''}${enIngles(q)}</h3><p class="sitio" data-n="${x.desde}">${donde(q)}</p></div>

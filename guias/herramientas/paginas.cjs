@@ -227,9 +227,9 @@ ${pie(C)}`, '<script src="web/guia.js"></script>');
 };
 
 exports.espectros = (C, B) => doc(`Los mejores espectros y dónde encontrarlos · Path of Exile 2 ${C.parche}`, 'Qué monstruos merece la pena capturar como espectro en Path of Exile 2, en orden, con la zona, el acto y el nivel de cada uno. Y qué bestias domar.', '', `${cab('', 'espectros.html')}
-<main id="contenido" class="guia" data-espina>${umbral('Los mejores espectros', 'Qué monstruos merece la pena capturar, en orden, y en qué zona está cada uno.')}
+<main id="contenido" class="guia" data-espina>${umbral('Los mejores <br>espectros', 'Qué monstruos merece la pena capturar, en orden, y en qué zona está cada uno.', 'data-lider="espectros" data-luz="espectro"')}
 ${ESPECTROS.pagina(B)}</main>
-${pie(C)}`, '<script src="web/guia.js"></script>');
+${pie(C)}`, LEGION('') + '\n<script src="web/guia.js"></script>');
 
 exports.metodo = (C, B) => {
   const E = require('./plan-calculo.cjs').E, zoo = B['cazadora-zoo'].equipo, et = { campana: 'Campaña', mapas: 'Mapas', final: 'Final' }, K = [['nivel', 'Niveles de gema sobre 20', ''], ['espiritu', 'Espíritu', ''], ['efi', 'Eficiencia de reserva', ' %'], ['inc', 'Daño aumentado', ' %'], ['vel', 'Velocidad', ' %'], ['extra', 'Daño como otro tipo', ' %'], ['arma', 'Daño de tu arma, por golpe', ''], ['crit', 'Probabilidad de crítico', ' %'], ['danoCrit', 'Daño crítico', ' %']];
