@@ -14,6 +14,11 @@ La alpha.6 y la alpha.7 fueron ensayos locales.
 - Lo que demuestra tu registro se marca al leerlo, sin preguntar, en la web y en la aplicación. Una línea lo dice y se puede deshacer.
 - AEON sabe con qué personaje entras por la zona donde lo dejaste. Si hay dos en la misma, no marca nada hasta que uno suba de nivel.
 
+### 26-12-2026 · Una mejora que ya no existe
+
+- **La Bestia ciega no da resistencia al rayo.** GGG cambió su recompensa por una runa en la 0.4.0. Las mejoras de campaña son 30, no 31. Si la tenías marcada, no pasa nada. [Por qué](docs/mejoras.md#resuelto-para-no-volver-a-añadirlo).
+- **Todo lo que elegiste se puede cambiar.** También el elixir, la lección y los tatuajes. Antes decíamos que no estaba claro.
+
 ## 0.1.0-alpha.5 · 24-12-2026
 
 ### 26-12-2026 · ¿Dónde consigo las mejoras permanentes?
