@@ -7,6 +7,13 @@ const NIVEL = { campana: 41, mapas: 64, final: 90 };
 const requisito = (parte, nivel) => { const r = parte ? Math.round((5 + (nivel - 3) * 1.7) * (parte / 100) ** .9) + 4 : 0; return r < 8 ? 0 : r; };
 // Nivel de personaje que pide cada nivel de una gema de habilidad, y desde cuál se puede llevar la gema: su grado es el primer nivel al que se talla. El de Vincular espectro no está en la lista
 const NIVEL_GEMA = [1, 1, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64], nivelGema = n => NIVEL_GEMA.findLastIndex(x => x <= n), desde = en => en === 'Spectre: {0}' ? 22 : NIVEL_GEMA[(gema(en) || {}).Tier || 0];
+/* De qué gema sin tallar sale una habilidad, de qué nivel como mínimo y en qué pestaña del panel está. Las de grado 4, 8 y 14 salen de la de espíritu. Las demás, de la de habilidad, aunque gasten Espíritu, como los esqueletos y los espectros:
+   comprobado el 26-12-2026 con las 291 que poe2db reparte entre las dos. La pestaña sale de esas mismas páginas, y solo están las que usan las guías */
+const DE_ESPIRITU = [4, 8, 14], PESTAÑA = {
+  Ocultismo: ['Spectre: {0}', 'Skeletal Sniper', 'Skeletal Arsonist', 'Skeletal Frost Mage', 'Skeletal Reaver', 'Skeletal Storm Mage', 'Skeletal Cleric', 'Skeletal Brute', 'Raise Zombie', 'Unearth', 'Pain Offering', 'Bone Offering', 'Despair', 'Ravenous Swarm', 'Raging Spirits', 'Blasphemy'],
+  Primalismo: ['Wolf Pack', 'Oil Barrage', 'Devour'], Lanza: ['Tame Beast'], Elemental: ['Living Bomb', 'Flame Wall', 'Elemental Weakness', 'Frost Bomb'], Maza: ['Earthshatter'], Espada: ['Intimidate'], 'Arco o Bastón': ['Freezing Mark'], 'Espada o Ballesta': ['War Banner', 'Defiance Banner']
+};
+const sinTallar = en => { const nivel = nivelGema(desde(en)), pestaña = Object.keys(PESTAÑA).find(p => PESTAÑA[p].includes(en)); if (!pestaña) throw Error(en + ': falta en qué pestaña se talla'); return { de: DE_ESPIRITU.includes(nivel) ? 'espíritu' : 'habilidad', nivel, pestaña }; };
 // El atributo de una asistencia. Cada una que engarzas pide 5, y las de todas tus habilidades se suman
 const color = a => { const g = gema(a); return K.find(k => g[PARTE[k]]) || null; };
 // La gema de la que sale una tropa. Lo que dan el cetro, el arma o la ascendencia no se talla y no pide nada. El estandarte se deja a nivel 4: lo que da no crece con el nivel, y sus 13 de Fuerza y Destreza ya los tienes
@@ -38,4 +45,4 @@ function atributos(clase, etapas) {
   }
   return { ...r, nodo };
 }
-module.exports = { atributos, dias, desde, nivelGema, color, deTropa, requisito, K, NOMBRE };
+module.exports = { atributos, dias, desde, sinTallar, nivelGema, color, deTropa, requisito, K, NOMBRE };

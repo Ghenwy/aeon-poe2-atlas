@@ -9,6 +9,8 @@ const LIDERAZGO = ' Engarza dos Runas de liderazgo mayores.', RUNA = ' Desde map
 const AMANECER = 'Da 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos.';
 const TIMBRE = 'Desde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo.';
 const CHOBER = '+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un {timbre} % de daño.';
+// De dónde sale la primera gema de espíritu, para el paso en que hace falta
+const REY = 'Sale de una gema de espíritu, y la primera la suelta el Rey de las nieblas, en Villafrey.';
 // Para quien termina con el Timbre
 const ULTIMA = ' La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces {va:chober} de daño, y contra jefes, {vj:chober}. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias.';
 /* De dónde sale el Espíritu de cada etapa: nombre y cómo se consigue. Las claves son las de equipo.cjs y clases/. arbol: lo que ponen las pasivas de la ruta */
@@ -76,4 +78,4 @@ const FUENTES = [
 const porNivel = pasos => Object.entries(pasos).map(([n, t]) => ({ n: +n, t }));
 /* El cinturón que piden, para el final, las cinco guías de ejércitos de Maxroll. Solo sirve a quien pega cuerpo a cuerpo */
 const COLATERAL = ' Más adelante hay uno mejor: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Con él, cada golpe alcanza también a los de al lado. Ocupa el sitio de la eficiencia, y Maxroll lo pide para el final en sus cinco guías de ejércitos.';
-module.exports = { COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };
+module.exports = { REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };

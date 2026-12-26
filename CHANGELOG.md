@@ -2,6 +2,15 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Cada gema dice de dónde sale
+
+### Guías
+
+- **Cada habilidad dice de qué gema sin tallar sale**, de qué nivel como mínimo y en qué pestaña buscarla. Los esqueletos y los espectros gastan Espíritu y, aun así, salen de la gema de habilidad. El Enjambre voraz y los lobos, de la de espíritu. Lo dice también el archivo que se carga en el juego.
+- **[Las gemas sin tallar](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#gemas)**: las tres que hay, dónde están las tres de espíritu seguras de la campaña y cómo te devuelve el Encapuchado una mal tallada.
+- El paso del nivel 10 mandaba llevar el Enjambre voraz sin decir de dónde sale. La gema la suelta el Rey de las nieblas, en Villafrey.
+- Los dos espectros que ayudan traen qué asistencias ponerles, y el Cosechador de plaga, por qué no va el primero si es el que más se lleva.
+
 ## 27-12-2026 · Los espectros ya tienen cara
 
 ### Portal · 0.15.0
