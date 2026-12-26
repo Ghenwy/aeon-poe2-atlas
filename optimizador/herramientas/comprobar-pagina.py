@@ -27,6 +27,14 @@ def lista(t):
     return [b.inner_text() for b in t.locator('#siguiente .toca b').all()]
 
 
+def en_el_centro(t, ancho):
+    """Lleva el árbol hasta la pasiva que toca y devuelve dónde ha quedado."""
+    t.get_by_role('button', name='Ver en el árbol').click()
+    t.wait_for_timeout(900)
+    caja, tapado = t.locator('#arbol').bounding_box(), t.locator('.lado').bounding_box()['width'] + 30 if ancho > 980 else 16
+    return caja['x'] + (tapado + caja['width'] - (40 if ancho > 980 else 16)) / 2, caja['y'] + (96 + caja['height'] - (56 if ancho > 980 else 24)) / 2
+
+
 def comprobar(t, ancho):
     ruta = t.evaluate("EJERCITOS.builds['bruja-tormenta'].ruta")
     seguido = "(id) => { const A = Arbol(ARBOL, PASIVAS); const p = A.pasiva(id, 'Witch'); return p.tipo === 4 ? 'Atributo' : p.es; }"
@@ -41,8 +49,9 @@ def comprobar(t, ancho):
     t.locator('#ejercito').select_option('exploradora-marabunta')
     lista(t)
     assert 'hasta tu primera ascendencia' in t.locator('#siguiente').inner_text()
+    assert t.locator('#llevas').get_attribute('max') == '116'
     t.locator('#ejercito').select_option('bruja-tormenta')
-    assert lista(t) == [como(0)] and 'ascendencia' not in t.locator('#siguiente').inner_text()
+    assert lista(t) == [como(0)] and 'ascendencia' not in t.locator('#siguiente').inner_text() and t.locator('#llevas').get_attribute('max') == '110'
 
     # Un registro con dos personajes. Sale el último que tiene ejército y se puede cambiar
     sube(t, [['Sombra', 5, 0, [], []], ['Infernalista', 44, 5, ruta[:53], ['AscendancyWitch1Small7', 'AscendancyWitch1Notable7']]])
@@ -57,10 +66,7 @@ def comprobar(t, ancho):
     t.get_by_role('button', name='Ya lo he puesto').click()
     t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('54')")
     assert lista(t) == [como(54)]
-    t.get_by_role('button', name='Ver en el árbol').click()
-    t.wait_for_timeout(900)
-    caja, tapado = t.locator('#arbol').bounding_box(), t.locator('.lado').bounding_box()['width'] + 30 if ancho > 980 else 16
-    x, y = caja['x'] + (tapado + caja['width'] - (40 if ancho > 980 else 16)) / 2, caja['y'] + (96 + caja['height'] - (56 if ancho > 980 else 24)) / 2
+    x, y = en_el_centro(t, ancho)
     t.mouse.move(x, y)
     assert t.locator('.globo b').inner_text() == como(54)
     t.mouse.click(x, y)
@@ -136,6 +142,23 @@ def comprobar(t, ancho):
     t.locator('#entrar').wait_for()
     assert t.locator('#leido').is_hidden() and not t.evaluate('!!Resumen.lee()')
     t.reload()
+    t.locator('#entrar').wait_for()
+
+    # La Rastreadora ya ascendida: sus seis puntos de más cuentan, y quitar una pasiva no se lleva las que cuelgan del otro inicio
+    suya = t.evaluate("EJERCITOS.builds['exploradora-marabunta']")
+    sube(t, [['Rastreadora', 35, 0, suya['ruta'][:40], [x[0] for x in suya['ascendencia'][:4]]]])
+    lista(t)
+    assert 'Rastreadora, nivel 35' == t.locator('#nombre').inner_text() and '40 puntos en el árbol, todos gastados' in t.locator('#puntos').inner_text()
+    assert not re.search('más pasivas que puntos|primera ascendencia', t.locator('#siguiente').inner_text())
+    x, y = en_el_centro(t, ancho)
+    for cuantos in ('41', '40'):
+        t.mouse.click(x, y)
+        t.wait_for_function(f"document.querySelector('#puntos').textContent.startsWith('{cuantos} ')")
+    sube(t, [['Tiradora', 35, 0, suya['ruta'][:3], ['AscendancyRanger1Small1']]])
+    t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('3 ')")
+    lista(t)
+    assert 'solo puede comprar la Rastreadora' in t.locator('#siguiente').inner_text() and 'te sirve igual' not in t.locator('#siguiente').inner_text() and t.locator('#devolver').is_hidden()
+    t.locator('#olvidar').click()
     t.locator('#entrar').wait_for()
 
     # Un código de Path of Building, y uno que no lo es

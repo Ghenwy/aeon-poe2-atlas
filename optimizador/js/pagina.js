@@ -31,20 +31,22 @@
   function pintaEjercitos() {
     const p = pj(), ids = compatibles(p);
     $("ejercito").replaceChildren(...ATLAS.clases.filter((c) => c.builds.some((id) => ids.includes(id))).map((c) => { const g = crea("optgroup", "", ...c.builds.map((id) => { const o = crea("option", "", `${ATLAS.builds[id].n} · ${ATLAS.builds[id].asc}`); o.value = id; return o; })); g.label = c.n; return g; }));
-    if (memoria.ejercito) $("ejercito").value = memoria.ejercito;
+    if (memoria.ejercito) { $("ejercito").value = memoria.ejercito; $("llevas").max = delMotor(memoria.ejercito).ruta.length; }
   }
 
   /* ---------- El árbol ---------- */
   let plan = null, camino = "tal", desplegado = false;
   const vista = () => plan[camino] ?? plan.tal, tuyas = () => pj()?.pasivas ?? [];
   const nombre = (id, siempre) => { const p = A.pasiva(id, claseActual()); return siempre ? [1, 2].includes(p.tipo) : p.es; };
-  const claseActual = () => pj()?.clase ?? suClase(), inicio = () => A.clase(claseActual()).inicio;
+  const claseActual = () => pj()?.clase ?? suClase();
+  // Donde empieza el árbol. La Rastreadora puede comprar también desde el inicio de otra clase
+  const inicios = () => [claseActual(), ...(delMotor(memoria.ejercito)?.op?.raices ?? [])].map((c) => A.clase(c).inicio);
   const lado = document.querySelector(".lado"), encimada = matchMedia("(min-width:981px)");
   const mapa = Mapa($("arbol"), { dibujo: ARBOL, alTocar: toca, sobre: dice, margen: () => ({ arriba: 96, abajo: encimada.matches ? 56 : 24, izquierda: encimada.matches ? lado.offsetWidth + 30 : 16, derecha: encimada.matches ? 40 : 16 }) });
 
   // Camino más corto desde lo que tienes. Los inicios de otras clases no se pueden cruzar
   function hasta(id) {
-    const desde = [inicio(), ...tuyas()], viene = new Map(desde.map((x) => [x, null]));
+    const desde = [...inicios(), ...tuyas()], viene = new Map(desde.map((x) => [x, null]));
     for (const x of desde) { if (x === id) break; for (const v of mapa.vecinos.get(x) || []) if (!viene.has(v) && A.sePuedePoner(v)) { viene.set(v, x); desde.push(v); } }
     if (!viene.has(id)) return null;
     const l = [];
@@ -53,22 +55,23 @@
   }
   // Al quitar una pasiva se van también las que colgaban de ella
   function sinElla(id) {
-    const quedan = new Set(tuyas().filter((x) => x !== id)), unidas = new Set(), cola = [inicio()];
+    const quedan = new Set(tuyas().filter((x) => x !== id)), unidas = new Set(), cola = inicios();
     for (const x of cola) for (const v of mapa.vecinos.get(x) || []) if (quedan.has(v) && !unidas.has(v)) { unidas.add(v); cola.push(v); }
     return tuyas().filter((x) => unidas.has(x));
   }
+  const nuevas = (camino) => camino.filter((x) => !inicios().includes(x) && !tuyas().includes(x));
   function toca(id) {
     const p = pj() ?? aMano(0);
-    if (p.pasivas.includes(id)) p.pasivas = sinElla(id); else { const l = hasta(id); if (!l) return; p.pasivas = [...p.pasivas, ...l.filter((x) => x !== inicio() && !p.pasivas.includes(x))]; }
+    if (p.pasivas.includes(id)) p.pasivas = sinElla(id); else { const l = hasta(id); if (!l) return; p.pasivas = [...p.pasivas, ...nuevas(l)]; }
     p.puntos = p.aMano ? p.pasivas.length : Math.max(p.puntos, p.pasivas.length);
     p.tocado = true;
     actualiza();
   }
   function dice(id, fijo) {
-    const p = A.pasiva(id, claseActual()), tengo = tuyas().includes(id), l = tengo ? null : hasta(id), v = plan && vista(), lugar = v ? v.ruta.indexOf(id) + 1 : 0, faltan = l ? l.filter((x) => x !== inicio() && !tuyas().includes(x)).length : 0;
+    const p = A.pasiva(id, claseActual()), tengo = tuyas().includes(id), l = tengo ? null : hasta(id), v = plan && vista(), lugar = v ? v.ruta.indexOf(id) + 1 : 0, faltan = l ? nuevas(l).length : 0;
     const cae = tengo ? tuyas().length - sinElla(id).length : 0, haz = tengo ? (cae > 1 ? `Quitarla, con ${cae - 1} que cuelgan de ella` : "Quitarla") : `Ponerla, ${puntosDe(faltan)}`;
     const fuera = camino === "devolver" && plan.devolver.quita.includes(id), estado = [fuera ? (lugar ? "Devuélvela: se queda sin camino. Volverás a ponerla en el punto " + lugar : "Devuélvela") : tengo ? "La tienes" : lugar ? `Punto ${lugar} de tu ruta` : l ? "Fuera de tu ruta" : "No se llega desde lo tuyo", v?.elegir[id] ? `${tengo ? "Cuenta como" : "Elige"} ${NOMBRE[v.elegir[id]]}` : ""].filter(Boolean).join(". ");
-    return { camino: faltan > 1 ? l.slice(l.findIndex((x) => !tuyas().includes(x) && x !== inicio()) - 1) : [], contenido: [crea("b", "", p.es), crea("span", "menor", estado), p.txt && crea("p", "", p.txt), (tengo || l) && (fijo ? boton(haz, "boton chico", () => toca(id)) : crea("span", "menor", `Clic: ${haz[0].toLowerCase()}${haz.slice(1)}`))].filter(Boolean) };
+    return { camino: faltan > 1 ? l.slice(l.indexOf(nuevas(l)[0]) - 1) : [], contenido: [crea("b", "", p.es), crea("span", "menor", estado), p.txt && crea("p", "", p.txt), (tengo || l) && (fijo ? boton(haz, "boton chico", () => toca(id)) : crea("span", "menor", `Clic: ${haz[0].toLowerCase()}${haz.slice(1)}`))].filter(Boolean) };
   }
 
   /* ---------- El personaje ---------- */
@@ -132,7 +135,7 @@
     pintaEjercitos();
     const p = pj();
     // El árbol se enciende ya: mientras lo recorre la chispa, da tiempo a hacer las cuentas
-    if (encuadra && p) { plan = null; mapa.poner({ inicio: inicio(), tiene: p.pasivas, ruta: p.pasivas, nombre }); mapa.ver(); if (estreno) mapa.encender(); }
+    if (encuadra && p) { plan = null; mapa.poner({ inicios: inicios(), tiene: p.pasivas, ruta: p.pasivas, nombre }); mapa.ver(); if (estreno) mapa.encender(); }
     if (!memoria.ejercito) { plan = null; pintaSinEjercito(p); $("siguiente").ariaBusy = "false"; return; }
     // Si va a tardar, se dice donde saldrá la nota. Casi siempre es inmediato
     $("siguiente").ariaBusy = "true";
@@ -180,7 +183,7 @@
     const p = pj(), v = vista(), quita = camino === "devolver" ? plan.devolver.quita : [], n = v.desde, libres = plan.libres + quita.length, hoy = Math.max(1, libres), tiene = v.ruta.slice(0, n);
     $("caja-ejercito").hidden = false;
     for (const id of ["despues", "al-juego"]) $(id).hidden = false;
-    mapa.poner({ inicio: inicio(), tiene, ruta: v.ruta, libres, quita, nombre });
+    mapa.poner({ inicios: inicios(), tiene, ruta: v.ruta, libres, quita, nombre });
     document.querySelector(".leyenda .fuera").hidden = !quita.length;
     if (encuadra) mapa.ver();
     document.querySelector("#arbol canvas[tabindex]").setAttribute("aria-label", `Árbol de pasivas con ${puntosDe(n)} puestos y la ruta hasta ${v.ruta.length}. Lo mismo está escrito en la lista.`);
@@ -213,16 +216,17 @@
     $("nombre-archivo").textContent = nombreArchivo();
   }
   const claseES = () => PASIVAS.clases.find((c) => c.en === claseActual()).es;
+  // La Rastreadora compra también desde el inicio de otra clase, pero solo cuando ya ha ascendido. Hasta entonces, o con otra ascendencia, esa clase
+  const cerrada = (p) => p?.asc !== ATLAS.builds[memoria.ejercito].ascId && delMotor(memoria.ejercito).op?.raices?.[0];
   function avisos(p) {
-    const b = ATLAS.builds[memoria.ejercito], l = [], [otra] = delMotor(memoria.ejercito).op?.raices ?? [];
-    // La Rastreadora compra también desde el inicio de otra clase, pero solo cuando ya ha ascendido
-    if (otra && !p?.asc) l.push(`Esta ruta empieza en la zona de la ${PASIVAS.clases.find((c) => c.en === otra).es}, y ahí no puedes comprar hasta tu primera ascendencia. Hasta ese día, pon los puntos cerca de tu inicio: luego se devuelven.`);
+    const b = ATLAS.builds[memoria.ejercito], l = [], otra = cerrada(p);
+    if (otra) l.push(`Esta ruta empieza en la zona de la ${PASIVAS.clases.find((c) => c.en === otra).es}, y ahí ${p?.asc ? `solo puede comprar la ${b.asc}. Con tu ascendencia no la puedes seguir.` : "no puedes comprar hasta tu primera ascendencia. Hasta ese día, pon los puntos cerca de tu inicio: luego se devuelven."}`);
     if (!p) return l;
     if (!p.entero && !p.tocado && p.pasivas.length < p.nivel - 1) l.push("El registro no llega al principio de este personaje y faltan pasivas. Toca en el árbol las que tengas.");
     else if (p.nivel && p.puntos > p.pasivas.length + 3) l.push(`Según el registro tienes ${p.puntos - p.pasivas.length} puntos sin gastar. Si en el juego no es así, toca en el árbol las pasivas que falten.`);
-    if (p.nivel && p.entero && !p.tocado && p.pasivas.length > p.nivel - 1 + p.misiones) l.push("Llevas más pasivas que puntos. Las que sobran serán del otro set de armas: tócalas en el árbol para quitarlas de la cuenta.");
+    if (p.nivel && p.entero && !p.tocado && p.pasivas.length > p.nivel - 1 + p.misiones + (p.concedidos ?? 0)) l.push("Llevas más pasivas que puntos. Las que sobran serán del otro set de armas: tócalas en el árbol para quitarlas de la cuenta.");
     if (plan.supuestas.length) l.push(`Para que todo quede unido hemos añadido ${puntosDe(plan.supuestas.length)} que el registro no trae.`);
-    if (p.asc && p.asc !== b.ascId) l.push(`Esta ruta se calculó para ${b.asc}. El árbol te sirve igual, pero la guía cuenta con esa ascendencia.`);
+    if (!otra && p.asc && p.asc !== b.ascId) l.push(`Esta ruta se calculó para ${b.asc}. El árbol te sirve igual, pero la guía cuenta con esa ascendencia.`);
     return l;
   }
 
@@ -257,8 +261,9 @@
 
   function pintaOpciones() {
     const d = plan.devolver, t = plan.tal;
-    $("devolver").hidden = !d;
-    if (!d) return;
+    // Quien aún no puede comprar en esa ruta no gana nada devolviendo puntos hoy
+    $("devolver").hidden = !d || !!cerrada(pj());
+    if ($("devolver").hidden) return;
     const alFinal = d.nota.final - t.nota.final, ya = d.nota.ahora - t.nota.ahora, compensa = alFinal >= 3 || (ya >= 8 && d.quita.length <= 6), cuantos = puntosDe(d.quita.length);
     $("veredicto").textContent = compensa ? `Te compensa devolver ${cuantos}. El precio en oro te lo dice el juego antes de confirmar.` : `No hace falta. Devolver ${cuantos} apenas cambia nada: sigue desde donde estás.`;
     const opcion = (cual, titulo, x, buena) => {

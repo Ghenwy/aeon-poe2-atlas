@@ -73,7 +73,9 @@ function arbol(dibujo) {
   }));
   const ascendencias = {}; DATOS.classes.forEach((c, k) => (c.ascendancies || []).forEach((a) => { if (a.name) ascendencias[a.id] = [ES.classes[k].ascendancies.find((x) => x.id === a.id).name, a.name, k]; }));
   const deAscendencia = Object.fromEntries(Object.values(N).filter((n) => ascendencias[n.ascendancyId] && n.id && n.isNotable).map((n) => [n.id, limpia(ES.nodes[n.skill].name).trim()]));
-  return { claves: ids.map((i) => N[i].id || "-").join(" "), da, recetas, emociones, piden, clases, ascendencias, deAscendencia };
+  // Las que dan puntos de pasivas, como las de la Rastreadora
+  const conceden = Object.fromEntries(Object.values(N).filter((n) => n.grantedPassivePoints).map((n) => [n.id, n.grantedPassivePoints]));
+  return { claves: ids.map((i) => N[i].id || "-").join(" "), da, recetas, emociones, piden, clases, ascendencias, deAscendencia, conceden };
 }
 
 /* ---------- Los ejércitos ---------- */

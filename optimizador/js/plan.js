@@ -4,7 +4,9 @@ function Plan(M, A, E) {
   // Una ruta calculada solo sustituye a la de la guía si la mejora en algo más que ruido. Son logaritmos: 0,004 es un 0,4 %
   const RUIDO = 0.004;
   // Lo que tiene que rendir al final cada punto devuelto para que merezca la pena pedirlo: medio punto por ciento
-  const PEAJE = 0.005, MAXIMO = 123;
+  const PEAJE = 0.005;
+  // Los puntos de un personaje de nivel 100. La Rastreadora tiene más, los mismos que lleva de más en campaña
+  const maximo = (b) => 123 + b.N1 - 60;
   const contextos = {};
 
   function contexto(id) {
@@ -50,7 +52,7 @@ function Plan(M, A, E) {
     // Si al registro le falta un trozo, quedan pasivas sueltas: se unen por el camino más corto
     let { sale: tiene, quedan } = enOrden(G, suyas), supuestas = [];
     if (quedan.length) { const todas = M.obliga(G, c.campana, suyas); supuestas = todas.filter((i) => !suyas.includes(i)); tiene = enOrden(G, todas).sale; }
-    const n = tiene.length, hasta = Math.min(MAXIMO, Math.max(N2, Math.max(puntos, n) + 5));
+    const n = tiene.length, hasta = Math.min(maximo(b), Math.max(N2, Math.max(puntos, n) + 5));
 
     // La unción de la guía, salvo que esa pasiva ya esté comprada
     const uncion = [b.uncion, ...b.unciones].find((id) => !tiene.includes(G.ix[id])) ?? b.uncion, unge = M.lee(G.N[uncion]), sinUncion = G.st.slice();

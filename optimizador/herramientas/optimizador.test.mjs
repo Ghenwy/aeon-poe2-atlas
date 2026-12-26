@@ -45,11 +45,18 @@ test('el motor del navegador da las mismas cuentas que el original', {skip: !exi
   }
 });
 
-// Cada punto tiene que tocar otro ya comprado, sin repetir ninguno
-function seCompra(clase, lista, texto) {
-  const tiene = new Set([A.clase(clase).inicio]);
+// Cada punto tiene que tocar otro ya comprado, sin repetir ninguno. La Rastreadora empieza también por el inicio de otra clase
+function seCompra(clase, lista, texto, raices = []) {
+  const tiene = new Set([clase, ...raices].map(c => A.clase(c).inicio));
   lista.forEach((id, i) => { assert.ok(!tiene.has(id), `${texto}: el punto ${i + 1} se repite`); assert.ok(A.vecinos[id].some(v => tiene.has(v)), `${texto}: el punto ${i + 1} no toca nada comprado`); tiene.add(id); });
 }
+
+test('cada ruta se puede comprar punto a punto desde los inicios de su ejército, y con más nivel no se acaba', () => {
+  for (const [id, b] of builds) {
+    const raices = b.op?.raices, tope = 123 + b.N1 - 60, {tal} = plan({ejercito: id, pasivas: b.ruta, puntos: tope, ...rapido});
+    seCompra(b.clase, b.ruta, id, raices); seCompra(b.clase, tal.ruta, `${id}, hasta el final`, raices); assert.equal(tal.ruta.length, tope, id);
+  }
+});
 
 test('quien sigue la guía recibe el resto de la guía, sin recalcular nada', () => {
   for (const [id, b] of builds) for (const n of [0, 1, 37, 60, 61, b.ruta.length - 1]) {
@@ -116,6 +123,11 @@ test('del registro salen clase, nivel, puntos y pasivas, aunque llegue a trozos'
     assert.deepEqual([p.clase, p.asc, p.nivel, p.puntos, p.pasivas, p.ascendencia, p.entero], ['Witch', 'Witch1', 6, 7, ruta.slice(0, 4), ['AscendancyWitch1Notable10'], true]);
   }
   assert.equal(PASIVAS.deAscendencia.AscendancyWitch1Notable10, 'Cancerbero leal');
+});
+
+test('los puntos que da la ascendencia cuentan como suyos', () => {
+  const b = EJERCITOS.builds['exploradora-marabunta'], suyas = b.ascendencia.slice(0, 4).map(x => x[0]), alguien = (n, asc) => personajes(entra() + sube('Uno', 'Ranger', 2) + sube('Uno', 'Rastreadora', 30) + b.ruta.slice(0, n).map(pone).join('') + asc.map(pone).join(''))[0];
+  assert.deepEqual([alguien(20, suyas).puntos, alguien(20, suyas).concedidos], [35, 6]); assert.deepEqual([alguien(20, []).puntos, alguien(20, []).concedidos], [29, 0]);
 });
 
 test('el chat no puede poner pasivas ni subir niveles', () => {
