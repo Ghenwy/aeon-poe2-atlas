@@ -1,0 +1,57 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const Journal=require('../src/journal');
+
+const line=text=>'2026/12/14 01:00:00 1 a [INFO Client 7] '+text+'\r\n';
+const login=line('Connected to x.login.pathofexile2.com in 9ms.');
+const area=code=>'2026/12/14 01:00:01 1 a [DEBUG Client 7] Generating level 9 area "'+code+'" with seed 3\r\n';
+const book=line(': Has recibido 2 puntos de habilidad pasiva de set de armas.');
+const level=(name,kind,n)=>line(': '+name+' ('+kind+') es ahora nivel '+n);
+const read=(...chunks)=>{
+  const journal=Journal.open();
+  chunks.forEach(journal.read);
+  return journal.runs();
+};
+
+test('Characters are told apart by login, the last one played at the end',()=>{
+  const log=[login,area('G1_1'),area('G1_11'),book,level('Uno','Duelista',12),
+    login,area('G1_1'),level('Dos','Bruja',2),
+    login,area('G1_town'),book,level('Dos','Infernalista',24),line('Achivement stored: FRAct1Complete'),line('Achivement stored: FRAct1Complete'),
+    // A login without a level-up cannot be attributed.
+    login,area('G2_8'),book].join('');
+  const runs=read(log);
+  assert.deepEqual(runs.map(({id,...run})=>run),[
+    {class:'Duelista',level:12,areas:['G1_1','G1_11'],points:['G1_11'],feats:[]},
+    {class:'Infernalista',level:24,areas:['G1_1','G1_town'],points:['G1_town'],feats:['FRAct1Complete@G1_town']}
+  ]);
+  assert.ok(!JSON.stringify(runs).includes('Dos'));
+  // Split anywhere, even inside a line, it reads the same.
+  for(const at of [1,57,200,log.length-3])assert.deepEqual(read(log.slice(0,at),log.slice(at)),runs);
+});
+
+test('A name becomes the same number as in the application',()=>{
+  // Published FNV-1a vectors. desktop/src/log.rs checks them too.
+  assert.equal(Journal.id('a'),'af63dc4c8601ec8c');
+  assert.equal(Journal.id('foobar'),'85944171f73967e8');
+  assert.equal(Journal.id('Ñu').length,16);
+});
+
+test('Two books in the same place are two, in either language',()=>{
+  const en=line(': You have received 2 Weapon Set Passive Skill Points.');
+  assert.deepEqual(read(login,area('G1_town'),en,en,line(': Dos (Witch) is now level 9'))[0].points,['G1_town','G1_town']);
+});
+
+test('Chat and party members never count',()=>{
+  const said=text=>['#Otro: '+text,'$Otro: '+text,'@From Otro: '+text,'Otro: '+text,'%Otro: '+text].map(line).join('');
+  const [run,...more]=read(login,area('G1_2'),level('Dos','Bruja',3),level('Amigo','Monje',40),
+    said('Generating level 9 area "G5_1" with seed 3'),said(': Has recibido 2 puntos de habilidad pasiva de set de armas.'),
+    said('Achivement stored: FRGemSkull1'),said(': Dos (Bruja) es ahora nivel 90'),
+    'Generating level 9 area "G4_1_1" with seed 3\n',line('Achivement stored: dos palabras'));
+  assert.deepEqual([run.class,run.level,run.areas,run.points,run.feats,more],['Bruja',3,['G1_2'],[],[],[]]);
+});
+
+test('Nothing usable is nothing',()=>{
+  assert.deepEqual(read(''),[]);
+  assert.deepEqual(read('hola\nmundo'),[]);
+  assert.deepEqual(read(login,area('G1_1')),[]);
+});

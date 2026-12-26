@@ -1,0 +1,28 @@
+/* «Mejoras permanentes». Las piezas son las comunes de portal/css/aeon.css. Aquí
+   solo está lo propio de la ventana: la cabecera fija, los dos plegados y la
+   casilla de cada mejora. */
+#permanents{width:min(700px,96vw)}
+#permanents[open]{display:flex;flex-direction:column}
+#permanents>.row{flex-wrap:nowrap}
+#permanents h2{margin:0;font-size:clamp(24px,4vw,34px)}
+#permanentTotals{margin:8px 0 12px}
+#permanentList{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:3px;margin:0 -3px}
+#permanentActs>details{padding:0 14px;margin:0 0 8px}
+#permanentActs>details>summary{width:auto;padding:12px 0;font-weight:600}
+#permanentActs>details>summary span{float:right;font-weight:400;color:var(--ceniza,#a9b8b0);font-variant-numeric:tabular-nums}
+#permanentActs .renglones{list-style:none;margin:0;padding:0}
+#permanentActs .renglon{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:start;padding:0;border:0;border-top:1px solid var(--veta,#33433f)}
+#permanentActs .renglon input{width:18px;height:18px;margin:14px 0 0 2px;cursor:pointer}
+#permanentActs .renglon details{padding:0;margin:0;border:0;background:none}
+#permanentActs .renglon summary{position:relative;display:grid;width:auto;gap:1px;padding:10px 26px 11px 0;color:var(--hueso,#ece3cc);overflow-wrap:anywhere}
+#permanentActs .renglon summary::before{content:none}
+#permanentActs .renglon summary::after{content:"";position:absolute;right:8px;top:18px;width:7px;height:7px;border:solid var(--oro,#e2bf84);border-width:0 1.5px 1.5px 0;rotate:45deg}
+#permanentActs .renglon details[open]>summary::after{top:22px;rotate:225deg}
+#permanentActs .renglon b{font-weight:600}
+#permanentActs .renglon .estado{color:var(--oro,#e2bf84)}
+#permanentActs .renglon .estado:empty{display:none}
+#permanentActs .hecha summary b{color:var(--ceniza,#a9b8b0)}
+#permanentActs .mejora{margin:0 0 14px;overflow-wrap:anywhere}
+#permanentActs .mejora ul{margin:0;padding-left:20px}
+#permanentActs .mejora .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px}
+#permanentList>small{display:block;margin-top:10px}

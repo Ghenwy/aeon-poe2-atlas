@@ -24,7 +24,8 @@ for(const name of comun)cpSync('../portal/'+name,out+'/portal/'+name);
 for(const name of ['','/src','/assets']) mkdirSync(out+name,{recursive:true});
 for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/field.js','src/field-panel.js','src/guide.js','src/guide.css','src/lab.css','src/app.js','src/patterns.js','src/ford.js','src/engine.js','src/fixture.js','assets/atlas.jpg',
   'src/progress.js','src/navigation.js','src/catalog.js','src/atlas-panel.js','src/itineraries.js','src/mission.js',
-  'src/companion.js','src/companion.css','src/instrument.js',...windows,...extra]) {
+  'src/companion.js','src/companion.css','src/instrument.js',
+  'src/areas.js','src/permanents.js','src/permanents-panel.js','src/permanents.css','src/journal.js','src/left.js','src/left-panel.js','src/mission.css',...windows,...extra]) {
   let data=readFileSync(name);
   if(/\.(?:html|css)$/.test(name))data=data.toString().replace(/((?:\.\.\/)*)\.\.\/portal\/(css|js|img)\//g,'$1portal/$2/');
   if (native && name.endsWith('.html')) data=data.toString().replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/i,'');

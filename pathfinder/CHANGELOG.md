@@ -1,5 +1,26 @@
 # CHANGELOG · AEON POE2 PathFinder
 
+## Sin publicar
+
+### 26-12-2026 · ¿Dónde consigo las mejoras permanentes?
+
+- **Ver todas las mejoras** abre una ventana con las 31 de los seis actos y las 7 que vienen después. Cada una dice qué da, en qué zona está, cómo se consigue, dónde se cobra y entre qué eliges. Una casilla la marca. [Fuentes y dudas](docs/mejoras.md).
+- Antes había 19. Faltaban, entre otras, los +40 de espíritu de la Cripta infestada, el 5 % de maná de Navali, el +10 % al rayo de las Hermanas de Garukhan y tres libros.
+- Los esquemas de zona dicen cuánto da cada mejora y separan al jefe de su recompensa. Los tres tatuajes de los Salones de los muertos se marcan por separado.
+- El pantano de los azak se busca desde Los canales de Matlan, y los canales, desde las Ruinas de la jungla. Antes el esquema mandaba al Yermo.
+- Beira da resistencia al hielo y los libros dan pasivas de set de armas, con las palabras del juego.
+
+### 26-12-2026 · ¿Qué me dejo atrás?
+
+- Un panel nuevo dice qué mejoras permanentes te has dejado en los seis actos, cuál conviene recoger primero, cómo llegar, los pasos y el porqué. [Cómo decide](docs/companion.md).
+- Al avanzar sin recoger algo, avisa una vez. En modo compacto queda una línea con lo siguiente.
+- Los pasos obligatorios se marcan solos hasta el final del acto VI. Antes se quedaba al entrar en el III.
+- El espíritu se marca solo la primera vez que tu cuenta usa cada cráneo, porque el juego guarda un logro. También las dos primeras pruebas de ascendencia.
+- Dices una vez qué perfil es tu personaje. Desde entonces AEON lo reconoce al abrir y recoge lo que hiciste sin él.
+- **Confirmar de un vistazo** dibuja el anillo de mejoras de tu árbol de pasivas. Compáralo con el del juego y pulsa las que ya tengas.
+- La web lee tu `Client.txt` entero, en tu navegador y sin enviarlo.
+- El libro de Tujen, en el acto IV, marcaba el paso equivocado.
+
 ## 0.1.0-alpha.5 · 24-12-2026
 
 ### 26-12-2026 · El mismo aspecto que el resto de AEON
