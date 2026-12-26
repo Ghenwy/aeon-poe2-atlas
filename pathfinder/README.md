@@ -111,7 +111,7 @@ Este ejercicio usa ocho orientaciones de un dibujo inventado. Falta comprobar co
 
 | | Qué puedes hacer hoy |
 |---|---|
-| [Web y móvil](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) | Seleccionar zona, consultar pistas, llevar la lista y leer una vez el último tramo de un registro que tú elijas. [Vista móvil](docs/previews/mobile.jpg). |
+| [Web y móvil](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) | Seleccionar zona, consultar pistas, llevar la lista y saber [qué te dejas atrás](docs/companion.md) a partir de tu `Client.txt`, sin enviarlo. [Vista móvil](docs/previews/mobile.jpg). |
 | [Descarga web sin conexión](https://github.com/Ghenwy/aeon-poe2-atlas/archive/refs/heads/main.zip) | Descomprimir la carpeta completa y abrir `pathfinder/index.html`. El almacenamiento local depende del navegador. |
 | [Escritorio experimental](docs/escritorio.md) | Ventana Tauri, modo compacto, opción de mantenerla visible, F8 global opcional y seguimiento de nuevas escenas de `Client.txt`. Windows es la prioridad. macOS está en pruebas. |
 

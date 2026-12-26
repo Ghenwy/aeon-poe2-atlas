@@ -4,15 +4,25 @@
 // line, and spirit only the first time in the account, as an achievement.
 // Those wait for the player's own confirmation.
 const Progress=(()=>{
-  const act1=typeof module==='undefined'?Act1:require('./act1');
-  const key=id=>Object.hasOwn(act1.entries,id)?id:'mission.'+id;
+  const {key,list}=typeof module==='undefined'?Permanents:require('./permanents');
+  const areas=typeof module==='undefined'?Areas:require('./areas');
   // "+2 weapon set passives" by the area of the log line, likeliest first.
-  // The book can be used later, so a camp also accepts the act's other one.
-  const rewards={
-    G1_11:['crow'],G1_13_1:['lute','crow'],G1_town:['lute','crow'],
-    G2_4_1:['kabala'],G2_8:['letter','kabala'],G2_town:['letter','kabala'],
-    G3_3:['silver'],G3_16:['aggorat'],G4_2_2:['hartlin'],G4_4_2:['yama'],G4_4_3:['yama']
-  };
+  // The book can be used later, so a line in its place, or in the camp, also
+  // accepts the others of the act.
+  const rewards={},books=list.filter(p=>p.type==='passive');
+  const places=book=>[book.area,book.claim?.area];
+  for(const {act} of books){
+    const rest=books.filter(b=>b.act===act);
+    for(const code of ['G'+act+'_town',...rest.flatMap(places)])if(code){
+      const here=b=>places(b).includes(code);
+      rewards[code]=[...rest.filter(here),...rest.filter(b=>!here(b))].map(b=>b.id);
+    }
+  }
+  // Carried to another zone of the act, where it can be any book already found.
+  function carried(code){
+    const zone=areas.zone(code);
+    return zone?books.filter(b=>code.startsWith('G'+b.act+'_')&&areas.level(b.zone)<=areas.level(zone)).map(b=>b.id):[];
+  }
   // Steps the game itself forces before the area can be entered. Never add
   // an optional boss or a permanent bonus: a visit does not prove those.
   const passed={
@@ -34,7 +44,7 @@ const Progress=(()=>{
   // Achievements the client stores, once in the life of an account. The three
   // skulls are the spirit rewards. They are used from the inventory.
   const feats={
-    FRGemSkull1:'spirit',FRGemSkull2:'ignagduk',FRAct1Complete:'count',FRAct2Complete:'dread',
+    FRGemSkull1:'spirit',FRGemSkull2:'ignagduk',FRGemSkull3:'gemcrust',FRAct1Complete:'count',FRAct2Complete:'dread',
     FRAct3Complete:'black',FRAct4Complete:'heart',FRAct5Complete:'saviour',FRAct6Complete:'nexus'
   };
   // Any of them can give the first ascendancy, so the place decides.
@@ -52,7 +62,9 @@ const Progress=(()=>{
     const found=new Set(),explained=new Set();
     const open=id=>!found.has(id)&&!['done','skip','na'].includes(status[id]);
     for(const area of points){
-      const id=(rewards[area]||[]).map(key).find(id=>!explained.has(id)&&!['skip','na'].includes(status[id]));
+      const left=(rewards[area]||carried(area)).map(key).filter(id=>!explained.has(id)&&!['skip','na'].includes(status[id]));
+      // Elsewhere, one already marked may own the line and two cannot be told apart.
+      const id=rewards[area]?left[0]:left.find(id=>!open(id))||(left.length===1?left[0]:null);
       if(!id)continue;
       explained.add(id);
       if(open(id))found.add(id);

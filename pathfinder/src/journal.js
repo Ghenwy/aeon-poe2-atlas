@@ -1,0 +1,73 @@
+'use strict';
+// The characters of a Client.txt chosen by the player, read in the browser and
+// never sent. Same rules as desktop/src/log.rs. A name only groups its logins
+// and stays here.
+const Journal=(()=>{
+  const head=/^[^\[\]]*\[(?:INFO|DEBUG) Client \d+\] /;
+  const place=/^Generating level \d+ area "(\w{1,64})"/;
+  const book=/^: (?:Has recibido [1-9] puntos de habilidad pasiva de set de armas|You have received [1-9] Weapon Set Passive Skill Points)\.$/;
+  // The game writes it with that misspelling.
+  const feat=/^Achie?vement stored: (\w{1,64})$/;
+  const up=/^: (\S+) \(([^()]{1,40})\) (?:es ahora nivel|is now level) (\d+)\.?$/;
+  // FNV-1a, to know a character again without keeping the name.
+  function id(name){
+    let hash=0xcbf29ce484222325n;
+    for(const byte of new TextEncoder().encode(name))hash=BigInt.asUintN(64,(hash^BigInt(byte))*0x100000001b3n);
+    return hash.toString(16).padStart(16,'0');
+  }
+  function open(){
+    const fresh=()=>({name:null,class:'',level:0,areas:[],points:[],feats:[]});
+    const add=(list,item)=>{if(!list.includes(item))list.push(item);};
+    const known=new Map();
+    let login=fresh(),area='',rest='';
+    function close(){
+      const {name}=login;
+      if(name){
+        const run=known.get(name)||fresh();
+        // The last one played goes to the end.
+        known.delete(name);
+        known.set(name,run);
+        run.class=login.class;
+        run.level=Math.max(run.level,login.level);
+        for(const code of login.areas)add(run.areas,code);
+        for(const code of login.feats)add(run.feats,code);
+        run.points.push(...login.points);
+      }
+      login=fresh();
+      area='';
+    }
+    function line(text){
+      const start=head.exec(text);
+      if(!start)return;
+      const body=text.slice(start[0].length).trimEnd();
+      let found;
+      if(found=place.exec(body)){
+        area=found[1];
+        add(login.areas,area);
+      }else if(book.test(body)){
+        if(area)login.points.push(area);
+      }else if(found=feat.exec(body))add(login.feats,found[1]+'@'+area);
+      else if(found=up.exec(body)){
+        // Someone else can level up in a party. Keep the first name.
+        login.name??=found[1];
+        if(login.name===found[1]){login.class=found[2];login.level=Number(found[3]);}
+      }else if(body.startsWith('Connected to ')&&body.includes('.login.'))close();
+    }
+    return {
+      read(chunk){
+        const lines=(rest+chunk).split('\n');
+        rest=lines.pop();
+        lines.forEach(line);
+      },
+      // Most recently played character last.
+      runs(){
+        if(rest)line(rest);
+        rest='';
+        close();
+        return [...known].map(([name,run])=>({class:run.class,level:run.level,areas:run.areas,points:run.points,feats:run.feats,id:id(name)}));
+      }
+    };
+  }
+  return {open,id};
+})();
+if(typeof module!=='undefined')module.exports=Journal;

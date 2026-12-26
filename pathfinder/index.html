@@ -8,6 +8,7 @@
 <meta name="description" content="Demo en desarrollo. Sigue los desvíos del acto 1 de Path of Exile 2, encuentra los +30 de espíritu de Villafrey y revisa los cinco permanentes.">
 <link rel="stylesheet" href="src/guide.css">
 <link rel="stylesheet" href="src/companion.css">
+<link rel="stylesheet" href="src/mission.css">
 </head>
 <body>
 <header>
@@ -124,19 +125,37 @@
         </div>
         <small class="hint">Pista orientativa. Se borra al cambiar de zona.</small>
       </div>
+      <button type="button" id="leftLine" class="aviso" title="Ver qué te dejas atrás" hidden></button>
       <div class="row rule"><h3 id="heading"></h3><small id="count"></small></div>
       <div id="routeOrder"></div>
       <div id="routes" aria-live="polite"></div>
       <div class="row foot"><button id="forward">Siguiente mapa →</button><button id="allTasks">Objetivos de la zona</button></div>
     </section>
     <aside>
+      <div id="left">
+        <h3 class="filete">¿Qué me dejo atrás? <span id="leftCount"></span></h3>
+        <progress id="leftMeter" value="0" aria-label="Mejoras permanentes recogidas"></progress>
+        <div class="web">
+          <button type="button" id="leftFile" class="boton chico">Leer mi Client.txt</button>
+          <p class="menor">Elige el registro del juego y se marca solo lo que ya tienes. Se lee aquí, en tu navegador, y no se envía. En Steam está en <span class="ruta">steamapps/common/Path of Exile 2/logs</span>.</p>
+          <label id="runsRow" hidden>Personaje del registro <select id="runs"></select></label>
+        </div>
+        <p id="leftNotice" class="aviso" role="status" hidden></p>
+        <p id="leftOrder" class="menor" hidden>Primero lo que tienes a mano. Después, lo que más te aporta.</p>
+        <ol id="leftStops" class="paradas"></ol>
+        <p id="leftEmpty"></p>
+        <details id="leftDone" hidden><summary></summary><ul></ul></details>
+        <p class="menor">Se lee de Client.txt: las zonas, tu clase y nivel, los avisos de los libros de pasivas y los logros. El juego no apunta resistencias, vida ni maná, y el espíritu solo la primera vez en tu cuenta. Eso lo confirmas tú.</p>
+      </div>
+      <details id="actBook"><summary>Las mejoras de este acto <b id="total"></b></summary>
       <div id="permanentBook">
-      <div class="row"><div class="kicker">Permanentes · Acto I</div><b id="total"></b></div>
+      <div class="kicker">Permanentes · Acto I</div>
       <progress id="meter" max="5" value="0" aria-label="Recompensas confirmadas"></progress>
       <div id="perks"></div>
       <small>Selecciona una recompensa para trazar su recorrido. Marca «Completado» solo cuando hayas recibido la mejora.</small>
       </div>
       <div id="chapterRewards" hidden></div>
+      </details>
       <div id="variations" hidden></div>
     </aside>
   </div>
@@ -159,10 +178,10 @@
     <textarea id="localReport" aria-label="Observaciones guardadas en este dispositivo" rows="6" readonly hidden></textarea>
   </details>
   <details id="log"><summary>Detectar zona desde Client.txt · Opcional</summary>
-    <p>Elige el registro local del juego. Usamos la zona, su código y los avisos de puntos de pasiva de set para marcar los pasos que el registro demuestra. El espíritu, las resistencias y la vida no quedan registrados y los confirmas tú. No sube datos ni guarda líneas de chat.</p>
+    <p>Elige el registro local del juego. Usamos las zonas y su código, tu clase y nivel, los avisos de puntos de pasiva de set y los logros para marcar los pasos que el registro demuestra. Las resistencias, la vida y el maná no quedan registrados y los confirmas tú. El espíritu, solo la primera vez en tu cuenta. No sube datos ni guarda líneas de chat ni el nombre del personaje.</p>
     <div class="web">
-      <p>En navegador se consulta una vez el último tramo del archivo (256 KiB). No hay seguimiento en directo.</p>
-      <label>Consultar última escena <input type="file" id="file" accept=".txt"></label>
+      <p>En navegador se lee el archivo entero, una vez y sin enviarlo. No hay seguimiento en directo. Para ponerlo al día, vuelve a elegirlo.</p>
+      <label>Leer mi Client.txt <input type="file" id="file" accept=".txt"></label>
     </div>
     <div id="native" hidden>
       <p>Zona automática recuerda en este equipo la ruta que elijas. Al abrir busca la última escena en los 256 KiB finales de un registro activo en los últimos 15 minutos. Puede ser de otra sesión. Comprueba el personaje y la zona. La alternativa de una sola sesión espera al siguiente cambio.</p>
@@ -248,7 +267,7 @@
 <div class="row foot"><button type="button" id="abort">Cancelar</button><button class="gold">Crear perfil</button></div>
 </form></dialog>
 <script src="src/navigation.js"></script><script src="src/catalog.js"></script><script src="src/atlas-panel.js"></script>
-<script src="src/act1.js"></script><script src="src/progress.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
-<script src="src/itineraries.js"></script><script src="src/mission.js"></script>
+<script src="src/act1.js"></script><script src="src/areas.js"></script><script src="src/permanents.js"></script><script src="src/progress.js"></script><script src="src/journal.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
+<script src="src/itineraries.js"></script><script src="src/mission.js"></script><script src="src/left.js"></script><script src="src/left-panel.js"></script>
 <script src="src/instrument.js"></script><script src="src/companion.js"></script><script src="src/guide.js"></script>
 </body></html>

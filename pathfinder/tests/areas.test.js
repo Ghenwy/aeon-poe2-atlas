@@ -23,5 +23,6 @@ test('Codes seen in a real log next to their names',()=>{
     G3_7:'El pantano de los azak',G3_11:'Ápice de la inmundicia',Conquerors_FaridunGates:'Puerta fortificada'};
   for(const [code,name] of Object.entries(seen))assert.equal(Mission.plans.get(Areas.zone(code)).name,name);
   assert.ok(Areas.waypoint('frey')&&!Areas.waypoint('mud'));
+  assert.deepEqual(Areas.ids.filter(Areas.town),['town','caravan','ziggurat','kingsmarch','hideaway','remains','refuge']);
   assert.ok(Areas.near('hunt').includes('frey'));
 });

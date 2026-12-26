@@ -74,7 +74,7 @@ function createCompanion(){
   function chapter(plan,profile){
     const rewards=$('chapterRewards'),examples=$('variations');
     rewards.replaceChildren();
-    $('permanentBook').hidden=plan?.act!==1;
+    $('permanentBook').hidden=$('total').hidden=plan?.act!==1;
     rewards.hidden=plan?.act===1;
     if(!plan)rewards.append(element('p','Esperando una zona conocida.'));
     if(plan?.act>1){

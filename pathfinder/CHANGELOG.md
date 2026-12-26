@@ -1,5 +1,17 @@
 # CHANGELOG · AEON POE2 PathFinder
 
+## Sin publicar
+
+### 26-12-2026 · ¿Qué me dejo atrás?
+
+- Un panel nuevo dice qué mejoras permanentes te has dejado en los seis actos, cuál conviene recoger primero, cómo llegar, los pasos y el porqué. [Cómo decide](docs/companion.md).
+- Al avanzar sin recoger algo, avisa una vez. En modo compacto queda una línea con lo siguiente.
+- Los pasos obligatorios se marcan solos hasta el final del acto VI. Antes se quedaba al entrar en el III.
+- El espíritu se marca solo la primera vez que tu cuenta usa cada cráneo, porque el juego guarda un logro. También las dos primeras pruebas de ascendencia.
+- Dices una vez qué perfil es tu personaje. Desde entonces AEON lo reconoce al abrir y recoge lo que hiciste sin él.
+- La web lee tu `Client.txt` entero, en tu navegador y sin enviarlo.
+- El libro de Tujen, en el acto IV, marcaba el paso equivocado.
+
 ## 0.1.0-alpha.5 · 24-12-2026
 
 ### 24-12-2026 · Enlaces a la web

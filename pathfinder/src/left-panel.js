@@ -1,0 +1,93 @@
+'use strict';
+// «¿Qué me dejo atrás?» beside the guide, and one line of it over the game
+// when the panel is compact. The answer comes from left.js.
+function createLeftPanel(){
+  let notice='';
+  const zone=id=>Mission.plans.get(id).name;
+  const gains=items=>items.map(item=>item.gain).join(' y ');
+  function way({zone:id,travel,to,walk}){
+    if(travel==='here')return 'Está en esta zona.';
+    if(travel==='next')return 'Se entra desde donde estás.';
+    if(!to)return 'Búscala en el mapa del mundo.';
+    if(!walk)return 'Viaja a su punto de ruta.';
+    return walk===1?'Viaja a '+zone(to)+' y entra desde allí.':'Viaja a '+zone(to)+'. Queda a '+walk+' zonas.';
+  }
+  function state(item){
+    const text=!item.sure?'Sin confirmar':item.type==='passive'?'Pendiente · El registro no tiene su aviso':'Pendiente';
+    return element('span',text,'estado'+(item.sure?'':' duda'));
+  }
+  function reward(item,i,{length}){
+    const box=element('div',null,'mejora'),steps=element('ol',null,'pasos'),actions=element('div',null,'acciones');
+    if(length>1)box.append(element('p',item.gain,'premio'));
+    steps.append(...item.how.map(text=>element('li',text)));
+    box.append(element('b',item.source),state(item),steps);
+    if(item.options.length)box.append(element('p','Eliges una: '+item.options.map(o=>o.name+', '+o.gain.toLowerCase()).join('; ')+'.'+
+      (item.changeable?' Se puede cambiar después.':''),'menor'));
+    if(item.doubt)box.append(element('p','Dato por confirmar. '+item.doubt,'menor'));
+    const own=button('Ya la tengo',()=>setStatus(item.key,'done')),skip=button('La dejo',()=>setStatus(item.key,'skip'));
+    own.className='boton chico';skip.className='boton chico hueco';
+    actions.append(own,skip);
+    // The application never leaves its own page.
+    if(!invoke){
+      const link=element('a','Ver en PoE2DB','menor');
+      link.href=item.link;link.target='_blank';link.rel='noopener';
+      actions.append(link);
+    }
+    box.append(actions);
+    return box;
+  }
+  function row(stop,number,open){
+    const item=element('li',null,'parada'),more=element('details'),head=element('summary');
+    const title=element('h4',zone(stop.zone));
+    title.append(' ',element('small','Acto '+Mission.roman[Mission.plans.get(stop.zone).act-1]));
+    head.append(title,element('span',gains(stop.items),'premio'));
+    more.open=open;
+    more.append(head,element('p',way(stop)),...stop.items.map(reward),element('p','Por qué: '+stop.why.join(' '),'menor'));
+    item.append(element('span',String(number),'nodo'),more);
+    return item;
+  }
+  function collected(profile){
+    const items=Permanents.list.filter(item=>profile.status[item.key]==='done');
+    $('leftDone').hidden=!items.length;
+    $('leftDone').querySelector('summary').textContent='Ya recogidas · '+items.length;
+    $('leftDone').querySelector('ul').replaceChildren(...items.map(item=>{
+      const line=element('li',null,'estado firme');
+      line.append(element('span',item.gain+' · '+zone(item.zone)+' · '+
+        (profile.proof[item.key]?'Lo dice '+profile.proof[item.key]:'Lo marcaste tú')));
+      return line;
+    }));
+  }
+  function show(profile,here){
+    const {now,behind,ahead,done,total}=Left.review({...profile,visited:[...profile.visited,here]},here);
+    const stops=[...now,...behind];
+    const late=behind.length+now.filter(stop=>stop.travel==='next').length;
+    $('leftCount').textContent=done+' de '+total;
+    $('leftMeter').max=total;
+    $('leftMeter').value=done;
+    $('leftNotice').hidden=!notice;
+    $('leftNotice').textContent=notice;
+    $('leftStops').replaceChildren(...stops.map((stop,i)=>row(stop,i+1,i===0)));
+    $('leftOrder').hidden=stops.length<2;
+    $('leftEmpty').textContent=(stops.length?'':'Nada pendiente hasta aquí. ')+
+      (ahead===1?'Queda 1 mejora más adelante.':ahead?'Quedan '+ahead+' mejoras más adelante.':'');
+    collected(profile);
+    const [first]=stops;
+    $('leftLine').hidden=!first&&!notice;
+    $('leftLine').textContent=notice||first&&(late?'Te dejas '+late+' · ':'')+
+      (first.travel==='here'?'Aquí: ':zone(first.zone)+': ')+gains(first.items);
+  }
+  $('leftFile').onclick=()=>$('file').click();
+  $('leftLine').onclick=()=>{
+    setCompact(false);
+    $('left').scrollIntoView({block:'start'});
+  };
+  return {
+    show,
+    // Items which stay in the stretch the player has just moved on from.
+    moved(items){
+      const byZone=Map.groupBy(items,item=>item.zone);
+      notice=items.length?'Te dejas atrás '+[...byZone].map(([id,list])=>gains(list)+' en '+zone(id)).join(', ')+'.':'';
+    },
+    settle(){notice='';}
+  };
+}
