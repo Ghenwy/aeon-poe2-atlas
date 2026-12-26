@@ -447,3 +447,27 @@ Dos niveles más para lo que pide Inteligencia y un 26 % de eficiencia de reserv
 **Sin comprobar.** Windows 10, el Control inteligente de aplicaciones encendido y, jugando, casi todo.
 
 **Siguiente paso.** La brújula, cuando se la vea acertar en una partida.
+
+## 26-12-2026 · El Guerrero, de barro
+
+**Decisión.** Soldados de terracota para las dos guías. Son de piedra, lentos y duros, como el propio Titán, y se capturan en el acto 2. Es la única clase en la que contamos que el jugador pega: contra jefes, un golpe cada dos segundos en mapas y uno cada cuatro al final.
+
+**Lo que salió al medir.** El mismo ejército, el mismo árbol y las tres ascendencias:
+
+| Ascendencia | Sobre 100 |
+|---|---|
+| Titán | 100 |
+| Herrero de Kitava | 91 |
+| Adalid de guerra | 81 |
+
+El árbol que se buscó para el Adalid les sienta igual o mejor a los otros dos que los suyos. El Herrero se queda con guía propia porque se equipa de otra manera: armadura normal, 30 % más de Espíritu y resistencias en la ascendencia. Conserva el identificador de la guía vieja, `guerrero-herrero`, para no romper enlaces ni filtros.
+
+**Otras tropas, comparadas con los soldados de terracota.** Kinarhas y Gólems de pantano, un 5 % menos; Gólems escurridizos, un 8; Soldados desenterrados, un 12; Gárgolas, un 25; Guerreros ancestrales, un 31; Caballeros de la muerte, un 32; Goliats, un 37. Los Elementales de sangre hacen un 19 % más y las Hormigas del acto 6, un 38, pero son de la Hechicera y del Druida.
+
+**Cambios en el simulador.** El arma viviente ya no usa la tabla de daño de los monstruos: copia tu maza, y al final suma alrededor de un 1 %. El Estandarte de guerra admite más gloria por el equipo y pedir menos. Las pasivas que exigen haber golpeado hace poco solo cuentan contra jefes. Forma descomunal no sube los nodos de atributo. La tabla de ascendencias mezclaba las que comparten árbol: solo afectaba a esta clase y no llegó a publicarse.
+
+**A tener en cuenta.** La primera pasiva de esbirros está a 13 puntos del inicio. El estandarte y el grito se dejan a nivel bajo, porque lo que dan no crece con el nivel.
+
+**Sin comprobar.** Nada se ha jugado. El coste del soldado, 36 de Espíritu, es una estimación.
+
+**Siguiente paso.** Dos mejoras que valen para casi todas las guías y todavía no están en ellas: las marcas de sangre de la 1.0 y el estandarte en ejércitos que atacan de cerca. Después, ver si el Duelista tiene ejército propio con los gladiadores de La Gran Arena, y el Monje.

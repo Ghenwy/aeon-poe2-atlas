@@ -152,6 +152,20 @@ A eso se suman dos niveles para todo lo que pida Inteligencia, con Implantes neu
 
 **Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 15 % más de daño contra jefes. [Cálculo]
 
+## Guerrero: golpes, gritos y un estandarte que no se cae
+
+Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los soldados de terracota matan solos. Contra un jefe, cada cosa que haces con la maza les da algo.
+
+| Pieza | Qué pasa | Cuánto vale |
+|---|---|---|
+| Estandarte de guerra | Cada golpe tuyo da gloria según a quién: 1 uno normal, 10 un jefe. Con 100 lo plantas, y quien esté al lado hace un 25 % más de daño de ataques y ataca un 25 % más rápido. [Dato] | Un tercio del daño contra jefes. [Cálculo] |
+| Runa de renombre, en los guantes, y Pasión de Daresso, asistencia de linaje | La runa da un 50 % más de gloria y la asistencia pide la mitad. [Dato] El 26-12-2026 costaban 3 orbes de caos y 5 exaltados | Con Duración prolongada, basta un golpe cada cuatro segundos para que no se caiga. Sin ellas, uno cada segundo y poco. [Cálculo] |
+| Foco sísmico, Intimidación y Roca escurridiza II | Cada mazazo deja un pilar, hasta nueve. El grito los revienta, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. [Dato] | Entre un 6 y un 7 % más contra jefes. No está en la tabla. [Cálculo] |
+| Forma descomunal, del Titán | Las pasivas pequeñas dan un 50 % más, también las de esbirros. Las de atributo, no. [Dato] | Un 10 % más que el Herrero de Kitava y un 23 % más que el Adalid de guerra. [Cálculo] |
+| Tributo a Utula, del Herrero de Kitava | Un 30 % más de Espíritu si en el pecho llevas una armadura normal. [Dato] | Dos soldados más. [Cálculo] |
+
+**También en el Mercenario.** El estandarte de La compañía se carga solo, a 5 de gloria por segundo. Con cualquiera de las dos piezas pasa de estar dos de cada tres segundos a estar siempre: un 8 % más contra jefes. [Cálculo] Que la runa acelere también esa gloria lo suponemos. [Jugando]
+
 ## Semillas para las demás clases
 
 Salen de los textos del juego. Sin calcular, para cuando toque cada una.
@@ -161,12 +175,14 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 | Bruja, Maga de sangre | **Dominar**: maldices una zona y lo que muere dentro se levanta de tu lado 15 segundos, hasta 12 monstruos. Contra un jefe solo no da nada |
 | Bruja, con espectros físicos | **Empalar**: un espectro empala y el enjambre lo revienta. Cada golpe extraído de un enemigo envenenado salpica alrededor, y el enjambre envenena siempre. El que empala no puede extraer, así que hacen falta los dos. Es la base de la build actual de FIDISTI |
 | Exploradora | **Arco Periferia**: al golpear enemigos quemados, helados o electrizados salen hasta 8 enjambres azmerianos. Marcan al objetivo y todo lo que le pega, también tus otros esbirros, gana hasta un 20 % |
-| Guerrero, Adalid de guerra | **Acudir a la llamada**: cada tótem trae un espíritu ancestral, con un 1 % más de daño por punto de Fuerza. Hay que ver si los pedazos de Tótem de astillas II cuentan como tótems nuevos |
+| Cualquier ejército que ataque | **El estandarte del Guerrero**: con las dos piezas de arriba basta un golpe tuyo cada cuatro segundos, y Chober Chaber ya es una maza. A cambio hay que acercarse al jefe |
+| Quien ya lo tenga todo | **Marcas de sangre**, nuevas en la 1.0. Cambian un sufijo de una pieza rara. En un anillo, de un 5 a un 10 % de eficiencia de reserva; en un cinturón, un hueco de vial más, que al Chamán le da 40 de Espíritu. Lo que sale es al azar |
 
 ## Descartados
 
 | Combo | Por qué no |
 |---|---|
+| Una maza con marca de sangre | Levanta una Roca escurridiza con cada mazazo, y con el nivel de tus esbirros. [Dato] Pero una maza rara ocupa el sitio de Chober Chaber: contra jefes sale igual, y andando se pierde un tercio. [Cálculo] |
 | El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita un 10 % de lo que el ejército mata andando en mapas y un 48 % al final. [Cálculo] |
 | El liche nonato con Su severa orden | Un no muerto raro que pega un 5 % más por cada no muerto que lleves. Mismo problema: entre un 31 y un 61 % menos. [Cálculo] |
 | Una especie de cada con Congregación | La gema da un 7 % más de daño por cada tipo distinto de no muerto que resucita. Con seis animales sería el mejor ejército de Druida, pero todos los espectros cuentan como un solo tipo: lo dicen dos hilos del foro oficial ([1](https://www.pathofexile.com/forum/view-thread/3750535), [2](https://www.pathofexile.com/forum/view-thread/3895113)) y así lo cuenta Path of Building |
