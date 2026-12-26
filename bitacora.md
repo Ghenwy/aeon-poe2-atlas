@@ -707,3 +707,14 @@ La lista solo ordenaba por daño. Se han buscado en los datos del juego todos lo
 - El consejo está solo en la Bruja. Un esqueleto no pega con los animales del Druida ni de la Cazadora.
 
 **Sin comprobar.** No lo hemos llevado. Sus datos admiten tres maldiciones de más, y quien lo probó dice que varios juntos las suman; si convive con la del Magus, no lo sabemos.
+
+## 26-12-2026 · Las guías, leídas como un jugador nuevo
+
+Repaso de la guía de Legión vaal de principio a fin, buscando respuestas que no están donde uno las busca.
+
+- Cada guía decía qué pasiva de ascendencia coger y no dónde se hace la prueba. Lo cuenta PathFinder, en sus mejoras permanentes. Ahora lo dice también la guía, y enlaza allí. Cada paso de «A tu nivel» que habla de una ascendencia lleva a esa sección.
+- La etapa de mapas de la Bruja ponía «hacia el nivel 65» y contaba la cuarta ascendencia. Ahora dice las dos cosas.
+- El cinturón del Árbol del Génesis es la segunda o la tercera pieza que más vale en mapas. De dónde sale lo decía una nota al pie de una tabla de Objetos. Ahora tiene su sección, con los pasos de la misión del juego y los nodos que publica poe2db, y cada guía enlaza a ella. De lo que vale, el +2 a esbirros es casi todo: sin él se pierde un 20 %, y sin la eficiencia, entre un 2 y un 6 %.
+- La unción pide El sauce marchito, que se abre en mapas. Las cuentas ya lo tenían en cuenta: en campaña no la llevan. El texto no lo decía.
+
+**Sin comprobar.** Ni el monasterio ni el sauce los hemos visto en partida. Los pasos son los textos de las dos misiones en los datos del juego. Dónde caen en el Atlas lo cuentan RaidDex y Game8.

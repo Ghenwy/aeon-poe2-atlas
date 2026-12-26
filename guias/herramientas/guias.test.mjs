@@ -173,6 +173,8 @@ test('«A tu nivel» no cuenta la cuarta ascendencia hasta el 75, y ese día lo 
   const conBeidat = conFicha.filter(id => lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-ascendencia"`)[1].split('</section>')[0].includes('Voluntad de Beidat')); assert.equal(conBeidat.length, 8);
   for (const id of conBeidat) { const {a} = ficha(id); assert.deepEqual([65, 74].map(n => a(n).ascendencia), [0, 0], id); assert.equal(a(75).espiritu - a(74).espiritu, a(75).ascendencia, id); assert.ok(a(75).ascendencia > 60, id); }
   for (const id of conFicha) assert.deepEqual(ficha(id).pasos.filter(p => /cuarta ascendencia/i.test(p.t)).map(p => p.n), [75], id);
+  // Y cada paso de ascendencia lleva a dónde se hace la prueba, que cuenta PathFinder
+  for (const id of conFicha) { const h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`); assert.equal((h.split(`id="${id}-nivel"`)[1].split('</section>')[0].match(/>Dónde se hace</g) || []).length, 4, id); assert.match(h.split(`id="${id}-ascendencia"`)[1].split('</section>')[0], /pathfinder\/index\.html#mejoras/, id); }
 });
 
 // «Tus gemas»: qué habilidades y qué asistencias hay puestas a un nivel
@@ -204,6 +206,15 @@ test('el archivo del juego y «Tus gemas» ponen las mismas asistencias a cada n
   assert.ok(vistas > 5000, `solo ${vistas}`);
 });
 
+// Pasó: el cinturón del Génesis es la segunda o la tercera pieza que más vale en mapas, y solo una nota al pie de una tabla decía de dónde sale
+test('el cinturón y el anillo del Génesis, y la unción, llevan a cómo se consiguen', () => {
+  const objetos = lee('objetos.html'); for (const id of ['genesis', 'uncion']) assert.ok(objetos.includes(`id="${id}"`), id); let piezas = 0;
+  for (const id of conFicha) {
+    const h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), [arbol, equipo] = ['arbol', 'objetos'].map(s => h.split(`id="${id}-${s}"`)[1].split('</section>')[0]); assert.match(arbol, /objetos\.html#uncion/, id);
+    for (const [p] of equipo.matchAll(/<article class="pieza"[\s\S]*?<\/article>/g)) if (/Regalo del vientre/.test(p)) { assert.match(p, /objetos\.html#genesis/, id); piezas++; }
+  }
+  assert.ok(piezas > 60, `solo ${piezas}`);
+});
 test('el Prisma de creencia sale en Objetos con las cifras de las guías, y la Cazadora no lo lleva', () => {
   const v = paginas.filter(p => p.startsWith('clases/')).flatMap(p => [...lee(p).matchAll(/Prisma de creencia con niveles para los espectros: con \+2, el daño sube un (\d+)\s%/g)].map(m => +m[1])), [, a, z] = lee('objetos.html').match(/Espectros<\/dt><dd>De un (\d+) a un (\d+)\s%/);
   assert.ok(v.length > 10); assert.deepEqual([Math.min(...v), Math.max(...v)], [+a, +z]); assert.doesNotMatch(lee('clases/cazadora.html'), /Prisma de creencia/);

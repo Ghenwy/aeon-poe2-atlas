@@ -21,7 +21,7 @@ function tarjeta(f, engarces) {
   return `<article class="pieza" style="--r:var(--${f.clase === 'joya' ? 'magico' : f.clase})">${suelo ? `<span>${suelo}</span>` : ''}
 <h4>${h(f.es)}${f.en && f.en !== f.es ? ` <span class="en">${h(f.en)}</span>` : ''}</h4>
 ${f.pierde ? `<p class="pierde" style="--v:${f.pierde}%" title="Lo que pierde tu ejército si vas sin ella"><b>${signo(-f.pierde)}</b></p>\n` : ''}${f.clave ? `<p class="menor">${h(f.clave)}</p>\n` : ''}${datos.length ? `<dl class="datos">${datos.map(([t, d, ancho]) => `<div${ancho ? ' class="ancho"' : ''}><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
-` : ''}${(f.busca || []).length ? `<ul class="mods">${f.busca.map(m => `<li>${h(m.t[0].toUpperCase() + m.t.slice(1))}<small>nivel de objeto ${m.o}</small></li>`).join('')}</ul>\n` : ''}${!f.t ? '' : solo ? `<p class="menor">${h(f.t)}</p>` : `<details><summary>Cómo se usa</summary><p class="menor">${h(f.t)}</p></details>`}</article>`;
+` : ''}${(f.busca || []).length ? `<ul class="mods">${f.busca.map(m => `<li>${h(m.t[0].toUpperCase() + m.t.slice(1))}<small>nivel de objeto ${m.o}</small></li>`).join('')}</ul>\n` : ''}${!f.t ? '' : solo ? `<p class="menor">${h(f.t)}</p>` : `<details><summary>Cómo se usa</summary><p class="menor">${h(f.t)}</p></details>`}${(f.bases || []).some(b => / Wombgift$/.test(b.en)) ? '<p class="menor"><a href="../objetos.html#genesis">Cómo se consigue</a></p>' : ''}</article>`;
 }
 // Lo que falta por decir de una etapa: qué cambia más adelante, qué llevar en los demás huecos y cuánto suma todo
 function pieDeEtapa({ filas, luego, resto, faltan, total }) {

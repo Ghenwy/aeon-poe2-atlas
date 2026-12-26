@@ -8,7 +8,7 @@
 .ruta{font-size:17px;color:var(--ceniza)}
 .bloque{padding-block:34px}
 .bloque>h2+*,.bloque>h3+*{margin-top:16px}
-.bloque>p+.tipos,.bloque>p+.visor,.bloque>.tipos+p{margin-top:20px}.bloque>*+h4{margin-top:28px}.bloque>p+h3{margin-top:26px}
+.bloque>p+.tipos,.bloque>p+.visor,.bloque>p+.pasos,.bloque>.tipos+p,.bloque>.pasos+p{margin-top:20px}.bloque>*+h4{margin-top:28px}.bloque>p+h3{margin-top:26px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}
 .dos h2{font-size:clamp(30px,3vw,42px);margin-bottom:16px}.dos h3{margin-bottom:12px}.dos .lista+.menor{margin-top:14px}
 :is(ul,ol).lista+p{margin-top:16px}
