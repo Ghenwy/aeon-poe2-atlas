@@ -27,7 +27,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 |---|---|---|---|---|
 | [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los nueve ejércitos de Bruja, los cuatro de Druida, los dos de Cazadora y el de Exploradora, los ordena por daño y te lleva a lo que necesitas | 0.3.0 | 1.0.1 | Publicado, con los datos de las guías. Trece tropas salen todavía como llamas, sin figura propia. Falta el optimizador para tu propio personaje |
 | [**Guías**](#guías) | Nueve ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora y una guía de Guerrero y Duelista. Las demás clases, en estudio | 26-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
-| [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3 | 1.0.1 | Tres nuevos para invocadores, sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
+| [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3a | 1.0.1 | Uno por clase, generado desde las guías y sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
 | [**PathFinder**](pathfinder/README.md) | Desvíos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.5 | 1.0 | La demo web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
 
 Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de cada decisión, en la [bitácora](bitacora.md).
@@ -65,7 +65,7 @@ Elige tu zona y confirma las mejoras que ya tienes. Antes de cambiar de mapa ver
 
 ### Filtros
 
-1. Descarga [desde la web](https://ghenwy.github.io/aeon-poe2-atlas/#filtros) uno de los [tres filtros para invocadores](filtros/1.0.3/LEEME.md): **no muertos**, **bestias**, o **Escudero y arma viviente**. Marcan los niveles de esbirros, las bases de los únicos de la build y las runas que usa. Cada guía enlaza el suyo.
+1. Descarga [desde la web](https://ghenwy.github.io/aeon-poe2-atlas/#filtros) el [filtro de tu clase](filtros/1.0.3a/LEEME.md): **Bruja**, **Druida**, **Cazadora**, **Exploradora**, **Guerrero** o **Duelista**. Señala lo que piden sus guías en cada zona: los niveles de esbirros, las bases de sus únicos y las runas que usa. Cada guía enlaza el suyo.
 2. Cópialo en `Documentos/My Games/Path of Exile 2/`.
 3. En el juego, abre **Opciones → Juego → Filtro de objetos**, elígelo y pulsa la flecha de recarga.
 

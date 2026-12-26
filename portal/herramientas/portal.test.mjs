@@ -70,13 +70,17 @@ test('las cuentas escritas en la portada son las de las guías y PathFinder', ()
   // El juego tiene diez clases y la Sombra se queda fuera, porque su camino no lleva ejército.
   for (const frase of [
     `${Ejercito.lista(guias)} tienen guía. Las otras ${NUMERO[9 - guias.length]} clases esperan su estudio.`, `${Mayuscula(NUMERO[guias.length])} clases listas`,
-    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora y ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora])} ejércitos`, `Para los ${NUMERO[bruja]} ejércitos de Bruja y los ${NUMERO[druida]} de Druida`,
+    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora y ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora])} ejércitos`, `Para sus ${NUMERO[bruja]} ejércitos.`, `Para sus ${NUMERO[druida]} ejércitos de animales.`, `Para sus ${NUMERO[cazadora]} ejércitos de bestias.`, `Para ${exploradora === 1 ? 'su ejército' : `sus ${NUMERO[exploradora]} ejércitos`} de hormigas y lobos.`,
     `las ${Object.keys(Act1.atlas).length} zonas del acto I y sus ${NUMERO[Act1.critical.length]} mejoras`,
   ]) assert.ok(portada.includes(frase), `portal/index.html ya no dice: ${frase}`);
 });
 
+test('la portada ofrece el filtro de cada clase que tiene guía', () => {
+  for (const {id, n} of ATLAS.clases) assert.ok(portada.includes(`href="../filtros/${ATLAS.filtros.version}/invocador/${encodeURIComponent(ATLAS.filtros[id])}.filter" download>${n}<`), n);
+});
+
 test('la muestra de botín lleva los colores de los filtros que se descargan', () => {
-  const filtro = decodeURIComponent(portada.match(/href="\.\.\/(filtros\/[^"]+)" download>No muertos/)[1]), reglas = lee(filtro), css = lee('portal/css/portal.css');
+  const filtro = decodeURIComponent(portada.match(/href="\.\.\/(filtros\/[^"]+)" download>Bruja/)[1]), reglas = lee(filtro), css = lee('portal/css/portal.css');
   const rgb = hex => (hex.length === 4 ? [...hex.slice(1)].map(c => c + c) : hex.slice(1).match(/../g)).map(c => parseInt(c, 16)).join(' ');
   const muestras = [...css.matchAll(/\.botin\.(\w+)\{[^}]*background:(#\w+);border-color:(#\w+)/g)];
   assert.equal(muestras.length, 4);

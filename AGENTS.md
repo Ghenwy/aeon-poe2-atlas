@@ -8,7 +8,7 @@ Aquí están todos los desarrollos de Path of Exile 2 de Ghenwy. Este archivo es
 |---|---|---|
 | `pathfinder/` | **AEON POE2 PathFinder**, el atlas con brújula. Demo web y aplicación de escritorio (Tauri 2 y JavaScript) que guían la campaña | `HANDOFF.md` y `AGENTS.md` de esa carpeta |
 | `guias/` | Ejércitos de invocaciones, clase a clase, con las herramientas que los calculan y generan. Casi todo es generado | `guias/LEEME.md` |
-| `filtros/` | Filtros de objetos basados en NeverSink. Una carpeta por versión: `1.0.3/` es la nueva y `1.0.1a/`, la instalada en el juego | `filtros/1.0.3/LEEME.md` y `filtros/1.0.1a/bruja/verificacion.md` |
+| `filtros/` | Filtros de objetos basados en NeverSink. Una carpeta por versión: `1.0.3a/` es la nueva y `1.0.1a/`, la instalada en el juego | `filtros/1.0.3a/LEEME.md` y `filtros/1.0.1a/bruja/verificacion.md` |
 | `portal/` | Portada de la web, bestiario y guía visual. Lee los datos de las guías y de PathFinder | `LEEME.md` de esa carpeta |
 | `docs/` | Cómo encaja todo, cómo se publica y qué no se publica nunca | `docs/README.md` |
 | `herramientas/` | Control de privacidad y montaje de la web | `docs/publicar.md` |
@@ -33,7 +33,7 @@ La versión y el punto de cada pieza están en la tabla del [README](README.md#q
 | Qué | Comando desde esta carpeta |
 |---|---|
 | Herramientas, guías, portal y motor de PathFinder | `npm test`. No uses `node --test` a secas: también ejecuta las copias antiguas de `atlas/` |
-| Filtro de Bruja | `node filtros/1.0.3/bruja/pruebas.cjs` |
+| Filtros | `node --test herramientas/genera-filtros.test.mjs`. Van también en `npm test` |
 | Privacidad | `node herramientas/revisar.mjs` |
 | Montaje de la web | `node herramientas/componer-web.mjs` |
 

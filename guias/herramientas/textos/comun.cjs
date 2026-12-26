@@ -2,11 +2,11 @@
 const NINJA = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast', ninja = (q, t = 'personajes') => ({ t: `poe.ninja, ${t} del 24-12-2026`, u: NINJA + '?' + q });
 const mob = (s, t) => ({ t, u: 'https://mobalytics.gg/poe-2/builds/' + s }), cc = c => ({ t: 'poebuilds.cc, builds de esbirros de la clase', u: `https://www.poebuilds.cc/poe2/${c}/minion` }), video = (id, t) => ({ t, u: 'https://www.youtube.com/watch?v=' + id });
 
-const JOYAS = { h: 'Joyas', es: 'Zafiros raros', t: 'Huecos en la ruta final: {joyas}. Busca daño de esbirros, velocidad de ataque y lanzamiento de esbirros y sus resistencias. La vida y el área de esbirros salen en rubíes.' };
-const JOYAS_COMP = { h: 'Joyas', es: 'Esmeraldas o zafiros raros', t: 'Huecos en la ruta final: {joyas}. Esmeraldas con daño y vida de compañeros, o zafiros con daño, velocidad y resistencias de esbirros. Rinden casi lo mismo.' };
+const JOYAS = { h: 'Joyas', es: 'Zafiros raros', base: ['Sapphire'], t: 'Huecos en la ruta final: {joyas}. Busca daño de esbirros, velocidad de ataque y lanzamiento de esbirros y sus resistencias. La vida y el área de esbirros salen en rubíes.' };
+const JOYAS_COMP = { h: 'Joyas', es: 'Esmeraldas o zafiros raros', base: ['Emerald', 'Sapphire'], t: 'Huecos en la ruta final: {joyas}. Esmeraldas con daño y vida de compañeros, o zafiros con daño, velocidad y resistencias de esbirros. Rinden casi lo mismo.' };
 const LIDERAZGO = ' Engarza dos Runas de liderazgo mayores.';
 // Armadura y mazo para subir, que valen para cualquier clase de esbirros
-const AMANECER = 'Da 100 de Espíritu, no pide nivel y costaba un orbe exaltado el 24-12-2026. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos.';
+const AMANECER = 'Da 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos.';
 const TIMBRE = 'Desde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo.';
 const CHOBER = '+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un {timbre} % de daño.';
 /* De dónde sale el Espíritu de cada etapa: nombre y cómo se consigue. Las claves son las de equipo.cjs y clases/. arbol: lo que ponen las pasivas de la ruta */
@@ -45,7 +45,8 @@ const FUENTES = [
     ['Amanecer envolvente', '100', 'Armadura única, sin nivel mínimo. A cambio, la Inteligencia deja de darte maná.'], ['Manto de almas', '75', 'Armadura única, desde nivel 36.'],
     ['Armadura rara', 'Hasta 61', 'De 30 a 33 desde nivel de objeto 16, de 43 a 46 desde 46, de 51 a 53 desde 60 y de 57 a 61 desde 78.'], ['Amuleto raro', 'Hasta 50', 'De 30 a 33 desde nivel de objeto 16, de 38 a 42 desde 33 y de 47 a 50 desde 54.'],
     ['Aullido del alfa', '60', 'Casco único, desde nivel 61. Pide 86 de Destreza.'], ['Chober Chaber', '50', 'Mazo de dos manos. Con Dedos de árbol va a una mano, y entonces pide 300 de Inteligencia.'],
-    ['Guardián prismático', '50', 'Escudo único, desde nivel 65. Pide 50 de Fuerza y 50 de Inteligencia.'], ['Efigie de Sylvan', 'De 50 a 75 % más', 'Cetro único, desde nivel 62.']
+    ['Guardián prismático', '50', 'Escudo único, desde nivel 65. Pide 50 de Fuerza y 50 de Inteligencia.'], ['Efigie de Sylvan', 'De 50 a 75 % más', 'Cetro único, desde nivel 62.'],
+    ['Aleación mística', 'De 10 a 15', 'En unas botas raras: quita un modificador al azar y pone ese. En unos Huesos de Ullr no se puede, porque son un objeto único.']
   ]],
   ['Runas, ídolos y núcleos', [
     ['Runa de la floración', '50, menos 1 por cada dos niveles', 'En la armadura, desde nivel 15. A nivel 20 son 40; a nivel 45, 28.'], ['Núcleo de alma de Azcapa', '15', 'En el arma.'], ['Ídolo del conejo', '15 % más', 'En el cetro.'],

@@ -29,7 +29,7 @@
 <li class="viva"><div><h3><a href="#clases">¿Qué personaje quiero jugar?</a></h3><p>Bruja, Druida, Cazadora, Exploradora, Guerrero y Duelista tienen guía. Las otras tres clases esperan su estudio.</p></div><span>Seis clases listas</span></li>
 <li class="viva"><div><h3><a href="#ranking">¿Qué ejército quiero construir?</a></h3><p>Nueve ejércitos de Bruja, cuatro de Druida, dos de Cazadora y uno de Exploradora, comparados andando, contra jefes y en campaña.</p></div><span>Dieciséis ejércitos</span></li>
 <li class="viva"><div><h3><a href="../guias/clases/bruja.html#bruja-fuego">¿Cómo distribuyo mis puntos?</a></h3><p>Mueve la barra hasta los puntos que tienes y verás cuál toca. Calcular la ruta de tu propio personaje todavía no se puede.</p></div><span>Árbol listo, optimizador en camino</span></li>
-<li class="viva"><div><h3><a href="../guias/objetos.html">¿Qué objetos necesito?</a></h3><p>Cada objeto con lo que suma a tu ejército, y <a href="#filtros">un filtro</a> que los señala cuando caen.</p></div><span>Filtros sin probar en el juego</span></li>
+<li class="viva"><div><h3><a href="../guias/objetos.html">¿Qué objetos necesito?</a></h3><p>Cada guía lleva su lista por etapa: qué buscar, cuánto daño pierdes sin ello y qué cuesta. Y hay <a href="#filtros">un filtro por clase</a> que te lo señala cuando cae.</p></div><span>Filtros sin probar en el juego</span></li>
 <li class="viva"><div><h3><a href="../pathfinder/index.html">¿Dónde consigo las mejoras permanentes?</a></h3><p>PathFinder te guía por las 16 zonas del acto I y sus cinco mejoras. Para los actos II a VI hay esquemas de zona y una selección.</p></div><span>Acto I completo</span></li>
 <li><div><h3><a href="https://github.com/Ghenwy/aeon-poe2-atlas/blob/main/pathfinder/docs/brujula.md">¿Hacia dónde camino?</a></h3><p>La brújula leerá tu mapa desde la aplicación de Windows. Se está probando y aún no hay instalador. En la web tienes <a href="../pathfinder/index.html">pistas para cinco zonas</a>.</p></div><span>En pruebas</span></li>
 <li><div><h3><a href="../pathfinder/index.html">¿Qué me estoy dejando atrás?</a></h3><p id="pendiente">Al cambiar de zona, PathFinder te enseña lo que queda por recoger en el acto I. Seguir todas tus misiones vendrá después.</p></div><span>Solo el acto I</span></li>
@@ -46,16 +46,19 @@
 <div class="lienzo"><canvas id="mapa" role="img" aria-label="Árbol de pasivas completo, con las pasivas de esbirros y de compañeros encendidas."></canvas></div>
 </div></section>
 <section class="seccion" id="filtros"><div class="dentro"><h2>Que lo tuyo brille en el suelo</h2>
-<p>Tres filtros de objetos para invocadores, sobre el de NeverSink. El mismo cetro puede salir de tres colores.</p>
+<p>Un filtro de objetos por clase, sobre el de NeverSink, con lo que piden sus guías. El mismo cetro puede salir de tres colores.</p>
 <ul class="suelo">
 <li><b class="botin unico">Cetro traqueteante</b><span>Un único que usa tu ejército. Sin identificar no se sabe cuál es.</span></li>
 <li><b class="botin nivel">Cetro traqueteante</b><span>Raro con niveles de esbirros, o la base para fabricarlo.</span></li>
 <li><b class="botin duda">Cetro traqueteante</b><span>Sin identificar. Puede traer esos niveles.</span></li>
-<li><b class="botin runa">Ídolo del primate</b><span>Runas, ídolos y joyas que usa tu ejército.</span></li></ul>
+<li><b class="botin runa">Ídolo del primate</b><span>Runas, ídolos, joyas y gemas de linaje que usa tu ejército.</span></li></ul>
 <ul class="descargas">
-<li><a class="boton" href="../filtros/1.0.3/invocador/Invocador%20-%20No%20muertos.filter" download>No muertos</a><span>Para los nueve ejércitos de Bruja y los cuatro de Druida. También para la Exploradora.</span></li>
-<li><a class="boton hueco" href="../filtros/1.0.3/invocador/Invocador%20-%20Bestias.filter" download>Bestias</a><span>Para la Cazadora.</span></li>
-<li><a class="boton hueco" href="../filtros/1.0.3/invocador/Invocador%20-%20Escudero%20y%20arma%20viviente.filter" download>Escudero y arma viviente</a><span>Para el Duelista y el Guerrero.</span></li></ul>
+<li><a class="boton" href="../filtros/1.0.3a/invocador/AEON%20-%20Bruja.filter" download>Bruja</a><span>Para sus nueve ejércitos.</span></li>
+<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Druida.filter" download>Druida</a><span>Para sus cuatro ejércitos de animales.</span></li>
+<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Cazadora.filter" download>Cazadora</a><span>Para sus dos ejércitos de bestias.</span></li>
+<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Exploradora.filter" download>Exploradora</a><span>Para su ejército de hormigas y lobos.</span></li>
+<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Guerrero.filter" download>Guerrero</a><span>Para el Arma viviente.</span></li>
+<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Duelista.filter" download>Duelista</a><span>Para El Escudero.</span></li></ul>
 <ol class="pasos"><li>Descarga el tuyo.</li><li>Cópialo en Documentos, My Games, Path of Exile 2.</li><li>En el juego, abre Opciones, Juego, Filtro de objetos. Elígelo y pulsa la flecha de recarga.</li></ol>
 <p class="menor">Ninguno se ha cargado todavía en el juego. Si el tuyo falla, <a href="https://github.com/Ghenwy/aeon-poe2-atlas/issues">cuéntanoslo</a>.</p></div></section>
 <section class="puerta" id="pathfinder"><div class="dentro"><h2>¿Sigues en campaña?</h2>
