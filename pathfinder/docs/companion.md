@@ -50,7 +50,7 @@ La pantalla no interviene. La única lectura de pantalla sigue siendo F9, una po
 
 | Dato | Fuente | Dónde está |
 |---|---|---|
-| Mejoras, pasos y opciones | PoE2DB, contrastado con el árbol de GGG | [permanents.js](../src/permanents.js) |
+| Mejoras, pasos y opciones | PoE2DB, contrastado con el árbol de GGG. [Fuentes y dudas](mejoras.md) | [permanents.js](../src/permanents.js) |
 | Posición de cada mejora en el anillo | Árbol de pasivas de GGG, 1.0.1 | [left.js](../src/left.js) |
 | Código, nivel, punto de ruta y conexiones de cada zona | Tabla de zonas del juego publicada por [RePoE](https://repoe-fork.github.io/poe2/) | [areas.js](../src/areas.js), generado |
 | Pasos obligatorios | Estados de misión de [PoE2DB](https://poe2db.tw/us/Quest), leídos el 26-12-2026 | [progress.js](../src/progress.js) |

@@ -41,7 +41,7 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 
 **Para dejar pasar los clics**, elige en **Visor** el tamaño Micro, Compacto o Normal. **Brújula F9 → Activar F9 y minimizar** usa ese visor. Al recuperar el panel, el visor se cierra y se libera F9. **Ver sin clics** y **Solo brújula** muestran la guía sin reservar F9.
 
-Hay 125 esquemas en seis actos. El diario de rutas del acto I se complementa con pasos y mejoras seleccionadas de los demás actos. **Revisar pasos** permite corregir el progreso del personaje. Los esquemas orientan incluso si la brújula no tiene una dirección fiable. El resumen **F9 · X de Y con flecha** cuenta las lecturas con uno o varios giros posteriores y los motivos de abstención durante la sesión. La utilidad en instancias nuevas sigue en evaluación. F9 es una prueba local ajena a la demo y a los ejecutables estándar de Actions. [Cobertura, consentimiento y límites](docs/vision-puntual.md).
+Hay 125 esquemas en seis actos. El diario de rutas del acto I se complementa con los pasos de los demás actos. **Revisar pasos** permite corregir el progreso del personaje. Los esquemas orientan incluso si la brújula no tiene una dirección fiable. El resumen **F9 · X de Y con flecha** cuenta las lecturas con uno o varios giros posteriores y los motivos de abstención durante la sesión. La utilidad en instancias nuevas sigue en evaluación. F9 es una prueba local ajena a la demo y a los ejecutables estándar de Actions. [Cobertura, consentimiento y límites](docs/vision-puntual.md).
 
 **Brújula con mapa parcial · Ensayo local de Windows.** La [compilación experimental](docs/brujula.md) permite elegir **Analizar PNG** en el Cementerio, la Tumba de la consorte y el Mausoleo del pretor. Usa una imagen ya guardada con TAB en español. Estima el primer giro en ocho direcciones, distingue la llegada y conserva el acceso sin flecha si hay dudas. El selector solo lee el fichero elegido. La indicación corresponde a la imagen. Precisión en otras instancias sin medir.
 
@@ -57,6 +57,10 @@ Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una 
 4. Cambia a **Duelista**. Su lista sigue intacta. Puedes crear un perfil por personaje y liga.
 
 <a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="docs/previews/campaign.jpg" width="100%" alt="Guía de Terrenos de caza. Tres recomendaciones a la izquierda y los cinco permanentes a la derecha"></a>
+
+## Las mejoras permanentes de los seis actos
+
+**Ver todas las mejoras**, en el panel lateral, abre las 31 de la campaña y las 7 que vienen después. Dice qué da cada una, dónde está, cómo se consigue y dónde se cobra. Marca las que ya tengas y sabrás cuánto espíritu y cuántas pasivas te faltan. [De dónde sale cada dato y qué no se ha podido confirmar](docs/mejoras.md).
 
 ## Antes de dejar el acto I
 

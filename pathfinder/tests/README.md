@@ -1,5 +1,9 @@
 # Repetir la verificación
 
+## Mejoras permanentes
+
+`node --test tests/permanents.test.js` comprueba los totales, que cada mejora diga dónde, cómo y con qué fuente, y que esté en el esquema de su zona. `python tests/e2e/permanents.py` abre la ventana en la web y en la aplicación, a tres anchuras. Necesita `site/` y `dist/`, este preparado con `--native`. Las cantidades se contrastan [con el árbol de GGG](../docs/mejoras.md#tras-un-parche).
+
 ## ¿Qué me dejo atrás?
 
 `node --test tests/left.test.js tests/journal.test.js tests/areas.test.js tests/progress.test.js` cubre el orden, el lector de la web, los códigos de zona y qué demuestra cada línea. `python tests/e2e/left.py` necesita `dist/` (preparado con `--native --tab-lab --f9`) y `site/`. Recorre la aplicación con un lector simulado y la web con un `Client.txt` inventado, a dos anchuras. El lector nativo se prueba suelto, sin compilar la aplicación:
