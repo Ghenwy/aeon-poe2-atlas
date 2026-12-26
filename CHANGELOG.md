@@ -2,6 +2,14 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## Sin publicar · El registro, una sola vez
+
+### Optimizador
+
+- **Se acuerda de tu registro.** En tu navegador queda un resumen sin nombres ni chat. Dice de cuándo es y puedes borrarlo con «Olvidar mi registro».
+- Al volver a leerlo ya no pierde los tres atributos que copiaste, y cuenta los nodos que hayas puesto desde entonces.
+- En el móvil, el nombre del personaje ya no se corta.
+
 ## 26-12-2026 · Una sola cara
 
 ### Portal · 0.4.0, y todo lo demás con él
