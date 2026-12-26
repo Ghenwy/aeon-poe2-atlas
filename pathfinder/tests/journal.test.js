@@ -44,6 +44,27 @@ test('A login without a level-up belongs to whoever was last seen where it begin
   assert.deepEqual(read(log,login).map(run=>run.now),[false,true]);
 });
 
+test('A login is given to nobody in a log that has missed something',()=>{
+  const one=[login,area('G1_1'),area('G1_11'),level('Uno','Duelista',12)].join(''),enters=(...codes)=>login+codes.map(area).join('')+book;
+  const nobody=(why,...chunks)=>{
+    const [run]=read(...chunks);
+    assert.deepEqual([run.now,run.points,run.areas.includes('G1_12')],[false,[],false],why);
+  };
+  nobody('it starts with someone halfway',login,area('G1_11'),level('Uno','Duelista',12),enters('G1_11','G1_12'));
+  nobody('someone never named has played',one,login,area('G2_town'),enters('G1_11','G1_12'));
+  nobody('a visit of the one it knows is missing',one,login,area('G2_1'),level('Uno','Duelista',13),enters('G2_1','G1_12'));
+});
+
+test('A login that could be of two characters is settled when one of them goes on',()=>{
+  const both=[login,area('G1_1'),area('G1_town'),level('Uno','Duelista',12),login,area('G1_1'),area('G1_town'),level('Dos','Bruja',9),
+    login,area('G1_town'),area('G1_9')].join('');
+  const uno=read(both,login,area('G1_9'),area('G1_11'),level('Uno','Duelista',13),login,area('G1_11'),area('G1_12')).at(-1);
+  assert.deepEqual([uno.class,uno.now,uno.last],['Duelista',true,'G1_12']);
+  // Until then, whoever was already there may not be the one who enters.
+  const three=read(both,login,area('G1_1'),area('G1_9'),level('Tres','Monje',8),login,area('G1_9'),area('G1_12'));
+  assert.ok(three.every(run=>!run.now&&!run.areas.includes('G1_12')));
+});
+
 test('A name becomes the same number as in the application',()=>{
   // Published FNV-1a vectors. desktop/src/log.rs checks them too.
   assert.equal(Journal.id('a'),'af63dc4c8601ec8c');
@@ -58,6 +79,11 @@ test('The digest shared by the pages gives the same characters as the file',()=>
     line('Achivement stored: FRGemSkull1'),line('#Otro: hola'),level('Dos','Bruja',14)].join('');
   digest.anota(log);
   assert.deepEqual(read(digest.texto()),read(log));
+  // It leaves out the zones already seen, but not the one where a login begins.
+  const later=[login,area('G1_12'),area('G1_town'),level('Dos','Bruja',15),login,area('G1_town'),area('G1_13_1')].join('');
+  digest.anota(later);
+  assert.deepEqual(read(digest.texto()),read(log+later));
+  assert.equal(read(log+later).at(-1).now,true);
   assert.ok(!/Uno|Dos|hola/.test(digest.texto()));
 });
 
