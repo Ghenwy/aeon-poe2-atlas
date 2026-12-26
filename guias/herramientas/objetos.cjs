@@ -30,10 +30,12 @@ const RUNAS = tabla('ModRunes.lua');
 const engarce = en => { const r = RUNAS[en]; if (!r) throw Error(`${en} no está entre las runas de Path of Building`); const l = Object.values(r); return { en, es: nombre(en), nivel: Math.max(1, ...l.map(x => x.levelReq || 0)), ...(l.some(x => x.limit === 1) ? { limite: 1 } : {}), precio: precio(en) }; };
 
 /* ---------- Modificadores ---------- */
-const MODS = Object.entries(tabla('ModItem.lua')).map(([id, m]) => ({ id, ...m })), pesa = (m, donde) => Object.entries(m.weightKey || {}).some(([i, k]) => k === donde && m.weightVal[i] > 0), GENESIS = 'genesis_tree_minion';
+const MODS = Object.entries(tabla('ModItem.lua')).map(([id, m]) => ({ id, ...m })), ANILLO = 'ring genesis_tree_minion', CINTURON = 'belt genesis_tree_minion';
+// donde: las etiquetas de la pieza. Manda la primera del modificador que ella tenga: un anillo del Génesis no saca los que llevan un 0 en «ring»
+const pesa = (m, donde) => { const i = Object.keys(m.weightKey || {}).find(i => donde.split(' ').includes(m.weightKey[i])); return m.weightVal[i] > 0; };
 const cifras = m => { const [, a, b] = m[1].match(/\(?(\d+)(?:-(\d+)\))?/); return [+a, +(b || a)]; };
 // Escalones de un modificador en un tipo de pieza: [{ o: nivel de objeto desde el que sale, a, b: entre qué cifras cae, afijo }]
-const escalones = (donde, grupo, re = /./) => MODS.filter(m => m.group === grupo && re.test(m.id) && (pesa(m, donde) || donde === m.id)).map(m => { const [a, b] = cifras(m); return { o: m.level, a, b, afijo: m.affix, tipo: m.type === 'Prefix' ? 'prefijo' : 'sufijo' }; }).sort((x, y) => x.o - y.o);
+const escalones = (donde, grupo) => MODS.filter(m => m.group === grupo && (pesa(m, donde) || donde === m.id)).map(m => { const [a, b] = cifras(m); return { o: m.level, a, b, afijo: m.affix, tipo: m.type === 'Prefix' ? 'prefijo' : 'sufijo' }; }).sort((x, y) => x.o - y.o);
 const NIVEL = 'GlobalIncreaseMinionSpellSkillGemLevel', EFICIENCIA = 'GenesisTreeBeltMinionReservationEfficiencyCrafted', cada = f => r => f(r.a === r.b ? r.a : `${r.a} a ${r.b}`), nivelDe = cada(n => `+${n} a esbirros`);
 /* Qué se busca en cada pieza rara: la clave es la del equipo de referencia de equipo.cjs. Un cetro ya trae 100 de Espíritu, así que lo que pasa de ahí es el tanto por ciento */
 const BUSCA = {
@@ -41,8 +43,8 @@ const BUSCA = {
   Helm1: { nivel: [escalones('helmet', NIVEL), nivelDe] },
   Amulet1: { nivel: [escalones('amulet', NIVEL), nivelDe], espiritu: [escalones('amulet', 'BaseSpirit'), cada(n => `${n} de Espíritu`)] },
   BodyArmour1: { espiritu: [escalones('body_armour', 'BaseSpirit'), cada(n => `${n} de Espíritu`)] },
-  Belt1: { nivel: [escalones(GENESIS, NIVEL, /Belt/), nivelDe], efi: [escalones(EFICIENCIA, 'MinionReservationEfficiency'), cada(n => `${n} % de eficiencia de reserva`)] },
-  Ring: { inc: [escalones(GENESIS, 'MinionDamage'), cada(n => `${n} % de daño de esbirros`)], vel: [escalones(GENESIS, 'MinionAttackSpeedAndCastSpeed'), cada(n => `${n} % de velocidad de esbirros`)], crit: [escalones(GENESIS, 'MinionCriticalStrikeChanceIncrease'), cada(n => `${n} % de probabilidad de crítico`)], danoCrit: [escalones(GENESIS, 'MinionCriticalStrikeMultiplier'), cada(n => `${n} % de daño crítico`)] }
+  Belt1: { nivel: [escalones(CINTURON, NIVEL), nivelDe], efi: [escalones(EFICIENCIA, 'MinionReservationEfficiency'), cada(n => `${n} % de eficiencia de reserva`)] },
+  Ring: { inc: [escalones(ANILLO, 'MinionDamage'), cada(n => `${n} % de daño de esbirros`)], vel: [escalones(ANILLO, 'MinionAttackSpeedAndCastSpeed'), cada(n => `${n} % de velocidad de esbirros`)], crit: [escalones(ANILLO, 'MinionCriticalStrikeChanceIncrease'), cada(n => `${n} % de probabilidad de crítico`)], danoCrit: [escalones(ANILLO, 'MinionCriticalStrikeMultiplier'), cada(n => `${n} % de daño crítico`)] }
 };
 for (const [h, x] of Object.entries(BUSCA)) for (const [k, [l]] of Object.entries(x)) if (!l.length) throw Error(`No hay modificadores de ${k} en ${h}`);
 const deHueco = inv => BUSCA[inv.replace(/^(Ring)\d$/, '$1')] || {}, ficha = (k, [, texto], e) => ({ k, t: texto(e), o: e.o, a: e.a, b: e.b, afijo: e.afijo });
@@ -55,8 +57,8 @@ const claves = inv => Object.keys(deHueco(inv));
 const TABLA = [
   ['Cetro', 'Niveles de esbirros', 'Offhand1', 'nivel'], ['Cetro', 'Espíritu aumentado', 'Offhand1', 'espiritu', ' %'], ['Cetro', 'Daño de aliados', 'Offhand1', 'inc', ' %'], ['Cetro', 'Velocidad de ataque de aliados', 'Offhand1', 'vel', ' %'], ['Cetro', 'Vida de esbirros', escalones('sceptre', 'MinionLife'), 0, ' %'],
   ['Casco', 'Niveles de esbirros', 'Helm1', 'nivel'], ['Amuleto', 'Niveles de esbirros', 'Amulet1', 'nivel'], ['Amuleto', 'Espíritu', 'Amulet1', 'espiritu', ''], ['Armadura', 'Espíritu', 'BodyArmour1', 'espiritu', ''],
-  ['Cinturón del Génesis', 'Niveles de esbirros', 'Belt1', 'nivel'], ['Cinturón del Génesis', 'Eficiencia de reserva, fabricada en el Árbol', 'Belt1', 'efi', ' %'],
-  ['Anillo del Génesis', 'Daño de esbirros', 'Ring', 'inc', ' %'], ['Anillo del Génesis', 'Velocidad de esbirros', 'Ring', 'vel', ' %'], ['Anillo del Génesis', 'Probabilidad de crítico', 'Ring', 'crit', ' %'], ['Anillo del Génesis', 'Daño crítico', 'Ring', 'danoCrit', ' %'], ['Anillo del Génesis', 'Daño con órdenes', escalones(GENESIS, 'MinionCommandSkillDamage'), 0, ' %']
+  ['Cinturón del Génesis', 'Niveles de esbirros', 'Belt1', 'nivel'], ['Cinturón del Génesis', 'Eficiencia de reserva, fabricada en el Árbol', 'Belt1', 'efi', ' %'], ['Cinturón del Génesis', 'Daño con órdenes', escalones(CINTURON, 'MinionCommandSkillDamage'), 0, ' %'],
+  ['Anillo del Génesis', 'Daño de esbirros', 'Ring', 'inc', ' %'], ['Anillo del Génesis', 'Velocidad de esbirros', 'Ring', 'vel', ' %'], ['Anillo del Génesis', 'Probabilidad de crítico', 'Ring', 'crit', ' %'], ['Anillo del Génesis', 'Daño crítico', 'Ring', 'danoCrit', ' %']
 ].map(([pieza, que, de, k, unidad]) => { const l = typeof de === 'string' ? BUSCA[de][k][0] : de; return [pieza, que, l[0].tipo, l.map(e => [unidad === undefined ? '+' + e.a : (e.a === e.b ? e.a : e.a + ' a ' + e.b) + unidad, e.o])]; });
 module.exports = { PRECIOS, BASES, TABLA, nombre, precio, enMoneda, unico, engarce, pideCifra, mejor, claves, tramos: (inv, k) => deHueco(inv)[k][0].map(e => ficha(k, deHueco(inv)[k], e)) };
 if (require.main === module) for (const n of process.argv.slice(2)) console.log(UNICOS[n] ? unico(n) : engarce(n));

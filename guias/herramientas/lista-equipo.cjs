@@ -16,6 +16,8 @@ const DONDE = { 'Rune of the Blossom': ['BodyArmour1'], 'Greater Rune of Leaders
 const EFECTO = { 'Rune of the Blossom': '+50 de Espíritu, menos uno por cada dos niveles tuyos', 'Rune of Liberation': 'un hueco de vial más', 'Idol of Maxarius': 'un hueco de vial más', "Amanamu's Gaze": '1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %', 'Primate Idol': '40 % de daño de aliados', 'Idol of the Sycophant': '20 % del daño como un elemento al azar. Te quita 20 % de resistencias elementales' }, VIAL = ['Rune of Liberation', 'Idol of Maxarius'], POR_VIAL = 40;
 // La base que da Malicia: sin ella, el enemigo no acumula debilidad crítica
 const CON_MALICIA = 'Omen Sceptre';
+// Los guerreros esqueleto que da la base de un Cetro traqueteante: los dos que regala, o la tropa entera de quien los lleva. No salen de una gema
+const DEL_CETRO = g => g.t === 'guerrero' && !g.pagados;
 // La tropa que regala un objeto: sin él, tampoco está
 const REGALA = { 'Hand of Weeping Black': 'eterno', "Sylvan's Effigy": 'lobazmeri', 'Forgotten Warden': 'recipiente' };
 // Huecos de la comparación de evalua.cjs. Una alternativa entra si el ejército no pierde más que esto
@@ -52,7 +54,7 @@ function lista(b) {
       const sueltas = mias.length ? [] : o.u ? alFinal : claves(q0).filter(k => !hay || alFinal.some(x => x.k === k)).map(k => O.mejor(q0, k, suelto)).filter(Boolean), suma = {}; for (const x of sueltas) (suma[x.k] ||= []).push(o.u ? x : { de: 'suelta', n: x.a });
       fila.busca = o.u ? [] : mias.length ? claves(q0).map(k => { const x = mias.find(x => x.k === k); return x ? O.pideCifra(q0, k, x.n) : null; }).filter(Boolean) : sueltas;
       if (mias.length || sueltas.length || regala || o.viales) {
-        let sin = quita(q, mias.map(x => x.de)); if (inv === 'Offhand1') sin = mezcla(sin, { espiritu: [{ de: 'cetro sin mejoras', n: 100 }] }); if (o.base && o.base.includes(CON_MALICIA)) sin = { ...sin, enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, critico: 0 } } }; if (regala) sin = { ...sin, plan: sin.plan.filter(g => g.t !== regala) }; if (o.viales) sin = conVial(sin, o.viales);
+        let sin = quita(q, mias.map(x => x.de)); if (inv === 'Offhand1') sin = { ...mezcla(sin, { espiritu: [{ de: 'cetro sin mejoras', n: 100 }] }), plan: sin.plan.filter(g => !DEL_CETRO(g)) }; if (o.base && o.base.includes(CON_MALICIA)) sin = { ...sin, enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, critico: 0 } } }; if (regala) sin = { ...sin, plan: sin.plan.filter(g => g.t !== regala) }; if (o.viales) sin = conVial(sin, o.viales);
         fila.pierde = pierde(e, sin, sueltas.length && hay ? ev.notaEn(e, mezcla(q, suma)) : nota[e]);
         if (o.viales) fila.clave = `Cada hueco de vial que dejas vacío te da ${POR_VIAL} de Espíritu.`; else if (fila.pierde === 0) fila.clave = 'En esta etapa te sobra Espíritu: sin ella llevas el mismo ejército.';
       }
