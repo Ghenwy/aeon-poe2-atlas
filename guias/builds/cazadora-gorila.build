@@ -411,7 +411,7 @@
   },
   {
    "id": "dexterity75",
-   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Últimos puntos\nElige Destreza"
+   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Últimos puntos\nElige Fuerza"
   },
   {
    "id": "dexterity76",
@@ -637,7 +637,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Hormiga picadora del acto 6. Atadas como espectros. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes un 5 %. Hay dos que en español se llaman igual. La buena, Serrated Vermin, sale en el Nexo de pesadilla, en el acto 6.",
+   "additional_text": "Espectro: Hormiga picadora del acto 6. Atadas como espectros. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes un 6 %. Hay dos que en español se llaman igual. La buena, Serrated Vermin, sale en el Nexo de pesadilla, en el acto 6.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
@@ -869,7 +869,7 @@
   },
   {
    "inventory_id": "Offhand1",
-   "additional_text": "<gold>{Cetro temporal raro}\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Hasta el nivel 58 vale cualquier cetro. Esta base da Fugacidad, un aura que acelera un 8 % a todo tu ejército a nivel 20. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
+   "additional_text": "<gold>{Cetro de augurio raro}\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
   },
   {
    "inventory_id": "Helm1",

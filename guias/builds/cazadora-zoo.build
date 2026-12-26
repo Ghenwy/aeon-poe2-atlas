@@ -839,7 +839,7 @@
     0,
     61
    ],
-   "additional_text": "<gold>{Cetro raro}\nNiveles de esbirros, Espíritu y daño de aliados."
+   "additional_text": "<gold>{Cetro de augurio raro}\nNiveles de esbirros, Espíritu y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos."
   },
   {
    "inventory_id": "Offhand1",
