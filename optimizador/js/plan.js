@@ -115,10 +115,9 @@ function Plan(M, A, E) {
     const { b, G } = c, ids = ruta.map((i) => G.ids[i]), hasta = { campana: b.N1, mapas: 85, final: ruta.length };
     if (!b.pide) return { elegir: Object.fromEntries(ids.filter((i) => G.N[i].isGenericAttribute).map((i) => [i, b.todoA])), atributos: null };
     const base = c.base ??= M.DATOS.classes.find((x) => x.name === b.clase), menos = ficha && { F: ficha.F - base.base_str, D: ficha.D - base.base_dex, I: ficha.I - base.base_int };
-    const etapas = Object.entries(b.pide).filter(([e]) => hasta[e] > desde || e === "final");
-    const r = M.atributos(b.clase, Object.fromEntries(etapas.map(([e, x]) => [e, { ...x, pasivas: ids.slice(ficha ? desde : 0, hasta[e]), equipo: ficha ? { ...x.equipo, da: menos } : x.equipo }])));
-    const { nodo, ...cuentas } = r;
-    return { elegir: nodo, atributos: cuentas };
+    const { nodo, ...cuentas } = M.atributos(b.clase, Object.fromEntries(Object.entries(b.pide).map(([e, x]) => [e, { ...x, pasivas: ids.slice(ficha ? desde : 0, hasta[e]), equipo: ficha ? { ...x.equipo, da: menos } : x.equipo }])));
+    // Las etapas que ya ha pasado cuentan para saber qué eligió en ellas, pero no se enseñan
+    return { elegir: nodo, atributos: Object.fromEntries(Object.entries(cuentas).filter(([e]) => hasta[e] > desde || e === "final")) };
   }
 
   return calcula;
