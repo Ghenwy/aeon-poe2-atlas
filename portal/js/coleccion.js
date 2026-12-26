@@ -119,7 +119,7 @@
       luz: "bestia", modelos: ["gorila0"],
       alt: "Gorila de cuatro brazos y cuernos cortos, con dos puños en el suelo y la boca abierta.",
       nota: "Cuatro brazos, y el que más pega de los que se pueden domar. Puñoplateado poderoso y Zekoa son el mismo animal.",
-      rasgos: [["Habilidad", "Domar bestia, con El orden natural de la Caminante espiritual."], ["Dónde", "Puñoplateado, en las Ruinas de la jungla del acto 3. El Sargento, en el mapa Ciudad vaal."]]
+      rasgos: [["Habilidad", "Domar bestia, con El orden natural del Caminante espiritual."], ["Dónde", "Puñoplateado, en las Ruinas de la jungla del acto 3. El Sargento, en el mapa Ciudad vaal."]]
     },
     ninfa: {
       nombre: "Avispa ninfa", corto: "Ninfa", tipo: "Enemigo · Bestia",

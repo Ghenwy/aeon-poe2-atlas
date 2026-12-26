@@ -18,14 +18,15 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 
 | Criatura | Copia de | Qué trae |
 |---|---|---|
-| Esqueleto humano | `escarcha.py`, `centinelas.py` o `piro.py` | Esqueleto articulado con poses, armas y ropa |
+| Esqueleto humano | `bruto.py`, `tirador.py` o `clerigo.py` | `esbirro.py` lleva las manos y los pies a donde digas. `piezas.py` trae armas, vendas, correas, cadenas y ropa |
 | Montaje de huesos | `constructo.py` | Cadenas de vértebras, patas, hojas y ataduras |
-| Bestia de carne o pelo | `sabueso.py` | Cuerpo por volúmenes y 46.000 mechones |
+| Bestia de carne o pelo | `oso.py`, `gorila.py` o `colmillo.py` | `bestia.py` funde esferas en una piel y siembra el pelo, los cuernos, las garras y los ojos |
+| La misma bestia, domada y de espectro | `hormiga.py` o `saqueador.py` | Una pose más con la luz verde de los compañeros |
 | Enemigo, bestia y espectro de la misma especie | `avispa.py` | Una anatomía con tres posturas y materiales |
 | Grupo de insectos | `enjambre.py` | Dos formaciones y un ciclo de aleteo de 12 fotogramas |
 | Gema, joya o cetro | `relicario.py` | Facetas, engastes y metales |
 | Algo que flota | `crane.py` | Pieza suelta con luz propia |
-| Personaje de una clase | `bruja.py` | Figura grande con manto y arma |
+| Personaje de una clase | `druida.py` o `bruja.py` | Figura grande que preside la escena |
 
 **3. Itera en borrador.** Con `TALLER` y el esqueleto preparados, prueba una pose al 50 % y suma las luces. El borrador sustituye los PNG de esa pose en el taller. Vuelve a renderizar en calidad final antes de empaquetar.
 
@@ -46,7 +47,7 @@ python -B "$d/vista.py" "$env:TALLER/out/s" "$env:TALLER/vista.jpg" escarcha0
 **6. Conéctala a la escena.**
 
 - Añade la ficha a `js/coleccion.js` con su nombre, descripción alternativa, uso, luz y poses. Reutiliza la clave de la tropa en las guías siempre que exista. Enlázala con `bestiario.html?ficha=escarcha#coleccion`, cambiando la clave.
-- Para una tropa, registra `MODELOS` en `js/legion.js` y, si los necesita, `PUESTOS`, `TALLA` y `FAMILIA`. Inclúyela también en `FAMILIAS` de `js/guia.js` para comparar siluetas.
+- Para una tropa, registra `MODELOS` y `FAMILIA` en `js/legion.js` y, si los necesita, `PUESTOS` y `TALLA`. Si pelea delante va también en `CERCA`; si es un animal, en `ANIMALES`, y si es ancha, en `ANCHOS`. Inclúyela también en `FAMILIAS` de `js/guia.js` para comparar siluetas.
 - En `js/ejercito.js`, ponle `lamina: true` y, si su clave en la escena es otra, `escena`. Desde ese momento sale con su figura y su retrato en vez de la llama, también en las guías.
 - Los costes y las unidades no se tocan aquí. Vienen de las guías.
 

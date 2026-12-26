@@ -68,9 +68,9 @@
     return { propias, resto, tarjetas: [...propias, ...TARJETAS.filter((t) => resto.includes(t))].slice(0, 4) };
   }
   // Cuántos salen como mucho en la escena. Hay tropas que solo van en una etapa y otras que comparten figura.
-  // La tropa que solo manda en campaña se conforma con seis sitios.
-  function plan(ej) {
-    const { propias, resto } = orden(ej), etapas = ETAPAS.map(([e]) => [e, ej.ejercito[e].filas]);
+  // La tropa que solo manda en campaña se conforma con seis sitios. Delante va la que encabeza la etapa que se pida.
+  function plan(ej, etapa) {
+    const { propias, resto } = orden(ej, etapa), etapas = ETAPAS.map(([e]) => [e, ej.ejercito[e].filas]);
     const figuras = new Set([...propias, ...resto, ...etapas.flatMap(([, filas]) => filas.map((f) => f.t))].map(enEscena));
     const sitio = (e, f) => f.n !== "resto" ? f.uds : e === "final" ? 17 : 6;
     return [...figuras].map((k) => [k, Math.min(17, Math.max(...etapas.map(([e, filas]) => filas.filter((f) => enEscena(f.t) === k).reduce((s, f) => s + sitio(e, f), 0))))]);

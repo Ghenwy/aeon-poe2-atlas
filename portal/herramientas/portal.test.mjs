@@ -63,6 +63,12 @@ test('las tarjetas de cada etapa enseñan la tropa que lleva el ejército en esa
 });
 
 // El gorila lleva lobos solo en campaña y El zoo, dos clases de hormiga. La escena se paraba con lo primero y perdía las segundas
+test('cada etapa se forma con su tropa delante', () => {
+  const primera = (id, e) => Ejercito.plan(ATLAS.builds[id], e)[0][0];
+  assert.deepEqual(['campana', 'mapas', 'final'].map(e => primera('bruja-brutos', e)), ['segador', 'bruto', 'bruto']);
+  for (const [id, b] of conMedidas) for (const e of Object.keys(b.ejercito)) assert.deepEqual(new Set(Ejercito.plan(b, e).map(String)), new Set(Ejercito.plan(b).map(String)), id);
+});
+
 test('la escena guarda sitio para cada tropa de cada etapa y suma las que comparten figura', () => {
   for (const {donde, b, e, espiritu, filas} of conMedidas.flatMap(etapas)) {
     const sitios = Ejercito.plan(b), figuras = sitios.map(([k]) => k), {uds} = Ejercito.repartir(Ejercito.filasDe(b, e), espiritu), enPie = Ejercito.enPie(b, uds);

@@ -157,6 +157,7 @@ void main(){
     lobos: [[3, -.145], [3, .145], [2, -.40], [2, .4]],
     avispa: [[3, .384], [2, -.355]],
     avispaB: [[3, -.384], [2, .355]],
+    oso: [[2, -.285], [2, .3]],
     piromanos: [[2, -0.15], [2, 0.165], [1, -0.075], [1, 0.09], [2, 0.31], [2, -0.3], [1, -0.21], [1, 0.225], [1, 0.36], [1, -0.34], [2, -0.45], [2, 0.44], [1, -0.46], [1, 0.02]],
     constructos: [[3, 0.32], [3, -0.35], [2, -0.055], [3, 0.5], [3, -0.54], [2, 0.235], [2, -0.225], [2, 0.38], [2, -0.375], [1, -0.02], [1, 0.155], [1, -0.14], [1, 0.29], [1, -0.28]],
     sabuesos: [[3, -0.135], [3, 0.125], [2, 0.065]],
@@ -171,19 +172,25 @@ void main(){
   const FRENTE = [[3, .14], [3, -.15], [3, .275], [3, -.3], [2, .075], [2, -.075], [2, .205], [2, -.22], [3, .41], [3, -.44], [2, .34], [2, -.35], [1, .02], [1, .15], [1, -.12], [1, .27], [1, -.25]];
   const DETRAS = [...PUESTOS.piromanos, [2, -.06], [2, .07], [1, .29]];
   const LIBRES = [[2, .235], [2, -.225], [1, .155], [1, -.14], [3, .3], [3, -.3], [1, -.28], [1, .29], [2, .38], [2, -.375], [3, .43], [3, -.45], [1, .44], [1, -.4], [2, .07], [2, -.06]];
+  // Cuando no queda ninguno de esos, los huecos sueltos de las dos filas de atrás, del centro hacia fuera.
+  const HUECOS = [2, 1].flatMap((fila) => Array.from({ length: 28 }, (_, i) => [fila, (i % 2 ? -1 : 1) * (.02 + .024 * (i >> 1))]));
   const SEPARA = [0, .045, .065, .12];
   function repartir(plan, libre) {
-    const ocupado = [[], [], [], []], sitios = {};
-    plan.forEach(([tipo, n], i) => {
-      const vuela = VUELAN.includes(tipo), baja = ["constructos", "sabuesos"].includes(tipo), propios = [...(i ? PUESTOS[tipo] ?? [] : []), ...(CERCA.includes(tipo) ? FRENTE : DETRAS)];
-      sitios[tipo] = [];
-      for (const [fila, dx] of vuela ? PUESTOS[tipo] : [...propios, ...LIBRES]) {
-        if (sitios[tipo].length === n) break;
+    const ocupado = [[], [], [], []], sitios = {}, [primera, ...otras] = plan, pocas = ([, n]) => n < 7;
+    // La primera escoge sus seis mejores sitios y deja pasar a las que son pocas, de menos a más. Si no, una tropa numerosa las dejaría fuera.
+    const turnos = primera ? [[primera[0], Math.min(6, primera[1])], ...otras.filter(pocas).sort((a, b) => a[1] - b[1]), primera, ...otras.filter((p) => !pocas(p))] : [];
+    turnos.forEach(([tipo, n]) => {
+      const vuela = VUELAN.includes(tipo), baja = ["constructos", "sabuesos"].includes(tipo), propios = [...(tipo !== primera[0] ? PUESTOS[tipo] ?? [] : []), ...(CERCA.includes(tipo) ? FRENTE : DETRAS)];
+      sitios[tipo] ??= [];
+      for (const sitio of vuela ? PUESTOS[tipo] : [...propios, ...LIBRES, ...HUECOS]) {
+        const [fila, dx] = sitio;
+        if (sitios[tipo].length >= n) break;
+        if (sitios[tipo].includes(sitio)) continue;
         // Delante del todo nadie se planta encima de la invocadora.
         if (!vuela && !baja && dx < libre) continue;
         if (!vuela && (ocupado[fila].some((x) => Math.abs(x - dx) < SEPARA[fila]) || (fila === 3 && Math.abs(dx) < .11))) continue;
         if (!vuela) ocupado[fila].push(dx);
-        sitios[tipo].push([fila, dx]);
+        sitios[tipo].push(sitio);
       }
     });
     return sitios;

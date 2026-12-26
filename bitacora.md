@@ -327,3 +327,21 @@ Las Guardias vaal ganan y no entran: son el ejército de la Bruja. La guía lo d
 **No entra en el equipo de referencia.** Las notas sobre 100 no cambian: es una mejora aparte, como la Exigencia del Soberano pálido.
 
 **Sin comprobar.** El precio. Son joyas raras y poe.ninja no las tasa.
+
+## 26-12-2026 · Cada tropa con su cuerpo
+
+**Decisión.** Las once tropas que salían como llamas y el Druida tienen figura propia, con el estilo aprobado el 24-12-2026. En la portada manda la clase del ejército si ya tiene personaje, y si no, la Bruja.
+
+**Qué ha cambiado.**
+
+- El taller tiene dos piezas nuevas. `esbirro.py` lleva las manos y los pies del esqueleto a donde se le diga, y `bestia.py` hace la piel, el pelo y los cuernos de un animal. Con ellas, cada receta ocupa unas cien líneas.
+- `rig.py` pone la articulación de la cadera junto a la rodilla. No se ha tocado, porque movería las figuras ya publicadas: `esbirro.py` la recoloca.
+- `coleccion.py --grafica` calcula con la tarjeta de vídeo. Una pose pasa de varios minutos a medio.
+- Una tropa numerosa dejaba sin sitio en la escena a las que van solas: el texto decía «1 clérigo» y no se veía. Ahora cogen sitio antes de que la primera llene la nave.
+- Cada etapa se forma con la tropa que la encabeza. En la campaña del Muro de brutos salen delante los desgarradores.
+
+**Comprobado.** Los dieciocho ejércitos en sus tres etapas, las veintitrés fichas con todas sus poses, y 60 cuadros por segundo a 1080p con tarjeta de vídeo.
+
+**Sin comprobar.** Un teléfono de verdad.
+
+**Queda.** Tres llamas: el recipiente de espíritu, el elemental de sangre y el genio de arena. Y los personajes de las demás clases.
