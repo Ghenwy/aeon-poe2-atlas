@@ -37,6 +37,9 @@ test('dentro del juego, cada hueco del inventario tiene algo que decir en todos 
     for (const [h, l] of Object.entries(huecos)) { let sigue = 1; for (const {level_interval: [de, a], additional_text: t} of l) { assert.equal(de, sigue, `${id}, ${h}`); assert.ok(a >= de && /^<gold>\{[^}]+\}\n/.test(t) && !/undefined|\{\w+:/.test(t), `${id}, ${h}: ${t}`); sigue = a + 1; } assert.equal(sigue, 101, `${id}, ${h}`); }
   }
 });
+test('sin el cetro que trae a los guerreros esqueleto, quien los lleva de tropa pierde mucho más', () => {
+  const cetro = id => EQUIPO.builds[id].campana.filas.find(f => f.inv === 'Offhand1' && f.clase === 'raro').pierde; assert.ok(cetro('bruja-guerreros') > cetro('bruja-tormenta') + 15, `${cetro('bruja-guerreros')} y ${cetro('bruja-tormenta')}`);
+});
 test('la tabla de modificadores no pone en un anillo lo que solo sale en un cinturón', () => {
   const filas = [...lee('objetos.html').matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><td>(?:prefijo|sufijo)<\/td>/g)].map(m => [m[1], m[2]]); assert.ok(filas.length > 12, `${filas.length} filas`);
   assert.deepEqual(filas.filter(x => x[1] === 'Daño con órdenes'), [['Cinturón del Génesis', 'Daño con órdenes']]);

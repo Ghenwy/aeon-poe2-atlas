@@ -2,6 +2,13 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Lo que vale de verdad un Cetro traqueteante
+
+### Guías
+
+- **Corregido en la Bruja: el Cetro traqueteante vale más de lo que decíamos.** La lista de objetos no contaba los guerreros esqueleto que trae su base. Quien los lleva de tropa pierde sin él un 64 % de su ejército en campaña, no un 38 %. En los demás sube entre uno y once puntos.
+- **Corregido en Objetos.** El daño con órdenes sale en los cinturones del Árbol del Génesis, no en los anillos.
+
 ## 26-12-2026 · Cada esbirro con su cuerpo, y la Hechicera
 
 ### Portal · 0.6.0
