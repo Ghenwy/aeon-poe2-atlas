@@ -32,7 +32,8 @@ El portal no guarda cifras propias. Si cambia la fuente, cambia la portada.
 |---|---|
 | Ejércitos, costes, unidades, medidas de daño y clases con guía | `guias/datos/atlas.js`, que escribe el generador de guías |
 | Árbol, pasivas de esbirros y cercanía de cada clase | `js/datos-arbol.js`, generado con el árbol oficial |
-| Mejoras del acto I y zonas | `pathfinder/src/act1.js` |
+| Mejoras permanentes de los seis actos | `pathfinder/src/permanents.js` |
+| Qué ha quedado atrás | `pathfinder/src/left.js`, con las zonas de `areas.js` |
 | Lo que ya has recogido | El navegador del jugador, donde lo guarda PathFinder. No sale de ahí |
 | Colores del botín | Los filtros de `filtros/1.0.3a/invocador/` |
 
