@@ -6,7 +6,7 @@
  "ascendancy": "Huntress2",
  "passives": [
   {
-   "id": "huntress_class_start1",
+   "id": "projectiles15",
    "additional_text": "<gold>{Punto 1 de 110}\nTramo: Relación de confianza"
   },
   {
