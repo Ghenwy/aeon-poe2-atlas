@@ -206,7 +206,8 @@ if __name__ == "__main__":
             page.set_default_timeout(4000)
             exercise(page)
             with tempfile.TemporaryDirectory() as folder:
-                page = browser.new_context(viewport={"width": width, "height": 800}).new_page()
-                page.set_default_timeout(4000)
+                # The wall of lights is not part of this test and is slow without a graphics card.
+                page = browser.new_context(viewport={"width": width, "height": 800}, reduced_motion="reduce").new_page()
+                page.set_default_timeout(8000)
                 web(page, folder)
         browser.close()
