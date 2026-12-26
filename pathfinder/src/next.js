@@ -17,7 +17,7 @@ function Next({ARBOL,PASIVAS,EJERCITOS,ATLAS,Arbol,Registro,Motor,Plan}){
   function character(text,hero){
     const reader=Registro(tree);
     reader.lee(text);
-    const everyone=reader.personajes(true);
+    const everyone=reader.personajes();
     return (hero?everyone.find(one=>one.id===hero):everyone[0])||null;
   }
   // Armies with a guide for that class. First, the one which shares more with

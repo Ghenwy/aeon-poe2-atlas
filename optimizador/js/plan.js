@@ -32,6 +32,53 @@ function Plan(M, A, E) {
     return { sale, quedan };
   }
 
+  // De unas pasivas, las que se pueden ir devolviendo sin cortar el árbol, de punta en punta
+  const unido = (G, lista) => !enOrden(G, lista).quedan.length;
+  function puntas(G, tiene, cuales) {
+    const faltan = new Set(cuales), sale = [];
+    let hoy = tiene;
+    for (let i; (i = [...faltan].findLast((x) => unido(G, hoy.filter((y) => y !== x)))) !== undefined;) { faltan.delete(i); sale.push(i); hoy = hoy.filter((y) => y !== i); }
+    return sale;
+  }
+
+  /* Lo que ya se tiene y sirve en el árbol nuevo no se devuelve, aunque se quede sin camino: antes se pone el camino nuevo.
+     sirven: esas pasivas. caben: puntos que tiene en total. hay: los que puede reunir antes de poner ese camino.
+     Devuelve las que se quedan, y las que hay que poner para unirlas */
+  function puente(G, arbol, sirven, caben, hay) {
+    const nuevo = new Set(arbol), unidas = new Set([G.raiz]), faltan = new Set(sirven), quedan = [], pon = [];
+    const sitio = () => caben - quedan.length - pon.length;
+    const contagia = () => { for (const x of unidas) for (const y of G.adj[x]) if (faltan.has(y) && sitio() > 0) { faltan.delete(y); unidas.add(y); quedan.push(y); } };
+    for (contagia(); faltan.size; contagia()) {
+      // El trozo más cercano que aún está suelto, y el camino hasta él por el árbol nuevo
+      const viene = new Map([...unidas].map((x) => [x, null])), camino = [];
+      let meta;
+      for (const x of viene.keys()) { if (faltan.has(x)) { meta = x; break; } for (const y of G.adj[x]) if (nuevo.has(y) && !viene.has(y)) viene.set(y, x); }
+      if (meta === undefined) break;
+      for (let x = viene.get(meta); !unidas.has(x); x = viene.get(x)) camino.unshift(x);
+      const trozo = new Set([meta]);
+      for (const x of trozo) for (const y of G.adj[x]) if (faltan.has(y)) trozo.add(y);
+      // Si no llegan los puntos, hay que soltar alguna pasiva un momento. Compensa si son menos que las del trozo
+      if (camino.length < sitio() && pon.length + camino.length - hay < trozo.size) for (const x of camino) { unidas.add(x); pon.push(x); }
+      else { hay += trozo.size; for (const x of trozo) faltan.delete(x); }
+    }
+    return { quedan, pon };
+  }
+
+  /* El orden del cambio: lo que se devuelve antes de poner el camino nuevo, y lo que se suelta un momento si faltan puntos para él.
+     null: no hay manera sin cortar el árbol */
+  function previo(G, tiene, quedan, camino, libres) {
+    const sobran = tiene.filter((i) => !quedan.includes(i)), prestadas = [];
+    if (camino.length && libres >= camino.length) return { antes: [], prestadas };
+    const antes = puntas(G, tiene, sobran);
+    let hoy = tiene.filter((i) => !antes.includes(i)), luego = [...quedan, ...camino];
+    while (libres + antes.length + prestadas.length < camino.length) {
+      const sin = (l, x) => l.filter((y) => y !== x), i = quedan.findLast((x) => hoy.includes(x) && unido(G, sin(hoy, x)) && unido(G, sin(luego, x)));
+      if (i === undefined) return null;
+      prestadas.push(i); hoy = sin(hoy, i); luego = sin(luego, i);
+    }
+    return { antes, prestadas };
+  }
+
   /* Alarga una lista de pasivas hasta «hasta» puntos con lo que más ejército da. st: lo que da cada una. base: lo que se tiene sin gastar puntos */
   function alarga(c, fijos, hasta, U, { st = c.G.st, base = {}, segs, semilla }) {
     const G = { ...c.G, st }, suma = (l) => l.reduce((s, i) => M.suma(s, st[i]), { ...base }), dentro = new Set(fijos), guia = [...fijos];
@@ -52,51 +99,55 @@ function Plan(M, A, E) {
     // Si al registro le falta un trozo, quedan pasivas sueltas: se unen por el camino más corto
     let { sale: tiene, quedan } = enOrden(G, suyas), supuestas = [];
     if (quedan.length) { const todas = M.obliga(G, c.campana, suyas); supuestas = todas.filter((i) => !suyas.includes(i)); tiene = enOrden(G, todas).sale; }
-    const n = tiene.length, hasta = Math.min(maximo(b), Math.max(N2, Math.max(puntos, n) + 5));
+    // fondo: con cuántos puntos se mide el final. Los de la guía, o los que ya tenga si son más
+    const n = tiene.length, lleno = Math.max(puntos, n), fondo = Math.max(N2, n), hasta = Math.min(maximo(b), Math.max(N2, lleno + 5));
+    const enGuia = tiene.every((i) => c.ruta.includes(i)) || c.ruta.every((i) => tiene.includes(i));
 
     // La unción de la guía, salvo que esa pasiva ya esté comprada
     const uncion = [b.uncion, ...b.unciones].find((id) => !tiene.includes(G.ix[id])) ?? b.uncion, unge = M.lee(G.N[uncion]), sinUncion = G.st.slice();
     sinUncion[G.ix[uncion]] = null;
     const suma = (l, base = {}) => l.reduce((s, i) => M.suma(s, G.st[i]), { ...base });
     // Hasta N1 puntos se mide con equipo de campaña. Después, con el del final y la unción puesta
-    const vale = (l, cuantos = l.length) => cuantos <= N1 ? c.campana(suma(l)) : c.final(suma(l, unge)), alFinal = (l) => vale(l.slice(0, N2), N2);
+    const vale = (l, cuantos = l.length) => cuantos <= N1 ? c.campana(suma(l)) : c.final(suma(l, unge)), alFinal = (l) => vale(l.slice(0, fondo), fondo);
 
     const tal = alarga(c, alarga(c, tiene, Math.max(n, N1), c.campana, { segs: segs * 0.3, semilla }), hasta, c.final, { st: sinUncion, base: unge, segs: segs * 0.7, semilla });
 
     /* Devolviendo: cada pasiva suya lleva una marca, y la nota baja por cada marca que falta */
     let otro = null;
-    if (tiene.some((i) => !c.ruta.includes(i))) {
+    if (!enGuia) {
       const marca = (st) => { const m = st.slice(); for (const i of tiene) m[i] = { ...(m[i] || {}), suya: 1 }; return m; }, con = (U) => (s) => U(s) - PEAJE * (n - (s.suya || 0));
       const busca = (fijos, meta, U, st, base, t) => {
-        const r = M.resuelve({ ...G, st: marca(st) }, meta, con(U), { segs: t, semilla, fijos, base }), guia = c.ruta.slice(0, meta), nota = (l) => con(U)(l.reduce((s, i) => M.suma(s, marca(st)[i]), { ...base }));
+        const r = M.resuelve({ ...G, st: marca(st) }, meta, con(U), { segs: t, semilla, fijos, base }), guia = meta > c.ruta.length ? alarga(c, c.ruta, meta, U, { st, base, segs: t * 0.3, semilla }) : c.ruta.slice(0, meta), nota = (l) => con(U)(l.reduce((s, i) => M.suma(s, marca(st)[i]), { ...base }));
         return guia.length === meta && !fijos.some((i) => !guia.includes(i)) && nota(guia) > r.u - RUIDO ? guia : G.ids.map((_, i) => i).filter((i) => r.T[i] && i !== G.raiz);
       };
       const antes = n < N1 ? busca([], N1, c.campana, G.st, {}, segs * 0.4) : [];
-      const arbol = busca(antes, N2, c.final, sinUncion, unge, segs * 0.8), quedan = enOrden(G, tiene.filter((i) => arbol.includes(i))).sale, T = new Uint8Array(G.ids.length);
+      const arbol = busca(antes, fondo, c.final, sinUncion, unge, segs * 0.8), sirven = tiene.filter((i) => arbol.includes(i)), libres = lleno - n, T = new Uint8Array(G.ids.length);
+      let { quedan, pon } = puente(G, arbol, sirven, lleno, libres + puntas(G, tiene, tiene.filter((i) => !arbol.includes(i))).length), orden = previo(G, tiene, quedan, pon, libres);
+      if (!orden) { quedan = enOrden(G, sirven).sale; pon = []; orden = previo(G, tiene, quedan, pon, libres); }
       for (const i of [G.raiz, ...arbol]) T[i] = 1;
-      const primero = M.orden(G, T, c.campana, quedan).slice(0, Math.max(quedan.length, N1)), ruta = alarga(c, M.orden({ ...G, st: sinUncion }, T, c.final, primero), hasta, c.final, { st: sinUncion, base: unge, segs: segs * 0.3, semilla });
-      const quita = tiene.filter((i) => !quedan.includes(i));
-      if (quita.length) otro = { ruta, quedan, quita: porLasPuntas(G, tiene, quita) };
+      const primero = M.orden(G, T, c.campana, [...quedan, ...pon]).slice(0, Math.max(quedan.length + pon.length, N1)), ruta = alarga(c, M.orden({ ...G, st: sinUncion }, T, c.final, primero), hasta, c.final, { st: sinUncion, base: unge, segs: segs * 0.3, semilla });
+      const sobran = tiene.filter((i) => !quedan.includes(i));
+      if (sobran.length) {
+        const { antes, prestadas } = orden, resto = tiene.filter((i) => !antes.includes(i) && !prestadas.includes(i));
+        const pasos = [{ quita: [...antes, ...prestadas] }, { pon }, { quita: puntas(G, [...resto, ...pon], sobran.filter((i) => !antes.includes(i))) }, { pon: [...prestadas.reverse(), ...ruta.slice(quedan.length + pon.length, lleno)] }];
+        // Si no deja al ejército mejor, ni hoy ni al final, no hay nada que proponer
+        const mejor = (a, b) => a > b + RUIDO, [luego, sin] = [alFinal(ruta), alFinal(tal)];
+        if (mejor(luego, sin) || (mejor(vale(ruta.slice(0, n)), vale(tiene)) && !mejor(sin, luego))) otro = { ruta, quedan, pasos: pasos.filter((p) => (p.quita ?? p.pon).length) };
+      }
     }
 
-    const lleno = Math.max(puntos, n), ahora = Math.max(vale(tiene), vale(c.ruta.slice(0, n)), otro ? vale(otro.ruta.slice(0, n)) : -Infinity), fin = Math.max(alFinal(tal), alFinal(c.ruta), otro ? alFinal(otro.ruta) : -Infinity), sobre100 = (x, tope) => Math.round(Math.min(1, Math.exp(x - tope)) * 100);
-    const describe = (ruta, desde, mio) => ({
-      ruta: ruta.map((i) => +G.ids[i]), desde, nota: { ahora: sobre100(mio, ahora), final: sobre100(alFinal(ruta), fin) }, tramos: tramos(c, ruta, desde, vale), ...atributos(c, ruta, desde, ficha),
+    const ahora = Math.max(vale(tiene), vale(c.ruta.slice(0, n)), otro ? vale(otro.ruta.slice(0, n)) : -Infinity), fin = Math.max(alFinal(tal), alFinal(c.ruta), otro ? alFinal(otro.ruta) : -Infinity), sobre100 = (x, tope) => Math.round(Math.min(1, Math.exp(x - tope)) * 100);
+    // Al devolver atributos, los números de la ficha dejan de valer
+    const daAtributos = (i) => G.N[G.ids[i]].isGenericAttribute || /^\+\d+ to .*(?:Strength|Dexterity|Intelligence|Attributes)/m.test((G.N[G.ids[i]].stats ?? []).join("\n"));
+    const describe = (ruta, desde, mio, ficha) => ({
+      ruta: ruta.map((i) => +G.ids[i]), desde, nota: { ahora: sobre100(mio, ahora), final: sobre100(alFinal(ruta), fin) }, tramos: tramos(c, ruta, desde, vale), ...atributos(c, ruta, desde, ficha), conFicha: !!ficha,
     });
+    const claves = (l) => l.map((i) => +G.ids[i]);
     return {
-      ejercito, uncion, puntos: lleno, libres: lleno - n, supuestas: supuestas.map((i) => +G.ids[i]), fuera, enGuia: tiene.every((i) => c.ruta.includes(i)),
-      tal: describe(tal, n, vale(tiene)), devolver: otro && { ...describe(otro.ruta, otro.quedan.length, vale(otro.ruta.slice(0, n))), quita: otro.quita.map((i) => +G.ids[i]) },
+      ejercito, uncion, puntos: lleno, libres: lleno - n, supuestas: claves(supuestas), fuera, enGuia,
+      tal: describe(tal, n, vale(tiene), ficha),
+      devolver: otro && { ...describe(otro.ruta, otro.quedan.length, vale(otro.ruta.slice(0, n)), otro.pasos.some((p) => p.quita?.some(daAtributos)) ? null : ficha), quita: claves(otro.pasos.flatMap((p) => p.quita ?? [])), pasos: otro.pasos.map((p) => (p.quita ? { quita: claves(p.quita) } : { pon: claves(p.pon) })) },
     };
-  }
-
-  // Lo que se devuelve, empezando por las puntas: así lo que queda sigue unido en cada paso
-  function porLasPuntas(G, tiene, quita) {
-    const dentro = new Set(tiene), faltan = new Set(quita), orden = [];
-    while (faltan.size) {
-      const punta = [...faltan].reverse().find((i) => enOrden(G, [...dentro].filter((j) => j !== i)).quedan.length === 0) ?? [...faltan].pop();
-      faltan.delete(punta); dentro.delete(punta); orden.push(punta);
-    }
-    return orden;
   }
 
   // Parte lo que queda en tramos: el camino hasta cada pasiva con nombre propio o hueco de joya, y lo que gana el ejército con cada uno

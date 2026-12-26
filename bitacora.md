@@ -373,3 +373,13 @@ Las Guardias vaal ganan y no entran: son el ejército de la Bruja. La guía lo d
 **Comprobado.** Las posiciones de todos los elementos de nueve páginas en los dos motores, comparadas con Chrome a 390 y 1440 píxeles. Y todos los botones de esas páginas en Firefox.
 
 **Sin comprobar.** Un iPhone de verdad, y Firefox con su propia ventana y la gráfica del equipo.
+
+## 26-12-2026 · El optimizador, recorrido como un jugador nuevo
+
+**Qué se ha mirado.** Los veinte ejércitos, con la Hechicera que aún no está publicada, del primer punto al último: 2.466 situaciones. Y 147 personajes que no siguen la guía: quien va a por el notable más cercano, quien reparte al azar y quien llevaba otro ejército de su clase.
+
+**Qué se ha encontrado.** Todo lo que aconseja se puede comprar en ese momento, salvo a la Exploradora antes de ascender. Pero en 92 de los 147 mandaba devolver pasivas que luego hacía poner otra vez: las daba por perdidas en cuanto se quedaban sin camino.
+
+**Decisión.** El cambio se da en orden: devolver lo que sobra, poner el camino nuevo, devolver el viejo y poner el resto. Con 20 puntos o menos no siempre llega para el camino nuevo, y entonces sale mejor empezar otra vez: a ese nivel cuesta poco oro.
+
+**Sin comprobar.** El precio en oro de cada punto devuelto y si el juego deja encadenar los cuatro pasos sin cerrar el árbol.

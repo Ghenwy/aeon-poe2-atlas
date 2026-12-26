@@ -6,7 +6,7 @@ Responde a «¿dónde pongo el siguiente punto?» con el personaje del jugador d
 
 1. **Lee el personaje.** De `Client.txt`, de un código de Path of Building o a mano, tocando el árbol.
 2. **Calcula el reparto** con el motor de las [guías](../guias/LEEME.md). Quien sigue la ruta de la guía recibe la misma ruta. A quien se salió se le busca otra desde donde está, en unos segundos.
-3. **Compara devolver puntos** con seguir igual. Pide que cada punto devuelto rinda al menos un 0,5 % al final.
+3. **Compara devolver puntos** con seguir igual. Pide que cada punto devuelto rinda al menos un 0,5 % al final. Lo que sirve no se devuelve: antes se pone el camino nuevo. Son cuatro pasos como mucho, y en todos el árbol sigue unido.
 4. **Elige los atributos** según lo que piden las gemas de asistencia. Con los tres números de la ficha del personaje, la cuenta usa su equipo de verdad.
 5. **Escribe un `.build`** con esa ruta para el planificador del juego.
 

@@ -3,7 +3,7 @@
    const mapa = Mapa(caja, { dibujo, alTocar(id), sobre(id), margen() })
      alTocar: han pulsado una pasiva. sobre: qué texto enseñar al señalarla, o null
      margen: lo que tapa la página por cada lado, en píxeles: { arriba, abajo, izquierda, derecha }
-   mapa.poner({ inicios, tiene, ruta, libres, quita, nombre })   lo que hay que dibujar
+   mapa.poner({ inicios, tiene, ruta, hoy, quita, nombre })   lo que hay que dibujar. ruta: primero lo que se tiene, después las «hoy» que tocan, y el resto
    mapa.encender()      enciende el recorrido desde el inicio, en el orden en que se puso
    mapa.ver(ids)        lleva la cámara hasta esas pasivas. Sin nada, enseña todo lo tuyo
    mapa.senalar(ids)    marca unas pasivas mientras las señalas en la lista */
@@ -80,7 +80,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
   };
 
   /* ---------- Dibujo ---------- */
-  let estado = { inicios: [], tiene: new Set(), ruta: [], orden: new Map(), libres: 0, quita: new Set(), nombre: () => "" }, senaladas = new Set(), camino = [], prende = null;
+  let estado = { inicios: [], tiene: new Set(), ruta: [], orden: new Map(), hoy: 0, quita: new Set(), nombre: () => "" }, senaladas = new Set(), camino = [], prende = null;
   function repinta(todo) { if (todo) sucio = true; if (!pedido && visible) pedido = requestAnimationFrame(pinta); }
 
   function prepara(c) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); const s = cam.z * dpr; c.setTransform(s, 0, 0, s, (W / 2) * dpr - cam.x * s, (H / 2) * dpr - cam.y * s); c.lineCap = "round"; }
@@ -109,7 +109,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
 
   function pintaLoTuyo(t, fino, seVe, deCerca) {
     prepara(v);
-    const { orden, ruta, tiene, libres, quita, inicios } = estado, n0 = tiene.size, hoy = Math.max(1, libres), pulso = quieto.matches ? 0.6 : 0.5 + Math.sin(t / 420) * 0.5;
+    const { orden, ruta, tiene, hoy, quita, inicios } = estado, n0 = tiene.size, pulso = quieto.matches ? 0.6 : 0.5 + Math.sin(t / 420) * 0.5;
     // Al encender, la chispa recorre las pasivas en el orden en que se pusieron
     let hasta = Infinity;
     if (prende) { hasta = ((t - (prende.ini ??= t)) / prende.dura) * n0; if (hasta >= n0) { prende = null; hasta = Infinity; } }
@@ -230,7 +230,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
 
   return {
     ver, vecinos,
-    poner({ inicios, tiene, ruta, libres = 0, quita = [], nombre }) { estado = { inicios, tiene: new Set(tiene), ruta, orden: new Map(ruta.map((id, k) => [id, k])), libres, quita: new Set(quita), nombre }; esconde(); repinta(); },
+    poner({ inicios, tiene, ruta, hoy = 0, quita = [], nombre }) { estado = { inicios, tiene: new Set(tiene), ruta, orden: new Map(ruta.map((id, k) => [id, k])), hoy, quita: new Set(quita), nombre }; esconde(); repinta(); },
     encender() { if (!quieto.matches && estado.tiene.size) { prende = { dura: Math.min(2600, 500 + estado.tiene.size * 42) }; repinta(); } },
     senalar(ids = []) { senaladas = new Set(ids); repinta(); },
     esconde,

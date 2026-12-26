@@ -49,7 +49,7 @@ def comprobar(t, ancho):
 
     # La Rastreadora compra desde el inicio de otra clase, pero no antes de ascender
     t.locator('#ejercito').select_option('exploradora-marabunta')
-    lista(t)
+    assert lista(t) == [], 'No se aconseja lo que aún no se puede comprar'
     assert 'hasta tu primera ascendencia' in t.locator('#siguiente').inner_text()
     assert t.locator('#llevas').get_attribute('max') == '116'
     t.locator('#ejercito').select_option('bruja-tormenta')
@@ -131,8 +131,23 @@ def comprobar(t, ancho):
     lista(t)
     assert t.locator('.opcion').count() == 2 and t.locator('.opcion.recomendada').count() == 1
     antes = int(t.locator('#nota').inner_text())
+    for k in 'FDI':
+        t.locator('#tiene-' + k).fill('60')
+        t.locator('#tiene-' + k).blur()
+    lista(t)
     t.get_by_role('button', name='Ver este camino').click()
-    assert int(t.locator('#nota').inner_text()) > antes and 'Primero devuelve' in t.locator('#siguiente').inner_text()
+    assert int(t.locator('#nota').inner_text()) > antes and t.locator('#veredicto').is_visible()
+    # El cambio, paso a paso: se devuelve lo que sobra, se pone el camino y al final no queda nada suelto
+    pasos = int(re.search(r'Paso 1 de (\d)', t.locator('#siguiente').inner_text())[1])
+    for k in range(pasos):
+        texto = t.locator('#siguiente').inner_text()
+        assert f'Paso {k + 1} de {pasos}' in texto and re.search(r'(Devuelve|Pon) \d+ punto', texto), texto
+        assert t.locator('#devolver').is_visible() == (k == 0)
+        t.get_by_role('button', name=re.compile('Ya los he (devuelto|puesto)')).click()
+    t.wait_for_function("!document.querySelector('#siguiente').textContent.includes('Paso ')")
+    lista(t)
+    assert t.locator('#puntos').inner_text().startswith('35 puntos en el árbol, todos gastados') and int(t.locator('#nota').inner_text()) > antes, t.locator('#ficha').inner_text()
+    assert t.locator('#tiene-I').input_value() == '', 'Los tres números de antes de devolver puntos ya no valen'
 
     # Una clase sin ejército lo dice y no inventa nada
     sube(t, [['Sombra', 5, 0, t.evaluate("() => { const A = Arbol(ARBOL, PASIVAS); return [A.vecinos[A.clase('Shadow').inicio][0]]; }"), []]])
@@ -168,9 +183,22 @@ def comprobar(t, ancho):
     sube(t, [['Tiradora', 35, 0, suya['ruta'][:3], ['AscendancyRanger1Small1']]])
     t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('3 ')")
     lista(t)
+    assert t.locator('#siguiente .toca').count() == 0 and t.locator('#nota').inner_text() == '?' and t.locator('#pasos .tramo').first.inner_text().startswith('1 a ')
     assert 'solo puede comprar la Rastreadora' in t.locator('#siguiente').inner_text() and 'te sirve igual' not in t.locator('#siguiente').inner_text() and t.locator('#devolver').is_hidden()
     t.locator('#olvidar').click()
     t.locator('#entrar').wait_for()
+
+    # Quien empieza: un personaje que aún no ha puesto ninguna pasiva, y un registro sin nadie todavía
+    sube(t, [['Bruja', 3, 0, [], []]])
+    t.wait_for_function("document.querySelector('#puntos').textContent.includes('0 puntos en el árbol y 2 sin gastar')")
+    lista(t)
+    assert t.locator('#nombre').inner_text() == 'Bruja, nivel 3' and 'Tienes 2 puntos para poner' in t.locator('#siguiente').inner_text()
+    t.locator('#olvidar').click()
+    t.locator('#entrar').wait_for()
+    recien = '2026/12/26 10:00:00 123 abc [INFO Client 7] Connected to x.login.example in 1ms.\r\n2026/12/26 10:00:01 123 abc [DEBUG Client 7] Generating level 1 area "G1_1" with seed 3\r\n'
+    t.locator('#archivo').set_input_files({'name': 'Client.txt', 'mimeType': 'text/plain', 'buffer': recien.encode()})
+    t.wait_for_function("document.querySelector('#aviso').textContent.includes('Sube a nivel 2')")
+    t.locator('#aviso').wait_for()
 
     # Un código de Path of Building, y uno que no lo es
     t.get_by_text('Tengo un código').click()
@@ -203,7 +231,7 @@ with sync_playwright() as p:
         c = navegador.new_context(viewport={'width': ancho, 'height': 900}, reduced_motion='reduce' if ancho == 820 else 'no-preference', locale='es-ES')
         c.add_init_script('delete window.showSaveFilePicker')  # sin él, guarda con una descarga normal, como Firefox
         t = c.new_page()
-        t.set_default_timeout(9000)
+        t.set_default_timeout(20000)  # con el PC ocupado, las cuentas tardan más
         fallos, pedidos = [], []
         t.on('pageerror', lambda e: fallos.append(str(e)))
         t.on('console', lambda m: fallos.append(m.text) if m.type == 'error' else None)

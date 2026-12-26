@@ -25,8 +25,13 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Corregido en la Bruja.** Destrucción controlada deja sin críticos a quien la lleva, y no lo descontábamos. Solo la usan los magos esqueleto, y ningún ejército cambia más de un punto.
 - **Corregido: ni el Pirómano tira tres bombas por la calidad de su gema, ni caben 14 zombis.** Son dos efectos que solo tiene el Legionario gemita, y los contábamos en la Bruja. Legión de fuego baja de 53 a 39 sobre 100 andando y de 64 a 54 contra jefes; El aquelarre, de 51 a 43 y de 64 a 59; Los que no mueren, de 55 a 48 y de 57 a 48, y en campaña de 83 a 70. Si llevas Pirómanos, cambia Armamento elemental II por Disparo múltiple II: con ella sí tiran tres.
 
-### Optimizador y filtros
+### Optimizador · 0.3.0, y filtros
 
+- **Al cambiar de camino ya no devuelves lo que te sirve.** Primero devuelves lo que sobra, después pones el camino nuevo y así conservas el resto. La página te lleva paso a paso. En 147 personajes de prueba, los puntos devueltos de más bajan de 913 a 104.
+- Si devolver puntos no mejora nada, ya no lo propone. Antes lo hacía con quien había acabado la ruta y seguía subiendo.
+- **Vale desde el nivel 2**, aunque aún no hayas puesto ninguna pasiva.
+- La Exploradora sin ascender ya no recibe consejos que no puede comprar todavía.
+- Al devolver puntos olvida los tres atributos que copiaste, porque han cambiado.
 - La Hechicera sale en el optimizador y tiene su filtro. Son dieciocho ejércitos que comparar.
 
 ### PathFinder
