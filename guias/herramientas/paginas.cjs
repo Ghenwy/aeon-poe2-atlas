@@ -15,6 +15,8 @@ const pie = C => `<footer class="pie"><div class="dentro"><p>Parche ${C.parche}.
 // La entrada de cada página: la nave del portal, con profundidad y la luz de una familia
 const umbral = (titulo, texto, datos = 'data-escena="nave" data-luz="brasa"', antes = '') => `<section class="umbral" ${datos}><div class="escena-fondo" aria-hidden="true"></div><div>${antes}<h1>${titulo}</h1><p class="entrada">${texto}</p></div></section>`;
 const ESCENA = raiz => ['aeon', 'escena'].map(f => `<script src="${raiz}../portal/js/${f}.js"></script>`).join('\n'), LEGION = raiz => ['datos-renders', 'legion'].map(f => `<script src="${raiz}../portal/js/${f}.js"></script>`).join('\n');
+// Deja a la vista un solo ejército en cuanto se han leído todos. Si espera a web/guia.js, el móvil coloca antes los nueve de la Bruja y tarda un segundo más en responder
+const SOLO_UNO = `<script>{const l=[...document.querySelectorAll('.build')],v=document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest('.build')??l[0];for(const b of l)b.hidden=b!==v}</script>`;
 // Espacio fijo entre cifra y %, solo en el texto visible
 const cifras = s => s.replace(/>([^<]+)</g, (_, t) => '>' + t.replace(/(\d)[ \u00a0]?%/g, '$1\u00a0%') + '<');
 const doc = (titulo, desc, raiz, cuerpo, scripts = '') => `<!doctype html>
@@ -135,7 +137,7 @@ exports.clase = (cl, C, B) => {
 <main id="contenido" class="guia" data-espina>${umbral(h(k.n), h(k.lema), entrada(cl, bs[0].id), '<p class="ruta"><a href="../index.html">Clases</a></p>')}
 ${k.nucleo ? elegir(bs) + '\n' + nucleo(k) + '\n' + (k.domar ? domar(k, bs) + '\n' : '') + matriz(k, B) + (k.aguante ? '\n' + aguantas(k.aguante) : '') : ''}
 ${bs.length > 1 ? `<nav class="pestanas" id="guias" aria-label="Guías de ${h(k.n)}">${bs.map(b => `<a href="#${b.id}" style="--f:var(--${luz(b.id)})">${retrato(suyas(b.id)[0], '../')}<b>${h(b.t.nombre)}</b><span>${h(b.t.tropa || b.asc)}</span></a>`).join('')}</nav>` : ''}
-${bs.map(b => build(b, C)).join('\n')}
+${bs.map(b => build(b, C)).join('\n')}${bs.length > 1 ? '\n' + SOLO_UNO : ''}
 ${extra}
 ${k.fuera ? fuera(k.fuera) + '\n' : ''}<nav class="otras" aria-label="Otras clases">${orden.map(o => o === cl ? '' : `<a href="${o}.html">${h(C.clases[o].n)}</a>`).join('')}</nav></main>
 ${pie(C)}`, `<script src="../datos/arbol.js"></script>\n${bs.map(b => `<script src="../datos/${b.id}.js"></script>`).join('\n')}\n${LEGION('../')}\n<script src="../web/arbol.js"></script>\n<script src="../web/guia.js"></script>`);
