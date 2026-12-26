@@ -17,9 +17,9 @@ const tree=Arbol(page.ARBOL,page.PASIVAS),builds=page.EJERCITOS.builds;
 const line=body=>'2026/12/26 10:00:00 [INFO Client 1] '+body+'\n';
 const put=ids=>ids.map(id=>line('Successfully allocated passive skill id: '+tree.clave(id))).join('');
 // What trees() of log.rs writes for a character that has always been followed.
-function log(clase,level,ids,first=2){
+function log(clase,level,ids,first=2,who='85944171f73967e8'){
   let text=line('Connected to .login.');
-  for(let n=first;n<=level;n++)text+=line(': 85944171f73967e8 ('+clase+') is now level '+n);
+  for(let n=first;n<=level;n++)text+=line(': '+who+' ('+clase+') is now level '+n);
   return text+put(ids);
 }
 const witch=builds['bruja-tormenta'].ruta;
@@ -58,12 +58,22 @@ test('An army chosen for the class is followed, and one of another class is not'
   assert.equal(answer({text,armies:{Witch:'druida-nube'}}).army,'bruja-tormenta');
 });
 
+test('A character without a single passive is told its first one, not the next of another',()=>{
+  const before=log('Bruja',22,witch.slice(0,20)),after=(clase,level)=>before+log(clase,level,[],2,'af63dc4c8601ec8c');
+  const druid=answer({text:after('Druida',3)});
+  assert.deepEqual([druid.state,druid.who.name,druid.who.level,druid.done,druid.free],['ready','Druida',3,0,2]);
+  assert.equal(druid.now[0].point,1);
+  const monk=answer({text:after('Monje',2)});
+  assert.deepEqual([monk.state,monk.who.name],['guideless','Monje']);
+  // The profile of the guide knows better who is playing.
+  assert.deepEqual([answer({text:after('Monje',2),hero:'85944171f73967e8'}).who.name,answer({text:before,hero:'af63dc4c8601ec8c'}).state],['Bruja','nobody']);
+});
+
 test('A character known only in part, without a guide or without passives says so',()=>{
   assert.equal(answer({text:log('Bruja',31,witch.slice(0,30),12)}).whole,false);
   const none=answer({text:log('Monje',9,witch.slice(0,3))});
   assert.deepEqual([none.state,none.who.name],['guideless','Monje']);
   assert.ok(none.classes.includes('Bruja'));
-  assert.equal(answer({text:log('Bruja',2,[])}).state,'nobody');
   assert.equal(answer({text:''}).state,'nobody');
 });
 

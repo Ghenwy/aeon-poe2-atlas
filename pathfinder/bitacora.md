@@ -384,3 +384,12 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Elecciones.** Se pueden cambiar las siete. El mismo avance enseña cómo.
 - **Lección.** Cinco guías repetían el dato antiguo. Que lo digan muchas no lo prueba. Antes de aceptar algo, mirar también las notas de los parches de acceso anticipado.
 - **Evidencia.** 168 pruebas del motor, y la lista coincide con las 19 mejoras del árbol 1.0.1.
+
+## 26-12-2026 · Dos fallos con más de un personaje
+
+- **De dónde salen.** De la revisión automática de la propuesta 13, antes de publicar.
+- **Entradas sin nombre.** Se daban a quien se había quedado en esa zona, aunque pudiera ser un personaje que el registro nunca ha nombrado. Ahora solo si el registro ha visto empezar a todos y nadie ha aparecido en otro sitio. Con un registro real de 18 entradas sigue sabiendo quién juega.
+- **Lo que queda sin cubrir.** Un registro nuevo en el que solo sale un personaje, y otro anterior a ese registro que se quedó en la misma zona y entra sin subir de nivel. No hay nada en el registro que los distinga.
+- **Siguiente pasiva.** Contestaba por el personaje anterior si el nuevo no tenía ninguna puesta. Ahora sigue al perfil abierto, y calla si no se sabe quién ha entrado.
+- **Resumen común.** Guarda también la primera zona de cada entrada. Sin ella, la web no podía saber quién entraba.
+- **Evidencia.** 329 pruebas del proyecto, ocho del lector en Rust y los recorridos, también con el programa. Las pruebas nuevas fallan con el código anterior.
