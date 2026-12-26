@@ -1,5 +1,5 @@
 // Las builds de la Bruja: qué calcula el simulador. Los textos están en textos/bruja.cjs.
-const { etapas, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
+const { MALICIA, etapas, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
 /* Asistencias de cada tropa desde el acto 4, de más a menos importantes: en mapas caben cuatro y al final, cinco. Las de antes están en equipo.cjs.
    Cada una pide 5 de su atributo y se suman todas. Una Bruja va sobrada de Inteligencia y justa de lo demás, así que una roja o una verde tiene que rendir medio punto de daño más que la azul que quita.
    El enjambre toca a todo lo que se acerca y nadie puede apuntarle: rompe la armadura, envenena y remata, y los demás escuadrones cobran por ello */
@@ -47,34 +47,36 @@ const ASC = {
 };
 const SABUESOS = { infernal: () => 1, jauria: porEtapa(1, 3, 3) }, conMagus = asc => asc !== 'liche' && asc !== 'sangre';
 /* asc: ascendencia. grueso: la tropa que se lleva el Espíritu que sobra. con: acompañantes; mapas: los que caben en mapas. En campaña, antes: la tropa que hace de grueso hasta que llega la buena.
+   augurio: la variante que al final cambia el Cetro traqueteante por el de augurio, que da Malicia, y se queda sin los dos guerreros. No es para quien los lleva de tropa ni para la Mano de lágrimas negras
    Cada acompañante es una tropa, o [tropa, cuántas, asistencias] */
-const ejercito = ({ asc, grueso, con, mapas = con, antes = grueso, campana = ['osamenta'], mano }) => e => {
+const ejercito = ({ asc, grueso, con, mapas = con, antes = grueso, campana = ['osamenta'], mano, augurio }) => e => {
   const sopDe = t => (t === grueso && GRUESO[t]) || (SABUESOS[asc] && ARDE[t]) || SOP[t], lista = e === 'campana' ? campana : e === 'mapas' ? mapas : con;
   const tropa = x => { const [t, n = 1, s] = [].concat(x); return t.startsWith('blasfemia:') ? { t: 'blasfemia', maldice: t.split(':')[1] } : { t, ...(t === 'osamenta' ? {} : { n }), sop: engarces(e, s || sopDe(t), t) }; };
-  const ultimo = e === 'campana' ? antes : grueso, plan = [{ t: 'enjambre', sop: engarces(e, sopDe('enjambre'), 'enjambre') }, ...(conMagus(asc) ? [{ t: 'espiritus', sop: engarces(e, SABUESOS[asc] ? CALAVERAS : CALAVERAS.with(3, 'Fire Attunement'), 'espiritus') }] : []), ...(SABUESOS[asc] ? [{ t: 'sabueso', uds: SABUESOS[asc](e), sop: engarces(e, SOP.sabueso, 'sabueso') }] : []), ...(ultimo === 'guerrero' || lista.some(x => [].concat(x)[0] === 'guerrero') ? [] : [{ t: 'guerrero', n: 2, sop: [] }]), ...lista.map(tropa), { t: ultimo, n: 'resto', sop: engarces(e, ultimo === 'guerrero' ? FILA : sopDe(ultimo), ultimo) }];
+  const ultimo = e === 'campana' ? antes : grueso, plan = [{ t: 'enjambre', sop: engarces(e, sopDe('enjambre'), 'enjambre') }, ...(conMagus(asc) ? [{ t: 'espiritus', sop: engarces(e, SABUESOS[asc] ? CALAVERAS : CALAVERAS.with(3, 'Fire Attunement'), 'espiritus') }] : []), ...(SABUESOS[asc] ? [{ t: 'sabueso', uds: SABUESOS[asc](e), sop: engarces(e, SOP.sabueso, 'sabueso') }] : []), ...(ultimo === 'guerrero' || (augurio && e === 'final') || lista.some(x => [].concat(x)[0] === 'guerrero') ? [] : [{ t: 'guerrero', n: 2, sop: [] }]), ...lista.map(tropa), { t: ultimo, n: 'resto', sop: engarces(e, ultimo === 'guerrero' ? FILA : sopDe(ultimo), ultimo) }];
   const gemas = plan.filter(g => !DE_BALDE.has(g.t)).length + 1 + (mano && e !== 'campana' ? 1 : 0); if (gemas > HUECOS) throw Error(`${grueso}: ${gemas} gemas y solo hay ${HUECOS} huecos`);
   return plan;
 };
 const MALDICION = { desesperacion: 49, debilidad: 59 };
 // arbol: las builds que comparten recorrido de pasivas. Así se cambia de ejército cambiando gemas, sin rehacer el personaje
 // cambia: { sin: piezas del equipo de referencia que esta build no lleva, con: lo que da lo que lleva en su lugar }
+const AUGURIO = { variantes: { augurio: { augurio: 1 } } };
 const conEquipo = (eq, x) => x ? Object.fromEntries(Object.entries(eq).map(([e, q]) => [e, mezcla(quita(q, x.sin), x.con)])) : eq;
-const build = o => ({ clase: 'Witch', o, con: x => build({ ...o, ...x }), arbol: conMagus(o.asc) ? 'bruja-arbol-infernalista' : 'bruja-arbol-liche', perfil: {}, equipo: conEquipo(etapas('muertos', e => { const a = ASC[o.asc](e); return o.mano && e !== 'campana' ? { ...a, enemigo: { ...a.enemigo, jefe: { [o.mano]: MALDICION[o.mano] } } } : a; }, ejercito(o)), o.cambia) });
+const build = o => ({ clase: 'Witch', o, con: x => build({ ...o, ...x }), arbol: conMagus(o.asc) ? 'bruja-arbol-infernalista' : 'bruja-arbol-liche', perfil: {}, equipo: conEquipo(etapas('muertos', e => { const a = ASC[o.asc](e), n = a.enemigo || {}, critico = o.augurio && e === 'final' ? { critico: MALICIA.final } : {}; return { ...a, enemigo: { ...n, siempre: { ...n.siempre, ...critico }, ...(o.mano && e !== 'campana' ? { jefe: { [o.mano]: MALDICION[o.mano] } } : {}) } }; }, ejercito(o)), o.cambia) });
 // El mismo ejército con otra ascendencia. Sin el Magus, el hueco de las calaveras pasa a una maldición: lanzada a mano o como aura de Blasfemia. Devuelve las opciones, y se queda la mejor
 const conOtra = (id, asc) => { const { mano, ...o } = module.exports.builds[id].o; return conMagus(asc) ? [build({ ...o, asc })] : ['desesperacion', 'debilidad'].flatMap(m => [build({ ...o, asc, mano: m }), build({ ...o, asc, con: ['blasfemia:' + m, ...o.con] })]); };
 module.exports = {
   SOP, ARDE, FILA, NUCLEO, HUECOS, DE_BALDE, ASC, build, conOtra,
   builds: {
-    'bruja-tormenta': build({ asc: 'infernal', grueso: 'guardia', con: [...NUCLEO, 'segador'], mapas: NUCLEO }),
-    'bruja-liche': build({ asc: 'liche', grueso: 'guardia', con: [...NUCLEO, 'segador'], mapas: NUCLEO, mano: 'desesperacion' }),
+    'bruja-tormenta': build({ ...AUGURIO, asc: 'infernal', grueso: 'guardia', con: [...NUCLEO, 'segador'], mapas: NUCLEO }),
+    'bruja-liche': build({ ...AUGURIO, asc: 'liche', grueso: 'guardia', con: [...NUCLEO, 'segador'], mapas: NUCLEO, mano: 'desesperacion' }),
     // Alrededor de un jefe no caben todos los Guerreros: doce delante y el resto del Espíritu, en arqueros
     'bruja-guerreros': build({ asc: 'infernal', grueso: 'tirador', con: [...NUCLEO, 'guardia', ['guerrero', 12, FILA]], mapas: [...NUCLEO, ['guerrero', 9, FILA]], antes: 'guerrero', variantes: { solos: { grueso: 'guerrero', con: [...NUCLEO, 'segador', 'guardia'] } } }),
     // Magos de fuego y de hielo detrás de una fila de Guerreros. Sin ella, los mismos magos rinden menos
     'bruja-magos': build({ asc: 'infernal', grueso: 'piromano', con: [...NUCLEO, ['escarcha', 3], ['guerrero', 10, FILA]], mapas: [...NUCLEO, ['escarcha', 2], ['guerrero', 7, FILA]], variantes: { solos: { con: [...NUCLEO, ['escarcha', 4]] } } }),
-    'bruja-brutos': build({ asc: 'infernal', grueso: 'bruto', con: ['clerigo', 'tormenta', 'osamenta', 'segador', 'guardia'], mapas: ['clerigo', 'tormenta', 'osamenta', 'guardia'], antes: 'segador' }),
-    'bruja-desgarradores': build({ asc: 'infernal', grueso: 'segador', con: [...NUCLEO, 'guardia'], mapas: NUCLEO }),
-    'bruja-tiradores': build({ asc: 'infernal', grueso: 'tirador', con: [...NUCLEO, 'guardia'], mapas: NUCLEO }),
-    'bruja-fuego': build({ asc: 'infernal', grueso: 'piromano', con: [...NUCLEO, 'guardia'], mapas: NUCLEO }),
+    'bruja-brutos': build({ ...AUGURIO, asc: 'infernal', grueso: 'bruto', con: ['clerigo', 'tormenta', 'osamenta', 'segador', 'guardia'], mapas: ['clerigo', 'tormenta', 'osamenta', 'guardia'], antes: 'segador' }),
+    'bruja-desgarradores': build({ ...AUGURIO, asc: 'infernal', grueso: 'segador', con: [...NUCLEO, 'guardia'], mapas: NUCLEO }),
+    'bruja-tiradores': build({ ...AUGURIO, asc: 'infernal', grueso: 'tirador', con: [...NUCLEO, 'guardia'], mapas: NUCLEO }),
+    'bruja-fuego': build({ ...AUGURIO, asc: 'infernal', grueso: 'piromano', con: [...NUCLEO, 'guardia'], mapas: NUCLEO }),
     // Dos únicos baratos en lugar del cetro y el cinturón raros: zombis que no gastan Espíritu, no caducan y no mueren. Sin caídos propios, Exhumar no rinde
     'bruja-zombis': build({ asc: 'infernal', grueso: 'guardia', con: ['clerigo', 'tormenta', 'bruto', 'segador', 'eterno'], mapas: ['clerigo', 'tormenta', 'bruto', 'eterno'], campana: ['eterno'], cambia: { sin: ['cetro', 'cinturón'], con: { arma: [{ de: 'Mano de lágrimas negras', n: 11 }], vida: [{ de: 'Umbilicus Immortalis', n: 25 }] } } })
   }

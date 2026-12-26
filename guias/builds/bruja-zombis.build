@@ -6,43 +6,43 @@
  "ascendancy": "Witch1",
  "passives": [
   {
-   "id": "spell_and_minion_damage1",
+   "id": "spells18",
    "additional_text": "<gold>{Punto 1 de 110}\nTramo: Destrucción pura"
   },
   {
-   "id": "spell_and_minion_damage2",
+   "id": "spells15",
    "additional_text": "<gold>{Punto 2 de 110}\nTramo: Destrucción pura"
   },
   {
-   "id": "spell_and_minion_damage3",
+   "id": "spell_criticals2__",
    "additional_text": "<gold>{Punto 3 de 110}\nTramo: Destrucción pura"
   },
   {
-   "id": "spell_and_minion_damage4",
+   "id": "spell_criticals1",
    "additional_text": "<gold>{Punto 4 de 110}\nTramo: Destrucción pura"
   },
   {
-   "id": "witch_notable1",
+   "id": "witch_sorceress_notable1",
    "additional_text": "<gold>{Punto 5 de 110}\nTramo: Destrucción pura"
   },
   {
-   "id": "spell_and_minion_damage5",
+   "id": "elemental14",
    "additional_text": "<gold>{Punto 6 de 110}\nTramo: Poder de los muertos"
   },
   {
-   "id": "minion_offence_witch1",
+   "id": "cold2",
    "additional_text": "<gold>{Punto 7 de 110}\nTramo: Poder de los muertos"
   },
   {
-   "id": "minion_offence_witch4",
+   "id": "cold34",
    "additional_text": "<gold>{Punto 8 de 110}\nTramo: Poder de los muertos"
   },
   {
-   "id": "witch_start2",
+   "id": "sorcerer_start2",
    "additional_text": "<gold>{Punto 9 de 110}\nTramo: Caídos implacables"
   },
   {
-   "id": "spell_and_minion_damage6",
+   "id": "elemental15",
    "additional_text": "<gold>{Punto 10 de 110}\nTramo: Caídos implacables"
   },
   {
@@ -390,15 +390,15 @@
    "additional_text": "<gold>{Punto 96 de 110}\nTramo: Vida de esbirros\nElige Destreza"
   },
   {
-   "id": "minion_defence_witch5",
+   "id": "energy_shield_recovery29",
    "additional_text": "<gold>{Punto 97 de 110}\nTramo: Vida de esbirros"
   },
   {
-   "id": "minion_defence_witch8",
+   "id": "energy_shield_recovery14",
    "additional_text": "<gold>{Punto 98 de 110}\nTramo: Muertos vivientes"
   },
   {
-   "id": "minion_defence_witch4",
+   "id": "energy_shield_recovery24",
    "additional_text": "<gold>{Punto 99 de 110}\nTramo: Energía pura"
   },
   {
@@ -653,7 +653,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 9 orbes exaltados el 24-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
@@ -1314,7 +1314,7 @@
   {
    "inventory_id": "Weapon1",
    "level_interval": [
-    0,
+    1,
     84
    ],
    "unique_name": "Trenchtimbre",
@@ -1331,37 +1331,69 @@
   },
   {
    "inventory_id": "Offhand1",
+   "level_interval": [
+    1,
+    100
+   ],
    "unique_name": "Hand of Weeping Black",
    "additional_text": "<gold>{Mano de lágrimas negras}\nDesde nivel 26. Levantar zombi no pide cadáver, los zombis salen potenciados y duran para siempre. También da los dos guerreros gratis. Lo malo: no tiene Espíritu. Engarza Ídolos del primate."
   },
   {
    "inventory_id": "Helm1",
-   "additional_text": "<gold>{Raro con +2 a esbirros}\nEl resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Déjalo para el final: costaba casi 3 orbes divinos el 24-12-2026."
+   "level_interval": [
+    1,
+    32
+   ],
+   "additional_text": "<gold>{Casco raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final."
+  },
+  {
+   "inventory_id": "Helm1",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "<gold>{Casco raro}\nBusca: +2 a esbirros (41). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final."
   },
   {
    "inventory_id": "BodyArmour1",
    "level_interval": [
-    0,
+    1,
     59
    ],
    "unique_name": "Enfolding Dawn",
-   "additional_text": "<gold>{Amanecer envolvente}\nDa 100 de Espíritu, no pide nivel y costaba un orbe exaltado el 24-12-2026. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos."
+   "additional_text": "<gold>{Amanecer envolvente}\nDa 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos."
   },
   {
    "inventory_id": "BodyArmour1",
    "level_interval": [
     60,
+    64
+   ],
+   "additional_text": "<gold>{Armadura rara con Espíritu y escudo de energía}\nBusca: 51 a 53 de Espíritu (60). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu e Inteligencia. Amanecer envolvente sigue dando más Espíritu, si aguantas sin las defensas de una rara."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    65,
+    77
+   ],
+   "additional_text": "<gold>{Armadura rara con Espíritu y escudo de energía}\nBusca: 54 a 56 de Espíritu (65). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu e Inteligencia. Amanecer envolvente sigue dando más Espíritu, si aguantas sin las defensas de una rara."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    78,
     100
    ],
-   "additional_text": "<gold>{Rara con Espíritu y escudo de energía}\nHasta +61 de Espíritu e Inteligencia. Amanecer envolvente sigue dando más Espíritu, si aguantas sin las defensas de una rara."
+   "additional_text": "<gold>{Armadura rara con Espíritu y escudo de energía}\nBusca: 57 a 61 de Espíritu (78). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu e Inteligencia. Amanecer envolvente sigue dando más Espíritu, si aguantas sin las defensas de una rara."
   },
   {
    "inventory_id": "Gloves1",
    "level_interval": [
-    0,
+    1,
     84
    ],
-   "additional_text": "<gold>{Raros}\nResistencias, y Destreza o Inteligencia si te falta para las asistencias."
+   "additional_text": "<gold>{Guantes raros}\nResistencias, y Destreza o Inteligencia si te falta para las asistencias."
   },
   {
    "inventory_id": "Gloves1",
@@ -1374,24 +1406,117 @@
   },
   {
    "inventory_id": "Boots1",
+   "level_interval": [
+    1,
+    100
+   ],
    "unique_name": "Bones of Ullr",
-   "additional_text": "<gold>{Huesos de Ullr}\nDesde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son: con el mismo Espíritu llevas uno más por cada cuatro. Costaban menos de 2 orbes de caos el 24-12-2026. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %."
+   "additional_text": "<gold>{Huesos de Ullr}\nDesde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son: con el mismo Espíritu llevas uno más por cada cuatro. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %."
   },
   {
    "inventory_id": "Amulet1",
-   "additional_text": "<gold>{Raro con +3 a esbirros y Espíritu}\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+   "level_interval": [
+    1,
+    15
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "level_interval": [
+    16,
+    24
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 30 a 33 de Espíritu (16). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "level_interval": [
+    25,
+    32
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 34 a 37 de Espíritu (25). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "level_interval": [
+    33,
+    44
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 38 a 42 de Espíritu (33). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "level_interval": [
+    45,
+    64
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +3 a esbirros (75), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
   },
   {
    "inventory_id": "Ring1",
+   "level_interval": [
+    1,
+    31
+   ],
+   "unique_name": "Evergrasping Ring",
+   "additional_text": "<gold>{Anillo del agarre eterno}\nDesde el nivel 32.\nTus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan."
+  },
+  {
+   "inventory_id": "Ring1",
+   "level_interval": [
+    32,
+    100
+   ],
    "unique_name": "Evergrasping Ring",
    "additional_text": "<gold>{Anillo del agarre eterno}\nTus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan."
   },
   {
    "inventory_id": "Ring2",
-   "additional_text": "<gold>{Raro del Árbol del Génesis}\nDaño de esbirros, velocidad y resistencias."
+   "level_interval": [
+    1,
+    64
+   ],
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nDesde el nivel 65.\nDaño de esbirros, velocidad y resistencias."
+  },
+  {
+   "inventory_id": "Ring2",
+   "level_interval": [
+    65,
+    77
+   ],
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y resistencias."
+  },
+  {
+   "inventory_id": "Ring2",
+   "level_interval": [
+    78,
+    81
+   ],
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y resistencias."
+  },
+  {
+   "inventory_id": "Ring2",
+   "level_interval": [
+    82,
+    100
+   ],
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y resistencias."
   },
   {
    "inventory_id": "Belt1",
+   "level_interval": [
+    1,
+    100
+   ],
    "unique_name": "Umbilicus Immortalis",
    "additional_text": "<gold>{Umbilicus Immortalis}\nDesde nivel 24. Tus no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte, así que úsalo."
   }

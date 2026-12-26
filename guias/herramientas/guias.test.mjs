@@ -45,6 +45,11 @@ test('cada gema de la ficha que se talla está en el archivo del juego, y ningun
 });
 
 // Con 0 Guardias vaal, los zombis cobraban en campaña el bono de Congregación de llevarlas. Necesita los datos descargados, que no están en Git
+// Algunos nodos cambian de nombre y de efecto según la clase, pero el juego los reconoce por el identificador del árbol base
+test('los archivos del juego nombran cada nodo como el árbol base', {skip: !existsSync(join(RAIZ, 'herramientas/datos/arbol')) && 'faltan los datos del juego'}, () => {
+  const nodos = new Set(Object.values(JSON.parse(lee('herramientas/datos/arbol/1.0.1.json')).nodes).map(n => n.id));
+  for (const f of readdirSync(join(RAIZ, 'builds'))) assert.deepEqual(JSON.parse(lee('builds/' + f)).passives.map(p => p.id).filter(i => !nodos.has(i)), [], f);
+});
 test('una tropa que no cabe no cambia el daño de las demás', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const {calcula} = (await import('./ejercito.cjs')).default, {builds} = (await import('./plan-calculo.cjs')).default; let vistas = 0;
   // Con un tercio del Espíritu de verdad siempre queda alguna fuera
@@ -54,16 +59,16 @@ test('una tropa que no cabe no cambia el daño de las demás', {skip: !existsSyn
 });
 
 test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
-  const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas|timbre|fuerza)|undefined|NaN/);
+  const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|fuerza)|undefined|NaN/);
   assert.deepEqual(T.clases.map(c => c.id).sort(), readdirSync(join(RAIZ, 'clases')).map(f => f.replace('.html', '')).sort()); assert.deepEqual(T.clases.flatMap(c => c.builds).sort(), Object.keys(B).sort());
   for (const [id, b] of Object.entries(T.builds)) for (const [e, x] of Object.entries(b.ejercito)) { const gasto = x.filas.reduce((t, f) => t + (f.uds ? f.unico ? f.coste : Math.max(0, f.uds - f.gratis) * f.coste : 0), 0); assert.ok(gasto <= x.espiritu, `${id}, ${e}: gasta ${gasto} de ${x.espiritu}`); }
 });
 
 test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {
   for (const p of paginas) {
-    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas|timbre|fuerza)|undefined|NaN|\bnull\b/, p);
+    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|fuerza)|undefined|NaN|\bnull\b/, p);
     for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${p} → #${id}`);
-    for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split('#'); if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
+    for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split(/[?#]/); if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
   }
 });
 

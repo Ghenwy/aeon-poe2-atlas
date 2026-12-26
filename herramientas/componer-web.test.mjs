@@ -55,6 +55,13 @@ test('los enlaces entre carpetas del repositorio siguen valiendo con el portal e
   assert.match(lee('pathfinder/index.html'), /'\.\.\/index\.html'/);
 });
 
+test('el optimizador va en su carpeta, sin sus herramientas ni sus notas', t => {
+  const web = componer(proyecto(t, {'optimizador/index.html': '<link href="../portal/css/portal.css">' + enlace('../guias/index.html'), 'optimizador/css/x.css': '', 'optimizador/js/mapa.js': 'const nodo = "../portal/img/losa.webp";', 'optimizador/datos/arbol.js': '', 'optimizador/LEEME.md': 'interno', 'optimizador/herramientas/genera.cjs': 'interno', 'portal/404.html': enlace('../optimizador/index.html')}));
+  assert.match(readFileSync(join(web, 'optimizador/js/mapa.js'), 'utf8'), /"\.\.\/img\/losa\.webp"/);
+  assert.match(readFileSync(join(web, '404.html'), 'utf8'), /href="optimizador\/index\.html"/);
+  for (const ruta of ['LEEME.md', 'herramientas']) assert.ok(!existsSync(join(web, 'optimizador', ruta)), ruta);
+});
+
 test('una clase retirada lleva al índice de guías hasta que vuelva a tener página', t => {
   assert.match(readFileSync(join(componer(proyecto(t)), 'guias/clases/druida.html'), 'utf8'), /url=\.\.\/index\.html/);
   assert.equal(readFileSync(join(componer(proyecto(t, {'guias/clases/druida.html': 'lobos'})), 'guias/clases/druida.html'), 'utf8'), 'lobos');

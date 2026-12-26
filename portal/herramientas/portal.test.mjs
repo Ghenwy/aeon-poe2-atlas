@@ -22,13 +22,21 @@ test('todas las páginas llevan la cabecera y el pie de la portada, con sus dos 
   assert.match(trozo('portal/index.html', 'footer'), /no está afiliado a Grinding Gear Games/);
 });
 
-test('el menú de las guías lleva a los mismos sitios que el del portal', () => {
+test('todas las piezas llevan el mismo menú', () => {
   const menu = f => [...lee(f).match(/<header class="cabecera">[\s\S]*?<\/header>/)[0].matchAll(/href="([^"]+)"[^>]*>([^<]*)/g)].map(([, destino, texto]) => [texto, join(dirname(f), destino)]);
-  for (const f of ['guias/index.html', 'guias/clases/bruja.html']) assert.deepEqual(menu(f), menu('portal/index.html'), f);
+  for (const f of ['guias/index.html', 'guias/clases/bruja.html', 'optimizador/index.html', 'pathfinder/index.html', 'pathfinder/lab.html']) assert.deepEqual(menu(f), menu('portal/index.html'), f);
+});
+
+// Un guion repetido declara dos veces lo mismo y para la página entera. Pasa al unir dos ramas
+test('ninguna página carga dos veces el mismo guion', () => {
+  for (const f of [...paginas, 'guias/index.html', 'guias/clases/bruja.html', 'optimizador/index.html', 'pathfinder/index.html', 'pathfinder/lab.html']) {
+    const guiones = [...lee(f).matchAll(/<script[^>]* src="([^"]+)"/g)].map(([, u]) => u);
+    assert.deepEqual(guiones, [...new Set(guiones)], f);
+  }
 });
 
 test('cada tropa de un ejército con medidas tiene nombre, luz y retrato en el portal', () => {
-  const css = lee('portal/css/portal.css');
+  const css = lee('portal/css/aeon.css');
   for (const {donde, filas} of conMedidas.flatMap(etapas)) for (const {t} of filas) {
     const tropa = Ejercito.TROPAS[t];
     assert.ok(tropa, `${donde}: falta «${t}» en portal/js/ejercito.js`);
@@ -67,18 +75,22 @@ test('la escena guarda sitio para cada tropa de cada etapa y suma las que compar
 });
 
 test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {
-  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
-  const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora] = ['bruja', 'druida', 'cazadora'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
+  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
+  const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora, exploradora] = ['bruja', 'druida', 'cazadora', 'exploradora'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
   // El juego tiene diez clases y la Sombra se queda fuera, porque su camino no lleva ejército.
   for (const frase of [
     `${Ejercito.lista(guias)} tienen guía. Las otras ${NUMERO[9 - guias.length]} clases esperan su estudio.`, `${Mayuscula(NUMERO[guias.length])} clases listas`,
-    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida y ${NUMERO[cazadora]} de Cazadora`, `${Mayuscula(NUMERO[bruja + druida + cazadora])} ejércitos`, `Para los ${NUMERO[bruja]} ejércitos de Bruja y los ${NUMERO[druida]} de Druida`,
+    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora y ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora])} ejércitos`, `Para sus ${NUMERO[bruja]} ejércitos.`, `Para sus ${NUMERO[druida]} ejércitos de animales.`, `Para sus ${NUMERO[cazadora]} ejércitos de bestias.`, `Para ${exploradora === 1 ? 'su ejército' : `sus ${NUMERO[exploradora]} ejércitos`} de hormigas y lobos.`,
     `Son ${Permanents.list.length} en los seis actos y ${Permanents.after.length} más al terminar.`,
   ]) assert.ok(portada.includes(frase), `portal/index.html ya no dice: ${frase}`);
 });
 
+test('la portada ofrece el filtro de cada clase que tiene guía', () => {
+  for (const {id, n} of ATLAS.clases) assert.ok(portada.includes(`href="../filtros/${ATLAS.filtros.version}/invocador/${encodeURIComponent(ATLAS.filtros[id])}.filter" download>${n}<`), n);
+});
+
 test('la muestra de botín lleva los colores de los filtros que se descargan', () => {
-  const filtro = decodeURIComponent(portada.match(/href="\.\.\/(filtros\/[^"]+)" download>No muertos/)[1]), reglas = lee(filtro), css = lee('portal/css/portal.css');
+  const filtro = decodeURIComponent(portada.match(/href="\.\.\/(filtros\/[^"]+)" download>Bruja/)[1]), reglas = lee(filtro), css = lee('portal/css/aeon.css');
   const rgb = hex => (hex.length === 4 ? [...hex.slice(1)].map(c => c + c) : hex.slice(1).match(/../g)).map(c => parseInt(c, 16)).join(' ');
   const muestras = [...css.matchAll(/\.botin\.(\w+)\{[^}]*background:(#\w+);border-color:(#\w+)/g)];
   assert.equal(muestras.length, 4);

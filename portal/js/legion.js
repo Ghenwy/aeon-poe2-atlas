@@ -8,10 +8,15 @@
    plan: cuántos caben como mucho de cada tropa. La primera se lleva los mejores sitios. Una tropa
    sin modelo sale como una llama de alma, así la cuenta de la escena no miente.
    libre: hasta dónde llega la tropa alta por la izquierda, para no pisar el texto.
+   lider: quién preside la escena. Es el nombre de un modelo; formar(plan, "druida") lo cambia. Sin él no hay nadie.
+   suelo: a qué altura pisa la primera fila, de 0 a 1, cuando no hay panel de mando.
+   Con js/escena.js delante, la nave tiene profundidad: cada fila se mueve según lo lejos que esté y toda la
+   nave toma la luz de la familia que encabeza el ejército. Sin él se ve la nave plana de siempre.
+   En una página basta con <section class="umbral" data-lider="bruja" data-tropa="guardia:6,espiritus:5">.
    Con { familias: ["lobos"] } cada tropa va a sus sitios de siempre, sin repartir. */
 (() => {
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
-  const RUTA = "img/legion/";
+  const quieto = window.Aeon?.quieto ?? matchMedia("(prefers-reduced-motion: reduce)");
+  const RUTA = (window.Aeon?.RUTA ?? "") + "img/legion/";
   const D = window.LEGION; // medidas de cada render: js/datos-renders.js
 
   /* ---------- Imágenes ---------- */
@@ -189,9 +194,11 @@ void main(){
   const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2 }; // las demás, 1
   const FAMILIA = { escarcha: "escarcha", lobos: "bestia", avispa: "espectro", avispaB: "bestia",
     guerrero: "alma", guardia: "espectro", enjambre: "bestia" };
+  // La luz que lleva quien manda el ejército. Quien no esté aquí lleva la del alma.
+  const LIDERES = { druida: "bestia", cazadora: "bestia" };
 
   function montar(caja, opciones = {}) {
-    const cfg = { foco: 0.64, mando: null, libre: -1, ...opciones };
+    const cfg = { foco: 0.64, mando: null, libre: -1, lider: "bruja", suelo: 0.8, ...opciones };
     const capa = (clase, etiqueta = "canvas") => {
       const l = document.createElement(etiqueta);
       l.className = clase;
@@ -201,6 +208,10 @@ void main(){
     };
     const nave = capa("nave", "div"), brasas = capa("nave encendida", "div"), tropaL = capa("tropa"), frenteL = capa("bruma");
     const frente = bruma(frenteL), c = tropaL.getContext("2d");
+    // La nave con profundidad. Mientras carga, o si el equipo no puede, se quedan las dos imágenes planas.
+    let fondo = window.Escena && Aeon.nivel() !== "apagadas" ? Escena.montar(caja, { escena: "nave", mano: true }) : null, hondo = false;
+    fondo?.lista.then((bien) => { hondo = bien; if (!bien) { fondo = null; return; } nave.remove(); brasas.remove(); medir(); teñir(true); pedir(); });
+    let quien = cfg.lider;
 
     let W = 0, H = 0, U = 0, arriba = 0, dpr = 1, foco = 0.5, figuras = [], lider = null, listo = false;
     let t0 = performance.now(), previo = 0, tope = 1.75, lentos = 0, vida = 0, visible = true, pedido = 0;
@@ -209,7 +220,16 @@ void main(){
     const cuenta = Object.fromEntries(Object.keys(sitios).map(k => [k, 0])), img = {};
     const paleta = getComputedStyle(caja);
     const colores = Object.fromEntries(Object.entries(FAMILIA).map(([k, v]) => [k, paleta.getPropertyValue("--"+v).trim()]));
-    const alma = paleta.getPropertyValue("--alma").trim();
+    // De qué color es la luz de una tropa. La que aún no tiene cuerpo la toma de ejercito.js o, en una guía, de su página.
+    const familia = (k) => FAMILIA[k] ?? (MODELOS[k] ? "brasa" : window.Ejercito?.TROPAS[k]?.luz ?? caja.closest("[data-luz]")?.dataset.luz ?? "alma");
+    const llamas = { alma: { luz: LUZ.alma } };
+    const llamaDe = (f) => llamas[f] ??= ((color) => ({ luz: brillo(128, [[0, "rgba(255,255,255,.85)"], [0.12, color + "80"], [0.45, color + "20"], [1, color + "00"]]) }))(paleta.getPropertyValue("--" + f).trim());
+    const arde = (k) => !MODELOS[k] || ["piromanos", "sabuesos", "espiritus"].includes(k);
+    // La luz de la nave es la de la primera tropa
+    function teñir(directo) {
+      const [primera] = Object.keys(sitios);
+      if (fondo && primera) fondo.teñir(Aeon.color(caja, "--" + familia(primera)), directo);
+    }
     const chispas = Array.from({ length: 80 }, (_, i) => ({ s: (i * 0.618) % 1, x: (i * 0.37) % 1, v: 0.5 + ((i * 0.77) % 1), a: (i * 0.53) % 1 }));
 
     /* Una figura a su tamaño final, con el velo de la distancia ya puesto. Se guarda por modelo y fila. */
@@ -259,9 +279,10 @@ void main(){
         if (tipo === "espiritus") f.vuelo = U * (0.15 + ((i * 0.618) % 1) * (W < 760 * dpr ? 0.16 : 0.24));
       });
       figuras.sort((a, b) => a.fila - b.fila || (a.tipo === "espiritus") - (b.tipo === "espiritus") || a.y - b.y);
-      if (hay("bruja")) {
+      lider = null;
+      if (quien && hay(quien)) {
         const talla = (U * 0.375) / 1.72;
-        lider = { x: W * foco, y: arriba + U * (FILAS[2].y + 0.022), s: lamina("bruja", Math.round(talla), 0), talla };
+        lider = { x: W * foco, y: arriba + U * (FILAS[2].y + 0.022), s: lamina(quien, Math.round(talla), 0), talla };
       }
     }
 
@@ -272,13 +293,14 @@ void main(){
       foco = r.width < 760 ? 0.5 : cfg.foco;
       caja.style.setProperty("--foco", foco * 100 + "%");
       // El suelo de la primera fila se apoya en el borde superior del panel de mando.
-      const suelo = cfg.mando ? cfg.mando.getBoundingClientRect().top - r.top + 6 : r.height * 0.8;
+      const suelo = cfg.mando ? cfg.mando.getBoundingClientRect().top - r.top + 6 : r.height * cfg.suelo;
       // En el móvil la escena se encoge para dejar el texto encima, sobre fondo oscuro.
       const estrecho = r.width < 760 && !cfg.sinTexto;
       const alto = Math.max((suelo / FILAS[3].y) * (estrecho ? 0.74 : 1), (r.width * Math.max(foco, 1 - foco) * 2) / PROPORCION);
       const tapa = suelo - alto * FILAS[3].y;
       for (const n of [nave, brasas]) Object.assign(n.style, { height: alto + "px", width: alto * PROPORCION + "px", top: tapa + "px", left: r.width * foco - (alto * PROPORCION) / 2 + "px" });
       caja.style.setProperty("--fin", Math.min(1, (tapa + alto) / r.height) * 100 + "%");
+      fondo?.medir({ x: r.width * foco - (alto * PROPORCION) / 2, y: tapa, ancho: alto * PROPORCION, alto });
       W = r.width * dpr; H = r.height * dpr; U = alto * dpr; arriba = tapa * dpr;
       tropaL.width = W; tropaL.height = H;
       frenteL.width = Math.max(2, r.width * 0.4); frenteL.height = Math.max(2, r.height * 0.4);
@@ -298,27 +320,27 @@ void main(){
       c.globalAlpha = a;
       c.drawImage(tira, k * L.w, 0, L.w, L.h, x - w / 2, y - alto * 0.93, w, alto);
     }
-    // La misma llama con la luz del alma, para la tropa que aún no tiene cuerpo.
-    function teñida(tira) {
+    // La misma llama con la luz de su familia, para la tropa que aún no tiene cuerpo.
+    function teñida(tira, color) {
       const l = Object.assign(document.createElement("canvas"), { width: tira.width, height: tira.height }), g = l.getContext("2d");
-      for (const [modo, que] of [["source-over", tira], ["color", alma], ["destination-in", tira]]) {
+      for (const [modo, que] of [["source-over", tira], ["color", null], ["destination-in", tira]]) {
         g.globalCompositeOperation = modo;
-        if (que === alma) { g.fillStyle = alma; g.fillRect(0, 0, l.width, l.height); } else g.drawImage(que, 0, 0);
+        if (que) g.drawImage(que, 0, 0); else { g.fillStyle = color; g.fillRect(0, 0, l.width, l.height); }
       }
       return l;
     }
     function pintarAlma(f, t, e) {
-      const alto = f.talla * 1.05 * e, y = f.y - f.talla * (0.34 + Math.sin(t * 1.3 + f.fase) * 0.05) * e, pulso = temblor(t, f.fase);
+      const alto = f.talla * 1.05 * e, y = f.y - f.talla * (0.34 + Math.sin(t * 1.3 + f.fase) * 0.05) * e, pulso = temblor(t, f.fase), suya = llamaDe(familia(f.tipo));
       c.save();
       c.globalCompositeOperation = "lighter";
       c.save();
       c.translate(f.x, f.y);
       c.scale(1, 0.2);
-      luz(LUZ.alma, 0, 0, f.talla * 0.7, 0.55 * e * pulso);
+      luz(suya.luz, 0, 0, f.talla * 0.7, 0.55 * e * pulso);
       c.restore();
-      luz(LUZ.alma, f.x, y - alto * 0.3, f.talla * 0.8, 0.42 * e * pulso);
-      llama(f.x, y, alto, t * 0.75, f.fase, e, img.almas);
-      luz(LUZ.alma, f.x, y - alto * 0.16, f.talla * 0.24, 0.9 * e * pulso);
+      luz(suya.luz, f.x, y - alto * 0.3, f.talla * 0.8, 0.42 * e * pulso);
+      llama(f.x, y, alto, t * 0.75, f.fase, e, suya.tira);
+      luz(suya.luz, f.x, y - alto * 0.16, f.talla * 0.24, 0.9 * e * pulso);
       c.restore();
     }
     function cuerpo(s, a, calor) {
@@ -352,18 +374,18 @@ void main(){
     }
 
     function pintarLider(t) {
-      const { x, y, s, talla } = lider, pulso = 0.84 + Math.sin(t * 1.7) * 0.12 + Math.sin(t * 5.3) * 0.04;
+      const { x, y, s, talla } = lider, propia = llamaDe(LIDERES[quien] ?? "alma").luz, pulso = 0.84 + Math.sin(t * 1.7) * 0.12 + Math.sin(t * 5.3) * 0.04;
       apoyo({ s, x, y, talla, fila: 3, voltea: false }, 1, 0.9);
       c.save();
       c.translate(x, y);
-      const [fx, fy] = punto(s, s.m.fuego[0]), [mx, my] = punto(s, s.m.mano[0]);
+      const [fx, fy] = punto(s, s.m.fuego[0]), [mx, my] = punto(s, (s.m.mano ?? s.m.fuego)[0]);
       c.globalCompositeOperation = "lighter";
-      luz(LUZ.alma, fx, fy, talla * 1.15, 0.5 * pulso);
+      luz(propia, fx, fy, talla * 1.15, 0.5 * pulso);
       cuerpo(s, 1, pulso * 1.05);
-      luz(LUZ.alma, fx, fy, talla * 0.5, 0.42 * pulso);
-      luz(LUZ.alma, mx, my, talla * 0.34, 0.85 * pulso);
-      for (let k = 0; k < 9; k++) { const p = (t * 0.45 + k / 9) % 1, g = t * 1.6 + k * 0.7; luz(LUZ.alma, mx + Math.sin(g) * talla * 0.13 * (1 - p), my - p * talla * 0.5, talla * 0.035 * (1 - p), Math.sin(p * Math.PI)); }
-      for (const o of [...s.m.ojos, ...s.m.cetro]) { const [ox, oy] = punto(s, o); luz(LUZ.alma, ox, oy, talla * 0.05, pulso); }
+      luz(propia, fx, fy, talla * 0.5, 0.42 * pulso);
+      luz(propia, mx, my, talla * 0.34, 0.85 * pulso);
+      for (let k = 0; k < 9; k++) { const p = (t * 0.45 + k / 9) % 1, g = t * 1.6 + k * 0.7; luz(propia, mx + Math.sin(g) * talla * 0.13 * (1 - p), my - p * talla * 0.5, talla * 0.035 * (1 - p), Math.sin(p * Math.PI)); }
+      for (const o of [...s.m.ojos, ...(s.m.cetro ?? [])]) { const [ox, oy] = punto(s, o); luz(propia, ox, oy, talla * 0.05, pulso); }
       c.restore();
       c.globalCompositeOperation = "source-over";
     }
@@ -435,6 +457,14 @@ void main(){
       }
     }
 
+    /* Cada fila está a unos metros de la cámara: 2,6 entre lo que ocupa un cuerpo de 1,75 m. Con eso se mueve como la nave. */
+    function situar(fila) {
+      if (!hondo) return;
+      const i = Math.floor(fila), h = FILAS[i].h + (fila - i) * ((FILAS[i + 1]?.h ?? 0) - FILAS[i].h), lejos = 2.601 / h, { x, y, z } = fondo.camara, k = lejos / (lejos - z), m = U / 1.68214 / (lejos - z);
+      const ox = W * foco, oy = arriba + U * HORIZONTE;
+      c.setTransform(k, 0, 0, k, ox - ox * k - x * m * PROPORCION, oy - oy * k + y * m * PROPORCION);
+    }
+
     function pintar(ahora) {
       pedido = 0;
       const dt = Math.max(0, Math.min(0.05, (ahora - previo) / 1000)), t = quieto.matches ? 4 : Math.max(0, ahora - t0) / 1000;
@@ -450,11 +480,11 @@ void main(){
           f.t = meta ? Math.min(1, f.t + paso) : Math.max(0, f.t - paso);
           inquieto = true;
         }
-        if (f.s && f.tipo !== "fondo" && !colores[f.tipo]) { const p = f.tipo === "piromanos" ? 2 : 1; mias += f.t * p; pesos += p; }
+        if (f.tipo !== "fondo" && (hondo || (f.s && !colores[f.tipo]))) { const p = f.tipo === "piromanos" ? 2 : 1; mias += f.t * p; pesos += p; }
       }
       const meta = pesos ? Math.pow(mias / pesos, 0.7) : 0;
       vida += (meta - vida) * (quieto.matches ? 1 : Math.min(1, dt * 2.4));
-      brasas.style.opacity = (vida * 1.15 * temblor(t, 0)).toFixed(3);
+      hondo ? fondo.pintar(t, vida * 1.15) : (brasas.style.opacity = (vida * 1.15 * temblor(t, 0)).toFixed(3));
       if (frente) frente(t, vida, foco, 1 - (arriba + U * 0.72) / H);
 
       c.setTransform(1, 0, 0, 1, 0, 0);
@@ -463,10 +493,11 @@ void main(){
       c.clearRect(0, 0, W, H);
       let hecho = !lider;
       for (const f of figuras) {
-        if (!hecho && f.fila === 3) { pintarLider(t); hecho = true; }
-        if (f.t > 0) pintarFigura(f, t);
+        if (!hecho && f.fila === 3) { situar(2.4); pintarLider(t); hecho = true; }
+        if (f.t > 0) { situar(f.fila); pintarFigura(f, t); }
       }
-      if (!hecho) pintarLider(t);
+      if (!hecho) { situar(2.4); pintarLider(t); }
+      c.setTransform(1, 0, 0, 1, 0, 0);
       c.globalCompositeOperation = "lighter";
       for (const p of chispas) {
         const k = (t * 0.05 * p.v + p.s) % 1, x = ((p.x + Math.sin(t * 0.3 + p.a * 9) * 0.02) % 1) * W, y = H * (0.86 - k * 0.8);
@@ -479,11 +510,10 @@ void main(){
 
     // Si falta un render, la escena sale con los demás en lugar de quedarse a oscuras.
     const cargar = async (n) => { img[n] ??= await imagen(n); };
-    const arde = (k) => !MODELOS[k] || ["piromanos", "sabuesos", "espiritus"].includes(k);
     const traer = async (tropas) => {
-      const pedidos = ["bruja", ...tropas.flatMap((k) => MODELOS[k] ?? [])];
+      const pedidos = [...(quien ? [quien] : []), ...tropas.flatMap((k) => MODELOS[k] ?? [])];
       await Promise.allSettled([...(tropas.some(arde) ? [cargar("llama")] : []), ...pedidos.map((n) => Promise.all([cargar(n + "_f"), cargar(n + "_h")]))]);
-      if (img.llama && tropas.some((k) => !MODELOS[k])) img.almas ??= teñida(img.llama);
+      if (img.llama) for (const k of tropas) if (!MODELOS[k]) { const f = familia(k); llamaDe(f).tira ??= teñida(img.llama, paleta.getPropertyValue("--" + f).trim()); }
     };
     const primera = traer(Object.keys(sitios)).then(() => {
       listo = true;
@@ -503,10 +533,12 @@ void main(){
 
     return {
       /* Cambia de ejército: el que está en pie se hunde y sube el nuevo. Devuelve false si por medio se ha pedido otro. */
-      async formar(plan) {
-        const turno = ++vez, enPie = figuras.some((f) => f.tipo !== "fondo" && f.t > 0);
+      async formar(plan, nuevoLider = quien) {
+        const turno = ++vez, antesLider = quien, enPie = figuras.some((f) => f.tipo !== "fondo" && f.t > 0);
         for (const k in cuenta) cuenta[k] = 0;
         pedir();
+        // El modelo que aún no existe no deja la escena sin nadie: se queda quien estaba.
+        quien = D[nuevoLider] ? nuevoLider : antesLider;
         await Promise.all([primera, traer(plan.map(([k]) => k)), enPie && !quieto.matches && new Promise((bien) => setTimeout(bien, 560))]);
         if (turno !== vez) return false;
         sitios = repartir(plan, cfg.libre);
@@ -514,6 +546,7 @@ void main(){
         for (const k in sitios) cuenta[k] = 0;
         figuras = figuras.filter((f) => f.tipo === "fondo");
         crear();
+        teñir();
         pedir();
         return true;
       },
@@ -529,4 +562,11 @@ void main(){
   }
 
   window.Legion = { montar, imagen, iluminar };
+
+  /* La entrada de una clase: su figura delante de la nave y su tropa detrás, ya en pie. */
+  for (const u of document.querySelectorAll(".umbral[data-lider]")) {
+    const tropa = (u.dataset.tropa ?? "").split(",").filter(Boolean).map((x) => x.split(":")).map(([k, n]) => [k, +n]);
+    const escena = montar(u.querySelector(".escena-fondo"), { foco: 0.7, libre: -0.2, suelo: 0.94, sinTexto: true, lider: D[u.dataset.lider] ? u.dataset.lider : null, plan: tropa });
+    setTimeout(() => escena.poner(Object.fromEntries(tropa)), 350);
+  }
 })();

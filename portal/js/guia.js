@@ -19,6 +19,12 @@
   const ES = { Witch1: "Infernalista", Witch2: "Maga de sangre", Witch3: "Liche", Ranger1: "Tiradora", Ranger3: "Rastreadora", Duelist1: "Maestro de armas", Warrior1: "Titán", Warrior2: "Adalid de guerra", Warrior3: "Herrero de Kitava", Sorceress1: "Tejetormentas", Sorceress2: "Cronomante", Sorceress3: "Discípula de Varashta", Huntress1: "Amazona", Huntress2: "Caminante espiritual", Huntress3: "Ritualista", Mercenary1: "Estratega", Mercenary2: "Cazador de brujas", Mercenary3: "Legionario gemita", Monk1: "Artista marcial", Monk2: "Invocador", Monk3: "Acólito de Chayula", Druid1: "Oráculo", Druid2: "Chamán" };
   const CLASE = { Witch: "Bruja", Ranger: "Exploradora", Duelist: "Duelista", Shadow: "Sombra", Warrior: "Guerrero", Sorceress: "Hechicera", Huntress: "Cazadora", Mercenary: "Mercenario", Monk: "Monje", Druid: "Druida" };
   document.getElementById("sellos").innerHTML = Object.entries(ARBOL.ascendencias).map(([id, a]) => `<li>${Arbol.sello(a)}${ES[id] || a.nombre}<small>${CLASE[id.slice(0, -1)]}</small></li>`).join("");
+  const entrada = document.querySelector(".umbral"), luces = document.querySelectorAll(".prueba-luz button");
+  for (const b of luces) b.onclick = () => {
+    luces.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    entrada.dataset.luz = b.dataset.luz;
+    entrada.escena?.teñir(Aeon.color(entrada, "--luz"));
+  };
   const demo = document.getElementById("demo");
   demo.oninput = () => demo.style.setProperty("--p", demo.value + "%");
 })();

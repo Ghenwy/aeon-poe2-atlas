@@ -1,6 +1,6 @@
 # Portal AEON
 
-La portada de la web, con el bestiario y la guía visual. Abre `index.html` con doble clic. **La identidad visual se aprobó y se cerró el 24-12-2026.**
+La portada de la web, con el bestiario y la guía visual. Abre `index.html` con doble clic. **La identidad visual se aprobó el 24-12-2026 y desde el 26-12-2026 es la de todo AEON.**
 
 HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para añadir criaturas o clases, lee [AMPLIAR.md](AMPLIAR.md).
 
@@ -8,10 +8,21 @@ HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para a
 |---|---|
 | `index.html` | Siete preguntas del jugador, un ejército para levantar, los trece ordenados por daño, el árbol por clases, los filtros y PathFinder |
 | `bestiario.html` | Doce fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
-| `guia-visual.html` | Color, tipografía, sellos, piezas, movimiento y reglas de arte |
+| `guia-visual.html` | Todas las piezas dibujadas, con la clase que lleva cada una. Color, luz, letra, superficies, datos, lo que va encima del juego y reglas de arte |
 | `404.html` | La que sirve GitHub cuando una dirección no existe |
 
-Las páginas de clase y de ejército son las de [`guias/`](../guias/LEEME.md), que llevan la misma cabecera, los mismos títulos y la misma nave.
+Las páginas de clase y de ejército son las de [`guias/`](../guias/LEEME.md).
+
+## Un solo estilo para todo
+
+`css/aeon.css` es el único sitio donde se define cómo se ve AEON. Lo enlazan el portal, las guías, PathFinder y cada herramienta nueva, antes que su propia hoja, que solo coloca cosas. Los colores se piden por su variable.
+
+1. Busca la pieza en `guia-visual.html` y usa su clase. Si no existe y va a hacer falta en más de un sitio, añádela a `aeon.css` y dibújala ahí.
+2. Copia la cabecera y el pie de otra página. El menú es el mismo en todas.
+3. Al final, enlaza `js/aeon.js`. Pone el muro con relieve, las sombras y el botón de luces. Con `js/escena.js`, la entrada gana profundidad.
+4. Lo que va encima del juego lleva `sobre-juego` y `<html data-luces="apagadas">`.
+
+Sin JavaScript o sin WebGL2 todo se ve y se usa igual, con imágenes fijas.
 
 ## De dónde sale cada dato
 
@@ -24,28 +35,33 @@ El portal no guarda cifras propias. Si cambia la fuente, cambia la portada.
 | Mejoras permanentes de los seis actos | `pathfinder/src/permanents.js` |
 | Qué ha quedado atrás | `pathfinder/src/left.js`, con las zonas de `areas.js` |
 | Lo que ya has recogido | El navegador del jugador, donde lo guarda PathFinder. No sale de ahí |
-| Colores del botín | Los filtros de `filtros/1.0.3/invocador/` |
+| Colores del botín | Los filtros de `filtros/1.0.3a/invocador/` |
 
 Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruja». Si dejan de ser verdad, falla `npm test` y dice cuál.
 
 ## Archivos
 
-- `css/portal.css`: colores, tipografía y componentes. `css/coleccion.css`: solo el bestiario.
+- `css/aeon.css`: el estilo común. `css/portal.css`: solo la portada. `css/coleccion.css`: solo el bestiario. `css/guia-visual.css`: solo el catálogo.
+- `js/aeon.js`: luces, muro y cabecera. `js/escena.js`: la nave y el camino con profundidad.
+- `js/talla.js`: el árbol que va tallado en el muro. `js/datos-escenas.js`: las imágenes de las escenas, porque con doble clic el navegador no deja leerlas sueltas.
 - `js/ejercito.js`: nombre, luz y retrato de cada tropa, y el reparto del Espíritu. Es el mismo reparto de `guias/herramientas/ejercito.cjs`.
 - `js/mando.js`: el panel y el orbe. `js/portada.js`: el resto de la portada. Con `?e=bruja-zombis` empieza por ese ejército.
-- `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama verde.
+- `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama con el color de su familia. La luz de cada líder está en `LIDERES`.
 - `js/coleccion.js`: fichas, poses y efectos del bestiario.
 - `js/arbol.js`: el árbol de la portada y los sellos de ascendencia.
+- `js/resumen.js`: el resumen de `Client.txt` que comparten las páginas, para que el jugador elija el archivo una sola vez. Vuelve a escribir solo las líneas que reconoce, así que el chat no pasa, y cambia los nombres por un número. Guarda hasta 1 MB, lo más reciente. La página que lo use tiene que decirlo y dejar borrarlo.
 - `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
 - `img/legion/`: renders de la nave, la tropa, la invocadora y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
 
-Para actualizar el árbol tras un parche, desde la raíz del repositorio:
+Para actualizar el árbol tras un parche, desde la raíz del repositorio. Escribe también `js/talla.js`:
 
 ```sh
 python portal/herramientas/generar-arbol.py guias/herramientas/datos/arbol/1.0.1.json portal/js/datos-arbol.js
 ```
 
 El archivo de origen es el `data.json` de [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), con la versión como nombre. Se descartan las pasivas que exigen otra ascendencia. Cuentan como tuyas las que nombran a esbirros, no muertos, espectros o compañeros.
+
+Si cambia un render de la nave o la ilustración de PathFinder, `node portal/herramientas/datos-escenas.mjs` rehace `js/datos-escenas.js`.
 
 ## Pruebas
 

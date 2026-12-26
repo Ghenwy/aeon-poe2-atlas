@@ -2,6 +2,83 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## Sin publicar · Qué objetos necesitas, y la Exploradora
+
+### Guías
+
+- **La Exploradora ya tiene ejército: La marabunta.** Hormigas, lobos y un enjambre con la Rastreadora, que empieza el árbol por dos sitios y a la que nada ralentiza. Hace 60 sobre 100 andando, 44 contra jefes y 58 en campaña. Falta probarla en partida.
+- **Con su arco no llega, y la guía dice cuánto falta.** Los enjambres azmerianos de Periferia y el carcaj Lluvia de espinas se quedan entre una quinta parte y un 40 %, porque sin cetro ni mazo los esbirros pierden seis niveles.
+- **Cada guía lleva su lista de objetos por etapa.** Eliges campaña, mapas o final y ves qué buscar, en orden de lo que más se nota: cuánto daño pierdes sin cada pieza, qué modificadores pueden salir ya, qué engarzar y qué cuesta hoy.
+- **El juego también te lo dice.** Con la build cargada, cada hueco del inventario explica qué va ahí a tu nivel. Vuelve a descargarla para tenerlo.
+- **Todos los precios son de hoy y llevan su fecha.** Salen de poe.ninja. Ninguno está ya escrito a mano.
+- **En Objetos,** cada modificador de esbirros con el nivel de objeto desde el que sale.
+- **Corregido en el Druida.** En mapas contábamos dos Runas de liderazgo en un arma que solo admite una.
+- **El Cetro de augurio sustituye al temporal.** Da Malicia, un aura que no gasta Espíritu y con la que casi todos tus esbirros pasan del 5 al 15 % de críticos. Sale desde el nivel 16, así que sirve también en campaña. El gorila mata un 18 % más y los cuatro ejércitos del Druida, un 8 %.
+- **En la Bruja es opcional y solo al final.** Gana entre un 4 y un 8 % andando, a cambio de los dos guerreros que regala el Cetro traqueteante. Sus builds no cambian.
+- **El truco para jefes sale mejor y más barato.** Ya no pide otro cetro: tallas un esqueleto, le clavas la Ofrenda de dolor y tu ejército hace alrededor de un 40 % más de daño al jefe. Vale para el Druida, la Cazadora y la Exploradora.
+- **El árbol del Druida cambia** a partir de la campaña, porque ahora el daño crítico cuenta.
+- **Las notas sobre 100 se mueven.** El gorila es ahora el que más mata andando, y los demás se comparan con él: Legión vaal pasa de 100 a 89 sin haber perdido nada.
+
+### Optimizador
+
+- **Se acuerda de tu registro.** En tu navegador queda un resumen sin nombres ni chat. Dice de cuándo es y puedes borrarlo con «Olvidar mi registro».
+- Al volver a leerlo ya no pierde los tres atributos que copiaste, y cuenta los nodos que hayas puesto desde entonces.
+- En el móvil, el nombre del personaje ya no se corta.
+
+### Filtros · NeverSink 1.0.3a
+
+- **Uno por clase, y sale de sus guías.** Bruja, Druida, Cazadora, Exploradora, Guerrero y Duelista. Sustituyen a los de no muertos, bestias, y Escudero y arma viviente.
+- **Cambia solo con la zona.** En campaña enseña los cetros, cascos y amuletos sin identificar. En mapas, solo los que pueden traer los mejores niveles.
+- **Nuevos avisos:** tu cetro con dos engarces, las gemas de linaje que usas y, en la Cazadora, cualquier ídolo.
+- **Corregido.** El del Escudero buscaba Restricción de hierro en una base que cambió en la 1.0. Y los tres anunciaban las runas más caras con menos ruido que NeverSink.
+- Ninguno se ha cargado todavía en el juego.
+
+## 26-12-2026 · Una sola cara
+
+### Portal · 0.4.0, y todo lo demás con él
+
+- **La portada, las guías, PathFinder y su laboratorio son ya la misma herramienta.** Misma cabecera, mismas letras, mismos botones y mismo color para cada cosa. Antes cada parte llevaba su propio estilo.
+- **La luz responde.** Detrás de cada página hay un muro de piedra con el árbol de pasivas tallado, y tu ratón lo alumbra. Los paneles proyectan sombra y la nave tiene profundidad: las columnas se mueven más que el fondo.
+- **La nave toma el color de tu ejército.** Brasa si llevas fuego, violeta si llevas espectros, verde si llevas bestias.
+- **Tú decides cuánta luz.** La llama de la cabecera cambia entre plenas, suaves y apagadas, y se recuerda. Si el equipo va justo, baja sola. Sin tarjeta gráfica se ve la imagen fija.
+- El optimizador entra en el menú de todas las páginas.
+- En el móvil, los menús se deslizan con el dedo y los ejércitos de cada clase van en una tira.
+
+### Guías
+
+- Cada clase abre con su tropa en la nave, y cada esbirro lleva su retrato al lado del nombre.
+
+### PathFinder
+
+- La ilustración de la entrada tiene profundidad y la aguja de la brújula gira hacia tu puntero.
+- El panel de «Siguiente paso» lleva el marco de hierro y la esfera de la portada. La ventana compacta y el visor que va sobre el juego se quedan sin adornos, con la flecha a contraste alto.
+
+### Guía visual
+
+- Ahora es el catálogo de todas las piezas, con la clase que lleva cada una, y explica cómo funciona la luz.
+
+## 26-12-2026 · Tu próximo punto
+
+### Optimizador · 0.1.0
+
+- **Una página nueva para tu propio personaje.** Le das el registro del juego, `Client.txt`, y sabe qué pasivas llevas. Enciende tu árbol y te marca dónde va el siguiente punto y todos los que vienen después.
+- El registro se lee en tu navegador y no se envía a ningún sitio. El chat se salta sin leerlo.
+- También entra un código de Path of Building, o puedes tocar las pasivas en el árbol.
+- **Si te saliste de la ruta**, busca otra desde donde estás y te dice si te compensa devolver puntos, cuáles y cuánto ganas.
+- **Qué atributo elegir en cada nodo**, según las gemas de asistencia que lleva tu ejército. Si copias tus tres números, lo ajusta a tu equipo.
+- Los pasos de ascendencia que te faltan, en orden.
+- Tu ruta se guarda como archivo para el planificador del juego.
+- Las cuentas usan el equipo de referencia de cada guía, no el tuyo. Ningún reparto se ha jugado todavía.
+
+### Guías
+
+- **Corregido en los archivos para el planificador del juego.** Las 13 primeras pasivas de la Bruja, y entre una y tres de las demás clases, llevaban un identificador que el juego acepta pero que no es el de su sitio en el árbol. Si al abrir una build no te salían marcadas, descárgala otra vez.
+
+### Portal · 0.3.1
+
+- «¿Cómo distribuyo mis puntos?» lleva al optimizador.
+- Cabecera nueva, con los cuatro sitios colgados de una misma línea. En el móvil ocupa dos filas y ya no se aprieta.
+
 ## 26-12-2026 · La Cazadora a fondo
 
 ### Guías

@@ -1,0 +1,26 @@
+// La build de la Exploradora: qué calcula el simulador. Los textos están en textos/exploradora.cjs.
+const { E, MALICIA, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
+/* Asistencias desde el acto 4, de más a menos importantes: en mapas caben cuatro y al final, cinco. Las de antes están en equipo.cjs. En una horda sobran golpes que empalan y faltan golpes que cobren: empalan el enjambre y los lobos, y cobran las hormigas */
+const SOP = {
+  enjambre: ['Culling Strike II', "Uruk's Smelting", 'Rage III', 'Impale', 'Overabundance I'], lobos: ['Feeding Frenzy II', 'Rage III', 'Impale', 'Brutality II', 'Heavy Swing'],
+  hormiga: ['Feeding Frenzy II', 'Rage III', 'Brutality II', 'Heavy Swing', 'Heft'], picadora: ['Feeding Frenzy II', 'Rage III', 'Brutality II', 'Heavy Swing', 'Heft']
+};
+const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
+/* El equipo de referencia sin esqueletos: un Cetro de augurio excepcional, con dos Ídolos del primate, y dos Runas de liderazgo en Chober Chaber. La electrocución sale con la misma cuenta que en el Druida. Contra jefes, además, Desesperación a mano.
+   ofrenda: la variante que gasta algo de Espíritu en dos guerreros */
+const base = (e, ofrenda) => mezcla(quita(E.muertos[e], ['ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo', ...(ofrenda ? [] : ['Ofrenda de dolor'])]), {
+  extra: tarde(e, [{ de: 'Runas de liderazgo', n: porEtapa(0, 10, 20)(e), como: 'ray', base: 'fis' }]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]),
+  enemigo: { siempre: { critico: MALICIA[e], ...(e === 'campana' ? {} : { choque: porEtapa(0, 11, 19)(e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) }
+});
+const g = (e, t, x) => ({ t, ...x, sop: engarces(e, SOP[t], t) });
+const plan = (e, ofrenda) => [g(e, 'enjambre'), g(e, 'lobos'), ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []), g(e, e === 'campana' ? 'hormiga' : 'picadora', { n: 'resto' })];
+/* rastreadora: Buscador de caminos deja empezar también por el inicio de la Hechicera y da cuatro puntos; con los dos nodos pequeños son seis, y los seis se tienen ya en campaña. tiradora: ninguno de sus notables llega a los esbirros */
+const ASC = { rastreadora: { op: { raices: ['Sorceress'] }, N1: 66, N2: 116, arbol: 'exploradora-arbol' }, guerrero: { op: { raices: ['Warrior'] }, N1: 66, N2: 116, arbol: 'exploradora-arbol-guerrero' }, tiradora: { arbol: 'exploradora-arbol-tiradora' } };
+const build = o => ({ clase: 'Ranger', o, con: x => build({ ...o, ...x }), perfil: {}, ...ASC[o.asc], equipo: etapa(e => ({ ...base(e, o.ofrenda), plan: plan(e, o.ofrenda) })) });
+const con = asc => ({ 'exploradora-marabunta': build({ asc, variantes: { ofrenda: { ofrenda: 1 } } }) });
+module.exports = {
+  SOP, build, builds: con('rastreadora'),
+  // El mismo ejército con el otro camino y con la otra ascendencia: solo sirven para buscar su árbol y comparar
+  otras: Object.fromEntries(['guerrero', 'tiradora'].flatMap(asc => Object.entries(con(asc)).map(([id, b]) => [`${id}-${asc}`, b]))),
+  conOtra: (id, asc) => [con(asc)[id]]
+};

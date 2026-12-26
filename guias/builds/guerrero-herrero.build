@@ -6,7 +6,7 @@
  "ascendancy": "Warrior3",
  "passives": [
   {
-   "id": "warrior_class_start2",
+   "id": "armour6",
    "additional_text": "<gold>{Punto 1 de 110}\nTramo: Músculos"
   },
   {
@@ -82,7 +82,7 @@
    "additional_text": "<gold>{Punto 19 de 110}\nTramo: Señor de la guerra líder"
   },
   {
-   "id": "warrior_class_start32",
+   "id": "marauder_brute_notable2",
    "additional_text": "<gold>{Punto 20 de 110}\nTramo: Implacable"
   },
   {
@@ -262,7 +262,7 @@
    "additional_text": "<gold>{Punto 64 de 110}\nTramo: Muertos inquietos"
   },
   {
-   "id": "warrior_class_start4",
+   "id": "armour14",
    "additional_text": "<gold>{Punto 65 de 110}\nTramo: Muertos inquietos"
   },
   {
@@ -589,41 +589,199 @@
  "inventory_slots": [
   {
    "inventory_id": "Weapon1",
+   "level_interval": [
+    1,
+    53
+   ],
+   "unique_name": "Oro's Sacrifice",
+   "additional_text": "<gold>{Sacrificio de oro}\nDesde el nivel 54.\nLa lleva el 83 %. Todo su daño es de fuego."
+  },
+  {
+   "inventory_id": "Weapon1",
+   "level_interval": [
+    54,
+    100
+   ],
    "unique_name": "Oro's Sacrifice",
    "additional_text": "<gold>{Sacrificio de oro}\nLa lleva el 83 %. Todo su daño es de fuego."
   },
   {
    "inventory_id": "Offhand1",
+   "level_interval": [
+    1,
+    60
+   ],
+   "unique_name": "Chernobog's Pillar",
+   "additional_text": "<gold>{Pilar de Chernobog}\nDesde el nivel 61.\nDaño de fuego según tu bloqueo. Lo lleva el 61 %."
+  },
+  {
+   "inventory_id": "Offhand1",
+   "level_interval": [
+    61,
+    100
+   ],
    "unique_name": "Chernobog's Pillar",
    "additional_text": "<gold>{Pilar de Chernobog}\nDaño de fuego según tu bloqueo. Lo lleva el 61 %."
   },
   {
    "inventory_id": "Helm1",
-   "additional_text": "<gold>{Raro con +2 a esbirros}\nSube el nivel de Manifestar arma."
+   "level_interval": [
+    1,
+    32
+   ],
+   "additional_text": "<gold>{Casco raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nSube el nivel de Manifestar arma."
+  },
+  {
+   "inventory_id": "Helm1",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "<gold>{Casco raro}\nBusca: +2 a esbirros (41). Entre paréntesis, desde qué nivel de objeto sale.\nSube el nivel de Manifestar arma."
   },
   {
    "inventory_id": "BodyArmour1",
-   "additional_text": "<gold>{Rara con Espíritu}\nVida y armadura."
+   "level_interval": [
+    1,
+    15
+   ],
+   "additional_text": "<gold>{Armadura rara con Espíritu}\nVida y armadura."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    16,
+    24
+   ],
+   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 30 a 33 de Espíritu (16). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    25,
+    32
+   ],
+   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 34 a 37 de Espíritu (25). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    33,
+    44
+   ],
+   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 38 a 42 de Espíritu (33). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    45,
+    54
+   ],
+   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    55,
+    64
+   ],
+   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 51 a 53 de Espíritu (60). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    65,
+    77
+   ],
+   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 54 a 56 de Espíritu (65). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    78,
+    100
+   ],
+   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 57 a 61 de Espíritu (78). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
   },
   {
    "inventory_id": "Gloves1",
-   "additional_text": "<gold>{Raros}\nDaño de fuego añadido y velocidad de ataque."
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Guantes raros}\nDaño de fuego añadido y velocidad de ataque."
   },
   {
    "inventory_id": "Boots1",
-   "additional_text": "<gold>{Raras}\nVelocidad y resistencia al fuego: te vale por tres."
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Botas raras}\nVelocidad y resistencia al fuego: te vale por tres."
   },
   {
    "inventory_id": "Amulet1",
-   "additional_text": "<gold>{Raro con +3 a esbirros}\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+   "level_interval": [
+    1,
+    15
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "level_interval": [
+    16,
+    24
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 30 a 33 de Espíritu (16). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "level_interval": [
+    25,
+    32
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 34 a 37 de Espíritu (25). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "level_interval": [
+    33,
+    44
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 38 a 42 de Espíritu (33). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "level_interval": [
+    45,
+    64
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +3 a esbirros (75), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
   },
   {
    "inventory_id": "Ring1",
-   "additional_text": "<gold>{Raro}\nDaño de fuego y Fuerza."
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Anillo raro}\nDaño de fuego y Fuerza."
   },
   {
    "inventory_id": "Belt1",
-   "additional_text": "<gold>{Raro}\nFuerza y vida."
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Cinturón raro}\nFuerza y vida."
   }
  ]
 }
