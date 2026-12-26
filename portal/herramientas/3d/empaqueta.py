@@ -53,12 +53,12 @@ FICHAS={
     'exploradora': ('exploradora',(46,40,74),(196,174,255),None),
     'titan': ('guerrero',(74,32,12),(255,150,60),None),
 }
-variantes={'escarcha':'escarcha1','sangre':'elemental1','lobos':'lobo0','guerrero':'guerrero1','guardia':'guardia1','enjambre':'enjambre1','segador':'desgarrador1','hormigas':'hormiga1',
+variantes={'escarcha':'escarcha1','sangre':'elemental1','lobos':'lobo0','guerrero':('guerrero1','guerrero2'),'guardia':('guardia1','guardia2'),'enjambre':'enjambre1','segador':'desgarrador1','hormigas':'hormiga1',
            **{k:k+'1' for k in ('bruto','clerigo','tormenta','tirador','zombi','saqueador','colmillo','terracota')}}
 coleccion='--coleccion' in sys.argv
 elegidas=sys.argv[sys.argv.index('--coleccion')+1:] if coleccion else []
 seleccion={k:FICHAS[k] for k in elegidas} if elegidas else FICHAS
-nuevos={v[0] for v in seleccion.values()} | {v for k,v in variantes.items() if k in seleccion}
+nuevos={v[0] for v in seleccion.values()} | {x for k,v in variantes.items() if k in seleccion for x in ([v] if isinstance(v,str) else v)}
 indice=Path(PORTAL,'js','datos-renders.js')
 D={}
 if indice.exists():

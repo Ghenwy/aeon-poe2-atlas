@@ -262,7 +262,7 @@ void main(){
     return sitios;
   }
   const MODELOS = {
-    guerrero: ["guerrero0","guerrero1"], guardia: ["guardia0","guardia1"], enjambre: ["enjambre0","enjambre1"],
+    guerrero: ["guerrero0", "guerrero1", "guerrero2"], guardia: ["guardia0", "guardia1", "guardia2"], enjambre: ["enjambre0","enjambre1"],
     escarcha: ["escarcha0", "escarcha1"], lobos: ["lobo0", "lobo1"], avispa: ["avispa2"], avispaB: ["avispa1"],
     piromanos: ["piro0", "piro1", "piro2", "piro3", "piro4", "piro5"], constructos: ["arana0", "arana1", "arana2"],
     sabuesos: ["sabueso0", "sabueso1"], espiritus: ["craneo0", "craneo1", "craneo2"],

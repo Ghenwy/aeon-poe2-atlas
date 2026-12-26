@@ -1,4 +1,4 @@
-"""Guardia vaal, el bombardero. 0: a punto de lanzar la vasija. 1: hace girar una con la cuerda y guarda otra.
+"""Guardia vaal, el bombardero. 0: a punto de lanzar la vasija. 1: hace girar una con la cuerda y guarda otra. 2: prende la mecha.
 A pecho descubierto, con casco de fiera, collar y faldar de oro y penacho de plumas. La luz violeta es la de su carga."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,7 +15,7 @@ E, w = t.E, t.w
 for lado, s in LADO.items():
     E.J['brazo.'+lado].location.x += s*.026
     E.J['cadera.'+lado].location.x += s*.012
-E.J['raiz'].location.z -= (.062,.046)[i]
+E.J['raiz'].location.z -= (.062,.046,.020)[i]
 def ofrece(lado, muneca, codo, dedos, palma, cierra):
     """La mano con la palma hacia palma y los dedos hacia dedos, algo cerrada sobre lo que lleva."""
     posar(E, puno(lado, cierra))
@@ -30,6 +30,14 @@ if i == 0:
     t.pisa('right', -.235, .165, -42, 8)
     n_ = ofrece('right', V((-.455,.055,1.665)), V((-1,.30,-.42)), V((-.30,.80,.30)), V((.05,-.20,1)), 27)
     ofrece('left', V((.560,-.395,1.420)), V((.35,.25,-1)), V((.82,-.52,.16)), V((.20,-.35,-1)), 9)
+elif i == 2:
+    posar(E, {'raiz': (0,0,-7), 'pelvis': (0,2,0), 'lum1': (1,-1,0), 'lum3': (1,-1,0), 'torax': (3,-1,2), 'cer1': (5,1,2), 'craneo': (9,3,3), 'mandibula': (1,0,0)})
+    t.pisa('left', .185, -.110, 24)
+    t.pisa('right', -.180, .075, -30)
+    n_ = ofrece('left', V((.215,-.300,1.080)), V((.95,.60,-.55)), V((-.72,-.66,.06)), V((-.04,-.10,1)), 25)
+    chisquero, fin_ = V((-.262,-.350,1.402)), V((.128,-.425,1.420))
+    palo = (fin_-chisquero).normalized()
+    t.agarra('right', chisquero, -palo, V((-1,.35,-.65)), 72)
 else:
     posar(E, {'raiz': (0,0,15), 'pelvis': (-2,0,0), 'lum1': (2,2,3), 'lum3': (2,2,3), 'torax': (3,4,6), 'cer1': (0,-2,-8), 'craneo': (2,-4,-24), 'mandibula': (2,0,0)})
     t.pisa('left', .215, .185, 24, 20)
@@ -408,6 +416,14 @@ def vasija(p, r, arriba, prende=True):
 if i == 0:
     palma = t.palma('right')
     foco = vasija(palma+n_*.092, .116, V((.10,-.16,1)))
+elif i == 2:
+    palma = t.palma('left')
+    foco = vasija(palma+n_*.092, .114, V((-.10,-.10,1)))
+    # El palo con la brasa, que llega hasta la mecha.
+    L = (fin_-chisquero).length-.020
+    tubo([chisquero-palo*.080, chisquero, chisquero+palo*L], lambda f: .0088*(1-.35*f), caña, n=24, seg=9, rug=.1)
+    venda(chisquero+palo*(L-.075), chisquero+palo*L, .0085, .0110, soga, 6, .0070, 1)
+    remache(chisquero+palo*(L+.006), .0125, mecha)
 else:
     palma = t.palma('left')
     guarda = vasija(palma+n_*.088, .100, V((-.10,-.16,1)), False)
@@ -420,11 +436,11 @@ else:
         tubo([agarre+vuelo*.320, agarre+vuelo*.350+x*.030, agarre+vuelo*.385+x*.062, agarre+vuelo*.425+x*.094], .0046, soga, n=20, seg=6, rug=.3)
 ojos = mira(t, VIOLETA, 3.2)
 
-plato(alto=2.66, centro=1.12, res=(int((920,1100)[i]*esc),int(1280*esc)), cam_z=1.14, dist=5.4)
+plato(alto=2.66, centro=1.12, res=(int((920,1100,860)[i]*esc),int(1280*esc)), cam_z=1.14, dist=5.4)
 luz('AREA', (-1,-2.0,1.8), 165, (1,.86,.66), 1.0, (0,0,1.1))
 luz('AREA', (.9,-2.2,.9), 26, (1,.88,.72), 1.0, (0,0,.8))
 luz('POINT', foco+V((0,-.22,.02)), 2.2, VIOLETA, .06, grupo='f')
-if i: luz('POINT', guarda+V((0,-.20,.02)), 1.2, VIOLETA, .05, grupo='f')
+if i == 1: luz('POINT', guarda+V((0,-.20,.02)), 1.2, VIOLETA, .05, grupo='f')
 luz('POINT', cara(.02,-.26,1.50), .28, VIOLETA, .06, grupo='f')
 luz('POINT', corazon+V((0,-.12,0)), .9, VIOLETA, .05, grupo='f')
 luz('AREA', (1.2,-.6,1.4), 9, VIOLETA, .8, (0,0,1.1), grupo='f')

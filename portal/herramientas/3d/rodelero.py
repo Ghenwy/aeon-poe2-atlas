@@ -1,4 +1,5 @@
-"""Guerrero esqueleto. Casco con nasal y crin raída, medio peto sobre las costillas, espada mellada y rodela de tablas. Dos poses.
+"""Guerrero esqueleto. Casco con nasal y crin raída, medio peto sobre las costillas, espada mellada y rodela de tablas.
+0: espada en alto. 1: avanza con la espada tendida. 2: espera, con la espada recta y la rodela baja.
 Se guarda como guerrero0 y guerrero1. El personaje de la clase Guerrero es titan.py."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,13 +12,18 @@ u_ = random.uniform
 V = Vector
 t = Tropa((.47,.41,.30), (.034,.023,.014), cabeza=1.10, manos=1.26)
 E, w = t.E, t.w
-E.J['raiz'].location.z -= (.050,.075)[i]
-posar(E, {'raiz': (0,0,[-14,20][i]), 'lum1': ([3,6][i],0,[-3,3][i]), 'torax': ([7,13][i],0,[-8,8][i]), 'cer0': (4,0,[4,-4][i]), 'craneo': ([-7,-12][i],0,[18,-24][i]), 'mandibula': ([7,12][i],0,0)})
+E.J['raiz'].location.z -= (.050,.075,.022)[i]
+posar(E, {'raiz': (0,0,[-14,20,8][i]), 'lum1': ([3,6,1][i],0,[-3,3,1][i]), 'torax': ([7,13,4][i],0,[-8,8,3][i]), 'cer0': (4,0,[4,-4,-2][i]), 'craneo': ([-7,-12,-3][i],[0,0,5][i],[18,-24,-15][i]), 'mandibula': ([7,12,4][i],0,0)})
 if i == 0:
     t.pisa('left', .215, -.215, 24)
     t.pisa('right', -.205, .140, -30, 6)
     puño_e, filo_ = V((-.405,-.175,1.120)), V((-.20,.12,.97)).normalized()
     centro_r, cara_r = V((.345,-.375,1.065)), V((.30,-1,.06)).normalized()
+elif i == 2:
+    t.pisa('left', .175, .060, 30)
+    t.pisa('right', -.165, -.105, -16)
+    puño_e, filo_ = V((-.325,-.265,1.085)), V((-.16,.46,.87)).normalized()
+    centro_r, cara_r = V((.405,-.265,.870)), V((.48,-.87,.08)).normalized()
 else:
     t.pisa('left', .200, .185, 22, 16)
     t.pisa('right', -.215, -.235, -18)
@@ -160,7 +166,7 @@ venda(w('tobillo.right').lerp(w('rodilla.right'),.08), w('tobillo.right').lerp(w
 cu = t.cuerpos()
 gira = lambda g: lambda p, v: V((pe.x,pe.y,0))+Rz@(Matrix.Rotation(g,3,'Z')@V(p))
 manto(lambda v: (.150+.085*v,.113+.075*v,pe.z+.075-.40*v,0), malla_, nu=130, nv=60, abre=lambda v: 6, sem=i+5, cuerpos=cu, fijos=lambda u, v: 1 if v < .05 else 0, cuadros=30, defo=gira(.4))
-manto(lambda v: (.172+.09*v,.132+.08*v,pe.z+.070-.60*v,0), paño, nu=44, nv=70, abre=lambda v: 143, sem=i+9, cuerpos=cu, fijos=lambda u, v: 1 if v < .05 else 0, cuadros=34, defo=gira(math.pi+(-.10,.12)[i]))
+manto(lambda v: (.172+.09*v,.132+.08*v,pe.z+.070-.60*v,0), paño, nu=44, nv=70, abre=lambda v: 143, sem=i+9, cuerpos=cu, fijos=lambda u, v: 1 if v < .05 else 0, cuadros=34, defo=gira(math.pi+(-.10,.12,.05)[i]))
 quita(cu)
 C_ = lambda a, z=0, r=1: bajo(.166*r*math.cos(a), .128*r*math.sin(a), .080+z)
 redondo = lambda p: (p-V((pe.x,pe.y,p.z))).normalized()
@@ -182,7 +188,7 @@ remache(q@V((0,0,.010)), .0150, canto)
 for k in range(8): remache(q@V((.0315*math.cos(k*math.pi/4),.0315*math.sin(k*math.pi/4),.006)), .0042, canto)
 
 # ---------- espada ancha, con mellas y un canal con runas que apenas arden
-S_ = T(puño_e)@base(filo_, V((.25,-1,.10)) if i == 0 else V((.35,-1,-.15))).to_4x4()
+S_ = T(puño_e)@base(filo_, (V((.25,-1,.10)), V((.35,-1,-.15)), V((.55,-1,.40)))[i]).to_4x4()
 venda(S_@V((0,0,-.070)), S_@V((0,0,.070)), .0165, .0165, negro, 9, .0098, 2)
 tubo([S_@V((0,0,-.085)), S_@V((0,0,.085))], .0145, cuero, n=6, seg=12)
 pieza(S_@T((0,0,-.085)), [(.001,-.040),(.016,-.037),(.027,-.022),(.027,-.008),(.017,.004),(.015,.012)], bronce, 28, .001)
@@ -228,7 +234,7 @@ for x, y, lo, d in (((-.150,.170,.240,(-.75,.85,1)),(.185,-.120,.110,(.80,-.30,1
     if lo > .2:
         for g in range(3): filo([(.004,-.075),(.024,-.066),(.025,-.012),(.004,-.002)], .0013, negro, T(p+d*lo)@base(d,V((0,0,1))).to_4x4()@rot(0,0,120*g+20), .1)
 
-plato(alto=2.2, centro=1.0, res=(int((900,1180)[i]*esc),int(1030*esc)))
+plato(alto=2.2, centro=1.0, res=(int((900,1180,860)[i]*esc),int(1030*esc)))
 luz('AREA', (-1,-1.8,1.6), 82, (1,.82,.60), 1)
 luz('POINT', cara(0,-.17,1.50), 1.5, ALMA, .03, grupo='f')
 luz('AREA', (.95,-.6,1.85), 19, ALMA, .8, (0,0,1.1), grupo='f')
