@@ -32,6 +32,8 @@
     carronero: { uno: "hiena centauro", varios: "hienas centauro", luz: "bestia", fem: true, escena: "saqueadorB", lamina: true },
     hormigaDomada: { uno: "hormiga domada", varios: "hormigas domadas", luz: "bestia", fem: true, escena: "hormigasB", lamina: true },
     sangre: { uno: "elemental de sangre", varios: "elementales de sangre", luz: "espectro", lamina: true },
+    terracota: { uno: "soldado de terracota", varios: "soldados de terracota", luz: "espectro", lamina: true },
+    arma: { uno: "maza viviente", varios: "mazas vivientes", luz: "brasa", fem: true, lamina: true },
     kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa", lamina: true },
     artilleria: { uno: "escuadra de artillería", varios: "escuadras de artillería", luz: "brasa", fem: true },
     estandarte: { uno: "estandarte de guerra", varios: "estandartes de guerra", luz: "brasa", lamina: true },

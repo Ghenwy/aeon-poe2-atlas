@@ -169,7 +169,8 @@ function Plan(M, A, E) {
     if (!b.pide) return { elegir: Object.fromEntries(ids.filter((i) => G.N[i].isGenericAttribute).map((i) => [i, b.todoA])), atributos: null };
     const base = c.base ??= M.DATOS.classes.find((x) => x.name === b.clase), menos = ficha && { F: ficha.F - base.base_str, D: ficha.D - base.base_dex, I: ficha.I - base.base_int };
     const sumadas = new Set(ficha ? ficha.con ?? ids.slice(0, desde).map(Number) : []);
-    const { nodo, ...cuentas } = M.atributos(b.clase, Object.fromEntries(Object.entries(b.pide).map(([e, x]) => [e, { ...x, pasivas: ids.slice(0, hasta[e]).filter((i) => !sumadas.has(+i)), equipo: ficha ? { ...x.equipo, da: menos } : x.equipo }])));
+    const faltan = (n) => ids.slice(0, n).filter((i) => !sumadas.has(+i));
+    const { nodo, ...cuentas } = M.atributos(b.clase, Object.fromEntries(Object.entries(b.pide).map(([e, x]) => [e, { ...x, pasivas: faltan(hasta[e]), ...(x.antes ? { antes: x.antes.map((d) => ({ ...d, puntos: faltan(d.puntos).length })) } : {}), equipo: ficha ? { ...x.equipo, da: menos } : x.equipo }])));
     // Las etapas que ya ha pasado cuentan para saber qué eligió en ellas, pero no se enseñan
     return { elegir: nodo, atributos: Object.fromEntries(Object.entries(cuentas).filter(([e]) => hasta[e] > desde || e === "final")) };
   }

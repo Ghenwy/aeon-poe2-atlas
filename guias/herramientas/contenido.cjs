@@ -1,9 +1,10 @@
 // Textos de las guías. Las clases ya estudiadas a fondo tienen los suyos en textos/. Las demás irán igual, una a una.
 // En gemas: g es el nombre en inglés; t, la tropa del plan de cálculo de la que salen las asistencias; aux, las asistencias cuando no es una tropa.
-const { ninja, mob, cc, JOYAS_COMP, ESPIRITU, FUENTES } = require('./textos/comun.cjs'), bruja = require('./textos/bruja.cjs'), druida = require('./textos/druida.cjs'), cazadora = require('./textos/cazadora.cjs'), exploradora = require('./textos/exploradora.cjs'), hechicera = require('./textos/hechicera.cjs'), mercenario = require('./textos/mercenario.cjs');
+const { ninja, mob, cc, JOYAS_COMP, ESPIRITU, FUENTES } = require('./textos/comun.cjs'), bruja = require('./textos/bruja.cjs'), druida = require('./textos/druida.cjs'), cazadora = require('./textos/cazadora.cjs'), exploradora = require('./textos/exploradora.cjs'), hechicera = require('./textos/hechicera.cjs'), mercenario = require('./textos/mercenario.cjs'), guerrero = require('./textos/guerrero.cjs');
 
 module.exports = {
-  fecha: '24-12-2026', parche: '1.0.1', poblacion: 124057, NOTA: { ...bruja.NOTA, ...druida.NOTA, ...hechicera.NOTA, ...mercenario.NOTA }, ANTES: { ...bruja.ANTES, ...druida.ANTES }, APOYO: bruja.APOYO, ESPIRITU, FUENTES,
+  // fecha: la de los porcentajes de uso de poe.ninja. revisada: la última vez que se repasaron las guías enteras
+  fecha: '24-12-2026', revisada: '26-12-2026', parche: '1.0.1', poblacion: 124057, NOTA: { ...bruja.NOTA, ...druida.NOTA, ...hechicera.NOTA, ...mercenario.NOTA }, ANTES: { ...bruja.ANTES, ...druida.ANTES }, APOYO: bruja.APOYO, ESPIRITU, FUENTES,
   // Carpeta de filtros/ y el archivo de cada clase. Los genera herramientas/genera-filtros.mjs, en la raíz
   filtros: { version: '1.0.3a', bruja: 'AEON - Bruja', druida: 'AEON - Druida', cazadora: 'AEON - Cazadora', exploradora: 'AEON - Exploradora', hechicera: 'AEON - Hechicera', mercenario: 'AEON - Mercenario', guerrero: 'AEON - Guerrero', duelista: 'AEON - Duelista' },
   tipos: {
@@ -13,32 +14,17 @@ module.exports = {
     zombis: { n: 'Zombis', d: 'No gastan Espíritu. Con los objetos adecuados, ni caducan ni mueren.' },
     animales: { n: 'Animales', d: 'Hormigas, hienas, avispas y jabalíes capturados como espectros, con una manada de lobos.' },
     companeros: { n: 'Compañeros y bestias', d: 'Lobos, osos y jefes domados. Pocos cuerpos, muy duros, alimentados por tu arma.' },
-    escudero: { n: 'Escudero', d: 'Un segundo personaje con su propio equipo y sus propias gemas.' },
-    arma: { n: 'Arma viviente', d: 'Una copia de tu arma que pelea a tu lado y no puede morir.' }
+    escudero: { n: 'Escudero', d: 'Un segundo personaje con su propio equipo y sus propias gemas.' }
   },
   clases: {
-    bruja: bruja.clase, druida: druida.clase, cazadora: cazadora.clase, exploradora: exploradora.clase, hechicera: hechicera.clase, mercenario: mercenario.clase,
-    guerrero: { n: 'Guerrero', en: 'Warrior', lema: 'Un Herrero cuya arma pelea sola.', builds: ['guerrero-herrero'] },
+    bruja: bruja.clase, druida: druida.clase, cazadora: cazadora.clase, exploradora: exploradora.clase, hechicera: hechicera.clase, mercenario: mercenario.clase, guerrero: guerrero.clase,
     duelista: { n: 'Duelista', en: 'Duelist', lema: 'El Caballero y su Escudero: la invocación más jugada de la liga.', builds: ['duelista-escudero'] }
   },
   // Las que esperan su estudio, en orden. Cada una irá por su propio camino, no por los esqueletos de la Bruja
-  estudio: [['Guerrero', 'piedras vivientes y espíritus ancestrales'], ['Monje', 'por ver si tiene ejército propio']],
+  estudio: [['Monje', 'por ver si tiene ejército propio']],
 
   builds: {
-    ...bruja.builds, ...druida.builds, ...cazadora.builds, ...exploradora.builds, ...hechicera.builds, ...mercenario.builds,
-    'guerrero-herrero': {
-      nombre: 'Arma viviente', asc: 'Warrior3', tipo: 'arma', prueba: 'publicada',
-      resumen: 'El Herrero de Kitava manifiesta una copia de su arma que pelea sola y no puede morir. Crece con tu arma y con tu Fuerza, así que sirve de compañera mientras tú también pegas.',
-      uso: '145 Herreros la llevan. El 83 % usa Sacrificio de oro y el 85 % ataca con Paso infernal.',
-      fuentes: [ninja('class=Smith+of+Kitava&skills=Manifest+Weapon'), cc('warrior')],
-      ascendencia: [[47184, 'Da Manifestar arma: 1 % de daño por punto de Fuerza y 1 % de velocidad por cada 3 de Destreza.'], [57959, 'La resistencia al fuego también da la mitad a hielo y rayo.'], [48537, 'El máximo de fuego sube los otros dos.'], [22541, 'Lanza un hechizo de fuego al golpear.']],
-      gemas: [{ g: 'Manifest Weapon', t: 'arma', n: 'Sin Espíritu', nota: 'Tu compañera. Con una espada de fuego, cambia Giro pesado por Armamento elemental: sube todo su daño.' }, { g: 'Infernal Step', n: 'Tu ataque', aux: ['Rapid Attacks II', 'Fire Attunement', 'Elemental Armament II'], nota: 'Lo da Sacrificio de oro.' }, { g: 'Infernal Cry', n: 'Grito', aux: ['Efficiency II'], nota: 'Potencia tu siguiente ataque.' }, { g: 'Herald of Ash', n: 'Con Espíritu', aux: ['Magnified Area II'], nota: 'El Espíritu te sobra: la compañera no gasta.' }, { g: 'Ravenous Swarm', n: '30 de Espíritu', aux: ['Rage III', 'Culling Strike II', 'Brutality II'], nota: 'Daño gratis con el Espíritu que te queda.' }],
-      equipo: [{ h: 'Mano principal', inv: 'Weapon1', u: "Oro's Sacrifice", es: 'Sacrificio de oro', t: 'La lleva el 83 %. Todo su daño es de fuego.' }, { h: 'Mano secundaria', inv: 'Offhand1', u: "Chernobog's Pillar", es: 'Pilar de Chernobog', t: 'Daño de fuego según tu bloqueo. Lo lleva el 61 %.' }, { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'Sube el nivel de Manifestar arma.' }, { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu', t: 'Vida y armadura.' }, { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Daño de fuego añadido y velocidad de ataque.' }, { h: 'Botas', inv: 'Boots1', es: 'Raras', t: 'Velocidad y resistencia al fuego: te vale por tres.' }, { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros', t: 'Lleva la unción.' }, { h: 'Anillo', inv: 'Ring1', es: 'Raro', t: 'Daño de fuego y Fuerza.' }, { h: 'Cinturón', inv: 'Belt1', es: 'Raro', t: 'Fuerza y vida.' }, JOYAS_COMP],
-      campana: ['Sube como un Guerrero normal de mazo o espada hasta la primera ascendencia.', 'Arma viviente va primero. Mejora tu arma en cuanto puedas: tu compañera mejora a la vez.', 'Con Sacrificio de oro, pásate a fuego por completo.'],
-      mapas: ['Tú y el arma atacáis lo mismo. No hay que darle órdenes.'],
-      jefes: ['El arma no muere, así que sigue pegando mientras tú esquivas.'],
-      debil: ['No es un ejército: es una build de combate con una compañera.', 'No hemos calculado su daño total, porque depende sobre todo de lo que pegas tú. El árbol de esta guía está pensado para la compañera.']
-    },
+    ...bruja.builds, ...druida.builds, ...cazadora.builds, ...exploradora.builds, ...hechicera.builds, ...mercenario.builds, ...guerrero.builds,
     'duelista-escudero': {
       nombre: 'El Escudero', asc: 'Duelist2', tipo: 'escudero', prueba: 'publicada',
       resumen: 'Tu Escudero lleva su propio equipo y sus propias gemas, y recibe un 80 % menos de daño. Tú le das Fuerza, estandartes y un vínculo de fuego. Él mata.',

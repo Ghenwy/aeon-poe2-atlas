@@ -9,8 +9,13 @@
 # Lo que más vale suena igual que con NeverSink.
 #
 # Únicos que señala:
-#   Blacksteel Tower Shield: Pilar de Chernobog
-#   Twilight Longsword: Sacrificio de oro
+#   Lattice Sandals: Huesos de Ullr
+#   Leaden Greathammer: Chober Chaber
+#   Pearl Ring: Anillo del agarre eterno
+#   Pilgrim Vestments: Amanecer envolvente
+#   Riveted Mitts: Dedos de árbol
+#   Sacrificial Mantle: Manto de almas
+#   Spiked Club: Timbre de trinchera
 #
 # MIT License
 #
@@ -34,20 +39,54 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-Show # AEON - base de un único de sus guías, de lo caro
+Show # AEON - base de un único de sus guías
 	Rarity Unique
-	BaseType == "Blacksteel Tower Shield" "Twilight Longsword"
+	BaseType == "Lattice Sandals" "Leaden Greathammer" "Pearl Ring" "Pilgrim Vestments" "Riveted Mitts" "Sacrificial Mantle" "Spiked Club"
 	SetFontSize 45
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 150 60 255
 	SetBackgroundColor 110 45 10 255
-	PlayAlertSound 1 300
+	PlayAlertSound 3 300
 	PlayEffect Orange
 	MinimapIcon 0 Orange Star
 
+Show # AEON - niveles de esbirros en un cetro
+	Rarity Magic Rare
+	Class == "Sceptres"
+	Identified True
+	HasExplicitMod >=1 "Taskmaster's" "Despot's" "Overseer's" "Slavedriver's" "of the Taskmaster" "of the Despot" "of the Overseer" "of the Slavedriver" "of the Tyrant"
+	SetFontSize 43
+	SetBorderColor 219 122 255 255
+	SetBackgroundColor 52 13 77 245
+	PlayAlertSound 2 300
+	PlayEffect Purple
+	MinimapIcon 1 Purple Diamond
+
+Show # AEON - su cetro, con dos engarces
+	Rarity Normal Magic Rare
+	BaseType == "Omen Sceptre"
+	Sockets >= 2
+	SetFontSize 45
+	SetBorderColor 219 122 255 255
+	SetBackgroundColor 52 13 77 245
+	PlayAlertSound 1 300
+	PlayEffect Purple
+	MinimapIcon 0 Purple Diamond
+
+Show # AEON - su cetro, blanco para fabricar
+	Rarity Normal
+	Corrupted False
+	Mirrored False
+	ItemLevel >= 78
+	BaseType == "Omen Sceptre"
+	SetFontSize 40
+	SetBorderColor 219 122 255 255
+	SetBackgroundColor 52 13 77 245
+	MinimapIcon 2 Purple Diamond
+
 Show # AEON - niveles de esbirros en otra pieza
 	Rarity Magic Rare
-	Class == "Amulets" "Helmets"
+	Class == "Amulets" "Belts" "Helmets"
 	Identified True
 	HasExplicitMod >=1 "of the Taskmaster" "of the Despot" "of the Overseer"
 	SetFontSize 43
@@ -59,7 +98,7 @@ Show # AEON - niveles de esbirros en otra pieza
 
 Show # AEON - puede traer los mejores niveles de esbirros
 	Rarity Rare
-	Class == "Amulets" "Helmets"
+	Class == "Sceptres" "Amulets" "Helmets"
 	Identified False
 	UnidentifiedItemTier >= 3
 	SetFontSize 43
@@ -71,7 +110,7 @@ Show # AEON - puede traer los mejores niveles de esbirros
 
 Show # AEON - runa o ídolo de sus guías, de lo más caro
 	Class == "Augment"
-	BaseType == "Carved Majesty" "Greater Rune of Leadership"
+	BaseType == "Amanamu's Gaze" "Carved Majesty" "Greater Rune of Leadership" "Soul Core of Azcapa"
 	SetFontSize 45
 	SetTextColor 255 255 255 255
 	SetBorderColor 90 240 220 255
@@ -82,7 +121,7 @@ Show # AEON - runa o ídolo de sus guías, de lo más caro
 
 Show # AEON - runa o ídolo de sus guías, de lo caro
 	Class == "Augment"
-	BaseType == "Hawk Idol" "Idol of the Sycophant"
+	BaseType == "Atziri's Soul Core of Devotion" "Idol of Ralakesh" "Rabbit Idol" "Rune of Renown"
 	SetFontSize 45
 	SetTextColor 255 255 255 255
 	SetBorderColor 90 240 220 255
@@ -93,7 +132,27 @@ Show # AEON - runa o ídolo de sus guías, de lo caro
 
 Show # AEON - runa o ídolo de sus guías
 	Class == "Augment"
-	BaseType == "Ancient Rune of the Horde" "Primate Idol" "Rune of the Hunt" "Snake Idol"
+	BaseType == "Ancient Rune of the Horde" "Primate Idol" "Rune of the Blossom" "Snake Idol"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 90 240 220 255
+	SetBackgroundColor 8 70 66 255
+	PlayAlertSound 2 300
+	PlayEffect Cyan
+	MinimapIcon 1 Cyan Hexagon
+
+Show # AEON - gema de asistencia de linaje, de lo caro
+	BaseType == "Uruk's Smelting"
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 90 240 220 255
+	SetBackgroundColor 8 70 66 255
+	PlayAlertSound 1 300
+	PlayEffect Cyan
+	MinimapIcon 0 Cyan Hexagon
+
+Show # AEON - gema de asistencia de linaje
+	BaseType == "Daresso's Passion"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 90 240 220 255
@@ -105,7 +164,7 @@ Show # AEON - runa o ídolo de sus guías
 Show # AEON - joya de esbirros
 	Rarity Magic Rare
 	Class == "Jewels"
-	BaseType == "Emerald" "Sapphire"
+	BaseType == "Sapphire"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 90 240 220 255
@@ -113,6 +172,40 @@ Show # AEON - joya de esbirros
 	PlayAlertSound 2 300
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Hexagon
+
+Show # AEON - regalo del Árbol del Génesis
+	BaseType == "Banded Wombgift" "Signet Wombgift"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 90 240 220 255
+	SetBackgroundColor 8 70 66 255
+	PlayAlertSound 2 300
+	PlayEffect Cyan
+	MinimapIcon 1 Cyan Hexagon
+
+Show # AEON - mapas, su cetro sin identificar
+	Rarity Rare
+	BaseType == "Omen Sceptre"
+	Identified False
+	AreaLevel >= 65
+	SetFontSize 42
+	SetBorderColor 173 151 221 255
+	SetBackgroundColor 29 24 48 235
+	PlayEffect Purple
+	MinimapIcon 2 Purple Diamond
+
+Show # AEON - campaña, cetro sin identificar
+	Rarity Rare
+	Class == "Sceptres"
+	Identified False
+	Sockets <= 1
+	ItemLevel >= 2
+	AreaLevel <= 64
+	SetFontSize 42
+	SetBorderColor 173 151 221 255
+	SetBackgroundColor 29 24 48 235
+	PlayEffect Purple
+	MinimapIcon 2 Purple Diamond
 
 Show # AEON - campaña, amuleto o casco sin identificar
 	Rarity Rare
@@ -126,6 +219,17 @@ Show # AEON - campaña, amuleto o casco sin identificar
 	SetBackgroundColor 29 24 48 235
 	PlayEffect Purple
 	MinimapIcon 2 Purple Diamond
+
+Show # AEON - campaña, cetro sin identificar
+	Rarity Magic
+	Class == "Sceptres"
+	Identified False
+	Sockets <= 1
+	ItemLevel >= 2
+	AreaLevel <= 64
+	SetFontSize 38
+	SetBorderColor 173 151 221 255
+	SetBackgroundColor 29 24 48 235
 
 Show # AEON - campaña, amuleto o casco sin identificar
 	Rarity Magic

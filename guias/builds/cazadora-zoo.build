@@ -2,7 +2,7 @@
  "name": "El zoo (Cazadora, Caminante espiritual)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html#cazadora-zoo",
- "description": "Un oso, un lobo azmeriano, un recipiente de espíritu, un gorila, un saqueador, una hormiga y 8 lobos, con el enjambre por encima. Cinco cosas distintas les suben el daño a todos a la vez, y ninguna la lanzas tú. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "Un oso, un lobo azmeriano, un recipiente de espíritu, un gorila, un saqueador, una hormiga y 8 lobos, con el enjambre por encima. Cinco cosas distintas les suben el daño a todos a la vez, y ninguna la lanzas tú. Parche 1.0.1, revisada el 26-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Huntress2",
  "passives": [
   {
@@ -11,15 +11,15 @@
   },
   {
    "id": "dexterity17",
-   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Relación de confianza\nElige Fuerza"
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Relación de confianza\nElige Inteligencia"
   },
   {
    "id": "dexterity16",
-   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Relación de confianza\nElige Fuerza"
+   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Relación de confianza\nElige Inteligencia"
   },
   {
    "id": "dexterity15",
-   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Relación de confianza\nElige Fuerza"
+   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Relación de confianza\nElige Inteligencia"
   },
   {
    "id": "dexterity18",
@@ -39,7 +39,7 @@
   },
   {
    "id": "dexterity34",
-   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Relación de confianza\nElige Destreza"
+   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "attributes36",
@@ -87,7 +87,7 @@
   },
   {
    "id": "attributes10",
-   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Amigo para toda la vida\nElige Destreza"
+   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Amigo para toda la vida\nElige Inteligencia"
   },
   {
    "id": "companions10",
@@ -163,11 +163,11 @@
   },
   {
    "id": "dexterity82_",
-   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Vínculo del mono\nElige Destreza"
+   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Vínculo del mono\nElige Fuerza"
   },
   {
    "id": "dexterity81",
-   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Vínculo del mono\nElige Destreza"
+   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Vínculo del mono\nElige Fuerza"
   },
   {
    "id": "companions60",
@@ -191,19 +191,19 @@
   },
   {
    "id": "attributes37",
-   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Aliado nutritivo\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
   },
   {
    "id": "attributes20-",
-   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Aliado nutritivo\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
   },
   {
    "id": "attributes19",
-   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Aliado nutritivo\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
   },
   {
    "id": "dexterity64",
-   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Aliado nutritivo\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Aliado nutritivo\nElige Destreza"
   },
   {
    "id": "duelist_minions3_",

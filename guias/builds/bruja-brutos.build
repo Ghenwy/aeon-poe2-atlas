@@ -2,7 +2,7 @@
  "name": "Muro de brutos (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-brutos",
- "description": "10 Brutos, los esqueletos con más vida. Cada golpe pega como tres Guerreros. Cada cuatro segundos lanzan uno más fuerte, que derriba a lo que ya está a punto de caer y suelta una onda de choque. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "10 Brutos, los esqueletos con más vida. Cada golpe pega como tres Guerreros. Cada cuatro segundos lanzan uno más fuerte, que derriba a lo que ya está a punto de caer y suelta una onda de choque. Parche 1.0.1, revisada el 26-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -107,11 +107,11 @@
   },
   {
    "id": "intelligence37",
-   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Defensor pesado\nElige Fuerza"
+   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
   },
   {
    "id": "intelligence38",
-   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Defensor pesado\nElige Fuerza"
   },
   {
    "id": "intelligence2",

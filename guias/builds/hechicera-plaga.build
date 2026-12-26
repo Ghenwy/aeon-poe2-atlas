@@ -2,7 +2,7 @@
  "name": "La plaga (Hechicera, Discípula de Varashta)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-plaga",
- "description": "16 hormigas gigantes y un enjambre por encima. Cuando algo aguanta, señalas y Kelari explota allí, cada vez más fuerte. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
+ "description": "16 hormigas gigantes y un enjambre por encima. Cuando algo aguanta, señalas y Kelari explota allí, cada vez más fuerte. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Sorceress3",
  "passives": [
   {
@@ -11,11 +11,11 @@
   },
   {
    "id": "intelligence21",
-   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Fuerzas armadas\nElige Fuerza"
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Fuerzas armadas\nElige Inteligencia"
   },
   {
    "id": "intelligence20",
-   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Fuerzas armadas\nElige Fuerza"
+   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Fuerzas armadas\nElige Inteligencia"
   },
   {
    "id": "intelligence19",
@@ -87,23 +87,23 @@
   },
   {
    "id": "intelligence6",
-   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Encarnación entrópica\nElige Fuerza"
+   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Encarnación entrópica\nElige Inteligencia"
   },
   {
    "id": "attributes21",
-   "additional_text": "<gold>{Punto 22 de 110}\nTramo: Encarnación entrópica\nElige Fuerza"
+   "additional_text": "<gold>{Punto 22 de 110}\nTramo: Encarnación entrópica\nElige Inteligencia"
   },
   {
    "id": "attributes57",
-   "additional_text": "<gold>{Punto 23 de 110}\nTramo: Encarnación entrópica\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 23 de 110}\nTramo: Encarnación entrópica\nElige Fuerza"
   },
   {
    "id": "intelligence46",
-   "additional_text": "<gold>{Punto 24 de 110}\nTramo: Encarnación entrópica\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 24 de 110}\nTramo: Encarnación entrópica\nElige Fuerza"
   },
   {
    "id": "intelligence47",
-   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Encarnación entrópica\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Encarnación entrópica\nElige Fuerza"
   },
   {
    "id": "minion_reservation1",
@@ -131,7 +131,7 @@
   },
   {
    "id": "attributes78",
-   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
   },
   {
    "id": "attributes62",

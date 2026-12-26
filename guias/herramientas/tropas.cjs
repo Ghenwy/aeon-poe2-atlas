@@ -61,6 +61,8 @@ const TROPAS = {
   picadora: { es: 'Espectro: Hormiga picadora del acto 6', en: 'Spectre: Serrated Vermin', coste: 32, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: .8, dps: deFicha({ golpe: 1.25, cada: .69 }) },
   // Más vida y más daño que ningún otro espectro de su precio. Es lento, pero alcanza lejos
   sangre: { es: 'Espectro: Elemental de sangre', en: 'Spectre: Blood Elemental', coste: 58, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: 1.5, dps: deEsbirro('LiquidElementalBlood', { espectro: 1 }) },
+  // Un 40 % más de vida y un 15 % más de daño que otros de su precio, pero anda despacio
+  terracota: { es: 'Espectro: Soldado de terracota', en: 'Spectre: Terracotta Soldier', coste: 36, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: 1.2, dps: deEsbirro('TerracottaGuardianSceptre', { espectro: 1 }) },
   enjambre: { es: 'Enjambre voraz', en: 'Ravenous Swarm', coste: 30, unidades: porNivel('RavenousSwarmPlayer', 'ravenous_swarm_maximum_swarm_count'), unico: 1, ...CUERPO, area: 1, intocable: 1, cupo: 1, rompe: 1, envenena: 1, dps: deEsbirro('RavenousSwarm') },
   // Los saca el Magus, que también maldice y expone: contamos que mantiene la mitad de los que caben
   espiritus: { es: 'Espíritus encolerizados', en: 'Raging Spirits', coste: 30, unidades: 12, uso: .5, unico: 1, temporal: 1, muerto: 1, ...CUERPO, disp: .2, tipos: FUEGO70, dps: deEsbirro('SummonedRagingSpirit') },
@@ -87,6 +89,7 @@ const TROPAS = {
   rhoa: { es: 'Montura de rhoa', en: 'Rhoa Mount', coste: 100, unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('SummonedRhoa') },
   azmeri: { es: 'Enjambres azmerianos', en: 'Azmerian Swarms', coste: 0, unidades: 8, unico: 1, ...CUERPO, intocable: 1, dex: 1 / 5, manos: 1, tipos: { fue: 1 }, porDolencia: porNivel('AzmerianSwarmPlayer', 'minion_damage_+%_final_per_different_elemental_ailment_on_target'), dps: deEsbirro('AzmerianSwarm') },
   ancestros: { es: 'Espíritus ancestrales', en: 'Ancestral Spirits', coste: 0, unico: 1, ...CUERPO, fue: 1, dex: 1 / 3, manos: 1, dps: deFicha({ golpe: 1.4 }) },
+  // Salen de los pilares de Foco sísmico al reventarlos con un grito, con el nivel de ese golpe. Duran 20 segundos: contamos que mantienes cuatro de cada cinco
   piedras: { es: 'Roca escurridiza', en: 'Skittering Stone', coste: 0, unidades: 12, unico: 1, ataque: 1, fue: 1, manos: 1, uso: .8, dps: deEsbirro('SkitteringStone') },
   cuervos: { es: 'Cuervos amenazantes', en: 'Spiralling Conspiracy', coste: 0, unico: 1, dot: 1, ataque: 1, area: 1, intocable: 1, topeOrden: n => 1000 / porNivel('SummonSpiralingConspiracyPlayer', 'tangmazu_raven_added_to_your_flock_every_x_msec_a_rare_or_unique_enemy_is_in_your_presence')(n), dps: bandada },
   verisium: { es: 'Manifestaciones de verisium', en: 'Verisium Manifestations', coste: 30, unidades: 10, unico: 1, ataque: 1, manos: 1, dps: deFicha({ golpe: 1.05, vida: .25 }) },
@@ -96,7 +99,8 @@ const TROPAS = {
   // Tampoco lo es: lo que da está en b.estandarte. No es una habilidad de esbirros, así que su eficiencia no le llega
   estandarte: { es: 'Estandarte de guerra', en: 'War Banner', coste: 30, unico: 1, apoyo: 1, ajena: 1, dps: nada },
   presencia: { es: 'Presencia marchitante', en: 'Withering Presence', coste: 30, unico: 1, apoyo: 1, dps: nada },
-  arma: { es: 'Manifestar arma', en: 'Manifest Weapon', coste: 0, unico: 1, comp: 1, ...CUERPO, fue: 1, dex: 1 / 3, dps: deEsbirro('ManifestWeapon') },
+  // Es una copia de tu maza: pega lo que ella, un 50 % más desde la 1.0, y lo de tu arma va en b.arma
+  arma: { es: 'Manifestar arma', en: 'Manifest Weapon', coste: 0, unico: 1, comp: 1, ...CUERPO, intocable: 1, fue: 1, dex: 1 / 3, dps: al => ({ ...nada(), golpes: 1.5 * 1.1, ritmo: 1.1, vida: D.at(D.AL, al) * 1.5 }) },
   ruzhan: { es: 'Ruzhan', en: 'Ruzhan, the Blazing Sword', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, tipos: { fue: 1 }, dps: deEsbirro('FireDjinn', { ordenes: ['LivingBomb', 'Meteor'] }) },
   kelari: { es: 'Engaño de Kelari', en: "Kelari's Deception", coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, manda: 1, critico: 15, critDano: 50, dps: kelari },
   picada: { es: 'Enjambre de escarabajos', en: 'Beetle Swarm', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, critico: 15, dps: picada },

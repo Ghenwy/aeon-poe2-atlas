@@ -447,3 +447,66 @@ Dos niveles más para lo que pide Inteligencia y un 26 % de eficiencia de reserv
 **Sin comprobar.** Windows 10, el Control inteligente de aplicaciones encendido y, jugando, casi todo.
 
 **Siguiente paso.** La brújula, cuando se la vea acertar en una partida.
+
+## 26-12-2026 · El Guerrero, de barro
+
+**Decisión.** Soldados de terracota para las dos guías. Son de piedra, lentos y duros, como el propio Titán, y se capturan en el acto 2. Es la única clase en la que contamos que el jugador pega: contra jefes, un golpe cada dos segundos en mapas y uno cada cuatro al final.
+
+**Lo que salió al medir.** El mismo ejército, el mismo árbol y las tres ascendencias:
+
+| Ascendencia | Sobre 100 |
+|---|---|
+| Titán | 100 |
+| Herrero de Kitava | 91 |
+| Adalid de guerra | 81 |
+
+El árbol que se buscó para el Adalid les sienta igual o mejor a los otros dos que los suyos. El Herrero se queda con guía propia porque se equipa de otra manera: armadura normal, 30 % más de Espíritu y resistencias en la ascendencia. Conserva el identificador de la guía vieja, `guerrero-herrero`, para no romper enlaces ni filtros.
+
+**Otras tropas, comparadas con los soldados de terracota.** Kinarhas y Gólems de pantano, un 5 % menos; Gólems escurridizos, un 8; Soldados desenterrados, un 12; Gárgolas, un 25; Guerreros ancestrales, un 31; Caballeros de la muerte, un 32; Goliats, un 37. Los Elementales de sangre hacen un 19 % más y las Hormigas del acto 6, un 38, pero son de la Hechicera y del Druida.
+
+**Cambios en el simulador.** El arma viviente ya no usa la tabla de daño de los monstruos: copia tu maza, y al final suma alrededor de un 1 %. El Estandarte de guerra admite más gloria por el equipo y pedir menos. Las pasivas que exigen haber golpeado hace poco solo cuentan contra jefes. Forma descomunal no sube los nodos de atributo. La tabla de ascendencias mezclaba las que comparten árbol: solo afectaba a esta clase y no llegó a publicarse.
+
+**A tener en cuenta.** La primera pasiva de esbirros está a 13 puntos del inicio. El estandarte y el grito se dejan a nivel bajo, porque lo que dan no crece con el nivel.
+
+**Sin comprobar.** Nada se ha jugado. El coste del soldado, 36 de Espíritu, es una estimación.
+
+## 26-12-2026 · El estandarte para todos, y las marcas de sangre
+
+**De dónde sale.** Al calcular el estandarte del Guerrero se vio que casi todas las guías llevan una maza en la mano, así que cualquiera puede cargarlo.
+
+**Decisión.** Entra en cada clase como truco opcional, con su cifra, y no en los índices. Las guías siguen midiendo lo mismo: lo que hacen los esbirros y lo que tú lanzas con las gemas recomendadas. En las del Guerrero y en La compañía sí cuenta, porque es parte del ejército. El método lo dice.
+
+**Cómo se calcula.** `conEstandarte`, en `equipo.cjs`, lo añade al ejército final. Cuatro aciertos cada diez segundos contra un único, 50 de gloria con Pasión de Daresso. `deja` dice qué dos gemas quita la Bruja, que no tiene huecos libres.
+
+**Marcas de sangre.** Solo dos mueven la cuenta: la del anillo, de 5 a 10 % de eficiencia de reserva, y la del cinturón, un hueco de vial para el Chamán. La del cetro no cambia nada en nuestros ejércitos. La de la maza, que levanta rocas, compite con Chober Chaber y pierde.
+
+**Sin comprobar.** Cuántas Explosiones fundidas acierta un personaje sin precisión, y qué cuestan los viales de sangre: poe.ninja no los lista.
+
+## 26-12-2026 · Repaso de las guías publicadas
+
+**Qué se ha mirado.** Los supuestos de los veintidós ejércitos, uno al lado de otro. Desde qué nivel se puede llevar cada gema y dónde vive cada monstruo, contra los datos del juego. Y si los atributos del árbol llegan a tiempo para cada paso de la campaña.
+
+**Los supuestos son los mismos en todas.** Cambia lo que tiene que cambiar: el cetro, la ascendencia, la maldición y si llevan ofrenda, orden o estandarte.
+
+**El fallo.** El reparto de los nodos de atributo cubría primero toda la Fuerza que piden las asistencias del acto 4. A los 26 puntos, hacia el nivel 22, el Guerrero tenía 75 de Fuerza y 17 de Inteligencia, y Vincular espectro pide 41. La Exploradora y la Cazadora también se quedaban cortas. Con la guía en la mano, el ejército no se podía montar el día que decía.
+
+**Decisión.** `atributos.cjs` cubre antes los días que aprietan: el Enjambre voraz a nivel 10 y, el día del cambio de oficio, el Timbre, el cetro y las gemas que ya se pueden llevar. Cada clase dice cuándo cambia y si ese día devuelve sus puntos. El total de cada etapa no se mueve. El optimizador usa la misma cuenta.
+
+**Una prueba nueva** comprueba que el día del cambio el árbol cubre el Timbre y Vincular espectro.
+
+**Sin comprobar.** Cuántos puntos de pasivas se tienen de verdad a nivel 22: contamos 26.
+
+## 26-12-2026 · Cada personaje, al frente de su ejército
+
+**Qué se ha hecho.** La Cazadora, la Exploradora y el Guerrero tienen figura y encabezan sus ejércitos. También el soldado de terracota y la maza viviente. Como llama queda solo la escuadra de artillería del Mercenario.
+
+**Decisiones.**
+
+- Cada uno en el gesto por el que se le reconoce, aunque nuestras guías les pidan otra arma: la Cazadora alza la lanza y la Exploradora tensa el arco. El Guerrero grita con el mazo en las manos, que es lo que hace en su guía.
+- La luz es la de su ejército: bestia, espectro y brasa.
+- Los soldados de barro están huecos, con la luz del espectro dentro. Así se distinguen de cualquier otro a tamaño de escena.
+- La maza viviente flota por encima de los soldados. A su altura no se veía.
+
+**A tener en cuenta.** `guerrero` ya era el esqueleto. La receta del personaje es `titan.py` y su lámina, `lamina-titan.webp`, pero el modelo se llama `guerrero`, sin número, porque es lo que busca la escena. En `carne.py`, `rostro()` hace las caras: con `recio` pasan de finas a curtidas, y si se abre la mandíbula, gritan.
+
+**Queda.** La artillería del Mercenario.

@@ -12,7 +12,7 @@ const luz = t => TROPAS[t]?.luz || 'brasa';
 // raiz: camino de la página hasta guias/. Sin figura todavía, una llama con el color de su familia
 exports.retrato = (t, raiz) => { if (!TROPAS[t]) return ''; const f = imagen(t, 'retrato'); return `<span class="retrato${f ? '' : ' llama'}" style="--f:var(--${luz(t)})">${f ? `<img src="${raiz}../${f}" width="300" height="170" alt="" loading="lazy">` : ''}</span>`; };
 exports.lamina = (t, raiz) => { const f = imagen(t, 'lamina'); return f ? `<figure class="lamina" style="--f:var(--${luz(t)})"><img src="${raiz}../${f}" width="480" height="640" alt="" loading="lazy"></figure>` : ''; };
-// Las tropas que dan nombre al ejército, la primera delante. Vacío en el Escudero y el Arma viviente, que no son una tropa del portal
+// Las tropas que dan nombre al ejército, la primera delante. Vacío en el Escudero, que no es una tropa del portal
 exports.suyas = id => { const e = ejercito(id); return e.ejercito.final?.filas.every(f => TROPAS[f.t]) && e.ejercito.final.filas.length ? orden(e).propias.slice(0, 2) : []; };
 exports.luz = id => luz(exports.suyas(id)[0]);
 // Lo que sale detrás del personaje en la entrada de su clase: la escena de portal/js/legion.js con el ejército que encabeza la lista

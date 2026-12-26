@@ -7,7 +7,7 @@ HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para a
 | Página | Qué enseña |
 |---|---|
 | `index.html` | Siete preguntas del jugador, un ejército para levantar, todos ordenados por daño, el árbol por clases, los filtros y PathFinder |
-| `bestiario.html` | Veintisiete fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
+| `bestiario.html` | Veintinueve fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
 | `guia-visual.html` | Todas las piezas dibujadas, con la clase que lleva cada una. Color, luz, letra, superficies, datos, lo que va encima del juego y reglas de arte |
 | `404.html` | La que sirve GitHub cuando una dirección no existe |
 
@@ -53,7 +53,7 @@ Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruj
 - `js/resumen.js`: el resumen de `Client.txt` que comparten las páginas, para que el jugador elija el archivo una sola vez. Vuelve a escribir solo las líneas que reconoce, así que el chat no pasa, y cambia los nombres por un número. Quita las zonas y los niveles que se repiten, y no pierde ninguna pasiva ni ningún punto. Guarda hasta 1 MB: si no cabe, deja fuera las partidas más viejas y lo dice en `recortado`, para que nadie cambie un personaje entero por uno a medias. La página que lo use tiene que decirlo y dejar borrarlo.
 - `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
 - `img/legion/media/`: las mismas figuras a mitad de tamaño, para móviles y pantallas de hasta 1080p. `python portal/herramientas/3d/mediana.py` las rehace.
-- `img/legion/`: renders de la nave, la tropa, la Bruja, el Druida y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
+- `img/legion/`: renders de la nave, la tropa, los personajes y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
 
 Para actualizar el árbol tras un parche, desde la raíz del repositorio. Escribe también `js/talla.js`:
 
@@ -71,7 +71,7 @@ Si cambia el aspecto de una cabecera, `python -B portal/herramientas/tarjetas.py
 
 - `npm test` comprueba, sin navegador, que cabeceras, avisos, tropas, cuentas y colores coinciden con las guías, los filtros y PathFinder.
 - `python -B portal/herramientas/comprobar-coleccion.py` abre el portal, las guías y PathFinder como con doble clic, a 360, 820 y 1440 px, con y sin movimiento. Pasa revista a todos los ejércitos y a todas las fichas. Necesita Playwright para Python y Chromium. Con `MOTOR=firefox` o `MOTOR=webkit` usa ese navegador. En Windows, WebKit dibuja sin gráfica y va lento: pruébalo con `reduce`.
-- `python -B portal/herramientas/comparar-navegadores.py` mide las imágenes, dibujos y campos de todas las páginas en Firefox y en WebKit, y falla si no miden lo mismo que en Chromium o si una página se sale. Antes, `node herramientas/componer-web.mjs`. En cada propuesta se pasa solo la de Firefox. La de WebKit tarda en GitHub más de veinte minutos, así que hazla en local.
+- `python -B portal/herramientas/comparar-navegadores.py` mide las imágenes, dibujos y campos de todas las páginas en Firefox y en WebKit, y falla si no miden lo mismo que en Chromium o si una página se sale. Antes, `node herramientas/componer-web.mjs`. Se pasa sola en cada propuesta.
 - `node portal/herramientas/cobertura.cjs` cuenta qué tropas de las guías tienen lámina y retrato.
 
 ## Reglas

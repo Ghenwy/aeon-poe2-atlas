@@ -1,6 +1,6 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO } = require('./comun.cjs');
+const { ninja, video, JOYAS, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, ESTANDARTE_JEFES } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
 
@@ -31,11 +31,11 @@ const CHAMAN = [
 ];
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => Object.values({
-  1: 'Niveles 1 a 21: sube como lobo, con un talismán. Desde el nivel 6, Acometida marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco.', 10: 'Nivel 10: Enjambre voraz.',
+  1: 'Niveles 1 a 21: sube como lobo, con un talismán. Desde el nivel 6, Acometida marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco.', 10: 'Nivel 10: Enjambre voraz. Pide 21 de Inteligencia y empiezas con 11: el árbol te marca en qué nodos cogerla.',
   21: 'Acto 2: recoge el medallón del Valle de los titanes, que da un hueco de vial. Primera ascendencia: Flujo sagrado. Engarza la Runa de liberación, busca un cinturón con dos huecos y no te pongas ningún vial.',
   26: 'Nivel 26: Manada de lobos.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera y cuarta ascendencia: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
 });
-const TALLA = 'Nivel 22: deja el talismán por Timbre de trinchera y un cetro, ponte Amanecer envolvente, que da 100 de Espíritu, y talla Vincular espectro. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
+const TALLA = 'Nivel 22: deja el talismán por Timbre de trinchera y un cetro, ponte Amanecer envolvente, que da 100 de Espíritu, y talla Vincular espectro. {dia} Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
 const PASEO = 'Andando no lances nada. Cada habilidad tuya gasta 5 de furia, y tarda unos dos segundos en volver.';
 const CERCA = 'Desesperación y quédate cerca: lo que da tu cetro solo llega a unos 4 metros.', TRUCO = 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.';
 const SIN_VIALES = 'No llevas viales: el hielo, el sangrado y el veneno te duran lo que duran. Cuidado con las cajas fuertes.', SIN_PROBAR = 'Sin probar en partida. El daño base de los animales sí coincide con medidas del juego: ver el método.';
@@ -55,7 +55,8 @@ module.exports = {
         { es: 'Runa de liderazgo mayor', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tus animales ganan un 10 % de su daño físico como rayo. Con tantos golpes electrocutan solos: según nuestras cuentas, algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Mientras dura, todo el ejército hace un 20 % más. No necesitas ningún mago.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus animales pasan del 5 al 15 %. Con un Cetro temporal, que acelera un 8 %, haces {va:temporal} de daño.' },
         { g: 'Despair', papel: 'Tu mano contra jefes', d: 'Lo único que lanzas tú, y solo contra lo duro.' },
-        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Gastan dos huecos de gema: el suyo y el de la ofrenda. Aquí no lo contamos, porque nuestro Druida va solo con animales. Tú decides.' }
+        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Gastan dos huecos de gema: el suyo y el de la ofrenda. Aquí no lo contamos, porque nuestro Druida va solo con animales. Tú decides.' },
+        ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran.')
       ]
     },
     ascendencias: {

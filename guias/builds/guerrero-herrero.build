@@ -1,449 +1,449 @@
 {
- "name": "Arma viviente (Guerrero, Herrero de Kitava)",
+ "name": "La forja de terracota (Guerrero, Herrero de Kitava)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/guerrero.html#guerrero-herrero",
- "description": "El Herrero de Kitava manifiesta una copia de su arma que pelea sola y no puede morir. Crece con tu arma y con tu Fuerza, así que sirve de compañera mientras tú también pegas. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "15 soldados de barro, dos más que el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Warrior3",
  "passives": [
   {
-   "id": "armour6",
-   "additional_text": "<gold>{Punto 1 de 110}\nTramo: Músculos"
+   "id": "melee17",
+   "additional_text": "<gold>{Punto 1 de 110}\nTramo: Enjambre mortal"
   },
   {
-   "id": "strength26",
-   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Músculos\nElige Fuerza"
+   "id": "strength3",
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
   },
   {
-   "id": "strength25",
-   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Músculos\nElige Fuerza"
+   "id": "strength18",
+   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
   },
   {
-   "id": "strength24_",
-   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Músculos\nElige Fuerza"
+   "id": "strength17",
+   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
   },
   {
-   "id": "strength23",
-   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Músculos\nElige Fuerza"
+   "id": "strength16",
+   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
   },
   {
-   "id": "strength22",
-   "additional_text": "<gold>{Punto 6 de 110}\nTramo: Músculos\nElige Fuerza"
+   "id": "strength89",
+   "additional_text": "<gold>{Punto 6 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
   },
   {
-   "id": "armour19",
-   "additional_text": "<gold>{Punto 7 de 110}\nTramo: Músculos"
+   "id": "strength12",
+   "additional_text": "<gold>{Punto 7 de 110}\nTramo: Enjambre mortal\nElige Fuerza"
   },
   {
-   "id": "armour20",
-   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Músculos"
+   "id": "strength6",
+   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Enjambre mortal\nElige Inteligencia"
   },
   {
-   "id": "armour22",
-   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Músculos"
-  },
-  {
-   "id": "strength106",
-   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Músculos"
-  },
-  {
-   "id": "strength102",
-   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Músculos"
-  },
-  {
-   "id": "strength104",
-   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Señor de la guerra líder"
-  },
-  {
-   "id": "attributes58",
-   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
-  },
-  {
-   "id": "strength73",
-   "additional_text": "<gold>{Punto 14 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
-  },
-  {
-   "id": "attributes82",
-   "additional_text": "<gold>{Punto 15 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
-  },
-  {
-   "id": "strength75",
-   "additional_text": "<gold>{Punto 16 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
-  },
-  {
-   "id": "auras20",
-   "additional_text": "<gold>{Punto 17 de 110}\nTramo: Señor de la guerra líder"
-  },
-  {
-   "id": "auras21",
-   "additional_text": "<gold>{Punto 18 de 110}\nTramo: Señor de la guerra líder"
-  },
-  {
-   "id": "auras23",
-   "additional_text": "<gold>{Punto 19 de 110}\nTramo: Señor de la guerra líder"
-  },
-  {
-   "id": "marauder_brute_notable2",
-   "additional_text": "<gold>{Punto 20 de 110}\nTramo: Implacable"
-  },
-  {
-   "id": "armour32",
-   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Recolector de cuchillas"
-  },
-  {
-   "id": "strength21",
-   "additional_text": "<gold>{Punto 22 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "strength19",
-   "additional_text": "<gold>{Punto 23 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "strength58",
-   "additional_text": "<gold>{Punto 24 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "strength57",
-   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "strength11",
-   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "strength10",
-   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "strength9",
-   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
+   "id": "strength7",
+   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Enjambre mortal\nElige Inteligencia"
   },
   {
    "id": "strength8",
-   "additional_text": "<gold>{Punto 29 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
+   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Enjambre mortal\nElige Inteligencia"
   },
   {
    "id": "intelligence34",
-   "additional_text": "<gold>{Punto 30 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
+   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Enjambre mortal\nElige Inteligencia"
   },
   {
    "id": "intelligence33_",
-   "additional_text": "<gold>{Punto 31 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "intelligence40",
-   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "intelligence39",
-   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "intelligence37",
-   "additional_text": "<gold>{Punto 34 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "intelligence38",
-   "additional_text": "<gold>{Punto 35 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "intelligence2",
-   "additional_text": "<gold>{Punto 36 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "intelligence49",
-   "additional_text": "<gold>{Punto 37 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "attributes33",
-   "additional_text": "<gold>{Punto 38 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "intelligence48",
-   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "attributes78",
-   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "attributes62",
-   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
-  },
-  {
-   "id": "minion_reservation11",
-   "additional_text": "<gold>{Punto 42 de 110}\nTramo: Seguimiento gigantesco"
-  },
-  {
-   "id": "minion_reservation12",
-   "additional_text": "<gold>{Punto 43 de 110}\nTramo: Seguimiento gigantesco"
-  },
-  {
-   "id": "minion_reservation13_",
-   "additional_text": "<gold>{Punto 44 de 110}\nTramo: Seguimiento gigantesco"
-  },
-  {
-   "id": "minion_reservation15_",
-   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Seguimiento gigantesco"
-  },
-  {
-   "id": "minion_reservation16",
-   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Seguimiento gigantesco"
-  },
-  {
-   "id": "jewel_slot2009",
-   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Encarnación entrópica"
-  },
-  {
-   "id": "minion_offence41",
-   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Encarnación entrópica"
-  },
-  {
-   "id": "minion_offence42",
-   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Encarnación entrópica"
-  },
-  {
-   "id": "minion_offence46",
-   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Encarnación entrópica"
-  },
-  {
-   "id": "minion_offence48",
-   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Encarnación entrópica"
-  },
-  {
-   "id": "intelligence47",
-   "additional_text": "<gold>{Punto 52 de 110}\nTramo: Encarnación entrópica\nElige Fuerza"
-  },
-  {
-   "id": "minion_reservation1",
-   "additional_text": "<gold>{Punto 53 de 110}\nTramo: Encarnación entrópica"
-  },
-  {
-   "id": "minion_reservation5",
-   "additional_text": "<gold>{Punto 54 de 110}\nTramo: Encarnación entrópica"
-  },
-  {
-   "id": "minion_reservation4",
-   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Encarnación entrópica"
-  },
-  {
-   "id": "minion_reservation14",
-   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Encarnación entrópica"
+   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Enjambre mortal\nElige Inteligencia"
   },
   {
    "id": "minion_offence1",
-   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Enjambre mortal"
+   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Enjambre mortal"
   },
   {
    "id": "minion_offence13",
-   "additional_text": "<gold>{Punto 58 de 110}\nTramo: Enjambre mortal"
+   "additional_text": "<gold>{Punto 14 de 110}\nTramo: Enjambre mortal"
   },
   {
    "id": "minion_offence4",
-   "additional_text": "<gold>{Punto 59 de 110}\nTramo: Hierro pulido"
+   "additional_text": "<gold>{Punto 15 de 110}\nTramo: Liderazgo audaz"
   },
   {
-   "id": "armour21_",
-   "additional_text": "<gold>{Punto 60 de 110}\nTramo: Hierro pulido"
+   "id": "intelligence40",
+   "additional_text": "<gold>{Punto 16 de 110}\nTramo: Liderazgo audaz\nElige Inteligencia"
   },
   {
-   "id": "armour8",
-   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Hierro pulido"
+   "id": "intelligence39",
+   "additional_text": "<gold>{Punto 17 de 110}\nTramo: Liderazgo audaz\nElige Inteligencia"
   },
   {
-   "id": "armour11",
-   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Hierro pulido"
+   "id": "intelligence37",
+   "additional_text": "<gold>{Punto 18 de 110}\nTramo: Liderazgo audaz\nElige Fuerza"
   },
   {
-   "id": "armour12",
-   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Hierro pulido"
+   "id": "intelligence83",
+   "additional_text": "<gold>{Punto 19 de 110}\nTramo: Liderazgo audaz\nElige Fuerza"
   },
   {
-   "id": "armour18",
-   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Muertos inquietos"
+   "id": "intelligence35_",
+   "additional_text": "<gold>{Punto 20 de 110}\nTramo: Liderazgo audaz\nElige Fuerza"
   },
   {
-   "id": "armour14",
-   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Muertos inquietos"
+   "id": "spells53",
+   "additional_text": "<gold>{Punto 21 de 110}\nTramo: Liderazgo audaz"
   },
   {
-   "id": "armour10",
-   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Muertos inquietos"
+   "id": "spells55",
+   "additional_text": "<gold>{Punto 22 de 110}\nTramo: Liderazgo audaz"
   },
   {
-   "id": "minion_offence18",
-   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Muertos inquietos"
+   "id": "spells59",
+   "additional_text": "<gold>{Punto 23 de 110}\nTramo: Liderazgo audaz"
   },
   {
-   "id": "minion_offence17",
-   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Muertos inquietos"
+   "id": "spells57",
+   "additional_text": "<gold>{Punto 24 de 110}\nTramo: Caídos implacables"
   },
   {
-   "id": "minion_offence39",
-   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Muertos inquietos"
+   "id": "intelligence88",
+   "additional_text": "<gold>{Punto 25 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
-   "id": "minion_offence6",
-   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Multitud creciente"
+   "id": "intelligence16",
+   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
-   "id": "minion_offence5",
-   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Multitud creciente"
+   "id": "intelligence86",
+   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
-   "id": "minion_offence3",
-   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Multitud creciente"
+   "id": "minion_defence20",
+   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Caídos implacables"
   },
   {
-   "id": "minion_offence40",
-   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Multitud creciente"
+   "id": "minion_defence18",
+   "additional_text": "<gold>{Punto 29 de 110}\nTramo: Caídos implacables"
   },
   {
-   "id": "energy_shield_and_armour20",
-   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Espiral de depresión"
-  },
-  {
-   "id": "energy_shield_and_armour19",
-   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Espiral de depresión"
-  },
-  {
-   "id": "energy_shield_and_armour18",
-   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Espiral de depresión"
-  },
-  {
-   "id": "energy_shield_and_armour17",
-   "additional_text": "<gold>{Punto 77 de 110}\nTramo: Espiral de depresión"
-  },
-  {
-   "id": "energy_shield_and_armour14",
-   "additional_text": "<gold>{Punto 78 de 110}\nTramo: Espiral de depresión"
-  },
-  {
-   "id": "intelligence46",
-   "additional_text": "<gold>{Punto 79 de 110}\nTramo: Caídos implacables\nElige Fuerza"
-  },
-  {
-   "id": "attributes57",
-   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Caídos implacables\nElige Fuerza"
-  },
-  {
-   "id": "intelligence43",
-   "additional_text": "<gold>{Punto 81 de 110}\nTramo: Caídos implacables\nElige Fuerza"
-  },
-  {
-   "id": "intelligence44",
-   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Caídos implacables\nElige Fuerza"
-  },
-  {
-   "id": "attributes77_",
-   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Caídos implacables\nElige Fuerza"
-  },
-  {
-   "id": "intelligence36_",
-   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Caídos implacables\nElige Fuerza"
-  },
-  {
-   "id": "minion_offence20",
-   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Caídos implacables"
-  },
-  {
-   "id": "minion_offence26",
-   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Caídos implacables"
+   "id": "minion_defence13",
+   "additional_text": "<gold>{Punto 30 de 110}\nTramo: Caídos implacables"
   },
   {
    "id": "minion_offence25",
-   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Caídos implacables"
+   "additional_text": "<gold>{Punto 31 de 110}\nTramo: Caídos implacables"
   },
   {
    "id": "minion_offence21_",
-   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Caídos implacables"
+   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Caídos implacables"
   },
   {
    "id": "jewel_slot2006",
-   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Fuerzas armadas"
+   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Carne necrosada"
+  },
+  {
+   "id": "minion_defence15",
+   "additional_text": "<gold>{Punto 34 de 110}\nTramo: Carne necrosada"
+  },
+  {
+   "id": "minion_offence26",
+   "additional_text": "<gold>{Punto 35 de 110}\nTramo: Fuerzas armadas"
+  },
+  {
+   "id": "minion_offence20",
+   "additional_text": "<gold>{Punto 36 de 110}\nTramo: Fuerzas armadas"
   },
   {
    "id": "minion_offence23",
-   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Fuerzas armadas"
+   "additional_text": "<gold>{Punto 37 de 110}\nTramo: Fuerzas armadas"
   },
   {
    "id": "minion_offence15",
-   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Fuerzas armadas"
+   "additional_text": "<gold>{Punto 38 de 110}\nTramo: Fuerzas armadas"
+  },
+  {
+   "id": "intelligence38",
+   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Carne cristalina\nElige Destreza"
+  },
+  {
+   "id": "intelligence2",
+   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Carne cristalina\nElige Destreza"
+  },
+  {
+   "id": "intelligence49",
+   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Carne cristalina\nElige Destreza"
+  },
+  {
+   "id": "minion_offence41",
+   "additional_text": "<gold>{Punto 42 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_offence42",
+   "additional_text": "<gold>{Punto 43 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_offence46",
+   "additional_text": "<gold>{Punto 44 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_offence48",
+   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_offence18",
+   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_offence19",
+   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_defence21",
+   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Carne cristalina"
   },
   {
    "id": "attributes14",
-   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Mano derecha de la oscuridad\nElige Fuerza"
+   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "attributes13",
-   "additional_text": "<gold>{Punto 93 de 110}\nTramo: Mano derecha de la oscuridad\nElige Fuerza"
+   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "attributes83",
-   "additional_text": "<gold>{Punto 94 de 110}\nTramo: Mano derecha de la oscuridad\nElige Fuerza"
+   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "intelligence51",
-   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Mano derecha de la oscuridad\nElige Fuerza"
+   "additional_text": "<gold>{Punto 52 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "minion_offence7",
-   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 53 de 110}\nTramo: Señor de los horrores"
   },
   {
    "id": "minion_offence9",
-   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 54 de 110}\nTramo: Señor de los horrores"
   },
   {
-   "id": "minion_offence10_",
-   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Mano derecha de la oscuridad"
+   "id": "minion_defence11__",
+   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Señor de los horrores"
   },
   {
    "id": "minion_offence11",
-   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Señor de los horrores"
   },
   {
    "id": "minion_offence12_",
-   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence14",
+   "additional_text": "<gold>{Punto 58 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence10_",
+   "additional_text": "<gold>{Punto 59 de 110}\nTramo: Mano izquierda de la oscuridad"
   },
   {
    "id": "minion_offence8",
-   "additional_text": "<gold>{Punto 101 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 60 de 110}\nTramo: Mano izquierda de la oscuridad"
+  },
+  {
+   "id": "minion_defence8",
+   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Mano izquierda de la oscuridad"
+  },
+  {
+   "id": "minion_defence10",
+   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Mano izquierda de la oscuridad"
+  },
+  {
+   "id": "minion_defence17",
+   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Mano izquierda de la oscuridad"
+  },
+  {
+   "id": "minion_defence16",
+   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Mano izquierda de la oscuridad"
   },
   {
    "id": "minion_offence22",
-   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Mano derecha de la oscuridad"
   },
   {
    "id": "minion_offence27_",
-   "additional_text": "<gold>{Punto 103 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Mano derecha de la oscuridad"
   },
   {
    "id": "minion_offence28",
-   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Mano derecha de la oscuridad"
   },
   {
-   "id": "intelligence32",
-   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Protector devoto\nElige Fuerza"
+   "id": "energy_shield_and_armour20",
+   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Espiral de depresión"
   },
   {
-   "id": "intelligence29",
-   "additional_text": "<gold>{Punto 106 de 110}\nTramo: Protector devoto\nElige Fuerza"
+   "id": "energy_shield_and_armour19",
+   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Espiral de depresión"
   },
   {
-   "id": "templar_druid_notable2",
-   "additional_text": "<gold>{Punto 107 de 110}\nTramo: Protector devoto"
+   "id": "energy_shield_and_armour18",
+   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Espiral de depresión"
   },
   {
-   "id": "energy_shield_and_armour3",
-   "additional_text": "<gold>{Punto 108 de 110}\nTramo: Yugo del mal"
+   "id": "energy_shield_and_armour17",
+   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Espiral de depresión"
+  },
+  {
+   "id": "energy_shield_and_armour14",
+   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Espiral de depresión"
+  },
+  {
+   "id": "minion_defence5",
+   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "minion_defence6",
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "minion_defence7",
+   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "minion_offence40",
+   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "minion_offence3",
+   "additional_text": "<gold>{Punto 77 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence5",
+   "additional_text": "<gold>{Punto 78 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence6",
+   "additional_text": "<gold>{Punto 79 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence39",
+   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "attributes33",
+   "additional_text": "<gold>{Punto 81 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
+  },
+  {
+   "id": "intelligence48",
+   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
+  },
+  {
+   "id": "attributes78",
+   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
+  },
+  {
+   "id": "attributes62",
+   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
+  },
+  {
+   "id": "minion_reservation11",
+   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "minion_reservation12",
+   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "minion_reservation13_",
+   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "minion_reservation15_",
+   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "minion_reservation16",
+   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Seguimiento gigantesco"
+  },
+  {
+   "id": "jewel_slot2009",
+   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_defence32",
+   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_defence24",
+   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_defence25",
+   "additional_text": "<gold>{Punto 93 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_defence40_",
+   "additional_text": "<gold>{Punto 94 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "intelligence47",
+   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Yugo del mal\nElige Fuerza"
+  },
+  {
+   "id": "minion_reservation1",
+   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_offence29",
+   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_offence31",
+   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Yugo del mal"
   },
   {
    "id": "minion_offence30_",
-   "additional_text": "<gold>{Punto 109 de 110}\nTramo: Yugo del mal"
+   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Yugo del mal"
   },
   {
    "id": "minion_offence33_",
-   "additional_text": "<gold>{Punto 110 de 110}\nTramo: Yugo del mal"
+   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_reservation4",
+   "additional_text": "<gold>{Punto 101 de 110}\nTramo: Encarnación entrópica"
+  },
+  {
+   "id": "minion_reservation14",
+   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Encarnación entrópica"
+  },
+  {
+   "id": "minion_reservation5",
+   "additional_text": "<gold>{Punto 103 de 110}\nTramo: Presencia fortalecedora"
+  },
+  {
+   "id": "energy_shield_and_armour30",
+   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Presencia fortalecedora"
+  },
+  {
+   "id": "energy_shield_and_armour32_",
+   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Presencia fortalecedora"
+  },
+  {
+   "id": "energy_shield_and_armour34",
+   "additional_text": "<gold>{Punto 106 de 110}\nTramo: Presencia fortalecedora"
+  },
+  {
+   "id": "auras3",
+   "additional_text": "<gold>{Punto 107 de 110}\nTramo: Presencia fortalecedora"
+  },
+  {
+   "id": "auras4",
+   "additional_text": "<gold>{Punto 108 de 110}\nTramo: Presencia fortalecedora"
+  },
+  {
+   "id": "auras18",
+   "additional_text": "<gold>{Punto 109 de 110}\nTramo: Presencia fortalecedora"
+  },
+  {
+   "id": "minion_defence19",
+   "additional_text": "<gold>{Punto 110 de 110}\nTramo: Últimos puntos"
   },
   {
    "id": "AscendancyWarrior3Small2",
@@ -454,57 +454,43 @@
    "additional_text": "<gold>{Ascendencia, paso 2}"
   },
   {
-   "id": "AscendancyWarrior3Small4",
+   "id": "AscendancyWarrior3Notable6_0",
    "additional_text": "<gold>{Ascendencia, paso 3}"
   },
   {
-   "id": "AscendancyWarrior3Notable4",
+   "id": "AscendancyWarrior3Notable6_6",
    "additional_text": "<gold>{Ascendencia, paso 4}"
   },
   {
-   "id": "AscendancyWarrior3Small5",
+   "id": "AscendancyWarrior3Notable6_1",
    "additional_text": "<gold>{Ascendencia, paso 5}"
   },
   {
-   "id": "AscendancyWarrior3Notable5",
+   "id": "AscendancyWarrior3Notable6_5",
    "additional_text": "<gold>{Ascendencia, paso 6}"
   },
   {
-   "id": "AscendancyWarrior3Small1",
+   "id": "AscendancyWarrior3Small4",
    "additional_text": "<gold>{Ascendencia, paso 7}"
   },
   {
-   "id": "AscendancyWarrior3Notable1",
+   "id": "AscendancyWarrior3Notable4",
    "additional_text": "<gold>{Ascendencia, paso 8}"
   }
  ],
  "skills": [
   {
-   "id": "Metadata/Items/Gems/SkillGemInfernalCry",
-   "additional_text": "Potencia tu siguiente ataque.",
+   "id": "Metadata/Items/Gem/SkillGemWarBanner",
+   "additional_text": "Lo cargas tú. Cada golpe da gloria: 1 por un enemigo normal, 2 por uno mágico, 5 por un raro y 10 por un jefe, y la mitad más con la Runa de renombre en los guantes. Pide 100, o 50 con Pasión de Daresso. Dura 10 segundos, y 13 y medio con Duración prolongada: al final, con un golpe cada cuatro segundos no se cae nunca. Da un 25 % más de daño de ataques y un 25 % de velocidad a ti y a los que tengas al lado. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemInspiration",
+     "id": "Metadata/Items/Gems/SupportGemPersistence",
      "level_interval": [
       1,
-      44
+      32
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
     },
-    {
-     "id": "Metadata/Items/Gems/SupportGemInspirationTwo",
-     "level_interval": [
-      45,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
-    }
-   ]
-  },
-  {
-   "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
-   "additional_text": "El Espíritu te sobra: la compañera no gasta.",
-   "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
      "level_interval": [
@@ -514,26 +500,42 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
     },
     {
+     "id": "Metadata/Items/Gems/SupportGemPersistenceTwo",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
      "level_interval": [
       33,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemDaressosPassion",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "De linaje: no se talla, se compra. Pide 5 de Fuerza."
     }
    ]
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Daño gratis con el Espíritu que te queda.",
+   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemRage",
+     "id": "Metadata/Items/Gems/SupportGemOverabundance",
      "level_interval": [
       1,
       44
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -547,17 +549,17 @@
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
       16,
-      100
+      44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "id": "Metadata/Items/Gems/SupportGemRage",
      "level_interval": [
-      45,
-      54
+      25,
+      44
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gem/SupportGemCullingStrike",
@@ -568,12 +570,28 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
      "level_interval": [
-      55,
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemImpale",
+     "level_interval": [
+      45,
       100
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gem/SupportGemCullingStrikeTwo",
@@ -582,6 +600,342 @@
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemUruksSmelting",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "De linaje: no se talla, se compra. Pide 5 de Fuerza."
+    }
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemBindSpectre",
+   "additional_text": "Espectro: Soldado de terracota. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "support_skills": [
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      16,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+     "level_interval": [
+      25,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemHeft",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    }
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+   "additional_text": "Espectro: Soldado de terracota. Se captura en La ciudad perdida, en el acto 2. En Las puertas de Halani hay uno más grande que pide el doble y, según la wiki de espectros, funciona mal: ese no. Captúralo antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Sube con su gema, así que no hace falta volver a por él. Son de barro y andan despacio, pero tienen un 54 % más de vida que una Guardia vaal.",
+   "support_skills": [
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      16,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+     "level_interval": [
+      25,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemHeft",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    }
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemEarthshatter",
+   "additional_text": "Cada mazazo carga el estandarte y deja un pilar de tierra, hasta nueve. Cuando gritas, revientan todos, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. No las contamos en el daño: con ellas haces un 6 % más contra jefes. Es el mismo golpe que usan dos de cada tres Titanes.",
+   "support_skills": [
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemSkitteringStone",
+     "level_interval": [
+      16,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      25,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemSkitteringStoneTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemPersistenceTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemPersistenceTwo",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemHeft",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    }
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemIntimidate",
+   "additional_text": "Hace dos cosas a la vez: el enemigo recibe un 10 % más de daño durante 8 segundos, lo mismo que tarda en volver, y tus pilares estallan. Se grita andando. Déjalo a nivel 3: el nivel solo sube un golpe que aquí no cuenta.",
+   "support_skills": [
+    {
+     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+     "level_interval": [
+      1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemInspiration",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemIngenuity",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemIngenuityTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemInspirationTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
     }
    ]
   }
@@ -591,125 +945,141 @@
    "inventory_id": "Weapon1",
    "level_interval": [
     1,
-    53
+    84
    ],
-   "unique_name": "Oro's Sacrifice",
-   "additional_text": "<gold>{Sacrificio de oro}\nDesde el nivel 54.\nLa lleva el 83 %. Todo su daño es de fuego."
+   "unique_name": "Trenchtimbre",
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. En mapas, engarza una Runa de liderazgo mayor."
   },
   {
    "inventory_id": "Weapon1",
    "level_interval": [
-    54,
+    85,
     100
    ],
-   "unique_name": "Oro's Sacrifice",
-   "additional_text": "<gold>{Sacrificio de oro}\nLa lleva el 83 %. Todo su daño es de fuego."
+   "unique_name": "Chober Chaber",
+   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un 14 % de daño. Engarza dos Runas de liderazgo mayores. Los dos son mazas, así que con cualquiera das tus golpes."
   },
   {
    "inventory_id": "Offhand1",
-   "level_interval": [
-    1,
-    60
-   ],
-   "unique_name": "Chernobog's Pillar",
-   "additional_text": "<gold>{Pilar de Chernobog}\nDesde el nivel 61.\nDaño de fuego según tu bloqueo. Lo lleva el 61 %."
-  },
-  {
-   "inventory_id": "Offhand1",
-   "level_interval": [
-    61,
-    100
-   ],
-   "unique_name": "Chernobog's Pillar",
-   "additional_text": "<gold>{Pilar de Chernobog}\nDaño de fuego según tu bloqueo. Lo lleva el 61 %."
-  },
-  {
-   "inventory_id": "Helm1",
-   "level_interval": [
-    1,
-    32
-   ],
-   "additional_text": "<gold>{Casco raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nSube el nivel de Manifestar arma."
-  },
-  {
-   "inventory_id": "Helm1",
-   "level_interval": [
-    33,
-    100
-   ],
-   "additional_text": "<gold>{Casco raro}\nBusca: +2 a esbirros (41). Entre paréntesis, desde qué nivel de objeto sale.\nSube el nivel de Manifestar arma."
-  },
-  {
-   "inventory_id": "BodyArmour1",
    "level_interval": [
     1,
     15
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nVida y armadura."
+   "additional_text": "<gold>{Cetro raro}\nBusca: +1 a esbirros (2), 27 a 32 % de Espíritu (8), 35 a 44 % de daño de aliados (8), 5 a 7 % de velocidad de ataque de aliados (5). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional."
   },
   {
-   "inventory_id": "BodyArmour1",
+   "inventory_id": "Offhand1",
    "level_interval": [
     16,
     24
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 30 a 33 de Espíritu (16). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +1 a esbirros (2), 33 a 38 % de Espíritu (16), 45 a 54 % de daño de aliados (16), 8 a 10 % de velocidad de ataque de aliados (20). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional."
   },
   {
-   "inventory_id": "BodyArmour1",
+   "inventory_id": "Offhand1",
    "level_interval": [
     25,
     32
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 34 a 37 de Espíritu (25). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +2 a esbirros (25), 33 a 38 % de Espíritu (16), 45 a 54 % de daño de aliados (16), 8 a 10 % de velocidad de ataque de aliados (20). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional."
   },
   {
-   "inventory_id": "BodyArmour1",
+   "inventory_id": "Offhand1",
    "level_interval": [
     33,
     44
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 38 a 42 de Espíritu (33). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +2 a esbirros (25), 39 a 44 % de Espíritu (33), 55 a 64 % de daño de aliados (33), 11 a 13 % de velocidad de ataque de aliados (35). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional."
   },
   {
-   "inventory_id": "BodyArmour1",
+   "inventory_id": "Offhand1",
    "level_interval": [
     45,
     54
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +2 a esbirros (25), 45 a 50 % de Espíritu (46), 65 a 74 % de daño de aliados (46), 11 a 13 % de velocidad de ataque de aliados (35). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional."
   },
   {
-   "inventory_id": "BodyArmour1",
+   "inventory_id": "Offhand1",
    "level_interval": [
     55,
     64
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 51 a 53 de Espíritu (60). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +3 a esbirros (55), 51 a 55 % de Espíritu (60), 75 a 89 % de daño de aliados (60), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional."
   },
   {
-   "inventory_id": "BodyArmour1",
+   "inventory_id": "Offhand1",
    "level_interval": [
     65,
     77
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 54 a 56 de Espíritu (65). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +3 a esbirros (55), 56 a 60 % de Espíritu (75), 90 a 104 % de daño de aliados (70), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional."
+  },
+  {
+   "inventory_id": "Offhand1",
+   "level_interval": [
+    78,
+    81
+   ],
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +4 a esbirros (78), 56 a 60 % de Espíritu (75), 90 a 104 % de daño de aliados (70), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional."
+  },
+  {
+   "inventory_id": "Offhand1",
+   "level_interval": [
+    82,
+    100
+   ],
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +4 a esbirros (78), 61 a 65 % de Espíritu (82), 105 a 119 % de daño de aliados (82), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional."
+  },
+  {
+   "inventory_id": "Helm1",
+   "level_interval": [
+    1,
+    32
+   ],
+   "additional_text": "<gold>{Casco raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, vida, resistencias y armadura. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final."
+  },
+  {
+   "inventory_id": "Helm1",
+   "level_interval": [
+    33,
+    100
+   ],
+   "additional_text": "<gold>{Casco raro}\nBusca: +2 a esbirros (41). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, vida, resistencias y armadura. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final."
   },
   {
    "inventory_id": "BodyArmour1",
    "level_interval": [
-    78,
+    1,
+    37
+   ],
+   "unique_name": "Enfolding Dawn",
+   "additional_text": "<gold>{Amanecer envolvente}\nDa 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos."
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "level_interval": [
+    38,
     100
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 57 a 61 de Espíritu (78). Entre paréntesis, desde qué nivel de objeto sale.\nVida y armadura."
+   "additional_text": "<gold>{Armadura normal, y la más pesada}\nBlanca, sin un solo modificador: es lo que pide Obra maestra del herrero. Busca la de más armadura de tu nivel, súbele la calidad y ábrele dos huecos. En campaña, uno es para la Runa de la floración. Después, Runas desérticas: con Carbonero, la mitad de esa resistencia al fuego cuenta también para hielo y rayo."
   },
   {
    "inventory_id": "Gloves1",
    "level_interval": [
     1,
+    84
+   ],
+   "additional_text": "<gold>{Guantes raros}\nVida, resistencias y los atributos que te falten. Engarza la Runa de renombre: un 50 % más de gloria para tu estandarte."
+  },
+  {
+   "inventory_id": "Gloves1",
+   "level_interval": [
+    85,
     100
    ],
-   "additional_text": "<gold>{Guantes raros}\nDaño de fuego añadido y velocidad de ataque."
+   "unique_name": "Treefingers",
+   "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta. Engarza la Runa de renombre: un 50 % más de gloria para tu estandarte."
   },
   {
    "inventory_id": "Boots1",
@@ -717,7 +1087,8 @@
     1,
     100
    ],
-   "additional_text": "<gold>{Botas raras}\nVelocidad y resistencia al fuego: te vale por tres."
+   "unique_name": "Bones of Ullr",
+   "additional_text": "<gold>{Huesos de Ullr}\nDesde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %."
   },
   {
    "inventory_id": "Amulet1",
@@ -725,7 +1096,7 @@
     1,
     15
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
   },
   {
    "inventory_id": "Amulet1",
@@ -733,7 +1104,7 @@
     16,
     24
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 30 a 33 de Espíritu (16). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 30 a 33 de Espíritu (16). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
   },
   {
    "inventory_id": "Amulet1",
@@ -741,7 +1112,7 @@
     25,
     32
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 34 a 37 de Espíritu (25). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 34 a 37 de Espíritu (25). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
   },
   {
    "inventory_id": "Amulet1",
@@ -749,7 +1120,7 @@
     33,
     44
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 38 a 42 de Espíritu (33). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 38 a 42 de Espíritu (33). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
   },
   {
    "inventory_id": "Amulet1",
@@ -757,7 +1128,7 @@
     45,
     64
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
   },
   {
    "inventory_id": "Amulet1",
@@ -765,23 +1136,73 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +3 a esbirros (75), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Vínculo de la mamba (Ira, Codicia, Disgusto)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +3 a esbirros (75), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
   },
   {
    "inventory_id": "Ring1",
    "level_interval": [
     1,
+    31
+   ],
+   "unique_name": "Evergrasping Ring",
+   "additional_text": "<gold>{Anillo del agarre eterno}\nDesde el nivel 32.\nTus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan."
+  },
+  {
+   "inventory_id": "Ring1",
+   "level_interval": [
+    32,
     100
    ],
-   "additional_text": "<gold>{Anillo raro}\nDaño de fuego y Fuerza."
+   "unique_name": "Evergrasping Ring",
+   "additional_text": "<gold>{Anillo del agarre eterno}\nTus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan."
+  },
+  {
+   "inventory_id": "Ring2",
+   "level_interval": [
+    1,
+    64
+   ],
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nDesde el nivel 65.\nDaño de esbirros, Inteligencia y resistencias."
+  },
+  {
+   "inventory_id": "Ring2",
+   "level_interval": [
+    65,
+    77
+   ],
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, Inteligencia y resistencias."
+  },
+  {
+   "inventory_id": "Ring2",
+   "level_interval": [
+    78,
+    81
+   ],
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, Inteligencia y resistencias."
+  },
+  {
+   "inventory_id": "Ring2",
+   "level_interval": [
+    82,
+    100
+   ],
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, Inteligencia y resistencias."
   },
   {
    "inventory_id": "Belt1",
    "level_interval": [
     1,
+    64
+   ],
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. Vale tanto como el casco."
+  },
+  {
+   "inventory_id": "Belt1",
+   "level_interval": [
+    65,
     100
    ],
-   "additional_text": "<gold>{Cinturón raro}\nFuerza y vida."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. Vale tanto como el casco."
   }
  ]
 }

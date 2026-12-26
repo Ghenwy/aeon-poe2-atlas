@@ -25,7 +25,7 @@ for nombre, m in modelos.items():
 POSES = {
     **{k: [k + '0', k + '1'] for k in ('escarcha', 'guerrero', 'guardia', 'enjambre', 'bruto', 'clerigo', 'tormenta', 'tirador', 'zombi', 'saqueador', 'colmillo')},
     'piromanos': [f'piro{i}' for i in range(6)], 'segador': ['desgarrador0', 'desgarrador1'], 'hormigas': ['hormiga0', 'hormiga1'], 'lobos': ['lobo1', 'lobo0'],
-    'gorila': ['gorila0'], 'oso': ['oso0'], 'kelari': ['genio0'], 'sangre': ['elemental0', 'elemental1'], 'recipiente': ['recipiente0'], 'estandarte': ['estandarte0'], 'ninfa': ['avispa0'], 'avispaB': ['avispa1'], 'avispa': ['avispa2'],
+    'gorila': ['gorila0'], 'oso': ['oso0'], 'kelari': ['genio0'], 'sangre': ['elemental0', 'elemental1'], 'recipiente': ['recipiente0'], 'estandarte': ['estandarte0'], 'terracota': ['terracota0', 'terracota1'], 'arma': ['viviente0'], 'ninfa': ['avispa0'], 'avispaB': ['avispa1'], 'avispa': ['avispa2'],
     'gema': ['gema'], 'zafiro': ['zafiro'], 'cetro': ['cetro'],
 }
 
@@ -116,6 +116,8 @@ with sync_playwright() as p:
             for pagina, usar in PAGINAS.items():
                 t = browser.new_page(viewport={'width':ancho,'height':940}, reduced_motion=modo)
                 t.set_default_timeout(9000)
+                if 'MOTOR' in os.environ:  # aquí se prueba el uso, y sin gráfica las luces solo hacen esperar
+                    t.add_init_script("localStorage.setItem('aeon-luces', 'apagadas')")
                 fallos = []
                 t.on('pageerror', lambda e: fallos.append(str(e)))
                 t.on('requestfailed', lambda r: fallos.append(r.url))
