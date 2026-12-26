@@ -54,7 +54,7 @@ Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bru
 
 Elige tu zona y confirma las mejoras que ya tienes. Antes de cambiar de mapa verás lo que dejas atrás.
 
-<a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="pathfinder/docs/previews/campaign.jpg" alt="PathFinder en Terrenos de caza, con tres recomendaciones y los cinco permanentes del acto I"></a>
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="pathfinder/docs/previews/campaign.jpg" alt="PathFinder en Terrenos de caza. El siguiente paso, el esquema de la zona y los cinco permanentes del acto I"></a>
 
 - [Probar la demo](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) en el navegador o en el móvil
 - [Ensayo de Windows](pathfinder/docs/escritorio.md) para quien quiera ayudar a probarlo

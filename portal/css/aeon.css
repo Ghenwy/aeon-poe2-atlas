@@ -132,7 +132,7 @@ button,summary,select{cursor:pointer}
   background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918eb,#0a1010f5),url(../img/ui/losa.webp) 40% 30%/1200px #0c1312;box-shadow:0 1px 0 #000,0 26px 50px -26px #000,inset 0 1px 0 #ffffff1f,inset 0 0 60px #0007}
 /* Marco de hierro: solo para lo que en el juego también lo lleva, un objeto o el panel de mando */
 .marco{border:30px solid transparent;border-image:url(../img/ui/marco.webp) 104/50px/12px stretch;position:relative;isolation:isolate}
-.marco::before{content:"";position:absolute;inset:-22px;z-index:-1;background:linear-gradient(#0a1010b8,#070b0bd9),url(../img/ui/losa.webp) 50%/900px #0a1010;box-shadow:inset 0 0 60px #000;
+.marco::before{content:"";position:absolute;inset:-22px;z-index:-1;background:linear-gradient(#0a1010b8,#070b0bd9),url(../img/ui/losa.webp) 50%/cover #0a1010;box-shadow:inset 0 0 60px #000;
   clip-path:polygon(30px 0,calc(100% - 30px) 0,100% 30px,100% calc(100% - 30px),calc(100% - 30px) 100%,30px 100%,0 calc(100% - 30px),0 30px)}
 .remate{height:clamp(56px,9vw,128px);margin:0 auto calc(clamp(56px,9vw,128px)/-2);position:relative;z-index:5;width:min(880px,94vw);background:url(../img/ui/remate.webp) 50%/contain no-repeat;pointer-events:none;filter:drop-shadow(0 8px 14px #000c)}
 /* Filete: título corto, línea con dos rombos y, si hace falta, una cuenta */
@@ -157,6 +157,8 @@ button,summary,select{cursor:pointer}
 /* ---------- Nodos y caminos: una pasiva, una zona o un paso ---------- */
 .nodo{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;background:url(../img/ui/nodo_off.webp) 50%/contain no-repeat;font:600 19px/1 var(--texto);color:var(--hueso);text-shadow:0 1px 3px #000,0 0 6px #000}
 .nodo.vivo{background-image:url(../img/ui/nodo_on.webp);filter:drop-shadow(0 0 9px #ff7a2a99)}
+/* Con número, el corazón se oscurece para que se lea y arde el anillo */
+.nodo.vivo:not(:empty){background-image:radial-gradient(closest-side,#170903ed 44%,#170903a8 56%,transparent 70%),url(../img/ui/nodo_on.webp);color:#ffe6bd}
 /* Paradas de una ruta, en orden. La línea arde hasta donde has llegado */
 .paradas{list-style:none;padding:0;display:grid}
 .parada{position:relative;display:grid;grid-template-columns:44px 1fr;gap:2px 18px;padding-bottom:26px}
