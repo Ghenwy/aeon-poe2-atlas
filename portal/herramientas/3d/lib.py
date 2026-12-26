@@ -124,6 +124,10 @@ def plato(alto=1.9,centro=1.0,res=(560,700),dist=5.2,yaw=0,cam_z=1.35):
     cd.sensor_fit='VERTICAL';cd.angle=2*math.atan(alto/2/(dist*k));s.camera=cam
     s.render.engine='CYCLES';s.cycles.samples=48;s.cycles.use_denoising=True;s.cycles.max_bounces=5;s.cycles.transparent_max_bounces=12;s.render.film_transparent=True
     s.render.resolution_x,s.render.resolution_y=res;s.render.use_persistent_data=True
+    if os.environ.get('GRAFICA'):   # lo pone coleccion.py --grafica
+        p=bpy.context.preferences.addons['cycles'].preferences;p.compute_device_type=os.environ['GRAFICA'];p.get_devices()
+        for d in p.devices: d.use=d.type==p.compute_device_type
+        s.cycles.device='GPU'
     s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Punchy';s.render.image_settings.color_mode='RGBA'
     return cam
 def proy(p):

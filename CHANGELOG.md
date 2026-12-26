@@ -2,12 +2,28 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## Sin publicar
+## 26-12-2026 · Cada esbirro con su cuerpo, y la Hechicera
 
-### En todas partes
+### Portal · 0.6.0
 
+- **Once tropas dejan de ser una llama.** Brutos, desgarradores, tiradores, zombis, clérigos, magos de tormentas, hormigas, hienas centauro, jabalíes, el gorila y el oso tienen figura propia en la portada, en las guías y en el bestiario, que pasa de doce a veintitrés fichas.
+- **El Druida va al frente de sus ejércitos,** en la portada y en su página.
+- La misma bestia lleva luz verde si la has domado y violeta si la llevas de espectro.
+- Quedan como llama tres tropas: el recipiente de espíritu, el elemental de sangre y el genio de arena.
 - **Si el equipo va justo, la luz se para un rato y vuelve sola.** Antes se quedaba quieta hasta recargar la página.
-- La aplicación de Windows abre con las luces encendidas, como la web.
+- Al pegar un enlace en Discord, Reddit o WhatsApp sale una imagen de esa página, y cada pestaña lleva el icono de AEON.
+
+### Guías
+
+- **La Hechicera ya tiene dos ejércitos: La plaga, y Arena y sangre.** Hormigas en uno, elementales de sangre en el otro, y en los dos Kelari, un genio que explota donde señales, cada vez más fuerte. Hacen 51 y 49 sobre 100 andando, 50 y 49 contra jefes, y 45 y 41 en campaña. Comparten árbol. Falta probarlos en partida.
+- **Un combo que se alimenta solo y que casi nadie lleva.** Las botas Picada de escarabajo, de un orbe exaltado, sacan escarabajos que corren y explotan, y otros dos de cada cadáver. La guía dice cuánto daño cuesta ponérselas.
+- **Una joya que casi dobla lo que da un hueco.** Catorce guías dicen en qué hueco del árbol rinde más un Zafiro perdido en el tiempo, qué tiene que traer y cuánto sube el daño: hasta un 11 % en la Exploradora, un 9 % en la Hechicera y un 8 % en el Druida, cuando uno raro da un 3 %. Cuenta con el radio más corto de la 1.0.
+- **Corregido en la Bruja.** Destrucción controlada deja sin críticos a quien la lleva, y no lo descontábamos. Solo la usan los magos esqueleto, y ningún ejército cambia más de un punto.
+- **Corregido: ni el Pirómano tira tres bombas por la calidad de su gema, ni caben 14 zombis.** Son dos efectos que solo tiene el Legionario gemita, y los contábamos en la Bruja. Legión de fuego baja de 53 a 39 sobre 100 andando y de 64 a 54 contra jefes; El aquelarre, de 51 a 43 y de 64 a 59; Los que no mueren, de 55 a 48 y de 57 a 48, y en campaña de 83 a 70. Si llevas Pirómanos, cambia Armamento elemental II por Disparo múltiple II: con ella sí tiran tres.
+
+### Optimizador y filtros
+
+- La Hechicera sale en el optimizador y tiene su filtro. Son dieciocho ejércitos que comparar.
 
 ### PathFinder
 
@@ -15,6 +31,9 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Si tienes varios personajes, sabe con cuál has entrado por la zona donde lo dejaste.
 - **Las resistencias y la vida, con un solo botón.** El juego no las apunta. Abre tu árbol de pasivas: si en el centro no hay ninguna interrogación, pulsa «Tengo las» y quedan todas confirmadas.
 - **En la aplicación de Windows, cuál es tu siguiente pasiva.** Al subir de nivel dice qué punto te toca según la guía de tu ejército. Se enciende con una casilla.
+- **Corregido: la Bestia ciega no da resistencia al rayo.** GGG cambió su recompensa por una runa en la 0.4.0. Las mejoras de campaña son 30, no 31.
+- **Lo que elegiste en una mejora se puede cambiar.** También el elixir, la lección y los tatuajes, desde el centro del árbol de pasivas.
+- La aplicación de Windows abre con las luces encendidas, como la web.
 
 ## 26-12-2026 · Qué objetos necesitas y qué te dejas atrás
 

@@ -1,8 +1,10 @@
 """Abre el optimizador con doble clic, como un jugador, y lo usa entero con personajes inventados.
 Necesita Playwright para Python y Chromium. Sin argumentos prueba tres anchos, uno detrás de otro.
-Para repartir el trabajo: comprobar-pagina.py 360"""
+Para repartir el trabajo: comprobar-pagina.py 360
+Con MOTOR=firefox o MOTOR=webkit prueba ese navegador."""
 import base64
 import json
+import os
 import re
 import sys
 import zlib
@@ -196,7 +198,7 @@ def comprobar(t, ancho):
 
 anchos = [int(a) for a in sys.argv[1:]] or [360, 820, 1440]
 with sync_playwright() as p:
-    navegador = p.chromium.launch()
+    navegador = getattr(p, os.environ.get('MOTOR', 'chromium')).launch()
     for ancho in anchos:
         c = navegador.new_context(viewport={'width': ancho, 'height': 900}, reduced_motion='reduce' if ancho == 820 else 'no-preference', locale='es-ES')
         c.add_init_script('delete window.showSaveFilePicker')  # sin él, guarda con una descarga normal, como Firefox

@@ -1,6 +1,6 @@
 # CHANGELOG · AEON POE2 PathFinder
 
-## Sin publicar · 0.1.0-alpha.8
+## 0.1.0-alpha.8 · 26-12-2026
 
 La alpha.6 y la alpha.7 fueron ensayos locales.
 

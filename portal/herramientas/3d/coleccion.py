@@ -15,11 +15,20 @@ recetas = {
     'enjambre': [('enjambre', i, 30, 1) for i in range(2)] + [('enjambre', 0, 20, 1, 'vuelo')],
     **{k: [('centinelas', k, i, 30, 1) for i in range(2)] for k in ('guerrero','guardia')},
     **{k: [('relicario', k, 30, 1)] for k in ('gema','zafiro','cetro')},
+    **{k: [(k, i, 48, 1) for i in range(2)] for k in ('bruto','clerigo','tormenta','tirador','zombi','saqueador','colmillo')},
+    'segador': [('desgarrador', i, 48, 1) for i in range(2)],
+    'hormigas': [('hormiga', i, 48, 1) for i in range(2)],
+    'hormigasB': [('hormiga', 2, 48, 1)],
+    'saqueadorB': [('saqueador', 2, 48, 1)],
+    **{k: [(k, 0, 48, 1)] for k in ('gorila','oso')},
+    'druida': [('druida', 48, 1)],
 }
+CON_HUESOS = {'escarcha','guerrero','guardia','cetro','bruto','clerigo','tormenta','segador','tirador','zombi','druida'}
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('fichas', nargs='+', choices=[*recetas,'todas'])
 parser.add_argument('--blender', default='blender')
 parser.add_argument('--hilos', default=6, type=int)
+parser.add_argument('--grafica', metavar='TIPO', help='Usa la tarjeta gráfica: OPTIX o CUDA en NVIDIA, HIP en AMD, METAL en Mac')
 op = parser.parse_args()
 if 'TALLER' not in os.environ:
     parser.error('Define TALLER con la carpeta de trabajo, fuera del portal.')
@@ -27,6 +36,8 @@ taller = Path(os.environ['TALLER']).resolve()
 taller.mkdir(parents=True, exist_ok=True)
 os.environ['TALLER'] = str(taller)
 os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
+if op.grafica:
+    os.environ['GRAFICA'] = op.grafica
 for variable in ['CONFIG','SCRIPTS','DATAFILES','EXTENSIONS']:
     os.environ['BLENDER_USER_'+variable]=str(taller / variable.lower())
 
@@ -41,7 +52,7 @@ def render(script, *args):
 
 
 seleccion = list(recetas) if 'todas' in op.fichas else list(dict.fromkeys(op.fichas))
-if {'escarcha','guerrero','guardia','cetro'}.intersection(seleccion):
+if CON_HUESOS.intersection(seleccion):
     if not any((taller / fichero).exists() for fichero in ('norm.blend','huesos.blend')):
         from base import D, partes
         if not Path(D, 'parts_list_e.txt').is_file() or len(partes()) < 248:

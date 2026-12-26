@@ -25,9 +25,9 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 
 | Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
 |---|---|---|---|---|
-| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los nueve ejércitos de Bruja, los cuatro de Druida, los dos de Cazadora y el de Exploradora, los ordena por daño y te lleva a lo que necesitas | 0.5.0 | 1.0.1 | Publicado, con los datos de las guías. Trece tropas salen todavía como llamas, sin figura propia |
-| [**Guías**](#guías) | Nueve ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora y una guía de Guerrero y Duelista. Las demás clases, en estudio | 26-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
-| [**Optimizador**](https://ghenwy.github.io/aeon-poe2-atlas/optimizador/) | Lee tu personaje y te dice dónde va el siguiente punto del árbol, qué atributo elegir y si te compensa devolver alguno | 0.2.0 | 1.0.1 | Reparte puntos para las seis clases con guía. Ningún reparto suyo se ha jugado todavía |
+| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los nueve ejércitos de Bruja, los cuatro de Druida, los dos de Cazadora, el de Exploradora y los dos de Hechicera, los ordena por daño y te lleva a lo que necesitas | 0.6.0 | 1.0.1 | Publicado, con los datos de las guías. Casi toda la tropa tiene ya figura 3D propia. Tres salen todavía como llamas |
+| [**Guías**](#guías) | Nueve ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora, dos de Hechicera y una guía de Guerrero y Duelista. Las demás clases, en estudio | 26-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
+| [**Optimizador**](https://ghenwy.github.io/aeon-poe2-atlas/optimizador/) | Lee tu personaje y te dice dónde va el siguiente punto del árbol, qué atributo elegir y si te compensa devolver alguno | 0.2.0 | 1.0.1 | Reparte puntos para las siete clases con guía. Ningún reparto suyo se ha jugado todavía |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3a | 1.0.1 | Uno por clase, generado desde las guías y sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
 | [**PathFinder**](pathfinder/README.md) | Qué te dejas atrás en los seis actos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.8 | 1.0.1 | La web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
 
@@ -39,11 +39,11 @@ Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de ca
 
 ### Guías
 
-Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bruja ya tiene nueve; el Druida, cuatro de animales; la Cazadora, dos de bestias domadas, y la Exploradora, uno de hormigas y lobos. Todos se comparan en campaña, andando y contra jefes, con cada una de sus ascendencias. Cada guía trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego.
+Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bruja ya tiene nueve; el Druida, cuatro de animales; la Cazadora, dos de bestias domadas; la Exploradora, uno de hormigas y lobos, y la Hechicera, dos con un genio de arena. Todos se comparan en campaña, andando y contra jefes, con cada una de sus ascendencias. Cada guía trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego.
 
 <a href="https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html"><img src="docs/img/guias.jpg" alt="Tabla de la página de la Bruja. Compara sus ejércitos en campaña, andando y contra jefes. Legión vaal y Hueste impía van en cabeza"></a>
 
-- [**Elegir ejército de Bruja**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html) · [**De Druida**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html) · [**De Cazadora**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html) · [**De Exploradora**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/exploradora.html) · [Todas las clases](https://ghenwy.github.io/aeon-poe2-atlas/guias/)
+- [**Elegir ejército de Bruja**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html) · [**De Druida**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html) · [**De Cazadora**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html) · [**De Exploradora**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/exploradora.html) · [**De Hechicera**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html) · [Todas las clases](https://ghenwy.github.io/aeon-poe2-atlas/guias/)
 - [Mejores espectros y bestias](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) · [Objetos comparados](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html)
 - [Cómo se calcula y qué falta por probar](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html)
 
@@ -66,7 +66,7 @@ Elige tu zona y confirma las mejoras que ya tienes. Antes de cambiar de mapa ver
 
 ### Filtros
 
-1. Descarga [desde la web](https://ghenwy.github.io/aeon-poe2-atlas/#filtros) el [filtro de tu clase](filtros/1.0.3a/LEEME.md): **Bruja**, **Druida**, **Cazadora**, **Exploradora**, **Guerrero** o **Duelista**. Señala lo que piden sus guías en cada zona: los niveles de esbirros, las bases de sus únicos y las runas que usa. Cada guía enlaza el suyo.
+1. Descarga [desde la web](https://ghenwy.github.io/aeon-poe2-atlas/#filtros) el [filtro de tu clase](filtros/1.0.3a/LEEME.md): **Bruja**, **Druida**, **Cazadora**, **Exploradora**, **Hechicera**, **Guerrero** o **Duelista**. Señala lo que piden sus guías en cada zona: los niveles de esbirros, las bases de sus únicos y las runas que usa. Cada guía enlaza el suyo.
 2. Cópialo en `Documentos/My Games/Path of Exile 2/`.
 3. En el juego, abre **Opciones → Juego → Filtro de objetos**, elígelo y pulsa la flecha de recarga.
 

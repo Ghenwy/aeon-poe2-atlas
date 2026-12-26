@@ -157,6 +157,7 @@ void main(){
     lobos: [[3, -.145], [3, .145], [2, -.40], [2, .4]],
     avispa: [[3, .384], [2, -.355]],
     avispaB: [[3, -.384], [2, .355]],
+    oso: [[2, -.285], [2, .3]],
     piromanos: [[2, -0.15], [2, 0.165], [1, -0.075], [1, 0.09], [2, 0.31], [2, -0.3], [1, -0.21], [1, 0.225], [1, 0.36], [1, -0.34], [2, -0.45], [2, 0.44], [1, -0.46], [1, 0.02]],
     constructos: [[3, 0.32], [3, -0.35], [2, -0.055], [3, 0.5], [3, -0.54], [2, 0.235], [2, -0.225], [2, 0.38], [2, -0.375], [1, -0.02], [1, 0.155], [1, -0.14], [1, 0.29], [1, -0.28]],
     sabuesos: [[3, -0.135], [3, 0.125], [2, 0.065]],
@@ -164,23 +165,32 @@ void main(){
   };
   const FONDO = Array.from({ length: 17 }, (_, i) => -0.56 + i * 0.07);
   // Sitios de una tropa numerosa según pelee de cerca o de lejos, y los que quedan libres para las demás.
-  const CERCA = ["guerrero", "bruto", "segador", "zombi"], VUELAN = ["espiritus", "enjambre"];
+  const CERCA = ["guerrero", "bruto", "segador", "zombi", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso"], VUELAN = ["espiritus", "enjambre"];
+  // Los animales miran hacia fuera de la escena y no al azar. La segunda pose de los últimos viene ya girada.
+  const ANIMALES = ["sabuesos", "lobos", "avispa", "avispaB", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso"], CON_GIRADA = ["hormigas", "saqueador", "colmillo"];
+  const ANCHOS = ["constructos", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso"];
   const FRENTE = [[3, .14], [3, -.15], [3, .275], [3, -.3], [2, .075], [2, -.075], [2, .205], [2, -.22], [3, .41], [3, -.44], [2, .34], [2, -.35], [1, .02], [1, .15], [1, -.12], [1, .27], [1, -.25]];
   const DETRAS = [...PUESTOS.piromanos, [2, -.06], [2, .07], [1, .29]];
   const LIBRES = [[2, .235], [2, -.225], [1, .155], [1, -.14], [3, .3], [3, -.3], [1, -.28], [1, .29], [2, .38], [2, -.375], [3, .43], [3, -.45], [1, .44], [1, -.4], [2, .07], [2, -.06]];
+  // Cuando no queda ninguno de esos, los huecos sueltos de las dos filas de atrás, del centro hacia fuera.
+  const HUECOS = [2, 1].flatMap((fila) => Array.from({ length: 28 }, (_, i) => [fila, (i % 2 ? -1 : 1) * (.02 + .024 * (i >> 1))]));
   const SEPARA = [0, .045, .065, .12];
   function repartir(plan, libre) {
-    const ocupado = [[], [], [], []], sitios = {};
-    plan.forEach(([tipo, n], i) => {
-      const vuela = VUELAN.includes(tipo), baja = ["constructos", "sabuesos"].includes(tipo), propios = [...(i ? PUESTOS[tipo] ?? [] : []), ...(CERCA.includes(tipo) ? FRENTE : DETRAS)];
-      sitios[tipo] = [];
-      for (const [fila, dx] of vuela ? PUESTOS[tipo] : [...propios, ...LIBRES]) {
-        if (sitios[tipo].length === n) break;
+    const ocupado = [[], [], [], []], sitios = {}, [primera, ...otras] = plan, pocas = ([, n]) => n < 7;
+    // La primera escoge sus seis mejores sitios y deja pasar a las que son pocas, de menos a más. Si no, una tropa numerosa las dejaría fuera.
+    const turnos = primera ? [[primera[0], Math.min(6, primera[1])], ...otras.filter(pocas).sort((a, b) => a[1] - b[1]), primera, ...otras.filter((p) => !pocas(p))] : [];
+    turnos.forEach(([tipo, n]) => {
+      const vuela = VUELAN.includes(tipo), baja = ["constructos", "sabuesos"].includes(tipo), propios = [...(tipo !== primera[0] ? PUESTOS[tipo] ?? [] : []), ...(CERCA.includes(tipo) ? FRENTE : DETRAS)];
+      sitios[tipo] ??= [];
+      for (const sitio of vuela ? PUESTOS[tipo] : [...propios, ...LIBRES, ...HUECOS]) {
+        const [fila, dx] = sitio;
+        if (sitios[tipo].length >= n) break;
+        if (sitios[tipo].includes(sitio)) continue;
         // Delante del todo nadie se planta encima de la invocadora.
         if (!vuela && !baja && dx < libre) continue;
         if (!vuela && (ocupado[fila].some((x) => Math.abs(x - dx) < SEPARA[fila]) || (fila === 3 && Math.abs(dx) < .11))) continue;
         if (!vuela) ocupado[fila].push(dx);
-        sitios[tipo].push([fila, dx]);
+        sitios[tipo].push(sitio);
       }
     });
     return sitios;
@@ -190,10 +200,16 @@ void main(){
     escarcha: ["escarcha0", "escarcha1"], lobos: ["lobo0", "lobo1"], avispa: ["avispa2"], avispaB: ["avispa1"],
     piromanos: ["piro0", "piro1", "piro2", "piro3", "piro4", "piro5"], constructos: ["arana0", "arana1", "arana2"],
     sabuesos: ["sabueso0", "sabueso1"], espiritus: ["craneo0", "craneo1", "craneo2"],
+    bruto: ["bruto0", "bruto1"], segador: ["desgarrador0", "desgarrador1"], tirador: ["tirador0", "tirador1"], zombi: ["zombi0", "zombi1"],
+    clerigo: ["clerigo0", "clerigo1"], tormenta: ["tormenta0", "tormenta1"],
+    hormigas: ["hormiga0", "hormiga1"], hormigasB: ["hormiga2"], saqueador: ["saqueador0", "saqueador1"], saqueadorB: ["saqueador2"],
+    colmillo: ["colmillo0", "colmillo1"], gorila: ["gorila0"], oso: ["oso0"],
   };
-  const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2 }; // las demás, 1
+  const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2, hormigas: .66, hormigasB: .66, colmillo: .85 }; // las demás, 1
   const FAMILIA = { escarcha: "escarcha", lobos: "bestia", avispa: "espectro", avispaB: "bestia",
-    guerrero: "alma", guardia: "espectro", enjambre: "bestia" };
+    guerrero: "alma", guardia: "espectro", enjambre: "bestia",
+    bruto: "alma", clerigo: "alma", tormenta: "escarcha", segador: "alma", tirador: "alma", zombi: "alma",
+    hormigas: "espectro", hormigasB: "bestia", saqueador: "espectro", saqueadorB: "bestia", colmillo: "espectro", gorila: "bestia", oso: "bestia" };
   // La luz que lleva quien manda el ejército. Quien no esté aquí lleva la del alma.
   const LIDERES = { druida: "bestia", cazadora: "bestia" };
 
@@ -266,14 +282,14 @@ void main(){
         figuras.push({ id, tipo, i, fila, x: W * foco + dx * ancho, y: arriba + U * (F.y + (r() - 0.5) * 0.012), talla, s: modelo && lamina(modelo, Math.round(talla), F.velo), voltea: false, fase: r() * 9, t: antes.get(id) ?? 0, espera: 0, azar: r });
         return figuras[figuras.length - 1];
       };
-      // La multitud del fondo son siluetas de la primera tropa de a pie que tenga modelo.
-      const multitud = modelos[Object.keys(sitios).find((k) => ![...VUELAN, "constructos", "sabuesos"].includes(k) && modelos[k]?.length)] ?? [];
+      // La multitud del fondo son siluetas de la primera tropa de a pie que tenga modelo y no vaya sola.
+      const multitud = modelos[Object.keys(sitios).find((k) => ![...VUELAN, "constructos", "sabuesos"].includes(k) && sitios[k].length > 1 && modelos[k]?.length)] ?? [];
       if (multitud.length) FONDO.forEach((dx, i) => { const f = poner("fondo", i, 0, dx + ((i * 0.37) % 1) * 0.03, multitud[(i * 5) % multitud.length]); f.voltea = i % 2 === 1; });
       for (const tipo in sitios) sitios[tipo].forEach(([fila, dx], i) => {
         const suyos = modelos[tipo];
         if (suyos && !suyos.length) return;
         const f = poner(tipo, i, fila, dx, suyos?.[i % suyos.length], tipo === "espiritus" ? 0.72 + ((i * 0.37) % 0.42) : 1);
-        f.voltea = ["sabuesos","lobos","avispa","avispaB"].includes(tipo) ? dx > 0 : dx > 0 === (i % 3 !== 0);
+        f.voltea = ANIMALES.includes(tipo) ? dx > 0 !== (CON_GIRADA.includes(tipo) && i % 2 === 1) : dx > 0 === (i % 3 !== 0);
         if (tipo === "sabuesos") f.y -= U * 0.022; // que el panel de mando no les tape las zarpas
         if (tipo === "enjambre") f.y -= U * .20;
         if (tipo === "espiritus") f.vuelo = U * (0.15 + ((i * 0.618) % 1) * (W < 760 * dpr ? 0.16 : 0.24));
@@ -360,7 +376,7 @@ void main(){
       c.globalCompositeOperation = "source-over";
       c.translate(f.x, f.y);
       c.scale(1, 0.17);
-      luz(LUZ.sombra, 0, 0, f.talla * (f.tipo === "constructos" ? 1 : 0.62), 0.85 * e);
+      luz(LUZ.sombra, 0, 0, f.talla * (ANCHOS.includes(f.tipo) ? 1 : 0.62), 0.85 * e);
       c.restore();
       if (f.fila < 2) return;
       c.save();
@@ -410,7 +426,7 @@ void main(){
         llama(x, y - g * 0.62, g * 1.15, t * 1.1, f.fase + 0.4, e * 0.55);
         return;
       }
-      const alto = f.talla * (f.tipo === "constructos" ? 1.5 : f.tipo === "sabuesos" ? 1.3 : 1.75);
+      const alto = Math.max(s.h, f.talla * (f.tipo === "constructos" ? 1.5 : f.tipo === "sabuesos" ? 1.3 : 1.75));
       const hunde = (1 - e) * alto * 1.1, tiembla = f.t < 1 ? Math.sin(t * 46 + f.fase) * f.talla * 0.012 : 0, propio = f.tipo !== "fondo";
       const color = colores[f.tipo];
       const calor = color ? .83+.14*Math.sin(t*2+f.fase) : propio ? fuego : 0.35 * vida * fuego;

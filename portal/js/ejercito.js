@@ -11,26 +11,28 @@
     guardia: { uno: "Guardia vaal", varios: "Guardias vaal", luz: "espectro", fem: true, lamina: true },
     guerrero: { uno: "guerrero", varios: "guerreros", luz: "alma", lamina: true },
     escarcha: { uno: "mago de escarcha", varios: "magos de escarcha", luz: "escarcha", lamina: true },
-    tirador: { uno: "tirador", varios: "tiradores", luz: "alma" },
-    bruto: { uno: "bruto", varios: "brutos", luz: "alma" },
-    segador: { uno: "desgarrador", varios: "desgarradores", luz: "alma" },
-    eterno: { uno: "zombi", varios: "zombis", luz: "alma", escena: "zombi" },
-    clerigo: { uno: "clérigo", varios: "clérigos", luz: "alma" },
-    tormenta: { uno: "mago de tormentas", varios: "magos de tormentas", luz: "alma" },
+    tirador: { uno: "tirador", varios: "tiradores", luz: "alma", lamina: true },
+    bruto: { uno: "bruto", varios: "brutos", luz: "alma", lamina: true },
+    segador: { uno: "desgarrador", varios: "desgarradores", luz: "alma", lamina: true },
+    eterno: { uno: "zombi", varios: "zombis", luz: "alma", escena: "zombi", lamina: true },
+    clerigo: { uno: "clérigo", varios: "clérigos", luz: "alma", lamina: true },
+    tormenta: { uno: "mago de tormentas", varios: "magos de tormentas", luz: "escarcha", lamina: true },
     lobos: { uno: "lobo", varios: "lobos", luz: "bestia", lamina: true },
-    picadora: { uno: "hormiga del acto 6", varios: "hormigas del acto 6", luz: "espectro", fem: true, escena: "hormigas" },
-    hormiga: { uno: "hormiga del acto 3", varios: "hormigas del acto 3", luz: "espectro", fem: true, escena: "hormigas" },
-    saqueador: { uno: "hiena centauro", varios: "hienas centauro", luz: "espectro", fem: true },
+    picadora: { uno: "hormiga del acto 6", varios: "hormigas del acto 6", luz: "espectro", fem: true, escena: "hormigas", lamina: true },
+    hormiga: { uno: "hormiga del acto 3", varios: "hormigas del acto 3", luz: "espectro", fem: true, escena: "hormigas", lamina: true },
+    saqueador: { uno: "hiena centauro", varios: "hienas centauro", luz: "espectro", fem: true, lamina: true },
     avispon: { uno: "avispa abrumadora", varios: "avispas abrumadoras", luz: "espectro", fem: true, escena: "avispa", lamina: true },
     plaga: { uno: "enjambre de plaga", varios: "enjambres de plaga", luz: "espectro", escena: "avispa", lamina: true },
-    colmillo: { uno: "jabalí", varios: "jabalíes", luz: "espectro" },
-    oso: { uno: "oso", varios: "osos", luz: "bestia" },
-    lobazmeri: { uno: "lobo azmeriano", varios: "lobos azmerianos", luz: "bestia" },
+    colmillo: { uno: "jabalí", varios: "jabalíes", luz: "espectro", lamina: true },
+    oso: { uno: "oso", varios: "osos", luz: "bestia", lamina: true },
+    lobazmeri: { uno: "lobo azmeriano", varios: "lobos azmerianos", luz: "bestia", escena: "lobos", lamina: true },
     recipiente: { uno: "recipiente de espíritu", varios: "recipientes de espíritu", luz: "espectro" },
-    sargento: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila" },
-    punoplateado: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila" },
-    carronero: { uno: "hiena centauro", varios: "hienas centauro", luz: "bestia", fem: true },
-    hormigaDomada: { uno: "hormiga domada", varios: "hormigas domadas", luz: "bestia", fem: true, escena: "hormigas" },
+    sargento: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila", lamina: true },
+    punoplateado: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila", lamina: true },
+    carronero: { uno: "hiena centauro", varios: "hienas centauro", luz: "bestia", fem: true, escena: "saqueadorB", lamina: true },
+    hormigaDomada: { uno: "hormiga domada", varios: "hormigas domadas", luz: "bestia", fem: true, escena: "hormigasB", lamina: true },
+    sangre: { uno: "elemental de sangre", varios: "elementales de sangre", luz: "espectro" },
+    kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa" },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
   const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
@@ -66,9 +68,9 @@
     return { propias, resto, tarjetas: [...propias, ...TARJETAS.filter((t) => resto.includes(t))].slice(0, 4) };
   }
   // Cuántos salen como mucho en la escena. Hay tropas que solo van en una etapa y otras que comparten figura.
-  // La tropa que solo manda en campaña se conforma con seis sitios.
-  function plan(ej) {
-    const { propias, resto } = orden(ej), etapas = ETAPAS.map(([e]) => [e, ej.ejercito[e].filas]);
+  // La tropa que solo manda en campaña se conforma con seis sitios. Delante va la que encabeza la etapa que se pida.
+  function plan(ej, etapa) {
+    const { propias, resto } = orden(ej, etapa), etapas = ETAPAS.map(([e]) => [e, ej.ejercito[e].filas]);
     const figuras = new Set([...propias, ...resto, ...etapas.flatMap(([, filas]) => filas.map((f) => f.t))].map(enEscena));
     const sitio = (e, f) => f.n !== "resto" ? f.uds : e === "final" ? 17 : 6;
     return [...figuras].map((k) => [k, Math.min(17, Math.max(...etapas.map(([e, filas]) => filas.filter((f) => enEscena(f.t) === k).reduce((s, f) => s + sitio(e, f), 0))))]);
@@ -80,9 +82,12 @@
     return cuenta;
   }
 
+  // Quién manda en la escena: el personaje de esa clase, si ya tiene figura, o la Bruja.
+  const manda = (ej) => window.LEGION?.[ej.clase] ? ej.clase : "bruja";
+
   /* Las tres medidas de las guías. 100 es el ejército más fuerte en cada una. */
   const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["jefe", "Contra jefes"]];
   const medidas = (ej) => `<dl class="medidas">${MEDIDAS.filter(([k]) => ej[k] !== null).map(([k, n]) => `<div class="${k}" style="--v:${ej[k]}%"><dt>${n}</dt><dd>${ej[k]}</dd></div>`).join("")}</dl>`;
 
-  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, medidas };
+  window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, manda, medidas };
 })();

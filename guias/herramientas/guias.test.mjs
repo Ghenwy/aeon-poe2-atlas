@@ -50,6 +50,14 @@ test('los archivos del juego nombran cada nodo como el árbol base', {skip: !exi
   const nodos = new Set(Object.values(JSON.parse(lee('herramientas/datos/arbol/1.0.1.json')).nodes).map(n => n.id));
   for (const f of readdirSync(join(RAIZ, 'builds'))) assert.deepEqual(JSON.parse(lee('builds/' + f)).passives.map(p => p.id).filter(i => !nodos.has(i)), [], f);
 });
+// El Pirómano tiraba tres bombas y cabían 14 zombis: son efectos de calidad que solo da Taumaturgia avanzada, del Legionario gemita. Path of Building los guarda aparte, en altQualityStats
+test('lo que contamos por la calidad de una gema lo tiene cualquier clase', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {TROPAS} = (await import('./tropas.cjs')).default, {S} = (await import('./dps.cjs')).default, gemas = Object.values(S).filter(g => g && !g.support && g.name), llana = s => s.replace(/ (Minion|Active Skill)$/, '').trim(); let vistas = 0;
+  for (const [t, u] of Object.entries(TROPAS)) { if (!u.calidad) continue; const g = gemas.find(g => llana(g.name) === (/^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.en)); assert.ok(g, t); vistas++;
+    const sube = Object.values(g.qualityStats || {}).map(q => Object.values(q)).filter(([n]) => n === 'active_skill_minion_damage_+%_final').reduce((s, [, n]) => s + n * 20, 0); assert.equal(u.calidad, 1 + sube / 100, t); }
+  const {constantStats} = Object.values(S.RaiseZombiePlayer.statSets)[0], tope = Object.values(constantStats).map(c => Object.values(c)).find(([n]) => n === 'base_number_of_zombies_allowed')[1]; for (const t of ['zombi', 'eterno']) assert.equal(TROPAS[t].unidades, tope, t);
+  assert.ok(vistas > 8, `solo ${vistas} tropas`);
+});
 test('una tropa que no cabe no cambia el daño de las demás', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const {calcula} = (await import('./ejercito.cjs')).default, {builds} = (await import('./plan-calculo.cjs')).default; let vistas = 0;
   // Con un tercio del Espíritu de verdad siempre queda alguna fuera
@@ -82,6 +90,9 @@ test('cada asistencia sale en el archivo del juego cuando ya se puede tallar, y 
   assert.ok(vistas >= 800, `solo ${vistas} asistencias`);
 });
 
+test('lo que se engarza hasta el acto 3 ya se puede tallar en el acto 3', () => {
+  for (const p of paginas.filter(p => p.startsWith('clases/'))) for (const [, l] of lee(p).matchAll(/Hasta el acto 3<\/p><ul class="aux">(.*?)<\/ul>/g)) for (const [, nombre, nivel] of l.matchAll(/<\/i>([^<]+)<small>(\d)<\/small>/g)) assert.ok(+nivel <= 3, `${p}: ${nombre} es de nivel ${nivel}`);
+});
 test('cada guía explica de dónde sale todo su Espíritu', () => {
   let vistas = 0;
   for (const p of paginas) for (const [, tabla] of lee(p).matchAll(/De dónde sale ese Espíritu<\/h4>\s*(<table[\s\S]*?<\/table>)/g)) {

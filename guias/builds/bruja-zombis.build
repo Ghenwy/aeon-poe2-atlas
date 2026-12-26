@@ -2,7 +2,7 @@
  "name": "Los que no mueren (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis",
- "description": "16 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña mata un 2 % más andando que Legión vaal, y en mapas aguanta el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
+ "description": "12 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña matan un 42 % más andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -559,7 +559,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemRaiseZombie",
-   "additional_text": "Con el cetro no caducan, no piden cadáver y salen siempre potenciados. Cada uno que levantas te quita un 20 % de tu vida y tu escudo: de uno en uno y con el frasco a mano. Con calidad al 20 % caben 14 en lugar de 10.",
+   "additional_text": "Con el cetro no caducan, no piden cadáver y salen siempre potenciados. Cada uno que levantas te quita un 20 % de tu vida y tu escudo: de uno en uno y con el frasco a mano. La calidad de la gema sube lo que ganan por ir potenciados.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -1327,7 +1327,7 @@
     100
    ],
    "unique_name": "Chober Chaber",
-   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un 9 % de daño. Engarza dos Runas de liderazgo mayores."
+   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un 10 % de daño. Engarza dos Runas de liderazgo mayores."
   },
   {
    "inventory_id": "Offhand1",

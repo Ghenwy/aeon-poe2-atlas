@@ -18,8 +18,8 @@ Object.assign(TROPAS, {
   campeon: { es: 'Campeón del cristal', coste: 0, unidades: 1, unico: 1, muerto: 1, hechizo: 1, dps: al => ({ ...nada, auto: 3.08 * T(al) * (1 + cristal(al / 2) / 100) * (1 + .05 * 45) }) }
 });
 function caso(id, etapa) {
-  const b = builds[id], r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', (b.arbol || id) + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}), S = {};
-  r.seq.slice(0, { campana: 60, mapas: 85, final: r.seq.length }[etapa]).forEach(i => A.suma(S, G.st[G.ix[String(i)]])); if (etapa !== 'campana') A.suma(S, A.lee(G.N[r.uncion]));
+  const b = builds[id], N1 = b.N1 || 60, r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', (b.arbol || id) + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}), S = {};
+  r.seq.slice(0, { campana: N1, mapas: N1 + 25, final: r.seq.length }[etapa]).forEach(i => A.suma(S, G.st[G.ix[String(i)]])); if (etapa !== 'campana') A.suma(S, A.lee(G.N[r.uncion]));
   return { S, q: b.equipo[etapa], p: b.perfil };
 }
 const sin = (q, piezas) => Object.fromEntries(Object.entries(q).map(([c, v]) => [c, Array.isArray(v) && c !== 'plan' ? v.filter(x => !piezas.includes(x.de)) : v]));

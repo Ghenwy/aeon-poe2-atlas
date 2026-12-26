@@ -48,6 +48,16 @@ const RUNAS = {
 const EXIGENCIA = { inc: 18 - 10, vel: -3, efi: 6, vida: 16 };
 // Nota de un ejército: media geométrica de lo que hace andando y contra un jefe
 const nota = r => Math.sqrt(r.andando * r.jefe);
+/* Un zafiro perdido en el tiempo hace que las pasivas compradas a su alrededor den algo más. Contamos uno con lo mejor que puede traer: 2 % de daño de esbirros por cada pequeña, y 2 % de velocidad y 12 % de daño crítico por cada notable. Los nodos de atributo no cuentan.
+   Radio y lo que queda de las pequeñas: el grande les quita un 25 %. Son los de Path of Building, por 0,84 desde que la 1.0 recortó los radios */
+const RADIOS = [[1000 * .84, 1], [1300 * .84, .75]], MEJOR = 1.5;
+function perdidas(G, seq, s, vale) {
+  const libre = { ...s, J: (s.J || 0) - 1 }, sin = vale(libre), pct = x => (vale(x) / sin - 1) * 100, rara = pct(s);
+  return seq.filter(i => G.N[i].isJewelSocket).map(j => RADIOS.map(([radio, queda]) => {
+    const cerca = seq.map(i => G.N[i]).filter(n => !n.isKeystone && !n.isJewelSocket && !n.isGenericAttribute && Math.hypot(n.x - G.N[j].x, n.y - G.N[j].y) <= radio), N = cerca.filter(n => n.isNotable).length, p = cerca.filter(n => !n.isNotable), x = suma({ ...libre }, { D: 2 * p.length * queda, S: 2 * N, C: 12 * N });
+    for (const n of p) suma(x, lee(n), queda - 1); return { punto: seq.indexOf(j) + 1, grande: queda < 1, v: pct(x), rara };
+  }).sort((a, b) => b.v - a.v)[0]).filter(x => x.v > rara + MEJOR).sort((a, b) => b.v - a.v);
+}
 function evalua(id) {
   const b = builds[id], r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', (b.arbol || id) + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}), p = b.perfil, seq = r.seq.map(String), N1 = b.N1 || 60, fin = seq.length, hay = b.equipo.final.plan.length > 0;
   const S = k => { const s = {}; seq.slice(0, k).forEach(i => suma(s, G.st[G.ix[i]])); return s; }, con = (k, i) => suma(S(k), lee(G.N[i]));
@@ -62,6 +72,8 @@ function evalua(id) {
   const ref = hay ? mide(final, etapa.final) : { andando: 0, jefe: 0 }, base = nota(ref), sube = (q, s = etapa.final) => base ? (nota(mide(q, s)) / base - 1) * 100 : 0;
   const mejoras = base ? MEJORAS.map(([n, x]) => ({ n, v: sube(mezcla(final, lista(x, 'm'))) })) : [], tipo = p.comp ? 'companeros' : 'muertos';
   if (base && tipo === 'muertos' && etapa.final.G) mejoras.push({ n: 'Exigencia del Soberano pálido con Liderazgo mayor', v: sube({ ...mezcla(final, lista(EXIGENCIA, 'm')), gigante: 1 }, { ...etapa.final, G: 0, Em: etapa.final.Em - 25 }) });
+  const joyas = base ? perdidas(G, seq, etapa.final, s => nota(mide(final, s))) : [];
+  if (joyas.length) mejoras.push({ n: `Zafiro perdido en el tiempo en el punto ${joyas[0].punto}, en lugar de uno raro`, v: ((100 + joyas[0].v) / (100 + joyas[0].rara) - 1) * 100 });
   const huecos = base ? HUECOS[tipo].map(h => ({ hueco: h.hueco, ref: h.ref, op: h.op.map(([n, x]) => ({ n, v: sube(mezcla(quita(final, h.de), lista(x, n))) })) })) : [];
   const L = RUNAS[tipo], conChoque = (q, choque) => choque === undefined ? q : { ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, choque } } }, pelado = conChoque(quita(final, L.quita), L.choque), sinRunas = base && nota(mide(pelado, etapa.final));
   const runas = base ? L.lista.map(([hueco, en, x, t, limite]) => ({ hueco, en, t, limite, v: (nota(mide(conChoque(mezcla(pelado, lista(x, en)), x.choque), etapa.final)) / sinRunas - 1) * 100 })).sort((a, c) => c.v - a.v) : [];
@@ -72,7 +84,7 @@ function evalua(id) {
   const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
   // Nota del ejército en una etapa con otro equipo: con ella se ordena la lista de la compra
   const notaEn = (e, q) => nota(mide(q, etapa[e]));
-  return { id, alDomar, notaEn, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
+  return { id, alDomar, joyas, notaEn, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
 // El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {

@@ -46,9 +46,9 @@ Dos únicos baratos que, por lo que hemos visto, nadie junta: en poe.ninja, 38 p
 | Precio | 0,2 y 0,08 orbes de caos en poe.ninja el 24-12-2026 |
 | Cuántos | 10 zombis, 12 con Ejército prescindible, 13 o 14 con Sacrosanto, desde nivel 67. Sin gastar Espíritu. [Dato] |
 | Cuánto pegan | Un zombi potenciado pega un 189 % más a nivel 14 y un 253 % más a nivel 20. [Dato] |
-| Qué ganas | En campaña mata andando un 4 % más que los espectros con Infernalista, un 15 % menos que con Liche y entre un 72 y un 109 % más que los esqueletos. En mapas se queda un 13 % por detrás de los espectros. [Cálculo] |
+| Qué ganas | En campaña mata andando entre un 42 y un 109 % más que los esqueletos, un 14 % menos que los espectros con Infernalista y un 30 % menos que con Liche. En mapas se queda un 28 % por detrás de los espectros con Infernalista. [Cálculo] |
 | Qué pagas | Cada zombi que levantas te hace daño físico: el 20 % de tu vida máxima más tu escudo de energía. El cetro no da Espíritu. [Dato] |
-| Hasta cuándo | Con el equipo final pierde un 38 % frente a los espectros y queda a la altura de los esqueletos. [Cálculo] Es la guía [Los que no mueren](clases/bruja.html#bruja-zombis) |
+| Hasta cuándo | Con el equipo final hace la mitad que los espectros y se queda algo por detrás de los esqueletos. [Cálculo] Es la guía [Los que no mueren](clases/bruja.html#bruja-zombis) |
 
 Se levantan de uno en uno y con el frasco a mano. Si te siguen al cambiar de zona no lo dice ningún texto. [Jugando] Reparación vil, en el árbol, les devuelve un 3 % de vida por segundo. [Dato]
 
@@ -116,6 +116,21 @@ Es la base de sus [dos ejércitos](clases/cazadora.html). Nada de esto se lanza,
 | Majestad grabada en los guantes, y una señal | Tus compañeros ganan Fervor, un 20 % de velocidad, al golpear a lo que has señalado. [Dato] | Contra jefes, 8 y 20 % menos sin señal. En El zoo cuenta también la Efigie |
 
 **Truco para jefes.** Un Clérigo esqueleto al que clavar la Ofrenda de dolor sube el daño contra jefes un 40 y un 42 %, y cuesta poco más de 20 de Espíritu. [Cálculo]
+
+## Hechicera: un genio que encadena y escarabajos que se alimentan solos
+
+Es la base de sus [dos ejércitos](clases/hechicera.html). Kelari obedece órdenes; los escarabajos, no.
+
+| Pieza | Qué pasa | Cuánto vale |
+|---|---|---|
+| Engaño de Kelari, en cadena | Explota donde apuntes y deja un clon 4 segundos. El uso siguiente hace explotar también al clon, y cada uno seguido pega un 50 % más, hasta el 300 %. Guarda tres usos. [Dato] | Más de la cuarta parte del daño contra jefes. Andando no se cuenta. [Cálculo] |
+| Picada de escarabajo (botas, nivel 16) | Sale un escarabajo cada 2 segundos, y dos más por cada cadáver, uno cada 1,2 segundos. Corren hacia el enemigo y explotan sin que hagas nada: matan, hay más cadáveres y salen más. [Dato] | En lugar de los Huesos de Ullr, un 15 % menos andando; un 11 %, si nunca faltan cadáveres. En campaña, de un 3 a un 14 % menos. [Cálculo] |
+| Maldición de Kelari | Saca dos escarabajos de cada cadáver, que te siguen hasta que los mandas a explotar todos a la vez. Pegan más que los de las botas. [Dato] | Sin contar |
+| Control de Kurgal (asistencia de linaje) | Un 30 % del daño de Kelari como caos, además del suyo. [Dato] | |
+
+Las botas cuestan un orbe exaltado. En poe.ninja, el 26-12-2026, las llevaban 51 personajes, y solo tres tenían la Maldición. Lo que no se sabe es cuántos cadáveres llegan a tiempo para los dos. [Jugando]
+
+**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, cerca de un 36 % más de daño contra jefes. [Cálculo]
 
 ## Semillas para las demás clases
 

@@ -63,6 +63,12 @@ test('las tarjetas de cada etapa enseñan la tropa que lleva el ejército en esa
 });
 
 // El gorila lleva lobos solo en campaña y El zoo, dos clases de hormiga. La escena se paraba con lo primero y perdía las segundas
+test('cada etapa se forma con su tropa delante', () => {
+  const primera = (id, e) => Ejercito.plan(ATLAS.builds[id], e)[0][0];
+  assert.deepEqual(['campana', 'mapas', 'final'].map(e => primera('bruja-brutos', e)), ['segador', 'bruto', 'bruto']);
+  for (const [id, b] of conMedidas) for (const e of Object.keys(b.ejercito)) assert.deepEqual(new Set(Ejercito.plan(b, e).map(String)), new Set(Ejercito.plan(b).map(String)), id);
+});
+
 test('la escena guarda sitio para cada tropa de cada etapa y suma las que comparten figura', () => {
   for (const {donde, b, e, espiritu, filas} of conMedidas.flatMap(etapas)) {
     const sitios = Ejercito.plan(b), figuras = sitios.map(([k]) => k), {uds} = Ejercito.repartir(Ejercito.filasDe(b, e), espiritu), enPie = Ejercito.enPie(b, uds);
@@ -75,12 +81,12 @@ test('la escena guarda sitio para cada tropa de cada etapa y suma las que compar
 });
 
 test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {
-  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
-  const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora, exploradora] = ['bruja', 'druida', 'cazadora', 'exploradora'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
+  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
+  const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora, exploradora, hechicera] = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
   // El juego tiene diez clases y la Sombra se queda fuera, porque su camino no lleva ejército.
   for (const frase of [
     `${Ejercito.lista(guias)} tienen guía. Las otras ${NUMERO[9 - guias.length]} clases esperan su estudio.`, `${Mayuscula(NUMERO[guias.length])} clases listas`,
-    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora y ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora])} ejércitos`, `Para sus ${NUMERO[bruja]} ejércitos.`, `Para sus ${NUMERO[druida]} ejércitos de animales.`, `Para sus ${NUMERO[cazadora]} ejércitos de bestias.`, `Para ${exploradora === 1 ? 'su ejército' : `sus ${NUMERO[exploradora]} ejércitos`} de hormigas y lobos.`,
+    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora, ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora y ${NUMERO[hechicera]} de Hechicera`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora + hechicera])} ejércitos`, `Para sus ${NUMERO[bruja]} ejércitos.`, `Para sus ${NUMERO[druida]} ejércitos de animales.`, `Para sus ${NUMERO[cazadora]} ejércitos de bestias.`, `Para ${exploradora === 1 ? 'su ejército' : `sus ${NUMERO[exploradora]} ejércitos`} de hormigas y lobos.`, `Para sus ${NUMERO[hechicera]} ejércitos con genio.`,
     `Son ${Permanents.list.length} en los seis actos y ${Permanents.after.length} más al terminar.`,
   ]) assert.ok(portada.includes(frase), `portal/index.html ya no dice: ${frase}`);
 });

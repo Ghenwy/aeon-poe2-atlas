@@ -142,7 +142,7 @@ const titiritero = (S, mandos = 0) => mandos ? Math.min(5 + (S.Pm || 0), (S.Pc |
 // Cada hueco de joya cuenta como un zafiro raro: 10 % de daño y 3 % de velocidad de esbirros
 const JOYA = { inc: 10, vel: 3, tope: 8 };
 // Un golpe crítico de esbirro pega el doble. La base es un 5 % para todos, así que solo cuenta lo que pasa de ahí. C: aumento del daño crítico que da el árbol. mas: el que da el equipo. base y por: lo que cambia una asistencia
-const critico = (p, C = 0, mas = 0, base = 1, por = 1) => p > 5 || mas ? (1 + Math.min(100, p) / 100 * base * (1 + (C + mas) / 100) * por) / (1 + .05 * (1 + C / 100)) : 1;
+const critico = (p, C = 0, mas = 0, base = 1, por = 1) => p === 0 ? 1 / (1 + .05 * (1 + C / 100)) : p > 5 || mas ? (1 + Math.min(100, p) / 100 * base * (1 + (C + mas) / 100) * por) / (1 + .05 * (1 + C / 100)) : 1;
 // Lo que unas tropas dan a las demás: las auras de las bestias domadas, una de cada clase, y el aullido del lobo azmeriano
 function conAuras(b, plan) {
   const auras = [...new Set(plan.flatMap(g => g.mods || []))].map(n => MODS[n]).filter(m => m.aura), animan = plan.map(g => TROPAS[g.t]).filter(u => u.anima); if (!auras.length && !animan.length) return b;
@@ -151,7 +151,7 @@ function conAuras(b, plan) {
 /* Prepara el cálculo de una build y devuelve una función que lo resuelve para una suma de pasivas S. Es la misma cuenta que usa el buscador de árboles.
    b: { nivel, espiritu, pctEspiritu, efi, masEfi, inc, incOrden, vel, extra, mas, limite, cd, arma, fuerza, destreza, crit, danoCrit } son listas [{de, n, solo?}] con lo que da el equipo y la ascendencia.
       extra: gana n % del daño como otro tipo: como = 'cao' si no se dice; base = 'fis' si solo cuenta el daño físico. enemigo: { siempre, jefe }: lo que le hacen tu ascendencia y tus maldiciones.
-      plan: [{ t: tropa, n: número | 'resto', pagados: sin las unidades que regala un cetro, sop: asistencias, mods: modificadores de una bestia domada, uso, ordenes, usaOrdenes, manos, maldice }] en orden de prioridad.
+      plan: [{ t: tropa, n: número | 'resto', pagados: sin las unidades que regala un cetro, sop: asistencias, mods: modificadores de una bestia domada, uso, ordenes, usaOrdenes: qué parte de sus órdenes le das, manos, maldice }] en orden de prioridad.
       furia: la Furia que mantienes sin hacer nada. viales: huecos de vial vacíos, para el Flujo sagrado.
       perfil.joyaCrit: aumento del daño crítico de esbirros que llevan tus joyas en lugar de resistencias. Solo cuenta para quien pasa del 5 % de crítico de todos.
       fino: reparte el Espíritu sin redondear a esbirros enteros. Sirve para comparar, porque un punto más o menos no hace saltar el resultado.
@@ -164,10 +164,10 @@ function prepara(b, perfil = {}) {
     const equipo = {}; for (const x of (b.extra || []).filter(vale)) equipo[x.como || 'cao'] = (equipo[x.como || 'cao'] || 0) + x.n / 100 * (x.base ? t[x.base] || 0 : 1); for (const m of mods) for (const x in m.gana) equipo[x] = (equipo[x] || 0) + m.gana[x] / 100;
     const mas = (b.mas || []).filter(vale).reduce((r, x) => r * x.n, 1) * (u.calidad || 1) * (u.rabia && a.furia ? 1 + .3 * u.rabia : 1) * (g.factor || 1) * (u.porDolencia ? 1 + u.porDolencia(nv) / 100 * (b.dolencias || 3) : 1);
     const escena = (n, a) => { const r = recibe(n, ESC[n].e, a.propio), parte = x => ((t[x] || 0) + (equipo[x] || 0) + (a.gana[x] || 0)) * a.por[x] * r[x], suma = u.dot ? r.cao * a.masDot : TIPOS.reduce((s, x) => s + parte(x), 0), k = mas * a.mas * base.rem[n]; return { m: suma * k, fis: u.dot ? 0 : parte('fis') / suma, cao: u.dot ? 0 : a.por.cao * r.cao * k / 100 }; };
-    const arma = u.ataque ? tot(b.arma, vale) : 0, uso = g.uso ?? u.uso ?? 1, velQuieta = tot((b.vel || []).filter(SIN_OFRENDA), vale) + a.vel + (u.rabia && a.furia ? 90 * u.rabia : 0), incQuieto = tot((b.inc || []).filter(SIN_OFRENDA), vale), velMod = mods.reduce((s, m) => s + (m.vel || 0), u.vel || 0), incMod = mods.reduce((s, m) => s + (m.inc || 0), 0), pc = (u.critico || 5) * (1 + (tot(b.crit, vale) + mods.reduce((s, m) => s + (m.crit || 0), 0)) / 100) * a.critMas + debil;
+    const arma = u.ataque ? tot(b.arma, vale) : 0, uso = g.uso ?? u.uso ?? 1, velQuieta = tot((b.vel || []).filter(SIN_OFRENDA), vale) + a.vel + (u.rabia && a.furia ? 90 * u.rabia : 0), incQuieto = tot((b.inc || []).filter(SIN_OFRENDA), vale), velMod = mods.reduce((s, m) => s + (m.vel || 0), u.vel || 0), incMod = mods.reduce((s, m) => s + (m.inc || 0), 0), pc = a.nunca ? 0 : (u.critico || 5) * (1 + (tot(b.crit, vale) + mods.reduce((s, m) => s + (m.crit || 0), 0)) / 100) * a.critMas + debil;
     return { g, u, k, manos, p, uso, nv, gig: a.gigante ? 1.2 : 1, tE: ELEM.reduce((s, x) => s + (t[x] || 0), 0), tF: t.fis || 0, andando: escena('andando', aA), jefe: escena('jefe', a), velMas: a.velMas, mix: (p.auto + arma * p.golpes) * uso, fijo: (p.autoCd + arma * p.golpesCd) * uso,
-      pc, critBase: a.critBase, critPor: a.critPor, danoCrit: tot(b.danoCrit, vale), velQ: velQuieta + velMod, vel: tot(b.vel, vale) + a.vel + velMod + (u.rabia && a.furia ? 90 * u.rabia : 0), incQ: incQuieto + incMod, inc: tot(b.inc, vale) + incMod, efi: tot(b.efi, vale) + (u.efi || 0), masEfi: (b.masEfi || []).filter(vale).reduce((r, x) => r * x.n, 1), coste: (typeof u.coste === 'function' ? u.coste(nv) : u.coste || 0) * (g.reserva || 1) * a.reserva, pct: (u.pct || 0) * (g.reserva || 1) * a.reserva,
-      unidades: u.unico ? (g.uds || (typeof u.unidades === 'function' ? u.unidades(nv) : u.unidades) || 1) + a.limite : 0, limite: u.temporal && !u.porBarrera ? tot(b.limite) : null, vida: tot(b.vida, vale), cd: base.cd + a.cd, topeCd: u.topeOrden ? u.topeOrden(nv) : 1e9, masOrden: a.masOrden, dex: u.dex || 0, fue: u.fue || 0, golpeOrden: g.ordenes ? p.ordenGolpe * g.ordenes : 0, dpsOrden: g.usaOrdenes ? p.ordenDps : 0, empala: { andando: aA.empala, jefe: a.empala }, ritmo: (u.ataque ? p.ritmo * a.velMas : 0) * uso * a.extrae, ritmoCd: (u.ataque ? p.ritmoCd : 0) * uso * a.extrae };
+      pc, critBase: a.critBase, critPor: a.critPor, danoCrit: tot(b.danoCrit, vale) + (u.critDano || 0), velQ: velQuieta + velMod, vel: tot(b.vel, vale) + a.vel + velMod + (u.rabia && a.furia ? 90 * u.rabia : 0), incQ: incQuieto + incMod, inc: tot(b.inc, vale) + incMod, efi: tot(b.efi, vale) + (u.efi || 0), masEfi: (b.masEfi || []).filter(vale).reduce((r, x) => r * x.n, 1), coste: (typeof u.coste === 'function' ? u.coste(nv) : u.coste || 0) * (g.reserva || 1) * a.reserva, pct: (u.pct || 0) * (g.reserva || 1) * a.reserva,
+      unidades: u.unico ? (g.uds || (typeof u.unidades === 'function' ? u.unidades(nv) : u.unidades) || 1) + a.limite : 0, limite: u.temporal && !u.porBarrera ? tot(b.limite) : null, vida: tot(b.vida, vale), cd: base.cd + a.cd, topeCd: u.topeOrden ? u.topeOrden(nv) : 1e9, masOrden: a.masOrden, dex: u.dex || 0, fue: u.fue || 0, golpeOrden: g.ordenes ? p.ordenGolpe * g.ordenes : 0, dpsOrden: p.ordenDps * (g.usaOrdenes || 0), empala: { andando: aA.empala, jefe: a.empala }, ritmo: (u.ataque ? p.ritmo * a.velMas : 0) * uso * a.extrae, ritmoCd: (u.ataque ? p.ritmoCd : 0) * uso * a.extrae };
   });
   return function resuelve(S = {}, detalle = false) {
     const At = 5 * (S.At || 0), fue = base.fue + (S.Fu || 0) + (perfil.fuerza ? At : 0), dex = base.dex + (S.De || 0) + (perfil.destreza ? At : 0), J = Math.min(JOYA.tope, S.J || 0), ti = titiritero(S, perfil.mandos), furia = tot(b.furia) && tot(b.furia) + (S.Fm || 0), gig = S.G || b.gigante ? 1.2 : 1;
@@ -227,7 +227,7 @@ const { TIPOS } = require('./enemigo.cjs'), { MODS } = require('./bestias.cjs');
 const MALDICION = { debilidad: 59, desesperacion: 49 };
 const cuerpo = u => u.ataque && u.cuerpo, hiere = u => !u.apoyo, herible = u => hiere(u) && !u.intocable;
 /* mas: multiplica todo. por: multiplica un tipo de daño. gana: % del daño total como otro tipo. ganaDe: % de un tipo como caos. vel: aumento de velocidad; velMas la multiplica. extrae: empalamientos que cobra cada golpe.
-   critMas: multiplica la probabilidad de crítico; critBase suma daño crítico y critPor lo multiplica.
+   critMas: multiplica la probabilidad de crítico; critBase suma daño crítico y critPor lo multiplica. nunca: deja a la tropa sin críticos.
    pide: lo que tiene que pasarle ya al enemigo. pone: lo que le hace; sin: no vale si la misma tropa lleva otra asistencia. fam: solo cabe una de cada familia. linaje: solo puedes llevar una copia entre todas tus gemas */
 const ASISTENCIAS = {
   'Feeding Frenzy II': { mas: 1.35, si: herible }, 'Feeding Frenzy I': { mas: 1.3, si: herible }, 'Muster': { congrega: .07, si: u => u.muerto && !u.apoyo },
@@ -239,7 +239,7 @@ const ASISTENCIAS = {
   "Uul-Netol's Embrace": { fam: 'Breach', ganaDe: { fis: 40 }, linaje: 1, si: hiere }, "Xoph's Pyre": { fam: 'Breach', ganaDe: { fue: 40 }, linaje: 1, si: hiere }, "Tul's Stillness": { fam: 'Breach', ganaDe: { fri: 40 }, linaje: 1, si: hiere }, "Esh's Radiance": { fam: 'Breach', ganaDe: { ray: 40 }, linaje: 1, si: hiere },
   'Elemental Armament II': { fam: 'Armament', por: { fue: 1.25, fri: 1.25, ray: 1.25 }, si: u => u.ataque }, 'Elemental Armament I': { fam: 'Armament', por: { fue: 1.2, fri: 1.2, ray: 1.2 }, si: u => u.ataque }, 'Elemental Focus': { por: { fue: 1.25, fri: 1.25, ray: 1.25 }, si: u => hiere(u) && !u.electrocuta },
   'Elemental Penetration': { penetra: 30, si: hiere }, "Rakiata's Flow": { invierte: 1, linaje: 1, si: hiere }, 'Fire Exposure': { pone: 'expuesto', sin: 'Immolate', si: u => (u.tipos || {}).fue },
-  'Concentrated Area': { mas: 1.3, si: u => u.area }, 'Controlled Destruction': { mas: 1.3, si: u => u.hechizo && !u.apoyo }, 'Deliberation': { mas: 1.2, si: u => u.movil }, 'Heavy Projectiles II': { mas: 1.15, si: u => u.proyectil }, 'Heavy Projectiles I': { mas: 1.1, si: u => u.proyectil },
+  'Concentrated Area': { mas: 1.3, si: u => u.area }, 'Controlled Destruction': { mas: 1.3, nunca: 1, si: u => u.hechizo && !u.apoyo }, 'Deliberation': { mas: 1.2, si: u => u.movil }, 'Heavy Projectiles II': { mas: 1.15, si: u => u.proyectil }, 'Heavy Projectiles I': { mas: 1.1, si: u => u.proyectil },
   'Overabundance I': { limite: 1, si: u => u.cupo },
   // Tres proyectiles que explotan: contamos que dos de los tres dan en el mismo enemigo
   'Multishot II': { fam: 'Multi', mas: .75, disparos: 2, velMas: .8, si: u => u.explota }, 'Multishot I': { fam: 'Multi', mas: .65, disparos: 2, velMas: .8, si: u => u.explota }, "Hyrri's Draw": { fam: 'Multi', disparos: 2, velMas: .8, linaje: 1, si: u => u.explota && u.ataque },
@@ -248,19 +248,21 @@ const ASISTENCIAS = {
   'Overamplification': { pone: 'sobrecarga', si: u => u.electrocuta }, 'Shock': { pone: 'chispa', si: u => u.electrocuta }, 'Culling Strike II': { pone: 'remata', si: u => u.ataque }, 'Culling Strike I': { pone: 'remata', si: u => u.ataque }, "Uruk's Smelting": { pone: 'uruk', linaje: 1, si: u => u.rompe },
   // Solo rinden en quien ya acierta muchos críticos, como un gorila domado con Críticos adicionales
   'Supercritical': { critBase: .75, critMas: .8, si: u => u.critico }, 'Pinpoint Critical': { critMas: 1.6, critPor: .7, si: u => u.critico },
+  // Poder profano para quien obedece: un 30 % de todo su daño como caos
+  "Kurgal's Leash": { gana: { cao: 30 }, linaje: 1, si: u => u.manda && u.intocable },
   'Bidding II': { masOrden: 1.3, cd: 30, si: u => u.manda }, 'Bidding I': { masOrden: 1.2, cd: 20, si: u => u.manda }, "Master's Will": { cd: 80, si: u => u.manda }, 'Swift Affliction II': { masDot: 1.3, si: u => u.dot }
 };
 /* Efecto de una lista de asistencias sobre la tropa u. e: estado del enemigo. clases: tipos de no muerto que resucitan, para Congregación.
    por: multiplicador de cada tipo de daño, incluido el que se gana con «gana X % como». gana: lo ganado, en partes del daño base */
 function asistencias(lista = [], u, { e = {}, clases = 0, extraen = true, veneno = false } = {}) {
-  const r = { mas: 1, por: Object.fromEntries(TIPOS.map(t => [t, 1])), gana: {}, vel: 0, velMas: 1, nivel: 0, cd: 0, limite: 0, masOrden: 1, masDot: 1, reserva: 1, empala: 0, extrae: 1, gigante: false, furia: false, critMas: 1, critBase: 1, critPor: 1, propio: {} }, t = u.tipos || { fis: 1 };
+  const r = { mas: 1, por: Object.fromEntries(TIPOS.map(t => [t, 1])), gana: {}, vel: 0, velMas: 1, nivel: 0, cd: 0, limite: 0, masOrden: 1, masDot: 1, reserva: 1, empala: 0, extrae: 1, gigante: false, furia: false, critMas: 1, critBase: 1, critPor: 1, nunca: false, propio: {} }, t = u.tipos || { fis: 1 };
   for (const n of lista) {
     const f = ASISTENCIAS[n]; if (!f || (f.pide && !e[f.pide]) || (f.empala && !extraen)) continue; if (f.si && !f.si(u)) throw Error(`${n} no sirve para ${u.es}`);
-    r.mas *= (f.mas || 1) * (f.congrega ? 1 + f.congrega * clases : 1) * (f.disparos ? (u.disparos === 2 ? 1.5 : f.disparos) : 1);
+    r.mas *= (f.mas || 1) * (f.congrega ? 1 + f.congrega * clases : 1) * (f.disparos || 1);
     for (const x in f.por) r.por[x] *= f.por[x]; if (f.tope) r.por.fis *= 1 + f.tope / 2 * (1 + (u.disp ?? .3)); if (f.empala) r.empala = veneno ? .36 : .3;
     for (const x in f.gana) r.gana[x] = (r.gana[x] || 0) + f.gana[x] / 100; for (const x in f.ganaDe) r.gana.cao = (r.gana.cao || 0) + f.ganaDe[x] / 100 * (t[x] || 0);
     r.vel += f.vel || 0; r.velMas *= f.velMas || 1; r.nivel += f.nivel || 0; r.cd += f.cd || 0; r.limite += f.limite || 0; r.masOrden *= f.masOrden || 1; r.masDot *= f.masDot || 1; r.reserva *= f.reserva || 1; r.extrae *= f.extrae || 1; r.critMas *= f.critMas || 1; r.critBase += f.critBase || 0; r.critPor *= f.critPor || 1;
-    if (f.penetra) r.propio.penetra = f.penetra; if (f.invierte) r.propio.invierte = 1; if (f.gigante) r.gigante = true;
+    if (f.penetra) r.propio.penetra = f.penetra; if (f.invierte) r.propio.invierte = 1; if (f.gigante) r.gigante = true; if (f.nunca) r.nunca = true;
     // La furia da un 1 % de daño de ataque por punto, hasta 30. Los Desgarradores tienen su propia cuenta en ejercito.cjs
     if (f.furia) { r.furia = true; if (!u.rabia) r.mas *= f.furia; }
   }
@@ -308,7 +310,7 @@ const requisito = (parte, nivel) => { const r = parte ? Math.round((5 + (nivel -
 // El atributo de una asistencia. Cada una que engarzas pide 5, y las de todas tus habilidades se suman
 const color = a => { const g = gema(a); return K.find(k => g[PARTE[k]]) || null; };
 // La gema de la que sale una tropa. Lo que dan el cetro, el arma o la ascendencia no se talla y no pide nada
-const DE_BALDE = new Set(['guerrero', 'sabueso', 'oso', 'lobazmeri', 'recipiente']), deTropa = t => { const u = TROPAS[t]; return DE_BALDE.has(t) ? null : /^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.pct ? 'Tame Beast' : u.en; };
+const DE_BALDE = new Set(['guerrero', 'sabueso', 'oso', 'lobazmeri', 'recipiente', 'kelari']), deTropa = t => { const u = TROPAS[t]; return DE_BALDE.has(t) ? null : /^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.pct ? 'Tame Beast' : u.en; };
 /* etapas: { etapa: { habilidades: gemas que se tallan, asistencias: todas las engarzadas, pasivas: ids comprados hasta ahí, equipo: { pide, da } } }, en orden.
    Devuelve por etapa y atributo lo que se pide, lo que ya tienes sin elegir nada, los nodos de atributo puestos ahí y lo que falta en el equipo. Y nodo: qué elegir en cada nodo de atributo de la ruta.
    Un nodo comprado no cambia de una etapa a otra. Primero, Fuerza y Destreza, que casi no salen en el equipo de quien lleva escudo de energía; el resto, a Inteligencia */

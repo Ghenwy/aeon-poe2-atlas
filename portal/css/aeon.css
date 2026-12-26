@@ -333,6 +333,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
   .umbral>.escena-fondo::after{background:linear-gradient(#05090ae6 60px,#05090a66 240px,#05090a99)}
   .secciones{inset:97px 0 auto;gap:0 18px;font-size:17px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
   .secciones>*{flex:none}
+  :is(.cabecera nav,.secciones)::-webkit-scrollbar{display:none} /* Safari anterior a 18.2 no conoce scrollbar-width */
   .marco{border-width:24px;border-image-width:40px}
   .tabla{display:block;overflow-x:auto}
 }

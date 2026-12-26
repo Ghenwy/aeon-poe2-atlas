@@ -387,7 +387,7 @@
   },
   {
    "id": "intelligence17",
-   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Vida de esbirros\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Vida de esbirros\nElige Destreza"
   },
   {
    "id": "energy_shield_recovery29",
@@ -661,7 +661,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
-   "additional_text": "Con calidad al 20 % tira tres bombas en lugar de una: súbela lo primero. Con Inmolar no prende al enemigo, pero de eso se encarga el sabueso.",
+   "additional_text": "Con Disparo múltiple II tira tres bombas en lugar de una, algo más flojas. Con Inmolar no prende al enemigo, pero de eso se encarga el sabueso.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemFireInfusion",
@@ -684,14 +684,6 @@
      "level_interval": [
       16,
       32
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
-     "level_interval": [
-      65,
-      100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
@@ -742,6 +734,14 @@
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
     }
    ]
   },
@@ -1183,7 +1183,7 @@
     100
    ],
    "unique_name": "Chober Chaber",
-   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un 10 % de daño. Engarza dos Runas de liderazgo mayores."
+   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un 7 % de daño. Engarza dos Runas de liderazgo mayores."
   },
   {
    "inventory_id": "Offhand1",
