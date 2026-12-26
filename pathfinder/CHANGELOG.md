@@ -13,6 +13,8 @@ La alpha.6 y la alpha.7 fueron ensayos locales.
 
 - Lo que demuestra tu registro se marca al leerlo, sin preguntar, en la web y en la aplicación. Una línea lo dice y se puede deshacer.
 - AEON sabe con qué personaje entras por la zona donde lo dejaste. Si hay dos en la misma, no marca nada hasta que uno suba de nivel.
+- **Confirmar de un vistazo** dice en qué fijarse: en el árbol del juego, lo que te falta sale con una interrogación. Si no hay ninguna, un botón las confirma todas.
+- Los puntos de ese anillo vuelven a ser redondos. Con el aspecto nuevo salían alargados.
 
 ### 26-12-2026 · Una mejora que ya no existe
 
