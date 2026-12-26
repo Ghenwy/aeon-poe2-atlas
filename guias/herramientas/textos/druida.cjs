@@ -1,6 +1,6 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel } = require('./comun.cjs');
+const { ninja, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, subir } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
 
@@ -29,9 +29,10 @@ const CHAMAN = [
   [42253, 'La segunda. Cada runa y cada ídolo dan además su efecto chamánico. El Ídolo del adulador, un 20 % del daño como caos para todos tus aliados. La Runa de liderazgo, un 20 % de daño. La de la floración, un 5 % de eficiencia de reserva.'],
   [35762, 'Cuesta los cuatro últimos puntos. Tu furia se queda en 43 sin que hagas nada. Por sí sola no ayuda a tus animales: la reparte la unción, Furia dominante. No la unjas hasta tener esto.']
 ];
+const SUBIR = subir('the-shapeshift-druid-leveling-guide', 'Druida');
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => porNivel({
-  1: 'Niveles 1 a 21: sube como lobo, con un talismán. Desde el nivel 6, Acometida marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco.', 10: 'Nivel 10: Enjambre voraz. Pide 21 de Inteligencia y empiezas con 11: el árbol te marca en qué nodos cogerla.',
+  1: 'Niveles 1 a 21: sube como lobo, con un talismán. Antes de entrar en un grupo, levanta un Volcán: tus embates le sacan más fuego.', 6: 'Nivel 6: Acometida. Marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco. También hace escupir al Volcán.', 10: 'Nivel 10: Enjambre voraz. Pide 21 de Inteligencia y empiezas con 11: el árbol te marca en qué nodos cogerla.',
   21: 'Acto 2: recoge el medallón del Valle de los titanes, que da un hueco de vial. Primera ascendencia: Flujo sagrado. Engarza la Runa de liberación, busca un cinturón con dos huecos y no te pongas ningún vial.',
   26: 'Nivel 26: Manada de lobos.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera y cuarta ascendencia: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
 });
@@ -101,7 +102,7 @@ module.exports = {
       nombre: 'El hormiguero', asc: 'Druid2', tipo: 'animales', prueba: 'propia', tropa: 'Hormigas picadoras', para: 'Quieres el Druida que más daño hace y ver el suelo lleno.',
       resumen: '{uds:picadora} hormigas gigantes, una manada de lobos y un enjambre por encima. Muerden cada 0,69 segundos: de los animales que se pueden capturar, ninguno ataca más deprisa.',
       uso: 'Casi nadie la juega. En la clasificación, ninguna de las dos hormigas llega al 0,1 % de los personajes. La wiki de espectros de Truditoru tiene la del acto 6 entre sus favoritas de la 1.0.',
-      fuentes: [WIKI('serrated-vermin-details', 'la hormiga del acto 6'), WIKI('nettle-ant-details', 'la hormiga del acto 3'), { t: 'poe2db, ficha de Serrated Vermin', u: 'https://poe2db.tw/us/Serrated_Vermin' }, ninja('class=Shaman', 'Chamanes'), SUBIDA],
+      fuentes: [WIKI('serrated-vermin-details', 'la hormiga del acto 6'), WIKI('nettle-ant-details', 'la hormiga del acto 3'), { t: 'poe2db, ficha de Serrated Vermin', u: 'https://poe2db.tw/us/Serrated_Vermin' }, ninja('class=Shaman', 'Chamanes'), SUBIDA, SUBIR],
       ascendencia: CHAMAN, extras: [MALICIA, DESESPERACION], notas: { picadora: 'Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. ' + SUBE },
       equipo: EQUIPO,
       campana: campana({ 22: TALLA + ' Captura un Emboscador del risco en los Alrededores del Vastiri.', 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 64: 'Acto 6: cámbiala por la del Nexo de pesadilla.' }),
@@ -113,7 +114,7 @@ module.exports = {
       nombre: 'La jauría del sol', asc: 'Druid2', tipo: 'animales', prueba: 'propia', tropa: 'Saqueadores del clan del sol', para: 'Prefieres pocos y duros, y no cambiar de tropa en toda la partida.',
       resumen: '{uds:saqueador} hienas centauro con lanza y una manada de lobos. Tienen el doble de vida que un espectro normal, corren y, más o menos una vez por pelea, arrojan la lanza. Las capturas en el acto 2 y llegan hasta el final.',
       uso: 'Nadie la juega de espectro: en la clasificación solo aparece como bestia domada, y menos de un 0,1 %. En la wiki de espectros es de las bestias con mejor nota, aunque con pocos votos.',
-      fuentes: [WIKI('sun-clan-scavenger-details', 'Saqueador del clan del sol'), ninja('class=Shaman', 'Chamanes'), MAXROLL, SUBIDA],
+      fuentes: [WIKI('sun-clan-scavenger-details', 'Saqueador del clan del sol'), ninja('class=Shaman', 'Chamanes'), MAXROLL, SUBIDA, SUBIR],
       ascendencia: CHAMAN, extras: [MALICIA, DESESPERACION], notas: { saqueador: 'Sale en los Alrededores del Vastiri y en La llanura de huesos, en el acto 2. ' + SUBE },
       equipo: EQUIPO,
       campana: campana({ 22: TALLA + ' Captura un Saqueador del clan del sol en los Alrededores del Vastiri. Con los viales vacíos te caben {caben:22}.', 65: 'En mapas, cada 70 de Espíritu, más o menos, es una hiena más.' }),
@@ -125,7 +126,7 @@ module.exports = {
       nombre: 'La nube', asc: 'Druid2', tipo: 'animales', prueba: 'publicada', tropa: 'Avispas abrumadoras', para: 'Quieres que nada las frene: vuelan por encima de los obstáculos.',
       resumen: '{uds:avispon} avispas y un enjambre en el aire, con los lobos por el suelo. Pasan por encima de los obstáculos y no se estorban alrededor de un jefe.',
       uso: 'El Chamán con avispas ya tiene guías: GhazzyTV y Lollash usan la gigante. En la clasificación, un 0,1 % lleva la abrumadora, otro 0,1 % la gigante y un 1 % el Recolector de plagas, que es su gemelo del acto 2.',
-      fuentes: [AVISPAS, video('CMQKc594a20', 'GhazzyTV, prueba de la Avispa abrumadora'), WIKI('swarming-wasp-details', 'Avispa abrumadora'), WIKI('gargantuan-wasp-details', 'Avispa gigante'), SUBIDA],
+      fuentes: [AVISPAS, video('CMQKc594a20', 'GhazzyTV, prueba de la Avispa abrumadora'), WIKI('swarming-wasp-details', 'Avispa abrumadora'), WIKI('gargantuan-wasp-details', 'Avispa gigante'), SUBIDA, SUBIR],
       ascendencia: CHAMAN, extras: [MALICIA, DESESPERACION], notas: { avispon: 'Sale en Arastas, en el acto 4. El Enjambre de plaga del acto 2 tiene los mismos números: si ya lo llevas, no hace falta cambiar. ' + SUBE },
       equipo: EQUIPO,
       campana: campana({ 22: TALLA + ' Captura un Enjambre de plaga en la Cantera Mawdun o en el Acorazado, en el acto 2.', 52: 'Acto 4: en Arastas está la Avispa abrumadora. Pega lo mismo.' }),
@@ -137,7 +138,7 @@ module.exports = {
       nombre: 'La estampida', asc: 'Druid2', tipo: 'animales', prueba: 'propia', tropa: 'Jabalíes colmillo siniestro', para: 'Quieres bichos grandes que embisten.',
       resumen: '{uds:colmillo} jabalíes, una manada de lobos y el enjambre. Cada cuatro segundos y medio embisten, y ese golpe pega un 43 % más. Atacan rápido para lo grandes que son.',
       uso: 'Un 0,9 % de los personajes lleva este jabalí domado, y casi ninguno como espectro. Domado cabe uno; de espectro, todos los que pagues.',
-      fuentes: [WIKI('diretusk-boar-details', 'Jabalí colmillo siniestro'), ninja('class=Shaman', 'Chamanes'), SUBIDA],
+      fuentes: [WIKI('diretusk-boar-details', 'Jabalí colmillo siniestro'), ninja('class=Shaman', 'Chamanes'), SUBIDA, SUBIR],
       ascendencia: CHAMAN, extras: [MALICIA, DESESPERACION], notas: { colmillo: 'Sale en el Yermo infestado y en los Humedales de las quimerinas, en el acto 3. ' + SUBE },
       equipo: EQUIPO,
       campana: campana({ 22: TALLA + ' Captura un Emboscador del risco en los Alrededores del Vastiri mientras esperas.', 36: 'Acto 3: captura un Jabalí colmillo siniestro y pásale todo el Espíritu.' }),

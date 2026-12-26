@@ -51,6 +51,8 @@ const CON_ESCUDO = 'Amanecer envolvente casi no protege. Con una armadura rara t
 const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Spirit Vessel', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Virtuous Barrier', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', "Kelari's Deception", "Kelari's Malediction", 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield', 'Malice'];
 
 // Todas las fuentes de Espíritu, para la página de objetos: qué, cuánto y cómo se consigue
+// Cómo se sube con cada clase hasta el día en que montas el ejército
+const subir = (guia, clase) => ({ t: `Maxroll, subir de ${clase} en la 1.0`, u: 'https://maxroll.gg/poe2/build-guides/' + guia });
 const FUENTES = [
   ['Jefes y expediciones', [
     ['El rey de las nieblas', '30', 'Villafrey, acto 1. Suelta un cráneo: haz clic derecho sobre él, o no cuenta. Con los otros dos jefes pasa igual.'],
@@ -72,4 +74,4 @@ const FUENTES = [
 ];
 // Los pasos de la campaña: { 16: 'Nivel 16: Timbre de trinchera' }. La clave es el nivel en que toca cada uno, y de ahí los coge «A tu nivel». Las claves enteras de un objeto salen ya ordenadas
 const porNivel = pasos => Object.entries(pasos).map(([n, t]) => ({ n: +n, t }));
-module.exports = { porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };
+module.exports = { subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };

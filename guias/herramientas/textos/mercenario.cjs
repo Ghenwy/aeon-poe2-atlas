@@ -1,6 +1,6 @@
 // Textos del Mercenario. Las tropas, sus asistencias y cuántas caben salen de clases/mercenario.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel } = require('./comun.cjs');
+const { ninja, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
 
 const NOTA = {
@@ -40,10 +40,11 @@ const ESTRATEGA = [
   [10371, 'Los estandartes cargan solos. Sin esto tendrías que pegar tú para llenar la gloria.'],
   [16249, 'Tus granaderos suman a cada golpe un cuarto del daño de tu arma. Con Chober Chaber, un 5 % más.']
 ];
+const SUBIR = subir('grenade-mercenary-leveling-guide', 'Mercenario con granadas');
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => porNivel({
-  1: 'Niveles 1 a 37: juega de ballestero, con Granada explosiva y, desde el nivel 31, Granada de aceite. Pon los puntos cerca de tu inicio: luego los devuelves. Aquí el camino hasta las pasivas de esbirros es largo, y hasta el punto {primera} la ruta solo da atributos.',
-  10: 'Nivel 10: Enjambre voraz. Funciona igual con la ballesta en la mano. Pide 21 de Inteligencia y empiezas con 7: búscala en el equipo o en tres nodos de atributo.',
+  1: 'Niveles 1 a 37: juega de ballestero. Congela con Saetas de escarcha permanente, cambia a las de fragmentación y haz estallar lo congelado. Encima, Granada explosiva. Pon los puntos cerca de tu inicio: luego los devuelves. Aquí el camino hasta las pasivas de esbirros es largo, y hasta el punto {primera} la ruta solo da atributos.',
+  10: 'Nivel 10: Enjambre voraz. Funciona igual con la ballesta en la mano. Pide 21 de Inteligencia y empiezas con 7: búscala en el equipo o en tres nodos de atributo.', 14: 'Nivel 14: Granada de gas. Tírala antes que la explosiva: el gas arde con ella.', 31: 'Nivel 31: Granada de aceite, para empapar el suelo antes de prenderlo.',
   39: 'Cuelga la ballesta y ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. {dia}',
   43: 'Al final del acto 3, en la Biblioteca de Kamasa, captura con Vincular espectro una Guardia vaal de las que tiran granadas. Hasta que llegues, un Arbalestero levantado de El pasaje de la traidora, en el acto 2, hace el apaño.', ...pasos
 });
@@ -113,7 +114,7 @@ module.exports = {
       nombre: 'La cohorte', asc: 'Mercenary3', tipo: 'espectros', prueba: 'propia', tropa: 'Granaderos vaal', para: 'Quieres el ejército más fuerte de la clase y no dar ni una orden.',
       resumen: '{uds:guardia} granaderos con dos niveles más que en cualquier otra clase. Cada uno lanza tres granadas cada dos segundos, y un enjambre les abre la armadura. Tú andas.',
       uso: 'En la clasificación hay 6.728 Legionarios gemita, y tres de cada cuatro lanzan Granada de aceite con sus manos. Con esbirros casi no hay: 31 llevan el Enjambre voraz. Lo demás es cuenta nuestra.',
-      fuentes: [ninja('class=Gemling+Legionnaire', 'Legionarios gemita', '26-12-2026'), DB('Advanced_Thaumaturgy', 'lo que saca de cada gema Taumaturgia avanzada'), DB('Bind_Spectre', 'Vincular espectro'), GRANADERO, LUGO],
+      fuentes: [ninja('class=Gemling+Legionnaire', 'Legionarios gemita', '26-12-2026'), DB('Advanced_Thaumaturgy', 'lo que saca de cada gema Taumaturgia avanzada'), DB('Bind_Spectre', 'Vincular espectro'), GRANADERO, LUGO, SUBIR],
       contado: CONTADO, ascendencia: GEMITA, extras: [MALICIA, BARRERA, DESESPERACION], notas: { guardia: CAPTURA + ' Ponle calidad cuanto antes: cada punto da daño y ahorra Espíritu.' },
       equipo: equipo(''),
       campana: campana({ 22: 'Nivel 22, primera ascendencia: Esencia de virtud. La coraza te sirve desde hoy.', 38: 'Nivel 38, segunda ascendencia: Gemas implantadas, con Implantes neurológicos.' + OFICIO, 66: 'Tercera ascendencia: Taumaturgia avanzada. Ese día te caben tres granaderos más. La cuarta, Adornado con gemas.' }),
@@ -125,7 +126,7 @@ module.exports = {
       nombre: 'La compañía', asc: 'Mercenary1', tipo: 'espectros', prueba: 'propia', tropa: 'Granaderos y artillería', para: 'Te gusta dar órdenes, plantar un estandarte y ver caer todo donde señalas.',
       resumen: '{uds:guardia} granaderos, un enjambre a mitad de precio, una escuadra de arqueros detrás y un estandarte en medio.',
       uso: 'En la clasificación hay 1.640 Estrategas. Unos 90 llevan Fuego de apoyo, y casi la mitad de ellos suma el Enjambre voraz. El 62 % de los que llevan enjambre planta también el Estandarte de guerra. Los granaderos son cosa nuestra.',
-      fuentes: [ninja('class=Tactician&skills=Supporting+Fire', 'Estrategas con artillería', '26-12-2026'), DB('Supporting_Fire', 'Fuego de apoyo'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), GRANADERO, LUGO],
+      fuentes: [ninja('class=Tactician&skills=Supporting+Fire', 'Estrategas con artillería', '26-12-2026'), DB('Supporting_Fire', 'Fuego de apoyo'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), GRANADERO, LUGO, SUBIR],
       contado: CONTADO, ascendencia: ESTRATEGA, extras: [MALICIA, DESESPERACION], notas: { guardia: CAPTURA },
       equipo: equipo(' Tus granaderos suman además un cuarto de su daño.', ' Engarza la Runa de renombre: un 50 % más de gloria para tu estandarte.'),
       campana: campana({ 22: 'Nivel 22, primera ascendencia: ¡Desata el infierno! La artillería ya sirve con la ballesta en la mano, y crece con tu Fuerza.', 38: 'Nivel 38, segunda ascendencia: Un buen plan. El enjambre pasa a costar la mitad.' + OFICIO, 66: 'Tercera ascendencia: Quien pague mejor. Talla el Estandarte de guerra. La cuarta, Mira cómo lo hago.' }),

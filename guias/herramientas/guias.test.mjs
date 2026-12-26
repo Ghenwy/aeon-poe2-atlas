@@ -155,6 +155,12 @@ test('«Tu ejército» no enseña ninguna tropa antes de que la puedas tener, y 
 test('«A tu nivel» y «¿Vas bien?» dicen lo mismo en cada nivel de la tabla', () => {
   for (const id of conFicha) for (const f of niveles(id)) { const x = ficha(id).a(f.nivel); assert.deepEqual([x.espiritu, x.tropa], [f.espiritu, f.tropa.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()], `${id}, nivel ${f.nivel}`); }
 });
+test('ningún paso manda usar una habilidad que a ese nivel todavía no se puede tallar', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{desde}, gema, nom, {TROPAS}] = (await Promise.all(['./atributos.cjs', './fuente-gemas.cjs', './nombres.cjs', './tropas.cjs'].map(f => import(f)))).map(m => m.default), gemas = readFileSync(join(RAIZ, 'herramientas/datos/pob/Gems.lua'), 'utf8').matchAll(/\n\t\tname = "([^"]+)"/g), nivel = new Map(); let vistas = 0;
+  for (const [, en] of gemas) { const g = gema(en); if (!g || g.tags.support || !g.Tier) continue; let es; try { es = nom(en); } catch { continue; } if (es && es !== en) nivel.set(es, desde(en)); }
+  for (const id of conFicha) for (const p of ficha(id).pasos) for (const [es, n] of nivel) if (new RegExp(`(?<!\\p{L})${es}(?!\\p{L})`, 'u').test(p.t)) { assert.ok(n <= p.n, `${id}, nivel ${p.n}: ${es} es de nivel ${n}`); vistas++; }
+  assert.ok(vistas > 100, `solo ${vistas}`);
+});
 // Pasó: contaba el Espíritu de Ignagduk desde el 37, y su zona es de nivel 40. Las zonas y lo que da cada jefe, de los datos de PathFinder. Se admite entrar un nivel antes
 test('el Espíritu de cada jefe cuenta desde el nivel de su zona', () => {
   const modulo = (f, n) => new Function(`${readFileSync(join(RAIZ, '../pathfinder/src', f), 'utf8')};return ${n}`)(), Areas = modulo('areas.js', 'Areas'), jefes = [...readFileSync(join(RAIZ, '../pathfinder/src/permanents.js'), 'utf8').matchAll(/\{act:\d,zone:'(\w+)',[^}]*?type:'spirit',value:(\d+)/g)].map(m => [Areas.level(m[1]), +m[2]]), hasta = n => jefes.filter(x => x[0] <= n).reduce((s, x) => s + x[1], 0);

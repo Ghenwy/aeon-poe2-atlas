@@ -1,6 +1,6 @@
 // Textos de la Cazadora. Las tropas, sus asistencias y cuántas caben salen de clases/cazadora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO , porNivel } = require('./comun.cjs');
+const { ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO , porNivel, subir } = require('./comun.cjs');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Caminante espiritual (HelmBreaker)', u: 'https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide' }, CAMINANTES = ninja('class=Spirit+Walker', 'Caminantes espirituales'), DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u });
 const NOTAS_1_0 = { t: 'Notas oficiales de la 1.0', u: 'https://pathofexile2.com/news/683' };
 
@@ -37,9 +37,10 @@ const CAMINANTE = [
   [765, 'Cada golpe de cada compañero suma un 60 % del daño de tu maza. Sin ella pierdes un {pierde:Equilibrio de Mórrigan} % del daño.'],
   [56489, 'Un 10 % de daño de compañeros y un 2 % de eficiencia de reserva por cada ídolo que lleves engarzado. Lo que engarces y no sea un ídolo te quita un 4 % de resistencias elementales: aquí, solo las dos runas de la maza.']
 ];
+const SUBIR = subir('spear-huntress-leveling-guide', 'Cazadora con lanza');
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => porNivel({
-  1: 'Niveles 1 a 21: sube con tu lanza. Desde el nivel 10, con Enjambre voraz. Pide 21 de Inteligencia y empiezas con 7: el árbol te marca en qué nodos cogerla.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo. Llévala puesta antes del punto {p:Relación de confianza}: Relación de confianza encarece todo lo que no es un compañero, y el enjambre ya no cabe en los 30 del Rey de las nieblas.', 21: 'Acto 2, primera ascendencia: Protector salvaje.',
+  1: 'Niveles 1 a 21: sube con tu lanza. Lanza explosiva antes de llegar. Si te rodean, Corte giratorio y sal con Retroceso: el remolino estalla al irte.', 6: 'Nivel 6: Tajo, si tu lanza da daño físico. Embiste y deja sangrando, y cuanto más lejos empiece, más sangran.', 10: 'Nivel 10: Enjambre voraz. Pide 21 de Inteligencia y empiezas con 7: el árbol te marca en qué nodos cogerla.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo. Llévala puesta antes del punto {p:Relación de confianza}: Relación de confianza encarece todo lo que no es un compañero, y el enjambre ya no cabe en los 30 del Rey de las nieblas.', 21: 'Acto 2, primera ascendencia: Protector salvaje.',
   22: 'Nivel 22: deja la lanza por Timbre de trinchera y un cetro. {dia} Talla Domar bestia y ve a los Alrededores del Vastiri: el Saqueador del clan del sol te sirve hasta el acto 3.', 23: 'Te sobra más de la mitad del Espíritu. Con 41 de Inteligencia, talla Vincular espectro y captura Emboscadores del risco, de la misma zona: caben {caben:22}. El árbol te da esa Inteligencia en el punto {inteligencia}; antes, búscala en un anillo o un amuleto.', 26: 'Nivel 26: Manada de lobos. Con Relación de confianza, en el punto {p:Relación de confianza} del árbol, caben los lobos y una bestia. El oso no cuenta.',
   34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla y pásale el Espíritu de los Emboscadores.', 38: 'Segunda ascendencia, también en el acto 3: El orden natural. Vuelve a las Ruinas de la jungla y doma a Puñoplateado poderoso, el gorila de la campaña.',
   65: 'Tercera ascendencia, ya en mapas: Equilibrio de Mórrigan. Ese día ponte Marohi Erqi y Dedos de árbol. La cuarta es Idolatría.', ...pasos
@@ -117,7 +118,7 @@ module.exports = {
       nombre: 'El zoo', asc: 'Huntress2', tipo: 'companeros', prueba: 'publicada', tropa: 'Siete clases de compañero', para: 'Quieres llevarlas todas y que el daño no dependa de una sola.',
       resumen: 'Un oso, un lobo azmeriano, un recipiente de espíritu, un gorila, un saqueador, una hormiga y {uds:lobos} lobos, con el enjambre por encima. Cinco cosas distintas les suben el daño a todos a la vez, y ninguna la lanzas tú.',
       uso: 'El 66 % de los Caminantes espirituales lleva la Efigie de Sylvan, el 58 % la Manada de lobos y el 49 % el Recipiente de espíritu. La mezcla de bestias, las asistencias y el árbol son nuestros.',
-      fuentes: [CAMINANTES, MAXROLL, mob('zoo-companion-huntress-imortilize', 'imortilize, zoo de compañeros'), cc('huntress'), DB('Tame_Beast', 'Domar bestia'), NOTAS_1_0],
+      fuentes: [CAMINANTES, MAXROLL, mob('zoo-companion-huntress-imortilize', 'imortilize, zoo de compañeros'), cc('huntress'), DB('Tame_Beast', 'Domar bestia'), NOTAS_1_0, SUBIR],
       ascendencia: CAMINANTE, extras: [SENAL], domadas: ['sargento', 'carronero', 'hormigaDomada'], antes: { punoplateado: PUNO, hormiga: 'Las mismas hormigas del acto 3, atadas como espectros: gastan el Espíritu que sobra. Cuando tengas la Efigie de Sylvan, doma una y quita las demás.' },
       notas: { ...NOTAS, sargento: GORILA, carronero: SAQUEADOR + ' Búscalo con Aura de daño físico adicional.', hormigaDomada: 'La pequeña: reserva poco y muerde cada 0,69 segundos. Sale en las Ruinas de la jungla y en el Yermo infestado, en el acto 3. Búscala con Aura de celeridad.' },
       equipo: equipo({
@@ -133,7 +134,7 @@ module.exports = {
       nombre: 'El gorila', asc: 'Huntress2', tipo: 'companeros', prueba: 'publicada', tropa: 'Un gorila y su escolta', para: 'Quieres pocas bestias, enormes, y la guía que menos piezas pide.',
       resumen: 'Un gorila que hace crítico en más de la mitad de sus golpes, y todo lo demás a su servicio: el oso intimida, un saqueador acelera, el enjambre rompe la armadura y {uds:picadora} hormigas se quedan con el Espíritu que sobra. Es la misma idea que juega casi toda la clase, afinada.',
       uso: 'El 84 % de los Caminantes espirituales lleva a Zekoa, que es el mismo animal, y el 85 % va con maza de dos manos y cetro. Lo nuestro es el Sargento, que reserva menos, Marohi Erqi en lugar de El martillo de la fe y la gema Supercrítico.',
-      fuentes: [CAMINANTES, MAXROLL, mob('aoelena-s-spiritwalker-boss-tamer', 'Aoelena, domadora de jefes'), cc('huntress'), DB('Quadrilla_Sergeant', 'Sargento cuadrila'), DB('Zekoa%2C_the_Headcrusher', 'Zekoa'), NOTAS_1_0],
+      fuentes: [CAMINANTES, MAXROLL, mob('aoelena-s-spiritwalker-boss-tamer', 'Aoelena, domadora de jefes'), cc('huntress'), DB('Quadrilla_Sergeant', 'Sargento cuadrila'), DB('Zekoa%2C_the_Headcrusher', 'Zekoa'), NOTAS_1_0, SUBIR],
       ascendencia: CAMINANTE, extras: [MALICIA, SENAL], domadas: ['sargento', 'carronero'], antes: { punoplateado: PUNO, lobos: 'Cinco lobos que pelean por su cuenta. Ocupan sitio de compañero, así que dejan el suyo al saqueador en cuanto domes uno con Aura de celeridad.' },
       notas: { ...NOTAS, sargento: GORILA, carronero: SAQUEADOR + ' Búscalo con Aura de celeridad. Un Jabalí colmillo siniestro con esa aura también vale: el ejército pierde un 5 %.', picadora: 'Atadas como espectros. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes {sin:picadora}. Hay dos que en español se llaman igual. La buena, Serrated Vermin, sale en el Nexo de pesadilla, en el acto 6.' },
       equipo: equipo(),
