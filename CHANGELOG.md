@@ -2,6 +2,27 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · El Guerrero y sus soldados de barro
+
+### Guías
+
+- **El Guerrero ya tiene dos ejércitos de verdad.** Soldados de terracota, los que guardan La ciudad perdida en el acto 2. Guerreros de terracota, con el Titán, hace 41 sobre 100 andando y 51 contra jefes. La forja de terracota, con el Herrero de Kitava, hace 37 y 46, lleva dos soldados más y tiene buena parte de las resistencias resueltas. Comparten árbol. Falta probarlos en partida.
+- **Son las primeras guías en las que pegas tú.** Andando matan solos. Contra un jefe, tus golpes cargan un estandarte que acelera a todos, y tus gritos levantan rocas que pelean contigo.
+- **Un estandarte que no se cae.** Con una Runa de renombre en los guantes y Pasión de Daresso basta un golpe cada cuatro segundos. Las dos juntas costaban menos de cuatro orbes de caos.
+- **La compañía del Mercenario sube de 55 a 59 contra jefes** con esas mismas piezas: su estandarte se carga solo y ahora está siempre plantado.
+- La guía de Arma viviente pasa a ser la del Herrero. La copia de tu maza sigue ahí, pero ahora con un ejército al lado.
+- **Un truco nuevo para jefes en todas las clases.** El mismo estandarte, cargado desde lejos con Explosión fundida: casi todas las guías llevan ya una maza. Sube el daño contra jefes entre un 12 y un 43 %, según el ejército. Es opcional y no entra en la tabla, porque obliga a pegar.
+- **Marcas de sangre, en Objetos.** Qué son, de dónde salen y las dos que sirven a un invocador. Cada guía dice cuánto le suben.
+- El método explica qué cuenta en «Contra jefes» y qué no.
+- **Corregido: qué atributo elegir en los primeros nodos del árbol.** Marcaba toda la Fuerza primero, y a nivel 22 faltaba Inteligencia para llevar los espectros. Pasaba sobre todo con la Exploradora y la Cazadora. Ahora reparte lo que pide cada momento, y cada guía dice qué hace falta el día en que montas el ejército.
+- Cada gema dice desde qué nivel de personaje se puede llevar.
+
+### Portal, optimizador y filtros
+
+- El Guerrero sale en la portada con sus dos ejércitos, que ya son veintidós. Sus soldados y su maza viviente son todavía una llama.
+- El optimizador reparte los puntos de los dos, y el filtro del Guerrero señala lo que piden.
+- El optimizador elige los atributos con el mismo orden que las guías.
+
 ## 26-12-2026 · PathFinder, también mientras juegas
 
 ### PathFinder · 0.1.0-alpha.8

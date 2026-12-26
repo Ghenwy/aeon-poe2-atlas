@@ -2,7 +2,7 @@
  "name": "Los que no mueren (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis",
- "description": "12 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña matan un 42 % más andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
+ "description": "12 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: el 26-12-2026 costaban 3 orbes exaltados y un orbe exaltado o menos. En campaña matan un 42 % más andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -107,11 +107,11 @@
   },
   {
    "id": "intelligence37",
-   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Defensor pesado\nElige Destreza"
+   "additional_text": "<gold>{Punto 26 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
   },
   {
    "id": "intelligence38",
-   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Defensor pesado\nElige Destreza"
   },
   {
    "id": "intelligence2",

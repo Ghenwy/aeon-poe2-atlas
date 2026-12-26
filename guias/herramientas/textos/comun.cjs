@@ -21,6 +21,8 @@ const ESPIRITU = {
   'Efigie de Sylvan': ['Efigie de Sylvan', 'Un cetro único, desde el nivel 62. Trae de 50 a 75 % de Espíritu aumentado.'],
   'Voluntad de Beidat': ['Voluntad de Beidat', 'Una pasiva de tu ascendencia. Uno por cada 25 de vida máxima, y te reserva un tercio de la vida.'],
   'nodo del Caminante': ['Camino a Idolatría', 'Una pasiva pequeña de tu ascendencia.'],
+  'nodo del Estratega': ['Camino a Un buen plan', 'Una pasiva pequeña de tu ascendencia.'],
+  'Tributo a Utula': ['Tributo a Utula', 'Una pasiva de tu ascendencia: un 30 % sobre todo lo demás. Pide llevar una armadura normal.'],
   'Flujo sagrado': ['Huecos de vial vacíos', 'Flujo sagrado, de tu ascendencia, da 40 por cada hueco que dejes sin llenar.'],
   arbol: ['Tu árbol', 'Las pasivas de la ruta que suben el Espíritu.']
 };
@@ -30,6 +32,9 @@ const DOLOR = { g: 'Pain Offering', n: 'Sin Espíritu', aux: ['Danse Macabre', '
 // El aura del Cetro de augurio. Cuánto acumula en cada etapa está en equipo.cjs
 const MALICIA = { g: 'Malice', grupo: 'nucleo', n: 'La da el cetro, sin Espíritu', aux: ['Prolonged Duration II'], nota: 'Un aura: la enciendes una vez y se queda. Debilita, unas dos veces por segundo, a todo lo que tienes cerca, y tus esbirros aciertan más críticos: casi todos pasan del 5 al 15 %. Duración prolongada mantiene las diez acumulaciones, que es el tope. No le hace falta nada más.' };
 const AUGURIO = 'Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos.';
+
+// El truco para jefes que vale para casi todos. huecos: de dónde salen los dos de gema
+const ESTANDARTE_JEFES = huecos => ({ es: 'Estandarte de guerra y Explosión fundida', en: 'War Banner', n: 'Opcional, 30 de Espíritu', papel: 'Otro truco para jefes', d: `Quien esté a su lado hace un 25 % más de daño de ataques y ataca un 25 % más rápido. Contra jefes haces {vj:estandarte} de daño; andando, {va:estandarte}. Se carga cuando tú aciertas con un ataque, y ya llevas una maza: lanza Explosión fundida desde lejos, con la gema a nivel 5. Con Pasión de Daresso y Duración prolongada II basta un acierto cada tres segundos. Plántalo entre los tuyos. ${huecos} Aquí no lo contamos, porque te obliga a pegar.` });
 
 // Las da un objeto o la ascendencia. No se tallan de una gema, así que no van en los archivos .build
 const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Spirit Vessel', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Virtuous Barrier', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', "Kelari's Deception", "Kelari's Malediction", 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield', 'Malice'];
@@ -54,4 +59,4 @@ const FUENTES = [
   ]],
   ['Ascendencias', [['Voluntad de Beidat', '1 por cada 25 de vida máxima', 'Infernalista. Te reserva un tercio de la vida.'], ['Flujo sagrado', '40 por cada hueco de vial vacío', 'Chamán.']]]
 ];
-module.exports = { FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, CHOBER, ESPIRITU, DOLOR, MALICIA, AUGURIO, PROPIAS };
+module.exports = { FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };

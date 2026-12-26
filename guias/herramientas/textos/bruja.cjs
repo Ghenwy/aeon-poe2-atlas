@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, mob, cc, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, DOLOR } = require('./comun.cjs');
+const { ninja, mob, cc, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, DOLOR, ESTANDARTE_JEFES } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -73,7 +73,8 @@ module.exports = {
         { t: 'bruto', papel: 'El grito', d: 'Solo hace falta contra jefes. Sin él pierdes {sin:bruto}.' },
         { t: 'osamenta', papel: 'Tu mano contra jefes', d: 'Andando no la necesitas. Contando los jefes, sin ella pierdes {sin:osamenta}.' },
         { g: 'Pain Offering', papel: 'El tambor', d: 'La clavas en un guerrero cada 6 segundos en las peleas largas.' },
-        { es: 'Cetro de augurio', en: 'Malice', n: 'Opcional, y solo al final', papel: 'Lo que queda por mejorar', d: 'Con todo lo demás hecho, ponlo en lugar del Cetro traqueteante. Da Malicia, un aura sin Espíritu: tu ejército pasa del 5 al 15 % de críticos. A cambio pierdes los dos guerreros, y la ofrenda se clava en otro de tus esqueletos. Haces {va:augurio} andando y {vj:augurio} contra jefes. Quédate con el tuyo si los guerreros son tu tropa o si llevas la Mano de lágrimas negras.' }
+        { es: 'Cetro de augurio', en: 'Malice', n: 'Opcional, y solo al final', papel: 'Lo que queda por mejorar', d: 'Con todo lo demás hecho, ponlo en lugar del Cetro traqueteante. Da Malicia, un aura sin Espíritu: tu ejército pasa del 5 al 15 % de críticos. A cambio pierdes los dos guerreros, y la ofrenda se clava en otro de tus esqueletos. Haces {va:augurio} andando y {vj:augurio} contra jefes. Quédate con el tuyo si los guerreros son tu tropa o si llevas la Mano de lágrimas negras.' },
+        { ...ESTANDARTE_JEFES('Para hacerles sitio, deja el Clérigo y el Bruto; en Muro de brutos, el Clérigo y el Desgarrador.'), n: 'Opcional, 30 de Espíritu y dos huecos' }
       ]
     },
     ascendencias: {
@@ -92,7 +93,7 @@ module.exports = {
   builds: {
     'bruja-zombis': {
       nombre: 'Los que no mueren', asc: 'Witch1', tipo: 'zombis', prueba: 'propia', tropa: 'Zombis', para: 'Estás en campaña o en los primeros mapas y quieres andar y no hacer nada más.',
-      resumen: '{uds:eterno} zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña matan {campana:bruja-guerreros} andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro.',
+      resumen: '{uds:eterno} zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: el {hoy} costaban {cuesta:Hand of Weeping Black} y {cuesta:Umbilicus Immortalis}. En campaña matan {campana:bruja-guerreros} andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro.',
       uso: '38 personajes llevan la Mano de lágrimas negras y el 82 % levanta zombis con ella. 14 llevan el Umbilicus Immortalis. No hemos encontrado a nadie que junte los dos: lo demás es cuenta nuestra.',
       fuentes: [ninja('items=Hand+of+Weeping+Black', 'quién lleva la Mano,'), ninja('items=Umbilicus+Immortalis', 'quién lleva el Umbilicus,'), { t: 'poe2db, Mano de lágrimas negras', u: 'https://poe2db.tw/sp/Hand_of_Weeping_Black' }, { t: 'poe2db, Umbilicus Immortalis', u: 'https://poe2db.tw/sp/Umbilicus_Immortalis' }],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador'], notas: { guardia: GUARDIA + ' Se llevan el Espíritu que los zombis no gastan.' },

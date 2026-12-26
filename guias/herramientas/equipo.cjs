@@ -65,7 +65,7 @@ const FISICO = ['Feeding Frenzy I', 'Brutality II', 'Rage I', 'Rapid Attacks I']
   enjambre: ['Overabundance I', 'Brutality II', 'Rage I', 'Rapid Attacks I'],
   espiritus: ['Feeding Frenzy I', 'Rage I', 'Chaos Attunement', 'Fire Attunement', 'Elemental Armament II'], sabueso: ['Feeding Frenzy I', 'Chaos Attunement', 'Cold Attunement'], segador: ['Rage I', 'Feeding Frenzy I', 'Brutality II', 'Rapid Attacks I'], guardia: ['Multishot II', 'Feeding Frenzy I', 'Brutality II'],
   tirador: ['Feeding Frenzy I', 'Brutality II', 'Heavy Projectiles II', 'Rapid Attacks I'], piromano: ['Feeding Frenzy I', 'Immolate', 'Chaos Attunement', 'Fire Attunement', 'Elemental Armament II'], escarcha: ['Feeding Frenzy I', 'Controlled Destruction', 'Cold Attunement', 'Heavy Projectiles II'],
-  arma: ['Rapid Attacks I', 'Elemental Armament II', 'Rage I', 'Fire Attunement'], kelari: ['Bidding I', 'Brutality II', 'Supercritical', 'Chaos Attunement'], picada: ['Brutality II', 'Supercritical', 'Chaos Attunement', 'Fire Attunement'], artilleria: ['Brutality II', 'Bidding I', 'Heavy Projectiles II', 'Chaos Attunement']
+  arma: ['Rapid Attacks I', 'Brutality II', 'Rage I', 'Fire Attunement'], kelari: ['Bidding I', 'Brutality II', 'Supercritical', 'Chaos Attunement'], picada: ['Brutality II', 'Supercritical', 'Chaos Attunement', 'Fire Attunement'], artilleria: ['Brutality II', 'Bidding I', 'Heavy Projectiles II', 'Chaos Attunement']
 };
 const sube = t => SUBE[t] || FISICO;
 // Furia III tiene hermanas menores: Furia II y Furia I. Se pone la mayor que ya caiga
@@ -76,4 +76,10 @@ const elige = (lista, { grado, n, linaje }) => {
 };
 // Asistencias de la tropa t en una etapa: en campaña, las de mientras subes; después, las de su lista
 const engarces = (e, lista, t) => lista.length ? elige(e === 'campana' ? sube(t) : lista, DE_ETAPA[e]) : [];
-module.exports = { E, ETAPAS, TRAMOS, MALICIA, mezcla, quita, porEtapa, etapas, engarces, elige, sube };
+/* El truco para jefes que vale para todos: el Estandarte de guerra, en manos de quien no es Guerrero ni Estratega. Todas las guías llevan una maza, así que se carga desde lejos con Explosión fundida.
+   Un acierto a un único da 10 de gloria y Pasión de Daresso pide 50. Contamos cuatro aciertos cada diez segundos: con Duración prolongada II está siempre plantado. deja: las tropas a las que quita el hueco de gema */
+const conEstandarte = (q, deja = []) => {
+  const p = q.plan.filter(g => !deja.includes(g.t)), resto = g => g.n === 'resto';
+  return { ...q, estandarte: { mas: 25, vel: 25, dura: 10, larga: 1.35, gloria: 4, pide: 50 }, plan: [...p.filter(g => !resto(g)), { t: 'estandarte', sop: ['Prolonged Duration II', "Daresso's Passion", 'Magnified Area II'] }, ...p.filter(resto)] };
+};
+module.exports = { conEstandarte, E, ETAPAS, TRAMOS, MALICIA, mezcla, quita, porEtapa, etapas, engarces, elige, sube };

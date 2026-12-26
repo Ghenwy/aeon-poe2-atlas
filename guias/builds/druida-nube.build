@@ -2,7 +2,7 @@
  "name": "La nube (Druida, Chamán)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html#druida-nube",
- "description": "30 avispas y un enjambre en el aire, con los lobos por el suelo. Pasan por encima de los obstáculos y no se estorban alrededor de un jefe. Parche 1.0.1, revisada el 24-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "30 avispas y un enjambre en el aire, con los lobos por el suelo. Pasan por encima de los obstáculos y no se estorban alrededor de un jefe. Parche 1.0.1, revisada el 26-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Druid2",
  "passives": [
   {
@@ -11,11 +11,11 @@
   },
   {
    "id": "intelligence31",
-   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "intelligence30",
-   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
+   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "intelligence29",
@@ -51,11 +51,11 @@
   },
   {
    "id": "attributes14",
-   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
   },
   {
    "id": "attributes13",
-   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
   },
   {
    "id": "attributes83",

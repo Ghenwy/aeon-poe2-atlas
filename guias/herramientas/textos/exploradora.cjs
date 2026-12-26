@@ -1,6 +1,6 @@
 // Textos de la Exploradora. Las tropas, sus asistencias y cuántas caben salen de clases/exploradora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO } = require('./comun.cjs');
+const { ninja, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, ESTANDARTE_JEFES } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 
 const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro.' };
@@ -39,7 +39,8 @@ module.exports = {
         { es: 'Dos Runas de liderazgo mayores', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tus animales ganan un 20 % de su daño físico como rayo. Con tantos golpes electrocutan solos: según nuestras cuentas, algo más de la mitad del tiempo en mapas, donde solo cabe una, y casi siempre al final. Mientras dura, todo el ejército hace un 20 % más.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus animales pasan del 5 al 15 %.' },
         { g: 'Despair', papel: 'Tu mano contra jefes', d: 'Lo único que lanzas tú, y solo contra lo duro.' },
-        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Aquí no lo contamos, porque nuestra Exploradora va solo con animales. Tú decides.' }
+        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Aquí no lo contamos, porque nuestra Exploradora va solo con animales. Tú decides.' },
+        ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran.')
       ]
     },
     ascendencias: {
@@ -71,9 +72,9 @@ module.exports = {
       ascendencia: RASTREADORA, extras: [MALICIA, DESESPERACION], notas: { picadora: 'Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. Un espectro sube con su gema: no hace falta volver a capturarlo.' },
       equipo: EQUIPO,
       campana: Object.values({
-        1: 'Niveles 1 a 21: sube como arquera. Desde el nivel 10, con Enjambre voraz. Los puntos del árbol, donde quieras cerca de tu inicio: luego los devuelves.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo.',
+        1: 'Niveles 1 a 21: sube como arquera. Desde el nivel 10, con Enjambre voraz: pide 21 de Inteligencia y empiezas con 7, así que búscala en el equipo o en tres nodos de atributo. Los puntos del árbol, donde quieras cerca de tu inicio: luego los devuelves.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo.',
         22: 'Nivel 22, primera ascendencia: Buscador de caminos, con el Camino de la hechicera. Hasta hoy no podías comprar en su zona. Devuelve tus puntos al Encapuchado, que cobra en oro, y empieza la ruta de esta guía desde el punto 1.',
-        23: 'Ese día deja el arco por Timbre de trinchera y un Cetro de augurio. El Timbre pide 31 de Fuerza: con los nodos de atributo la tienes en el punto {fuerza}. Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.',
+        23: 'Ese día deja el arco por Timbre de trinchera y un Cetro de augurio. {dia} Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.',
         26: 'Nivel 26: Manada de lobos.', 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 38: 'Segunda ascendencia: Sabiduría del trotamundos. De camino hay otro punto de pasivas.',
         64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.', 66: 'Tercera ascendencia: Persecución implacable. La cuarta, Prácticas sostenibles.'
       }),

@@ -2,7 +2,7 @@
  "name": "La compañía (Mercenario, Estratega)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/mercenario.html#mercenario-compania",
- "description": "18 granaderos, un enjambre a mitad de precio, una escuadra de arqueros detrás y un estandarte en medio. Parche 1.0.1, revisada el 24-12-2026. Build propia, sin probar en partida.",
+ "description": "18 granaderos, un enjambre a mitad de precio, una escuadra de arqueros detrás y un estandarte en medio. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Mercenary1",
  "passives": [
   {
@@ -481,7 +481,7 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemWarBanner",
-   "additional_text": "Quien pague mejor le da 5 de gloria por segundo, así que plantas uno cada 20 segundos sin pegar a nadie. Dura 10, y 13 y medio con Duración prolongada. A quien tenga cerca le da un 25 % más de daño de ataques. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza. Plántalo entre tus granaderos, no encima del jefe.",
+   "additional_text": "Quien pague mejor le da 5 de gloria por segundo: se carga solo, sin pegar a nadie. Pide 100. En mapas, con la Runa de renombre en los guantes, los junta en algo más de 13 segundos; al final, Pasión de Daresso pide la mitad y la runa ya no hace falta. Dura 10 segundos, y 13 y medio con Duración prolongada: el siguiente está listo antes de que se acabe. A quien tenga cerca le da un 25 % más de daño de ataques. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza. Plántalo entre tus granaderos, no encima del jefe.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemPersistence",
@@ -514,6 +514,14 @@
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemDaressosPassion",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "De linaje: no se talla, se compra. Pide 5 de Fuerza."
     }
    ]
   },
@@ -936,7 +944,7 @@
     1,
     84
    ],
-   "additional_text": "<gold>{Guantes raros}\nResistencias, y los atributos que te falten."
+   "additional_text": "<gold>{Guantes raros}\nResistencias, y los atributos que te falten. Engarza la Runa de renombre: un 50 % más de gloria para tu estandarte."
   },
   {
    "inventory_id": "Gloves1",

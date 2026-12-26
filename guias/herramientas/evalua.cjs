@@ -1,12 +1,15 @@
 // Convierte una ruta resuelta en cifras: ejército por etapa, valor de cada mejora y comparación de objetos por hueco.
-const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita } = require('./equipo.cjs'), { prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs');
+const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita, conEstandarte } = require('./equipo.cjs'), { prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs');
 // solo, mano y choque no son cifras de una lista: a quién llega, si depende de lo que señales tú y qué electrocución permite esa pieza
 const lista = (x, de) => Object.fromEntries(Object.entries(x).filter(([k]) => !['solo', 'mano', 'choque'].includes(k)).map(([k, n]) => [k, [{ de, ...(typeof n === 'object' ? n : { n }), ...(x.solo ? { solo: x.solo } : {}), ...(x.mano ? { mano: 1 } : {}) }]]));
 // Mejoras sueltas: cuánto sube el ejército final si añades solo eso
 const MEJORAS = [
   ['+1 nivel a las habilidades de esbirros', { nivel: 1 }], ['+50 de Espíritu', { espiritu: 50 }], ['10 % de eficiencia de reserva', { efi: 10 }], ['20 % del daño como caos adicional', { extra: 20 }],
-  ['10 % de velocidad de ataque y lanzamiento', { vel: 10 }], ['50 % de daño aumentado', { inc: 50 }], ['+1 al límite de esbirros temporales', { limite: 1 }]
+  ['10 % de velocidad de ataque y lanzamiento', { vel: 10 }], ['50 % de daño aumentado', { inc: 50 }], ['+1 al límite de esbirros temporales', { limite: 1 }],
+  // Una marca de sangre cambia un sufijo por otro al azar: se cuenta la media de lo que da el que buscamos
+  ['Marca de sangre en el anillo: de 5 a 10 % de eficiencia de reserva', { efi: 7.5 }]
 ];
+const MARCA_VIAL = ['Marca de sangre en el cinturón: un hueco de vial más', { espiritu: 40 }];
 // Alternativas por hueco. de = lo que aportaba el objeto de referencia, que se quita; op = lo que aporta el nuevo
 const HUECOS = {
   muertos: [
@@ -70,7 +73,7 @@ function evalua(id) {
   const u = unc[0], etapa = { campana: S(N1), mapas: con(N1 + 25, u.id), final: con(fin, u.id) };
   const ejercito = Object.fromEntries(Object.entries(b.equipo).map(([e, q]) => [e, calcula(q, etapa[e], p)]));
   const ref = hay ? mide(final, etapa.final) : { andando: 0, jefe: 0 }, base = nota(ref), sube = (q, s = etapa.final) => base ? (nota(mide(q, s)) / base - 1) * 100 : 0;
-  const mejoras = base ? MEJORAS.map(([n, x]) => ({ n, v: sube(mezcla(final, lista(x, 'm'))) })) : [], tipo = p.comp ? 'companeros' : 'muertos';
+  const mejoras = base ? [...MEJORAS, ...(final.viales === undefined ? [] : [MARCA_VIAL])].map(([n, x]) => ({ n, v: sube(mezcla(final, lista(x, 'm'))) })) : [], tipo = p.comp ? 'companeros' : 'muertos';
   if (base && tipo === 'muertos' && etapa.final.G) mejoras.push({ n: 'Exigencia del Soberano pálido con Liderazgo mayor', v: sube({ ...mezcla(final, lista(EXIGENCIA, 'm')), gigante: 1 }, { ...etapa.final, G: 0, Em: etapa.final.Em - 25 }) });
   const joyas = base ? perdidas(G, seq, etapa.final, s => nota(mide(final, s))) : [];
   if (joyas.length) mejoras.push({ n: `Zafiro perdido en el tiempo en el punto ${joyas[0].punto}, en lugar de uno raro`, v: ((100 + joyas[0].v) / (100 + joyas[0].rara) - 1) * 100 });
@@ -79,7 +82,9 @@ function evalua(id) {
   const runas = base ? L.lista.map(([hueco, en, x, t, limite]) => ({ hueco, en, t, limite, v: (nota(mide(conChoque(mezcla(pelado, lista(x, en)), x.choque), etapa.final)) / sinRunas - 1) * 100 })).sort((a, c) => c.v - a.v) : [];
   // Cuánto baja el ejército final sin una de sus tropas, sin algo que le da el equipo o la ascendencia, y cuánto cambia con otra mezcla
   const sin = Object.fromEntries(final.plan.map(g => [g.t, base ? -sube({ ...final, plan: final.plan.filter(x => x !== g) }) : 0])), pierde = de => -sube(quita(final, [de])), quitaSop = (t, n) => -sube({ ...final, plan: final.plan.map(g => g.t === t ? { ...g, sop: g.sop.filter(x => x !== n) } : g) });
-  const variantes = Object.fromEntries(Object.entries((b.o || {}).variantes || {}).map(([k, x]) => { const r = mide(b.con(x).equipo.final, etapa.final); return [k, { andando: (r.andando / ref.andando - 1) * 100, jefe: (r.jefe / ref.jefe - 1) * 100 }]; }));
+  const compara = q => { const r = mide(q, etapa.final); return { andando: (r.andando / ref.andando - 1) * 100, jefe: (r.jefe / ref.jefe - 1) * 100 }; }, variantes = Object.fromEntries(Object.entries((b.o || {}).variantes || {}).map(([k, x]) => [k, compara(b.con(x).equipo.final)]));
+  // deja: a qué tropas quita el hueco de gema quien los tiene todos llenos
+  if (base && !final.plan.some(g => g.t === 'estandarte')) variantes.estandarte = compara(conEstandarte(final, b.deja));
   // Qué vale cada modificador al domar, en la bestia única y en otra cualquiera, partiendo de bestias que no traen ninguno
   const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
   // Nota del ejército en una etapa con otro equipo: con ella se ordena la lista de la compra
@@ -89,7 +94,7 @@ function evalua(id) {
 // El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {
   const { conOtra } = require(`./clases/${clase}.cjs`), S = {}, todo = b => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', b.arbol + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}); return r.seq.reduce((s, i) => suma(s, G.st[G.ix[i]]), { ...lee(G.N[b.uncion || r.uncion]) }); };
-  const filas = ids.map(id => ({ id, v: Object.fromEntries(variantes.map(a => [a, Math.max(...conOtra(id, a).map(b => nota(prepara({ ...b.equipo.final, fino: 1 }, b.perfil)(S[b.arbol + (b.uncion || '')] ||= todo(b)))))])) }));
+  const filas = ids.map(id => ({ id, v: Object.fromEntries(variantes.map(a => [a, Math.max(...conOtra(id, a).map(b => nota(prepara({ ...b.equipo.final, fino: 1 }, b.perfil)(S[b.arbol + (b.uncion || '') + JSON.stringify(b.op || {})] ||= todo(b)))))])) }));
   const tope = Math.max(...filas.flatMap(f => Object.values(f.v))); return filas.map(f => ({ id: f.id, v: Object.fromEntries(Object.entries(f.v).map(([k, x]) => [k, Math.round(x / tope * 100)])) }));
 }
 module.exports = { evalua, nota, ascendencias };

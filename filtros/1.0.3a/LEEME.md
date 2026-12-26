@@ -10,7 +10,7 @@ Para el parche 1.0.1 del juego, con su último arreglo del 25-12-2026. **Ninguno
 | `invocador/AEON - Exploradora.filter` | La marabunta |
 | `invocador/AEON - Hechicera.filter` | La plaga, y Arena y sangre |
 | `invocador/AEON - Mercenario.filter` | La cohorte y La compañía |
-| `invocador/AEON - Guerrero.filter` | El Arma viviente |
+| `invocador/AEON - Guerrero.filter` | Guerreros de terracota y La forja de terracota |
 | `invocador/AEON - Duelista.filter` | El Escudero |
 | `bruja/Bruja - Esbirros, 2 engarces y comercio.filter` | El filtro personal de Bruja: sin equipo blanco ni azul, con los dos engarces y lo que se vende a la vista |
 | `nuevos/Duelista - Solo raros y unicos.filter` | El filtro personal de Duelista |

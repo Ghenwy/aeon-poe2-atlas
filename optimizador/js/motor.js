@@ -109,7 +109,7 @@ function carga(clase) {
 }
 // Radio «muy grande» en el árbol, en sus unidades: 1500 por el factor 0,84, como en Path of Building
 const MUY_GRANDE = 1260;
-// Grafo de lo que una clase puede comprar. opciones: oraculo, entrelaza (Realidades entrelazadas), raices (inicios extra), titan (pasivas pequeñas +50 %)
+// Grafo de lo que una clase puede comprar. opciones: oraculo, entrelaza (Realidades entrelazadas), raices (inicios extra), titan (pasivas pequeñas +50 %, menos las de atributo, como en Path of Building)
 function grafo(clase, op = {}) {
   const t = carga(clase), N = t.N, ok = {}; let raiz = null;
   for (const id in N) if ((N[id].classStartIndex || []).includes(t.indice)) raiz = id;
@@ -123,7 +123,7 @@ function grafo(clase, op = {}) {
   const adj = ids.map(id => [...t.vec[id]].filter(j => ok[j] && !(N[id].isMastery || N[j].isMastery)).map(j => ix[j]));
   const entra = ids.map(() => []); // claves que dejan comprar la pasiva sin conexión
   if (op.entrelaza) ids.forEach((id, i) => { const c = N[id]; if (!c.isKeystone) return; ids.forEach((j, k) => { const n = N[j]; if (k !== i && !n.isKeystone && !n.isMastery && !n.classStartIndex && Math.hypot(n.x - c.x, n.y - c.y) <= MUY_GRANDE && !adj[i].includes(k)) { adj[i].push(k); entra[k].push(i); } }); });
-  const st = ids.map(id => { const o = lee(N[id]); if (op.titan && !N[id].isNotable && !N[id].isKeystone && !N[id].isJewelSocket) for (const k in o) o[k] *= 1.5; return Object.keys(o).length ? o : null; });
+  const st = ids.map(id => { const o = lee(N[id]); if (op.titan && !N[id].isNotable && !N[id].isKeystone && !N[id].isJewelSocket && !N[id].isGenericAttribute) for (const k in o) o[k] = Math.floor(o[k] * 1.5); return Object.keys(o).length ? o : null; });
   for (const cl of op.raices || []) { const k = DATOS.classes.findIndex(x => x.name === cl); for (const id in N) if ((N[id].classStartIndex || []).includes(k)) for (const j of t.vec[id]) if (ix[j] !== undefined && !N[j].isMastery) { adj[ix[raiz]].push(ix[j]); adj[ix[j]].push(ix[raiz]); } }
   return { ...t, ids, ix, adj, entra, st, raiz: ix[raiz] };
 }
@@ -150,21 +150,22 @@ function conAuras(b, plan) {
   return { ...b, vel: [...(b.vel || []), ...auras.filter(m => m.aura.vel).map(m => ({ de: m.es, n: m.aura.vel }))], incFis: [...(b.incFis || []), ...auras.filter(m => m.aura.incFis).map(m => ({ de: m.es, n: m.aura.incFis }))], extra: [...(b.extra || []), ...animan.map(u => ({ de: u.es, n: u.anima, como: 'fis' }))] };
 }
 /* Prepara el cálculo de una build y devuelve una función que lo resuelve para una suma de pasivas S. Es la misma cuenta que usa el buscador de árboles.
-   b: { nivel, espiritu, pctEspiritu, efi, masEfi, inc, incOrden, vel, extra, mas, limite, cd, arma, fuerza, destreza, crit, danoCrit } son listas [{de, n, solo?}] con lo que da el equipo y la ascendencia.
+   b: { nivel, espiritu, pctEspiritu, efi, masEfi, inc, incOrden, vel, extra, mas, limite, cd, arma, fuerza, destreza, crit, danoCrit, gloria } son listas [{de, n, solo?}] con lo que da el equipo y la ascendencia.
       extra: gana n % del daño como otro tipo: como = 'cao' si no se dice; base = 'fis' si solo cuenta el daño físico. enemigo: { siempre, jefe }: lo que le hacen tu ascendencia y tus maldiciones.
-      plan: [{ t: tropa, n: número | 'resto', pagados: sin las unidades que regala un cetro, sop: asistencias, mods: modificadores de una bestia domada, uso, ordenes, usaOrdenes: qué parte de sus órdenes le das, manos, maldice }] en orden de prioridad.
-      estandarte: { mas, vel, dura, gloria, larga }: el de guerra, que solo cuenta contra jefes. Lo que da a los ataques, segundos que dura, gloria por segundo de las 100 que pide y lo que alarga su asistencia.
+      plan: [{ t: tropa, n: número | 'resto', pagados: sin las unidades que regala un cetro, sop: asistencias, mods: modificadores de una bestia domada, uso, nivel: el de su gema, si no es de esbirros, ordenes, usaOrdenes: qué parte de sus órdenes le das, manos, maldice }] en orden de prioridad.
+      estandarte: { mas, vel, dura, larga, pide, gloria }: el de guerra, que solo cuenta contra jefes. Lo que da a los ataques, segundos que dura, lo que lo alarga su asistencia, la gloria que pide, 100 si no se dice, y la que gana por segundo antes de los aumentos de la lista gloria.
       furia: la Furia que mantienes sin hacer nada. viales: huecos de vial vacíos, para el Flujo sagrado.
+      perfil.golpeas: contra jefes pegas tú, y cuentan las pasivas que piden haber golpeado hace poco.
       perfil.joyaCrit: aumento del daño crítico de esbirros que llevan tus joyas en lugar de resistencias. Solo cuenta para quien pasa del 5 % de crítico de todos.
       fino: reparte el Espíritu sin redondear a esbirros enteros. Sirve para comparar, porque un punto más o menos no hace saltar el resultado.
    Devuelve { andando, jefe }: daño por segundo contra un raro sin tocar nada, y contra un jefe con ofrendas, órdenes y todo lo que se lanza a mano. */
 // Estandarte de guerra: qué parte del tiempo está clavado y cuánto sube el árbol lo que da
-const estandarte = (e, S) => e ? { parte: Math.min(1, e.dura * (e.larga || 1) * (1 + (S.Bd || 0) / 100) * e.gloria * (1 + (S.Bg || 0) / 100) / 100), k: 1 + (S.Be || 0) / 100 } : { parte: 0, k: 1 };
+const estandarte = (e, S, mas) => e ? { parte: Math.min(1, e.dura * (e.larga || 1) * (1 + (S.Bd || 0) / 100) * e.gloria * (1 + ((S.Bg || 0) + mas) / 100) / (e.pide || 100)), k: 1 + (S.Be || 0) / 100 } : { parte: 0, k: 1 };
 function prepara(b, perfil = {}) {
   const plan = b.plan.filter(g => g.n !== 0); b = conAuras(b, plan); const debil = ((b.enemigo || {}).siempre || {}).critico || 0; const ESC = Object.fromEntries(['andando', 'jefe'].map(n => [n, estado(plan, TROPAS, b.enemigo, n, b.electrocutado)])), clases = plan.filter(g => TROPAS[g.t].muerto && TROPAS[g.t].revive).length, nivel = Math.min(40, 20 + tot(b.nivel)), ruido = perfil.ofrendas ? 1 : 0;
-  const base = { esp: tot(b.espiritu), pct: tot(b.pctEspiritu), fue: tot(b.fuerza), dex: tot(b.destreza), cd: tot(b.cd), incFis: tot(b.incFis), incOrden: tot(b.incOrden), rem: { andando: remate('andando', ESC.andando.e), jefe: remate('jefe', ESC.jefe.e) } }, red = b.fino ? x => x : Math.round, ent = b.fino ? x => x : Math.floor;
+  const base = { esp: tot(b.espiritu), pct: tot(b.pctEspiritu), fue: tot(b.fuerza), dex: tot(b.destreza), cd: tot(b.cd), incFis: tot(b.incFis), incOrden: tot(b.incOrden), gloria: tot(b.gloria), rem: { andando: remate('andando', ESC.andando.e), jefe: remate('jefe', ESC.jefe.e) } }, red = b.fino ? x => x : Math.round, ent = b.fino ? x => x : Math.floor;
   const filas = plan.map(g => {
-    const u = TROPAS[g.t], mods = (g.mods || []).map(n => MODS[n]), vale = valePara(u), [aA, a] = ['andando', 'jefe'].map(n => asistencias(g.sop, u, { e: ESC[n].e, clases, extraen: ESC[n].extraen, veneno: ESC[n].e.veneno })), nv = Math.min(40, nivel + a.nivel), p = u.dps(Math.min(80, 2 * nv)), t = u.tipos || { fis: 1 }, k = u.comp ? 1 : 0, manos = !!(u.manos || g.manos);
+    const u = TROPAS[g.t], mods = (g.mods || []).map(n => MODS[n]), vale = valePara(u), [aA, a] = ['andando', 'jefe'].map(n => asistencias(g.sop, u, { e: ESC[n].e, clases, extraen: ESC[n].extraen, veneno: ESC[n].e.veneno })), nv = Math.min(40, (g.nivel || nivel) + a.nivel), p = u.dps(Math.min(80, 2 * nv)), t = u.tipos || { fis: 1 }, k = u.comp ? 1 : 0, manos = !!(u.manos || g.manos);
     const equipo = {}; for (const x of (b.extra || []).filter(vale)) equipo[x.como || 'cao'] = (equipo[x.como || 'cao'] || 0) + x.n / 100 * (x.base ? t[x.base] || 0 : 1); for (const m of mods) for (const x in m.gana) equipo[x] = (equipo[x] || 0) + m.gana[x] / 100;
     const mas = (b.mas || []).filter(vale).reduce((r, x) => r * x.n, 1) * (u.calidad || 1) * (u.rabia && a.furia ? 1 + .3 * u.rabia : 1) * (g.factor || 1) * (u.porDolencia ? 1 + u.porDolencia(nv) / 100 * (b.dolencias || 3) : 1);
     const escena = (n, a) => { const r = recibe(n, ESC[n].e, a.propio), parte = x => ((t[x] || 0) + (equipo[x] || 0) + (a.gana[x] || 0)) * a.por[x] * r[x], suma = u.dot ? r.cao * a.masDot : TIPOS.reduce((s, x) => s + parte(x), 0), k = mas * a.mas * base.rem[n]; return { m: suma * k, fis: u.dot ? 0 : parte('fis') / suma, cao: u.dot ? 0 : a.por.cao * r.cao * k / 100 }; };
@@ -175,7 +176,7 @@ function prepara(b, perfil = {}) {
   });
   return function resuelve(S = {}, detalle = false) {
     const At = 5 * (S.At || 0), fue = base.fue + (S.Fu || 0) + (perfil.fuerza ? At : 0), dex = base.dex + (S.De || 0) + (perfil.destreza ? At : 0), J = Math.min(JOYA.tope, S.J || 0), ti = titiritero(S, perfil.mandos), furia = tot(b.furia) && tot(b.furia) + (S.Fm || 0), gig = S.G || b.gigante ? 1.2 : 1;
-    const total = red((base.esp * (1 + (base.pct + (S.Sp || 0)) / 100) + (S.Spf || 0) + 40 * Math.max(0, Math.min(6 - (b.viales ?? 6), S.Cv || 0))) * (b.masEspiritu || 1)); const band = estandarte(plan.some(g => g.t === 'estandarte') && b.estandarte, S); let libre = total, andando = 0, jefe = 0, bulto = 0, suelo = 0; const E = { andando: [0, 0, 0], jefe: [0, 0, 0] }; const filasD = detalle ? [] : null;
+    const total = red((base.esp * (1 + (base.pct + (S.Sp || 0)) / 100) + (S.Spf || 0) + 40 * Math.max(0, Math.min(6 - (b.viales ?? 6), S.Cv || 0))) * (b.masEspiritu || 1)); const band = estandarte(plan.some(g => g.t === 'estandarte') && b.estandarte, S, base.gloria); let libre = total, andando = 0, jefe = 0, bulto = 0, suelo = 0; const E = { andando: [0, 0, 0], jefe: [0, 0, 0] }; const filasD = detalle ? [] : null;
     // Empalar guarda un 30 % del golpe físico y lo cobra el siguiente golpe de otra tropa: [daño guardado, golpes que empalan, golpes que cobran]
     const apunta = (n, f, dano, golpes) => { const x = E[n]; if (f.empala[n]) { x[0] += dano * f[n].fis * f.empala[n]; x[1] += golpes; } else x[2] += golpes; }, cobra = ([, a, c]) => Math.min(1, c / Math.max(1e-9, a));
     for (const f of filas) { const { u, g, k } = f, efi = u.ajena ? 1 : (1 + (f.efi + (S.E || 0) - (S.Em || 0) + k * (S.Ke || 0)) / 100) * f.masEfi, coste = red((f.pct ? total * f.pct / 100 : f.coste) / efi), gratis = g.pagados ? 0 : u.gratis || 0;
@@ -183,10 +184,10 @@ function prepara(b, perfil = {}) {
       // Lo que no cabe se queda fuera. En modo fino cuenta solo la parte que se puede pagar
       if (gasto > libre + 1e-6) { if (u.unico) { if (!b.fino) { if (detalle) filasD.push({ t: g.t, es: u.es, en: u.en, sop: g.sop || [], uds: 0, coste, gasto: 0, andando: 0, jefe: 0, orden: 0, guarda: [0, 0] }); continue; } gasto = Math.max(0, libre); parte = gasto / coste; } else { grupos = ent(Math.max(0, libre) / coste) + gratis; gasto = Math.max(0, grupos - gratis) * coste; } } libre -= gasto;
       const uds = u.unico ? f.unidades * parte + (f.limite === null ? 0 : f.limite + (S.Tl || 0)) : grupos;
-      const inc = (S.D || 0) + JOYA.inc * J + k * (S.Kd || 0) + ruido * (S.Do || 0) + (perfil.golpeas ? S.X || 0 : 0) + (S.Fd || 0) * furia + f.fue * fue, vel = (S.S || 0) + JOYA.vel * J + (u.hechizo ? (S.Sc || 0) - (S.Scm || 0) : (S.Sa || 0) - (S.Sam || 0) + (u.ataque ? (S.Fs || 0) * Math.floor(furia / 5) : 0)) + k * (S.Ks || 0) + f.dex * dex, kx = k * (S.Kx || 0), crit = critico(f.pc, S.C, f.danoCrit + (u.critico || debil ? (perfil.joyaCrit || 0) * J : 0), f.critBase, f.critPor);
+      const inc = (S.D || 0) + JOYA.inc * J + k * (S.Kd || 0) + ruido * (S.Do || 0) + (S.Fd || 0) * furia + f.fue * fue, vel = (S.S || 0) + JOYA.vel * J + (u.hechizo ? (S.Sc || 0) - (S.Scm || 0) : (S.Sa || 0) - (S.Sam || 0) + (u.ataque ? (S.Fs || 0) * Math.floor(furia / 5) : 0)) + k * (S.Ks || 0) + f.dex * dex, kx = k * (S.Kx || 0), crit = critico(f.pc, S.C, f.danoCrit + (u.critico || debil ? (perfil.joyaCrit || 0) * J : 0), f.critBase, f.critPor);
       const mult = (r, i) => (r.m + r.cao * ((S.Xe || 0) * f.tE + (S.Xf || 0) * f.tF + kx)) * (1 + (i + ((S.Dp || 0) + base.incFis) * r.fis) / 100) * (gig > 1 ? 1.2 : f.gig) * crit;
-      const quieto = f.manos ? 0 : (f.mix * (1 + (f.velQ + vel) / 100) * f.velMas + f.fijo) * mult(f.andando, f.incQ + inc) * uds, alza = u.ataque && band.parte ? b.estandarte : null, golpea = v => f.mix * (1 + (f.vel + vel + 3 * ti + v) / 100) * f.velMas + f.fijo, todo = (alza ? golpea(0) * (1 - band.parte) + golpea(alza.vel * band.k) * (1 + alza.mas * band.k / 100) * band.parte : golpea(0)) * mult(f.jefe, f.inc + inc) * uds;
-      const orden = f.golpeOrden || f.dpsOrden ? (f.golpeOrden + f.dpsOrden * Math.min(1 + (f.cd + (S.Cd || 0)) / 100, f.topeCd) * uds) * mult(f.jefe, f.inc + inc + 10 * ti + base.incOrden + (S.Dc || 0) + (perfil.tipos || 0) * (S.Dt || 0)) * f.masOrden * (alza ? 1 + alza.mas * band.k / 100 * band.parte : 1) : 0;
+      const quieto = f.manos ? 0 : (f.mix * (1 + (f.velQ + vel) / 100) * f.velMas + f.fijo) * mult(f.andando, f.incQ + inc) * uds, alza = u.ataque && band.parte ? b.estandarte : null, pega = perfil.golpeas ? S.X || 0 : 0, golpea = v => f.mix * (1 + (f.vel + vel + 3 * ti + v) / 100) * f.velMas + f.fijo, todo = (alza ? golpea(0) * (1 - band.parte) + golpea(alza.vel * band.k) * (1 + alza.mas * band.k / 100) * band.parte : golpea(0)) * mult(f.jefe, f.inc + inc + pega) * uds;
+      const orden = f.golpeOrden || f.dpsOrden ? (f.golpeOrden + f.dpsOrden * Math.min(1 + (f.cd + (S.Cd || 0)) / 100, f.topeCd) * uds) * mult(f.jefe, f.inc + inc + pega + 10 * ti + base.incOrden + (S.Dc || 0) + (perfil.tipos || 0) * (S.Dt || 0)) * f.masOrden * (alza ? 1 + alza.mas * band.k / 100 * band.parte : 1) : 0;
       if (!f.manos) apunta('andando', f, quieto, (f.ritmo * (1 + (f.velQ + vel) / 100) + f.ritmoCd) * uds); apunta('jefe', f, todo, (f.ritmo * (1 + (f.vel + vel + 3 * ti) / 100) + f.ritmoCd) * uds);
       andando += quieto; jefe += todo + orden; if (u.bulto) { bulto += u.bulto * uds * f.uso; suelo += todo; }
       if (detalle) filasD.push({ t: g.t, manos: f.manos, es: u.es, en: u.en, sop: g.sop || [], uds: Math.round(uds), coste, gasto, andando: quieto, jefe: todo, orden, suelo: !!u.bulto, guarda: [f.manos ? 0 : quieto * f.andando.fis * f.empala.andando, todo * f.jefe.fis * f.empala.jefe], vida: Math.round(f.p.vida * (1 + (f.vida + (S.L || 0) + k * (S.Kl || 0)) / 100) * gig), inc: Math.round(f.inc + inc), vel: Math.round(f.vel + vel), efi: Math.round((efi - 1) * 100) }); }
@@ -311,28 +312,40 @@ const K = ['F', 'D', 'I'], NOMBRE = { F: 'Fuerza', D: 'Destreza', I: 'Inteligenc
 const NIVEL = { campana: 41, mapas: 64, final: 90 };
 // Lo que pide una habilidad, según su nivel y el reparto entre los tres atributos. Es la fórmula del juego
 const requisito = (parte, nivel) => { const r = parte ? Math.round((5 + (nivel - 3) * 1.7) * (parte / 100) ** .9) + 4 : 0; return r < 8 ? 0 : r; };
+// Nivel de personaje que pide cada nivel de una gema de habilidad, y desde cuál se puede llevar la gema: su grado es el primer nivel al que se talla. El de Vincular espectro no está en la lista
+const NIVEL_GEMA = [1, 1, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64], desde = en => en === 'Spectre: {0}' ? 22 : NIVEL_GEMA[(gema(en) || {}).Tier || 0];
 // El atributo de una asistencia. Cada una que engarzas pide 5, y las de todas tus habilidades se suman
 const color = a => { const g = gema(a); return K.find(k => g[PARTE[k]]) || null; };
 // La gema de la que sale una tropa. Lo que dan el cetro, el arma o la ascendencia no se talla y no pide nada. El estandarte se deja a nivel 4: lo que da no crece con el nivel, y sus 13 de Fuerza y Destreza ya los tienes
 const DE_BALDE = new Set(['guerrero', 'sabueso', 'oso', 'lobazmeri', 'recipiente', 'kelari', 'artilleria', 'estandarte']), deTropa = t => { const u = TROPAS[t]; return DE_BALDE.has(t) ? null : /^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.pct ? 'Tame Beast' : u.en; };
-/* etapas: { etapa: { habilidades: gemas que se tallan, asistencias: todas las engarzadas, pasivas: ids comprados hasta ahí, equipo: { pide, da } } }, en orden.
+/* Los días de la campaña que piden atributos antes de tiempo: a nivel 10, el Enjambre voraz, y el día en que se cuelga el arma de subir, el Timbre, el Cetro de augurio y las gemas que ya se pueden llevar.
+   cambio: { nivel, puntos: los que se tienen entonces, deCero: si ese día se devuelven los de antes, luego: gemas que se podrían llevar y se dejan para más tarde }. Sin esto, la Fuerza que piden las asistencias del acto 4 se lleva los primeros nodos y falta Inteligencia para los espectros */
+const CETRO = { F: 12, I: 25 }, dias = (habilidades, equipo, { nivel = 22, puntos = 26, deCero, luego = [] } = {}) => {
+  const pide = (n, pone) => Object.fromEntries(K.map(k => [k, Math.max(pone[k] || 0, ...habilidades.filter(g => desde(g) <= n && !luego.includes(g)).map(g => requisito((gema(g) || {})[PARTE[k]], desde(g))))]));
+  return [...(deCero ? [] : [{ nivel: 10, puntos: 11, pide: pide(10, {}) }]), { nivel, puntos, pide: pide(nivel, { ...CETRO, F: Math.max(CETRO.F, (equipo.pide || {}).F || 0) }) }];
+};
+/* etapas: { etapa: { habilidades: gemas que se tallan, asistencias: todas las engarzadas, pasivas: ids comprados hasta ahí, equipo: { pide, da }, antes: los días que van delante } }, en orden.
    Devuelve por etapa y atributo lo que se pide, lo que ya tienes sin elegir nada, los nodos de atributo puestos ahí y lo que falta en el equipo. Y nodo: qué elegir en cada nodo de atributo de la ruta.
    Un nodo comprado no cambia de una etapa a otra. Primero, Fuerza y Destreza, que casi no salen en el equipo de quien lleva escudo de energía; el resto, a Inteligencia */
 function atributos(clase, etapas) {
   const c = DATOS.classes.find(x => x.name === clase), nodo = {}, puestos = { F: 0, D: 0, I: 0 }, r = {};
-  for (const [etapa, { habilidades, asistencias, pasivas, equipo }] of Object.entries(etapas)) {
-    const pide = {}, tiene = {}, dado = { F: 0, D: 0, I: 0 }, sop = { F: 0, D: 0, I: 0 }, libres = [];
-    for (const i of pasivas) { const n = DATOS.nodes[i]; if (n.isGenericAttribute) { if (!nodo[i]) libres.push(i); continue; }
-      for (const s of (n.stats || []).map(limpia)) { const m = s.match(/^\+(\d+) to (.*)$/); if (m) for (const [k, en] of [['F', 'Strength'], ['D', 'Dexterity'], ['I', 'Intelligence']]) if (m[2].includes(en) || m[2] === 'all Attributes') dado[k] += +m[1]; } }
+  const conPasivas = (pasivas, equipo) => { const t = Object.fromEntries(K.map(k => [k, c[BASE[k]] + ((equipo.da || {})[k] || 0)])); for (const i of pasivas) for (const s of DATOS.nodes[i].isGenericAttribute ? [] : (DATOS.nodes[i].stats || []).map(limpia)) { const m = s.match(/^\+(\d+) to (.*)$/); if (m) for (const [k, en] of [['F', 'Strength'], ['D', 'Dexterity'], ['I', 'Intelligence']]) if (m[2].includes(en) || m[2] === 'all Attributes') t[k] += +m[1]; } return t; };
+  // Pone cada nodo libre donde falte, en el orden F, D, I. Los que sobran van a sobra o, si no se dice, se quedan para más tarde
+  const reparte = (pasivas, pide, tiene, sobra) => { for (const i of pasivas) { if (nodo[i] || !DATOS.nodes[i].isGenericAttribute) continue; const k = K.find(k => pide[k] > tiene[k] + 5 * puestos[k]) || sobra; if (k) { nodo[i] = k; puestos[k]++; } } };
+  for (const [etapa, { habilidades, asistencias, pasivas, equipo, antes = [] }] of Object.entries(etapas)) {
+    const pide = {}, sop = { F: 0, D: 0, I: 0 }, tiene = conPasivas(pasivas, equipo);
     for (const a of asistencias) { const k = color(a); if (k) sop[k] += 5; }
-    for (const k of K) { pide[k] = Math.max(sop[k], (equipo.pide || {})[k] || 0, ...habilidades.map(g => requisito((gema(g) || {})[PARTE[k]], NIVEL[etapa]))); tiene[k] = c[BASE[k]] + ((equipo.da || {})[k] || 0) + dado[k]; }
+    for (const k of K) { pide[k] = Math.max(sop[k], (equipo.pide || {})[k] || 0, ...habilidades.map(g => requisito((gema(g) || {})[PARTE[k]], NIVEL[etapa]))); }
+    for (const d of antes) reparte(pasivas.slice(0, d.puntos), d.pide, conPasivas(pasivas.slice(0, d.puntos), equipo));
+    reparte(pasivas, pide, tiene, 'I');
     const falta = k => Math.max(0, pide[k] - tiene[k] - 5 * puestos[k]);
-    for (const i of libres) { const k = K.find(k => k !== 'I' && falta(k) > 0) || 'I'; nodo[i] = k; puestos[k]++; }
     r[etapa] = { sop, pide, tiene, nodos: { ...puestos }, equipo: Object.fromEntries(K.map(k => [k, falta(k)])) };
+    // Lo que falta en el equipo cada uno de esos días, con los nodos que se tienen entonces
+    if (antes.length) r[etapa].dias = antes.map(d => { const ya = pasivas.slice(0, d.puntos), t = conPasivas(ya, equipo); return { ...d, equipo: Object.fromEntries(K.map(k => [k, Math.max(0, d.pide[k] - t[k] - 5 * ya.filter(i => nodo[i] === k).length)])) }; });
   }
   return { ...r, nodo };
 }
-module.exports = { atributos, color, deTropa, requisito, K, NOMBRE };
+module.exports = { atributos, dias, desde, color, deTropa, requisito, K, NOMBRE };
 },
   };
   const require = (m) => propios[m] ?? hechos[m] ?? (modulos[m]((hechos[m] = { exports: {} }), require), (hechos[m] = hechos[m].exports));
