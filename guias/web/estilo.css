@@ -195,3 +195,11 @@ details.tramos{margin-top:14px}
 /* ---------- Equipo por etapa ---------- */
 .lista-equipo .etapas{margin-block:20px 18px}.lista-equipo [data-panel]>.menor{margin-bottom:14px}.lista-equipo .datos>.ancho{grid-template-columns:1fr;gap:2px}.lista-equipo .engarce{display:block;color:var(--ceniza)}.lista-equipo .engarce+.engarce{margin-top:8px}.lista-equipo .engarce b{color:var(--hueso)}.lista-equipo .pieza summary{padding:0;font-size:17px}
 .escalera span{display:inline-block;margin-right:16px;white-space:nowrap}.escalera small{font-size:14px;color:var(--ceniza)}
+
+/* Los espectros: una ficha por criatura, con su sitio lo primero. .luego: todavía no puedes ir a por ella */
+.por-nivel{margin-bottom:14px}.por-nivel~h2:first-of-type{margin-top:26px}.veredicto{margin-top:14px;font-size:19px}
+.criaturas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:30px 48px;margin-top:22px}.criaturas+h2{margin-top:48px}.criaturas+p{margin-top:36px}
+.criatura{display:grid;grid-template-columns:112px 1fr;gap:12px 18px;align-content:start;padding-top:18px;border-top:1px solid #26312e}
+.criatura .retrato{width:100%}.criatura .resto{grid-column:1/-1}.criatura .puesto{color:var(--oro);font-variant-numeric:lining-nums tabular-nums;margin-right:4px}.criatura .sitio{margin-top:4px;line-height:1.36}.criatura .sitio b{color:var(--alma)}
+.criatura .barra{display:block;height:9px;margin-bottom:9px}.criatura p+p{margin-top:9px}
+.criatura:target h3{color:var(--oro)}.criatura.luego .retrato{filter:grayscale(1) brightness(.62)}.criatura.luego :is(h3,.puesto,.sitio b){color:var(--ceniza)}.criatura.luego .sitio::after{content:"Todavía no: nivel " attr(data-n);display:block;color:var(--oro)}

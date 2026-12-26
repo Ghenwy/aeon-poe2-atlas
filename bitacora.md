@@ -645,3 +645,28 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 **Safari sin movimiento.** Con «Reducir movimiento», la escena se dibuja una sola vez. En la portada del móvil, más alta que la pantalla, WebKit perdía ese fotograma y quedaba el fondo negro. Ahora se guarda (`preserveDrawingBuffer`) cuando la escena está quieta.
 
 **Sin comprobar.** Un teléfono de verdad. El fallo de Safari se ha visto y arreglado en el WebKit de Playwright para Windows, no en un iPhone.
+
+## 26-12-2026 · Los mejores espectros y dónde encontrarlos
+
+Ghenwy miró la web en su móvil: se ve muy bien, pero no encontraba qué monstruos convertir en espectros, cuáles son los mejores ni dónde están. Estaba en una tabla con los sitios en inglés, a la que no llevaba ninguna guía, y en una frase a mitad de cada ficha.
+
+**De dónde sale cada cosa.**
+
+| Qué | De dónde |
+|---|---|
+| El orden | Nuestro: daño base por punto de Espíritu, con 100 para la Guardia vaal. `espectros.cjs` |
+| Los sitios | Los datos del juego que exporta Path of Building y la hoja de la wiki de espectros de Truditoru, que los ha capturado. Solo recomendamos los que salen en las dos |
+| Nombre, acto y nivel de cada zona | La tabla del juego que usa PathFinder. Una prueba los compara |
+| Cuánta gente lo lleva | poe.ninja, 124.032 personajes el 26-12-2026 |
+| Cómo se comporta en partida | Las notas de quienes los han probado, en esa misma hoja. Resumidas, no copiadas |
+
+**Decisiones.**
+
+- Los que tienen un ataque sin datos, o cuyo daño depende de cuántos proyectiles acierten, van aparte y sin número. Son cinco, y entre ellos está el más usado: el Cosechador de plaga, con 1.455 personajes. Con lo que sí sabemos de él daría 15 sobre 100, y publicarlo sería engañar.
+- Por qué lo llevan: Maxroll cambia la Guardia por el Cosechador desde el nivel 92, con un cinturón del Génesis que hace que los golpes salpiquen. Hasta entonces recomienda la Guardia, como nosotros.
+- La Avispa robasangre, 879 personajes, y casi todos los 348 del Elemental de sangre no son de ejércitos: el 95 % los sacrifica para lanzar hechizos.
+- El Excavador fervoroso salía el décimo y se inmola. El Emboscador del risco saldría el segundo y pasa más tiempo saltando que pegando. Están en «No te fíes de estos».
+- Path of Building no trae los monstruos nuevos de los actos 5 y 6. Con los datos de la wiki, los 55 que faltaban no superan a los de la lista por su ataque normal. El Subordinado entra porque sus probadores lo tienen entre los diez mejores.
+- Tu nivel lo pone `web/guia.js`: el último que diste en una guía o el del registro que leyó el optimizador. La página lo lee y no lo cambia.
+
+**Sin comprobar.** Ninguna de estas capturas la hemos hecho nosotros. Los costes de la 1.0 de los espectros pequeños los ha medido la wiki, no hay lista oficial.

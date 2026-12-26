@@ -42,6 +42,21 @@
   }
   pinta();
 })();
+// Los espectros. Con el último nivel que pusiste en una guía, o el de tu personaje si el optimizador ya leyó el registro, dice cuál es el mejor que puedes capturar y apaga los que te quedan lejos
+(() => {
+  const caja = document.querySelector('.por-nivel'); if (!caja) return;
+  const lee = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, { personajes = [], cual, leido } = lee('aeon-optimizador-v1'), rango = caja.querySelector('input'), fichas = [...document.querySelectorAll('.criatura')];
+  const tuyo = [...Object.values(lee('aeon-nivel')), { nivel: (personajes[cual] || personajes[0])?.nivel, cuando: +new Date(leido) }].filter(x => x.nivel).sort((a, b) => b.cuando - a.cuando)[0];
+  const pinta = n => {
+    caja.querySelector('output').textContent = rango.value = n; rango.style.setProperty('--p', (n - 1) / (rango.max - 1) * 100 + '%');
+    for (const f of fichas) f.classList.toggle('luego', +f.dataset.n > n);
+    const mejor = fichas.find(f => f.dataset.sitio && +f.dataset.n <= n);
+    caja.querySelector('.veredicto').innerHTML = mejor ? `El mejor que puedes capturar ya: <a href="#${mejor.id}">${mejor.querySelector('h3 [data-en]').textContent}</a>, en ${mejor.dataset.sitio}.` : `Todavía ninguno: Vincular espectro pide nivel ${fichas[0].closest('main').querySelector('[data-desde]').dataset.desde}.`;
+  };
+  const pon = n => pinta(Math.max(1, Math.min(+rango.max, n)));
+  rango.addEventListener('input', () => pon(+rango.value)); for (const b of caja.querySelectorAll('[data-p]')) b.onclick = () => pon(+rango.value + +b.dataset.p);
+  caja.hidden = false; if (tuyo) pon(tuyo.nivel); else { rango.value = rango.max; caja.querySelector('output').textContent = '¿?'; caja.querySelector('.veredicto').textContent = 'Ponlo y te digo cuál es el mejor que puedes capturar ya.'; }
+})();
 // Una clase con varias guías enseña solo la elegida. Sin JavaScript se ven todas seguidas.
 // Va lo último: lo de arriba enseña y esconde partes, y si se bajara antes se llegaría a otro sitio
 (() => {

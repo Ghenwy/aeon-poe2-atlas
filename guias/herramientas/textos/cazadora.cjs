@@ -108,7 +108,7 @@ module.exports = {
         ['Morvak y los demás jefes bestia', 'Morvak tiene el multiplicador de daño más alto de todos, pero un 40 % de su golpe es de fuego y acierta pocos críticos. Con él en el sitio del gorila, el ejército hace un 31 % menos. Rathbreaker y Caedron se quedan en lo mismo.'],
         ['El Emboscador del risco', 'Por lo que reserva sería la mejor bestia pequeña. Según la wiki de espectros pasa demasiado tiempo esquivando, así que en su sitio va una hormiga. Atado como espectro sí te sirve del nivel 22 al 34: es de lo que más rinde con el Espíritu que te sobra.'],
         ['La montura de rhoa', 'Cuesta 100 de Espíritu y está pensada para que dispares montada. Suelta pega poco: en el sitio del saqueador, el ejército hace un 21 % menos.'],
-        ['El Recolector de plagas', 'Lo lleva de segunda bestia el 36 % de los Caminantes espirituales. No podemos medirlo, porque a sus datos les falta un ataque. Si tienes uno con Aura de celeridad, úsalo.'],
+        ['El Cosechador de plaga', 'Está en El Acorazado y en la Cantera Mawdun, en el acto 2. Lo lleva de segunda bestia el 36 % de los Caminantes espirituales. No podemos medirlo, porque a sus datos les falta un ataque. Si tienes uno con Aura de celeridad, úsalo.'],
         ['Ciervos y lechuzas', 'Estampida vívida y Profusión primitiva, las otras ramas del Caminante, no son esbirros. Saltan cuando corres, atacas o esquivas tú, y se llevan los puntos de tus compañeros.']
       ]
     }

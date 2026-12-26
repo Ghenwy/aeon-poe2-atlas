@@ -1,0 +1,66 @@
+/* Los espectros que recomendamos, dónde está cada uno y cuáles no son lo que parecen. De aquí salen guias/espectros.html y el «dónde se captura» de cada guía.
+   El orden lo ponen las cuentas de espectros.cjs: daño por punto de Espíritu, y 100 es la Guardia vaal. En «sin-medir» están los que tienen un ataque que no sale en los datos, o cuyo daño depende de cuántos proyectiles acierten: esos no llevan número.
+   Cada sitio está en los datos del juego y en la hoja de la wiki de espectros, que lo ha comprobado en partida. La nota resume lo que cuentan sus probadores y lo que dicen los datos.
+   quienes: la criatura y, si la hay, otra con los mismos números. t: sus claves en tropas.cjs. zonas: por su nombre en inglés, como en lugares.cjs. donde: si no sale en la campaña */
+const S = require('./espectros.cjs'), { zona } = require('./lugares.cjs'), { TROPAS } = require('./tropas.cjs');
+const GRUPOS = {
+  mejor: ['El mejor', ''],
+  'muy-buenos': ['Muy buenos', 'La mitad de daño que una Guardia por el mismo Espíritu, y aun así por delante de todos los demás.'],
+  'a-mano': ['Buenos, según por dónde vayas', 'Entre estos hay poca diferencia. Quédate con el que te pille de camino.'],
+  'sin-medir': ['Los que otros defienden y no sabemos medir', 'A sus datos les falta un ataque, o su daño depende de cuántos proyectiles acierten. No les ponemos número: te decimos quién los lleva.']
+};
+// gente: personajes que lo llevan en la clasificación de poe.ninja, el día de GENTE
+const GENTE = { fecha: '26-12-2026', de: 124032 };
+const LISTA = [
+  { grupo: 'mejor', id: 'guardia-vaal', lejos: 1, gente: 576, quienes: [{ es: 'Guardia vaal', en: 'Vaal Guard', de: 'VaalGuardMortarLiving', t: ['guardia'], zonas: ['Utzaal', 'Library of Kamasa'] }],
+    nota: 'Cada dos segundos lanza una granada que pega 4,4 veces su daño y alcanza a todo el grupo. Hay varias con el mismo nombre: la tuya es la que tira granadas, no la del arco ni la de la lanza. Es lenta, y la granada tarda segundo y medio en estallar.' },
+  { grupo: 'muy-buenos', id: 'hormiga-del-acto-6', gente: 41, quienes: [{ es: 'Hormiga picadora, la pálida', en: 'Serrated Vermin', de: 'Serrated Vermin', t: ['picadora'], zonas: ['Nexus of Nightmare'] }],
+    nota: 'Muerde cada 0,69 segundos: ningún otro animal ataca más deprisa. Sale al final de la campaña.' },
+  { grupo: 'muy-buenos', id: 'hormiga-del-acto-3', gente: 22, quienes: [{ es: 'Hormiga picadora, la rojiza', en: 'Nettle Ant', de: 'NettleAntSummoned', t: ['hormiga', 'hormigaDomada'], zonas: ['Jungle Ruins', 'Infested Barrens'] }],
+    nota: 'La hermana pequeña, treinta niveles antes. Muerde igual de deprisa y con menos fuerza. Cámbiala por la pálida cuando llegues al acto 6.' },
+  { grupo: 'muy-buenos', id: 'elemental-de-sangre', quienes: [{ es: 'Elemental de sangre', en: 'Blood Elemental', de: 'LiquidElementalBlood', t: ['sangre'], zonas: ['Aggorat'] }],
+    nota: 'No anda suelto. Lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que ella lo apuñale: lo que sale es él. Pega despacio y durísimo, y tiene más del triple de vida que una Guardia.' },
+  { grupo: 'a-mano', id: 'asesino-orok', quienes: [{ es: 'Asesino orok', en: 'Orok Throatcutter', de: 'CannibalTribeDagger', zonas: ['Sandswept Marsh', 'The Venom Crypts'] }, { es: 'Asesino azak', en: 'Azak Throatcutter', de: 'VaalSavageDagger_', zonas: ['The Matlan Waterways', 'The Azak Bog'] }],
+    nota: 'Corre y ataca deprisa. No tiene nada más que su golpe normal, y le basta.' },
+  { grupo: 'a-mano', id: 'saqueador-del-clan-del-sol', quienes: [{ es: 'Saqueador del clan del sol', en: 'Sun Clan Scavenger', de: 'HyenaCentaurSpear', t: ['saqueador', 'carronero'], zonas: ['Vastiri Outskirts', 'The Bone Pits'] }],
+    nota: 'Mitad hiena, con lanza. Tiene el doble de vida que una Guardia, corre y arroja la lanza más o menos una vez por pelea. Es de los primeros que puedes llevar.' },
+  { grupo: 'a-mano', id: 'soldado-de-terracota', gente: 16, quienes: [{ es: 'Soldado de terracota', en: 'Terracotta Soldier', de: 'TerracottaGuardianSceptre', t: ['terracota'], zonas: ['The Lost City'] }],
+    nota: 'Anda despacio y aguanta: un 54 % más de vida que una Guardia. El de Las puertas de Halani pide el doble de Espíritu, y ese no te conviene.' },
+  { grupo: 'a-mano', id: 'jabali-colmillo-siniestro', quienes: [{ es: 'Jabalí colmillo siniestro', en: 'Diretusk Boar', de: 'GoreCharger', t: ['colmillo', 'jabali'], zonas: ['Infested Barrens', 'Chimeral Wetlands'] }],
+    nota: 'Embiste cada pocos segundos, y ese golpe es el que más duele.' },
+  { grupo: 'a-mano', id: 'avispa-abrumadora', gente: 71, quienes: [{ es: 'Avispa abrumadora', en: 'Swarming Wasp', de: 'TwilightOrderPlagueSwarm', t: ['avispon'], zonas: ['Arastas'] }, { es: 'Enjambre de plaga', en: 'Plague Swarm', de: 'PlagueSwarm', t: ['plaga'], zonas: ['Mawdun Quarry', 'Dreadnought'] }],
+    nota: 'De los más baratos. Vuela: llega a todas partes y no ocupa sitio alrededor de un jefe.' },
+  { grupo: 'sin-medir', id: 'cosechador-de-plaga', gente: 1455, quienes: [{ es: 'Cosechador de plaga', en: 'Plague Harvester', de: 'PlagueBringer', t: ['recolector'], zonas: ['Dreadnought', 'Mawdun Quarry'] }, { es: 'Avispa gigante', en: 'Gargantuan Wasp', de: 'TwilightOrderPlagueBringer', zonas: ['Arastas'] }],
+    nota: 'El que más llevan los ejércitos de la clasificación. Corre, tiene el doble de vida que una Guardia y se cura al pegar. Es para el final del todo: Maxroll cambia la Guardia por él desde el nivel 92, con un cinturón que hace que los golpes de tus esbirros salpiquen.' },
+  { grupo: 'sin-medir', id: 'fanatico-de-la-chispa', lejos: 1, gente: 404 + 89, quienes: [{ es: 'Fanático de caos', en: 'Chaos Zealot', de: 'VaalFlayedSpearLightningUltimatium_', zonas: ['The Temple of Chaos'] }, { es: 'Fanático potenciado', en: 'Powered Zealot', de: 'VaalZealotSpearLightning', zonas: [], donde: 'mapas con grupos de vaal' }],
+    nota: 'Lanza Chispa. Casi todos le ponen {Wildshards II} y {Pierce III}, para que atraviese grupos enteros. Hay varios con el mismo nombre, que van con dagas, bastón o lanza: el bueno suelta chispas y, de vez en cuando, una bola grande de rayo azul.' },
+  { grupo: 'sin-medir', id: 'subordinado', gente: 119, quienes: [{ es: 'Subordinado', en: 'Subservant', coste: 32, zonas: ['Den of Pleasure'] }],
+    nota: 'Nuevo en la 1.0. Salta encima del enemigo una y otra vez, y ese salto no está en los datos. La wiki de espectros lo tiene entre sus diez mejores.' },
+  { grupo: 'sin-medir', id: 'arquera-cultista', lejos: 1, gente: 7, quienes: [{ es: 'Arquera cultista', en: 'Cultist Archer', de: 'PictFemaleBow', zonas: ['Freythorn'] }],
+    nota: 'Hace daño de caos desde lejos y deja caer flechas tóxicas sobre todo el grupo. También está entre los diez de la wiki. Vive en el acto 1, así que tocará volver a por ella.' },
+  { grupo: 'sin-medir', id: 'cangrejo-tropical', lejos: 1, gente: 39, quienes: [{ es: 'Cangrejo tropical, el grande', en: 'Quill Crab', de: 'QuillCrabBigTropical', zonas: ['Whakapanu Island'] }],
+    nota: 'Dispara ráfagas de púas que congelan. Hay dos tamaños: el grande tiene más vida y pega más.' }
+];
+// Los que salen altos en la tabla o en la clasificación y no te sirven
+const NO = [
+  { es: 'Excavador fervoroso', en: 'Zealous Excavator', nota: 'Las cuentas lo ponen arriba, pero se inmola. Mientras revive, no pega nadie.' },
+  { es: 'Emboscador del risco', en: 'Crag Leaper', nota: 'Según los datos sería el segundo. En partida pasa más tiempo saltando que pegando. Úsalo de apaño en el acto 2 si tu guía te lo pide, y nada más.' },
+  { es: 'Arbalestero levantado', en: 'Risen Arbalest', nota: 'Dispara bien, pero anda tan despacio que lo dejas atrás.' },
+  { es: 'Avispa robasangre', en: 'Bloodthief Wasp', nota: 'La llevan 879 personajes, y casi ninguno en un ejército: la sacrifican para lanzar sus hechizos. Apenas hace daño.' }
+];
+const DESDE = 22; // Vincular espectro no se talla antes
+const norma = f => f.d.total / S.T * (1 + (f.m.critChance || 5) / 100) / 1.05 / S.coste(f.m.spectreReservation), fila = de => { const f = S.filas.find(f => f.id === de || f.id.endsWith('/' + de)); if (!f) throw Error('Criatura sin datos: ' + de); return f; };
+const TOPE = norma(fila('VaalGuardMortarLiving')), indice = f => norma(f) / TOPE * 100;
+let puesto = 0;
+for (const x of LISTA) {
+  const [q] = x.quienes; for (const c of x.quienes) { c.sitios = c.zonas.map(zona); c.nivel = Math.min(...c.sitios.map(z => z.nivel)); }
+  x.coste = q.coste || S.coste(fila(q.de).m.spectreReservation); x.daño = x.grupo === 'sin-medir' ? null : Math.round(indice(fila(q.de)));
+  x.desde = Math.max(DESDE, Math.min(...x.quienes.map(c => c.nivel))); x.puesto = x.daño ? ++puesto : null;
+}
+const enumera = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l.at(-1);
+// «Utzaal y Biblioteca de Kamasa, acto 3». Dos zonas de actos distintos dicen cada una el suyo
+const sitio = c => { if (c.donde) return c.donde; const actos = new Set(c.sitios.map(z => z.acto)); return actos.size === 1 ? `${enumera(c.sitios.map(z => z.es))}, acto ${c.sitios[0].acto}` : enumera(c.sitios.map(z => `${z.es}, acto ${z.acto}`)); };
+// De qué criatura sale cada tropa de tropas.cjs, dónde está y en qué parte de la página se cuenta. Los gorilas no se capturan: solo se doman
+const DOMADAS = { sargento: { donde: 'el mapa Ciudad vaal' }, punoplateado: { sitios: [zona('Jungle Ruins')] } }, CAPTURAS = Object.fromEntries(LISTA.flatMap(x => x.quienes.flatMap(c => (c.t || []).map(t => [t, { ...c, ficha: x.id }]))));
+const captura = t => { const c = DOMADAS[t] || CAPTURAS[t]; return c ? { es: TROPAS[t].es.replace('Espectro: ', ''), doma: !!TROPAS[t].pct, sitio: sitio(c), ficha: c.ficha || 'domar' } : null; };
+module.exports = { GRUPOS, LISTA, NO, GENTE, DESDE, captura, sitio, enumera };
