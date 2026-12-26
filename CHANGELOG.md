@@ -2,6 +2,13 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## Sin publicar
+
+### En todas partes
+
+- **La web suelta la memoria de la gráfica al cambiar de página.** Después de abrir muchas, un móvil podía cerrar la pestaña.
+- En el optimizador, el árbol se mueve a la misma velocidad en cualquier pantalla.
+
 ## 26-12-2026 · El Mercenario y sus granaderos
 
 ### Portal · 0.7.0

@@ -372,7 +372,11 @@ Las Guardias vaal ganan y no entran: son el ejército de la Bruja. La guía lo d
 
 **Comprobado.** Las posiciones de todos los elementos de nueve páginas en los dos motores, comparadas con Chrome a 390 y 1440 píxeles. Y todos los botones de esas páginas en Firefox.
 
-**Sin comprobar.** Un iPhone de verdad, y Firefox con su propia ventana y la gráfica del equipo.
+**Comprobado después.** El optimizador entero en los dos motores y a tres anchos, con personajes inventados. PathFinder: el Atlas, «¿Qué me dejo atrás?» y las mejoras.
+
+**La memoria.** Al pasar de una página a otra, el navegador guarda las anteriores con su gráfica: 24 páginas ocupaban 1,8 GB. Ahora cada una la suelta al salir y se vuelve a cargar si regresas. Se queda en 0,2.
+
+**Sin comprobar.** Un iPhone de verdad, y Firefox con la gráfica del equipo. Sin ventana, Firefox 141 se cierra de vez en cuando al cambiar de página muy deprisa con las luces encendidas, unas decenas de páginas después. Con las luces apagadas no ha pasado.
 
 ## 26-12-2026 · El optimizador, recorrido como un jugador nuevo
 
