@@ -616,6 +616,6 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 
 **El Espíritu de los jefes.** «¿Vas bien?» contaba los 30 de Ignagduk desde el 37, y su pantano es de nivel 40: en el 38 salían uno o dos esbirros de más. Los 40 del Corazón de la plaga llegan en el 58, no en el 55. Otra prueba compara esos niveles con las zonas de PathFinder.
 
-**Pendiente.** El Mago de tormentas se puede tallar desde el 41. Con una primera cuenta, sube entre un 15 y un 25 % el daño de los nueve ejércitos de la Bruja en campaña. La etapa de campaña todavía no lo lleva: solo lo dice el paso.
+**El Mago de tormentas, también en campaña.** Se puede tallar desde el 41 y lo decía el paso, pero la etapa de campaña de la Bruja no lo contaba. Contra un monstruo de nivel 45, uno solo electrocuta el 55 % del tiempo, y con la asistencia Electrocución, ocho de cada diez segundos. Los nueve ejércitos suben entre un 3 y un 14 %: el que menos, los zombis; los que más, los dos de Pirómanos. El que manda en campaña es el del Liche, así que el índice de las demás clases baja entre dos y cinco puntos sin que su daño cambie.
 
 **Sin comprobar.** Cuántos puntos de pasivas se tienen entre el 45 y el 87. Contamos los 24 de las misiones repartidos hasta el 87.

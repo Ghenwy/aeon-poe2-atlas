@@ -115,7 +115,7 @@
   },
   {
    "id": "intelligence2",
-   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Defensor pesado\nElige Destreza"
   },
   {
    "id": "energy_shield42__",
@@ -303,7 +303,7 @@
   },
   {
    "id": "intelligence51",
-   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Señor de los horrores\nElige Destreza"
+   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "minion_offence7",
@@ -1139,7 +1139,7 @@
      "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
      "level_interval": [
       1,
-      32
+      44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
     },
@@ -1150,14 +1150,6 @@
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gem/SupportGemMuster",
-     "level_interval": [
-      33,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
@@ -1174,6 +1166,14 @@
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
