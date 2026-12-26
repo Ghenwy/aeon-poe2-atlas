@@ -249,9 +249,9 @@ raiz(.028, 1.120, .55, .070, 1)
 raiz(-.040, 1.130, -.60, .070, 1)
 
 # ---------- ropa: calzón, vendas, falda de lana y musgo, sogas
-lana = tela('lana', (.050,.060,.032), (.015,.019,.011), .95)
-musgo = tela('musgo', (.075,.098,.040), (.022,.030,.014), 1.15)
-pano = tela('paño', (.080,.054,.034), (.024,.017,.012), 0)
+lana = tela('lana', (.098,.118,.058), (.030,.038,.020), .95)
+musgo = tela('musgo', (.120,.165,.058), (.036,.052,.020), 1.15)
+pano = tela('paño', (.105,.074,.047), (.034,.024,.016), 0)
 venda_ = metal('venda', (.150,.120,.066), (.048,.040,.024), .92, .5)
 soga = metal('soga', (.27,.205,.115), (.090,.062,.035), .9, .5)
 rama = metal('raíz', (.125,.078,.044), (.038,.024,.015), .82, .48)
@@ -318,16 +318,17 @@ for lado, s in LADO.items():
         n = x*math.cos(a)+e.cross(x)*math.sin(a)
         l.append((co.lerp(mu,f)+n*(.040-.012*f), -e*.9+n*u_(.35,.8)+Vector((0,0,-.25)), n, u_(.042,.075), tinte()))
     for k in range(3): cuerda([co.lerp(mu,.46+.17*k)+(x*math.cos(j*1.047)+e.cross(x)*math.sin(j*1.047))*(.0445-.0045*k) for j in range(7)], .0060, soga, 24, 2, 12)
-for k in range(150):
+for k in range(230):
     a = u_(0,2*math.pi)
     n = Rz@Vector((math.cos(a),math.sin(a),0))
-    l.append((C_(a,u_(-.055,.012),1.06), n*.42+Vector((u_(-.25,.25),0,-1)), n+Vector((0,0,.35)), u_(.060,.115), tinte()))
+    baja = u_(-.15,.012)
+    l.append((C_(a,baja,1.07-baja*1.1), n*.42+Vector((u_(-.25,.25),0,-1)), n+Vector((0,0,.35)), u_(.070,.130), tinte()))
 hojas(l, hoja)
 l = []
 for lado, s in LADO.items():
     o_ = manos[lado]
     for k in range(17):
-        a, h = u_(0,2*math.pi), u_(.03,.46)
+        a, h = u_(0,2*math.pi), u_(.03,.34)
         r = .035+.20*h
         l.append((o_+Vector((r*math.cos(a)+s*.10*h,r*.7*math.sin(a)-.05,h)), Vector((u_(-1,1),u_(-1,1),u_(-.4,1))), Vector((u_(-1,1),u_(-1,.2),u_(-1,1))), u_(.026,.052), u_(0,1)))
 hojas(l, viva, .5, .40)
@@ -351,7 +352,7 @@ for r, z, n, lo in ((.098,1.405,9,.040),(.118,1.375,7,.052)):
         g = 1-.10*abs(k-(n-1)/2)
         tubo([p, p+Vector((0,-.007,-lo*.5*g)), p+Vector((0,-.002,-lo*g))], lambda f: .0068*g*(1-f)**.6+.0004, marfil_, n=12, seg=8)
 
-plato(alto=2.30, centro=1.03, res=(int(1040*esc),int(1040*esc)), cam_z=1.05, dist=5.2)
+plato(alto=2.42, centro=1.10, res=(int(1040*esc),int(1090*esc)), cam_z=1.05, dist=5.2)
 luz('AREA', (-1.1,-1.9,1.9), 98, (1,.82,.62), .9, (0,0,1.1))
 for lado, s in LADO.items():
     luz('POINT', manos[lado]+Vector((-s*.03,-.12,.12)), 3.2, VERDE, .06, grupo='f')
