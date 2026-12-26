@@ -1,6 +1,6 @@
 /* El ejército mientras subes: a cada nivel, el Espíritu que tienes, de dónde sale y cuántos esbirros te caben.
    Es la cuenta de la etapa de campaña con lo que ya se puede llevar ese día: la ruta hasta ahí, las mismas piezas y las mismas gemas, cada una desde su nivel. En el 45 da lo mismo que esa etapa */
-const { TROPAS, calcula } = require('./ejercito.cjs'), { E, TRAMOS, elige, sube } = require('./equipo.cjs'), { suma } = require('./arbol.cjs'), { nivelGema } = require('./atributos.cjs'), { grafo } = require('./motor.cjs'), { builds } = require('./plan-calculo.cjs');
+const { TROPAS, calcula } = require('./ejercito.cjs'), { E, TRAMOS, elige, sube } = require('./equipo.cjs'), { suma } = require('./arbol.cjs'), { nivelGema } = require('./atributos.cjs'), { grafo } = require('./motor.cjs'), { builds } = require('./plan-calculo.cjs'), { UNICO, ENGARCE } = require('./lista-equipo.cjs'), O = require('./objetos.cjs');
 const NIVELES = [12, 16, 22, 26, 34, 38, 45], PRIMERA = 22, SEGUNDA = 38; // PRIMERA y SEGUNDA: cuándo llegan los dos primeros pares de puntos de ascendencia
 // Puntos de pasivas a cada nivel: uno por nivel y los que han dado las misiones hasta ahí
 const puntos = n => n - 1 + (n < 14 ? 2 : n < 24 ? 5 : n < 33 ? 8 : n < 40 ? 12 : 16);
@@ -15,6 +15,8 @@ const LEAPER = { es: 'Emboscadores del risco', reserva: 22 }, PROVISIONAL = {
 const VARIOS = { arma: 'Arma viviente', tirador: 'Tiradores esqueleto', guerrero: 'Guerreros esqueleto', piromano: 'Pirómanos esqueleto', segador: 'Desgarradores esqueleto', eterno: 'Zombis', guardia: 'Guardias vaal', hormiga: 'Hormigas picadoras', saqueador: 'Saqueadores del clan del sol', plaga: 'Enjambres de plaga', colmillo: 'Jabalíes colmillo siniestro', sangre: 'Elementales de sangre', terracota: 'Soldados de terracota' };
 // Lo que da cada fuente de Espíritu antes del 45. Los jefes: el rey de las nieblas, en una zona de nivel 11, e Ignagduk, en una de 36. El cetro, con algo de Espíritu aumentado desde el 16
 const DA = { misiones: n => n < 37 ? 30 : 60, cetro: n => n < 16 ? 100 : 125, 'Runa de la floración': n => n < 15 ? 0 : 50 - Math.floor(n / 2) };
+// Los únicos y los engarces cuentan desde el nivel que piden, y el cetro da los niveles de esbirros que ya pueden salir en uno de ese nivel
+const enIngles = de => UNICO[de] || ENGARCE[de], pide = de => UNICO[de] ? O.unico(UNICO[de]).nivel : ENGARCE[de] ? O.engarce(ENGARCE[de]).nivel : 1, delCetro = n => Math.max(...O.tramos('Offhand1', 'nivel').filter(x => x.o <= n).map(x => x.a));
 // De dónde sale un total de Espíritu: cada pieza, lo que suma un porcentaje sobre ellas y, si falta algo, el árbol
 const deDonde = ({ espiritu, pctEspiritu = [] }, total) => { const plano = espiritu.filter(x => x.n), suma = l => l.reduce((s, x) => s + x.n, 0), l = [...plano, ...pctEspiritu.map(x => ({ de: x.de, n: Math.round(suma(plano) * x.n / 100) }))], resto = total - suma(l); return resto > 0 ? [...l, { de: 'arbol', n: resto }] : l; };
 function subida(id, seq) {
@@ -24,7 +26,8 @@ function subida(id, seq) {
     let q = b.equipo.campana;
     // La Mano de lágrimas negras llega con los zombis, y la armadura normal del Herrero, con la segunda ascendencia: hasta entonces, el equipo de todos
     if ((id === 'bruja-zombis' && n < llega('eterno')) || (id === 'guerrero-herrero' && n < SEGUNDA)) q = { ...q, nivel: todos.nivel, espiritu: todos.espiritu, pctEspiritu: [] };
-    q = { ...q, espiritu: q.espiritu.map(x => ({ ...x, n: DA[x.de] ? DA[x.de](n) : x.n })), nivel: q.nivel.map(x => /^gema a nivel/.test(x.de) ? { ...x, n: nivelGema(n) - 20 } : x) };
+    q = { ...q, espiritu: q.espiritu.map(x => ({ ...x, n: DA[x.de] ? DA[x.de](n) : x.n })), nivel: q.nivel.map(x => /^gema a nivel/.test(x.de) ? { ...x, n: nivelGema(n) - 20 } : x.de === 'cetro' ? { ...x, n: Math.min(x.n, delCetro(n)) } : x) };
+    q = Object.fromEntries(Object.entries(q).map(([k, l]) => [k, Array.isArray(l) && k !== 'plan' ? l.filter(x => pide(x.de) <= n) : l]));
     // Con el arma de subir solo cabe una cosa. La Cazadora ya sigue la ruta: con Relación de confianza, el enjambre pasa a reservar más y necesita Amanecer envolvente
     if (antes) q = { ...q, espiritu: q.espiritu.filter(x => x.de === 'misiones' || (b.clase === 'Huntress' && x.de === 'Amanecer envolvente')), pctEspiritu: [], efi: [], ...(b.clase === 'Huntress' ? {} : { masEfi: [] }) };
     const plan = antes ? [{ t: b.clase === 'Warrior' ? 'estandarte' : 'enjambre', sop: [] }] : q.plan.flatMap(g => {
@@ -32,7 +35,8 @@ function subida(id, seq) {
       return [{ ...g, t, ...(p && p.es ? { es: p.es, reserva: p.reserva / TROPAS[t].coste } : {}), sop: g.sop.length ? elige((b.sube || {})[t] || sube(t), tramo) : [] }];
     });
     const r = calcula({ ...q, plan }, S, b.perfil), filas = r.filas.map((f, i) => ({ t: f.t, uds: f.uds, coste: f.coste, grueso: antes || plan[i].n === 'resto' || !!TROPAS[f.t].pct || f.t === 'eterno', uno: antes || !!TROPAS[f.t].pct, es: plan[i].es || (TROPAS[f.t].pct || !VARIOS[f.t] ? f.es : VARIOS[f.t]) })).filter(f => f.uds);
-    return { nivel: n, antes, espiritu: r.espiritu, libre: Math.round(r.libre), fuentes: deDonde(q, r.espiritu), filas };
+    const piezas = [...new Set(Object.entries(q).flatMap(([k, l]) => Array.isArray(l) && k !== 'plan' ? l.map(x => enIngles(x.de)) : []).filter(Boolean))];
+    return { nivel: n, antes, piezas, espiritu: r.espiritu, libre: Math.round(r.libre), fuentes: deDonde(q, r.espiritu), filas };
   });
 }
 module.exports = { subida, deDonde, puntos };
