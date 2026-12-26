@@ -9,11 +9,11 @@ const SOP = {
 const ENJAMBRE = { plaga: ['Culling Strike II', "Uruk's Smelting", 'Rage III', 'Impale', 'Overabundance I'], arena: ['Culling Strike II', "Uruk's Smelting", 'Rage III', 'Overabundance I', 'Minion Mastery'] };
 const GRUESO = { plaga: porEtapa('hormiga', 'picadora', 'picadora'), arena: () => 'sangre' };
 const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
-/* El equipo de referencia sin esqueletos, el mismo que el de la Exploradora: un Cetro de augurio excepcional con dos Ídolos del primate, y dos Runas de liderazgo en Chober Chaber. Contra jefes, además, Desesperación a mano.
+/* El equipo de referencia sin esqueletos, el mismo que el de la Exploradora: un Cetro de augurio excepcional con dos Ídolos del primate, y una Runa de liderazgo en el Timbre. Contra jefes, además, Desesperación a mano.
    botas: la variante que cambia los Huesos de Ullr por la Picada de escarabajo. ofrenda: la que gasta algo de Espíritu en dos guerreros */
 const base = (e, { botas, ofrenda }) => mezcla(quita(E.muertos[e], ['ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo', ...(ofrenda ? [] : ['Ofrenda de dolor']), ...(botas ? ['Huesos de Ullr'] : [])]), {
-  extra: tarde(e, [{ de: 'Runas de liderazgo', n: porEtapa(0, 10, 20)(e), como: 'ray', base: 'fis' }]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]),
-  enemigo: { siempre: { critico: MALICIA[e], ...(e === 'campana' ? {} : { choque: porEtapa(0, 11, 19)(e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) }
+  extra: tarde(e, [{ de: 'Runa de liderazgo', n: 10, como: 'ray', base: 'fis' }]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]),
+  enemigo: { siempre: { critico: MALICIA[e], ...(e === 'campana' ? {} : { choque: porEtapa(0, 11, 16)(e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) }
 });
 const g = (e, t, x, sop = SOP[t]) => ({ t, ...x, sop: engarces(e, sop, t) });
 /* usaOrdenes: en campaña no hay recuperación para que un Engaño alcance al clon del anterior y la cadena se corta: contamos la mitad. discipula: la única ascendencia con genios */

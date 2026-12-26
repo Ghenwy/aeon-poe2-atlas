@@ -72,13 +72,13 @@ Es la base de sus [cuatro ejércitos de animales](clases/druida.html). Cada piez
 
 | Pieza | Qué pasa | Cuánto vale |
 |---|---|---|
-| Huecos de vial vacíos | Flujo sagrado da 40 de Espíritu por cada uno, hasta seis. [Dato] Contamos cuatro en campaña y en mapas, y cinco al final: el medallón del Valle de los titanes, dos del cinturón, la Runa de liberación en el arma y el Ídolo de Maxarius en la armadura | Sin ellos, entre un 25 y un 27 % menos. [Cálculo] |
+| Huecos de vial vacíos | Flujo sagrado da 40 de Espíritu por cada uno, hasta seis. [Dato] Contamos cuatro: el medallón del Valle de los titanes, dos del cinturón y uno más, que da la Runa de liberación en el arma mientras subes y el Ídolo de Maxarius en la armadura desde mapas | Sin ellos, entre un 22 y un 27 % menos. [Cálculo] |
 | Furia que se reparte | Manantial furioso la deja al máximo, en 43, y Furia dominante, ungida, da a los esbirros un 1 % de daño por punto y un 2 % de velocidad de ataque por cada cinco. [Dato] | Sin las dos, un 15 % menos. [Cálculo] |
 | Rayo de las runas | Cada Runa de liderazgo mayor da un 10 % del daño físico como rayo. [Dato] La probabilidad de electrocutar depende del rayo total, no de cada golpe. El Hormiguero da unos 50 por segundo | El enemigo recibe un 20 % más algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Hace innecesario al Mago de tormentas. [Cálculo] |
 | Efecto chamánico | Con Sabiduría de los maji, el Ídolo del adulador da además un 20 % del daño como caos a todos los aliados, no solo a los compañeros. [Dato] | |
 | Malicia | La da el Cetro de augurio, desde nivel 16. Cada medio segundo aplica debilidad crítica a todo lo que tienes cerca, y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico total de quien le pegue. En sus datos no aparece ninguna reserva de Espíritu. [Dato] | Con un Cetro temporal en su lugar, que da hasta un 8 % de velocidad, un 10 % menos. [Cálculo] |
 
-**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Guerreros esqueleto tallados, que juntos cuestan menos de 30 de Espíritu, los cuatro ejércitos hacen entre un 37 y un 44 % más de daño contra jefes y un 2 o un 3 % menos andando. [Cálculo]
+**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Guerreros esqueleto tallados, que juntos cuestan menos de 30 de Espíritu, los cuatro ejércitos hacen entre un 42 y un 43 % más de daño contra jefes y un 2 o un 3 % menos andando. [Cálculo]
 
 **Hambre primigenia no.** Duplica la furia máxima, pero anula todos sus efectos, también lo que Furia dominante da a los esbirros. Así lo entiende Path of Building. [Dato]
 
@@ -98,7 +98,7 @@ Tres manadas a la vez y una cadena que casi triplica su daño: ×2,9 en mapas y 
 
 Son 19 animales por 60 de Espíritu. A cambio, la manada solo ataca si has pegado cuerpo a cuerpo en los últimos 4 segundos o se lo ordenas. [Dato] No es andar y mirar: es entrar tú delante.
 
-El casco cuesta 3,8 orbes de caos y el talismán 0,08. Diez personajes de poe.ninja llevan los dos. Con su propio árbol ya buscado se queda en 16 sobre 100 andando y en 22 contra jefes, así que no tiene guía. [Cálculo]
+El casco cuesta 3,8 orbes de caos y el talismán 0,08. Diez personajes de poe.ninja llevan los dos. Con su propio árbol ya buscado se queda en 16 sobre 100 andando y en 25 contra jefes, así que no tiene guía. [Cálculo]
 
 ## Cazadora: cada bestia mejora a las demás
 
@@ -124,13 +124,13 @@ Es la base de sus [dos ejércitos](clases/hechicera.html). Kelari obedece órden
 | Pieza | Qué pasa | Cuánto vale |
 |---|---|---|
 | Engaño de Kelari, en cadena | Explota donde apuntes y deja un clon 4 segundos. El uso siguiente hace explotar también al clon, y cada uno seguido pega un 50 % más, hasta el 300 %. Guarda tres usos. [Dato] | Más de la cuarta parte del daño contra jefes. Andando no se cuenta. [Cálculo] |
-| Picada de escarabajo (botas, nivel 16) | Sale un escarabajo cada 2 segundos, y dos más por cada cadáver, uno cada 1,2 segundos. Corren hacia el enemigo y explotan sin que hagas nada: matan, hay más cadáveres y salen más. [Dato] | En lugar de los Huesos de Ullr, un 15 % menos andando; un 11 %, si nunca faltan cadáveres. En campaña, de un 3 a un 14 % menos. [Cálculo] |
+| Picada de escarabajo (botas, nivel 16) | Sale un escarabajo cada 2 segundos, y dos más por cada cadáver, uno cada 1,2 segundos. Corren hacia el enemigo y explotan sin que hagas nada: matan, hay más cadáveres y salen más. [Dato] | En lugar de los Huesos de Ullr, un 15 % menos andando; un 10 %, si nunca faltan cadáveres. En campaña, de un 3 a un 14 % menos. [Cálculo] |
 | Maldición de Kelari | Saca dos escarabajos de cada cadáver, que te siguen hasta que los mandas a explotar todos a la vez. Pegan más que los de las botas. [Dato] | Sin contar |
 | Control de Kurgal (asistencia de linaje) | Un 30 % del daño de Kelari como caos, además del suyo. [Dato] | |
 
 Las botas cuestan un orbe exaltado. En poe.ninja, el 26-12-2026, las llevaban 51 personajes, y solo tres tenían la Maldición. Lo que no se sabe es cuántos cadáveres llegan a tiempo para los dos. [Jugando]
 
-**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, cerca de un 36 % más de daño contra jefes. [Cálculo]
+**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 34 % más de daño contra jefes. [Cálculo]
 
 ## Mercenario: lo que esconde la calidad de una gema
 
@@ -148,7 +148,7 @@ Es la base de sus [dos ejércitos](clases/mercenario.html). Taumaturgia avanzada
 | Exhumar | Un 30 % más de velocidad de ataque |
 | Clérigos y Brutos | Un 20 % menos de daño recibido, y un 30 % más de vida |
 
-A eso se suman dos niveles para todo lo que pida Inteligencia, con Implantes neurológicos. Con granaderos, el Legionario hace un 18 % más que el Estratega y casi un 60 % más que un Cazador de brujas, a quien nada de lo suyo le llega a un esbirro. [Cálculo]
+A eso se suman dos niveles para todo lo que pida Inteligencia, con Implantes neurológicos. Con granaderos, el Legionario hace un 14 % más que el Estratega y casi un 60 % más que un Cazador de brujas, a quien nada de lo suyo le llega a un esbirro. [Cálculo]
 
 **Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 15 % más de daño contra jefes. [Cálculo]
 
@@ -160,9 +160,9 @@ Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los soldados 
 |---|---|---|
 | Estandarte de guerra | Cada golpe tuyo da gloria según a quién: 1 uno normal, 10 un jefe. Con 100 lo plantas, y quien esté al lado hace un 25 % más de daño de ataques y ataca un 25 % más rápido. [Dato] | Un tercio del daño contra jefes. [Cálculo] |
 | Runa de renombre, en los guantes, y Pasión de Daresso, asistencia de linaje | La runa da un 50 % más de gloria y la asistencia pide la mitad. [Dato] El 26-12-2026 costaban 3 orbes de caos y 5 exaltados | Con Duración prolongada, basta un golpe cada cuatro segundos para que no se caiga. Sin ellas, uno cada segundo y poco. [Cálculo] |
-| Foco sísmico, Intimidación y Roca escurridiza II | Cada mazazo deja un pilar, hasta nueve. El grito los revienta, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. [Dato] | Entre un 6 y un 7 % más contra jefes. No está en la tabla. [Cálculo] |
-| Forma descomunal, del Titán | Las pasivas pequeñas dan un 50 % más, también las de esbirros. Las de atributo, no. [Dato] | Un 10 % más que el Herrero de Kitava y un 23 % más que el Adalid de guerra. [Cálculo] |
-| Tributo a Utula, del Herrero de Kitava | Un 30 % más de Espíritu si en el pecho llevas una armadura normal. [Dato] | Dos soldados más. [Cálculo] |
+| Foco sísmico, Intimidación y Roca escurridiza II | Cada mazazo deja un pilar, hasta nueve. El grito los revienta, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. [Dato] | Entre un 7 y un 8 % más contra jefes. No está en la tabla. [Cálculo] |
+| Forma descomunal, del Titán | Las pasivas pequeñas dan un 50 % más, también las de esbirros. Las de atributo, no. [Dato] | Un 12 % más que el Herrero de Kitava y un 23 % más que el Adalid de guerra. [Cálculo] |
+| Tributo a Utula, del Herrero de Kitava | Un 30 % más de Espíritu si en el pecho llevas una armadura normal. [Dato] | Un soldado más. [Cálculo] |
 
 **También en el Mercenario.** El estandarte de La compañía se carga solo, a 5 de gloria por segundo. Con cualquiera de las dos piezas pasa de estar dos de cada tres segundos a estar siempre: un 8 % más contra jefes. [Cálculo] Que la runa acelere también esa gloria lo suponemos. [Jugando]
 
@@ -170,12 +170,12 @@ Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los soldados 
 
 | Ejército | Contra jefes | Andando |
 |---|---|---|
-| Druida | De un 38 a un 43 % más | Un 4 % menos |
+| Druida | De un 37 a un 38 % más | De un 4 a un 5 % menos |
 | Cazadora | De un 38 a un 40 % más | Igual en El zoo, un 1 % menos en El gorila |
-| Exploradora | Un 37 % más | Un 6 % menos |
-| Hechicera | Un 27 % más | De un 6 a un 7 % menos |
+| Exploradora | Un 36 % más | Un 7 % menos |
+| Hechicera | De un 25 a un 26 % más | Un 7 % menos |
 | Mercenario, La cohorte | Un 19 % más | Un 7 % menos |
-| Bruja | De un 12 a un 26 % más | De un 7 a un 11 % menos |
+| Bruja | De un 13 a un 27 % más | De un 7 a un 11 % menos |
 
 De 6.203 personajes con Enjambre voraz, el 26-12-2026 lo plantaban unos tres de cada cien. Un acierto de un personaje sin precisión no siempre entra: habrá que lanzar alguna de más. [Jugando]
 
@@ -194,9 +194,9 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 
 | Combo | Por qué no |
 |---|---|
-| Una maza con marca de sangre | Levanta una Roca escurridiza con cada mazazo, y con el nivel de tus esbirros. [Dato] Pero una maza rara ocupa el sitio de Chober Chaber: contra jefes sale igual, y andando se pierde un tercio. [Cálculo] |
-| El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita un 10 % de lo que el ejército mata andando en mapas y un 48 % al final. [Cálculo] |
-| El liche nonato con Su severa orden | Un no muerto raro que pega un 5 % más por cada no muerto que lleves. Mismo problema: entre un 31 y un 61 % menos. [Cálculo] |
+| Una maza con marca de sangre | Levanta una Roca escurridiza con cada mazazo, y con el nivel de tus esbirros. [Dato] Pero una maza rara ocupa el sitio del Timbre de trinchera: contra jefes sale igual, y andando se pierde un quinto. [Cálculo] |
+| El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita un 30 % de lo que el ejército mata andando en mapas y un 42 % al final. [Cálculo] |
+| El liche nonato con Su severa orden | Un no muerto raro que pega un 5 % más por cada no muerto que lleves. Mismo problema: la mitad menos. [Cálculo] |
 | Una especie de cada con Congregación | La gema da un 7 % más de daño por cada tipo distinto de no muerto que resucita. Con seis animales sería el mejor ejército de Druida, pero todos los espectros cuentan como un solo tipo: lo dicen dos hilos del foro oficial ([1](https://www.pathofexile.com/forum/view-thread/3750535), [2](https://www.pathofexile.com/forum/view-thread/3895113)) y así lo cuenta Path of Building |
 | Joyas | Ninguna enlaza unas invocaciones con otras, ni las únicas ni las normales. Dan daño, velocidad, vida o duración de ofrendas: suben números, no cambian cómo se juega. [Dato] |
 | Espíritus de Solerai en una build de esbirros | El Magus los saca, pero pegan con tus aumentos de hechizo, no con los de tus esbirros: unos 490 de daño por segundo entre los nueve a nivel 20, sin aumentos. [Cálculo] |

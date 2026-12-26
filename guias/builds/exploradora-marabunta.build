@@ -2,7 +2,7 @@
  "name": "La marabunta (Exploradora, Rastreadora)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/exploradora.html#exploradora-marabunta",
- "description": "14 hormigas gigantes, una manada de lobos y un enjambre por encima. Muerden cada 0,69 segundos: de los animales que se pueden capturar, ninguno ataca más deprisa. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
+ "description": "12 hormigas gigantes, una manada de lobos y un enjambre por encima. Muerden cada 0,69 segundos: de los animales que se pueden capturar, ninguno ataca más deprisa. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Ranger3",
  "passives": [
   {
@@ -887,19 +887,10 @@
    "inventory_id": "Weapon1",
    "level_interval": [
     1,
-    84
-   ],
-   "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. En mapas, engarza una Runa de liderazgo mayor."
-  },
-  {
-   "inventory_id": "Weapon1",
-   "level_interval": [
-    85,
     100
    ],
-   "unique_name": "Chober Chaber",
-   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un 12 % de daño. Engarza dos Runas de liderazgo mayores."
+   "unique_name": "Trenchtimbre",
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 17 % más de daño, y contra jefes, un 15 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
   },
   {
    "inventory_id": "Offhand1",
@@ -1026,18 +1017,9 @@
    "inventory_id": "Gloves1",
    "level_interval": [
     1,
-    84
-   ],
-   "additional_text": "<gold>{Guantes raros}\nResistencias, y los atributos que te falten."
-  },
-  {
-   "inventory_id": "Gloves1",
-   "level_interval": [
-    85,
     100
    ],
-   "unique_name": "Treefingers",
-   "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta."
+   "additional_text": "<gold>{Guantes raros}\nResistencias, y los atributos que te falten."
   },
   {
    "inventory_id": "Boots1",

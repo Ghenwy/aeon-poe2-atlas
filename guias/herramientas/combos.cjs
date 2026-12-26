@@ -32,7 +32,7 @@ function bruja() {
     const { S, q, p } = caso('bruja-tormenta', etapa), z = caso('bruja-zombis', etapa), ref = calcula(q, S, p), fila = (t, c) => console.log('  ' + t.padEnd(50), 'andando', k(c.andando).padStart(6), pct(c.andando, ref.andando).padStart(6), '| jefe', k(c.jefe).padStart(6), pct(c.jefe, ref.jefe).padStart(6), '| nivel', c.nivel, 'Espíritu', c.espiritu);
     console.log(' ' + etapa); fila('Referencia', ref); fila('Sin calaveras', calcula({ ...q, plan: q.plan.filter(x => x.t !== 'espiritus') }, S, p)); fila('Zombis que no mueren', calcula(z.q, z.S, z.p));
     if (etapa === 'campana') continue;
-    const b = sin(q, ['cetro', 'Chober Chaber']), a = 1.35 * 1.3 * 1.15 * 1.1 * 1.08; // bastones de dos manos: se pierden el cetro y el mazo
+    const b = sin(q, ['cetro', 'Trenchtimbre', 'Chober Chaber']), a = 1.35 * 1.3 * 1.15 * 1.1 * 1.08; // bastones de dos manos: se pierden el cetro y el mazo
     fila('El vigilante de la oscuridad: Acechador y Ojos', calcula({ ...con(b, { nivel: 1, espiritu: 125, inc: 100 }), plan: [{ t: 'ojo', factor: a }, { t: 'acechador', factor: a }, ...q.plan] }, S, p));
     fila('El liche nonato: campeón con 45 no muertos', calcula({ ...con(b, { espiritu: 47 }), plan: [{ t: 'campeon', factor: 1.35 * 1.35 * 1.25 * 1.1 }, ...q.plan] }, S, p));
   }

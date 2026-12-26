@@ -505,6 +505,14 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 
 **Y el precio.** La suma de la etapa final salía a 16 divinos, y 14 eran dos piezas: el Ídolo de Ralakesh, que da entre un 0 y un 6 % de daño, y la Mirada de Amanamu, que solo hace correr más. La Cazadora llevaba además en mapas la Majestad grabada: 17 divinos por un 5 %. Ahora es un lujo lo que cuesta un divino o más y medio, como poco, por cada 1 % de daño. Los lujos van aparte, no entran en la suma y ninguno sale antes del final. Sin ellos, un ejército terminado cuesta entre 1,4 y 2,2 divinos.
 
+**Y el mazo del final.** La etapa terminada llevaba Chober Chaber a una mano, con Dedos de árbol. Así pide 300 de Inteligencia, y entre 214 y 238 tenían que salir del equipo. Un casco, una armadura, un amuleto, un anillo y el cetro, todos con la mejor tirada, dan unos 170. Y los Dedos de árbol gastan el sitio de unos guantes raros: no quedaban huecos para las resistencias.
+
+- Lo que lleva la gente el 26-12-2026, según poe.ninja: 685 personajes con el Timbre y 240 con Chober. Entre los Infernalistas, 80 y 53.
+- El Núcleo de alma de Atmohua, que pasa un 40 % de los requisitos a Fuerza, no lo arregla. Según los foros, la Inteligencia de Chober viene de un modificador y no se convierte.
+- El vértice, un casco único que quita los requisitos del equipo, tampoco: cuesta los dos niveles del casco raro, y el ejército hace entre un 6 y un 12 % menos que con el Timbre.
+
+**Decisión.** La referencia es el Timbre, con una Runa de liderazgo. Chober es la última mejora: entre un 9 y un 20 % más andando y entre un 4 y un 17 % contra jefes. Solo lo cuenta el Mercenario, que cruza más de treinta nodos de atributo y necesita unos 120 en el equipo. Con el Timbre y una sola runa, un ejército terminado cuesta entre 1,3 y 2,1 divinos. Los árboles no cambian: cinco búsquedas nuevas con ese equipo dan la misma nota.
+
 **Sin comprobar.** Cuántos puntos de pasivas se tienen de verdad a cada nivel: contamos 26 en el 22 y 49 en el 38. Y si el juego apaga una gema o la deja entrar cuando una pasiva encarece la reserva.
 
 ## 26-12-2026 · Cada personaje, al frente de su ejército

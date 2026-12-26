@@ -1,6 +1,6 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, ESTANDARTE_JEFES } = require('./comun.cjs');
+const { ninja, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
 
@@ -11,11 +11,11 @@ const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curs
 
 // Los campos están explicados en textos/bruja.cjs. viales: los huecos que deja vacíos esa pieza, a 40 de Espíritu cada uno
 const EQUIPO = [
-  { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 85, engarces: ['Rune of Liberation'], antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', engarces: { campana: ['Rune of Liberation'] }, t: TIMBRE + ' Solo le cabe una runa: mientras subes, la de liberación; en mapas, una de liderazgo mayor.' }, t: CHOBER + ' Le caben dos: una Runa de liberación, que da un hueco de vial, y una Runa de liderazgo mayor.' },
+  { h: 'Mano principal', inv: 'Weapon1', u: 'Trenchtimbre', es: 'Timbre de trinchera', engarces: { campana: ['Rune of Liberation'] }, t: TIMBRE + ' Solo le cabe una runa: mientras subes, la de liberación, que da un hueco de vial; desde mapas, una de liderazgo mayor.' + ULTIMA },
   { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro de augurio raro', base: ['Omen Sceptre'], t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. ' + AUGURIO + ' Engarza el Ídolo del adulador y, si tienes otro hueco, uno del primate.' },
   { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
   { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu', desde: 60, engarces: ['Idol of Maxarius'], antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Engarza la Runa de la floración y, desde nivel 50, el Ídolo de Maxarius, que da otro hueco de vial.' },
-  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 85, con: 'Weapon1', antes: { es: 'Raros', t: 'Resistencias, y los atributos que te falten.' }, t: 'Te dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta.' },
+  { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Resistencias, y los atributos que te falten.' },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos. Un animal capturado como espectro cuenta como no muerto; los lobos, no. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción.' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
@@ -65,7 +65,7 @@ module.exports = {
       textos: [
         ['Chamán con furia', 'La de nuestras guías: Flujo sagrado, Sabiduría de los maji y Manantial furioso. Es la que más pega con los cuatro ejércitos. Hay 2.110 Chamanes en la clasificación. El 76 % lleva Flujo sagrado, pero solo un 3 % lleva la Manada de lobos: casi nadie usa ese Espíritu para un ejército.'],
         ['Chamán resistente', 'Cambia los cuatro puntos del Manantial por Crecimiento reactivo y Avatar de la evolución. Recibes bastante menos daño elemental y tu ejército pega alrededor de un 10 % menos. Unge entonces Señor de la guerra líder. Empieza por aquí si te matan.'],
-        ['Oráculo', 'Compra pasivas que nadie más ve y se salta caminos. No le basta: sin los viales vacíos ni la furia se queda un 10 % por detrás, y en campaña, más. El 1.0.1 amplió el radio de Realidades entrelazadas de mediano a muy grande, y ya lo contamos. El texto del juego en español todavía dice mediano.']
+        ['Oráculo', 'Compra pasivas que nadie más ve y se salta caminos. No le basta: sin los viales vacíos ni la furia se queda entre un 10 y un 15 % por detrás, y en campaña, más. El 1.0.1 amplió el radio de Realidades entrelazadas de mediano a muy grande, y ya lo contamos. El texto del juego en español todavía dice mediano.']
       ]
     },
     fuera: {
@@ -73,8 +73,8 @@ module.exports = {
       lista: [
         ['El alfa y sus manadas', 'Con el Aullido del alfa llevas hienas, hombres lobo y lobos a la vez. Pero solo atacan si tú has golpeado en los últimos cuatro segundos: andando se queda en una quinta parte, y peleando con ellos llega a algo más de un tercio contra jefes. Es una buena build de lobo, no un ejército que anda solo.'],
         ['Bestias domadas', 'Con la Efigie de Sylvan caben cuantas quieras, pero un Druida no puede domar jefes, que son las que pegan. Se queda en una cuarta parte. Ese camino es de la Caminante espiritual.'],
-        ['El oso y sus rocas', 'Con un Vial de sangre de Komaki en el talismán, tus golpes contra el suelo sacan rocas que atacan solas. Un cuarto del daño andando y un 40 % contra jefes, y tienes que pegar tú.'],
-        ['Los cuervos', 'La bandada del cuervo pone solo un 5 % del daño de su propio ejército. Menos de un tercio en total.'],
+        ['El oso y sus rocas', 'Con un Vial de sangre de Komaki en el talismán, tus golpes contra el suelo sacan rocas que atacan solas. Alrededor de un cuarto del daño andando y algo más de un 40 % contra jefes, y tienes que pegar tú.'],
+        ['Los cuervos', 'La bandada del cuervo pone solo un 5 % del daño de su propio ejército. Alrededor de un tercio en total.'],
         ['El Emboscador del risco', 'En los datos es el animal que más pega por Espíritu. En el juego pasa demasiado tiempo esquivando, según la wiki de espectros. Sirve en el acto 2, hasta que llegues a las hormigas.'],
         ['Una especie de cada', 'Congregación da un 7 % más de daño por cada tipo de no muerto. Con seis animales distintos ganaría a todos, pero el juego cuenta todos los espectros como un solo tipo. Lo dicen dos hilos del <a href="https://www.pathofexile.com/forum/view-thread/3750535">foro oficial</a>, el último de agosto de 2026.'],
         ['Guardias vaal', 'Las guías publicadas de Chamán las usan, y pegan parecido a las hormigas. Son la tropa de <a href="bruja.html#bruja-tormenta">la Bruja</a>, que les saca más.']

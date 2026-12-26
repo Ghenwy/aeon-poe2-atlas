@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, mob, cc, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, DOLOR, ESTANDARTE_JEFES } = require('./comun.cjs');
+const { ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -28,11 +28,11 @@ const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curs
    Lo que sigue lo leen la lista por etapas y el filtro. base: con qué base cae una rara. engarces: los que el cálculo no cuenta, por etapa si no valen siempre. alt: otros únicos que sirven. con: la pieza que la hace falta. clave: por qué va, cuando no se nota en el daño.
    El precio no se escribe: sale de precios.json */
 const EQUIPO = [
-  { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 85, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', alt: ['Prism Guardian'], t: TIMBRE + ' En mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre.' }, t: CHOBER + LIDERAZGO },
+  { h: 'Mano principal', inv: 'Weapon1', u: 'Trenchtimbre', es: 'Timbre de trinchera', alt: ['Prism Guardian'], t: TIMBRE + RUNA + ' Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre.' + ULTIMA },
   { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro traqueteante raro', base: ['Rattling Sceptre'], mejora: { base: 'Omen Sceptre', variante: 'augurio' }, t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos.' },
   { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
   { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu e Inteligencia. Amanecer envolvente sigue dando más Espíritu, si aguantas sin las defensas de una rara.' },
-  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 85, con: 'Weapon1', antes: { es: 'Raros', t: 'Resistencias, y Destreza o Inteligencia si te falta para las asistencias.' }, t: 'Te dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta.' },
+  { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Resistencias, y Destreza o Inteligencia si te falta para las asistencias.' },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son: con el mismo Espíritu llevas uno más por cada cuatro. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
@@ -108,7 +108,7 @@ module.exports = {
       debil: ['Sin probar en partida. No sabemos si los zombis te siguen al cambiar de zona o hay que volver a levantarlos.', 'Contamos que pegan un 20 % menos por ir heridos. Si fuera la mitad, en campaña aún matarían algo más que los esqueletos.', 'Levantar los {uds:eterno} cuesta casi dos veces y media tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'El cetro no da Espíritu: te quedas con el de las misiones y el resto del equipo.', VIDA]
     },
     'bruja-tormenta': {
-      nombre: 'Legión vaal', asc: 'Witch1', tipo: 'espectros', prueba: 'publicada', tropa: 'Guardias vaal', para: 'Quieres el ejército que más pega y no te importa ir a capturarlo.',
+      nombre: 'Legión vaal', asc: 'Witch1', tipo: 'espectros', prueba: 'publicada', tropa: 'Guardias vaal', para: 'Quieres el que más mata andando de la clase y no te importa ir a capturarlo.',
       resumen: 'Espectros capturados. Cada Guardia vaal lanza tres granadas cada dos segundos, y al final llevas {uds:guardia}. El Magus demonio saca calaveras, maldice y expone por su cuenta.',
       uso: 'La guía de espectros de GhazzyTV y Lollash para la 1.0 empieza también con Guardias vaal. Debajo, el armazón más común: 2.479 personajes llevan Mago de tormentas y el 86 % son Infernalistas.',
       fuentes: [VAULT, video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin'), ninja('class=Infernalist&skills=Skeletal+Storm+Mage'), cc('witch')],
