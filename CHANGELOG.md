@@ -13,6 +13,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Lo que cuesta de verdad un ejército.** Terminado, unos dos orbes divinos en únicos y engarces. Antes ponía dieciséis, porque sumaba dos piezas que casi no dan daño. Ahora esos lujos van aparte, con lo que aporta cada uno, y a la Cazadora ya no se le pide en mapas una runa de diecisiete divinos.
 - **El ejército terminado ya es uno que se puede llevar.** Contábamos con Chober Chaber a una mano, que pide 300 de Inteligencia. Más de 210 tenían que salir del equipo, y así no caben las resistencias. Ahora se cuenta con el Timbre de trinchera, y Chober queda como la última mejora: cada guía dice cuánto sube. También sale más barato: entre 1,3 y 2,1 orbes divinos en únicos y engarces.
 - **Por eso bajan muchas notas andando.** Legión vaal pasa de 89 a 76, y El hormiguero, de 90 a 79. El Mercenario llega a esa Inteligencia por su árbol y conserva las suyas, así que La cohorte queda segunda, detrás de El gorila.
+- **Corregido en La compañía del Mercenario.** Al final, sin Chober Chaber pierdes un 32 % del daño, no un 28 %. Una pasiva del Estratega reparte entre tus aliados un cuarto de lo que pega tu maza, y la lista de objetos no lo contaba.
 
 ### Portal · 0.10.0
 
