@@ -12,7 +12,7 @@ Responde a «¿dónde pongo el siguiente punto?» con el personaje del jugador d
 
 ## Client.txt
 
-El cliente 1.0 escribe en su registro cada pasiva que se pone o se quita, con el mismo identificador que los datos de GGG, y cada subida de nivel. Con eso basta para rehacer el personaje entero: en uno real, de nivel 44, salieron sus 53 pasivas.
+El cliente 1.0 escribe en su registro cada pasiva que se pone o se quita, con el mismo identificador que los datos de GGG, y cada subida de nivel. Con eso basta para rehacer el personaje entero: en uno real salieron todas sus pasivas.
 
 - Se lee dentro del navegador. La página lleva una política que le impide enviar nada, y `npm test` lo vigila.
 - El chat se salta sin leerlo. El nombre del personaje solo sirve para juntar sus partidas y no se guarda ni se enseña.

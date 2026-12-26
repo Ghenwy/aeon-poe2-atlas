@@ -2,6 +2,19 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## Sin publicar · Tu próximo punto
+
+### Optimizador · 0.1.0
+
+- **Una página nueva para tu propio personaje.** Le das el registro del juego, `Client.txt`, y sabe qué pasivas llevas. Enciende tu árbol y te marca dónde va el siguiente punto y todos los que vienen después.
+- El registro se lee en tu navegador y no se envía a ningún sitio. El chat se salta sin leerlo.
+- También entra un código de Path of Building, o puedes tocar las pasivas en el árbol.
+- **Si te saliste de la ruta**, busca otra desde donde estás y te dice si te compensa devolver puntos, cuáles y cuánto ganas.
+- **Qué atributo elegir en cada nodo**, según las gemas de asistencia que lleva tu ejército. Si copias tus tres números, lo ajusta a tu equipo.
+- Los pasos de ascendencia que te faltan, en orden.
+- Tu ruta se guarda como archivo para el planificador del juego.
+- Las cuentas usan el equipo de referencia de cada guía, no el tuyo. Ningún reparto se ha jugado todavía.
+
 ## 26-12-2026 · La Cazadora a fondo
 
 ### Guías
