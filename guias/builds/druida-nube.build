@@ -162,288 +162,288 @@
    "additional_text": "<gold>{Punto 39 de 110}\nTramo: Mano izquierda de la oscuridad"
   },
   {
-   "id": "intelligence83",
-   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
-  },
-  {
-   "id": "intelligence35_",
-   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
-  },
-  {
-   "id": "intelligence88",
-   "additional_text": "<gold>{Punto 42 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
-  },
-  {
-   "id": "intelligence16",
-   "additional_text": "<gold>{Punto 43 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
-  },
-  {
-   "id": "intelligence86",
-   "additional_text": "<gold>{Punto 44 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
-  },
-  {
-   "id": "minion_defence20",
-   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Caídos implacables"
-  },
-  {
-   "id": "minion_defence18",
-   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Caídos implacables"
-  },
-  {
-   "id": "minion_defence13",
-   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Caídos implacables"
-  },
-  {
-   "id": "minion_offence25",
-   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Caídos implacables"
-  },
-  {
-   "id": "minion_offence21_",
-   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Caídos implacables"
-  },
-  {
-   "id": "jewel_slot2006",
-   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Carne necrosada"
-  },
-  {
-   "id": "minion_defence15",
-   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Carne necrosada"
-  },
-  {
-   "id": "minion_offence26",
-   "additional_text": "<gold>{Punto 52 de 110}\nTramo: Fuerzas armadas"
-  },
-  {
-   "id": "minion_offence20",
-   "additional_text": "<gold>{Punto 53 de 110}\nTramo: Fuerzas armadas"
-  },
-  {
-   "id": "minion_offence23",
-   "additional_text": "<gold>{Punto 54 de 110}\nTramo: Fuerzas armadas"
-  },
-  {
-   "id": "minion_offence15",
-   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Fuerzas armadas"
-  },
-  {
-   "id": "spells53",
-   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Defensor pesado"
-  },
-  {
-   "id": "spells55",
-   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Defensor pesado"
-  },
-  {
-   "id": "spells57",
-   "additional_text": "<gold>{Punto 58 de 110}\nTramo: Defensor pesado"
-  },
-  {
-   "id": "energy_shield_and_armour30",
-   "additional_text": "<gold>{Punto 59 de 110}\nTramo: Defensor pesado"
-  },
-  {
-   "id": "minion_offence8",
-   "additional_text": "<gold>{Punto 60 de 110}\nTramo: Defensor pesado"
-  },
-  {
    "id": "energy_shield42__",
-   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Defensor pesado"
+   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Defensor pesado"
   },
   {
    "id": "energy_shield43",
-   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Defensor pesado"
+   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Defensor pesado"
   },
   {
    "id": "energy_shield38",
-   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Defensor pesado"
+   "additional_text": "<gold>{Punto 42 de 110}\nTramo: Defensor pesado"
   },
   {
    "id": "energy_shield41",
-   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Seguimiento gigantesco"
+   "additional_text": "<gold>{Punto 43 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "energy_shield29",
-   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Seguimiento gigantesco"
+   "additional_text": "<gold>{Punto 44 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "attributes78",
-   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
+   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
   },
   {
    "id": "attributes62",
-   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
+   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
   },
   {
    "id": "minion_reservation11",
-   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Seguimiento gigantesco"
+   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "minion_reservation12",
-   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Seguimiento gigantesco"
+   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "minion_reservation13_",
-   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Seguimiento gigantesco"
+   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "minion_reservation15_",
-   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Seguimiento gigantesco"
-  },
-  {
-   "id": "minion_reservation16",
-   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Seguimiento gigantesco"
+   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "jewel_slot2009",
-   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
-   "id": "minion_offence22",
-   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Mano derecha de la oscuridad"
-  },
-  {
-   "id": "minion_offence27_",
-   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Mano derecha de la oscuridad"
-  },
-  {
-   "id": "minion_offence28",
-   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Mano derecha de la oscuridad"
+   "id": "minion_reservation16",
+   "additional_text": "<gold>{Punto 52 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "intelligence47",
-   "additional_text": "<gold>{Punto 77 de 110}\nTramo: Encarnación entrópica\nElige Fuerza"
+   "additional_text": "<gold>{Punto 53 de 110}\nTramo: Encarnación entrópica\nElige Inteligencia"
   },
   {
    "id": "minion_reservation1",
-   "additional_text": "<gold>{Punto 78 de 110}\nTramo: Encarnación entrópica"
+   "additional_text": "<gold>{Punto 54 de 110}\nTramo: Encarnación entrópica"
   },
   {
    "id": "minion_reservation5",
-   "additional_text": "<gold>{Punto 79 de 110}\nTramo: Encarnación entrópica"
+   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Encarnación entrópica"
   },
   {
    "id": "minion_reservation4",
-   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Encarnación entrópica"
+   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Encarnación entrópica"
   },
   {
    "id": "minion_reservation14",
-   "additional_text": "<gold>{Punto 81 de 110}\nTramo: Encarnación entrópica"
+   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Encarnación entrópica"
+  },
+  {
+   "id": "minion_offence30_",
+   "additional_text": "<gold>{Punto 58 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_offence33_",
+   "additional_text": "<gold>{Punto 59 de 110}\nTramo: Yugo del mal"
+  },
+  {
+   "id": "minion_offence8",
+   "additional_text": "<gold>{Punto 60 de 110}\nTramo: Mano derecha de la oscuridad"
+  },
+  {
+   "id": "minion_offence22",
+   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Mano derecha de la oscuridad"
+  },
+  {
+   "id": "minion_offence27_",
+   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Mano derecha de la oscuridad"
+  },
+  {
+   "id": "minion_offence28",
+   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Mano derecha de la oscuridad"
   },
   {
    "id": "intelligence48",
-   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Bastión del bosque\nElige Fuerza"
+   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Bastión del bosque\nElige Fuerza"
   },
   {
    "id": "minion_defence32",
-   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Bastión del bosque"
+   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Bastión del bosque"
   },
   {
    "id": "minion_defence24",
-   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Bastión del bosque"
+   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Bastión del bosque"
   },
   {
    "id": "minion_defence25",
-   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Bastión del bosque"
+   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Bastión del bosque"
   },
   {
    "id": "minion_defence40_",
-   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Bastión del bosque"
+   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Bastión del bosque"
   },
   {
    "id": "templar_druid_notable2",
-   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Bastión del bosque"
+   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Bastión del bosque"
   },
   {
    "id": "energy_shield_and_armour3",
-   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Portador del orden"
+   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Portador del orden"
   },
   {
    "id": "energy_shield_and_armour2",
-   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Portador del orden"
+   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Portador del orden"
+  },
+  {
+   "id": "minion_offence29",
+   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Portador del orden"
+  },
+  {
+   "id": "minion_offence31",
+   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Portador del orden"
   },
   {
    "id": "intelligence41__",
-   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Portador del orden\nElige Fuerza"
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Portador del orden\nElige Fuerza"
   },
   {
    "id": "intelligence71",
-   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Portador del orden\nElige Destreza"
+   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Portador del orden\nElige Fuerza"
   },
   {
    "id": "attributes3",
-   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Portador del orden\nElige Destreza"
+   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Portador del orden\nElige Fuerza"
   },
   {
    "id": "sentinels5",
-   "additional_text": "<gold>{Punto 93 de 110}\nTramo: Portador del orden"
+   "additional_text": "<gold>{Punto 77 de 110}\nTramo: Portador del orden"
   },
   {
    "id": "sentinels4",
-   "additional_text": "<gold>{Punto 94 de 110}\nTramo: Portador del orden"
+   "additional_text": "<gold>{Punto 78 de 110}\nTramo: Portador del orden"
   },
   {
    "id": "sentinels1",
-   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Portador del orden"
+   "additional_text": "<gold>{Punto 79 de 110}\nTramo: Portador del orden"
   },
   {
    "id": "sentinels2",
-   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Portador del orden"
+   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Portador del orden"
   },
   {
    "id": "sentinels10",
-   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Portador del orden"
+   "additional_text": "<gold>{Punto 81 de 110}\nTramo: Portador del orden"
   },
   {
    "id": "sentinels3",
-   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Protector sagrado"
+   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Protector sagrado"
   },
   {
    "id": "sentinels11",
-   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Protector sagrado"
+   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Protector sagrado"
   },
   {
    "id": "minion_reservation6",
-   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Espiral de depresión"
+   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Caídos implacables"
   },
   {
-   "id": "intelligence39",
-   "additional_text": "<gold>{Punto 101 de 110}\nTramo: Espiral de depresión\nElige Destreza"
+   "id": "intelligence83",
+   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Caídos implacables\nElige Destreza"
   },
   {
-   "id": "intelligence40",
-   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Espiral de depresión\nElige Inteligencia"
+   "id": "intelligence35_",
+   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Caídos implacables\nElige Fuerza"
   },
   {
-   "id": "energy_shield_and_armour20",
+   "id": "intelligence15",
+   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Caídos implacables\nElige Destreza"
+  },
+  {
+   "id": "intelligence16",
+   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Caídos implacables\nElige Destreza"
+  },
+  {
+   "id": "intelligence86",
+   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Caídos implacables\nElige Inteligencia"
+  },
+  {
+   "id": "minion_defence20",
+   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "minion_defence18",
+   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "minion_defence13",
+   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "minion_offence25",
+   "additional_text": "<gold>{Punto 93 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "minion_offence21_",
+   "additional_text": "<gold>{Punto 94 de 110}\nTramo: Caídos implacables"
+  },
+  {
+   "id": "jewel_slot2006",
+   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Carne necrosada"
+  },
+  {
+   "id": "minion_defence15",
+   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Carne necrosada"
+  },
+  {
+   "id": "minion_offence26",
+   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Fuerzas armadas"
+  },
+  {
+   "id": "minion_offence20",
+   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Fuerzas armadas"
+  },
+  {
+   "id": "minion_offence23",
+   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Fuerzas armadas"
+  },
+  {
+   "id": "minion_offence15",
+   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Fuerzas armadas"
+  },
+  {
+   "id": "spells53",
+   "additional_text": "<gold>{Punto 101 de 110}\nTramo: Espiral de depresión"
+  },
+  {
+   "id": "spells55",
+   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Espiral de depresión"
+  },
+  {
+   "id": "spells57",
    "additional_text": "<gold>{Punto 103 de 110}\nTramo: Espiral de depresión"
   },
   {
-   "id": "energy_shield_and_armour19",
-   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Espiral de depresión"
+   "id": "intelligence39",
+   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Espiral de depresión\nElige Inteligencia"
   },
   {
-   "id": "energy_shield_and_armour18",
-   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Espiral de depresión"
+   "id": "intelligence40",
+   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Espiral de depresión\nElige Inteligencia"
   },
   {
-   "id": "energy_shield_and_armour17",
+   "id": "energy_shield_and_armour20",
    "additional_text": "<gold>{Punto 106 de 110}\nTramo: Espiral de depresión"
   },
   {
-   "id": "energy_shield_and_armour14",
+   "id": "energy_shield_and_armour19",
    "additional_text": "<gold>{Punto 107 de 110}\nTramo: Espiral de depresión"
   },
   {
-   "id": "minion_reservation7_",
-   "additional_text": "<gold>{Punto 108 de 110}\nTramo: Ejército prescindible"
+   "id": "energy_shield_and_armour18",
+   "additional_text": "<gold>{Punto 108 de 110}\nTramo: Espiral de depresión"
   },
   {
-   "id": "minion_reservation2___",
-   "additional_text": "<gold>{Punto 109 de 110}\nTramo: Ejército prescindible"
+   "id": "energy_shield_and_armour17",
+   "additional_text": "<gold>{Punto 109 de 110}\nTramo: Espiral de depresión"
   },
   {
-   "id": "minion_reservation8",
-   "additional_text": "<gold>{Punto 110 de 110}\nTramo: Últimos puntos"
+   "id": "energy_shield_and_armour14",
+   "additional_text": "<gold>{Punto 110 de 110}\nTramo: Espiral de depresión"
   },
   {
    "id": "AscendancyDruid2Small7",
@@ -875,7 +875,7 @@
   },
   {
    "inventory_id": "Offhand1",
-   "additional_text": "<gold>{Cetro temporal raro}\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Hasta el nivel 58 vale cualquier cetro. Esta base da Fugacidad, un aura que acelera un 8 % a todo tu ejército a nivel 20. Engarza el Ídolo del adulador y, si tienes otro hueco, uno del primate."
+   "additional_text": "<gold>{Cetro de augurio raro}\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza el Ídolo del adulador y, si tienes otro hueco, uno del primate."
   },
   {
    "inventory_id": "Helm1",

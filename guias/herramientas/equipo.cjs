@@ -45,6 +45,9 @@ const E = {
   }
 };
 const ETAPAS = ['campana', 'mapas', 'final'];
+/* Malicia, el aura del Cetro de augurio: debilita al enemigo cada 0,6 segundos en campaña, 0,56 en mapas y 0,51 al final, y cada vez dura 4. Con Duración prolongada caben 8, 9 y 10 a la vez.
+   Cada una suma un 1 % a la probabilidad de crítico de todo tu ejército, y diez es el tope del juego */
+const MALICIA = { campana: 8, mapas: 9, final: 10 };
 // Las listas se suman; lo demás se sustituye
 const mezcla = (a, x) => { const o = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(x)])) o[k] = Array.isArray(a[k]) || Array.isArray(x[k]) ? [...(a[k] || []), ...(x[k] || [])] : x[k] ?? a[k]; return o; };
 // Lo mismo sin lo que aportan esas piezas
@@ -73,4 +76,4 @@ const elige = (lista, { grado, n, linaje }) => {
 };
 // Asistencias de la tropa t en una etapa: en campaña, las de mientras subes; después, las de su lista
 const engarces = (e, lista, t) => lista.length ? elige(e === 'campana' ? sube(t) : lista, DE_ETAPA[e]) : [];
-module.exports = { E, ETAPAS, TRAMOS, mezcla, quita, porEtapa, etapas, engarces, elige, sube };
+module.exports = { E, ETAPAS, TRAMOS, MALICIA, mezcla, quita, porEtapa, etapas, engarces, elige, sube };

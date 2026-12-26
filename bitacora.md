@@ -213,3 +213,20 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Sin comprobar.** Ningún reparto se ha jugado, ni se ha cargado en el juego un archivo personalizado. Tampoco en Firefox, en Safari ni en un teléfono de verdad.
 
 **Siguiente paso.** Que PathFinder use el lector y siga el árbol sin tocar nada.
+
+## 26-12-2026 · Un cetro que hace acertar más
+
+**De dónde sale.** Estudiando a la Exploradora. Una de sus ascendencias, la Tiradora, marca sola y cada marca gastada deja al enemigo con debilidad crítica: todo el que le pega acierta más críticos, esbirros incluidos. Buscando quién más la da apareció Malicia, el aura del Cetro de augurio, que no aparece con ningún coste de Espíritu.
+
+**Qué ha cambiado.**
+
+- El cálculo suma un 1 % de crítico por cada acumulación: ocho en campaña, nueve en mapas y diez al final, que es el tope del juego. Cuenta con Duración prolongada en el aura.
+- Los cuatro ejércitos del Druida y El gorila cambian el Cetro temporal por el de augurio. El zoo solo lo lleva en campaña, porque después va con la Efigie de Sylvan.
+- La Bruja no cambia. Al final gana entre un 4 y un 8 % andando, pero pierde los dos guerreros y le falta un hueco de gema para tallarlos: queda como mejora opcional.
+- El truco para jefes ya no pide otro cetro. Un esqueleto tallado cuesta entre 13 y 22 de Espíritu, y con la Ofrenda de dolor son alrededor de un 40 % más contra jefes.
+- El árbol del Druida se ha buscado otra vez y coge pasivas de daño crítico. El de la Cazadora, tras tres búsquedas nuevas, sigue siendo el mejor.
+- Los `.build` nombran cada pasiva con el identificador del árbol base. Antes, las que cambian según la clase llevaban el suyo propio: el juego lo acepta, pero no es el del nodo.
+
+**Comprobado.** Los textos de Malicia y de la debilidad crítica, en poe2db y en los datos de Path of Building. Ahí consta también que un crítico de esbirro pega el doble.
+
+**Sin comprobar.** En partida, que la debilidad se mantiene en diez acumulaciones contra un jefe. Y que el planificador marca ahora las primeras pasivas de la Bruja.
