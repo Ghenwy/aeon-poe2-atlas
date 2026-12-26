@@ -126,7 +126,7 @@ module.exports = {
       fuentes: [DE_KELARI, MAXROLL, DB('Kelaris_Deception', 'Engaño de Kelari'), WIKI('blood-elemental-details', 'cómo se saca el Elemental de sangre'), DB('Blood_Priestess', 'Sacerdotisa de sangre')],
       contado: CONTADO, ascendencia: DISCIPULA, extras: [MALICIA, ...GENIOS, DESESPERACION], notas: { sangre: 'No anda suelto: hay que sacarlo. En Aggorat, al final del acto 3, lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que lo apuñale. Lo que sale es el elemental: mátalo y captúralo. Lo cuenta la wiki de espectros. Pega un golpe grande cada segundo y medio, y por eso empala él. ' + SUBE },
       equipo: EQUIPO,
-      campana: campana({ 23: TALLA, 27: 'En Keth, también en el acto 2, cambia el Emboscador por una Serpiente del clan. Cuesta más del doble, pero aguanta mucho mejor.', 44: 'Final del acto 3: el Elemental de sangre, en Aggorat. En la ficha de su gema está cómo sacarlo. Pásale todo el Espíritu.' }),
+      campana: campana({ 23: TALLA, 24: 'En Keth, también en el acto 2, cambia el Emboscador por una Serpiente del clan. Cuesta más del doble, pero aguanta mucho mejor.', 44: 'Final del acto 3: el Elemental de sangre, en Aggorat. En la ficha de su gema está cómo sacarlo. Pásale todo el Espíritu.' }),
       mapas: ['Anda. El enjambre va por delante y los elementales rematan lo que aguanta.', RARO, CERCA],
       jefes: [CADENA, BURBUJA, TRUCO],
       debil: [SIN_PROBAR, MANOS, CAOS, 'Capturar el elemental lleva su rato, y hasta el final del acto 3 no lo tienes.']

@@ -128,9 +128,39 @@ test('«A tu nivel» tiene las cuentas de los 90 niveles, no baja al subir y aca
     assert.equal(cifras.length, 90, b); assert.ok(hay.every(x => x.every(Number.isFinite)), b); assert.equal(hay.at(-1)[0], puntos, b); hay.forEach((x, i) => { if (i) assert.ok(x[0] >= hay[i - 1][0] && x[1] >= hay[i - 1][1], `${b}: ${x}`); });
     const pasos = [...f.matchAll(/<li data-n="(\d+)">([^<]+)</g)].filter(m => f.indexOf(m[0]) < f.indexOf('Tu ejército')).map(m => [+m[1], m[2]]); assert.ok(pasos.length > 4, b);
     for (const [n, t] of pasos) { const dice = t.match(/^Nivel (\d+)/); if (dice) assert.equal(+dice[1], n, `${b}: ${t}`); }
-    const tropas = [...f.matchAll(/class="tropa-de" data-n="(\d+)"[\s\S]*?<b>(\d+)<\/b> de Espíritu/g)].map(m => [+m[1], +m[2]]), {campana, final} = ventana.ATLAS.builds[b].ejercito;
-    assert.deepEqual(tropas.at(-1), [87, final.espiritu], b); assert.equal(tropas.findLast(x => x[0] <= 45)[1], campana.espiritu, b);
+    const {filas} = ficha(b), {campana, final} = ventana.ATLAS.builds[b].ejercito;
+    assert.deepEqual([filas.at(-1).n, filas.at(-1).espiritu], [87, final.espiritu], b); assert.equal(filas.findLast(x => x.n <= 45).espiritu, campana.espiritu, b);
   }
+});
+// Lo que enseña la ficha de un ejército: sus pasos y sus filas de «Tu ejército». La que sale a un nivel es la última que haya hasta él, como en web/guia.js
+const ficha = id => {
+  const f = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0], limpio = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const pasos = [...f.split('Tu ejército')[0].matchAll(/<li data-n="(\d+)">([^<]+)</g)].map(m => ({n: +m[1], t: m[2]}));
+  const filas = [...f.matchAll(/<div class="tropa-de" data-n="(\d+)">([\s\S]*?)<\/div>/g)].map(([, n, x]) => ({n: +n, tropa: limpio(x.match(/<p>([\s\S]*?)<\/p>/)[1]), espiritu: +x.match(/<b>(\d+)<\/b> de Espíritu/)?.[1] || 0, jefes: +x.match(/jefes&nbsp;(\d+)/)?.[1] || 0}));
+  return {pasos, filas, a: n => filas.findLast(x => x.n <= n) ?? filas[0]};
+};
+const conFicha = Object.keys(ventana.ATLAS.builds).filter(id => ventana.ATLAS.builds[id].ejercito.campana.filas.length);
+// Pasó: del 1 al 11 salía la fila del 12, con un Enjambre voraz que aún no se puede tener. Y del 46 al 64, la del 45: al lado, el paso decía «Nivel 52: Clérigo, y cambia todo el Espíritu a Brutos»
+test('«Tu ejército» no enseña ninguna tropa antes de que la puedas tener, y cambia el mismo día que el paso que lo dice', () => {
+  const DESDE = [[/Pirómano/, 6], [/Enjambre voraz|Estandarte de guerra/, 10], [/Espíritus encolerizados|Emboscador|Soldados? de terracota|Protector salvaje|Kelari/, 22], [/Serpiente/, 24], [/Manada de lobos|Zombis/, 26], [/Desgarrador/, 31], [/Hormigas? picadora/, 34], [/Jabalí/, 36], [/Sabueso infernal|Puñoplateado/, 38], [/Mago de tormentas/, 41], [/Guardias? vaal/, 43], [/Elemental/, 44], [/Clérigo|Bruto|Avispa/, 52], [/Lobo azmeriano/, 62], [/del acto 6/, 64]];
+  // El Mago de tormentas no está: su paso, el 41, ya dice que ocupa el sitio de uno, y la etapa de campaña no lo cuenta
+  const PASOS = [[/Pirómanos/, /Pirómanos/], [/^Nivel 10: Enjambre voraz/, /Enjambre voraz/], [/, Estandarte de guerra|vuelve a poner el estandarte/, /Estandarte de guerra/], [/Espíritus encolerizados/, /Espíritus encolerizados/], [/captura (un )?Emboscador/i, /Emboscadores/], [/Soldado de terracota/, /Soldados de terracota/], [/Arma viviente/, /Arma viviente/], [/por una Serpiente/, /Serpientes/], [/zombis/, /Zombis/], [/Manada de lobos/, /Manada de lobos/], [/Desgarradores/, /Desgarrador/], [/captura una Hormiga/, /Hormigas picadoras/], [/captura un Jabalí/, /Jabalíes/], [/sabueso/, /Sabueso infernal/], [/Puñoplateado/, /Puñoplateado/], [/una Guardia vaal/, /Guardias? vaal/], [/Elemental de sangre/, /Elementales/], [/Clérigo/, /Clérigo/], [/Brutos?\b(?! te cabe)/, /Bruto/], [/Avispa abrumadora/, /Avispas/], [/Efigie de Sylvan/, /Lobo azmeriano/], [/Nexo de pesadilla/, /del acto 6/]];
+  let vistas = 0;
+  for (const id of conFicha) {
+    const {pasos, filas, a} = ficha(id), primera = filas.find(f => f.espiritu && /\S/.test(f.tropa)); assert.equal(filas[0].n, 1, id);
+    for (let n = 1; n < 65; n++) { const {tropa, espiritu} = a(n); if (!espiritu) { assert.match(tropa, new RegExp(`^Hasta el nivel ${primera.n} peleas tú\\. Entonces llega `), `${id}, nivel ${n}`); assert.ok(n < primera.n, id); continue; } for (const [t, desde] of DESDE) if (n < desde) assert.doesNotMatch(tropa, t, `${id}, nivel ${n}`); }
+    for (const p of pasos) if (p.n < 65) for (const [dice, tropa] of PASOS) if (dice.test(p.t)) { assert.match(a(p.n).tropa, tropa, `${id}, nivel ${p.n}: ${p.t}`); vistas++; }
+  }
+  assert.ok(vistas > 70, `solo ${vistas}`);
+});
+test('«A tu nivel» y «¿Vas bien?» dicen lo mismo en cada nivel de la tabla', () => {
+  for (const id of conFicha) for (const f of niveles(id)) { const x = ficha(id).a(f.nivel); assert.deepEqual([x.espiritu, x.tropa], [f.espiritu, f.tropa.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()], `${id}, nivel ${f.nivel}`); }
+});
+// Pasó: contaba el Espíritu de Ignagduk desde el 37, y su zona es de nivel 40. Las zonas y lo que da cada jefe, de los datos de PathFinder. Se admite entrar un nivel antes
+test('el Espíritu de cada jefe cuenta desde el nivel de su zona', () => {
+  const modulo = (f, n) => new Function(`${readFileSync(join(RAIZ, '../pathfinder/src', f), 'utf8')};return ${n}`)(), Areas = modulo('areas.js', 'Areas'), jefes = [...readFileSync(join(RAIZ, '../pathfinder/src/permanents.js'), 'utf8').matchAll(/\{act:\d,zone:'(\w+)',[^}]*?type:'spirit',value:(\d+)/g)].map(m => [Areas.level(m[1]), +m[2]]), hasta = n => jefes.filter(x => x[0] <= n).reduce((s, x) => s + x[1], 0);
+  assert.deepEqual(jefes.map(x => x[1]), [30, 30, 40]);
+  for (const id of conFicha) { const {a} = ficha(id); for (let n = 1; n < 65; n++) { const f = a(n); if (f.espiritu) assert.ok(f.jefes >= hasta(n) && f.jefes <= hasta(n + 1), `${id}, nivel ${n}: ${f.jefes}`); } }
 });
 
 // Golpe de gracia II salía para campaña, y pide una gema sin tallar que no cae hasta el acto 5
@@ -179,7 +209,7 @@ test('la tabla «¿Vas bien?» no cuenta en ninguna fila una pieza que todavía 
   const {subida} = (await import('./subida.cjs')).default; let vistas = 0;
   for (const [id, b] of Object.entries(B)) {
     if (!ventana.ATLAS.builds[id].ejercito.campana.filas.length) continue;
-    for (const f of subida(id, b.ruta)) for (const en of f.piezas) { const o = ventana.EQUIPO.objetos[en]; assert.ok(o, en); assert.ok(o.nivel <= f.nivel, `${id}, nivel ${f.nivel}: ${en} pide ${o.nivel}`); vistas++; }
+    for (const f of subida(id, b.ruta, [1, 2, 10, 12, 16, 22, 26, 34, 38, 45, 52, 58, 62, 64])) for (const en of f.piezas) { const o = ventana.EQUIPO.objetos[en]; assert.ok(o, en); assert.ok(o.nivel <= f.nivel, `${id}, nivel ${f.nivel}: ${en} pide ${o.nivel}`); vistas++; }
   }
   assert.ok(vistas > 300, `solo ${vistas}`);
 });
