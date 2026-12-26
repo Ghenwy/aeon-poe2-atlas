@@ -321,7 +321,7 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Descartado con pruebas.** «Entra al Mausoleo» no demuestra la Tumba. Estaba en pantalla a las 00:18 y la primera entrada a la Tumba fue a las 00:21. «Reconstruye el Cuerno» se pide antes de tener las piezas, no después.
 - **Contraste.** Frases ES/EN de PoE2DB. 1.340 estados pasados por las reglas, sin marcas adelantadas.
 - **Evidencia.** 92 de 92 frases en 16 capturas con la lista a la vista. Cero marcas falsas en 23. 63 de 74 tareas dibujadas sobre escenarios reales. **INCONCLUSO en partida**, ninguna de las 37 tareas se ha visto aún.
-- **LISTO_PARA_REVISION local.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · SHA-256 `007C00FA6767EEE57D247CB692D15F8C531D059EB1153DB8012DA7AF14D610F8`. 213 pruebas del proyecto, 20 de Rust con F9, once recorridos de interfaz y cinco en WebView2 aislado. Siguiente paso, [la próxima partida](docs/prueba-windows.md#próxima-partida--alpha5).
+- **LISTO_PARA_REVISION local.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · SHA-256 `007C00FA6767EEE57D247CB692D15F8C531D059EB1153DB8012DA7AF14D610F8`. 213 pruebas del proyecto, 20 de Rust con F9, once recorridos de interfaz y cinco en WebView2 aislado. Siguiente paso, [la próxima partida](docs/prueba-windows.md#ensayo-de-la-brújula--alpha5).
 
 ## 24-12-2026 · Precisión de las láminas de Exile-UI
 
@@ -360,3 +360,19 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Descartado.** Mezclar lo de después de la campaña con los seis actos. El jugador lo vería como olvidado antes de poder conseguirlo.
 - **Evidencia.** 167 pruebas del motor y diez recorridos de navegador, uno nuevo para la ventana a tres anchuras. **INCONCLUSO en partida.**
 - **Siguiente paso.** Ver la ventana en el ejecutable y resolver las dos dudas jugando.
+
+## 26-12-2026 · Se marca solo lo que demuestra el registro
+
+- **Causa.** El jugador tenía la mayoría de sus pasos demostrados a la espera de un botón que no encontraba.
+- **Cambio.** Se marcan al leer el registro, con **Deshacer**. Un perfil sin nada marcado toma el nombre de la clase. Si el abierto es de otro personaje, se crea uno.
+- **Quién juega.** El juego solo nombra al personaje cuando sube de nivel. Hasta entonces se deduce de la zona donde se dejó. Con dos en la misma, o en la primera zona, no se marca nada.
+- **Descartado.** Los diálogos no están en el registro. La API de GGG trae la lista exacta, pero no admite aplicaciones nuevas.
+- **Evidencia.** 169 pruebas del motor, ocho del lector en Rust y cuatro recorridos de navegador. **INCONCLUSO en partida.**
+
+## 26-12-2026 · Siguiente pasiva
+
+- **Encargo del jugador.** Que la aplicación diga qué pasiva toca, opcional y con una casilla.
+- **Decisión.** Reutiliza el lector, el motor y las rutas del optimizador. Van en un hilo que solo existe mientras contesta. Así no gasta nada al lado del juego y el panel no se para.
+- **Cambio de alcance.** El [PRD](docs/PRD.md) dejaba fuera las builds. Entra decir qué punto toca. Crearlas y compararlas sigue en el optimizador.
+- **Medida.** Contesta en una décima de segundo con un registro real de 5 MB.
+- **Sin comprobar.** El aviso al subir de nivel dentro del juego. **INCONCLUSO en partida.**

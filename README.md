@@ -15,7 +15,7 @@ Guías de builds de invocaciones, filtros de objetos y una aplicación que te ac
 
 [**🧭 Abrir la web**](https://ghenwy.github.io/aeon-poe2-atlas/)　·　[Guías](#guías)　·　[Filtros](#filtros)　·　[PathFinder](pathfinder/README.md)　·　[Documentación](docs/README.md)　·　[English](pathfinder/docs/english.md)
 
-![Estado](https://img.shields.io/badge/estado-en_desarrollo-a87c39) ![Juego](https://img.shields.io/badge/PoE_2-parche_1.0.1-553872) ![PathFinder](https://img.shields.io/badge/PathFinder-0.1.0--alpha.5-20534e) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
+![Estado](https://img.shields.io/badge/estado-en_desarrollo-a87c39) ![Juego](https://img.shields.io/badge/PoE_2-parche_1.0.1-553872) ![PathFinder](https://img.shields.io/badge/PathFinder-0.1.0--alpha.8-20534e) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
 
 </div>
 
@@ -29,7 +29,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 | [**Guías**](#guías) | Nueve ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora, dos de Hechicera y una guía de Guerrero y Duelista. Las demás clases, en estudio | 26-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Optimizador**](https://ghenwy.github.io/aeon-poe2-atlas/optimizador/) | Lee tu personaje y te dice dónde va el siguiente punto del árbol, qué atributo elegir y si te compensa devolver alguno | 0.2.0 | 1.0.1 | Reparte puntos para las siete clases con guía. Ningún reparto suyo se ha jugado todavía |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3a | 1.0.1 | Uno por clase, generado desde las guías y sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
-| [**PathFinder**](pathfinder/README.md) | Qué te dejas atrás en los seis actos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.5 | 1.0.1 | La web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
+| [**PathFinder**](pathfinder/README.md) | Qué te dejas atrás en los seis actos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.8 | 1.0.1 | La web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
 
 Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de cada decisión, en la [bitácora](bitacora.md).
 

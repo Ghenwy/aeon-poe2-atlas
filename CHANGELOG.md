@@ -26,6 +26,9 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### PathFinder
 
+- **Lo que demuestra tu registro se marca solo.** Eliges tu `Client.txt` y ya está: una línea dice cuántos pasos ha marcado, y se puede deshacer.
+- Si tienes varios personajes, sabe con cuál has entrado por la zona donde lo dejaste.
+- **En la aplicación de Windows, cuál es tu siguiente pasiva.** Al subir de nivel dice qué punto te toca según la guía de tu ejército. Se enciende con una casilla.
 - La aplicación de Windows abre con las luces encendidas, como la web.
 
 ## 26-12-2026 · Qué objetos necesitas y qué te dejas atrás

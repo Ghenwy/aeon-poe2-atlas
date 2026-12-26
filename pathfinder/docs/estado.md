@@ -1,5 +1,7 @@
 # AEON POE2 PathFinder · Punto de reanudación
 
+**26-12-2026 · 0.1.0-alpha.8 · LISTO_PARA_REVISION local.** La aplicación marca sola [lo que demuestra el registro](companion.md), dice la [siguiente pasiva](siguiente-pasiva.md) y abre con las luces encendidas. La brújula con F9 sigue en ensayo local y no entra en esta versión. [Qué mirar](prueba-windows.md#próxima-partida--alpha8). Falta la prueba en partida.
+
 **24-12-2026 · 0.1.0-alpha.5 · LISTO_PARA_REVISION local.** F9 responde siempre que ve al personaje y va al borde que más mapa abre o al destino si ya se ve. No retrocede por los huecos de la línea azul. [Medición](motor-v64.md#motor-nuevo-en-alpha4). El [ejecutable de ensayo](../HANDOFF.md) pasa las pruebas aisladas. Falta la prueba en partida.
 
 **24-12-2026 · v6.5 de Windows · LISTO_PARA_REVISION local.** La guía marca los pasos que [Client.txt demuestra](escritorio.md#progreso-desde-clienttxt) y conserva la zona y los altares al abrir el mapa del mundo. La brújula sigue como en la v6.4. [Se ha medido por qué falla](motor-v64.md#contraste-del-24-12-2026) y falta aprobar el siguiente bloque.
@@ -24,7 +26,7 @@ En Windows con PoE 2, el jugador confirmó que AEON identificó la zona inicial 
 
 Que el jugador vea hacia dónde empezar a moverse, qué conviene visitar primero y qué deja atrás aunque cambie la distribución. Explorador comienza con todas las categorías, tres propuestas y preferencia por espíritu. El jugador puede cambiar el plan en F8, escoger una sola meta o priorizar la salida. La confirmación de una mejora corresponde al jugador.
 
-La aplicación es independiente y local. Se revisaron otros proyectos como referencia funcional. El código y los esquemas de prueba son propios. No hay IA en ejecución, captura continua, lectura de memoria del juego, reconocimiento de semillas, tráfico del cliente ni control de entradas del juego. El lector de escenas es opcional. No hay integración con el mercado, builds ni tasación de objetos.
+La aplicación es independiente y local. Se revisaron otros proyectos como referencia funcional. El código y los esquemas de prueba son propios. No hay IA en ejecución, captura continua, lectura de memoria del juego, reconocimiento de semillas, tráfico del cliente ni control de entradas del juego. El lector de escenas es opcional. No hay integración con el mercado ni tasación de objetos. La [siguiente pasiva](siguiente-pasiva.md) sigue una guía y no crea builds.
 
 ## Cómo se ha llegado aquí
 

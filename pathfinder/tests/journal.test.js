@@ -21,12 +21,27 @@ test('Characters are told apart by login, the last one played at the end',()=>{
     login,area('G2_8'),book].join('');
   const runs=read(log);
   assert.deepEqual(runs.map(({id,...run})=>run),[
-    {class:'Duelista',level:12,areas:['G1_1','G1_11'],points:['G1_11'],feats:[],last:'G1_11'},
-    {class:'Infernalista',level:24,areas:['G1_1','G1_town'],points:['G1_town'],feats:['FRAct1Complete@G1_town'],last:'G1_town'}
+    {class:'Duelista',level:12,areas:['G1_1','G1_11'],points:['G1_11'],feats:[],last:'G1_11',now:false},
+    {class:'Infernalista',level:24,areas:['G1_1','G1_town'],points:['G1_town'],feats:['FRAct1Complete@G1_town'],last:'G1_town',now:false}
   ]);
   assert.ok(!JSON.stringify(runs).includes('Dos'));
   // Split anywhere, even inside a line, it reads the same.
   for(const at of [1,57,200,log.length-3])assert.deepEqual(read(log.slice(0,at),log.slice(at)),runs);
+});
+
+test('A login without a level-up belongs to whoever was last seen where it begins',()=>{
+  const log=[login,area('G1_1'),area('G1_11'),level('Uno','Duelista',12),login,area('G1_1'),area('G1_town'),level('Dos','Bruja',9)].join('');
+  assert.deepEqual(read(log).map(run=>run.now),[false,true]);
+  const [other,mine]=read(log,login,area('G1_11'),area('G1_12'),line('Achivement stored: FRGemSkull1'));
+  assert.deepEqual([other.class,other.now,mine.class,mine.level,mine.now,mine.last],['Bruja',false,'Duelista',12,true,'G1_12']);
+  assert.deepEqual(mine.feats,['FRGemSkull1@G1_12']);
+  // Two of them in the same place, or a new character on the shore.
+  for(const start of ['G1_town','G1_1']){
+    const runs=read(log,login,area('G1_town'),level('Uno','Duelista',13),login,area(start));
+    assert.ok(runs.every(run=>!run.now),start);
+  }
+  // Leaving at the choice of character changes nothing.
+  assert.deepEqual(read(log,login).map(run=>run.now),[false,true]);
 });
 
 test('A name becomes the same number as in the application',()=>{
