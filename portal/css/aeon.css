@@ -103,6 +103,8 @@ button,summary,select{cursor:pointer}
 .umbral>.escena-fondo{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#05090a;mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
 .umbral>.escena-fondo::before{content:"";position:absolute;inset:0;background:url(../img/legion/nave_h.webp) 50% 45%/cover,url(../img/legion/nave_f.webp) 50% 45%/cover;background-blend-mode:screen}
 .umbral>.escena-fondo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#05090aeb 6%,#05090a8c 46%,transparent 74%),linear-gradient(#05090ab3,transparent 190px)}
+/* Con la escena en marcha, cada lienzo se funde solo con el muro (Escena.fundir) y sobra la máscara */
+.umbral>.escena-fondo.honda{background:none;mask-image:none}.umbral>.escena-fondo.honda::before{display:none}.umbral>.escena-fondo.honda::after{mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
 .escena-fondo canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.1s}
 .escena-fondo.lista canvas{opacity:1}
 .umbral .entrada{margin-top:22px;text-shadow:0 1px 3px #000,0 1px 12px #000}
@@ -174,7 +176,7 @@ button,summary,select{cursor:pointer}
 /* ---------- Controles ---------- */
 /* Botones que eligen uno de varios */
 .etapas{display:flex;gap:2px}
-.etapas button{flex:1;min-height:40px;padding:4px 14px 6px;border:1px solid var(--veta);background:#0b1312;font-size:17px;line-height:1;color:var(--ceniza);transition:border-color var(--prende),color var(--prende),background var(--prende)}
+.etapas button{flex:1 1 auto;min-height:40px;padding:4px clamp(3px,1.1vw,14px) 6px;border:1px solid var(--veta);background:#0b1312;font-size:17px;line-height:1;color:var(--ceniza);transition:border-color var(--prende),color var(--prende),background var(--prende)}
 .etapas button:hover{color:var(--hueso);border-color:var(--laton)}
 .etapas [aria-pressed=true]{color:var(--hueso);border-color:var(--oro);background:linear-gradient(#3a2d16,#231b0e);box-shadow:inset 0 0 18px #e2bf841f}
 .pestanas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,260px),1fr));gap:10px;scroll-margin-top:92px}
@@ -259,7 +261,8 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
 
 /* ---------- La tropa: --f es la luz de su familia ---------- */
 .retrato{position:relative;display:block;width:84px;aspect-ratio:300/170;overflow:hidden;background:#060a0a;border:1px solid color-mix(in srgb,var(--f,var(--oro)) 46%,#1c1710);box-shadow:inset 0 0 14px #000}
-.retrato img{display:block;width:100%;height:100%;object-fit:cover}
+/* Fuera del flujo: en Safari, si no, la imagen estira el marco hasta su alto natural */
+.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* La que aún no tiene figura sale como una llama de su color, igual que en la escena */
 .retrato.llama::before{content:"";position:absolute;left:50%;top:-6%;translate:-50%;height:112%;aspect-ratio:128/208;background:url(../img/legion/llama.webp) 0 0/2400% 100%;filter:grayscale(1) brightness(1.5)}
 .retrato.llama::after{content:"";position:absolute;inset:0;background:var(--f,var(--alma));mix-blend-mode:multiply}
