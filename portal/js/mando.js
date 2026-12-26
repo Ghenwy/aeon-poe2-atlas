@@ -102,7 +102,7 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
       $("total").textContent = `${clase(ej)}, ${contigo} ${contigo === 1 ? "esbirro" : "esbirros"} contigo`;
       $("mando-nota").textContent = [
         demas.length && "También van " + lista(demas.map((f) => uds[f.t] + " " + nombre(f.t, uds[f.t]))) + ".",
-        !fuera.has(ultima.t) && `${ultima.coste - libre === 1 ? "Falta" : "Faltan"} ${ultima.coste - libre} de Espíritu para ${(uds[ultima.t] ? ["otro", "otra"] : ["el primer", "la primera"])[+!!TROPAS[ultima.t].fem]} ${nombre(ultima.t, 1)}.`,
+        ultima && !fuera.has(ultima.t) && `${ultima.coste - libre === 1 ? "Falta" : "Faltan"} ${ultima.coste - libre} de Espíritu para ${(uds[ultima.t] ? ["otro", "otra"] : ["el primer", "la primera"])[+!!TROPAS[ultima.t].fem]} ${nombre(ultima.t, 1)}.`,
         filas.some((f) => uds[f.t] && !TROPAS[f.t].lamina) && "Las llamas verdes son tropas sin modelar todavía.",
       ].filter(Boolean).join(" ");
       if (listo) escena.poner(Object.fromEntries(filas.map((f) => [enEscena(f.t), uds[f.t]])));

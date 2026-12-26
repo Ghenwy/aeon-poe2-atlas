@@ -24,6 +24,13 @@
     avispon: { uno: "avispa abrumadora", varios: "avispas abrumadoras", luz: "espectro", fem: true, escena: "avispa", lamina: true },
     plaga: { uno: "enjambre de plaga", varios: "enjambres de plaga", luz: "espectro", escena: "avispa", lamina: true },
     colmillo: { uno: "jabalí", varios: "jabalíes", luz: "espectro" },
+    oso: { uno: "oso", varios: "osos", luz: "bestia" },
+    lobazmeri: { uno: "lobo azmeriano", varios: "lobos azmerianos", luz: "bestia" },
+    recipiente: { uno: "recipiente de espíritu", varios: "recipientes de espíritu", luz: "espectro" },
+    sargento: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila" },
+    punoplateado: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila" },
+    carronero: { uno: "hiena centauro", varios: "hienas centauro", luz: "bestia", fem: true },
+    hormigaDomada: { uno: "hormiga domada", varios: "hormigas domadas", luz: "bestia", fem: true, escena: "hormigas" },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
   const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
@@ -34,6 +41,8 @@
 
   /* Reparte el Espíritu en el orden de la guía, igual que guias/herramientas/ejercito.cjs. fuera: tropas que el jugador ha apagado. */
   function repartir(filas, espiritu, fuera = new Set()) {
+    // Un compañero domado reserva una parte del Espíritu, no una cantidad: su coste sube y baja con él
+    filas = filas.map((f) => f.pct ? { ...f, coste: Math.round(f.coste * espiritu / f.total) } : f);
     let libre = espiritu;
     const uds = {};
     for (const f of filas) {
@@ -47,11 +56,11 @@
   }
 
   // Las filas de una etapa. A un grupo que no cabía en su Espíritu (0 unidades) se le dan las que trae en la siguiente.
-  const filasDe = (ej, etapa) => ej.ejercito[etapa].filas.map((f) => ({ ...f, cabe: f.uds || Math.max(...ETAPAS.map(([e]) => ej.ejercito[e].filas.find((x) => x.t === f.t)?.uds ?? 0)) }));
+  const filasDe = (ej, etapa) => ej.ejercito[etapa].filas.map((f) => ({ ...f, total: ej.ejercito[etapa].espiritu, cabe: f.uds || Math.max(...ETAPAS.map(([e]) => ej.ejercito[e].filas.find((x) => x.t === f.t)?.uds ?? 0)) }));
 
-  /* La tropa que da nombre al ejército va primero: la que se lleva el Espíritu que sobra y las que se piden de tres en tres o más. */
+  /* La tropa que da nombre al ejército va primero: la que se lleva el Espíritu que sobra, las que se piden de tres en tres o más y las bestias domadas. */
   function orden(ej, etapa = "final") {
-    const filas = ej.ejercito[etapa].filas, suya = (f) => f.t === "eterno" || f.n === "resto" || (!f.unico && f.n > 2);
+    const filas = ej.ejercito[etapa].filas, suya = (f) => f.t === "eterno" || f.pct || f.n === "resto" || (!f.unico && f.n > 2);
     const propias = filas.filter(suya).map((f) => f.t).sort((a, b) => DE_CERCA.includes(b) - DE_CERCA.includes(a));
     const resto = filas.map((f) => f.t).filter((t) => !propias.includes(t)).sort((a, b) => (b === "sabueso") - (a === "sabueso") || (a === "osamenta") - (b === "osamenta"));
     return { propias, resto, tarjetas: [...propias, ...TARJETAS.filter((t) => resto.includes(t))].slice(0, 4) };

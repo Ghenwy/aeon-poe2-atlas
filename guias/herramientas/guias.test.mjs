@@ -33,10 +33,11 @@ for (const [id, b] of Object.entries(B)) {
 
 // Ocho de los nueve archivos de Bruja se publicaron sin la gema del espectro, que en dos es la tropa principal. Se talla como Vincular espectro y cambia de gema al capturar: van las dos
 test('cada gema de la ficha que se talla está en el archivo del juego, y ninguna más', () => {
-  const llana = s => s.toLowerCase().replace(/[^a-z]/g, ''), seTalla = en => /^Spectre: /.test(en) ? ['BindSpectre', 'SummonSpectre'] : /^Companions?: /.test(en) ? ['TameBeast'] : [en];
+  // Dentro del recipiente de espíritu van dos habilidades que sí se tallan
+  const DENTRO = {'Spirit Vessel': ['OilBarrage', 'WyvernDevour']}, llana = s => s.toLowerCase().replace(/[^a-z]/g, ''), seTalla = en => DENTRO[en] || (/^Spectre: /.test(en) ? ['BindSpectre', 'SummonSpectre'] : /^Companions?: /.test(en) ? ['TameBeast'] : [en]);
   let vistas = 0;
   for (const p of paginas) for (const [, id, ficha] of lee(p).matchAll(/<article class="build" id="([^"]+)"([\s\S]*?)<\/article>/g)) {
-    const gemas = [...ficha.matchAll(/<div class="gema">[\s\S]*?class="en">([^<]*)/g)].map(x => x[1].replace(/&#39;/g, "'")).filter(en => !comun.PROPIAS.includes(en)); vistas += gemas.length;
+    const gemas = [...ficha.matchAll(/<div class="gema">[\s\S]*?class="en">([^<]*)/g)].map(x => x[1].replace(/&#39;/g, "'")).filter(en => DENTRO[en] || !comun.PROPIAS.includes(en)); vistas += gemas.length;
     const juego = JSON.parse(lee(`builds/${id}.build`)).skills.map(s => llana(s.id.split('SkillGem')[1]));
     assert.deepEqual(juego.sort(), [...new Set(gemas.flatMap(seTalla).map(llana))].sort(), id);
   }
@@ -46,7 +47,8 @@ test('cada gema de la ficha que se talla está en el archivo del juego, y ningun
 // Con 0 Guardias vaal, los zombis cobraban en campaña el bono de Congregación de llevarlas. Necesita los datos descargados, que no están en Git
 test('una tropa que no cabe no cambia el daño de las demás', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const {calcula} = (await import('./ejercito.cjs')).default, {builds} = (await import('./plan-calculo.cjs')).default; let vistas = 0;
-  for (const b of Object.values(builds)) for (const q of Object.values(b.equipo)) { if (!q.plan.length) continue; const r = calcula(q, {}, b.perfil), sobran = r.filas.filter(f => !f.uds).map(f => f.t); if (!sobran.length) continue; vistas++;
+  // Con un tercio del Espíritu de verdad siempre queda alguna fuera
+  for (const b of Object.values(builds)) for (const x of Object.values(b.equipo)) { if (!x.plan.length) continue; const q = {...x, espiritu: x.espiritu.map(e => ({...e, n: e.n / 3}))}, r = calcula(q, {}, b.perfil), sobran = r.filas.filter(f => !f.uds).map(f => f.t); if (!sobran.length) continue; vistas++;
     const s = calcula({...q, plan: q.plan.filter(g => !sobran.includes(g.t))}, {}, b.perfil); assert.deepEqual([r.andando, r.jefe], [s.andando, s.jefe], sobran.join()); }
   assert.ok(vistas, 'ninguna etapa deja tropas fuera: esta prueba ya no prueba nada');
 });

@@ -871,7 +871,7 @@
     100
    ],
    "unique_name": "Chober Chaber",
-   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un 8 % de daño. Le caben dos: una Runa de liberación, que da un hueco de vial, y una Runa de liderazgo mayor."
+   "additional_text": "<gold>{Chober Chaber}\n+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un 7 % de daño. Le caben dos: una Runa de liberación, que da un hueco de vial, y una Runa de liderazgo mayor."
   },
   {
    "inventory_id": "Offhand1",

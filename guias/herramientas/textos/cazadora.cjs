@@ -1,0 +1,130 @@
+// Textos de la Cazadora. Las tropas, sus asistencias y cuántas caben salen de clases/cazadora.cjs: aquí solo va lo que se cuenta de ellas.
+// Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
+const { ninja, mob, cc, AMANECER, TIMBRE } = require('./comun.cjs');
+const MAXROLL = { t: 'Maxroll, ejército de esbirros con Caminante espiritual (HelmBreaker)', u: 'https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide' }, CAMINANTES = ninja('class=Spirit+Walker', 'Caminantes espirituales'), DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u });
+const NOTAS_1_0 = { t: 'Notas oficiales de la 1.0', u: 'https://pathofexile2.com/news/683' };
+
+const SENAL = { g: 'Freezing Mark', n: 'Sin Espíritu', aux: ['Prolonged Duration II'], nota: 'Lo único que lanzas tú. Con una asistencia le sobra. Contra lo que señalas, la Majestad grabada de los guantes da Fervor a tus bestias, y la Efigie de Sylvan, si la llevas, más daño. Se gasta al congelar, y tu ejército no congela: por eso dura entera. La Señal del tirador, que es la que más se usa, la gasta el primer golpe crítico.' };
+const NOTAS = {
+  oso: 'Lo tienes desde el acto 2. Ruge cada 12 segundos e intimida durante 8. Se cura con sus golpes.',
+  lobazmeri: 'Aúlla cada 20 segundos, y durante 8 tus aliados ganan un 20 % de su daño como físico. También tiene una orden, Cacería eterna, que no contamos.',
+  recipiente: 'Las dos primeras no son asistencias, sino las habilidades que usa. No te piden talismán, y cada una distinta le sube el daño un 20 %. Devorar le da cargas de poder y Aluvión de aceite las gasta. Contamos que dispara seis de cada diez segundos.',
+  lobos: 'De cinco a nueve según el nivel de la gema. Con calidad al 20 % sale uno más.'
+};
+const GORILA = 'Es el jefe de la Ciudad vaal, un mapa. Zekoa, que sale en los mapas Grieta y Ribera, es el mismo animal y reserva algo más. El ejército no pierde ni un 1 %, así que no cambies uno bueno. Búscalo con Críticos adicionales. En campaña, Puñoplateado poderoso.';
+const SAQUEADOR = 'De las bestias que no son jefes, la que más pega por lo que reserva. Sale en los Alrededores del Vastiri y en La llanura de huesos, en el acto 2.';
+
+// Lo que llevas mientras subes y luego dejas
+const PUNO = 'El gorila de la campaña: el mismo animal que el Sargento, algo más caro. Se doma en las Ruinas de la jungla, en el acto 3, después de El orden natural.';
+const PIEZAS = {
+  'Mano principal': { inv: 'Weapon1', u: 'Marohi Erqi', es: 'Marohi Erqi', desde: 60, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: TIMBRE }, t: 'Tú no la usas: la pegan tus bestias. Con una tirada media y calidad al 20 % son 752 de daño por golpe, más que ninguna otra maza única de las que hemos comparado, y el 24-12-2026 costaba 1 orbe de caos. Que sea lenta da igual. Póntela cuando tengas Equilibrio de Mórrigan: sin él no da nada, y el Timbre sí. Engarza dos Runas de liderazgo mayores.' },
+  'Mano secundaria': { inv: 'Offhand1', es: 'Cetro temporal raro', t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Hasta el nivel 58 vale cualquier cetro. Esta base da Fugacidad, un aura que acelera un 8 % a todo tu ejército a nivel 20. Engarza Ídolos del primate: 40 % de daño de aliados cada uno.' },
+  Casco: { inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y evasión. Engarza un Ídolo de Ralakesh. Déjalo para el final: costaba casi 3 orbes divinos el 24-12-2026.' },
+  Armadura: { inv: 'BodyArmour1', es: 'Rara con Espíritu', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Cuando tengas Idolatría, engarza dos ídolos.' },
+  Guantes: { inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 60, antes: { es: 'Raros', t: 'Resistencias, y los atributos que te falten.' }, t: 'Te dejan llevar la maza a una mano y quitan su requisito de Fuerza. Engarza la Majestad grabada: tus compañeros ganan Fervor, un 20 % de velocidad, cuando golpean a lo que has señalado.' },
+  Botas: { inv: 'Boots1', es: 'Raras', t: 'Velocidad y resistencias. Los Huesos de Ullr no sirven, porque tus bestias no son no muertos. Engarza el ídolo que quieras: aquí cuenta que sea un ídolo.' },
+  Amuleto: { inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción.' },
+  'Primer anillo': { inv: 'Ring1', es: 'Raro del Génesis con crítico', t: 'Daño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases.' },
+  'Segundo anillo': { inv: 'Ring2', es: 'Raro del Génesis con velocidad', t: 'Daño y velocidad de esbirros, y resistencias.' },
+  Cinturón: { inv: 'Belt1', es: 'Raro del Árbol del Génesis', t: '+2 a esbirros y eficiencia de reserva.' },
+  Joyas: { es: 'Zafiros raros', t: 'Huecos en la ruta final: {joyas}. Busca daño, velocidad y daño crítico de esbirros. Son muchos: si aún no tienes con qué llenarlos, deja para el final los últimos tramos del árbol. La Exigencia del Soberano pálido con Afinidad de liderazgo mayor es para más adelante: pide siete piezas con mejoras de esbirros, y entonces puedes ungir Señor de la guerra líder.' }
+};
+const equipo = (cambios = {}) => Object.entries({ ...PIEZAS, ...cambios }).map(([k, o]) => ({ h: k.replace(/^(Primer|Segundo) a/, 'A'), ...o }));
+
+const CAMINANTE = [
+  [62743, 'Va lo primero. Un oso que no gasta Espíritu, no cuenta para el límite de compañeros y pelea solo desde el acto 2.'],
+  [39887, 'La segunda. Te deja domar jefes, de uno en uno. El tuyo corre un 30 % más y va siempre poseído por un espíritu azmeri al azar, que cambia cada 20 segundos. Lo que da cada espíritu no lo contamos.'],
+  [765, 'Cada golpe de cada compañero suma un 60 % del daño de tu maza. Sin ella pierdes un {pierde:Equilibrio de Mórrigan} % del daño.'],
+  [56489, 'Un 10 % de daño de compañeros y un 2 % de eficiencia de reserva por cada ídolo que lleves engarzado. Lo que engarces y no sea un ídolo te quita un 4 % de resistencias elementales: aquí, solo las dos runas de la maza.']
+];
+// Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
+const campana = pasos => Object.values({
+  1: 'Niveles 1 a 21: sube con tu lanza. Desde el nivel 10, con Enjambre voraz.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo.', 20: 'Acto 2, primera ascendencia: Protector salvaje.',
+  22: 'Nivel 22: deja la lanza por Timbre de trinchera y un cetro. El Timbre pide 31 de Fuerza: con los nodos de atributo la tienes en el punto {fuerza}. Talla Domar bestia y ve a los Alrededores del Vastiri: el Saqueador del clan del sol te sirve hasta el acto 3.', 26: 'Nivel 26: Manada de lobos. Con Relación de confianza, en el punto {p:Relación de confianza} del árbol, caben los lobos y una bestia. El oso no cuenta.',
+  38: 'Acto 3, segunda ascendencia: El orden natural. Vuelve a las Ruinas de la jungla y doma a Puñoplateado poderoso, el gorila de la campaña.', 40: 'Con el Espíritu que sobre, Vincular espectro: Hormigas picadoras, que salen en la misma zona.',
+  65: 'Tercera ascendencia, ya en mapas: Equilibrio de Mórrigan. Ese día ponte Marohi Erqi y Dedos de árbol. La cuarta es Idolatría.', ...pasos
+});
+const CERCA = 'Señala al jefe, esquiva y quédate cerca. Las auras de tus bestias llegan a cinco metros de ellas, y lo que da tu cetro, a unos cuatro de ti.', VUELVEN = 'Un compañero que cae vuelve a los 15 segundos.';
+const SIN_MODS = 'Las cifras cuentan con bestias bien domadas. Con las mismas y sin ningún modificador, andando haces {va:pelado} de daño. Mira arriba «Qué buscar al domar».', FRAGIL = 'Tú aguantas poco. Lo que protege esta clase es la evasión y que las bestias vayan delante.';
+
+module.exports = {
+  NOTA: NOTAS,
+  clase: {
+    n: 'Cazadora', en: 'Huntress', lema: 'Dos ejércitos de bestias domadas con un gorila al frente. Comparten árbol y ascendencia, así que empiezas por uno y acabas en el otro.',
+    builds: ['cazadora-zoo', 'cazadora-gorila'],
+    nucleo: {
+      intro: 'Una Cazadora invocadora no llena la pantalla de cuerpos: junta pocas bestias grandes y hace que se ayuden entre ellas. Una intimida, otra acelera, el enjambre rompe la armadura y tu maza pega por todas. Tú andas y, contra lo duro, pones una señal.',
+      piezas: [
+        { es: 'Un gorila domado', en: 'Quadrilla Sergeant', n: 'Un 42 % del Espíritu, antes de eficiencia', papel: 'El peso pesado', d: 'Puñoplateado poderoso, Zekoa y el Sargento cuadrila son el mismo animal. Hemos probado en su sitio todas las bestias que se pueden domar y ninguna pega más. Acierta un 15 % de críticos, el triple que las demás, así que lo que suba el crítico de los esbirros va casi todo para él. Sin él pierdes {sin:sargento} del daño.' },
+        { es: 'Equilibrio de Mórrigan y Marohi Erqi', en: 'The Mórrigan\'s Balance', n: 'Ascendencia y mano principal', papel: 'La maza que pegan todos', d: 'Cada golpe de cada compañero suma un 60 % del daño de tu arma. Desde la 1.0, las bestias que más pegan multiplican además ese añadido por su propio daño. Sin ella pierdes {pierde:Equilibrio de Mórrigan} del daño. El 74 % lleva El martillo de la fe, que según nuestras cuentas presta menos.' },
+        { t: 'oso', papel: 'El que no cuenta', d: 'No gasta Espíritu ni ocupa sitio de compañero. A lo que intimida le hace más daño todo el ejército: un 10 %. Sin él pierdes {sin:oso}.' },
+        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo. Rompe la armadura, y entonces el enemigo recibe un 25 % más de daño físico de cada golpe. Tus bestias pegan casi todo físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre}.' },
+        { es: 'Una bestia con Aura de celeridad', en: 'Haste Aura', n: 'La que quieras', papel: 'El tambor', d: 'Un 20 % de velocidad de ataque para todos los que tenga a cinco metros. Lo da el modificador, no el animal: en el zoo lo lleva la hormiga y en el gorila, el saqueador.' },
+        { es: 'Dos Runas de liderazgo mayores', en: 'Greater Rune of Leadership', n: 'En la maza', papel: 'La chispa', d: 'Tu ejército gana un 20 % de su daño físico como rayo. Como daño es poco, pero basta para electrocutar casi todo el tiempo, y a un enemigo electrocutado todos le hacen un 20 % más. No necesitas ningún mago.' },
+        { es: 'Relación de confianza', en: 'Trusted Kinship', n: 'Lo primero del árbol', papel: 'La correa', d: 'Dos clases de compañero en lugar de una, y un 30 % más de eficiencia de reserva para todos ellos. A cambio, lo demás reserva más caro.' },
+        { g: 'Freezing Mark', papel: 'Tu mano contra jefes', d: 'Lo único que lanzas. Con la Majestad grabada en los guantes, señalar al jefe acelera un 20 % a tus bestias, y la Efigie de Sylvan les sube el daño. Si no señalas, contra jefes haces {vj:callada}.' },
+        { es: 'Un esqueleto y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. En el zoo te queda Espíritu para un Clérigo, que además cura. En el gorila, cambia el Cetro temporal por un Cetro traqueteante, que regala dos guerreros. Contra jefes haces {vj:ofrenda} de daño. La usa el 38 % de los Caminantes espirituales. Aquí no la contamos, porque nuestra Cazadora va solo con bestias. Tú decides.' }
+      ]
+    },
+    domar: {
+      intro: 'Una bestia conserva hasta cuatro de los modificadores que tenía al domarla. Esto es lo que sube el daño de todo tu ejército cada uno, si partes de bestias que no traen ninguno. Los números van de un ejército al otro.',
+      pasos: [
+        'Domar bestia rodea al animal de espíritus durante unos segundos. Tienes que matarlo mientras le duran. Cada bestia necesita su propia gema, y el nivel de la bestia lo pone la gema: da igual en qué zona la encuentres.',
+        'Un jefe sale sin modificadores. Se los dan las tablillas que añaden uno a los monstruos únicos, y Hegemonía cruel. Con tres o cuatro puestas, el gorila sale con tres o cuatro al azar.',
+        'Para el aura, HelmBreaker recomienda en Maxroll el campamento del Yermo infestado, en el acto 3. Junto al punto de control salen una o dos bestias raras. Desactiva a tus esbirros para que no las maten, mira qué traen y reaparece en el punto de control hasta que salga la buena.',
+        'Si dos bestias tienen la misma aura, solo cuenta una.'
+      ]
+    },
+    ascendencias: {
+      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe. Sin el Caminante no hay oso ni jefes domados, y su sitio lo ocupa un jabalí.',
+      columnas: [['caminante', 'Caminante espiritual'], ['ritualista', 'Ritualista'], ['amazona', 'Amazona']],
+      textos: [
+        ['Caminante espiritual', 'La de nuestras guías. Hace dos veces y media lo que la Ritualista y casi el triple que la Amazona, porque sus cuatro notables son para tus compañeros. Hay 2.238 en la clasificación. Todos llevan el Protector salvaje, el 99 % El orden natural, el 98 % el Equilibrio de Mórrigan y el 83 % Idolatría.'],
+        ['Ritualista', 'Un tercer anillo y un 25 % más de lo que dan anillos y amuleto. No le basta: ni doma jefes ni presta la maza. Si ya tienes una, no la llenes de compañeros. Con las hormigas del Hormiguero, que es un ejército del Druida, hace alrededor de un 60 % más que con cualquiera de estos dos.'],
+        ['Amazona', 'Ninguno de sus notables toca a tus esbirros. Son para pegar tú, con lanza y con críticos tuyos. También le va mejor con las hormigas.']
+      ]
+    },
+    fuera: {
+      intro: 'También hemos calculado esto. Se queda fuera, y por qué:',
+      lista: [
+        ['El Aullido del alfa', 'Suma lobos y hombres lobo, y tus compañeros hacen hasta un 30 % más de daño. Pero prohíbe cualquier compañero que no sea una manada, y las manadas solo atacan si tú has golpeado cuerpo a cuerpo en los últimos cuatro segundos. Aun peleando con ellas se queda en un tercio de lo que hace El gorila.'],
+        ['Morvak y los demás jefes bestia', 'Morvak tiene el multiplicador de daño más alto de todos, pero un 40 % de su golpe es de fuego y acierta pocos críticos. Con él en el sitio del gorila, el ejército hace un 31 % menos. Rathbreaker y Caedron se quedan en lo mismo.'],
+        ['El Emboscador del risco', 'Por lo que reserva sería la mejor bestia pequeña. Según la wiki de espectros pasa demasiado tiempo esquivando, así que en su sitio va una hormiga.'],
+        ['La montura de rhoa', 'Cuesta 100 de Espíritu y está pensada para que dispares montada. Suelta pega poco: en el sitio del saqueador, el ejército hace un 21 % menos.'],
+        ['El Recolector de plagas', 'Lo lleva de segunda bestia el 36 % de los Caminantes espirituales. No podemos medirlo, porque a sus datos les falta un ataque. Si tienes uno con Aura de celeridad, úsalo.'],
+        ['Ciervos y lechuzas', 'Estampida vívida y Profusión primitiva, las otras ramas del Caminante, no son esbirros. Saltan cuando corres, atacas o esquivas tú, y se llevan los puntos de tus compañeros.']
+      ]
+    }
+  },
+  builds: {
+    'cazadora-zoo': {
+      nombre: 'El zoo', asc: 'Huntress2', tipo: 'companeros', prueba: 'publicada', tropa: 'Siete clases de compañero', para: 'Quieres llevarlas todas y que el daño no dependa de una sola.',
+      resumen: 'Un oso, un lobo azmeriano, un recipiente de espíritu, un gorila, un saqueador, una hormiga y {uds:lobos} lobos, con el enjambre por encima. Cinco cosas distintas les suben el daño a todos a la vez, y ninguna la lanzas tú.',
+      uso: 'El 66 % de los Caminantes espirituales lleva la Efigie de Sylvan, el 58 % la Manada de lobos y el 49 % el Recipiente de espíritu. La mezcla de bestias, las asistencias y el árbol son nuestros.',
+      fuentes: [CAMINANTES, MAXROLL, mob('zoo-companion-huntress-imortilize', 'imortilize, zoo de compañeros'), cc('huntress'), DB('Tame_Beast', 'Domar bestia'), NOTAS_1_0],
+      ascendencia: CAMINANTE, extras: [SENAL], domadas: ['sargento', 'carronero', 'hormigaDomada'], antes: { punoplateado: PUNO, hormiga: 'Las mismas hormigas del acto 3, atadas como espectros: gastan el Espíritu que sobra. Cuando tengas la Efigie de Sylvan, doma una y quita las demás.' },
+      notas: { ...NOTAS, sargento: GORILA, carronero: SAQUEADOR + ' Búscalo con Aura de daño físico adicional.', hormigaDomada: 'La pequeña: reserva poco y muerde cada 0,69 segundos. Sale en las Ruinas de la jungla y en el Yermo infestado, en el acto 3. Búscala con Aura de celeridad.' },
+      equipo: equipo({
+        'Mano secundaria': { inv: 'Offhand1', u: "Sylvan's Effigy", es: 'Efigie de Sylvan', desde: 62, antes: { es: 'Cetro raro', t: 'Niveles de esbirros, Espíritu y daño de aliados.' }, t: 'Es lo que hace posible el zoo: todos los compañeros que quieras, si son de clases distintas. Da el lobo azmeriano y de 50 a 75 % de Espíritu, y tus compañeros hacen de 50 a 100 % más de daño a lo que señalas. Costaba 1 orbe de caos el 24-12-2026. Engarza un Ídolo del primate.' },
+        Armadura: { inv: 'BodyArmour1', u: 'Forgotten Warden', es: 'Guardián olvidado', desde: 70, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Da el Recipiente de espíritu, que no gasta nada, y de 30 a 50 % más de vida a tus compañeros. Costaba menos de 1 orbe de caos el 24-12-2026. Engarza dos ídolos.' }
+      }),
+      campana: campana({ 70: 'Nivel 62: Efigie de Sylvan. Nivel 70: Guardián olvidado. Desde ahí, cada bestia nueva se suma a las que ya tienes.' }),
+      mapas: ['Anda. Señala solo a los raros que tarden.', 'Las bestias reservan un porcentaje de tu Espíritu, no una cantidad fija. Para que quepa otra hace falta eficiencia de reserva: tener más Espíritu apenas ayuda.', 'Al principio de mapas no te cabe el saqueador. Es el último en entrar.'],
+      jefes: [CERCA, VUELVEN + ' Aquí se nota poco, porque el daño está repartido.', 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: haces {vj:ofrenda} de daño, y te queda Espíritu para el Clérigo.'],
+      debil: [SIN_MODS, 'Son tres bestias que domar, dos únicos y muchas gemas que subir. Todo barato, pero lleva tiempo.', 'La cuenta del recipiente es la menos segura: suponemos cuánto tiempo pasa disparando.', FRAGIL]
+    },
+    'cazadora-gorila': {
+      nombre: 'El gorila', asc: 'Huntress2', tipo: 'companeros', prueba: 'publicada', tropa: 'Un gorila y su escolta', para: 'Quieres pocas bestias, enormes, y la guía que menos piezas pide.',
+      resumen: 'Un gorila que hace crítico en más de la mitad de sus golpes, y todo lo demás a su servicio: el oso intimida, un saqueador acelera, el enjambre rompe la armadura y {uds:picadora} hormigas se quedan con el Espíritu que sobra. Es la misma idea que juega casi toda la clase, afinada.',
+      uso: 'El 84 % de los Caminantes espirituales lleva a Zekoa, que es el mismo animal, y el 85 % va con maza de dos manos y cetro. Lo nuestro es el Sargento, que reserva menos, Marohi Erqi en lugar de El martillo de la fe y la gema Supercrítico.',
+      fuentes: [CAMINANTES, MAXROLL, mob('aoelena-s-spiritwalker-boss-tamer', 'Aoelena, domadora de jefes'), cc('huntress'), DB('Quadrilla_Sergeant', 'Sargento cuadrila'), DB('Zekoa%2C_the_Headcrusher', 'Zekoa'), NOTAS_1_0],
+      ascendencia: CAMINANTE, extras: [SENAL], domadas: ['sargento', 'carronero'], antes: { punoplateado: PUNO, lobos: 'Cinco lobos que pelean por su cuenta. Ocupan sitio de compañero, así que dejan el suyo al saqueador en cuanto domes uno con Aura de celeridad.' },
+      notas: { ...NOTAS, sargento: GORILA, carronero: SAQUEADOR + ' Búscalo con Aura de celeridad. Un Jabalí colmillo siniestro con esa aura también vale: el ejército pierde un 5 %.', picadora: 'Atadas como espectros. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes {sin:picadora}. Hay dos que en español se llaman igual. La buena, Serrated Vermin, sale en el Nexo de pesadilla, en el acto 6.' },
+      equipo: equipo(),
+      campana: campana({ 70: 'Cuando tengas el gorila con Críticos adicionales y una bestia con el aura, el ejército está hecho. Lo demás son niveles, anillos y joyas.' }),
+      mapas: ['Anda. Señala solo a los raros que tarden.', 'Si los grupos grandes tardan en caer, cambia Brutalidad II por Daño colateral de esbirros II en el gorila. Contra un solo enemigo pierdes {quita:sargento:Brutality II} del daño, y a cambio cada golpe alcanza a los de al lado.', 'Las bestias reservan un porcentaje de tu Espíritu, no una cantidad fija, así que el gorila y el saqueador te caben siempre. Tener más Espíritu solo sirve para llevar más hormigas.'],
+      jefes: [CERCA, VUELVEN + ' Si es el gorila, son 15 segundos con menos de la mitad del daño.', 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con otro cetro haces {vj:ofrenda} de daño.'],
+      debil: ['Más de la mitad del daño es de un solo animal.', SIN_MODS, 'Pide dos ídolos en el cetro. Una base normal admite uno: hace falta una excepcional o una corrupción con suerte.', FRAGIL]
+    }
+  }
+};
