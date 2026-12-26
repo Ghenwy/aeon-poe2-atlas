@@ -73,7 +73,7 @@
     groups.forEach(({box},i)=>{box.open=i===act-1;});
     refresh();
     dialog.showModal();
-    $('permanentActs').scrollTop=0;
+    $('permanentList').scrollTop=0;
   }
   Mission.roman.forEach((roman,i)=>group('Acto '+roman,Permanents.byAct(i+1)));
   group('Después de la campaña',Permanents.after);

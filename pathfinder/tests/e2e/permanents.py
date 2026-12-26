@@ -30,6 +30,8 @@ def fits(page):
     close = page.locator("#closePermanents").bounding_box()
     assert box["x"] >= 0 and box["x"] + box["width"] <= size["width"], box
     assert box["y"] >= 0 and close["y"] >= 0 and close["y"] + close["height"] <= size["height"], close
+    # The list keeps most of a small window for itself.
+    assert page.locator("#permanentList").bounding_box()["height"] > size["height"] * .55
     wide = page.evaluate("""[...document.querySelectorAll('#permanents, #permanents *')]
         .filter(n=>n.scrollWidth>n.clientWidth+1&&getComputedStyle(n).display!=='inline').map(n=>n.className||n.id||n.tagName)""")
     assert not wide, wide
