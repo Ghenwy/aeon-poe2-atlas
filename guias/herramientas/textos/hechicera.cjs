@@ -1,6 +1,6 @@
 // Textos de la Hechicera. Las tropas, sus asistencias y cuántas caben salen de clases/hechicera.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA } = require('./comun.cjs');
+const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const DE_KELARI = ninja('class=Disciple+of+Varashta&skills=Kelari%27s+Brutality', 'Discípulas que mandan a Kelari', '26-12-2026'), MAXROLL = { t: 'Maxroll, esbirros con Discípula de Varashta', u: 'https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide' };
 
@@ -79,6 +79,21 @@ module.exports = {
         ['Tejetormentas', 'Todo lo suyo es para tus hechizos: electrocuciones, infusiones y sobrecarga arcana. A un esbirro no le llega nada.'],
         ['Cronomante', 'Ralentiza un 20 % a lo que tienes cerca, congela el tiempo y aplaza 4 segundos parte del daño que recibes. Te protege, pero no hace más fuerte a tu ejército.']
       ]
+    },
+    // Los campos están explicados en defensa.cjs
+    defensa: {
+      ropa: 'E',
+      intro: 'Con escudo de energía, y nadie lo aprovecha mejor. El árbol lo multiplica por {por:45} en campaña, por {por:65} en mapas y por {por:87} con la ruta entera. Rituales sagrados cuenta además un 60 % del que te quede como armadura, y La cuarta enseñanza adelanta un segundo la recarga.',
+      bastante: 'De las 28 Discípulas con Enjambre voraz que están entre los niveles 90 y 93, la mitad pasa de 8.200 de escudo. Casi todas llevan un foco en lugar del mazo e Inoculación al caos.',
+      orden: [
+        ['Resistencias', RESISTENCIAS],
+        ['Esperanza naciente', 'Un Vial de deshielo único. ' + DESHIELO + 'Y el mismo golpe que te congela arranca la recarga del escudo. ' + SALE_DE_VIDA + ' La lleva el 65 %.'],
+        ['Fuera el anillo', AGARRE + '{anillo}'],
+        ['Convalecencia', CONVALECENCIA + '{gema} La lleva el 75 % de las Discípulas con enjambre.'],
+        ['Una armadura rara en campaña', CON_ESCUDO],
+        ['Guardián prismático', PRISMA + ' Un foco raro da bastante más escudo, pero cuesta {foco} del daño.']
+      ],
+      no: 'Inoculación al caos la lleva el 93 %, a {lejos:56349} puntos de la ruta. Te hace inmune al caos y te deja con 1 de vida, así que es para cuando el escudo ya sea casi todo lo que tienes. Antes devuelve Defensor pesado: con 1 de vida, el 5 % que deja pasar te mataría.'
     },
     fuera: {
       intro: 'La Hechicera puede invocar más cosas, y varias las juega la gente. Se quedan fuera, y por qué. Los porcentajes comparan con La plaga, con el mismo árbol y el mismo equipo.',

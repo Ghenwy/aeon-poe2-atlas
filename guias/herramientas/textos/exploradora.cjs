@@ -1,6 +1,6 @@
 // Textos de la Exploradora. Las tropas, sus asistencias y cuántas caben salen de clases/exploradora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA } = require('./comun.cjs');
+const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 
 const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro.' };
@@ -8,9 +8,9 @@ const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curs
 const EQUIPO = [
   { h: 'Mano principal', inv: 'Weapon1', u: 'Trenchtimbre', es: 'Timbre de trinchera', t: TIMBRE + RUNA + ULTIMA },
   { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro de augurio raro', base: ['Omen Sceptre'], t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. ' + AUGURIO + ' Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional.' },
-  { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y evasión. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
-  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y evasión', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. La evasión cuenta doble: con Prácticas sostenibles también te quita daño elemental.' },
-  { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Resistencias, y los atributos que te falten.' },
+  { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
+  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Que sea de escudo de energía puro, no de evasión: es lo que multiplica el árbol cuando empiezas también por el sitio de la Hechicera.' },
+  { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Escudo de energía, resistencias y los atributos que te falten.' },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos. Una hormiga capturada como espectro cuenta como no muerta; los lobos, no. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción.' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
@@ -20,9 +20,9 @@ const EQUIPO = [
 ];
 const RASTREADORA = [
   [16433, 'Va lo primero, y es la razón de esta guía. Elige el Camino de la hechicera: desde ese día compras también pasivas desde su inicio, que está pegado a las de esbirros. Da cuatro puntos, y los dos nodos pequeños que tiene al lado, otros dos.'],
-  [46454, 'Cuesta un solo punto. Cuando el equipo ya te dé los atributos, los nodos de atributo del árbol pueden darte otra cosa: un 5 % de armadura, evasión y escudo de energía cada uno.'],
+  [46454, 'Cuesta un solo punto. Cuando el equipo ya te dé los atributos, los nodos de atributo del árbol pueden darte otra cosa: un 5 % más de escudo de energía cada uno.'],
   [24868, 'A tu velocidad no le afecta ninguna ralentización. Con un ejército que pelea solo, tu trabajo es andar. La lleva el 93 % de las Rastreadoras.'],
-  [40, 'Un 60 % de tu evasión te quita también daño elemental. Es tu mejor defensa.']
+  [61991, 'Corriendo no pueden aturdirte del todo, y lanzar algo mientras andas casi no te frena. Lo lleva el 87 % de las que usan enjambre.']
 ];
 RASTREADORA.splice(1, 0, [12795, 'Camino de la hechicera.']);
 
@@ -47,9 +47,24 @@ module.exports = {
       intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
       columnas: [['rastreadora', 'Rastreadora'], ['tiradora', 'Tiradora']],
       textos: [
-        ['Rastreadora', 'La de esta guía. Buscador de caminos es lo único de toda la clase que hace más fuerte a un ejército. No habla de esbirros: te acerca a ellos en el árbol y te da seis puntos. El Camino del guerrero, la otra opción, da los mismos puntos y se queda en 96.'],
+        ['Rastreadora', 'La de esta guía. Buscador de caminos es lo único de toda la clase que hace más fuerte a un ejército. No habla de esbirros: te acerca a ellos en el árbol y te da seis puntos. El Camino del guerrero, la otra opción, da los mismos puntos y el mismo ejército, pero te deja con un tercio menos de escudo de energía.'],
         ['Tiradora', 'Todo lo suyo es para tu arco: proyectiles, viento a favor y espejismos que disparan contigo. Lo más parecido a una ayuda son sus señales, que se ponen solas y dejan al enemigo con debilidad crítica. Pero eso ya lo hace tu cetro, y no se suma: el tope es diez.']
       ]
+    },
+    // Los campos están explicados en defensa.cjs
+    defensa: {
+      ropa: 'E', frente: 'V',
+      intro: 'Con escudo de energía, y no con la evasión de siempre. Al empezar también por el sitio de la Hechicera, las pasivas de escudo te quedan al lado de las de esbirros: lo multiplican por {por:45} en campaña, por {por:65} en mapas y por {por:87} con la ruta entera. Con esa ropa aguantas {golpes} golpes corrientes que con la de evasión, y el mayor que sobrevives es {mayor}.',
+      bastante: 'No hay invocadoras de esta clase con las que comparar. De las 100 Rastreadoras que acaban de llegar al nivel 90, jueguen a lo que jueguen, la mitad pasa de 1.800 de vida y de 1.100 de escudo. Con buena ropa, tú vas muy por encima.',
+      orden: [
+        ['Resistencias', RESISTENCIAS],
+        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA],
+        ['Fuera el anillo', AGARRE + '{anillo}'],
+        ['Convalecencia', CONVALECENCIA + 'A nivel 4 solo pide 21 de Inteligencia. {gema}'],
+        ['Una armadura rara en campaña', CON_ESCUDO],
+        ['Guardián prismático', PRISMA]
+      ],
+      no: 'Prácticas sostenibles, la pasiva que convierte tu evasión en defensa contra los elementos, se queda fuera. También lo hemos calculado así, con un árbol de evasión, y aguanta bastante menos.'
     },
     fuera: {
       intro: 'La Exploradora tiene invocaciones suyas, casi todas con arco, y también las calculamos. Se quedan fuera, y por qué. Comparadas con La marabunta:',
@@ -67,7 +82,7 @@ module.exports = {
     'exploradora-marabunta': {
       nombre: 'La marabunta', asc: 'Ranger3', tipo: 'animales', prueba: 'propia', tropa: 'Hormigas picadoras', para: 'Quieres correr por los mapas sin que nada te frene, con el suelo lleno de hormigas detrás.',
       resumen: '{uds:picadora} hormigas gigantes, una manada de lobos y un enjambre por encima. Muerden cada 0,69 segundos: de los animales que se pueden capturar, ninguno ataca más deprisa.',
-      uso: 'En la clasificación hay 2.165 Rastreadoras, y solo tres llevan la Manada de lobos. El ejército es primo de El hormiguero del Druida, que pega más. Lo que da esta clase son piernas, defensa de evasión y un árbol con dos comienzos.',
+      uso: 'En la clasificación hay 2.165 Rastreadoras, y solo tres llevan la Manada de lobos. El ejército es primo de El hormiguero del Druida, que pega más. Lo que da esta clase son piernas y un árbol con dos comienzos.',
       fuentes: [ninja('class=Pathfinder', 'Rastreadoras'), DB('Path_Seeker', 'Buscador de caminos'), WIKI('serrated-vermin-details', 'la hormiga del acto 6'), WIKI('nettle-ant-details', 'la hormiga del acto 3'), DB('Malice', 'Malicia')],
       ascendencia: RASTREADORA, extras: [MALICIA, DESESPERACION], notas: { picadora: 'Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. Un espectro sube con su gema: no hace falta volver a capturarlo.' },
       equipo: EQUIPO,
@@ -76,7 +91,7 @@ module.exports = {
         22: 'Nivel 22, primera ascendencia: Buscador de caminos, con el Camino de la hechicera. Hasta hoy no podías comprar en su zona. Devuelve tus puntos al Encapuchado, que cobra en oro, y empieza la ruta de esta guía desde el punto 1.',
         23: 'Ese día deja el arco por Timbre de trinchera y un Cetro de augurio. {dia} Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.',
         26: 'Nivel 26: Manada de lobos.', 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 38: 'Segunda ascendencia: Sabiduría del trotamundos. De camino hay otro punto de pasivas.',
-        64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.', 66: 'Tercera ascendencia: Persecución implacable. La cuarta, Prácticas sostenibles.'
+        64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.', 66: 'Tercera ascendencia: Persecución implacable. La cuarta, Asalto a la carrera.'
       }),
       mapas: ['Anda. Ellas van solas: según la wiki de espectros corren bastante y se cuelan un poco entre los enemigos.', 'No las dejes muy atrás: lo que da tu cetro solo llega a unos 4 metros de ti.', 'Si los grupos grandes tardan en caer, cambia Peso por Daño colateral de esbirros II. Contra un solo enemigo pierdes {quita:picadora:Heft} del daño, y a cambio cada mordisco alcanza a los de al lado.'],
       jefes: ['Desesperación y quédate cerca.', 'Es su punto flojo. Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.'],

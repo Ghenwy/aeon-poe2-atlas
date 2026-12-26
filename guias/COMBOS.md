@@ -148,7 +148,7 @@ Es la base de sus [dos ejércitos](clases/mercenario.html). Taumaturgia avanzada
 | Exhumar | Un 30 % más de velocidad de ataque |
 | Clérigos y Brutos | Un 20 % menos de daño recibido, y un 30 % más de vida |
 
-A eso se suman dos niveles para todo lo que pida Inteligencia, con Implantes neurológicos. Con granaderos, el Legionario hace un 14 % más que el Estratega y casi un 60 % más que un Cazador de brujas, a quien nada de lo suyo le llega a un esbirro. [Cálculo]
+A eso se suman dos niveles para todo lo que pida Inteligencia, con Implantes neurológicos. Con granaderos, el Legionario hace un 13 % más que el Estratega y algo más de un 50 % más que un Cazador de brujas, a quien nada de lo suyo le llega a un esbirro. [Cálculo]
 
 **Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 15 % más de daño contra jefes. [Cálculo]
 
@@ -158,7 +158,7 @@ Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los soldados 
 
 | Pieza | Qué pasa | Cuánto vale |
 |---|---|---|
-| Estandarte de guerra | Cada golpe tuyo da gloria según a quién: 1 uno normal, 10 un jefe. Con 100 lo plantas, y quien esté al lado hace un 25 % más de daño de ataques y ataca un 25 % más rápido. [Dato] | Un tercio del daño contra jefes. [Cálculo] |
+| Estandarte de guerra | Cada golpe tuyo da gloria según a quién: 1 uno normal, 10 un jefe. Con 100 lo plantas, y quien esté al lado hace un 25 % más de daño de ataques y ataca un 25 % más rápido. [Dato] | Más de la cuarta parte del daño contra jefes. [Cálculo] |
 | Runa de renombre, en los guantes, y Pasión de Daresso, asistencia de linaje | La runa da un 50 % más de gloria y la asistencia pide la mitad. [Dato] El 26-12-2026 costaban 3 orbes de caos y 5 exaltados | Con Duración prolongada, basta un golpe cada cuatro segundos para que no se caiga. Sin ellas, uno cada segundo y poco. [Cálculo] |
 | Foco sísmico, Intimidación y Roca escurridiza II | Cada mazazo deja un pilar, hasta nueve. El grito los revienta, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. [Dato] | Entre un 7 y un 8 % más contra jefes. No está en la tabla. [Cálculo] |
 | Forma descomunal, del Titán | Las pasivas pequeñas dan un 50 % más, también las de esbirros. Las de atributo, no. [Dato] | Un 12 % más que el Herrero de Kitava y un 23 % más que el Adalid de guerra. [Cálculo] |

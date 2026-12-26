@@ -175,3 +175,24 @@ test('antes de la segunda ascendencia, la Runa de la floración no abarata los a
   const {subida} = (await import('./subida.cjs')).default, filas = subida('druida-hormiguero', B['druida-hormiguero'].ruta), hormiga = n => filas.find(f => f.nivel === n).filas.find(x => x.t === 'hormiga');
   assert.ok(hormiga(34).coste > hormiga(38).coste, `${hormiga(34).coste} a nivel 34 y ${hormiga(38).coste} a nivel 38`);
 });
+// La sección «Cómo aguantas tú» de las clases estudiadas a fondo. Los guantes con los que acaba el Mercenario no llevan escudo: por eso la defensa puede bajar hasta un 10 % en el último tramo
+const aFondo = ventana.ATLAS.clases.filter(c => ventana.ATLAS.ascendencias[c.id]), cifra = s => +s.replace(/\./g, '');
+test('cada clase dice cómo aguantas tú, y a más nivel, más defensa', () => {
+  for (const {id} of aFondo) {
+    const s = lee(`clases/${id}.html`).match(/<section class="bloque" id="aguante">[\s\S]*?<\/section>/)?.[0]; assert.ok(s, id); assert.doesNotMatch(s, /\{\w/, id);
+    const filas = [...s.matchAll(/Nivel (\d+)<\/th><td>([\d.]+)<\/td>((?:<td>[\d.]+ a [\d.]+<\/td>)+)/g)].map(([, n, vida, v]) => [+n, cifra(vida), ...[...v.matchAll(/([\d.]+) a ([\d.]+)/g)].flatMap(m => [cifra(m[1]), cifra(m[2])])]);
+    assert.equal(filas.length, 5, id); filas.forEach((f, i) => { assert.ok(f.slice(2).every((x, j) => j % 2 === 0 || x >= f[j + 1]), `${id}, nivel ${f[0]}: ${f}`); if (i) assert.ok(f.every((x, j) => x >= (j < 2 ? 1 : .9) * filas[i - 1][j]), `${id}, nivel ${f[0]}: ${f}`); });
+    assert.ok(s.match(/<li>/g).length >= 4, id);
+  }
+});
+// El Guerrero recomendaba armadura y su árbol casi no la subía: con escudo de energía aguanta el doble
+test('la ropa que recomienda cada clase es la que más aguanta con su árbol, y la cuenta se parece a lo que lleva la gente', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [D, C, {builds}] = (await Promise.all(['./defensa.cjs', './contenido.cjs', './plan-calculo.cjs'].map(f => import(f)))).map(m => m.default);
+  const monta = id => { const p = builds[id]; return {id, t: C.builds[id], elegir: Object.fromEntries(Object.entries(B[id].elegir).map(([i, a]) => [i, a[0]])), ev: {clase: p.clase, op: p.op || {}, seq: B[id].ruta, N1: p.N1 || 60, tipo: p.perfil.comp ? 'companeros' : 'muertos'}}; };
+  for (const {id: cl, builds: [id]} of aFondo) {
+    const b = monta(id), nota = tipo => { const r = D.resiste(b, 87, tipo); return Math.sqrt(r.golpes * r.mayor); }, {ropa} = C.clases[cl].defensa, [mejor] = Object.keys(D.TIPOS).sort((x, y) => nota(y) - nota(x));
+    assert.ok(nota(ropa) >= .95 * nota(mejor), `${cl}: recomienda ${D.TIPOS[ropa].es} y aguanta más con ${D.TIPOS[mejor].es}`);
+  }
+  // Los 100 Infernalistas con guerreros recién llegados al nivel 90 llevaban 5.000 de escudo de mediana, según poe.ninja
+  const {E} = D.defensas(monta('bruja-guerreros'), 87, 'E', 1); assert.ok(Math.abs(E / 5000 - 1) < .15, `${Math.round(E)} de escudo de energía`);
+});

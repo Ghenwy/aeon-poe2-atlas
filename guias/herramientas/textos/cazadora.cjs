@@ -1,6 +1,6 @@
 // Textos de la Cazadora. Las tropas, sus asistencias y cuántas caben salen de clases/cazadora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES } = require('./comun.cjs');
+const { ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO } = require('./comun.cjs');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Caminante espiritual (HelmBreaker)', u: 'https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide' }, CAMINANTES = ninja('class=Spirit+Walker', 'Caminantes espirituales'), DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u });
 const NOTAS_1_0 = { t: 'Notas oficiales de la 1.0', u: 'https://pathofexile2.com/news/683' };
 
@@ -19,10 +19,10 @@ const PUNO = 'El gorila de la campaña: el mismo animal que el Sargento, algo m�
 const PIEZAS = {
   'Mano principal': { inv: 'Weapon1', u: 'Marohi Erqi', es: 'Marohi Erqi', desde: 60, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: TIMBRE }, t: 'Tú no la usas: la pegan tus bestias. Con una tirada media y calidad al 20 % son 752 de daño por golpe, más que ninguna otra maza única de las que hemos comparado. Que sea lenta da igual. Póntela cuando tengas Equilibrio de Mórrigan: sin él no da nada, y el Timbre sí. Engarza dos Runas de liderazgo mayores.' },
   'Mano secundaria': { inv: 'Offhand1', es: 'Cetro de augurio raro', base: ['Omen Sceptre'], t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. ' + AUGURIO + ' Engarza Ídolos del primate: 40 % de daño de aliados cada uno.' },
-  Casco: { inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y evasión. Engarza un Ídolo de Ralakesh. Es caro: déjalo para el final.' },
-  Armadura: { inv: 'BodyArmour1', es: 'Rara con Espíritu', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Cuando tengas Idolatría, engarza dos ídolos.' },
+  Casco: { inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias, evasión y escudo de energía. Engarza un Ídolo de Ralakesh. Es caro: déjalo para el final.' },
+  Armadura: { inv: 'BodyArmour1', es: 'Rara con Espíritu, evasión y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu, y la pieza que más te protege. Cuando tengas Idolatría, engarza dos ídolos.' },
   Guantes: { inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 60, con: 'Weapon1', antes: { es: 'Raros', t: 'Resistencias, y los atributos que te falten.' }, t: 'Te dejan llevar la maza a una mano y quitan su requisito de Fuerza. Al final, engarza la Majestad grabada: tus compañeros ganan Fervor, un 20 % de velocidad, cuando golpean a lo que has señalado.' },
-  Botas: { inv: 'Boots1', es: 'Raras', engarces: { final: ['Idol'] }, t: 'Velocidad y resistencias. Una Aleación mística les pone de 10 a 15 de Espíritu en lugar de otro modificador. Los Huesos de Ullr no sirven, porque tus bestias no son no muertos. Engarza el ídolo que quieras: aquí cuenta que sea un ídolo.' },
+  Botas: { inv: 'Boots1', es: 'Raras', engarces: { final: ['Idol'] }, t: 'Velocidad, evasión con escudo de energía y resistencias. Una Aleación mística les pone de 10 a 15 de Espíritu en lugar de otro modificador. Los Huesos de Ullr no sirven, porque tus bestias no son no muertos. Engarza el ídolo que quieras: aquí cuenta que sea un ídolo.' },
   Amuleto: { inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción.' },
   'Primer anillo': { inv: 'Ring1', es: 'Raro del Génesis con crítico', base: ['Signet Wombgift'], t: 'Daño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases.' },
   'Segundo anillo': { inv: 'Ring2', es: 'Raro del Génesis con velocidad', base: ['Signet Wombgift'], t: 'Daño y velocidad de esbirros, y resistencias.' },
@@ -45,7 +45,7 @@ const campana = pasos => Object.values({
   65: 'Tercera ascendencia, ya en mapas: Equilibrio de Mórrigan. Ese día ponte Marohi Erqi y Dedos de árbol. La cuarta es Idolatría.', ...pasos
 });
 const CERCA = 'Señala al jefe, esquiva y quédate cerca. Las auras de tus bestias llegan a cinco metros de ellas, y lo que da tu cetro, a unos cuatro de ti.', VUELVEN = 'Un compañero que cae vuelve a los 15 segundos.';
-const SIN_MODS = 'Las cifras cuentan con bestias bien domadas. Con las mismas y sin ningún modificador, andando haces {va:pelado} de daño. Mira arriba «Qué buscar al domar».', FRAGIL = 'Tú aguantas poco. Lo que protege esta clase es la evasión y que las bestias vayan delante.';
+const SIN_MODS = 'Las cifras cuentan con bestias bien domadas. Con las mismas y sin ningún modificador, andando haces {va:pelado} de daño. Mira arriba «Qué buscar al domar».', FRAGIL = 'Tú aguantas poco: que las bestias vayan delante, y mira arriba «Cómo aguantas tú».';
 
 module.exports = {
   NOTA: NOTAS,
@@ -85,6 +85,20 @@ module.exports = {
         ['Ritualista', 'Un tercer anillo y un 25 % más de lo que dan anillos y amuleto. No le basta: ni doma jefes ni presta la maza. Si ya tienes una, no la llenes de compañeros. Con las hormigas del Hormiguero, que es un ejército del Druida, hace alrededor de un 50 % más que con cualquiera de estos dos.'],
         ['Amazona', 'Ninguno de sus notables toca a tus esbirros. Son para pegar tú, con lanza y con críticos tuyos. También le va mejor con las hormigas.']
       ]
+    },
+    // Los campos están explicados en defensa.cjs
+    defensa: {
+      ropa: 'VE', frente: 'V', gema: { pide: 34 },
+      intro: 'Con ropa que mezcla evasión y escudo de energía. La evasión es lo que sube tu árbol: la multiplica por {por:45} en campaña, por {por:65} en mapas y por {por:87} con la ruta entera. El escudo casi no lo toca, pero es más vida que quitarte: el mayor golpe que sobrevives es {mayor} que solo con evasión. Y las dos gemas de defensa que más lleva tu clase piden esa mezcla.',
+      bastante: 'De los 100 Caminantes espirituales con Protector salvaje que acaban de llegar al nivel 90, la mitad pasa de 1.500 de vida y de 980 de escudo.',
+      orden: [
+        ['Resistencias', RESISTENCIAS + ' Idolatría te quita un 4 % por cada engarce que no sea un ídolo: con las dos runas de la maza, reúne 143.'],
+        ['Vial de deshielo', DESHIELO + 'Lo que tardan en congelarte sale de tu vida, y tú tienes poca.'],
+        ['Baile de fantasmas', 'Una gema tuya, desde nivel 10. Reserva 30 de Espíritu, que con Relación de confianza acaban en 34. Cada once segundos ganas un velo, hasta tres. Cuando te golpean gastas uno, y en cuatro segundos recuperas {velo} de escudo. {gema} La lleva el 45 % de los Caminantes con Enjambre voraz.'],
+        ['Bailarín del viento', 'Otra gema de 34. Cada segundo y medio suma un 10 % más de evasión, hasta un 30 %, y la pierdes entera cuando te golpean. Pide un arma marcial, y tu maza lo es. En El zoo te caben las dos al empezar mapas; con el ejército completo, una. La lleva el 40 %.'],
+        ['Una armadura rara en campaña', 'Amanecer envolvente casi no protege. Con una rara de evasión y escudo tienes {raraD} más de evasión a nivel 45, y el ejército solo pierde {rara}.']
+      ],
+      no: 'También hemos buscado un árbol con escudo de energía, como el de las demás clases. Con la ruta entera da un 5 % más de ejército y aguantas más, pero para llegar cruzas unas veinte pasivas de atributos y entras en mapas con un 20 % menos.'
     },
     fuera: {
       intro: 'También hemos calculado esto. Se queda fuera, y por qué:',

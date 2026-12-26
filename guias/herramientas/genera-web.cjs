@@ -1,7 +1,7 @@
 // Genera la web de guías: índice, una página por clase, objetos, espectros, método, datos del árbol y archivos .build.
 // Uso: node genera-web.cjs. Necesita datos/ y una ruta resuelta por build: ver guias/LEEME.md
 const fs = require('fs'), path = require('path');
-const C = require('./contenido.cjs'), { PROPIAS } = require('./textos/comun.cjs'), { evalua, ascendencias } = require('./evalua.cjs'), { subida, deDonde } = require('./subida.cjs'), { TROPAS } = require('./tropas.cjs'), { builds: plan } = require('./plan-calculo.cjs'), { DATOS, carga, grafo, limpia } = require('./arbol.cjs'), asc = require('./ascendencia.cjs'), nom = require('./nombres.cjs'), gema = require('./fuente-gemas.cjs'), P = require('./paginas.cjs'), { TRAMOS, elige, sube } = require('./equipo.cjs'), { atributos, dias, desde, color, deTropa, NOMBRE } = require('./atributos.cjs'), EQ = require('./lista-equipo.cjs'), O = require('./objetos.cjs');
+const C = require('./contenido.cjs'), { PROPIAS } = require('./textos/comun.cjs'), { evalua, ascendencias } = require('./evalua.cjs'), { subida, deDonde } = require('./subida.cjs'), { seccion } = require('./defensa.cjs'), { TROPAS } = require('./tropas.cjs'), { builds: plan } = require('./plan-calculo.cjs'), { DATOS, carga, grafo, limpia } = require('./arbol.cjs'), asc = require('./ascendencia.cjs'), nom = require('./nombres.cjs'), gema = require('./fuente-gemas.cjs'), P = require('./paginas.cjs'), { TRAMOS, elige, sube } = require('./equipo.cjs'), { atributos, dias, desde, color, deTropa, NOMBRE } = require('./atributos.cjs'), EQ = require('./lista-equipo.cjs'), O = require('./objetos.cjs');
 const RAIZ = path.join(__dirname, '..'), ES = require('./datos/es/arbol_sp.json');
 const escribe = (f, t) => { const r = path.join(RAIZ, f); fs.mkdirSync(path.dirname(r), { recursive: true }); fs.writeFileSync(r, t); return t.length; };
 // Las guías sin ejército que calcular ponen todos sus nodos de atributo en uno
@@ -130,7 +130,8 @@ for (const [cl, k] of Object.entries(C.clases)) { if (!k.nucleo) continue; k.bui
   const cuanto = s => conPrecio(s).replace(/\{sin:(\w+)\}/g, (_, n) => rango(b => b.ev.sin[n])).replace(/\{pierde:([^}]+)\}/g, (_, n) => rango(b => b.ev.pierde(n))).replace(/\{va:(\w+)\}/g, (_, n) => mas(n, 'andando')).replace(/\{vj:(\w+)\}/g, (_, n) => mas(n, 'jefe'));
   // Una pieza es una gema de la ficha, o algo que no es una gema y trae su propio nombre
   k.piezas = k.nucleo.piezas.map(p => { const en = p.g || p.en || DE_ASCENDENCIA[p.t] || TROPAS[p.t].en, g = p.es ? p : bs.flatMap(b => b.gemas).find(x => x.en === en && x.grupo !== 'tropa' && x.grupo !== 'antes'); return { es: g.es, en, n: g.n, papel: p.papel, d: cuanto(p.d) }; });
-  k.matriz = ascendencias(cl, k.ascendencias.de || k.builds.filter((x, i) => k.builds.findIndex(y => C.builds[y].tropa === C.builds[x].tropa) === i), k.ascendencias.columnas.map(c => c[0])); }
+  k.matriz = ascendencias(cl, k.ascendencias.de || k.builds.filter((x, i) => k.builds.findIndex(y => C.builds[y].tropa === C.builds[x].tropa) === i), k.ascendencias.columnas.map(c => c[0]));
+  if (k.defensa) k.aguante = JSON.parse(conPrecio(JSON.stringify(seccion(k.defensa, bs, rango)))); }
 for (const id in todas) { const b = todas[id], ruta = JSON.stringify(b.ruta.map(p => p.id)), publicado = path.join(RAIZ, `datos/${id}.js`);
   // datos/res/ no está en Git: con una copia atrasada, un árbol volvería atrás sin que nadie lo pidiera
   if (fs.existsSync(publicado) && !fs.readFileSync(publicado, 'utf8').includes(`"ruta":${ruta}`)) console.warn(`Cambia el árbol de ${id}. Si no lo has resuelto tú de nuevo, pon al día datos/res/`);

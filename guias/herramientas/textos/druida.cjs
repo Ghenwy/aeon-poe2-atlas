@@ -1,6 +1,6 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA } = require('./comun.cjs');
+const { ninja, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
 
@@ -67,6 +67,21 @@ module.exports = {
         ['Chamán resistente', 'Cambia los cuatro puntos del Manantial por Crecimiento reactivo y Avatar de la evolución. Recibes bastante menos daño elemental y tu ejército pega alrededor de un 10 % menos. Unge entonces Señor de la guerra líder. Empieza por aquí si te matan.'],
         ['Oráculo', 'Compra pasivas que nadie más ve y se salta caminos. No le basta: sin los viales vacíos ni la furia se queda entre un 10 y un 15 % por detrás, y en campaña, más. El 1.0.1 amplió el radio de Realidades entrelazadas de mediano a muy grande, y ya lo contamos. El texto del juego en español todavía dice mediano.']
       ]
+    },
+    // Los campos están explicados en defensa.cjs
+    defensa: {
+      ropa: 'E', frente: 'AE',
+      intro: 'Con escudo de energía. El árbol lo multiplica por {por:45} en campaña, por {por:65} en mapas y por {por:87} con la ruta entera, y la vida no la toca. Tu inicio pide ropa que mezcla armadura y escudo, y rinde menos: con escudo solo aguantas {golpes} golpes corrientes, y el mayor que sobrevives es {mayor}.',
+      bastante: 'De los 52 Chamanes con Enjambre voraz de la clasificación, casi todos por encima del nivel 94, la mitad pasa de 5.300 de escudo y de 1.500 de vida.',
+      orden: [
+        ['Resistencias', RESISTENCIAS + ' Empieza por el hielo: dejas vacíos los huecos de vial, así que nada te descongela.'],
+        ['Fuera el anillo', AGARRE + '{anillo}'],
+        ['Convalecencia', CONVALECENCIA + '{gema} La lleva el 42 % de los Chamanes con enjambre.'],
+        ['Mente sobre materia', 'Una pasiva a {lejos:45918} punto de la ruta. Lo que pasa del escudo se lo lleva el maná antes que la vida: {mana} a nivel 87, sin contar el que te dé el equipo. A cambio recuperas maná a la mitad de velocidad. La lleva el 31 %.'],
+        ['Una armadura rara en campaña', CON_ESCUDO],
+        ['Guardián prismático', PRISMA + ' Lo lleva el 44 %.']
+      ],
+      no: '¿Te siguen matando? El Chamán resistente, un poco más arriba, cambia la furia por defensas contra los elementos. Lo que no te conviene es Inoculación al caos, que te deja con 1 de vida: en la ruta va Defensor pesado, que deja pasar un 5 % de cada golpe a través del escudo.'
     },
     fuera: {
       intro: 'El Druida invoca más cosas, y también las calculamos. Se quedan fuera porque pegan menos o porque te obligan a pelear a ti. Comparadas con el Hormiguero:',
