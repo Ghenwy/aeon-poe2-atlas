@@ -481,7 +481,7 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemUnearth",
-   "additional_text": "Saca constructos de los cadáveres. Cada esqueleto tuyo que cae también deja uno, así que funciona contra jefes.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 1, pestaña Ocultismo.\nSaca constructos de los cadáveres. Cada esqueleto tuyo que cae también deja uno, así que funciona contra jefes.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -575,7 +575,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Espectro: Guardia vaal. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Guardia vaal. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",
@@ -699,7 +699,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
@@ -785,7 +785,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
-   "additional_text": "Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 1, pestaña Ocultismo.\nEmpalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -847,7 +847,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
-   "additional_text": "Calaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nCalaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
@@ -941,7 +941,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalStormMage",
-   "additional_text": "Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño mientras dura. Electrocución dobla la probabilidad: según nuestras cuentas, lo tiene así tres de cada cuatro segundos en mapas y nueve de cada diez al final.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 11, pestaña Ocultismo.\nCon uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño mientras dura. Electrocución dobla la probabilidad: según nuestras cuentas, lo tiene así tres de cada cuatro segundos en mapas y nueve de cada diez al final.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemConduction",
@@ -1003,7 +1003,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
-   "additional_text": "Cura a los demás y levanta a los esqueletos caídos. No ataca.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 13, pestaña Ocultismo.\nCura a los demás y levanta a los esqueletos caídos. No ataca.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemArcaneTempo",
@@ -1065,7 +1065,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalBrute",
-   "additional_text": "Uno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 13, pestaña Ocultismo.\nUno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemColdInfusion",
@@ -1135,7 +1135,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemPainOffering",
-   "additional_text": "A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nA nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",

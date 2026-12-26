@@ -1,6 +1,6 @@
 // Textos del Mercenario. Las tropas, sus asistencias y cuántas caben salen de clases/mercenario.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir } = require('./comun.cjs');
+const { REY, ninja, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
 
 const NOTA = {
@@ -44,7 +44,7 @@ const SUBIR = subir('grenade-mercenary-leveling-guide', 'Mercenario con granadas
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => porNivel({
   1: 'Niveles 1 a 37: juega de ballestero. Congela con Saetas de escarcha permanente, cambia a las de fragmentación y haz estallar lo congelado. Encima, Granada explosiva. Pon los puntos cerca de tu inicio: luego los devuelves. Aquí el camino hasta las pasivas de esbirros es largo, y hasta el punto {primera} la ruta solo da atributos.',
-  10: 'Nivel 10: Enjambre voraz. Funciona igual con la ballesta en la mano. Pide 21 de Inteligencia y empiezas con 7: búscala en el equipo o en tres nodos de atributo.', 14: 'Nivel 14: Granada de gas. Tírala antes que la explosiva: el gas arde con ella.', 31: 'Nivel 31: Granada de aceite, para empapar el suelo antes de prenderlo.',
+  10: 'Nivel 10: Enjambre voraz. ' + REY + ' Funciona igual con la ballesta en la mano. Pide 21 de Inteligencia y empiezas con 7: búscala en el equipo o en tres nodos de atributo.', 14: 'Nivel 14: Granada de gas. Tírala antes que la explosiva: el gas arde con ella.', 31: 'Nivel 31: Granada de aceite, para empapar el suelo antes de prenderlo.',
   39: 'Cuelga la ballesta y ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. {dia}',
   43: 'Al final del acto 3, en la Biblioteca de Kamasa, captura con Vincular espectro una Guardia vaal de las que tiran granadas. Hasta que llegues, un Arbalestero levantado de El pasaje de la traidora, en el acto 2, hace el apaño.', ...pasos
 });

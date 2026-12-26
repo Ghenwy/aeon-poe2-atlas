@@ -12,7 +12,7 @@ function ficha(x, B) {
 <div class="resto">${x.daño ? `<span class="barra" style="--v:${x.daño}%"></span>` : ''}<p class="menor">${datos}</p><p>${h(x.nota).replace(/\{([^}]+)\}/g, (_, g) => enIngles({ es: nom(g), en: g }))}</p>${igual ? `<p>Con los mismos números: <b>${enIngles(igual)}</b>, en ${h(M.sitio(igual))}.</p>` : ''}${con.length ? `<p class="menor">En nuestras guías: ${M.enumera(con.map(b => `<a href="clases/${b.cl}.html#${b.id}">${h(b.t.nombre)}</a>`))}.</p>` : ''}</div></li>`;
 }
 const GEMA = [
-  ['Talla la gema', 'Vincular espectro pide nivel 22, 41 de Inteligencia y una gema sin tallar de nivel 7.'],
+  ['Talla la gema', 'Vincular espectro pide nivel 22, 41 de Inteligencia y una gema de habilidad sin tallar de nivel 7. La de espíritu no sirve, aunque el espectro gaste Espíritu.'],
   ['Mátalo y acércate', 'Lanza la gema sobre su cadáver, desde cerca. Mientras tanto no uses Exhumar: deshace los cadáveres.'],
   ['Actívalo', 'La gema pasa a llamarse como tu criatura. Actívala en el panel de habilidades y engárzale entonces las asistencias: vacía casi no admite ninguna.'],
   ['No hace falta volver', 'El espectro sube con su gema. Si quieres otra criatura, desencántala en un vendedor: vuelve a ser Vincular espectro, con su nivel y sus engarces.']

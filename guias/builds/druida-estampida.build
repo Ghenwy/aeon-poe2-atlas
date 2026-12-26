@@ -481,7 +481,7 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
@@ -567,7 +567,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Espectro: Jabalí colmillo siniestro. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Jabalí colmillo siniestro. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -739,7 +739,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemWolfPack",
-   "additional_text": "De cinco a ocho lobos según el nivel de la gema. Son tu único compañero: para llevar otro hace falta Relación de confianza, que encarece todo lo demás.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 8, pestaña Primalismo.\nDe cinco a ocho lobos según el nivel de la gema. Son tu único compañero: para llevar otro hace falta Relación de confianza, que encarece todo lo demás.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -825,7 +825,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemDespair",
-   "additional_text": "El Ídolo del adulador da a todo tu ejército un 20 % del daño como caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro: cada habilidad que lanzas gasta 5 de furia.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 9, pestaña Ocultismo.\nEl Ídolo del adulador da a todo tu ejército un 20 % del daño como caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro: cada habilidad que lanzas gasta 5 de furia.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",

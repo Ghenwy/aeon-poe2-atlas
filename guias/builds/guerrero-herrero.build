@@ -481,7 +481,7 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemWarBanner",
-   "additional_text": "Lo cargas tú. Cada golpe da gloria: 1 por un enemigo normal, 2 por uno mágico, 5 por un raro y 10 por un jefe, y la mitad más con la Runa de renombre en los guantes. Pide 100, o 50 con Pasión de Daresso. Dura 10 segundos, y 13 y medio con Duración prolongada: al final, con un golpe cada cuatro segundos no se cae nunca. Da un 25 % más de daño de ataques y un 25 % de velocidad a ti y a los que tengas al lado. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Espada o Ballesta.\nLo cargas tú. Cada golpe da gloria: 1 por un enemigo normal, 2 por uno mágico, 5 por un raro y 10 por un jefe, y la mitad más con la Runa de renombre en los guantes. Pide 100, o 50 con Pasión de Daresso. Dura 10 segundos, y 13 y medio con Duración prolongada: al final, con un golpe cada cuatro segundos no se cae nunca. Da un 25 % más de daño de ataques y un 25 % de velocidad a ti y a los que tengas al lado. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemPersistence",
@@ -527,7 +527,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
@@ -621,7 +621,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Espectro: Soldado de terracota. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Soldado de terracota. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -809,7 +809,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemEarthshatter",
-   "additional_text": "Cada mazazo carga el estandarte y deja un pilar de tierra, hasta nueve. Cuando gritas, revientan todos, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. No las contamos en el daño: con ellas haces un 7 % más contra jefes. Es el mismo golpe que usan dos de cada tres Titanes.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Maza.\nCada mazazo carga el estandarte y deja un pilar de tierra, hasta nueve. Cuando gritas, revientan todos, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. No las contamos en el daño: con ellas haces un 7 % más contra jefes. Es el mismo golpe que usan dos de cada tres Titanes.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -887,7 +887,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemIntimidate",
-   "additional_text": "Hace dos cosas a la vez: el enemigo recibe un 10 % más de daño durante 8 segundos, lo mismo que tarda en volver, y tus pilares estallan. Se grita andando. Déjalo a nivel 3: el nivel solo sube un golpe que aquí no cuenta.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 3, pestaña Espada.\nHace dos cosas a la vez: el enemigo recibe un 10 % más de daño durante 8 segundos, lo mismo que tarda en volver, y tus pilares estallan. Se grita andando. Déjalo a nivel 3: el nivel solo sube un golpe que aquí no cuenta.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",

@@ -746,3 +746,16 @@ La entrada de la lista de espectros enseña nueve criaturas, una de cada, y baja
 | Guía de la Bruja | 645 KB | 553 KB |
 
 El lanzador de las figuras se niega a arrancar en Windows con el juego abierto. Un render se lleva la gráfica entera, y se había colado uno durante una partida.
+
+La portada carga uno a uno los guiones de PathFinder que usa. `left.js` empezó a necesitar `itineraries.js` para ordenar por acto, la portada no lo cargaba y perdía el aviso de lo que te dejas atrás. Lo cazó el recorrido en Chromium antes de publicarlo. Ahora hay además una prueba que lo mira sin navegador.
+
+## 27-12-2026 · De qué gema sale cada habilidad
+
+Las guías decían desde qué nivel se talla cada esbirro y no con qué. Hay dos gemas para las habilidades, la de habilidad y la de espíritu, y la que hace falta no se deduce: un espectro gasta Espíritu y sale de la de habilidad.
+
+- poe2db reparte 291 gemas entre las dos. La regla que sale de ahí es exacta: las de grado 4, 8 y 14 son de la de espíritu, y las de grado impar, de la de habilidad. Lo calcula `sinTallar`, en `atributos.cjs`. La pestaña del panel no está en los datos y va escrita: si una guía usa una gema nueva, el generador pide la suya.
+- El panel tiene diez pestañas, tantas como clases. Que se abre por la tuya, y que el Enjambre voraz está en la de la Bruja, lo cuenta Maxroll en sus guías del Druida y de la Hechicera.
+- Las tres gemas de espíritu seguras de la campaña salen de las páginas de secretos de Maxroll, revisadas para la 1.0: el Rey de las nieblas, la Tumba dorada e Ignagduk. La Bruja necesita la primera a nivel 10, para el Enjambre voraz, y otra con la primera ascendencia, para los Espíritus encolerizados.
+- Desde la 1.0, el Encapuchado devuelve sin tallar una gema ya tallada, a cambio de oro. Se pierden la calidad y los engarces abiertos.
+
+**Sin comprobar.** No hemos visto el panel en el juego: el nombre en español de cada pestaña es el que da poe2db.

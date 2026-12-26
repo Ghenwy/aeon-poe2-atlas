@@ -69,6 +69,19 @@ test('cada gema de la ficha que se talla está en el archivo del juego, y ningun
   assert.ok(vistas >= 80, `solo ${vistas} gemas`);
 });
 
+// Los esqueletos y los espectros gastan Espíritu y salen de la gema de habilidad. Las guías no lo decían, y quien no lo sabe busca la de espíritu
+test('cada habilidad que se talla dice de qué gema sale, y el archivo del juego también', () => {
+  const DE = {'Enjambre voraz': 'Gema de espíritu de nivel 4, pestaña Ocultismo', 'Espíritus encolerizados': 'Gema de espíritu de nivel 4, pestaña Ocultismo', 'Manada de lobos': 'Gema de espíritu de nivel 8, pestaña Primalismo', 'Estandarte de guerra': 'Gema de espíritu de nivel 4, pestaña Espada o Ballesta', 'Tirador esqueleto': 'Gema de habilidad de nivel 1, pestaña Ocultismo', 'Clérigo esqueleto': 'Gema de habilidad de nivel 13, pestaña Ocultismo', 'Invocar magus demonio': 'Lo que le engarzas: gemas de habilidad, pestaña Elemental'};
+  const vistas = {}, espera = es => /^Espectro: /.test(es) ? 'Vincular espectro: gema de habilidad de nivel 7, pestaña Ocultismo' : /^Compañeros?: /.test(es) ? 'Domar bestia: gema de habilidad de nivel 7, pestaña Lanza' : DE[es];
+  for (const p of paginas) for (const [, es, en, coste] of lee(p).matchAll(/<div class="gema"><h5><b>([^<]*)<\/b>(?: <span class="en">([^<]*)<\/span>)?<\/h5><p class="coste">([\s\S]*?)<\/p>/g)) {
+    const dice = (coste.split('<br>')[1] || '').replace(/<[^>]+>/g, '');
+    if (comun.PROPIAS.includes((en || '').replace(/&#39;/g, "'"))) assert.doesNotMatch(dice, / de nivel /, `${p}: ${es} no se talla`); else assert.match(dice, /[Gg]ema de (?:habilidad|espíritu) de nivel \d+, pestaña /, `${p}: ${es}`);
+    if (espera(es)) { assert.equal(dice, espera(es), `${p}: ${es}`); vistas[es.split(':')[0]] = 1; }
+  }
+  assert.deepEqual(Object.keys(vistas).sort(), ['Compañero', 'Espectro', ...Object.keys(DE)].sort());
+  for (const id of Object.keys(B)) for (const s of JSON.parse(lee(`builds/${id}.build`)).skills) assert.equal(/^Gema de (?:habilidad|espíritu) sin tallar de nivel \d+, pestaña /.test(s.additional_text), !/SummonSpectre$/.test(s.id), `${id}: ${s.id}`);
+});
+
 // Con 0 Guardias vaal, los zombis cobraban en campaña el bono de Congregación de llevarlas. Necesita los datos descargados, que no están en Git
 // Algunos nodos cambian de nombre y de efecto según la clase, pero el juego los reconoce por el identificador del árbol base
 test('los archivos del juego nombran cada nodo como el árbol base', {skip: !existsSync(join(RAIZ, 'herramientas/datos/arbol')) && 'faltan los datos del juego'}, () => {
