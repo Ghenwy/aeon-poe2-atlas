@@ -80,18 +80,25 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
   };
 
   /* ---------- Dibujo ---------- */
+  const EJES = ["x", "y", "z"];
   let estado = { inicios: [], tiene: new Set(), ruta: [], orden: new Map(), hoy: 0, quita: new Set(), nombre: () => "" }, senaladas = new Set(), camino = [], prende = null;
   function repinta(todo) { if (todo) sucio = true; if (!pedido && visible) pedido = requestAnimationFrame(pinta); }
 
   function prepara(c) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); const s = cam.z * dpr; c.setTransform(s, 0, 0, s, (W / 2) * dpr - cam.x * s, (H / 2) * dpr - cam.y * s); c.lineCap = "round"; }
   const engasta = (c, img, n, r) => c.drawImage(img, n.x - r, n.y - r, r * 2, r * 2);
 
+  let previo = 0;
   function pinta(t) {
     pedido = 0;
+    // El latido de lo que toca no necesita más de 30 dibujos por segundo
+    if (!sucio && !prende && EJES.every((e) => cam[e] === meta[e]) && window.Aeon && !Aeon.toca(t, previo)) return repinta();
+    // La cámara tarda lo mismo a 30 que a 240 Hz
+    const tardo = t - previo, avance = 1 - 0.84 ** ((tardo > 300 ? 17 : tardo) / 16.7);
+    previo = t;
     let mueve = false;
-    for (const e of ["x", "y", "z"]) {
+    for (const e of EJES) {
       const d = meta[e] - cam[e], poco = e === "z" ? cam.z * 0.002 : 0.4 / cam.z;
-      if (Math.abs(d) > poco) { cam[e] += d * 0.16; mueve = true; } else cam[e] = meta[e];
+      if (Math.abs(d) > poco) { cam[e] += d * avance; mueve = true; } else cam[e] = meta[e];
     }
     if (mueve) sucio = true;
     const fino = (w) => Math.max(w, 0.9 / cam.z), mx = W / 2 / cam.z + 120, my = H / 2 / cam.z + 120, seVe = (n) => Math.abs(n.x - cam.x) < mx && Math.abs(n.y - cam.y) < my, deCerca = cam.z > 0.052 && apagado.complete && apagado.naturalWidth;

@@ -36,8 +36,7 @@
 
   /* ---------- Bruma delante de la tropa ---------- */
   const NIEBLA = `
-precision mediump float;
-uniform vec2 uR; uniform float uT, uV; uniform vec2 uC, uFin;
+out vec4 o; uniform vec2 uR,uC,uFin; uniform float uT,uV;
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -51,43 +50,24 @@ void main(){
  float cerca=smoothstep(1.0,.0,abs(p.x-c.x));
  vec3 k=mix(vec3(.17,.29,.30),vec3(.50,.27,.13),uV*.75*cerca);
  float a=suelo*.42+alto;
- gl_FragColor=vec4(k*a,a*.62)*clamp((uFin.y-1.+u.y)/(uFin.y-uFin.x),0.,1.);
+ o=vec4(k*a,a*.62)*clamp((uFin.y-1.+u.y)/(uFin.y-uFin.x),0.,1.);
 }`;
-  function bruma(lienzo) {
-    const gl = lienzo.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
-    if (!gl) return null;
-    const compilar = (tipo, texto) => {
-      const s = gl.createShader(tipo);
-      gl.shaderSource(s, texto);
-      gl.compileShader(s);
-      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
-    };
-    const vs = compilar(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"), fs = compilar(gl.FRAGMENT_SHADER, NIEBLA);
-    if (!vs || !fs) return null;
-    const pr = gl.createProgram();
-    gl.attachShader(pr, vs);
-    gl.attachShader(pr, fs);
-    gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const a = gl.getAttribLocation(pr, "a");
-    gl.enableVertexAttribArray(a);
-    gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(["uR", "uT", "uV", "uC", "uFin"].map((k) => [k, gl.getUniformLocation(pr, k)]));
+  function bruma(l) {
+    const m = window.Aeon && Aeon.nivel() !== "apagadas" ? Aeon.lienzo(l) : null;
+    if (!m) return null;
+    const { gl } = m, { p, u } = m.programa(Aeon.TODO, NIEBLA);
     return (t, vida, cx, cy, fin) => {
-      gl.viewport(0, 0, lienzo.width, lienzo.height);
-      gl.uniform2f(u.uR, lienzo.width, lienzo.height);
-      gl.uniform1f(u.uT, t);
-      gl.uniform1f(u.uV, vida);
+      gl.viewport(0, 0, l.width, l.height);
+      gl.useProgram(p);
+      gl.uniform2f(u.uR, l.width, l.height);
       gl.uniform2f(u.uC, cx, cy);
       gl.uniform2fv(u.uFin, fin);
+      gl.uniform1f(u.uT, t);
+      gl.uniform1f(u.uV, vida);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
   }
 
-  /* ---------- Brillos sueltos: ojos, halos y pavesas ---------- */
   /* El pincel: las órdenes del lienzo 2D que usa el ejército, hechas con la gráfica. Son unas 700 piezas por fotograma, y en 2D
      Firefox las calcula con el procesador en cuanto llevan escala o balanceo. Sin gráfica devuelve null y se dibuja en 2D.
      También al abrir la página con doble clic: ahí el navegador no deja pasar las imágenes a la gráfica. */

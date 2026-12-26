@@ -123,10 +123,16 @@
   const toca = (ahora, antes, viva) => ahora - antes > (viva || ahora - puntero.visto < 1500 ? 13 : 30);
 
   /* ---------- WebGL2, lo justo ---------- */
+  /* Al salir de la página se suelta la gráfica. El navegador guarda la página entera por si vuelves atrás, con unos 100 MB
+     de gráfica cada una, y un móvil cierra la pestaña antes de llegar a cinco. Si vuelves, se carga otra vez. */
+  const abiertos = [];
+  addEventListener("pagehide", () => { for (const gl of abiertos) gl.getExtension("WEBGL_lose_context")?.loseContext(); });
+  addEventListener("pageshow", (e) => { if (e.persisted && abiertos.length) location.reload(); });
   function lienzo(canvas, opciones) {
     // Sin gráfica de verdad, el navegador lo calcularía con el procesador: mejor la imagen fija
     const gl = canvas.getContext("webgl2", { antialias: false, depth: false, stencil: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true, ...opciones });
     if (!gl) return null;
+    abiertos.push(gl);
     const programa = (vs, fs, atributos = []) => {
       const p = gl.createProgram();
       for (const [tipo, texto] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
@@ -267,7 +273,7 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
     gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
     gl.bindVertexArray(null);
 
-    let W = 0, H = 0, E = 1, calidad = 1, antes = 0, pedido = 0, lento = 0, medido = 0, pintados = 0, perdido = false, t0 = performance.now(), luz = [1, 0.33, 0.08], alma = [0.21, 0.8, 0.63];
+    let W = 0, H = 0, E = 1, calidad = 1, antes = 0, pedido = 0, lento = 0, medido = 0, pintados = 0, perdido = false, cambio = false, t0 = performance.now(), luz = [1, 0.33, 0.08], alma = [0.21, 0.8, 0.63];
     const ant = { x: puntero.x, y: puntero.y, w: 0 }, pos = { x: 0, y: 0 }, focos = new Float32Array(24), focosC = new Float32Array(18), losas = new Float32Array(40);
     const vistos = new Set(), ojo = new IntersectionObserver((l) => { for (const e of l) e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target); pedir(); });
     const LOSAS = ".losa,.marco,.pieza,.opcion,dialog[open],.visor", FOCOS = "[data-foco],.nodo.vivo,.opcion.recomendada,.tropa-b[aria-pressed=true]";
@@ -303,6 +309,7 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
         }
       }
       antes = ahora;
+      if (cambio) { cambio = false; medir(); } // a la vez que se pinta: cambiar el tamaño borra el lienzo
       if (ahora - censo > 700) { censo = ahora; censar(); }
       const t = plenas ? (ahora - t0) / 1000 : 20;
       const k = plenas ? Math.min(1, dt * 7) : 1, reposo = puntero.dentro ? null : { x: W * (0.7 + 0.1 * Math.sin(t * 0.13)), y: H * (0.3 + 0.07 * Math.sin(t * 0.19)) };
@@ -356,7 +363,7 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
     function pedir() { if (!pedido) pedido = requestAnimationFrame(pintar); }
     const despierta = () => { puntero.visto = performance.now(); pedir(); };
     addEventListener("scroll", despierta, { passive: true });
-    addEventListener("resize", () => { medir(); despierta(); });
+    addEventListener("resize", () => { cambio = true; despierta(); }); // en el móvil llega cada vez que se esconde la barra
     document.addEventListener("visibilitychange", () => { antes = 0; pedir(); });
     addEventListener("focus", () => { antes = 0; pedir(); });
     avisos.addEventListener("luces", () => { antes = 0; pedir(); });
