@@ -2,6 +2,12 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Lo que presta la maza del Estratega
+
+### Guías
+
+- **Corregido en La compañía del Mercenario.** Al final, sin Chober Chaber pierdes un 32 % del daño, no un 28 %. Una pasiva del Estratega reparte entre tus aliados un cuarto de lo que pega tu maza, y la lista de objetos no lo contaba.
+
 ## 26-12-2026 · El Guerrero y sus soldados de barro
 
 ### Guías
