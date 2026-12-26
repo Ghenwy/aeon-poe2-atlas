@@ -315,3 +315,13 @@ Las Guardias vaal ganan y no entran: son el ejército de la Bruja. La guía lo d
 **Sin comprobar.** Nada se ha jugado. Lo primero que hay que mirar es si la cadena de Engaño aguanta con las pasivas de recuperación, y si el Elemental de sangre se puede capturar como cuenta la wiki de espectros.
 
 **Siguiente paso.** El Guerrero, con piedras vivientes y espíritus ancestrales.
+
+## 26-12-2026 · La joya perdida en el tiempo
+
+**Decisión.** Un Zafiro perdido en el tiempo entra en las guías donde gana a una joya rara por más de punto y medio. Son catorce. En el hueco pegado a los nodos de esbirros de la Bruja abarca tres notables y siete pequeñas: por eso rinde de un 4 a un 11 %, según el ejército. En la Cazadora no compensa, porque sus ocho huecos abarcan poco y sus joyas llevan daño crítico.
+
+**Cómo se cuenta.** Con lo mejor que puede traer: 2 % de daño por cada pasiva pequeña, y 2 % de velocidad y 12 % de daño crítico por cada notable. Los nodos de atributo no cuentan. La 1.0 recortó los radios un 30 %, y el cálculo ya lo lleva. El radio grande quita un 25 % a las pequeñas que abarca, así que solo compensa en el segundo hueco.
+
+**No entra en el equipo de referencia.** Las notas sobre 100 no cambian: es una mejora aparte, como la Exigencia del Soberano pálido.
+
+**Sin comprobar.** El precio. Son joyas raras y poe.ninja no las tasa.
