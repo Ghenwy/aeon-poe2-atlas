@@ -170,7 +170,7 @@ details.tramos{margin-top:14px}
 @media(max-width:600px){
   .guia>.pestanas{display:flex;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
   .pestanas>:has(.retrato){flex:0 0 158px;grid-template-columns:1fr;gap:0;padding:8px 10px 11px;scroll-snap-align:center}
-  .pestanas .retrato{grid-row:auto;width:100%;margin-bottom:7px}
+  .pestanas .retrato{grid-row:auto;width:100%;margin-bottom:7px}.guia>.pestanas::-webkit-scrollbar{display:none}
 }
 @media(forced-colors:active){.barra{background:Highlight;forced-color-adjust:none}}
 

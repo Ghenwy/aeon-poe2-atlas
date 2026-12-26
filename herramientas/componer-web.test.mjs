@@ -55,6 +55,17 @@ test('los enlaces entre carpetas del repositorio siguen valiendo con el portal e
   assert.match(lee('pathfinder/index.html'), /'\.\.\/index\.html'/);
 });
 
+test('cada página lleva su icono y la tarjeta que se ve al compartirla', t => {
+  const pagina = titulo => '<title>' + titulo + '</title><meta name="description" content="Qué hace">';
+  const web = componer(proyecto(t, {'portal/index.html': pagina('Portada'), 'guias/clases/bruja.html': pagina('Bruja "invocadora"'), 'guias/clases/druida.html': pagina('Druida'),
+    'portal/img/icono.svg': 'x', 'portal/img/icono.png': 'x', 'portal/img/tarjetas/portada.jpg': 'x', 'portal/img/tarjetas/bruja.jpg': 'x'}));
+  const lee = ruta => readFileSync(join(web, ruta), 'utf8');
+  assert.match(lee('index.html'), /rel="icon" href="img\/icono\.svg".*og:url" content="https:\/\/ghenwy\.github\.io\/aeon-poe2-atlas\/".*tarjetas\/portada\.jpg"/);
+  assert.match(lee('guias/clases/bruja.html'), /href="\.\.\/\.\.\/img\/icono\.svg".*og:title" content="Bruja &quot;invocadora&quot;".*og:description" content="Qué hace".*tarjetas\/bruja\.jpg"/);
+  assert.match(lee('guias/clases/druida.html'), /tarjetas\/portada\.jpg"/, 'sin tarjeta propia enseña la de la portada');
+  assert.doesNotMatch(lee('guias/clases/monje.html'), /og:/, 'las páginas que solo redirigen se quedan como están');
+});
+
 test('el optimizador va en su carpeta, sin sus herramientas ni sus notas', t => {
   const web = componer(proyecto(t, {'optimizador/index.html': '<link href="../portal/css/portal.css">' + enlace('../guias/index.html'), 'optimizador/css/x.css': '', 'optimizador/js/mapa.js': 'const nodo = "../portal/img/losa.webp";', 'optimizador/datos/arbol.js': '', 'optimizador/LEEME.md': 'interno', 'optimizador/herramientas/genera.cjs': 'interno', 'portal/404.html': enlace('../optimizador/index.html')}));
   assert.match(readFileSync(join(web, 'optimizador/js/mapa.js'), 'utf8'), /"\.\.\/img\/losa\.webp"/);

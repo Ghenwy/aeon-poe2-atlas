@@ -151,6 +151,15 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
 
   const normal = (c) => { const m = Math.max(...c); return c.map((v) => (v / m) ** (1 / 2.2)); };
 
+  const hoja = (width, height) => Object.assign(document.createElement("canvas"), { width, height });
+  // Desenfocar reduciendo a la mitad y volviendo a ampliar. ctx.filter sería más corto, pero Safari no lo tiene
+  function difumina(l, pasos) {
+    const capas = [l];
+    for (let i = 0; i < pasos; i++) { const a = capas[i], b = hoja(Math.ceil(a.width / 2), Math.ceil(a.height / 2)); b.getContext("2d").drawImage(a, 0, 0, b.width, b.height); capas.push(b); }
+    for (let i = pasos - 1; i >= 0; i--) { const c = capas[i].getContext("2d"); c.resetTransform(); c.globalCompositeOperation = "copy"; c.drawImage(capas[i + 1], 0, 0, capas[i].width, capas[i].height); }
+    return l;
+  }
+
   function montar(caja, { escena = "nave", mano = false, foco = 0.66 } = {}) {
     const D = ESCENAS[escena], c = document.createElement("canvas"), G = D && lienzo(c, { alpha: false });
     if (!G) return null;
@@ -177,24 +186,30 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
       gl.bindTexture(gl.TEXTURE_2D, hondo);
       gl.generateMipmap(gl.TEXTURE_2D);
     } else {
-      const l = Object.assign(document.createElement("canvas"), { width: 724, height: 241 }), g = l.getContext("2d");
+      const l = hoja(724, 241), g = l.getContext("2d");
       g.fillStyle = "#050505";
       g.fillRect(0, 0, 724, 241);
-      g.scale(1 / 3, 1 / 3);
-      for (const [s, d] of PLANOS) { const v = Math.round(s * 255); g.filter = `blur(${s < 0.5 ? 2.5 : 1.2}px)`; g.fillStyle = `rgb(${v},${v},${v})`; g.fill(new Path2D(d)); }
+      for (const [s, d] of PLANOS) {
+        const v = Math.round(s * 255), h = hoja(724, 241), c = h.getContext("2d");
+        c.scale(1 / 3, 1 / 3);
+        c.fillStyle = `rgb(${v},${v},${v})`;
+        c.fill(new Path2D(d));
+        g.drawImage(difumina(h, s < 0.5 ? 2 : 1), 0, 0);
+      }
       // El lienzo va de arriba abajo y la textura de abajo arriba, igual que las fotos: se sube tal cual
       hondo = textura(l);
       // Rojo, la aguja; verde, la aguja y la sombra que tiene pintada; azul, su sombra nueva
-      const r = Object.assign(document.createElement("canvas"), { width: 512, height: 512 }).getContext("2d"), forma = new Path2D(AGUJA), u = 512 / 2.6;
+      const r = hoja(512, 512).getContext("2d"), forma = new Path2D(AGUJA), u = 512 / 2.6;
       r.fillRect(0, 0, 512, 512);
       r.globalCompositeOperation = "lighter";
-      r.lineWidth = 0.06;
-      for (const [tinta, bruma, x, y] of [["#f00", 0.7, 0, 0], ["#0f0", 2.5, 0, 0], ["#0f0", 2.5, 0.03, 0.04], ["#00f", 9, 0, 0]]) {
-        r.setTransform(u, 0, 0, u, 256 + x * u, 256 + y * u);
-        r.filter = `blur(${bruma}px)`;
-        r.fillStyle = r.strokeStyle = tinta;
-        r.fill(forma);
-        if (tinta === "#0f0") r.stroke(forma);
+      for (const [tinta, pasos, x, y] of [["#f00", 0, 0, 0], ["#0f0", 2, 0, 0], ["#0f0", 2, 0.03, 0.04], ["#00f", 3, 0, 0]]) {
+        const h = hoja(512, 512), c = h.getContext("2d");
+        c.setTransform(u, 0, 0, u, 256 + x * u, 256 + y * u);
+        c.lineWidth = 0.06;
+        c.fillStyle = c.strokeStyle = tinta;
+        c.fill(forma);
+        if (tinta === "#0f0") c.stroke(forma);
+        r.drawImage(difumina(h, pasos), 0, 0);
       }
       rosa = textura(r.canvas);
     }

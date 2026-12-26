@@ -421,6 +421,8 @@ function setCompact(compact){
   document.body.classList.toggle('compact',compact);
   $('compact').textContent=compact?'Expandir':'Compactar';
   $('compact').setAttribute('aria-pressed',String(compact));
+  // The small panel sits over the game: no wall, no lights. The player's own choice comes back on expand.
+  window.Aeon?.calma(compact);
   if(!invoke)return;
   // Queue quick toggles so a late resize never overwrites the restored size.
   resizeQueue=resizeQueue.then(async()=>{

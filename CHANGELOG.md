@@ -2,7 +2,16 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## 26-12-2026 · La Hechicera, y una joya para catorce guías
+## 26-12-2026 · Cada esbirro con su cuerpo, y la Hechicera
+
+### Portal · 0.6.0
+
+- **Once tropas dejan de ser una llama.** Brutos, desgarradores, tiradores, zombis, clérigos, magos de tormentas, hormigas, hienas centauro, jabalíes, el gorila y el oso tienen figura propia en la portada, en las guías y en el bestiario, que pasa de doce a veintitrés fichas.
+- **El Druida va al frente de sus ejércitos,** en la portada y en su página.
+- La misma bestia lleva luz verde si la has domado y violeta si la llevas de espectro.
+- Quedan como llama tres tropas: el recipiente de espíritu, el elemental de sangre y el genio de arena.
+- **Si el equipo va justo, la luz se para un rato y vuelve sola.** Antes se quedaba quieta hasta recargar la página.
+- Al pegar un enlace en Discord, Reddit o WhatsApp sale una imagen de esa página, y cada pestaña lleva el icono de AEON.
 
 ### Guías
 
@@ -11,9 +20,13 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Una joya que casi dobla lo que da un hueco.** Catorce guías dicen en qué hueco del árbol rinde más un Zafiro perdido en el tiempo, qué tiene que traer y cuánto sube el daño: hasta un 11 % en la Exploradora, un 9 % en la Hechicera y un 8 % en el Druida, cuando uno raro da un 3 %. Cuenta con el radio más corto de la 1.0.
 - **Corregido en la Bruja.** Destrucción controlada deja sin críticos a quien la lleva, y no lo descontábamos. Solo la usan los magos esqueleto, y ningún ejército cambia más de un punto.
 
-### Portal, optimizador y filtros
+### Optimizador y filtros
 
-- La Hechicera sale en la portada y en el optimizador, y tiene su filtro. Son dieciocho ejércitos que comparar.
+- La Hechicera sale en el optimizador y tiene su filtro. Son dieciocho ejércitos que comparar.
+
+### PathFinder
+
+- La aplicación de Windows abre con las luces encendidas, como la web.
 
 ## 26-12-2026 · Qué objetos necesitas y qué te dejas atrás
 

@@ -337,6 +337,7 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Política de seguridad.** Se añade `font-src 'self'` y se quita `'unsafe-inline'` del laboratorio. Sigue sin haber conexiones.
 - **Evidencia.** 138 pruebas de Node. En Chromium: laboratorio, guía, Companion, panel F9, juego, Atlas y 119 escenas con 719 peticiones sintéticas. Visor a 316 × 108, 354 × 308 y 400 × 410; panel compacto a 340 y 400 px.
 - **Pendiente.** Compilar y verla en WebView2 y en partida, con el juego en ventana sin bordes.
+- **Cambio posterior, a petición del jugador.** La aplicación abre con las luces encendidas. Medido en Chromium con el paquete de escritorio: 30 fotogramas por segundo en reposo, 60 al mover el ratón, y ni un dibujo sin el foco o en compacto. Quien las apague a mano, así se quedan.
 
 ## 26-12-2026 · ¿Qué me dejo atrás?
 
