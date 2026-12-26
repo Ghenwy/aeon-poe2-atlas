@@ -2,6 +2,14 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Los espectros ya tienen cara
+
+### Portal · 0.15.0
+
+- **Cinco criaturas nuevas en 3D**: el Cosechador de plaga, el Fanático de caos, el Asesino orok, la Arquera cultista y el Cangrejo tropical. En la lista de espectros salían con una llama. Con ellas, el [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html?ficha=cosechador#coleccion) llega a treinta y cinco fichas.
+- **La [lista de espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) se abre con todos ellos en pie**, y los retratos son más grandes. Si pinchas uno, la criatura se abre entera en el bestiario.
+- La hormiga del acto 3 llevaba el retrato de la pálida. Ahora sale rojiza, que es como la distingues en el juego.
+
 ## 26-12-2026 · Una joya que da niveles, y la cuarta ascendencia a su hora
 
 ### Guías

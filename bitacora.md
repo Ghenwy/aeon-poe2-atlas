@@ -721,3 +721,15 @@ Repaso de la guía de Legión vaal de principio a fin, buscando respuestas que n
 - La página de espectros tenía la tabla de bestias para domar y no cómo se doma.
 
 **Sin comprobar.** Ni el monasterio ni el sauce los hemos visto en partida. Los pasos son los textos de las dos misiones en los datos del juego. Dónde caen en el Atlas lo cuentan RaidDex y Game8.
+
+## 27-12-2026 · Figuras para los espectros de la lista
+
+Seis de las quince criaturas de la lista salían con una llama. Ya tienen figura cinco: Cosechador de plaga, Fanático de caos, Asesino orok, Arquera cultista y Cangrejo tropical, con dos poses cada una.
+
+- Se miraron en la wiki de espectros, para la silueta y el color. La máscara de ciervo de la Arquera es interpretación nuestra: en las capturas no se le ve la cara.
+- Siguen con la llama el Subordinado y los dos que ayudan, el Rompecostillas y el Entusiasta portaestandarte.
+- Las recetas nuevas necesitaban el cuerpo, las plumas y la cenefa de la Guardia vaal. Han pasado de `vaal.py` a `carne.py` y `piezas.py`. La Guardia no cambia: los volúmenes de su cuerpo son los mismos en las tres poses, y en las dos que se han vuelto a renderizar la imagen se aparta 2 niveles de 255 como mucho, que es ruido de la gráfica.
+- Un espectro que ninguna guía lleva dice su figura con `figura`, en `mejores-espectros.cjs`. Una tropa con la misma escena que otra y otro aspecto dice la de su retrato con `cara`, en `portal/js/ejercito.js`. Es el caso de la hormiga del acto 3.
+- El recorrido del portal en Chromium se pasaba solo en el PC de desarrollo. Ahora lo pasa también GitHub en cada propuesta, a tres anchos.
+
+**Sin comprobar.** Ninguna de las cinco se ha comparado con la criatura en partida, solo con capturas.
