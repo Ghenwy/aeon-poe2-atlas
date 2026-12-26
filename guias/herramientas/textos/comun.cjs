@@ -2,11 +2,11 @@
 const NINJA = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast', ninja = (q, t = 'personajes') => ({ t: `poe.ninja, ${t} del 24-12-2026`, u: NINJA + '?' + q });
 const mob = (s, t) => ({ t, u: 'https://mobalytics.gg/poe-2/builds/' + s }), cc = c => ({ t: 'poebuilds.cc, builds de esbirros de la clase', u: `https://www.poebuilds.cc/poe2/${c}/minion` }), video = (id, t) => ({ t, u: 'https://www.youtube.com/watch?v=' + id });
 
-const JOYAS = { h: 'Joyas', es: 'Zafiros raros', t: 'Huecos en la ruta final: {joyas}. Busca daño de esbirros, velocidad de ataque y lanzamiento de esbirros y sus resistencias. La vida y el área de esbirros salen en rubíes.' };
-const JOYAS_COMP = { h: 'Joyas', es: 'Esmeraldas o zafiros raros', t: 'Huecos en la ruta final: {joyas}. Esmeraldas con daño y vida de compañeros, o zafiros con daño, velocidad y resistencias de esbirros. Rinden casi lo mismo.' };
+const JOYAS = { h: 'Joyas', es: 'Zafiros raros', base: ['Sapphire'], t: 'Huecos en la ruta final: {joyas}. Busca daño de esbirros, velocidad de ataque y lanzamiento de esbirros y sus resistencias. La vida y el área de esbirros salen en rubíes.' };
+const JOYAS_COMP = { h: 'Joyas', es: 'Esmeraldas o zafiros raros', base: ['Emerald', 'Sapphire'], t: 'Huecos en la ruta final: {joyas}. Esmeraldas con daño y vida de compañeros, o zafiros con daño, velocidad y resistencias de esbirros. Rinden casi lo mismo.' };
 const LIDERAZGO = ' Engarza dos Runas de liderazgo mayores.';
 // Armadura y mazo para subir, que valen para cualquier clase de esbirros
-const AMANECER = 'Da 100 de Espíritu, no pide nivel y costaba un orbe exaltado el 24-12-2026. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos.';
+const AMANECER = 'Da 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos.';
 const TIMBRE = 'Desde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo.';
 const CHOBER = '+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un {timbre} % de daño.';
 /* De dónde sale el Espíritu de cada etapa: nombre y cómo se consigue. Las claves son las de equipo.cjs y clases/. arbol: lo que ponen las pasivas de la ruta */

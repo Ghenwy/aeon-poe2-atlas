@@ -71,12 +71,12 @@ const tarjeta = g => `<div class="gema"><h5>${gemaES(g.es, g.en)}</h5><p class="
 const CLAVE = `<p class="clave">Las gemas de asistencia van en orden: pon las primeras que te quepan. El número es el nivel de la gema de asistencia sin tallar que hace falta, y también el acto en que empieza a caer: las de nivel 5, en el acto 5. La letra es el atributo que pide: ${Object.keys(ATRIBUTO).map(k => `<span>${letra(k)}${ATRIBUTO[k]}</span>`).join(', ')}.</p>`;
 const gemas = b => { const l = GRUPOS.map(([k, n]) => [n, b.gemas.filter(g => g.grupo === k)]).filter(([, x]) => x.length); return l.length ? `<p>${b.huecos < 9 ? `Ocupan ${CIFRA[b.huecos]} de los nueve huecos que da el juego. Los demás son tuyos: no hacen falta para que el ejército funcione.` : 'Ocupan los nueve huecos que da el juego. Lo que sale del cetro o de la ascendencia no gasta ninguno.'}</p>${l.map(([n, x]) => `<h4 class="grupo">${n}</h4><div class="gemas">${x.map(tarjeta).join('')}</div>`).join('')}` : `<div class="gemas">${b.gemas.map(tarjeta).join('')}</div>`; };
 const pieza = (o, desde) => `<dd>${desde ? `<em>${desde}</em> ` : ''}<b class="${o.u ? 'unico' : 'raro'}">${h(o.es)}</b>${o.u && o.u !== o.es ? ` <span class="en">${h(o.u)}</span>` : ''}<span>${h(o.t)}</span></dd>`;
-const filtro = (C, tipo) => `../../filtros/${C.filtros.version}/invocador/${encodeURIComponent(C.filtros[tipo])}.filter`;
+const filtro = (C, cl) => `../../filtros/${C.filtros.version}/invocador/${encodeURIComponent(C.filtros[cl])}.filter`;
 function build(b, C) {
   const t = b.t, tipo = C.tipos[t.tipo], f = b.ev.ejercito.final;
   return `<article class="build" id="${b.id}" data-build="${b.id}">
 <header class="ficha"><div class="ficha-t"><p class="ruta">${h(b.claseES)} · ${h(b.asc)}</p><h2>${h(t.nombre)}</h2><p class="entrada">${h(t.resumen)}</p>${t.para ? `<p class="para"><b>Es la tuya si:</b> ${h(t.para[0].toLowerCase() + t.para.slice(1))}</p>` : ''}<p class="uso">${h(t.uso)}</p>
-<div class="acciones"><a class="boton" href="../builds/${b.id}.build" download>Descargar para el juego (.build)</a><a class="enlace" href="${h(filtro(C, t.tipo))}" download>Filtro de objetos</a><a class="enlace" href="../metodo.html#build">Cómo se usan</a></div></div>
+<div class="acciones"><a class="boton" href="../builds/${b.id}.build" download>Descargar para el juego (.build)</a><a class="enlace" href="${h(filtro(C, b.cl))}" download>Filtro de objetos</a><a class="enlace" href="../metodo.html#build">Cómo se usan</a></div></div>
 <aside class="ficha-d"><dl><div><dt>Tipo</dt><dd>${h(tipo.n)}</dd></div><div><dt>Procedencia</dt><dd>${sello(t.prueba)}</dd></div>${b.hay ? `<div><dt>Espíritu final</dt><dd>${num(f.espiritu)}</dd></div>` : ''}<div><dt>Parche</dt><dd>${C.parche}</dd></div></dl>
 ${b.hay ? indices(b) : '<p class="nota">Sin índice de daño: depende de tu arma y de tus habilidades más que del ejército.</p>'}</aside></header>
 

@@ -10,7 +10,7 @@ const SOP = {
 const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
 /* El equipo de referencia sin los engarces, que cada ascendencia pone a su manera. El Cetro temporal, desde nivel 58, da a tus aliados velocidad de habilidad.
    Sin esqueletos no hay a quién clavar la Ofrenda de dolor. ofrenda: la variante que cambia ese cetro por el que regala dos guerreros */
-const base = (e, ofrenda) => ofrenda ? quita(E.muertos[e], ['ídolo', 'ídolos', 'Runas de liderazgo']) : mezcla(quita(E.muertos[e], ['Ofrenda de dolor', 'ídolo', 'ídolos', 'Runas de liderazgo']), { vel: tarde(e, [{ de: 'Cetro temporal', n: porEtapa(0, 6, 8)(e) }]) });
+const base = (e, ofrenda) => ofrenda ? quita(E.muertos[e], ['ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo']) : mezcla(quita(E.muertos[e], ['Ofrenda de dolor', 'ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo']), { vel: tarde(e, [{ de: 'Cetro temporal', n: porEtapa(0, 6, 8)(e) }]) });
 /* Huecos de vial vacíos. Campaña: el del medallón del Valle de los titanes, un cinturón de dos y la Runa de liberación en el arma. En mapas, el Ídolo de Maxarius en la armadura y, en el único hueco del Timbre, la Runa de liderazgo. Con Chober Chaber caben las dos runas.
    Bijouborne da cuatro en lugar de dos, pero casi todas las copias piden nivel 78, y los dos niveles de esbirros del cinturón del Génesis valen más */
 const VIALES = porEtapa(4, 4, 5), RAYO = n => ({ de: 'Runas de liderazgo', n, como: 'ray', base: 'fis' });
