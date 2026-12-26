@@ -9,6 +9,8 @@ function setupPlayHud(){
   const wire=new BroadcastChannel('aeon-'+channel);
   let active=false,scanning=false,previous='',presses=0,inPanel=false;
   const consent=$('oneConsent');
+  // An edition that never sees the map has no bearing to show alone. «Ver sin clics» opens the same display.
+  const alone=!!tabCompass;
   let generation=0;
   function panelState(on){
     inPanel=on;
@@ -44,6 +46,7 @@ function setupPlayHud(){
     watch.disconnect();
     toggle.setAttribute('aria-pressed','false');
     toggle.textContent='Solo brújula';
+    if(!alone)toggle.hidden=true;
   }
   wire.onmessage=({data})=>{
     if(data==='ready'){previous='';send();}
@@ -65,6 +68,7 @@ function setupPlayHud(){
         listen();
         toggle.setAttribute('aria-pressed','true');
         toggle.textContent='Volver al panel';
+        toggle.hidden=false;
       }
       await invoke('play_hud',{active:opening,channel,analyze:one,density});
       if(opening)send();
@@ -156,5 +160,5 @@ function setupPlayHud(){
       message('Lectura detenida. Cierra AEON para liberar F9.');
     });
   }
-  invoke('hud_available').then(ok=>{toggle.hidden=$('densityRow').hidden=$('openPlan').hidden=!ok;}).catch(()=>{});
+  invoke('hud_available').then(ok=>{toggle.hidden=!ok||!alone;$('densityRow').hidden=$('openPlan').hidden=!ok;}).catch(()=>{});
 }

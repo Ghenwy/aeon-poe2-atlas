@@ -132,6 +132,9 @@ def native(runtime, folder, executable):
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.click("#autoZone")
         expect(page.locator("#title")).to_have_text("Villafrey")
+        # The compass alone is only for the editions that see the map.
+        expect(page.locator("#openPlan")).to_be_visible()
+        assert page.locator("#playHud").is_visible() == page.evaluate("!!tabCompass")
         page.click("#compact")
         page.select_option("#profile", label="Duelista")
         expect(page.locator("#title")).to_have_text("Villafrey")
