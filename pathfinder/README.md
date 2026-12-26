@@ -56,7 +56,7 @@ Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una 
 3. Pulsa **Ver Villafrey**. Marca los altares cuando los hayas limpiado. Después confirma la mejora de espíritu.
 4. Cambia a **Duelista**. Su lista sigue intacta. Puedes crear un perfil por personaje y liga.
 
-<a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="docs/previews/campaign.jpg" width="100%" alt="Guía de Terrenos de caza. Tres recomendaciones a la izquierda y los cinco permanentes a la derecha"></a>
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="docs/previews/campaign.jpg" width="100%" alt="Guía de Terrenos de caza. A la izquierda, el siguiente paso con el esquema de la zona. A la derecha, los cinco permanentes"></a>
 
 ## Antes de dejar el acto I
 
