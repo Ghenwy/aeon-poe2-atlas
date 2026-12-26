@@ -5,7 +5,7 @@ const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)',
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
 const NOTA = {
-  enjambre: 'Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 9 orbes exaltados el 24-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.',
+  enjambre: 'Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba {cuesta:Uruk\'s Smelting} el {hoy}. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.',
   espiritus: 'Calaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.',
   sabueso: 'Quema todo lo que tiene a 2,5 metros. Por eso Inmolar funciona en las demás gemas. Su orden lo hace estallar sobre un objetivo.',
   tormenta: 'Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño mientras dura. Electrocución dobla la probabilidad: según nuestras cuentas, lo tiene así tres de cada cuatro segundos en mapas y nueve de cada diez al final.',

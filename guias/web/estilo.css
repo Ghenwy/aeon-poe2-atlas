@@ -236,3 +236,24 @@ summary{cursor:pointer;color:var(--oro);padding:8px 0}
 @media(max-width:420px){.marca{font-size:16px;letter-spacing:.05em}.marca svg{width:19px;height:19px}.cabecera{gap:8px}.cabecera nav{gap:11px}.cabecera nav a{font-size:15px;white-space:nowrap}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(forced-colors:active){.barra{background:Highlight;forced-color-adjust:none}}
+
+/* ---------- Equipo por etapa ----------
+   Las mismas piezas que portal/css/aeon.css: opciones, pieza, pierde, datos, mods, botin y los botones de etapas. Cuando esa hoja se cargue aquí, este bloque sobra salvo las dos últimas reglas */
+.lista-equipo .etapas{display:flex;gap:2px}
+.etapas button{flex:1;min-height:40px;padding:4px 14px 6px;border:1px solid var(--veta);border-radius:0;background:#0b1312;font-size:17px;line-height:1;color:var(--ceniza);cursor:pointer}
+.etapas button:hover{color:var(--hueso);border-color:#96794a}
+.etapas [aria-pressed=true]{color:var(--hueso);border-color:var(--oro);background:linear-gradient(#3a2d16,#231b0e);box-shadow:inset 0 0 18px #e2bf841f}
+.opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.botin{display:inline-block;padding:2px 9px 4px;font:600 16px/1.15 var(--texto);border:1px solid}
+.botin.unico{color:#fff;background:#6e2d0a;border-color:#ff963c}.botin.nivel{color:var(--raro);background:#340d4d;border-color:#db7aff}.botin.runa{color:#fff;background:#084642;border-color:#5af0dc}
+.pieza{--magico:#8f8fff;--r:var(--raro);display:grid;gap:10px;align-content:start;padding:16px 20px 18px;border:1px solid color-mix(in srgb,var(--r) 24%,#2c3733);border-radius:3px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--r) 34%,transparent);background:linear-gradient(color-mix(in srgb,var(--r) 9%,transparent),transparent 84px),linear-gradient(#101817eb,#0a1010f5)}
+.pieza h4{color:var(--r)}
+.pierde{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:17px;max-width:none}
+.pierde b{font-variant-numeric:lining-nums tabular-nums;color:var(--alma)}
+.pierde::after{content:"";height:9px;width:var(--v);background:linear-gradient(#ffffff2e,transparent 60%),var(--serie-a);border-radius:0 3px 3px 0}
+.datos{display:grid;font-size:17.5px;line-height:1.35}
+.datos>div{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:12px;padding-block:7px 8px;border-bottom:1px solid #222c29}
+.datos dt{color:var(--ceniza)}
+.mods{list-style:none;padding:0;color:#a5a5ff;font-size:17.5px;line-height:1.35;display:grid;gap:3px}.mods small{margin-left:8px;font-size:15px;color:var(--ceniza)}
+.lista-equipo .etapas{margin-block:20px 18px}.lista-equipo [data-panel]>.menor{margin-bottom:14px}.lista-equipo .datos>.ancho{grid-template-columns:1fr;gap:2px}.lista-equipo .engarce{display:block;color:var(--ceniza)}.lista-equipo .engarce+.engarce{margin-top:8px}.lista-equipo .engarce b{color:var(--hueso)}.lista-equipo .pieza summary{padding:0;font-size:17px}
+.escalera span{display:inline-block;margin-right:16px;white-space:nowrap}.escalera small{font-size:14px;color:var(--ceniza)}

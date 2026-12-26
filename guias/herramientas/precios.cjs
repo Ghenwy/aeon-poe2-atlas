@@ -3,7 +3,7 @@
 // Solo pregunta por la liga softcore en curso. Entran los objetos cuyo nombre en inglés sale en estas herramientas: al añadir uno a una guía, entra solo.
 const fs = require('fs'), path = require('path');
 const API = 'https://poe.ninja/poe2/api/', ARCHIVO = path.join(__dirname, 'precios.json');
-const UNICOS = ['UniqueWeapons', 'UniqueArmours', 'UniqueAccessories', 'UniqueJewels'], MONEDA = ['Runes', 'Idols', 'SoulCores', 'Abyss', 'LineageSupportGems'];
+const UNICOS = ['UniqueWeapons', 'UniqueArmours', 'UniqueAccessories', 'UniqueJewels'], MONEDA = ['Runes', 'Idols', 'SoulCores', 'Abyss', 'LineageSupportGems', 'UncutGems'];
 
 /* Lo que cuesta, en la moneda en que se paga: divinos, caos o exaltados. v: { div, caos, ex }, lo mismo en las tres */
 const redondo = n => n < 10 ? String(Math.round(n * 10) / 10).replace('.', ',') : String(Math.round(n));

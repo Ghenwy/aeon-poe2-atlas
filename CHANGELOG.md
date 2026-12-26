@@ -2,16 +2,29 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## Sin publicar · Cambia de cetro
+## Sin publicar · Qué objetos necesitas, y cambia de cetro
 
 ### Guías
 
+- **Cada guía lleva su lista de objetos por etapa.** Eliges campaña, mapas o final y ves qué buscar, en orden de lo que más se nota: cuánto daño pierdes sin cada pieza, qué modificadores pueden salir ya, qué engarzar y qué cuesta hoy.
+- **El juego también te lo dice.** Con la build cargada, cada hueco del inventario explica qué va ahí a tu nivel. Vuelve a descargarla para tenerlo.
+- **Todos los precios son de hoy y llevan su fecha.** Salen de poe.ninja. Ninguno está ya escrito a mano.
+- **En Objetos,** cada modificador de esbirros con el nivel de objeto desde el que sale.
+- **Corregido en el Druida.** En mapas contábamos dos Runas de liderazgo en un arma que solo admite una.
 - **El Cetro de augurio sustituye al temporal.** Da Malicia, un aura que no gasta Espíritu y con la que casi todos tus esbirros pasan del 5 al 15 % de críticos. Sale desde el nivel 16, así que sirve también en campaña. El gorila mata un 18 % más y los cuatro ejércitos del Druida, un 8 %.
 - **En la Bruja es opcional y solo al final.** Gana entre un 4 y un 8 % andando, a cambio de los dos guerreros que regala el Cetro traqueteante. Sus builds no cambian.
 - **El truco para jefes sale mejor y más barato.** Ya no pide otro cetro: tallas un esqueleto, le clavas la Ofrenda de dolor y tu ejército hace alrededor de un 40 % más de daño al jefe. Vale para el Druida y la Cazadora.
 - **El árbol del Druida cambia** a partir de la campaña, porque ahora el daño crítico cuenta.
 - **Las notas sobre 100 se mueven.** El gorila es ahora el que más mata andando, y los demás se comparan con él: Legión vaal pasa de 100 a 89 sin haber perdido nada.
 - **Corregido en los archivos para el planificador del juego.** Las 13 primeras pasivas de la Bruja, y entre una y tres de las demás clases, llevaban un identificador que el juego acepta pero que no es el de su sitio en el árbol. Si al abrir una build no te salían marcadas, descárgala otra vez.
+
+### Filtros · NeverSink 1.0.3a
+
+- **Uno por clase, y sale de sus guías.** Bruja, Druida, Cazadora, Guerrero y Duelista. Sustituyen a los de no muertos, bestias, y Escudero y arma viviente.
+- **Cambia solo con la zona.** En campaña enseña los cetros, cascos y amuletos sin identificar. En mapas, solo los que pueden traer los mejores niveles.
+- **Nuevos avisos:** tu cetro con dos engarces, las gemas de linaje que usas y, en la Cazadora, cualquier ídolo.
+- **Corregido.** El del Escudero buscaba Restricción de hierro en una base que cambió en la 1.0. Y los tres anunciaban las runas más caras con menos ruido que NeverSink.
+- Ninguno se ha cargado todavía en el juego.
 
 ## 26-12-2026 · La Cazadora a fondo
 

@@ -45,7 +45,8 @@ const FUENTES = [
     ['Amanecer envolvente', '100', 'Armadura única, sin nivel mínimo. A cambio, la Inteligencia deja de darte maná.'], ['Manto de almas', '75', 'Armadura única, desde nivel 36.'],
     ['Armadura rara', 'Hasta 61', 'De 30 a 33 desde nivel de objeto 16, de 43 a 46 desde 46, de 51 a 53 desde 60 y de 57 a 61 desde 78.'], ['Amuleto raro', 'Hasta 50', 'De 30 a 33 desde nivel de objeto 16, de 38 a 42 desde 33 y de 47 a 50 desde 54.'],
     ['Aullido del alfa', '60', 'Casco único, desde nivel 61. Pide 86 de Destreza.'], ['Chober Chaber', '50', 'Mazo de dos manos. Con Dedos de árbol va a una mano, y entonces pide 300 de Inteligencia.'],
-    ['Guardián prismático', '50', 'Escudo único, desde nivel 65. Pide 50 de Fuerza y 50 de Inteligencia.'], ['Efigie de Sylvan', 'De 50 a 75 % más', 'Cetro único, desde nivel 62.']
+    ['Guardián prismático', '50', 'Escudo único, desde nivel 65. Pide 50 de Fuerza y 50 de Inteligencia.'], ['Efigie de Sylvan', 'De 50 a 75 % más', 'Cetro único, desde nivel 62.'],
+    ['Aleación mística', 'De 10 a 15', 'En unas botas raras: quita un modificador al azar y pone ese. En unos Huesos de Ullr no se puede, porque son un objeto único.']
   ]],
   ['Runas, ídolos y núcleos', [
     ['Runa de la floración', '50, menos 1 por cada dos niveles', 'En la armadura, desde nivel 15. A nivel 20 son 40; a nivel 45, 28.'], ['Núcleo de alma de Azcapa', '15', 'En el arma.'], ['Ídolo del conejo', '15 % más', 'En el cetro.'],

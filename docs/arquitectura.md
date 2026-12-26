@@ -1,6 +1,6 @@
 # Cómo encaja todo
 
-AEON PoE2 · Atlas son cuatro piezas en un repositorio. El portal es la entrada y lee los datos de las otras. Las guías toman prestadas sus imágenes. PathFinder y los filtros no necesitan a nadie para funcionar.
+AEON PoE2 · Atlas son cuatro piezas en un repositorio. El portal es la entrada y lee los datos de las otras. Las guías toman prestadas sus imágenes, y de ellas salen los filtros. PathFinder no necesita a nadie para funcionar.
 
 ```mermaid
 flowchart LR
@@ -8,6 +8,7 @@ flowchart LR
   demo["pathfinder/ · demo"] -- "mejoras y progreso" --> portal
   portal --> web["GitHub Pages"]
   guias --> web
+  guias -- "qué objetos pide cada clase" --> filtros
   demo --> web
   filtros --> web
   app["pathfinder/ · escritorio"] --> win["Aplicación de Windows"]
@@ -17,7 +18,7 @@ flowchart LR
 | Carpeta | Tecnología | Se prueba con |
 |---|---|---|
 | `guias/` | HTML generado con Node.js, sin dependencias | `node --test "guias/herramientas/*.test.mjs"` y abrir `guias/index.html` |
-| `filtros/` | Texto con las reglas de filtro del juego | `node filtros/1.0.3/bruja/pruebas.cjs` y `herramientas/genera-filtros.test.mjs` |
+| `filtros/` | Texto con las reglas de filtro del juego | `node --test herramientas/genera-filtros.test.mjs` |
 | `portal/` | HTML, CSS y JavaScript sin dependencias | `node --test "portal/herramientas/*.test.mjs"` y [en el navegador](../portal/LEEME.md#pruebas) |
 | `pathfinder/` | JavaScript y Tauri 2 (Rust) | `pathfinder/tests/README.md` |
 | `herramientas/` | Node.js sin dependencias | `node --test "herramientas/*.test.mjs"` |
@@ -33,7 +34,7 @@ flowchart LR
 | `/` | `portal/`: la portada, el bestiario y la guía visual |
 | `/guias/` | `guias/`, menos sus herramientas y la guía del Duelista de sangrado, que no es de invocaciones |
 | `/pathfinder/` | La demo y el laboratorio que empaqueta `pathfinder/tools/prepare.mjs` |
-| `/filtros/` | Los tres filtros de invocador de `filtros/<versión>/invocador/` |
+| `/filtros/` | Los filtros de invocador de `filtros/<versión>/invocador/` |
 
 Cada pieza enlaza a las demás por su carpeta del repositorio, como `../portal/index.html`. Así todo se abre con doble clic, sin servidor. Como `portal/` pasa a ser la raíz de la web, el montaje quita ese tramo de los enlaces.
 

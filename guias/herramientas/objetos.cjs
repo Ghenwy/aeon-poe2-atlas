@@ -33,7 +33,7 @@ const engarce = en => { const r = RUNAS[en]; if (!r) throw Error(`${en} no está
 const MODS = Object.entries(tabla('ModItem.lua')).map(([id, m]) => ({ id, ...m })), pesa = (m, donde) => Object.entries(m.weightKey || {}).some(([i, k]) => k === donde && m.weightVal[i] > 0), GENESIS = 'genesis_tree_minion';
 const cifras = m => { const [, a, b] = m[1].match(/\(?(\d+)(?:-(\d+)\))?/); return [+a, +(b || a)]; };
 // Escalones de un modificador en un tipo de pieza: [{ o: nivel de objeto desde el que sale, a, b: entre qué cifras cae, afijo }]
-const escalones = (donde, grupo, re = /./) => MODS.filter(m => m.group === grupo && re.test(m.id) && (pesa(m, donde) || donde === m.id)).map(m => { const [a, b] = cifras(m); return { o: m.level, a, b, afijo: m.affix }; }).sort((x, y) => x.o - y.o);
+const escalones = (donde, grupo, re = /./) => MODS.filter(m => m.group === grupo && re.test(m.id) && (pesa(m, donde) || donde === m.id)).map(m => { const [a, b] = cifras(m); return { o: m.level, a, b, afijo: m.affix, tipo: m.type === 'Prefix' ? 'prefijo' : 'sufijo' }; }).sort((x, y) => x.o - y.o);
 const NIVEL = 'GlobalIncreaseMinionSpellSkillGemLevel', EFICIENCIA = 'GenesisTreeBeltMinionReservationEfficiencyCrafted', cada = f => r => f(r.a === r.b ? r.a : `${r.a} a ${r.b}`), nivelDe = cada(n => `+${n} a esbirros`);
 /* Qué se busca en cada pieza rara: la clave es la del equipo de referencia de equipo.cjs. Un cetro ya trae 100 de Espíritu, así que lo que pasa de ahí es el tanto por ciento */
 const BUSCA = {
@@ -51,5 +51,12 @@ const pideCifra = (inv, k, n) => { const x = deHueco(inv)[k], v = x && x[2] ? x[
 // El mejor que puede traer una pieza de ese nivel de objeto
 const mejor = (inv, k, objeto) => { const x = deHueco(inv)[k], e = x && x[0].filter(e => e.o <= objeto).pop(); return e ? ficha(k, x, e) : null; };
 const claves = inv => Object.keys(deHueco(inv));
-module.exports = { PRECIOS, BASES, nombre, precio, enMoneda, unico, engarce, pideCifra, mejor, claves, tramos: (inv, k) => deHueco(inv)[k][0].map(e => ficha(k, deHueco(inv)[k], e)) };
+/* La tabla de modificadores de la página de objetos: [pieza, qué da, prefijo o sufijo, [[cifra, nivel de objeto desde el que sale]]] */
+const TABLA = [
+  ['Cetro', 'Niveles de esbirros', 'Offhand1', 'nivel'], ['Cetro', 'Espíritu aumentado', 'Offhand1', 'espiritu', ' %'], ['Cetro', 'Daño de aliados', 'Offhand1', 'inc', ' %'], ['Cetro', 'Velocidad de ataque de aliados', 'Offhand1', 'vel', ' %'], ['Cetro', 'Vida de esbirros', escalones('sceptre', 'MinionLife'), 0, ' %'],
+  ['Casco', 'Niveles de esbirros', 'Helm1', 'nivel'], ['Amuleto', 'Niveles de esbirros', 'Amulet1', 'nivel'], ['Amuleto', 'Espíritu', 'Amulet1', 'espiritu', ''], ['Armadura', 'Espíritu', 'BodyArmour1', 'espiritu', ''],
+  ['Cinturón del Génesis', 'Niveles de esbirros', 'Belt1', 'nivel'], ['Cinturón del Génesis', 'Eficiencia de reserva, fabricada en el Árbol', 'Belt1', 'efi', ' %'],
+  ['Anillo del Génesis', 'Daño de esbirros', 'Ring', 'inc', ' %'], ['Anillo del Génesis', 'Velocidad de esbirros', 'Ring', 'vel', ' %'], ['Anillo del Génesis', 'Probabilidad de crítico', 'Ring', 'crit', ' %'], ['Anillo del Génesis', 'Daño crítico', 'Ring', 'danoCrit', ' %'], ['Anillo del Génesis', 'Daño con órdenes', escalones(GENESIS, 'MinionCommandSkillDamage'), 0, ' %']
+].map(([pieza, que, de, k, unidad]) => { const l = typeof de === 'string' ? BUSCA[de][k][0] : de; return [pieza, que, l[0].tipo, l.map(e => [unidad === undefined ? '+' + e.a : (e.a === e.b ? e.a : e.a + ' a ' + e.b) + unidad, e.o])]; });
+module.exports = { PRECIOS, BASES, TABLA, nombre, precio, enMoneda, unico, engarce, pideCifra, mejor, claves, tramos: (inv, k) => deHueco(inv)[k][0].map(e => ficha(k, deHueco(inv)[k], e)) };
 if (require.main === module) for (const n of process.argv.slice(2)) console.log(UNICOS[n] ? unico(n) : engarce(n));

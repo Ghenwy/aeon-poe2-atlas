@@ -56,7 +56,7 @@ function lista(b) {
         fila.pierde = pierde(e, sin, sueltas.length && hay ? ev.notaEn(e, mezcla(q, suma)) : nota[e]);
         if (o.viales) fila.clave = `Cada hueco de vial que dejas vacío te da ${POR_VIAL} de Espíritu.`; else if (fila.pierde === 0) fila.clave = 'En esta etapa te sobra Espíritu: sin ella llevas el mismo ejército.';
       }
-      if (hay && !o.u && !fila.busca.length && !o.viales) resto.push(h); else filas.push(fila);
+      if (hay && !o.u && !fila.busca.length && !o.viales && !enEtapa(o.engarces, e).length) resto.push(h); else filas.push(fila);
       for (const en of enEtapa(o.engarces, e)) filas.push(en === 'Idol' ? { h, inv, clase: 'engarce', es: 'Un ídolo cualquiera', cualquiera: 1, efecto: 'cuenta para Idolatría' } : { h, inv, clase: 'engarce', ...O.engarce(en), pierde: VIAL.includes(en) ? pierde(e, conVial(q, 1)) : undefined });
     }
     // Una pieza que solo sirve para llevar otra vale lo mismo que ella: los Dedos de árbol, con una maza de dos manos

@@ -22,12 +22,12 @@
    "ex": 3.24
   },
   "Astramentis": {
-   "div": 1.58,
-   "caos": 39.2,
-   "ex": 557,
+   "div": 1.05,
+   "caos": 26.1,
+   "ex": 370,
    "base": "Stellar Amulet",
    "nivel": 24,
-   "enVenta": 1800
+   "enVenta": 2882
   },
   "Atziri's Soul Core of Devotion": {
    "div": 0.354,
@@ -125,9 +125,9 @@
    "enVenta": 8662
   },
   "Fixation of Yix": {
-   "div": 0.00314,
-   "caos": 0.078,
-   "ex": 1.11,
+   "div": 0.00568,
+   "caos": 0.141,
+   "ex": 2,
    "base": "Stellar Amulet",
    "nivel": 24,
    "enVenta": 10000
@@ -349,12 +349,17 @@
    "ex": 12300
   },
   "Umbilicus Immortalis": {
-   "div": 0.00304,
-   "caos": 0.0755,
-   "ex": 1.07,
+   "div": 0.00074,
+   "caos": 0.0184,
+   "ex": 0.261,
    "base": "Rawhide Belt",
    "nivel": 24,
-   "enVenta": 6805
+   "enVenta": 6899
+  },
+  "Uncut Support Gem (Level 5)": {
+   "div": 0.0162,
+   "caos": 0.399,
+   "ex": 5.56
   },
   "Uruk's Smelting": {
    "div": 0.0359,

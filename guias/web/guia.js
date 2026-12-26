@@ -9,3 +9,11 @@
   };
   if (builds.length) { addEventListener('hashchange', muestra); muestra(); }
 })();
+// La lista de objetos enseña una etapa cada vez y se acuerda de la tuya en todas las guías. Sin JavaScript se ven las tres seguidas.
+(() => {
+  const CLAVE = 'aeon-etapa', listas = [...document.querySelectorAll('[data-equipo]')], etapas = ['campana', 'mapas', 'final'];
+  const lee = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } }, guarda = e => { try { localStorage.setItem(CLAVE, e); } catch {} };
+  const muestra = e => { for (const l of listas) { for (const b of l.querySelectorAll('[data-etapa]')) b.setAttribute('aria-pressed', b.dataset.etapa === e); for (const p of l.querySelectorAll('[data-panel]')) p.hidden = p.dataset.panel !== e; } };
+  for (const l of listas) { const barra = l.querySelector('.etapas'); barra.hidden = false; barra.addEventListener('click', ev => { const b = ev.target.closest('[data-etapa]'); if (b) { guarda(b.dataset.etapa); muestra(b.dataset.etapa); } }); }
+  if (listas.length) muestra(etapas.includes(lee()) ? lee() : etapas[0]);
+})();
