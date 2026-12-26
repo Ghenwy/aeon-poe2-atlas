@@ -624,12 +624,13 @@ void main(){
 
     // Si falta un render, la escena sale con los demás en lugar de quedarse a oscuras.
     const cargar = async (n, otra) => { if (otra || !img[n]) img[n] = await imagen(n, mediana && n !== "llama"); };
-    const traer = async (tropas) => {
-      const pedidos = [...(quien ? [quien] : []), ...tropas.flatMap((k) => MODELOS[k] ?? [])];
+    // tropas: [tipo, cuántos]. De quien va solo basta una pose: las otras no llegarían a verse.
+    const traer = async (plan) => {
+      const tropas = plan.map(([k]) => k), pedidos = [...(quien ? [quien] : []), ...plan.flatMap(([k, n]) => (MODELOS[k] ?? []).slice(0, n))];
       await Promise.allSettled([...(tropas.some(arde) ? [cargar("llama")] : []), ...pedidos.map((n) => Promise.all([cargar(n + "_f"), cargar(n + "_h")]))]);
       if (img.llama) for (const k of tropas) if (!MODELOS[k]) { const f = familia(k); llamaDe(f).tira ??= teñida(img.llama, paleta.getPropertyValue("--" + f).trim()); }
     };
-    const primera = Promise.all([traer(Object.keys(sitios)), frente?.lista, c.lista]).then(() => {
+    const primera = Promise.all([traer(Object.entries(sitios).map(([k, s]) => [k, s.length])), frente?.lista, c.lista]).then(() => {
       listo = true;
       t0 = previo = performance.now();
       medir();
@@ -653,7 +654,7 @@ void main(){
         pedir();
         // El modelo que aún no existe no deja la escena sin nadie: se queda quien estaba.
         quien = D[nuevoLider] ? nuevoLider : antesLider;
-        await Promise.all([primera, traer(plan.map(([k]) => k)), enPie && !quieto.matches && new Promise((bien) => setTimeout(bien, 560))]);
+        await Promise.all([primera, traer(plan), enPie && !quieto.matches && new Promise((bien) => setTimeout(bien, 560))]);
         if (turno !== vez) return false;
         sitios = repartir(plan, cfg.libre);
         for (const k in cuenta) delete cuenta[k];
