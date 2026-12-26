@@ -168,13 +168,12 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
     const { gl, programa, textura, pon } = G;
     c.setAttribute("aria-hidden", "true");
     caja.prepend(c);
-    let P, Q;
-    try { P = programa(TODO, COMUN + D.luz); Q = programa(PAVESA_V, PAVESA_F, ["a"]); } catch (e) { console.warn("Escena sin profundidad:", e.message); c.remove(); return null; }
+    const P = programa(TODO, COMUN + D.luz), Q = programa(PAVESA_V, PAVESA_F, ["a"]), T = escena === "nave" && programa(TODO, HONDO_NAVE);
 
     /* Profundidad, una sola vez */
     let hondo, rosa;
-    if (escena === "nave") {
-      const T = programa(TODO, HONDO_NAVE), fb = gl.createFramebuffer(), w = 1280, h = 512;
+    function ahondar() {
+      const fb = gl.createFramebuffer(), w = 1280, h = 512;
       hondo = textura(null, w, h);
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, hondo, 0);
@@ -187,7 +186,8 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
       gl.deleteProgram(T.p);
       gl.bindTexture(gl.TEXTURE_2D, hondo);
       gl.generateMipmap(gl.TEXTURE_2D);
-    } else {
+    }
+    if (!T) {
       const l = hoja(724, 241), g = l.getContext("2d");
       g.fillStyle = "#050505";
       g.fillRect(0, 0, 724, 241);
@@ -293,7 +293,7 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
       }
     }
 
-    const lista = Promise.all(D.fotos.map(foto)).then((l) => { fotos = l.map((i) => textura(i)); return true; }, () => { c.remove(); return false; });
+    const lista = Promise.all([...D.fotos.map(foto), ...[P, Q, T].map((x) => x?.lista)]).then((l) => { if (T) ahondar(); fotos = l.slice(0, D.fotos.length).map((i) => textura(i)); return true; }, (e) => { console.warn("Escena sin profundidad:", e.message); c.remove(); return false; });
     c.addEventListener("webglcontextlost", () => { fotos = null; caja.classList.remove("lista", "honda"); });
     /* Al principio funde la caja entera una máscara de aeon.css. Cuando la escena ya se ve, se funde cada lienzo por su cuenta, entre
        estas dos alturas: con la máscara puesta, el navegador lo recompone todo en cada fotograma. */

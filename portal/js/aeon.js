@@ -151,27 +151,36 @@
   addEventListener("pagehide", () => { for (const gl of abiertos) gl.getExtension("WEBGL_lose_context")?.loseContext(); });
   addEventListener("pageshow", (e) => { if (e.persisted && abiertos.length) location.reload(); });
   function lienzo(canvas, opciones) {
-    // Sin gráfica de verdad, el navegador lo calcularía con el procesador: mejor la imagen fija
-    const gl = canvas.getContext("webgl2", { antialias: false, depth: false, stencil: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true, ...opciones });
+    // Sin gráfica de verdad, el navegador lo calcularía con el procesador: mejor la imagen fija.
+    // Quieta, la escena se dibuja una sola vez y hay que guardar ese fotograma: Safari pierde el de una escena más alta que la pantalla, como la portada en el móvil
+    const gl = canvas.getContext("webgl2", { antialias: false, depth: false, stencil: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true, preserveDrawingBuffer: quieto.matches, ...opciones });
     if (!gl) return null;
     abiertos.push(gl);
+    /* La primera vez que alguien entra, la gráfica tarda en preparar un programa: más de medio segundo entre todos. Se le encarga y la página
+       sigue. Hasta que se cumple lista no se puede usar, y u está vacío. Donde el navegador no sabe avisar, se espera como siempre. */
+    const AVISA = gl.getExtension("KHR_parallel_shader_compile")?.COMPLETION_STATUS_KHR;
     const programa = (vs, fs, atributos = []) => {
-      const p = gl.createProgram();
-      for (const [tipo, texto] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const p = gl.createProgram(), u = {}, partes = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([tipo, texto]) => {
         const s = gl.createShader(tipo);
         gl.shaderSource(s, "#version 300 es\nprecision highp float;precision highp int;\n" + texto);
         gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s));
         gl.attachShader(p, s);
-      }
+        return s;
+      });
       atributos.forEach((a, i) => gl.bindAttribLocation(p, i, a));
       gl.linkProgram(p);
-      const u = {};
-      for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) {
-        const n = gl.getActiveUniform(p, i).name.replace("[0]", "");
-        u[n] = gl.getUniformLocation(p, n);
-      }
-      return { p, u };
+      const lista = new Promise((bien) => {
+        const mira = () => (AVISA && !gl.isContextLost() && !gl.getProgramParameter(p, AVISA) ? setTimeout(mira, 12) : bien());
+        mira();
+      }).then(() => {
+        if (gl.isContextLost()) return;
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(partes.map((s) => gl.getShaderInfoLog(s)).join(" "));
+        for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) {
+          const n = gl.getActiveUniform(p, i).name.replace("[0]", "");
+          u[n] = gl.getUniformLocation(p, n);
+        }
+      });
+      return { p, u, lista };
     };
     const textura = (fuente, ancho, alto, { repite = false, mips = true } = {}) => {
       const t = gl.createTexture();
@@ -270,10 +279,11 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
     c.setAttribute("aria-hidden", "true");
     document.body.prepend(c);
     const { gl, programa, textura, pon } = G, LADO = 1024, GRANOS = 130;
-    const P = programa(TODO, MURO), Q = programa(POLVO_V, POLVO_F, ["a"]);
+    const P = programa(TODO, MURO), Q = programa(POLVO_V, POLVO_F, ["a"]), T = programa(TODO, PIEDRA);
     const piedra = textura(null, LADO, LADO, { repite: true });
-    { // tallar la piedra, una sola vez
-      const T = programa(TODO, PIEDRA), fb = gl.createFramebuffer();
+    let lista = false;
+    Promise.all([P.lista, Q.lista, T.lista]).then(() => { // tallar la piedra, una sola vez
+      const fb = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, piedra, 0);
       gl.viewport(0, 0, LADO, LADO);
@@ -285,7 +295,9 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
       gl.deleteProgram(T.p);
       gl.bindTexture(gl.TEXTURE_2D, piedra);
       gl.generateMipmap(gl.TEXTURE_2D);
-    }
+      lista = true;
+      pedir();
+    }).catch((e) => { console.warn("Muro sin luz:", e.message); c.remove(); });
     let talla = null;
     const granos = gl.createVertexArray();
     gl.bindVertexArray(granos);
@@ -382,7 +394,7 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
       pintados++;
       if (plenas) pedir();
     }
-    function pedir() { if (!pedido) pedido = requestAnimationFrame(pintar); }
+    function pedir() { if (lista && !pedido) pedido = requestAnimationFrame(pintar); }
     const despierta = () => { puntero.visto = performance.now(); pedir(); };
     addEventListener("scroll", despierta, { passive: true });
     addEventListener("resize", () => { cambio = true; despierta(); }); // en el móvil llega cada vez que se esconde la barra
@@ -393,7 +405,6 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
     c.addEventListener("webglcontextlost", () => { perdido = true; c.remove(); puesto = null; if (reintentos-- > 0) setTimeout(empezar, 8000); });
     medir();
     censar();
-    pedir();
 
     // El árbol llega después, sin prisa: la página ya se puede leer.
     (window.requestIdleCallback ?? setTimeout)(() => cargar("js/talla.js").then(() => { talla = textura(dibujaTalla(window.TALLA)); pedir(); }).catch(() => {}));

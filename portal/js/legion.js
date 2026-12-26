@@ -55,8 +55,8 @@ void main(){
   function bruma(l) {
     const m = window.Aeon && Aeon.nivel() !== "apagadas" ? Aeon.lienzo(l) : null;
     if (!m) return null;
-    const { gl } = m, { p, u } = m.programa(Aeon.TODO, NIEBLA);
-    return (t, vida, cx, cy, fin) => {
+    const { gl } = m, { p, u, lista } = m.programa(Aeon.TODO, NIEBLA);
+    return Object.assign((t, vida, cx, cy, fin) => {
       gl.viewport(0, 0, l.width, l.height);
       gl.useProgram(p);
       gl.uniform2f(u.uR, l.width, l.height);
@@ -65,7 +65,7 @@ void main(){
       gl.uniform1f(u.uT, t);
       gl.uniform1f(u.uV, vida);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
+    }, { lista });
   }
 
   /* El pincel: las órdenes del lienzo 2D que usa el ejército, hechas con la gráfica. Son unas 700 piezas por fotograma, y en 2D
@@ -88,9 +88,10 @@ void main(){
     }
     preparar();
     l.addEventListener("webglcontextlost", (s) => { s.preventDefault(); P = null; });
-    l.addEventListener("webglcontextrestored", () => { preparar(); alVolver(); });
+    l.addEventListener("webglcontextrestored", () => { preparar(); P.lista.then(alVolver); });
     const por = ([a, b, c, d, x, y]) => { const [A, B, C, D, X, Y] = e.m; e.m = [A * a + C * b, B * a + D * b, A * c + C * d, B * c + D * d, A * x + C * y + X, B * x + D * y + Y]; };
     return {
+      lista: P.lista,
       set globalAlpha(v) { e.alfa = v; },
       set globalCompositeOperation(v) { e.suma = v === "lighter"; },
       save() { pila.push({ ...e }); },
@@ -624,7 +625,7 @@ void main(){
       await Promise.allSettled([...(tropas.some(arde) ? [cargar("llama")] : []), ...pedidos.map((n) => Promise.all([cargar(n + "_f"), cargar(n + "_h")]))]);
       if (img.llama) for (const k of tropas) if (!MODELOS[k]) { const f = familia(k); llamaDe(f).tira ??= teñida(img.llama, paleta.getPropertyValue("--" + f).trim()); }
     };
-    const primera = traer(Object.keys(sitios)).then(() => {
+    const primera = Promise.all([traer(Object.keys(sitios)), frente?.lista, c.lista]).then(() => {
       listo = true;
       t0 = previo = performance.now();
       medir();
