@@ -20,7 +20,7 @@ for(const p of [...Permanents.list,...Permanents.after]){
   const slot=p.type==='charm'?[String(p.value)]:[];
   const ours=p.options.length?p.options.map(o=>numbers([...slot,o.gain])).sort():[numbers([p.gain])];
   if(official.join('|')!==ours.join('|'))problems.push(p.id+': GGG da '+official.join(' o ')+' y la lista dice '+ours.join(' o '));
-  if(p.changeable!==!!node.isMultipleChoiceVariant)problems.push(p.id+': no coincide si se puede elegir');
+  if(!!p.options.length!==!!node.isMultipleChoiceVariant)problems.push(p.id+': no coincide si se puede elegir');
 }
 for(const [id,node] of Object.entries(nodes)){
   if(/^QuestFlagReward/.test(node.id)&&!known.has(id))problems.push('Falta en la lista: '+node.name+' · '+[...node.stats,...(node.variantEffects||[]).flatMap(v=>v.stats)].join(' / '));

@@ -29,13 +29,16 @@ test('Every reward says what it gives, where, how and with which source',()=>{
   }
 });
 
-test('A choice lists its options and only a choice can be changed later',()=>{
+test('A choice lists its options and tells whether it can be changed later',()=>{
   for(const p of Permanents.list){
     assert.equal(p.options.length>0,p.type==='choice'||p.type==='charm',p.id);
     assert.notEqual(p.options.length,1,p.id);
     for(const o of p.options)assert.ok(o.name&&o.gain,p.id);
-    if(p.changeable)assert.ok(p.options.length,p.id);
+    assert.equal(!!p.swap,p.options.length>0,p.id);
   }
+  // Every guide agrees about these two. The other five are told as a doubt.
+  const sure=Permanents.list.filter(p=>p.swap.startsWith('Se puede cambiar')).map(p=>p.id);
+  assert.deepEqual(sure,['medallion','justice']);
 });
 
 test('What could not be confirmed says why, and nothing else carries a doubt',()=>{

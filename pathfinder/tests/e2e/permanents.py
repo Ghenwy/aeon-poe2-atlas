@@ -83,7 +83,7 @@ def web(page):
     venom = row(page, "Las criptas venenosas")
     venom.locator("summary").click()
     expect(venom.locator("ul li")).to_have_count(3)
-    expect(venom).to_contain_text("Se puede cambiar después")
+    expect(venom).to_contain_text("Las guías no coinciden en si se puede cambiar después")
     expect(venom).to_contain_text("Entrega el veneno a Servi en el Campamento del zigurat")
 
     # What comes after the campaign has no zone of ours and counts apart.

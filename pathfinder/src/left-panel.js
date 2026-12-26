@@ -22,7 +22,7 @@ function createLeftPanel(){
     steps.append(...item.how.map(text=>element('li',text)));
     box.append(element('b',item.source),state(item),steps);
     if(item.options.length)box.append(element('p','Eliges una: '+item.options.map(o=>o.name+', '+o.gain.toLowerCase()).join('; ')+'.'+
-      (item.changeable?' Se puede cambiar después.':''),'menor'));
+      (item.swap?' '+item.swap:''),'menor'));
     if(item.doubt)box.append(element('p','Dato por confirmar. '+item.doubt,'menor'));
     const own=button('Ya la tengo',()=>setStatus(item.key,'done')),skip=button('La dejo',()=>setStatus(item.key,'skip'));
     own.className='boton chico';skip.className='boton chico hueco';

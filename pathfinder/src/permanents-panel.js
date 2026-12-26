@@ -20,7 +20,7 @@
     if(item.zone)box.append(element('b',item.source));
     box.append(steps);
     if(item.claim)box.append(element('p','Dónde se cobra: '+item.claim.text+'.'));
-    if(item.options.length)box.append(element('p','Eliges una.'+(item.changeable?' Se puede cambiar después en el árbol de pasivas.':'')),
+    if(item.options.length)box.append(element('p','Eliges una. '+item.swap),
       list('ul',item.options.map(o=>o.name+': '+o.gain)));
     if(item.doubt)box.append(element('p','Dato por confirmar. '+item.doubt));
     box.append(element('p','Para qué sirve: '+item.why,'menor'));
