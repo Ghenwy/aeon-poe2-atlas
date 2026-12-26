@@ -71,6 +71,7 @@ Si cambia el aspecto de una cabecera, `python -B portal/herramientas/tarjetas.py
 
 - `npm test` comprueba, sin navegador, que cabeceras, avisos, tropas, cuentas y colores coinciden con las guías, los filtros y PathFinder.
 - `python -B portal/herramientas/comprobar-coleccion.py` abre el portal, las guías y PathFinder como con doble clic, a 360, 820 y 1440 px, con y sin movimiento. Pasa revista a todos los ejércitos y a todas las fichas. Necesita Playwright para Python y Chromium. Con `MOTOR=firefox` o `MOTOR=webkit` usa ese navegador. En Windows, WebKit dibuja sin gráfica y va lento: pruébalo con `reduce`.
+- `python -B portal/herramientas/comparar-navegadores.py` mide las imágenes, dibujos y campos de todas las páginas en Firefox y en WebKit, y falla si no miden lo mismo que en Chromium o si una página se sale. Antes, `node herramientas/componer-web.mjs`. Se pasa solo en cada propuesta.
 - `node portal/herramientas/cobertura.cjs` cuenta qué tropas de las guías tienen lámina y retrato.
 
 ## Reglas

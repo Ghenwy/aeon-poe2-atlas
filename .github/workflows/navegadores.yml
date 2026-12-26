@@ -1,0 +1,39 @@
+name: Navegadores
+on:
+  pull_request:
+    paths:
+      - 'portal/**'
+      - 'guias/**'
+      - 'optimizador/**'
+      - 'pathfinder/*.html'
+      - 'pathfinder/src/**'
+      - 'herramientas/componer-web.mjs'
+      - '.github/workflows/navegadores.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparar:
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MOTOR: ${{ matrix.motor }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium "$MOTOR"
+      - run: node herramientas/componer-web.mjs
+      - run: python -B portal/herramientas/comparar-navegadores.py "$MOTOR"
+      - run: python -B portal/herramientas/comprobar-coleccion.py 360 reduce
