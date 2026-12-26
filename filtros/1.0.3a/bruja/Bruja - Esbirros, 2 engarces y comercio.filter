@@ -42,7 +42,7 @@ Show # AEON - niveles de esbirros en un cetro
 
 Show # AEON - su cetro, con dos engarces
 	Rarity Normal Magic Rare
-	BaseType == "Rattling Sceptre"
+	BaseType == "Omen Sceptre" "Rattling Sceptre"
 	Sockets >= 2
 	SetFontSize 45
 	SetBorderColor 219 122 255 255
@@ -56,7 +56,7 @@ Show # AEON - su cetro, blanco para fabricar
 	Corrupted False
 	Mirrored False
 	ItemLevel >= 78
-	BaseType == "Rattling Sceptre"
+	BaseType == "Omen Sceptre" "Rattling Sceptre"
 	SetFontSize 40
 	SetBorderColor 219 122 255 255
 	SetBackgroundColor 52 13 77 245
@@ -154,7 +154,7 @@ Show # AEON - regalo del Árbol del Génesis
 
 Show # AEON - mapas, su cetro sin identificar
 	Rarity Rare
-	BaseType == "Rattling Sceptre"
+	BaseType == "Omen Sceptre" "Rattling Sceptre"
 	Identified False
 	AreaLevel >= 65
 	SetFontSize 42

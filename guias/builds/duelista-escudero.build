@@ -6,7 +6,7 @@
  "ascendancy": "Duelist2",
  "passives": [
   {
-   "id": "duelist_class_start1",
+   "id": "projectiles18",
    "additional_text": "<gold>{Punto 1 de 110}\nTramo: Aliado fornido"
   },
   {

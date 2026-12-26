@@ -2,7 +2,18 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## Sin publicar · La Cazadora a fondo
+## Sin publicar · Cambia de cetro
+
+### Guías
+
+- **El Cetro de augurio sustituye al temporal.** Da Malicia, un aura que no gasta Espíritu y con la que casi todos tus esbirros pasan del 5 al 15 % de críticos. Sale desde el nivel 16, así que sirve también en campaña. El gorila mata un 18 % más y los cuatro ejércitos del Druida, un 8 %.
+- **En la Bruja es opcional y solo al final.** Gana entre un 4 y un 8 % andando, a cambio de los dos guerreros que regala el Cetro traqueteante. Sus builds no cambian.
+- **El truco para jefes sale mejor y más barato.** Ya no pide otro cetro: tallas un esqueleto, le clavas la Ofrenda de dolor y tu ejército hace alrededor de un 40 % más de daño al jefe. Vale para el Druida y la Cazadora.
+- **El árbol del Druida cambia** a partir de la campaña, porque ahora el daño crítico cuenta.
+- **Las notas sobre 100 se mueven.** El gorila es ahora el que más mata andando, y los demás se comparan con él: Legión vaal pasa de 100 a 89 sin haber perdido nada.
+- **Corregido en los archivos para el planificador del juego.** Las 13 primeras pasivas de la Bruja, y entre una y tres de las demás clases, llevaban un identificador que el juego acepta pero que no es el de su sitio en el árbol. Si al abrir una build no te salían marcadas, descárgala otra vez.
+
+## 26-12-2026 · La Cazadora a fondo
 
 ### Guías
 
@@ -13,7 +24,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Caminante espiritual, Ritualista y Amazona, comparadas con los dos ejércitos. Y lo que probamos y no entra, con el motivo: el alfa, otros jefes, la montura de rhoa y el Recolector de plagas.
 - **Corregido en Espectros y bestias.** Los gorilas salían al doble de su daño, porque sumábamos dos veces el mismo golpe. Los que lanzan hechizos, como el Excavador fervoroso o la Avispa ninfa, también salían de más. La Guardia vaal y las hormigas no cambian.
 
-### Portal
+### Portal · 0.3.0
 
 - Los dos ejércitos de la Cazadora se pueden poner en pie y comparar con los demás. Las bestias domadas reservan una parte de tu Espíritu, así que su coste se mueve con él.
 

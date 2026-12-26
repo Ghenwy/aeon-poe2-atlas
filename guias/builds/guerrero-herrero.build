@@ -6,7 +6,7 @@
  "ascendancy": "Warrior3",
  "passives": [
   {
-   "id": "warrior_class_start2",
+   "id": "armour6",
    "additional_text": "<gold>{Punto 1 de 110}\nTramo: Músculos"
   },
   {
@@ -82,7 +82,7 @@
    "additional_text": "<gold>{Punto 19 de 110}\nTramo: Señor de la guerra líder"
   },
   {
-   "id": "warrior_class_start32",
+   "id": "marauder_brute_notable2",
    "additional_text": "<gold>{Punto 20 de 110}\nTramo: Implacable"
   },
   {
@@ -262,7 +262,7 @@
    "additional_text": "<gold>{Punto 64 de 110}\nTramo: Muertos inquietos"
   },
   {
-   "id": "warrior_class_start4",
+   "id": "armour14",
    "additional_text": "<gold>{Punto 65 de 110}\nTramo: Muertos inquietos"
   },
   {

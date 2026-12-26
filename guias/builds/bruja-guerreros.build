@@ -6,43 +6,43 @@
  "ascendancy": "Witch1",
  "passives": [
   {
-   "id": "spell_and_minion_damage1",
+   "id": "spells18",
    "additional_text": "<gold>{Punto 1 de 110}\nTramo: Destrucción pura"
   },
   {
-   "id": "spell_and_minion_damage2",
+   "id": "spells15",
    "additional_text": "<gold>{Punto 2 de 110}\nTramo: Destrucción pura"
   },
   {
-   "id": "spell_and_minion_damage3",
+   "id": "spell_criticals2__",
    "additional_text": "<gold>{Punto 3 de 110}\nTramo: Destrucción pura"
   },
   {
-   "id": "spell_and_minion_damage4",
+   "id": "spell_criticals1",
    "additional_text": "<gold>{Punto 4 de 110}\nTramo: Destrucción pura"
   },
   {
-   "id": "witch_notable1",
+   "id": "witch_sorceress_notable1",
    "additional_text": "<gold>{Punto 5 de 110}\nTramo: Destrucción pura"
   },
   {
-   "id": "spell_and_minion_damage5",
+   "id": "elemental14",
    "additional_text": "<gold>{Punto 6 de 110}\nTramo: Poder de los muertos"
   },
   {
-   "id": "minion_offence_witch1",
+   "id": "cold2",
    "additional_text": "<gold>{Punto 7 de 110}\nTramo: Poder de los muertos"
   },
   {
-   "id": "minion_offence_witch4",
+   "id": "cold34",
    "additional_text": "<gold>{Punto 8 de 110}\nTramo: Poder de los muertos"
   },
   {
-   "id": "witch_start2",
+   "id": "sorcerer_start2",
    "additional_text": "<gold>{Punto 9 de 110}\nTramo: Caídos implacables"
   },
   {
-   "id": "spell_and_minion_damage6",
+   "id": "elemental15",
    "additional_text": "<gold>{Punto 10 de 110}\nTramo: Caídos implacables"
   },
   {
@@ -390,15 +390,15 @@
    "additional_text": "<gold>{Punto 96 de 110}\nTramo: Vida de esbirros\nElige Destreza"
   },
   {
-   "id": "minion_defence_witch5",
+   "id": "energy_shield_recovery29",
    "additional_text": "<gold>{Punto 97 de 110}\nTramo: Vida de esbirros"
   },
   {
-   "id": "minion_defence_witch8",
+   "id": "energy_shield_recovery14",
    "additional_text": "<gold>{Punto 98 de 110}\nTramo: Muertos vivientes"
   },
   {
-   "id": "minion_defence_witch4",
+   "id": "energy_shield_recovery24",
    "additional_text": "<gold>{Punto 99 de 110}\nTramo: Energía pura"
   },
   {

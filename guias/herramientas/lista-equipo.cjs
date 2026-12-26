@@ -14,6 +14,8 @@ const NO_ES_OBJETO = /^(gema a nivel|misiones|Ofrenda de|ascendencia|Voluntad de
 const DONDE = { 'Rune of the Blossom': ['BodyArmour1'], 'Greater Rune of Leadership': ['Weapon1', 'extra', 10], 'Primate Idol': ['Offhand1', 'inc', 40], 'Idol of Ralakesh': ['Helm1'], 'Idol of the Sycophant': ['Offhand1'], 'Carved Majesty': ['Gloves1'] };
 // Lo que hace cada engarce que no está en la comparación de evalua.cjs. VIAL: abren un hueco de vial, que el Chamán deja vacío y cobra en Espíritu
 const EFECTO = { 'Rune of the Blossom': '+50 de Espíritu, menos uno por cada dos niveles tuyos', 'Rune of Liberation': 'un hueco de vial más', 'Idol of Maxarius': 'un hueco de vial más', "Amanamu's Gaze": '1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %', 'Primate Idol': '40 % de daño de aliados', 'Idol of the Sycophant': '20 % del daño como un elemento al azar. Te quita 20 % de resistencias elementales' }, VIAL = ['Rune of Liberation', 'Idol of Maxarius'], POR_VIAL = 40;
+// La base que da Malicia: sin ella, el enemigo no acumula debilidad crítica
+const CON_MALICIA = 'Omen Sceptre';
 // La tropa que regala un objeto: sin él, tampoco está
 const REGALA = { 'Hand of Weeping Black': 'eterno', "Sylvan's Effigy": 'lobazmeri', 'Forgotten Warden': 'recipiente' };
 // Huecos de la comparación de evalua.cjs. Una alternativa entra si el ejército no pierde más que esto
@@ -50,7 +52,7 @@ function lista(b) {
       const sueltas = mias.length ? [] : o.u ? alFinal : claves(q0).filter(k => !hay || alFinal.some(x => x.k === k)).map(k => O.mejor(q0, k, suelto)).filter(Boolean), suma = {}; for (const x of sueltas) (suma[x.k] ||= []).push(o.u ? x : { de: 'suelta', n: x.a });
       fila.busca = o.u ? [] : mias.length ? claves(q0).map(k => { const x = mias.find(x => x.k === k); return x ? O.pideCifra(q0, k, x.n) : null; }).filter(Boolean) : sueltas;
       if (mias.length || sueltas.length || regala || o.viales) {
-        let sin = quita(q, mias.map(x => x.de)); if (inv === 'Offhand1') sin = mezcla(sin, { espiritu: [{ de: 'cetro sin mejoras', n: 100 }] }); if (regala) sin = { ...sin, plan: sin.plan.filter(g => g.t !== regala) }; if (o.viales) sin = conVial(sin, o.viales);
+        let sin = quita(q, mias.map(x => x.de)); if (inv === 'Offhand1') sin = mezcla(sin, { espiritu: [{ de: 'cetro sin mejoras', n: 100 }] }); if (o.base && o.base.includes(CON_MALICIA)) sin = { ...sin, enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, critico: 0 } } }; if (regala) sin = { ...sin, plan: sin.plan.filter(g => g.t !== regala) }; if (o.viales) sin = conVial(sin, o.viales);
         fila.pierde = pierde(e, sin, sueltas.length && hay ? ev.notaEn(e, mezcla(q, suma)) : nota[e]);
         if (o.viales) fila.clave = `Cada hueco de vial que dejas vacío te da ${POR_VIAL} de Espíritu.`; else if (fila.pierde === 0) fila.clave = 'En esta etapa te sobra Espíritu: sin ella llevas el mismo ejército.';
       }
@@ -66,6 +68,8 @@ function lista(b) {
     for (const f of filas) if (f.clase === 'engarce' && f.pierde === 0) f.clave = 'En esta etapa no cambia nada: puedes ahorrártelo.';
     for (const f of filas) if (f.en && f.clase === 'engarce') { const r = ev.runas.find(r => r.en === f.en); f.efecto = r ? r.t : EFECTO[f.en]; if (!f.efecto) throw Error(`${b.id}: falta decir qué hace ${f.en}`); }
     if (hay && e === 'final') for (const x of ev.huecos) for (const { n, v } of x.op) { const u = (n.match(/\(([^)]+)\)$/) || [])[1], f = u && v >= CASI_IGUAL && filas.find(f => f.inv === HUECO[x.hueco] && f.clase !== 'engarce'); if (f) (f.otras ||= []).push({ en: u, es: O.unico(u).es, v: Math.round(v) }); }
+    // Otra base que al final mejora la de siempre. variante: la del plan de cálculo que la lleva
+    if (hay && e === 'final') for (const f of filas) { const { base, variante } = en(f.inv).o.mejora || {}, x = f.clase === 'raro' && ev.variantes[variante]; if (x) (f.otras ||= []).push({ en: base, es: O.nombre(base), v: Math.round((Math.sqrt((1 + x.andando / 100) * (1 + x.jefe / 100)) - 1) * 100), base: 1 }); }
     for (const f of filas) if (f.clase !== 'engarce') for (const u of en(f.inv).o.alt || []) (f.otras ||= []).push({ en: u, es: O.unico(u).es });
     for (const o of t.equipo) if (!o.inv && e !== 'campana') filas.push({ h: o.h, clase: 'joya', es: o.es, t: o.t, bases: (o.base || []).map(en => ({ en, es: O.nombre(en) })) });
     filas.sort((x, y) => (y.pierde ?? -1) - (x.pierde ?? -1));
@@ -95,13 +99,13 @@ const NIVELES = { Sceptres: 'Offhand1', Helmets: 'Helm1', Amulets: 'Amulet1', Be
 function paraFiltro(listas) {
   const filas = listas.flatMap(([, l]) => Object.values(l).flatMap(x => x.filas)), junta = l => [...new Set(l)].sort(), unicos = {};
   const suma = en => { const { base, es } = O.unico(en); (unicos[base] ||= new Set()).add(es); };
-  for (const f of filas) { if (f.clase === 'unico') suma(f.en); for (const o of f.otras || []) if (o.v === undefined || o.v >= 0) suma(o.en); }
+  for (const f of filas) { if (f.clase === 'unico') suma(f.en); for (const o of f.otras || []) if (!o.base && (o.v === undefined || o.v >= 0)) suma(o.en); }
   for (const [b] of listas) { for (const o of b.t.equipo) for (const p of [o, o.antes]) if (p && p.u) suma(p.u); for (const en of b.t.escuderoLleva || []) suma(en); }
   const bases = c => junta(listas.flatMap(([b]) => b.t.equipo.flatMap(o => [o, o.antes]).filter(p => p && p.base && c(p)).flatMap(p => p.base)));
   return {
     unicos: Object.fromEntries(Object.entries(unicos).sort(([a], [b]) => a < b ? -1 : 1).map(([k, v]) => [k, [...v].sort()])),
     engarces: junta([...filas.filter(f => f.clase === 'engarce' && !f.cualquiera).map(f => f.en), ...listas.flatMap(([b]) => b.ev.runas.filter(r => r.v >= 1.5).map(r => r.en))]), idolos: filas.some(f => f.cualquiera), afijos: junta(listas.flatMap(([b]) => b.t.equipo.flatMap(o => [o, o.antes].filter(p => p && !p.u).map(p => Object.keys(NIVELES).find(c => NIVELES[c] === deQue(p, o.inv)))).filter(Boolean))),
-    cetros: bases(p => / Sceptre$/.test(p.base[0])), joyas: bases(p => /^(Sapphire|Emerald|Ruby)$/.test(p.base[0])), regalos: bases(esGenesis),
+    cetros: junta([...bases(p => / Sceptre$/.test(p.base[0])), ...filas.flatMap(f => (f.otras || []).filter(o => o.base).map(o => o.en))]), joyas: bases(p => /^(Sapphire|Emerald|Ruby)$/.test(p.base[0])), regalos: bases(esGenesis),
     linaje: junta(listas.flatMap(([b]) => b.gemas.flatMap(g => g.aux.filter(a => a.linaje).map(a => a.en))))
   };
 }

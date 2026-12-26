@@ -29,7 +29,7 @@ const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curs
    El precio no se escribe: sale de precios.json */
 const EQUIPO = [
   { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 85, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', alt: ['Prism Guardian'], t: TIMBRE + ' En mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre.' }, t: CHOBER + LIDERAZGO },
-  { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro traqueteante raro', base: ['Rattling Sceptre'], t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos.' },
+  { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro traqueteante raro', base: ['Rattling Sceptre'], mejora: { base: 'Omen Sceptre', variante: 'augurio' }, t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos.' },
   { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
   { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu e Inteligencia. Amanecer envolvente sigue dando más Espíritu, si aguantas sin las defensas de una rara.' },
   { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 85, con: 'Weapon1', antes: { es: 'Raros', t: 'Resistencias, y Destreza o Inteligencia si te falta para las asistencias.' }, t: 'Te dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta.' },
@@ -72,7 +72,8 @@ module.exports = {
         { t: 'clerigo', papel: 'El médico', d: 'No tiene ningún ataque, así que no existe un ejército de clérigos: es apoyo dentro de los demás. Un segundo te da más aguante, no más daño.' },
         { t: 'bruto', papel: 'El grito', d: 'Solo hace falta contra jefes. Sin él pierdes {sin:bruto}.' },
         { t: 'osamenta', papel: 'Tu mano contra jefes', d: 'Andando no la necesitas. Contando los jefes, sin ella pierdes {sin:osamenta}.' },
-        { g: 'Pain Offering', papel: 'El tambor', d: 'La clavas en un guerrero cada 6 segundos en las peleas largas.' }
+        { g: 'Pain Offering', papel: 'El tambor', d: 'La clavas en un guerrero cada 6 segundos en las peleas largas.' },
+        { es: 'Cetro de augurio', en: 'Malice', n: 'Opcional, y solo al final', papel: 'Lo que queda por mejorar', d: 'Con todo lo demás hecho, ponlo en lugar del Cetro traqueteante. Da Malicia, un aura sin Espíritu: tu ejército pasa del 5 al 15 % de críticos. A cambio pierdes los dos guerreros, y la ofrenda se clava en otro de tus esqueletos. Haces {va:augurio} andando y {vj:augurio} contra jefes. Quédate con el tuyo si los guerreros son tu tropa o si llevas la Mano de lágrimas negras.' }
       ]
     },
     ascendencias: {

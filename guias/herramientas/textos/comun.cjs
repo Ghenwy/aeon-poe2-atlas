@@ -27,8 +27,12 @@ const ESPIRITU = {
 // Gemas de apoyo que no son tropas
 const DOLOR = { g: 'Pain Offering', n: 'Sin Espíritu', aux: ['Danse Macabre', 'Sacrificial Offering', 'Magnified Area II', 'Meat Shield II', 'Minion Mastery'], nota: 'A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.' };
 
+// El aura del Cetro de augurio. Cuánto acumula en cada etapa está en equipo.cjs
+const MALICIA = { g: 'Malice', grupo: 'nucleo', n: 'La da el cetro, sin Espíritu', aux: ['Prolonged Duration II'], nota: 'Un aura: la enciendes una vez y se queda. Debilita, unas dos veces por segundo, a todo lo que tienes cerca, y tus esbirros aciertan más críticos: casi todos pasan del 5 al 15 %. Duración prolongada mantiene las diez acumulaciones, que es el tope. No le hace falta nada más.' };
+const AUGURIO = 'Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos.';
+
 // Las da un objeto o la ascendencia. No se tallan de una gema, así que no van en los archivos .build
-const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Spirit Vessel', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield'];
+const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Spirit Vessel', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield', 'Malice'];
 
 // Todas las fuentes de Espíritu, para la página de objetos: qué, cuánto y cómo se consigue
 const FUENTES = [
@@ -49,4 +53,4 @@ const FUENTES = [
   ]],
   ['Ascendencias', [['Voluntad de Beidat', '1 por cada 25 de vida máxima', 'Infernalista. Te reserva un tercio de la vida.'], ['Flujo sagrado', '40 por cada hueco de vial vacío', 'Chamán.']]]
 ];
-module.exports = { FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, CHOBER, ESPIRITU, DOLOR, PROPIAS };
+module.exports = { FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, CHOBER, ESPIRITU, DOLOR, MALICIA, AUGURIO, PROPIAS };

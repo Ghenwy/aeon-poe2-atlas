@@ -72,13 +72,13 @@ Es la base de sus [cuatro ejércitos de animales](clases/druida.html). Cada piez
 
 | Pieza | Qué pasa | Cuánto vale |
 |---|---|---|
-| Huecos de vial vacíos | Flujo sagrado da 40 de Espíritu por cada uno, hasta seis. [Dato] Contamos cuatro en campaña y en mapas, y cinco al final: el medallón del Valle de los titanes, dos del cinturón, la Runa de liberación en el arma y el Ídolo de Maxarius en la armadura | Sin ellos, entre un 25 y un 28 % menos. [Cálculo] |
-| Furia que se reparte | Manantial furioso la deja al máximo, en 43, y Furia dominante, ungida, da a los esbirros un 1 % de daño por punto y un 2 % de velocidad de ataque por cada cinco. [Dato] | Sin las dos, entre un 14 y un 15 % menos. [Cálculo] |
+| Huecos de vial vacíos | Flujo sagrado da 40 de Espíritu por cada uno, hasta seis. [Dato] Contamos cuatro en campaña y en mapas, y cinco al final: el medallón del Valle de los titanes, dos del cinturón, la Runa de liberación en el arma y el Ídolo de Maxarius en la armadura | Sin ellos, entre un 25 y un 27 % menos. [Cálculo] |
+| Furia que se reparte | Manantial furioso la deja al máximo, en 43, y Furia dominante, ungida, da a los esbirros un 1 % de daño por punto y un 2 % de velocidad de ataque por cada cinco. [Dato] | Sin las dos, un 15 % menos. [Cálculo] |
 | Rayo de las runas | Cada Runa de liderazgo mayor da un 10 % del daño físico como rayo. [Dato] La probabilidad de electrocutar depende del rayo total, no de cada golpe. El Hormiguero da unos 50 por segundo | El enemigo recibe un 20 % más algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Hace innecesario al Mago de tormentas. [Cálculo] |
 | Efecto chamánico | Con Sabiduría de los maji, el Ídolo del adulador da además un 20 % del daño como caos a todos los aliados, no solo a los compañeros. [Dato] | |
-| Cetro temporal | Desde nivel 58 da Fugacidad: un aura con hasta un 8 % de velocidad de habilidad para tus aliados. En sus datos no aparece ninguna reserva de Espíritu. [Dato] | Un 5 % de daño. [Cálculo] |
+| Malicia | La da el Cetro de augurio, desde nivel 16. Cada medio segundo aplica debilidad crítica a todo lo que tienes cerca, y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico total de quien le pegue. En sus datos no aparece ninguna reserva de Espíritu. [Dato] | Con un Cetro temporal en su lugar, que da hasta un 8 % de velocidad, un 10 % menos. [Cálculo] |
 
-**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con un Cetro traqueteante en lugar del temporal hay dos gratis: un 39 % más de daño contra jefes y un 5 % menos andando. [Cálculo]
+**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Guerreros esqueleto tallados, que juntos cuestan menos de 30 de Espíritu, los cuatro ejércitos hacen entre un 37 y un 44 % más de daño contra jefes y un 2 o un 3 % menos andando. [Cálculo]
 
 **Hambre primigenia no.** Duplica la furia máxima, pero anula todos sus efectos, también lo que Furia dominante da a los esbirros. Así lo entiende Path of Building. [Dato]
 
@@ -98,7 +98,7 @@ Tres manadas a la vez y una cadena que casi triplica su daño: ×2,9 en mapas y 
 
 Son 19 animales por 60 de Espíritu. A cambio, la manada solo ataca si has pegado cuerpo a cuerpo en los últimos 4 segundos o se lo ordenas. [Dato] No es andar y mirar: es entrar tú delante.
 
-El casco cuesta 3,8 orbes de caos y el talismán 0,08. Diez personajes de poe.ninja llevan los dos. Con su propio árbol ya buscado se queda en 18 sobre 100 andando y en 22 contra jefes, así que no tiene guía. [Cálculo]
+El casco cuesta 3,8 orbes de caos y el talismán 0,08. Diez personajes de poe.ninja llevan los dos. Con su propio árbol ya buscado se queda en 16 sobre 100 andando y en 22 contra jefes, así que no tiene guía. [Cálculo]
 
 ## Cazadora: cada bestia mejora a las demás
 
@@ -108,13 +108,14 @@ Es la base de sus [dos ejércitos](clases/cazadora.html). Nada de esto se lanza,
 |---|---|---|
 | Equilibrio de Mórrigan | Cada golpe de cada compañero suma el 60 % del daño de tu maza. Desde la 1.0, los que más pegan multiplican además ese añadido. [Dato] | 38 y 51 % menos |
 | Enjambre voraz | Rompe la armadura y remata, y nadie puede tocarlo. Las bestias pegan físico, que es lo que más se nota con la armadura rota. [Dato] | 28 % menos en los dos |
-| Protector salvaje | Ruge cada 12 segundos e intimida durante 8: el enemigo recibe un 10 % más. No gasta ni ocupa sitio. [Dato] | 17 y 15 % menos, contando sus golpes |
+| Protector salvaje | Ruge cada 12 segundos e intimida durante 8: el enemigo recibe un 10 % más. No gasta ni ocupa sitio. [Dato] | 19 y 15 % menos, contando sus golpes |
 | Lobo azmeriano | Aúlla cada 20 segundos: durante 8, todos ganan un 20 % de su daño como físico. Lo da la Efigie de Sylvan. [Dato] | 18 % menos en El zoo, contando sus mordiscos |
-| Aura de celeridad | Un modificador que conserva la bestia al domarla: 20 % de velocidad para todos. [Dato] | Da un 10 u 11 % más |
+| Aura de celeridad | Un modificador que conserva la bestia al domarla: 20 % de velocidad para todos. [Dato] | Da un 11 % más |
 | Dos Runas de liderazgo | Un 20 % del daño físico como rayo. Electrocuta casi siempre, y el enemigo recibe un 20 % más. [Dato] | Nadie más electrocuta |
+| Malicia, del Cetro de augurio | Diez acumulaciones de debilidad crítica en todo lo que tienes cerca: un 10 % más de críticos para cada bestia. [Dato] | 15 % menos en El gorila, con un Cetro temporal en su lugar. El zoo lleva la Efigie de Sylvan en esa mano |
 | Majestad grabada en los guantes, y una señal | Tus compañeros ganan Fervor, un 20 % de velocidad, al golpear a lo que has señalado. [Dato] | Contra jefes, 8 y 20 % menos sin señal. En El zoo cuenta también la Efigie |
 
-**Truco para jefes.** Un esqueleto al que clavar la Ofrenda de dolor sube el daño un 35 y un 42 %. [Cálculo]
+**Truco para jefes.** Un Clérigo esqueleto al que clavar la Ofrenda de dolor sube el daño contra jefes un 40 y un 42 %, y cuesta poco más de 20 de Espíritu. [Cálculo]
 
 ## Semillas para las demás clases
 

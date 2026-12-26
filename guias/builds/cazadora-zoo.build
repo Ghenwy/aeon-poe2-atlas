@@ -6,7 +6,7 @@
  "ascendancy": "Huntress2",
  "passives": [
   {
-   "id": "huntress_class_start1",
+   "id": "projectiles15",
    "additional_text": "<gold>{Punto 1 de 110}\nTramo: Relación de confianza"
   },
   {
@@ -837,9 +837,17 @@
    "inventory_id": "Offhand1",
    "level_interval": [
     1,
+    15
+   ],
+   "additional_text": "<gold>{Cetro de augurio raro}\nDesde el nivel 16.\nNiveles de esbirros, Espíritu y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos."
+  },
+  {
+   "inventory_id": "Offhand1",
+   "level_interval": [
+    16,
     61
    ],
-   "additional_text": "<gold>{Cetro raro}\nNiveles de esbirros, Espíritu y daño de aliados."
+   "additional_text": "<gold>{Cetro de augurio raro}\nNiveles de esbirros, Espíritu y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos."
   },
   {
    "inventory_id": "Offhand1",

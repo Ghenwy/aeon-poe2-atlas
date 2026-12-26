@@ -4,7 +4,7 @@ const TIPOS = ['fis', 'fue', 'fri', 'ray', 'cao'], ELEM = ['fue', 'fri', 'ray'];
    maldicion y exposicion: qué parte de su efecto aguantan, porque a raros y a jefes les afecta menos. remata: vida a la que muere con golpe de gracia */
 const ESCENAS = { andando: { res: 0, maldicion: .7, uruk: 5, remata: 10 }, jefe: { res: 50, maldicion: .5, uruk: 20, remata: 5 } };
 /* e: estado que mantiene el ejército. choque: % de daño recibido; intimida: 10 %, o la parte del tiempo que lo esté; roto: armadura rota, 25 % de daño físico de golpes; uruk: daño físico permanente por romperla;
-   expuesto: -30 % a resistencias elementales; debilidad y desesperacion: % que quita la maldición.
+   expuesto: -30 % a resistencias elementales; debilidad y desesperacion: % que quita la maldición. critico: acumulaciones de debilidad crítica, un 1 % de crítico para todo el que le pega; se cuenta en ejercito.cjs.
    t: lo propio de la tropa. penetra no baja de 0; invierte le da la vuelta a la resistencia elemental */
 function recibe(escena, e = {}, t = {}) {
   const k = ESCENAS[escena], comun = (e.choque || 0) + 10 * (e.intimida || 0);
