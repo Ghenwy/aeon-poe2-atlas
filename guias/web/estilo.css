@@ -118,7 +118,7 @@ details.tramos{margin-top:14px}
 .cuentas th,.cuentas td{padding:10px 0 10px 28px;border-bottom:1px solid #26312e;vertical-align:top;font-weight:400;text-align:right;width:15%}
 .cuentas :is(th[scope=row],thead td){padding-left:0;text-align:left;font-weight:600;width:auto}.cuentas thead th{color:var(--ceniza);font-size:16px}
 .cuentas span{display:block;font-weight:400;font-size:16.5px;line-height:1.42;color:var(--ceniza)}.cuentas th span{max-width:78ch}
-.cuentas.pares :is(th[scope=col],td){white-space:nowrap}
+.cuentas.pares :is(th[scope=col],td){white-space:nowrap}.cuentas+h3{margin-top:30px}
 .cuentas tfoot :is(th,td){border:0;color:var(--alma);font-weight:600}
 .cuentas.defensas{max-width:720px}.cuentas.defensas :is(th,td){width:auto}.cuentas.defensas td{white-space:nowrap}.cuentas.defensas+p{margin-top:16px}
 .cuentas.niveles :is(th,td){width:auto;text-align:left}.cuentas.niveles :first-child{padding-left:0}.cuentas.niveles th[scope=row]{width:52px;color:var(--alma)}.cuentas.niveles :is(th,td):nth-child(2){width:36%}
@@ -172,6 +172,8 @@ details.tramos{margin-top:14px}
 }
 /* En el móvil los ejércitos van en una tira que se desliza con el dedo, como una mano de cartas */
 @media(max-width:600px){
+  /* Lo que explica cada fila pasa por debajo de sus cifras, a todo el ancho: al lado se quedaba en una columna de tres palabras */
+  .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal));margin-right:-100vw}.cuentas.pares th .en{display:block}
   .guia>.pestanas{display:flex;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
   .pestanas>:has(.retrato){flex:0 0 158px;grid-template-columns:1fr;gap:0;padding:8px 10px 11px;scroll-snap-align:center}
   .pestanas .retrato{grid-row:auto;width:100%;margin-bottom:7px}.guia>.pestanas::-webkit-scrollbar{display:none}

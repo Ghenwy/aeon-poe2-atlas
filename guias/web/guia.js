@@ -18,3 +18,11 @@
   for (const l of listas) { const barra = l.querySelector('.etapas'); barra.hidden = false; barra.addEventListener('click', ev => { const b = ev.target.closest('[data-etapa]'); if (b) { guarda(b.dataset.etapa); muestra(b.dataset.etapa); } }); }
   if (listas.length) muestra(etapas.includes(lee()) ? lee() : etapas[0]);
 })();
+// Las gemas de asistencia, por su nombre en español o en inglés, que es como salen en casi todas las guías y tiendas. También se acuerda
+(() => {
+  const CLAVE = 'aeon-nombres', botones = [...document.querySelectorAll('[data-nombres]')], nombres = [...document.querySelectorAll('[data-en]')].map(e => ({ e, es: e.textContent }));
+  let en = false; try { en = localStorage.getItem(CLAVE) === 'en'; } catch {}
+  const pinta = () => { for (const { e, es } of nombres) { e.textContent = en ? e.dataset.en : es; e.lang = en ? 'en' : 'es'; } for (const b of botones) { b.hidden = false; b.textContent = `Ver los nombres en ${en ? 'español' : 'inglés'}`; } };
+  for (const b of botones) b.onclick = () => { en = !en; try { localStorage.setItem(CLAVE, en ? 'en' : 'es'); } catch {} pinta(); };
+  if (botones.length) pinta();
+})();

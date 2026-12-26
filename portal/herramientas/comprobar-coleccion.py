@@ -93,6 +93,10 @@ def comprobar_indice(t, reducido):
     t.evaluate("location.hash = 'bruja-liche-objetos'")  # un enlace a una parte de otra guía
     t.wait_for_function(aqui % 'Qué objetos necesitas')
     assert t.locator('#bruja-liche').is_visible() and not t.locator('#bruja-tormenta').is_visible()
+    gema = t.locator('#bruja-liche-gemas [data-en]').first
+    espanol = gema.inner_text()
+    t.locator('#bruja-liche [data-nombres]').click()
+    assert gema.inner_text() == gema.get_attribute('data-en') != espanol
 
 
 def comprobar_portada(t, reducido):
