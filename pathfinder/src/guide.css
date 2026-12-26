@@ -49,7 +49,7 @@ main details details,.columns details{padding:0;border:0;background:none;box-sha
 .step{position:relative;display:grid;grid-template-columns:46px 1fr;gap:16px;padding:16px 0 18px;align-items:start}
 .step:not(:last-child)::before{content:"";position:absolute;left:21px;top:62px;bottom:-14px;width:4px;background:repeating-linear-gradient(#8b7a55 0 4px,transparent 4px 12px)}
 .num{display:grid;place-items:center;width:46px;height:46px;background:url(../../portal/img/ui/nodo_off.webp) 50%/contain no-repeat;font:600 20px/1 var(--texto);color:var(--hueso);text-shadow:0 1px 3px #000,0 0 6px #000}
-.step:first-child .num{background-image:url(../../portal/img/ui/nodo_on.webp);filter:drop-shadow(0 0 9px #ff7a2a99)}
+.step:first-child .num{background-image:radial-gradient(closest-side,#170903ed 44%,#170903a8 56%,transparent 70%),url(../../portal/img/ui/nodo_on.webp);color:#ffe6bd;filter:drop-shadow(0 0 9px #ff7a2a99)}
 .step b{font-size:20px}.step p{font-size:17px;margin:4px 0 10px;color:var(--ceniza)}
 .step small{display:block;color:var(--alma);margin:1px 0;overflow-wrap:anywhere}
 .step .row small{color:var(--oro)}

@@ -157,6 +157,8 @@ button,summary,select{cursor:pointer}
 /* ---------- Nodos y caminos: una pasiva, una zona o un paso ---------- */
 .nodo{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;background:url(../img/ui/nodo_off.webp) 50%/contain no-repeat;font:600 19px/1 var(--texto);color:var(--hueso);text-shadow:0 1px 3px #000,0 0 6px #000}
 .nodo.vivo{background-image:url(../img/ui/nodo_on.webp);filter:drop-shadow(0 0 9px #ff7a2a99)}
+/* Con número, el corazón se oscurece para que se lea y arde el anillo */
+.nodo.vivo:not(:empty){background-image:radial-gradient(closest-side,#170903ed 44%,#170903a8 56%,transparent 70%),url(../img/ui/nodo_on.webp);color:#ffe6bd}
 /* Paradas de una ruta, en orden. La línea arde hasta donde has llegado */
 .paradas{list-style:none;padding:0;display:grid}
 .parada{position:relative;display:grid;grid-template-columns:44px 1fr;gap:2px 18px;padding-bottom:26px}
