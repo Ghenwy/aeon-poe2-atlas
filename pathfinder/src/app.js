@@ -95,17 +95,17 @@ function mark(id){
 
 function draw(route){
   const point=k=>nodes[k].x+','+nodes[k].y;
-  let svg='<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#365153"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/>';
-  for (let i=0;i<9;i++) svg+='<path d="M-5 '+(95+i*14)+' Q 100 260 260 '+(120+i*12)+' T 580 '+(160+i*19)+' T 750 390" fill="none" stroke="#294043" opacity=".55"/>';
-  for (const edge of valley.edges) svg+='<polyline points="'+edge.map(point).join(' ')+'" stroke="#577773" stroke-width="3" stroke-dasharray="6 5"/>';
-  if (route) svg+='<polyline points="'+route.steps.map(point).join(' ')+'" stroke="#edcf90" stroke-width="5" fill="none" stroke-linejoin="round"/>';
+  let svg='';
+  for (let i=0;i<9;i++) svg+='<path class="curva" d="M-5 '+(95+i*14)+' Q 100 260 260 '+(120+i*12)+' T 580 '+(160+i*19)+' T 750 390"/>';
+  for (const edge of valley.edges) svg+='<polyline class="senda" points="'+edge.map(point).join(' ')+'"/>';
+  if (route) svg+='<polyline class="tramo" points="'+route.steps.map(point).join(' ')+'"/>';
   for (const id of ids){
     const n=nodes[id];
     if (n.x==null) continue;
-    svg+='<g role="button" tabindex="0" aria-label="'+n.name+'" data-id="'+id+'" transform="translate('+point(id)+')">'+
-      (id===state.at?'<circle r="21" fill="none" stroke="#ffe6ab" stroke-width="3"/><text y="-31" text-anchor="middle">Aquí</text>':'')+
-      '<circle r="11" fill="'+(n.color||'#91aaa7')+'" stroke="#132329" stroke-width="3"/>'+
-      '<text y="38" text-anchor="middle">'+(state.done.includes(id)?'✓ ':'')+n.name+'</text></g>';
+    svg+='<g role="button" tabindex="0" aria-label="'+n.name+'" data-id="'+id+'"'+(state.done.includes(id)?' class="hecho"':'')+' transform="translate('+point(id)+')">'+
+      (id===state.at?'<circle class="aqui" r="21"/><text y="-31">Aquí</text>':'')+
+      '<circle class="punto" r="11"/>'+
+      '<text y="38">'+(state.done.includes(id)?'✓ ':'')+n.name+'</text></g>';
   }
   $('map').innerHTML=svg;
   for (const item of $('map').querySelectorAll('[data-id]')){
@@ -126,7 +126,8 @@ function render(){
     const row=document.createElement('div');
     row.className='route';
     const hint=steps.length===1?'Aquí':(cost<200?'Cerca':cost<400?'Media':'Lejos')+' · vía '+nodes[steps[1]].name;
-    row.innerHTML='<span class="arrow" style="color:'+nodes[id].color+'">'+(arrow||'◎')+'</span><div><b>'+nodes[id].name+'</b><small>'+hint+'</small></div>';
+    row.dataset.id=id;
+    row.innerHTML='<span class="arrow">'+(arrow||'◎')+'</span><div><b>'+nodes[id].name+'</b><small>'+hint+'</small></div>';
     if (!nodes[id].exit){
       const button=document.createElement('button');
       button.textContent='Hecho';button.onclick=()=>mark(id);row.append(button);

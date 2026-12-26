@@ -22,7 +22,7 @@ const comun=['css/aeon.css','js/aeon.js','js/talla.js',...['400-normal','400-ita
 rmSync(out,{recursive:true,force:true});
 for(const name of comun)cpSync('../portal/'+name,out+'/portal/'+name);
 for(const name of ['','/src','/assets']) mkdirSync(out+name,{recursive:true});
-for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/field.js','src/field-panel.js','src/guide.js','src/guide.css','src/app.js','src/patterns.js','src/ford.js','src/engine.js','src/fixture.js','assets/atlas.jpg',
+for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/field.js','src/field-panel.js','src/guide.js','src/guide.css','src/lab.css','src/app.js','src/patterns.js','src/ford.js','src/engine.js','src/fixture.js','assets/atlas.jpg',
   'src/progress.js','src/navigation.js','src/catalog.js','src/atlas-panel.js','src/itineraries.js','src/mission.js',
   'src/companion.js','src/companion.css','src/instrument.js',...windows,...extra]) {
   let data=readFileSync(name);

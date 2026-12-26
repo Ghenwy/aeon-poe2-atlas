@@ -214,6 +214,8 @@ main #panelF9[aria-pressed=true]{color:var(--alma);border-color:var(--alma)}
   .bar{padding:12px 14px 14px}
 }
 @media(max-width:600px){
+  /* En el móvil no hay F8: manda la palabra. En la ventana compacta, al revés */
+  body:not(.compact) #options kbd{display:none}
   .bar label{flex:1 1 40%}fieldset label{width:100%}
   #rose{width:76px}#advice{gap:12px;align-items:start}
   #menu #types{display:grid;grid-template-columns:1fr 1fr;gap:2px}#menu #types label{align-items:start}

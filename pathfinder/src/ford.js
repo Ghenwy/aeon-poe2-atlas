@@ -22,17 +22,17 @@
       if(text)node.textContent=text;
       svg.append(node);
     }
-    for(const r of [30,54,78,103])shape('circle',{cx:134,cy:107,r,fill:'none',stroke:'#264045','stroke-dasharray':'3 5'});
+    for(const r of [30,54,78,103])shape('circle',{cx:134,cy:107,r,class:'curva'});
     const [rx,ry]=point(river);
     const bank=river.x?'M'+rx+' 4 q-14 33 0 76 t0 76 t0 67':'M0 '+ry+' q41 -14 86 0 t90 0 t100 0';
-    shape('path',{d:bank,stroke:'#366779','stroke-width':10,fill:'none'});
-    shape('path',{d:bank,stroke:'#75b2c4','stroke-width':1,fill:'none'});
-    shape('polyline',{points:[start,point(bridge)].join(' '),stroke:'#73918f','stroke-width':3,'stroke-dasharray':'4 4'});
-    shape('polyline',{points:[start,point(river),point(exit)].join(' '),stroke:'#eacc8e','stroke-width':4,fill:'none'});
-    for(const [p,title,fill] of [[start,'Entrada','#8bceba'],[point(bridge),'Puente','#a4b7ae'],[point(river),'Río','#81c9e9'],[point(exit),'Salida','#f5cd82']]){
+    shape('path',{d:bank,class:'agua'});
+    shape('path',{d:bank,class:'orilla'});
+    shape('polyline',{points:[start,point(bridge)].join(' '),class:'senda'});
+    shape('polyline',{points:[start,point(river),point(exit)].join(' '),class:'tramo'});
+    for(const [p,title,id] of [[start,'Entrada','start'],[point(bridge),'Puente','bridge'],[point(river),'Río','river'],[point(exit),'Salida','exit']]){
       const [x,y]=p;
-      shape('circle',{cx:x,cy:y,r:8,fill,stroke:'#102124','stroke-width':3});
-      shape('text',{x,y:y+25,'text-anchor':'middle'},title);
+      shape('circle',{cx:x,cy:y,r:8,class:'punto','data-mark':id});
+      shape('text',{x,y:y+25},title);
     }
     return svg;
   }
@@ -43,7 +43,7 @@
   }
   function enlarge(v){
     view=v;
-    diagram.classList.remove('zoom');
+    diagram.classList.remove('large');
     byId('zoomMap').textContent='Ampliar';
     inspect();
     dialog.showModal();
@@ -74,7 +74,7 @@
     inspect();
   };
   byId('zoomMap').onclick=()=>{
-    const zoom=diagram.classList.toggle('zoom');
+    const zoom=diagram.classList.toggle('large');
     byId('zoomMap').textContent=zoom?'Reducir':'Ampliar';
     diagram.scrollLeft=(diagram.scrollWidth-diagram.clientWidth)/2;
     diagram.scrollTop=(diagram.scrollHeight-diagram.clientHeight)/2;
