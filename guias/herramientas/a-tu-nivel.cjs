@@ -7,8 +7,8 @@ const HASTA = 90, ETAPAS = { campana: 1, mapas: 65, final: 87 }, SUBIENDO = Arra
 const TODOS = Array.from({ length: HASTA }, (_, i) => i + 1), rangos = l => l.reduce((r, n) => { const u = r.at(-1); if (u && u[1] === n - 1) u[1] = n; else r.push([n, n]); return r; }, []).map(r => r.join('-')).join(' ');
 // Los niveles en que una tropa está en tu ejército
 const cuando = (ejercito, t) => TODOS.filter(n => ejercito.findLast(f => f.nivel <= n).filas.some(f => f.t === t));
-// Lo que da una ascendencia no se talla: llega con ella. Lo del cetro, el día en que te lo pones
-const DE_ASCENDENCIA = { 'Demon Magus': 22, 'Kelari, the Tainted Sands': 22, 'Navira, the Last Mirage': 66, "Kelari's Malediction": 66 }, ORDEN = { tropa: 0, antes: 0, nucleo: 1, comodin: 2, mano: 3 };
+// Lo que da una ascendencia no se talla: llega con ella. La cuarta pide una Barya de nivel 75. Lo del cetro, el día en que te lo pones
+const DE_ASCENDENCIA = { 'Demon Magus': 22, 'Kelari, the Tainted Sands': 22, 'Navira, the Last Mirage': 75, "Kelari's Malediction": 75 }, ORDEN = { tropa: 0, antes: 0, nucleo: 1, comodin: 2, mano: 3 };
 // Una criatura no se talla: se talla la gema con la que la capturas
 const queTallas = ({ es, en }) => /^Espectro: /.test(es) ? { es: 'Vincular espectro', en: 'Bind Spectre' } : { es: es.replace('Compañero: ', 'Domar bestia: '), en: en.replace('Companion: ', 'Tame Beast: ') };
 // La lista de los tres primeros actos y la de después. Al Magus se le engarzan hechizos

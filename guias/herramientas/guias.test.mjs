@@ -185,6 +185,10 @@ test('«Tus gemas» lleva las de tu ejército a cada nivel, con las asistencias 
   }
   assert.ok(vistas > 20000, `solo ${vistas}`);
 });
+// Pasó: a la Hechicera le salían desde el 66, con la tercera, dos gemas que da la cuarta
+test('«Tus gemas» no enseña lo que da la cuarta ascendencia hasta el 75', () => {
+  for (const id of ['hechicera-plaga', 'hechicera-arena']) assert.deepEqual(gemasDe(id).filter(g => ['Navira, the Last Mirage', "Kelari's Malediction"].includes(g.en)).map(g => g.va), ['75-90', '75-90'], id);
+});
 test('el archivo del juego y «Tus gemas» ponen las mismas asistencias a cada nivel', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const gema = (await import('./fuente-gemas.cjs')).default; let vistas = 0;
   for (const id of conFicha) { const {skills} = JSON.parse(lee(`builds/${id}.build`)); for (const g of gemasDe(id)) {
