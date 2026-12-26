@@ -41,7 +41,7 @@ PathFinder recuerda las mejoras de cada personaje y te ayuda a decidir qué visi
 
 **Para dejar pasar los clics**, elige en **Visor** el tamaño Micro, Compacto o Normal. **Brújula F9 → Activar F9 y minimizar** usa ese visor. Al recuperar el panel, el visor se cierra y se libera F9. **Ver sin clics** y **Solo brújula** muestran la guía sin reservar F9.
 
-Hay 125 esquemas en seis actos. El diario de rutas del acto I se complementa con pasos y mejoras seleccionadas de los demás actos. **Revisar pasos** permite corregir el progreso del personaje. Los esquemas orientan incluso si la brújula no tiene una dirección fiable. El resumen **F9 · X de Y con flecha** cuenta las lecturas con uno o varios giros posteriores y los motivos de abstención durante la sesión. La utilidad en instancias nuevas sigue en evaluación. F9 es una prueba local ajena a la demo y a los ejecutables estándar de Actions. [Cobertura, consentimiento y límites](docs/vision-puntual.md).
+Hay 125 esquemas en seis actos. El diario de rutas del acto I se complementa con los pasos de los demás actos. **Revisar pasos** permite corregir el progreso del personaje. Los esquemas orientan incluso si la brújula no tiene una dirección fiable. El resumen **F9 · X de Y con flecha** cuenta las lecturas con uno o varios giros posteriores y los motivos de abstención durante la sesión. La utilidad en instancias nuevas sigue en evaluación. F9 es una prueba local ajena a la demo y a los ejecutables estándar de Actions. [Cobertura, consentimiento y límites](docs/vision-puntual.md).
 
 **Brújula con mapa parcial · Ensayo local de Windows.** La [compilación experimental](docs/brujula.md) permite elegir **Analizar PNG** en el Cementerio, la Tumba de la consorte y el Mausoleo del pretor. Usa una imagen ya guardada con TAB en español. Estima el primer giro en ocho direcciones, distingue la llegada y conserva el acceso sin flecha si hay dudas. El selector solo lee el fichero elegido. La indicación corresponde a la imagen. Precisión en otras instancias sin medir.
 
@@ -58,14 +58,18 @@ Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una 
 
 <a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="docs/previews/campaign.jpg" width="100%" alt="Guía de Terrenos de caza. A la izquierda, el siguiente paso con el esquema de la zona. A la derecha, los cinco permanentes"></a>
 
+## Las mejoras permanentes de los seis actos
+
+**Ver todas las mejoras**, en el panel lateral, abre las 31 de la campaña y las 7 que vienen después. Dice qué da cada una, dónde está, cómo se consigue y dónde se cobra. Marca las que ya tengas y sabrás cuánto espíritu y cuántas pasivas te faltan. [De dónde sale cada dato y qué no se ha podido confirmar](docs/mejoras.md).
+
 ## Antes de dejar el acto I
 
 | Mejora | Dónde buscar | Qué comprobar |
 |---|---|---|
 | **+30 de espíritu** | Villafrey · Freythorn | Consumiste el cráneo del rey de las nieblas |
-| +10 % de resistencia al frío | Sierraclara · Clearfell | Usaste la recompensa de Beira |
-| +2 pasivas de conjunto de armas | Terrenos de caza · Hunting Grounds | Leíste el libro del cuervo repicador |
-| +2 pasivas de conjunto de armas | Tierras de cultivo de Ogham · Ogham Farmlands | Devolviste el laúd a Una |
+| +10 % de resistencia al hielo | Sierraclara · Clearfell | Usaste la recompensa de Beira |
+| +2 pasivas de set de armas | Terrenos de caza · Hunting Grounds | Leíste el libro del cuervo repicador |
+| +2 pasivas de set de armas | Tierras de cultivo de Ogham · Ogham Farmlands | Devolviste el laúd a Una |
 | +20 de vida máxima | Mansión de Ogham · Ogham Manor | Revisaste la mejora de Cirio antes de bajar al conde |
 
 ¿Ya venías con un personaje del acceso anticipado? Deja **Sin confirmar** en lo que no recuerdes. En el **Cuaderno de zona** puedes corregir cualquier marca. El progreso es local, sin sincronización con tu cuenta de juego. Usa una sola ventana para editarlo. Si aparece un aviso de conflicto, apunta tus cambios antes de recargar la última copia. Si la copia es ilegible, la aplicación la conserva y los cambios nuevos solo duran esa sesión.
@@ -111,7 +115,7 @@ Este ejercicio usa ocho orientaciones de un dibujo inventado. Falta comprobar co
 
 | | Qué puedes hacer hoy |
 |---|---|
-| [Web y móvil](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) | Seleccionar zona, consultar pistas, llevar la lista y leer una vez el último tramo de un registro que tú elijas. [Vista móvil](docs/previews/mobile.jpg). |
+| [Web y móvil](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) | Seleccionar zona, consultar pistas, llevar la lista y saber [qué te dejas atrás](docs/companion.md) a partir de tu `Client.txt`, sin enviarlo. [Vista móvil](docs/previews/mobile.jpg). |
 | [Descarga web sin conexión](https://github.com/Ghenwy/aeon-poe2-atlas/archive/refs/heads/main.zip) | Descomprimir la carpeta completa y abrir `pathfinder/index.html`. El almacenamiento local depende del navegador. |
 | [Escritorio experimental](docs/escritorio.md) | Ventana Tauri, modo compacto, opción de mantenerla visible, F8 global opcional y seguimiento de nuevas escenas de `Client.txt`. Windows es la prioridad. macOS está en pruebas. |
 

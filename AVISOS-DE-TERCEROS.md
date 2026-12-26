@@ -9,8 +9,10 @@ El código y los textos propios van con [licencia MIT](LICENSE). Este material t
 | [Path of Building PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | Fórmulas de `guias/herramientas/` y cifras de gemas y objetos calculadas con sus datos. Las tablas originales no están en el repositorio | © 2016 David Gowor · MIT |
 | [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) | Huesos de los renders de `portal/img/` y de la portada, modificados | © The Database Center for Life Science · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) |
 | Grenze y Grenze Gotisch | Tipografías de `portal/fonts/` | [OFL 1.1](portal/fonts/OFL-grenze.txt) |
-| [Árbol de pasivas de PoE 2](https://github.com/grindinggear/poe2-skilltree-export) | Posiciones, conexiones y textos en `guias/` y `portal/js/datos-arbol.js`. Sin sus imágenes | Datos que Grinding Gear Games publica para terceros, sin licencia escrita |
+| [Árbol de pasivas de PoE 2](https://github.com/grindinggear/poe2-skilltree-export) | Posiciones, conexiones y textos en `guias/` y `portal/js/datos-arbol.js`. Cantidades de `pathfinder/src/permanents.js` y posiciones de `pathfinder/src/left.js`. Sin sus imágenes | Datos que Grinding Gear Games publica para terceros, sin licencia escrita |
 | Nombres en español de pasivas, gemas y objetos | `guias/` | Textos del juego, de Grinding Gear Games, consultados en [poe2db](https://poe2db.tw/sp/) |
+| Nombres, zonas y pasos de las mejoras permanentes | `pathfinder/src/permanents.js`, con palabras propias | Datos del juego, de Grinding Gear Games, consultados en [poe2db](https://poe2db.tw/sp/Quest) y en las [guías citadas](pathfinder/docs/mejoras.md) |
+| Código, nivel, punto de ruta y conexiones de cada zona | `pathfinder/src/areas.js` | Datos del juego, de Grinding Gear Games, extraídos por [RePoE-fork](https://repoe-fork.github.io/poe2/) · MIT |
 | Títulos y tareas de misión, en español e inglés | `pathfinder/src/quests.js` | Textos del juego, de Grinding Gear Games, consultados en [poe2db](https://poe2db.tw/sp/Quest) |
 
 Path of Exile 2, sus nombres y sus textos pertenecen a Grinding Gear Games.
