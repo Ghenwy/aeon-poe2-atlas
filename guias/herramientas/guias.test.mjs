@@ -161,3 +161,8 @@ test('la tabla «¿Vas bien?» no cuenta en ninguna fila una pieza que todavía 
   }
   assert.ok(vistas > 300, `solo ${vistas}`);
 });
+// Pasó: el Chamán contaba desde el 22 la eficiencia de la Runa de la floración, que solo da Sabiduría de los maji, en el 38
+test('antes de la segunda ascendencia, la Runa de la floración no abarata los animales del Druida', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {subida} = (await import('./subida.cjs')).default, filas = subida('druida-hormiguero', B['druida-hormiguero'].ruta), hormiga = n => filas.find(f => f.nivel === n).filas.find(x => x.t === 'hormiga');
+  assert.ok(hormiga(34).coste > hormiga(38).coste, `${hormiga(34).coste} a nivel 34 y ${hormiga(38).coste} a nivel 38`);
+});
