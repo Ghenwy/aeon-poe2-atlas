@@ -42,7 +42,7 @@ function Plan(M, A, E) {
     return M.orden(G, r.T, U, enGuia ? guia : fijos);
   }
 
-  /* pedido: { ejercito, pasivas: ids, puntos, ficha: { F, D, I } si se sabe, segs, semilla }
+  /* pedido: { ejercito, pasivas: ids, puntos, ficha: { F, D, I, con: las pasivas que tenía al copiarla } si se sabe, segs, semilla }
      Devuelve el plan sin tocar nada y, si compensa, otro devolviendo puntos. */
   function calcula({ ejercito, pasivas = [], puntos = pasivas.length, ficha = null, segs = 1, semilla = 1 }) {
     const c = contexto(ejercito), { b, G } = c, N1 = b.N1, N2 = b.N2;
@@ -110,15 +110,15 @@ function Plan(M, A, E) {
   }
 
   /* Qué elegir en cada nodo de atributo que falta. Con la ficha se parte de lo que el personaje tiene de verdad.
-     Sin ella, se da por hecho que los nodos ya puestos se eligieron como dice la guía. */
+     Sin ella, y para lo que se puso después de copiarla, se da por hecho que se eligió como dice la página. */
   function atributos(c, ruta, desde, ficha) {
     const { b, G } = c, ids = ruta.map((i) => G.ids[i]), hasta = { campana: b.N1, mapas: 85, final: ruta.length };
     if (!b.pide) return { elegir: Object.fromEntries(ids.filter((i) => G.N[i].isGenericAttribute).map((i) => [i, b.todoA])), atributos: null };
     const base = c.base ??= M.DATOS.classes.find((x) => x.name === b.clase), menos = ficha && { F: ficha.F - base.base_str, D: ficha.D - base.base_dex, I: ficha.I - base.base_int };
-    const etapas = Object.entries(b.pide).filter(([e]) => hasta[e] > desde || e === "final");
-    const r = M.atributos(b.clase, Object.fromEntries(etapas.map(([e, x]) => [e, { ...x, pasivas: ids.slice(ficha ? desde : 0, hasta[e]), equipo: ficha ? { ...x.equipo, da: menos } : x.equipo }])));
-    const { nodo, ...cuentas } = r;
-    return { elegir: nodo, atributos: cuentas };
+    const sumadas = new Set(ficha ? ficha.con ?? ids.slice(0, desde).map(Number) : []);
+    const { nodo, ...cuentas } = M.atributos(b.clase, Object.fromEntries(Object.entries(b.pide).map(([e, x]) => [e, { ...x, pasivas: ids.slice(0, hasta[e]).filter((i) => !sumadas.has(+i)), equipo: ficha ? { ...x.equipo, da: menos } : x.equipo }])));
+    // Las etapas que ya ha pasado cuentan para saber qué eligió en ellas, pero no se enseñan
+    return { elegir: nodo, atributos: Object.fromEntries(Object.entries(cuentas).filter(([e]) => hasta[e] > desde || e === "final")) };
   }
 
   return calcula;

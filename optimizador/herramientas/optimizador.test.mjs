@@ -62,8 +62,11 @@ test('los atributos salen como en la guía si no se sabe nada más', () => {
   const NOMBRE = {F: 'Fuerza', D: 'Destreza', I: 'Inteligencia'}, guias = {};
   for (const [id, b] of builds) {
     new Function('window', lee(`guias/datos/${id}.js`))(guias);
-    const {tal} = plan({ejercito: id, pasivas: b.ruta.slice(0, 20), ...rapido}), deLaGuia = Object.entries(tal.elegir).filter(([i]) => b.ruta.includes(+i));
-    assert.deepEqual(Object.fromEntries(deLaGuia.map(([i, k]) => [i, NOMBRE[k]])), guias.BUILDS[id].elegir, id);
+    // También a mitad de camino: lo que eligió en una etapa que ya pasó cuenta para lo que falta
+    for (const n of [20, 64, 90]) {
+      const {tal} = plan({ejercito: id, pasivas: b.ruta.slice(0, n), ...rapido}), deLaGuia = Object.entries(tal.elegir).filter(([i]) => b.ruta.includes(+i));
+      assert.deepEqual(Object.fromEntries(deLaGuia.map(([i, k]) => [i, NOMBRE[k]])), guias.BUILDS[id].elegir, `${id} con ${n} puntos`);
+    }
   }
 });
 
@@ -73,6 +76,14 @@ test('con la ficha del personaje, los nodos van primero a la Fuerza y la Destrez
   const pobre = nodos({F: 7, D: 7, I: 400}), sobrada = nodos({F: 200, D: 200, I: 50});
   assert.ok(pobre.nuevos.slice(0, 4).every(k => k !== 'I'), pobre.nuevos.join()); assert.ok(sobrada.nuevos.every(k => k === 'I'), sobrada.nuevos.join());
   for (const [e, a] of Object.entries(pobre.tal.atributos)) for (const k of 'FDI') assert.equal(a.equipo[k], Math.max(0, a.pide[k] - a.tiene[k] - 5 * a.nodos[k]), `${e}, ${k}`);
+});
+
+// Los tres números se copian un día, y después se sigue subiendo
+test('lo que se pone después de copiar la ficha cuenta como dice la página, y no se vuelve a pedir', () => {
+  const con = ruta.slice(0, 20), ficha = {F: 7, D: 7, I: 400, con}, al = n => plan({ejercito: WITCH, pasivas: ruta.slice(0, n), ficha, ...rapido}).tal, primero = al(20);
+  for (const n of [21, 30, 45, 60]) assert.deepEqual(al(n).elegir, primero.elegir, `con ${n} puntos`);
+  // Sin saber cuándo se copió, se toma como recién copiada
+  const {con: _, ...suelta} = ficha; assert.deepEqual(plan({ejercito: WITCH, pasivas: con, ficha: suelta, ...rapido}).tal.elegir, primero.elegir);
 });
 
 // Quien se salió de la ruta: un rodeo por el árbol desde el inicio de su clase
