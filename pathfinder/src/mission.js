@@ -4,14 +4,17 @@ const Mission=(()=>{
   const data=typeof module==='undefined'?Itineraries:require('./itineraries');
   const catalog=typeof module==='undefined'?PatternCatalog:require('./catalog');
   const act1=typeof module==='undefined'?Act1:require('./act1');
+  const permanents=typeof module==='undefined'?Permanents:require('./permanents');
   const roman=['I','II','III','IV','V','VI'];
   const plans=new Map(),cards=[...catalog];
-  const key=id=>Object.hasOwn(act1.entries,id)?id:'mission.'+id;
+  const {key}=permanents,rewards=new Map(permanents.list.map(p=>[p.key,p]));
+  // The amount of a reward is only written in permanents.js.
+  const told=(action,reward)=>reward?action+' · '+reward.gain+(reward.verified?'':' (sin confirmar)'):action;
   for(const [index,group] of data.entries()){
     for(const [id,name,en,kind,hint,columns] of group){
       const act=index+1;
       const stages=columns.map(column=>column.map(([label,task,action])=>
-        task?{label,task,action,key:key(task)}:{label}));
+        task?{label,task,action:told(action,rewards.get(key(task))),key:key(task)}:{label}));
       const tasks=stages.flat().filter(n=>n.key);
       const reference=catalog.find(c=>c.id===id);
       plans.set(id,{id,name,en,kind,hint,act,stages,tasks,reference:!!reference,
@@ -21,26 +24,17 @@ const Mission=(()=>{
         source:'Esquema de zona · PoE2DB',revision:6,questions:[],advice:()=>hint});
     }
   }
-  const prerequisites={
-    gate:['asinia','draven'],tree:['obelisks'],king:['altars'],spirit:['altars','king'],
-    essence:['azarian'],tusk:['bones'],ruby:['grotto'],core:['zicoatl'],ignagduk:['witch3'],
-    horn:['tusk','essence','ruby'],oriana:['asala','doryani','tavakai'],orianabook:['oriana'],
-    veronica:['thrax'],supply:['nests'],thrax:['cedrus']
-  };
+  // What a reward needs is in permanents.js. These are the other steps.
+  const needs=new Map(Object.entries({
+    gate:['asinia','draven'],tree:['obelisks'],king:['altars'],essence:['azarian'],tusk:['bones'],
+    ruby:['grotto'],core:['zicoatl'],horn:['tusk','essence','ruby'],freya:['hartlin'],
+    oriana:['asala','doryani','tavakai'],thrax:['cedrus']
+  }).map(([id,steps])=>[key(id),steps.map(key)]));
+  for(const p of permanents.list)if(p.needs.length)needs.set(p.key,p.needs);
   // The key shared with a detour is confirmed at redemption. No boss or
   // scene event is treated as an inventory or character-sheet observation.
-  const rewards={
-    2:[['keth','kabala','+2 pasivas de armas'],['titans','medallion','Elección del medallón'],
-       ['deshar','letter','+2 pasivas de armas']],
-    3:[['azak','ignagduk','+30 de espíritu'],['jungle','silver','+2 pasivas de armas'],
-       ['venom','venom','Elixir de veneno'],['machinery','jaw','+10 % al fuego'],['aggorat','aggorat','+2 pasivas de armas']],
-    4:[['kin','blind','+10 % al rayo'],['halls','totems','Tatuajes ancestrales'],['halls','yama','+2 pasivas de armas']],
-    5:[['cisterns','supply','Vial de Elwynian'],['arena','veronica','Libro de Cedrus']],
-    6:[['oriana','orianabook','+2 pasivas de armas']]
-  };
   function milestones(act,status){
-    return (rewards[act]||[]).map(([zone,task,label])=>({zone,label,key:key(task),
-      name:plans.get(zone).name,status:status[key(task)]||'unknown'}));
+    return permanents.byAct(act).map(p=>({...p,label:p.gain,name:plans.get(p.zone).name,status:status[p.key]||'unknown'}));
   }
   // Only dependencies present in this itinerary constrain the companion.
   // Visiting a later stage is never evidence of a prior kill, unlock or reward.
@@ -60,7 +54,7 @@ const Mission=(()=>{
       return profile.filter.includes(type)||n.task==='king'&&profile.filter.includes('spirit')||
         n.task==='altars'&&profile.filter.includes('spirit')||n.task===requested?.task.id;
     };
-    const locked=n=>(prerequisites[n.task]||[]).some(t=>tasks.some(other=>other.task===t)&&!done(t));
+    const locked=n=>(needs.get(n.key)||[]).some(k=>tasks.some(other=>other.key===k)&&status[k]!=='done');
     const considered=n=>visible(n)&&!['skip','na'].includes(status[n.key]);
     const pending=tasks.filter(n=>considered(n)&&!done(n.task)&&
       !(id==='frey'&&done('spirit')&&['altars','king'].includes(n.task)));

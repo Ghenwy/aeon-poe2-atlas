@@ -63,9 +63,9 @@ Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una 
 | Mejora | Dónde buscar | Qué comprobar |
 |---|---|---|
 | **+30 de espíritu** | Villafrey · Freythorn | Consumiste el cráneo del rey de las nieblas |
-| +10 % de resistencia al frío | Sierraclara · Clearfell | Usaste la recompensa de Beira |
-| +2 pasivas de conjunto de armas | Terrenos de caza · Hunting Grounds | Leíste el libro del cuervo repicador |
-| +2 pasivas de conjunto de armas | Tierras de cultivo de Ogham · Ogham Farmlands | Devolviste el laúd a Una |
+| +10 % de resistencia al hielo | Sierraclara · Clearfell | Usaste la recompensa de Beira |
+| +2 pasivas de set de armas | Terrenos de caza · Hunting Grounds | Leíste el libro del cuervo repicador |
+| +2 pasivas de set de armas | Tierras de cultivo de Ogham · Ogham Farmlands | Devolviste el laúd a Una |
 | +20 de vida máxima | Mansión de Ogham · Ogham Manor | Revisaste la mejora de Cirio antes de bajar al conde |
 
 ¿Ya venías con un personaje del acceso anticipado? Deja **Sin confirmar** en lo que no recuerdes. En el **Cuaderno de zona** puedes corregir cualquier marca. El progreso es local, sin sincronización con tu cuenta de juego. Usa una sola ventana para editarlo. Si aparece un aviso de conflicto, apunta tus cambios antes de recargar la última copia. Si la copia es ilegible, la aplicación la conserva y los cambios nuevos solo duran esa sesión.
