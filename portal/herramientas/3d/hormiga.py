@@ -3,7 +3,8 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bestia import *
 
-i, spp, esc = [f(x) for f, x in zip((int, int, float), argumentos())]
+pose, spp, esc = [f(x) for f, x in zip((int, int, float), argumentos())]
+i = min(pose,1)  # la 2 es la 1 domada: la misma figura con la luz de los compañeros
 s = Bestia([-42,38][i], i+113)
 palida = i == 0
 coraza = metal('coraza', *[((.50,.465,.40),(.150,.115,.085)), ((.085,.050,.036),(.026,.017,.014))][i], .30, .56)
@@ -95,11 +96,11 @@ for x in (-1,1):
             q = r.lerp(t,.16+.72*n/max(1,sierra-1))
             s.cono(q, q+Vector((x*.030,-.034 if k == 0 else .020,.012))*(1.35 if palida and k == 0 else .8), .0085, filo_)
 
-VIOLETA = (.49,.19,1)
-plato(alto=1.62, centro=.50, res=(int(1180*esc),int(860*esc)), cam_z=1.25, dist=5.5)
+LUZ = (.52,.88,.20) if pose == 2 else (.49,.19,1)
+plato(alto=1.62, centro=.485, res=(int(1180*esc),int(860*esc)), cam_z=1.25, dist=5.5)
 luz('AREA', (-1.0,-2.0,1.8), 84, (1,.84,.64), 1.3)
-luz('AREA', (.5,-.4,1.9), 27, VIOLETA, 1.0, (0,0,.5), grupo='f')
-luz('AREA', (-1.3,.6,1.1), 22, VIOLETA, .9, (0,0,.5), grupo='f')
+luz('AREA', (.5,-.4,1.9), 27, LUZ, 1.0, (0,0,.5), grupo='f')
+luz('AREA', (-1.3,.6,1.1), 22, LUZ, .9, (0,0,.5), grupo='f')
 foco = s.G@K(0,-.20,-.055)
-luz('POINT', foco+Vector((0,-.10,0)), .8, VIOLETA, .05, grupo='f')
-tomas(f'hormiga{i}', spp, {'ojos': [ojos[1-i]], 'fuego': [foco]})
+luz('POINT', foco+Vector((0,-.10,0)), .8, LUZ, .05, grupo='f')
+tomas(f'hormiga{pose}', spp, {'ojos': [ojos[1-i]], 'fuego': [foco], 'pie': [(0,0,0)]})

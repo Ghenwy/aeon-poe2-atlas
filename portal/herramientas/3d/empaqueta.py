@@ -6,8 +6,10 @@ from PIL import Image
 S=TALLER+'/out/s/';O=PORTAL+'/img/legion/';os.makedirs(O,exist_ok=True)
 ALTO=dict(piro=2.15,arana=1.56,sabueso=1.52,crane=.34,bruja=2.75,
           escarcha=2.24,lobo=1.65,avispa=1.72,gema=1.96,zafiro=1.96,cetro=1.96,
-          guerrero=2.2,guardia=2.2,enjambre=2.12)
-# Modelo, fondo de lámina, brillo de ojos, encuadre de retrato.
+          guerrero=2.2,guardia=2.2,enjambre=2.12,
+          bruto=2.3,clerigo=2.15,tormenta=2.52,desgarrador=2.3,tirador=2.6,zombi=2.05,
+          hormiga=1.62,saqueador=2.42,colmillo=1.62,gorila=2.05,oso=1.72,druida=2.42)
+# Modelo, fondo de lámina, brillo de ojos, encuadre de retrato. Quien manda el ejército no lleva retrato.
 FICHAS={
     'guerrero': ('guerrero0',(30,50,45),(117,211,182),(.441,.322,.41)),
     'guardia': ('guardia0',(51,27,64),(189,143,249),(.42,.24,.392)),
@@ -20,8 +22,23 @@ FICHAS={
     'gema': ('gema',(16,60,55),None,(.5,.5,.75)),
     'zafiro': ('zafiro',(19,33,66),None,(.5,.5,.8)),
     'cetro': ('cetro',(56,46,26),(123,224,201),(.62,.27,.39)),
+    'bruto': ('bruto0',(30,50,45),(117,211,182),(.43,.29,.42)),
+    'clerigo': ('clerigo0',(38,52,46),(140,226,200),(.50,.36,.40)),
+    'tormenta': ('tormenta0',(20,46,96),(140,196,255),(.50,.27,.42)),
+    'segador': ('desgarrador0',(32,52,42),(130,222,176),(.52,.40,.42)),
+    'tirador': ('tirador0',(28,50,38),(126,220,170),(.56,.42,.36)),
+    'zombi': ('zombi0',(42,46,38),(130,212,180),(.55,.38,.42)),
+    'hormigas': ('hormiga0',(55,36,81),(193,152,255),(.42,.46,.56)),
+    'saqueador': ('saqueador0',(52,38,76),(193,152,255),(.36,.24,.40)),
+    'hormigasB': ('hormiga2',(45,57,25),(183,234,86),(.58,.46,.56)),
+    'saqueadorB': ('saqueador2',(45,57,25),(183,234,86),(.36,.24,.40)),
+    'colmillo': ('colmillo0',(60,36,72),(255,176,112),(.36,.42,.62)),
+    'gorila': ('gorila0',(45,57,25),(236,232,120),(.42,.36,.46)),
+    'oso': ('oso0',(26,60,42),(150,240,186),(.36,.33,.52)),
+    'druida': ('druida',(45,57,25),(190,250,130),None),
 }
-variantes={'escarcha':'escarcha1','lobos':'lobo0','guerrero':'guerrero1','guardia':'guardia1','enjambre':'enjambre1'}
+variantes={'escarcha':'escarcha1','lobos':'lobo0','guerrero':'guerrero1','guardia':'guardia1','enjambre':'enjambre1','segador':'desgarrador1','hormigas':'hormiga1',
+           **{k:k+'1' for k in ('bruto','clerigo','tormenta','tirador','zombi','saqueador','colmillo')}}
 coleccion='--coleccion' in sys.argv
 elegidas=sys.argv[sys.argv.index('--coleccion')+1:] if coleccion else []
 seleccion={k:FICHAS[k] for k in elegidas} if elegidas else FICHAS
@@ -101,7 +118,7 @@ if coleccion:
             alto=max((x2-x)*4/3,y2-y)*1.13
             centro=((x+x2)/2/f.width,(y+y2)/2/f.height,alto/f.height)
         lamina(n,'lamina-'+ficha,480,640,centro,fondo,ojos=ojos)
-        lamina(n,'retrato-'+ficha,300,170,rec,fondo,ojos=ojos)
+        if rec: lamina(n,'retrato-'+ficha,300,170,rec,fondo,ojos=ojos)
     sys.exit(0)
 if L:
     C1=(74,34,14);T1=(18,66,60)

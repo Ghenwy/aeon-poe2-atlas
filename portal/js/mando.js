@@ -1,6 +1,6 @@
 /* Panel de mando: elige ejército, reparte su Espíritu y mueve la escena. */
 (() => {
-  const { TROPAS, ETAPAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, medidas } = Ejercito;
+  const { TROPAS, ETAPAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, manda, medidas } = Ejercito;
 
   /* El orbe: un líquido que sube con el Espíritu. Sin WebGL queda un degradado con el mismo nivel. */
   const LIQUIDO = `
@@ -116,7 +116,7 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
       tarjetas();
       lleno ? llenar() : pintar();
       alCambiar(ATLAS.builds[id], id);
-      if (!(await escena.formar(plan(ATLAS.builds[id])))) return;
+      if (!(await escena.formar(plan(ATLAS.builds[id]), manda(ATLAS.builds[id])))) return;
       listo = true;
       pintar();
     }

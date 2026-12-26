@@ -3,7 +3,8 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bestia import *
 
-i, spp, esc = [f(x) for f, x in zip((int, int, float), argumentos())]
+pose, spp, esc = [f(x) for f, x in zip((int, int, float), argumentos())]
+i = pose%2  # la 2 es la 0 domada: la misma figura con la luz de los compañeros
 s = Bestia([-36,34][i], i+97)
 C = Vector((0,-.42,1.675))
 cab = rot([4,14][i],0,[18,-20][i]).to_3x3()
@@ -182,10 +183,10 @@ for x, (h, c, m) in brazos.items():
     c, m = uso(c), uso(m)
     venda(c.lerp(m,.20), m.lerp(c,.04), .055, .037, venda_, 11, .0125, x)
 
-VIOLETA = (.49,.19,1)
+LUZ = (.52,.88,.20) if pose == 2 else (.49,.19,1)
 plato(alto=2.42, centro=1.03, res=(int(1100*esc),int(1040*esc)), cam_z=1.15, dist=5.4)
 luz('AREA', (-.9,-2.1,2.0), 112, (1,.84,.64), 1.2)
-luz('AREA', (.9,-.5,2.0), 20, VIOLETA, 1.0, (0,0,1), grupo='f')
-luz('AREA', (-1.3,.5,1.5), 24, VIOLETA, .9, (0,0,1), grupo='f')
+luz('AREA', (.9,-.5,2.0), 20, LUZ, 1.0, (0,0,1), grupo='f')
+luz('AREA', (-1.3,.5,1.5), 24, LUZ, .9, (0,0,1), grupo='f')
 luz('POINT', uso(K(0,-.27,.02)), .35, (1,.55,.18), .03, grupo='f')
-tomas(f'saqueador{i}', spp, {'ojos': ojos, 'fuego': [b]})
+tomas(f'saqueador{pose}', spp, {'ojos': ojos, 'fuego': [b], 'pie': [(0,0,0)]})
