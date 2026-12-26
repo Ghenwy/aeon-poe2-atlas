@@ -1,6 +1,6 @@
 // Textos de la Cazadora. Las tropas, sus asistencias y cuántas caben salen de clases/cazadora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO } = require('./comun.cjs');
+const { ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO , porNivel } = require('./comun.cjs');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Caminante espiritual (HelmBreaker)', u: 'https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide' }, CAMINANTES = ninja('class=Spirit+Walker', 'Caminantes espirituales'), DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u });
 const NOTAS_1_0 = { t: 'Notas oficiales de la 1.0', u: 'https://pathofexile2.com/news/683' };
 
@@ -38,8 +38,8 @@ const CAMINANTE = [
   [56489, 'Un 10 % de daño de compañeros y un 2 % de eficiencia de reserva por cada ídolo que lleves engarzado. Lo que engarces y no sea un ídolo te quita un 4 % de resistencias elementales: aquí, solo las dos runas de la maza.']
 ];
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
-const campana = pasos => Object.values({
-  1: 'Niveles 1 a 21: sube con tu lanza. Desde el nivel 10, con Enjambre voraz. Pide 21 de Inteligencia y empiezas con 7: el árbol te marca en qué nodos cogerla.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo. Llévala puesta antes del punto {p:Relación de confianza}: Relación de confianza encarece todo lo que no es un compañero, y el enjambre ya no cabe en los 30 del Rey de las nieblas.', 20: 'Acto 2, primera ascendencia: Protector salvaje.',
+const campana = pasos => porNivel({
+  1: 'Niveles 1 a 21: sube con tu lanza. Desde el nivel 10, con Enjambre voraz. Pide 21 de Inteligencia y empiezas con 7: el árbol te marca en qué nodos cogerla.', 2: 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo. Llévala puesta antes del punto {p:Relación de confianza}: Relación de confianza encarece todo lo que no es un compañero, y el enjambre ya no cabe en los 30 del Rey de las nieblas.', 21: 'Acto 2, primera ascendencia: Protector salvaje.',
   22: 'Nivel 22: deja la lanza por Timbre de trinchera y un cetro. {dia} Talla Domar bestia y ve a los Alrededores del Vastiri: el Saqueador del clan del sol te sirve hasta el acto 3.', 23: 'Te sobra más de la mitad del Espíritu. Con 41 de Inteligencia, talla Vincular espectro y captura Emboscadores del risco, de la misma zona: caben {caben:22}. El árbol te da esa Inteligencia en el punto {inteligencia}; antes, búscala en un anillo o un amuleto.', 26: 'Nivel 26: Manada de lobos. Con Relación de confianza, en el punto {p:Relación de confianza} del árbol, caben los lobos y una bestia. El oso no cuenta.',
   34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla y pásale el Espíritu de los Emboscadores.', 38: 'Segunda ascendencia, también en el acto 3: El orden natural. Vuelve a las Ruinas de la jungla y doma a Puñoplateado poderoso, el gorila de la campaña.',
   65: 'Tercera ascendencia, ya en mapas: Equilibrio de Mórrigan. Ese día ponte Marohi Erqi y Dedos de árbol. La cuarta es Idolatría.', ...pasos
@@ -124,7 +124,7 @@ module.exports = {
         'Mano secundaria': { inv: 'Offhand1', u: "Sylvan's Effigy", es: 'Efigie de Sylvan', desde: 62, antes: { es: 'Cetro de augurio raro', base: ['Omen Sceptre'], t: 'Niveles de esbirros, Espíritu y daño de aliados. ' + AUGURIO }, t: 'Es lo que hace posible el zoo: todos los compañeros que quieras, si son de clases distintas. Da el lobo azmeriano y de 50 a 75 % de Espíritu, y tus compañeros hacen de 50 a 100 % más de daño a lo que señalas. Engarza un Ídolo del primate.' },
         Armadura: { inv: 'BodyArmour1', u: 'Forgotten Warden', es: 'Guardián olvidado', desde: 70, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Da el Recipiente de espíritu, que no gasta nada, y de 30 a 50 % más de vida a tus compañeros. Engarza dos ídolos.' }
       }),
-      campana: campana({ 70: 'Nivel 62: Efigie de Sylvan. Nivel 70: Guardián olvidado. Desde ahí, cada bestia nueva se suma a las que ya tienes.' }),
+      campana: campana({ 62: 'Nivel 62: Efigie de Sylvan.', 70: 'Nivel 70: Guardián olvidado. Desde ahí, cada bestia nueva se suma a las que ya tienes.' }),
       mapas: ['Anda. Señala solo a los raros que tarden.', 'Las bestias reservan un porcentaje de tu Espíritu, no una cantidad fija. Para que quepa otra hace falta eficiencia de reserva: tener más Espíritu apenas ayuda.', 'Al principio de mapas no te cabe el saqueador. Es el último en entrar.'],
       jefes: [CERCA, VUELVEN + ' Aquí se nota poco, porque el daño está repartido.', 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: haces {vj:ofrenda} de daño, y te queda Espíritu para el Clérigo.'],
       debil: [SIN_MODS, 'Son tres bestias que domar, dos únicos y muchas gemas que subir. Todo barato, pero lleva tiempo.', 'La cuenta del recipiente es la menos segura: suponemos cuánto tiempo pasa disparando.', FRAGIL]

@@ -120,6 +120,19 @@ test('cada parte de una guía tiene su propia dirección', () => {
   }
 });
 
+// La ficha «A tu nivel»
+test('«A tu nivel» tiene las cuentas de los 90 niveles, no baja al subir y acaba en el ejército terminado', () => {
+  const entidad = s => s.replace(/&quot;/g, '"');
+  for (const {id} of ventana.ATLAS.clases.filter(c => ventana.ATLAS.ascendencias[c.id])) for (const [f, b] of lee(`clases/${id}.html`).matchAll(/<section class="bloque a-tu-nivel" id="([\w-]+)-nivel"[\s\S]*?<\/section>/g)) {
+    const cifras = JSON.parse(entidad(f.match(/data-cifras="([^"]+)"/)[1])), puntos = +f.match(/data-puntos="(\d+)"/)[1], hay = cifras.filter(x => x.length);
+    assert.equal(cifras.length, 90, b); assert.ok(hay.every(x => x.every(Number.isFinite)), b); assert.equal(hay.at(-1)[0], puntos, b); hay.forEach((x, i) => { if (i) assert.ok(x[0] >= hay[i - 1][0] && x[1] >= hay[i - 1][1], `${b}: ${x}`); });
+    const pasos = [...f.matchAll(/<li data-n="(\d+)">([^<]+)</g)].filter(m => f.indexOf(m[0]) < f.indexOf('Tu ejército')).map(m => [+m[1], m[2]]); assert.ok(pasos.length > 4, b);
+    for (const [n, t] of pasos) { const dice = t.match(/^Nivel (\d+)/); if (dice) assert.equal(+dice[1], n, `${b}: ${t}`); }
+    const tropas = [...f.matchAll(/class="tropa-de" data-n="(\d+)"[\s\S]*?<b>(\d+)<\/b> de Espíritu/g)].map(m => [+m[1], +m[2]]), {campana, final} = ventana.ATLAS.builds[b].ejercito;
+    assert.deepEqual(tropas.at(-1), [87, final.espiritu], b); assert.equal(tropas.findLast(x => x[0] <= 45)[1], campana.espiritu, b);
+  }
+});
+
 // Golpe de gracia II salía para campaña, y pide una gema sin tallar que no cae hasta el acto 5
 test('cada asistencia sale en el archivo del juego cuando ya se puede tallar, y nunca hay más de las que caben', () => {
   const desde = {1: 1, 2: 16, 3: 33, 4: 45, 5: 55}, huecos = n => n < 25 ? 2 : n < 45 ? 3 : n < 65 ? 4 : 5; let vistas = 0;

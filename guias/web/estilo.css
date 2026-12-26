@@ -68,6 +68,12 @@
 .ficha-d dt{color:var(--ceniza)}
 .indices{margin-top:18px}.indices p{font-size:16.5px;line-height:1.4;color:var(--ceniza);margin-bottom:8px}
 
+/* A tu nivel: lo de ahora, junto */
+.ahora-mismo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:24px 40px;margin-top:22px}.ahora-mismo h4{color:var(--oro);margin-bottom:6px}
+.a-tu-nivel .origen{margin-top:10px}.ahora-mismo p span{display:block;color:var(--ceniza);font-size:16.5px}.ahora-mismo .menor{margin-top:6px}.a-tu-nivel .tu b,.tropa-de b{color:var(--alma);font-variant-numeric:lining-nums tabular-nums}
+.toca,.llevar{list-style:none;padding:0;display:grid;gap:10px;line-height:1.38}.toca li{padding-left:14px;border-left:3px solid var(--alma)}.toca .luego{border-color:var(--bronce)}.llevar{gap:4px}.llevar small{color:var(--alma)}.llevar .luego{order:1}
+.ahora-mismo .luego{color:var(--ceniza)}.ahora-mismo .luego::before{content:"Después. ";font-weight:600}.llevar .luego::before{content:"Al nivel " attr(data-n) ". "}.llevar .luego small{display:none}
+
 /* Árbol: es el panel de mando de la build, por eso lleva marco */
 .visor{display:grid;grid-template-columns:1.9fr 1fr}
 .lienzo{position:relative;height:min(74vh,680px);background:radial-gradient(ellipse at 50% 45%,#121c1bcc,#060a0ae6 78%)}
@@ -172,6 +178,10 @@ details.tramos{margin-top:14px}
 }
 /* En el móvil los ejércitos van en una tira que se desliza con el dedo, como una mano de cartas */
 @media(max-width:600px){
+  /* apila: cada fila, con el nombre y su cifra arriba y lo demás debajo, a todo el ancho. t: el nombre; n o lado: lo que va a su derecha; data-t: el título de su columna, donde haga falta, delante; data-l, detrás */
+  .apila,.apila tbody{display:block}.apila thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .apila tr{display:grid;grid-template-columns:1fr auto;gap:3px 18px;padding:12px 0;border-bottom:1px solid #26312e}.apila :is(td,th){padding:0;border:0;grid-column:1/-1}
+  .apila .t{grid-area:1/1;font-weight:600}.apila :is(.n,.lado):not([data-t]){grid-area:1/2;max-width:44vw;text-align:right}.apila .n[data-t]{text-align:left}.apila [data-t]::before{content:attr(data-t) ": ";color:var(--ceniza)}.apila [data-l]::after{content:" " attr(data-l);color:var(--ceniza);font-size:16px}
   /* Lo que explica cada fila pasa por debajo de sus cifras, a todo el ancho: al lado se quedaba en una columna de tres palabras */
   .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal));margin-right:-100vw}.cuentas.pares th .en{display:block}
   .guia>.pestanas{display:flex;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
