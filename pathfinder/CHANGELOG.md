@@ -1,6 +1,6 @@
 # CHANGELOG · AEON POE2 PathFinder
 
-## Sin publicar
+## 0.1.0-alpha.5 · 24-12-2026
 
 ### 26-12-2026 · ¿Dónde consigo las mejoras permanentes?
 
@@ -20,8 +20,6 @@
 - **Confirmar de un vistazo** dibuja el anillo de mejoras de tu árbol de pasivas. Compáralo con el del juego y pulsa las que ya tengas.
 - La web lee tu `Client.txt` entero, en tu navegador y sin enviarlo. Guarda un resumen sin nombres ni chat, el mismo que usa el optimizador, para no pedírtelo en cada página. **Olvidarlo** lo borra.
 - El libro de Tujen, en el acto IV, marcaba el paso equivocado.
-
-## 0.1.0-alpha.5 · 24-12-2026
 
 ### 26-12-2026 · El mismo aspecto que el resto de AEON
 

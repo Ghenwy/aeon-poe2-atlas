@@ -4,7 +4,7 @@ El código y los textos propios van con [licencia MIT](LICENSE). Este material t
 
 | Material | Dónde se usa | Autor y licencia |
 |---|---|---|
-| [NeverSink's Filter for PoE2](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) 1.0.0a, 1.0.1a y 1.0.3 | Base de todos los filtros de `filtros/` | © 2026 NeverSink · MIT |
+| [NeverSink's Filter for PoE2](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) 1.0.0a, 1.0.1a, 1.0.3 y 1.0.3a | Base de todos los filtros de `filtros/` | © 2026 NeverSink · MIT |
 | [Exile-UI](https://github.com/Lailloken/Exile-UI), láminas de Act Decoder, revisión `9685d01` | Medidas de `pathfinder/src/tab-pattern-data.js` e inventario `pathfinder/docs/act-decoder-audit.csv`. Los dibujos no están en el repositorio | © 2022 Lailloken · MIT |
 | [Path of Building PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | Fórmulas de `guias/herramientas/` y cifras de gemas y objetos calculadas con sus datos. Las tablas originales no están en el repositorio | © 2016 David Gowor · MIT |
 | [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) | Huesos de los renders de `portal/img/` y de la portada, modificados | © The Database Center for Life Science · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) |

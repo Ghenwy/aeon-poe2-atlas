@@ -2,7 +2,14 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## Sin publicar · Qué objetos necesitas, y la Exploradora
+## 26-12-2026 · Qué objetos necesitas y qué te dejas atrás
+
+### Portal · 0.5.0
+
+- **Seis de las siete preguntas de la portada tienen ya respuesta.** Se encienden dónde conseguir las mejoras permanentes y qué te dejas atrás, en los seis actos. Queda la brújula, que sigue en pruebas.
+- La portada dice cuántas mejoras le quedan atrás a tu personaje.
+- Entra la Exploradora. Son dieciséis ejércitos que comparar.
+- Los números se leen sobre los nodos encendidos.
 
 ### Guías
 
@@ -19,7 +26,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **El árbol del Druida cambia** a partir de la campaña, porque ahora el daño crítico cuenta.
 - **Las notas sobre 100 se mueven.** El gorila es ahora el que más mata andando, y los demás se comparan con él: Legión vaal pasa de 100 a 89 sin haber perdido nada.
 
-### Optimizador
+### Optimizador · 0.2.0
 
 - **Se acuerda de tu registro.** En tu navegador queda un resumen sin nombres ni chat. Dice de cuándo es y puedes borrarlo con «Olvidar mi registro».
 - Al volver a leerlo ya no pierde los tres atributos que copiaste, y cuenta los nodos que hayas puesto desde entonces.
@@ -39,7 +46,6 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Lo que el juego no apunta, lo confirmas de un vistazo.** Las resistencias, la vida y las elecciones no quedan en el registro. PathFinder dibuja el anillo de mejoras de tu árbol de pasivas para compararlo con el del juego.
 - **Todas las mejoras permanentes en una ventana.** Las 31 de la campaña y las 7 que vienen después, con qué da cada una, dónde está y cómo se consigue. Antes había 19.
 - **El registro se pide una sola vez.** PathFinder y el optimizador comparten el mismo resumen, sin nombres ni chat. Puedes olvidarlo desde cualquiera de los dos.
-- La portada dice cuántas mejoras le quedan atrás a tu personaje.
 
 ## 26-12-2026 · Una sola cara
 

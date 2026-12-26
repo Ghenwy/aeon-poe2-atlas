@@ -29,5 +29,6 @@ Cada pieza lleva la suya. La tabla del [README](../README.md#qué-hay-y-en-qué-
 | Guías | Fecha de revisión y parche del juego | No lleva |
 | Filtros | La versión de NeverSink de la que parten, que da nombre a la carpeta | No lleva |
 | Portal | SemVer. La `0.1.0` es la primera publicada | `portal-v0.1.0` |
+| Optimizador | SemVer. La `0.1.0` es la primera publicada | No lleva |
 
 La versión de PathFinder aparece en `package.json`, `desktop/Cargo.toml`, `index.html`, `lab.html`, sus dos README y el del proyecto. Cámbiala en todos a la vez.
