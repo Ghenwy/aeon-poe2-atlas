@@ -142,13 +142,12 @@ def application(page):
 if __name__ == "__main__":
     with sync_playwright() as runtime:
         browser = runtime.chromium.launch()
-        for width, height in [(1280, 900), (400, 580), (320, 568)]:
+        for run, width, height in [(web, 1280, 900), (web, 400, 580), (web, 320, 568), (application, 1100, 760)]:
             page = browser.new_page(viewport={"width": width, "height": height})
             page.set_default_timeout(5000)
-            web(page)
+            # A busy computer loads slowly. That is not what this checks.
+            page.set_default_navigation_timeout(60000)
+            run(page)
             page.close()
-        page = browser.new_page(viewport={"width": 1100, "height": 760})
-        page.set_default_timeout(5000)
-        application(page)
         browser.close()
     print("OK: 38 rewards, how to get each one, marks, doubts, options and three widths")
