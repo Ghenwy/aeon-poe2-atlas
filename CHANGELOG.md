@@ -2,6 +2,16 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Un índice a mano
+
+### Guías
+
+- **En el móvil ya puedes saltar de una parte a otra.** Cada guía ocupa más de treinta pantallas y solo se podía bajar con el dedo. Ahora un botón dice en qué parte estás y abre la lista: ejércitos, cómo aguantas tú, árbol, gemas, objetos y cómo se juega.
+- **En el PC, el índice del lateral llega a las mismas partes.** Antes se quedaba en los títulos grandes. Y marcaba mal dónde estabas, porque contaba también los ejércitos que no habías elegido.
+- Cada parte tiene su propia dirección, como `bruja.html#bruja-liche-gemas`, para guardarla o pasársela a alguien.
+- **Los nombres de las gemas, en inglés con un botón.** Solo salían al pasar el ratón por encima, y en el móvil no había forma de verlos. La página se acuerda de cuál prefieres.
+- La tabla que dice de dónde sale el Espíritu se lee bien en el móvil y ocupa la mitad.
+
 ## 26-12-2026 · Cómo aguantas tú
 
 ### Guías
