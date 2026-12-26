@@ -143,8 +143,7 @@ const conFicha = Object.keys(ventana.ATLAS.builds).filter(id => ventana.ATLAS.bu
 // Pasó: del 1 al 11 salía la fila del 12, con un Enjambre voraz que aún no se puede tener. Y del 46 al 64, la del 45: al lado, el paso decía «Nivel 52: Clérigo, y cambia todo el Espíritu a Brutos»
 test('«Tu ejército» no enseña ninguna tropa antes de que la puedas tener, y cambia el mismo día que el paso que lo dice', () => {
   const DESDE = [[/Pirómano/, 6], [/Enjambre voraz|Estandarte de guerra/, 10], [/Espíritus encolerizados|Emboscador|Soldados? de terracota|Protector salvaje|Kelari/, 22], [/Serpiente/, 24], [/Manada de lobos|Zombis/, 26], [/Desgarrador/, 31], [/Hormigas? picadora/, 34], [/Jabalí/, 36], [/Sabueso infernal|Puñoplateado/, 38], [/Mago de tormentas/, 41], [/Guardias? vaal/, 43], [/Elemental/, 44], [/Clérigo|Bruto|Avispa/, 52], [/Lobo azmeriano/, 62], [/del acto 6/, 64]];
-  // El Mago de tormentas no está: su paso, el 41, ya dice que ocupa el sitio de uno, y la etapa de campaña no lo cuenta
-  const PASOS = [[/Pirómanos/, /Pirómanos/], [/^Nivel 10: Enjambre voraz/, /Enjambre voraz/], [/, Estandarte de guerra|vuelve a poner el estandarte/, /Estandarte de guerra/], [/Espíritus encolerizados/, /Espíritus encolerizados/], [/captura (un )?Emboscador/i, /Emboscadores/], [/Soldado de terracota/, /Soldados de terracota/], [/Arma viviente/, /Arma viviente/], [/por una Serpiente/, /Serpientes/], [/zombis/, /Zombis/], [/Manada de lobos/, /Manada de lobos/], [/Desgarradores/, /Desgarrador/], [/captura una Hormiga/, /Hormigas picadoras/], [/captura un Jabalí/, /Jabalíes/], [/sabueso/, /Sabueso infernal/], [/Puñoplateado/, /Puñoplateado/], [/una Guardia vaal/, /Guardias? vaal/], [/Elemental de sangre/, /Elementales/], [/Clérigo/, /Clérigo/], [/Brutos?\b(?! te cabe)/, /Bruto/], [/Avispa abrumadora/, /Avispas/], [/Efigie de Sylvan/, /Lobo azmeriano/], [/Nexo de pesadilla/, /del acto 6/]];
+  const PASOS = [[/Pirómanos/, /Pirómanos/], [/^Nivel 10: Enjambre voraz/, /Enjambre voraz/], [/, Estandarte de guerra|vuelve a poner el estandarte/, /Estandarte de guerra/], [/Espíritus encolerizados/, /Espíritus encolerizados/], [/captura (un )?Emboscador/i, /Emboscadores/], [/Soldado de terracota/, /Soldados de terracota/], [/Arma viviente/, /Arma viviente/], [/por una Serpiente/, /Serpientes/], [/zombis/, /Zombis/], [/Manada de lobos/, /Manada de lobos/], [/Desgarradores/, /Desgarrador/], [/captura una Hormiga/, /Hormigas picadoras/], [/captura un Jabalí/, /Jabalíes/], [/sabueso/, /Sabueso infernal/], [/Puñoplateado/, /Puñoplateado/], [/Mago de tormentas/, /Mago de tormentas/], [/una Guardia vaal/, /Guardias? vaal/], [/Elemental de sangre/, /Elementales/], [/Clérigo/, /Clérigo/], [/Brutos?\b(?! te cabe)/, /Bruto/], [/Avispa abrumadora/, /Avispas/], [/Efigie de Sylvan/, /Lobo azmeriano/], [/Nexo de pesadilla/, /del acto 6/]];
   let vistas = 0;
   for (const id of conFicha) {
     const {pasos, filas, a} = ficha(id), primera = filas.find(f => f.espiritu && /\S/.test(f.tropa)); assert.equal(filas[0].n, 1, id);
@@ -156,11 +155,46 @@ test('«Tu ejército» no enseña ninguna tropa antes de que la puedas tener, y 
 test('«A tu nivel» y «¿Vas bien?» dicen lo mismo en cada nivel de la tabla', () => {
   for (const id of conFicha) for (const f of niveles(id)) { const x = ficha(id).a(f.nivel); assert.deepEqual([x.espiritu, x.tropa], [f.espiritu, f.tropa.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()], `${id}, nivel ${f.nivel}`); }
 });
+test('ningún paso manda usar una habilidad que a ese nivel todavía no se puede tallar', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{desde}, gema, nom, {TROPAS}] = (await Promise.all(['./atributos.cjs', './fuente-gemas.cjs', './nombres.cjs', './tropas.cjs'].map(f => import(f)))).map(m => m.default), gemas = readFileSync(join(RAIZ, 'herramientas/datos/pob/Gems.lua'), 'utf8').matchAll(/\n\t\tname = "([^"]+)"/g), nivel = new Map(); let vistas = 0;
+  for (const [, en] of gemas) { const g = gema(en); if (!g || g.tags.support || !g.Tier) continue; let es; try { es = nom(en); } catch { continue; } if (es && es !== en) nivel.set(es, desde(en)); }
+  for (const id of conFicha) for (const p of ficha(id).pasos) for (const [es, n] of nivel) if (new RegExp(`(?<!\\p{L})${es}(?!\\p{L})`, 'u').test(p.t)) { assert.ok(n <= p.n, `${id}, nivel ${p.n}: ${es} es de nivel ${n}`); vistas++; }
+  assert.ok(vistas > 100, `solo ${vistas}`);
+});
 // Pasó: contaba el Espíritu de Ignagduk desde el 37, y su zona es de nivel 40. Las zonas y lo que da cada jefe, de los datos de PathFinder. Se admite entrar un nivel antes
 test('el Espíritu de cada jefe cuenta desde el nivel de su zona', () => {
   const modulo = (f, n) => new Function(`${readFileSync(join(RAIZ, '../pathfinder/src', f), 'utf8')};return ${n}`)(), Areas = modulo('areas.js', 'Areas'), jefes = [...readFileSync(join(RAIZ, '../pathfinder/src/permanents.js'), 'utf8').matchAll(/\{act:\d,zone:'(\w+)',[^}]*?type:'spirit',value:(\d+)/g)].map(m => [Areas.level(m[1]), +m[2]]), hasta = n => jefes.filter(x => x[0] <= n).reduce((s, x) => s + x[1], 0);
   assert.deepEqual(jefes.map(x => x[1]), [30, 30, 40]);
   for (const id of conFicha) { const {a} = ficha(id); for (let n = 1; n < 65; n++) { const f = a(n); if (f.espiritu) assert.ok(f.jefes >= hasta(n) && f.jefes <= hasta(n + 1), `${id}, nivel ${n}: ${f.jefes}`); } }
+});
+
+// «Tus gemas»: qué habilidades y qué asistencias hay puestas a un nivel
+const va = (x, n) => x.va.split(' ').some(r => { const [a, z] = r.split('-'); return +a <= n && n <= +z; });
+const gemasDe = id => { const f = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0]; return [...f.matchAll(/<li data-va="([^"]+)"><b data-en="([^"]+)">([^<]+)<\/b>(.*?)<\/li>/g)].map(([, v, en, es, l]) => ({va: v, en, es, sop: [...l.matchAll(/data-va="([^"]+)" data-en="([^"]+)"/g)].map(m => ({va: m[1], en: m[2].replace(/&#39;/g, "'")}))})); };
+test('«Tus gemas» lleva las de tu ejército a cada nivel, con las asistencias que ya caben y se pueden tallar', () => {
+  const DESDE = {1: 1, 2: 16, 3: 33, 4: 45, 5: 55}, huecos = n => n < 25 ? 2 : n < 45 ? 3 : n < 65 ? 4 : 5, IGUAL = {'Arma viviente': 'Manifestar arma'}, SOLAS = ['Enjambre voraz', 'Espíritus encolerizados', 'Sabueso infernal', 'Mago de tormentas esqueleto', 'Clérigo esqueleto', 'Manada de lobos', 'Protector salvaje', 'Engaño de Kelari', 'Fuego de apoyo', 'Estandarte de guerra', 'Lobo azmeriano', 'Arma viviente'];
+  const ESPECTRO = /\d (Emboscador|Hormigas? picadora|Guardias? vaal|Serpiente|Elemental|Jabalí|Saqueador|Enjambres de plaga|Avispa|Arbalestero|Soldados? de terracota)|Guardias? vaal/; let vistas = 0;
+  for (const id of conFicha) {
+    const gemas = gemasDe(id), {a} = ficha(id), html = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), nivelDe = Object.fromEntries([...html.matchAll(/data-en="([^"]+)">[^<]+<\/span><small>(\d)<\/small>/g)].map(m => [m[1], +m[2]])); assert.ok(gemas.length > 3, id);
+    for (let n = 1; n <= 90; n++) {
+      const {tropa, espiritu} = a(n), puestas = gemas.filter(g => va(g, n)); if (!espiritu) { assert.deepEqual(puestas, [], `${id}, nivel ${n}`); continue; }
+      for (const x of SOLAS) assert.equal(puestas.some(g => g.es === (IGUAL[x] || x)), tropa.includes(x), `${id}, nivel ${n}: ${x}`);
+      assert.equal(puestas.some(g => g.es === 'Vincular espectro'), ESPECTRO.test(tropa), `${id}, nivel ${n}: ${tropa}`);
+      for (const g of puestas) { const l = g.sop.filter(x => va(x, n)); assert.ok(l.length && l.length <= huecos(n), `${id}, nivel ${n}: ${g.es} lleva ${l.length}`); for (const x of l) if (nivelDe[x.en]) { assert.ok(n >= DESDE[nivelDe[x.en]], `${id}, nivel ${n}: ${x.en}`); vistas++; } }
+    }
+  }
+  assert.ok(vistas > 20000, `solo ${vistas}`);
+});
+// Pasó: a la Hechicera le salían desde el 66, con la tercera, dos gemas que da la cuarta
+test('«Tus gemas» no enseña lo que da la cuarta ascendencia hasta el 75', () => {
+  for (const id of ['hechicera-plaga', 'hechicera-arena']) assert.deepEqual(gemasDe(id).filter(g => ['Navira, the Last Mirage', "Kelari's Malediction"].includes(g.en)).map(g => g.va), ['75-90', '75-90'], id);
+});
+test('el archivo del juego y «Tus gemas» ponen las mismas asistencias a cada nivel', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const gema = (await import('./fuente-gemas.cjs')).default; let vistas = 0;
+  for (const id of conFicha) { const {skills} = JSON.parse(lee(`builds/${id}.build`)); for (const g of gemasDe(id)) {
+    const s = skills.find(x => x.id === (g.en === 'Bind Spectre' ? 'Metadata/Items/Gems/SkillGemBindSpectre' : gema(g.en.replace(/&#39;/g, "'"))?.gameId)); if (!s || /^Tame Beast/.test(g.en)) continue;
+    for (let n = 1; n <= 90; n++) if (va(g, n)) { assert.deepEqual(s.support_skills.filter(x => x.level_interval[0] <= n && n <= x.level_interval[1]).map(x => x.id).sort(), g.sop.filter(x => va(x, n)).map(x => gema(x.en).gameId).sort(), `${id}, nivel ${n}: ${g.es}`); vistas++; } } }
+  assert.ok(vistas > 5000, `solo ${vistas}`);
 });
 
 // Golpe de gracia II salía para campaña, y pide una gema sin tallar que no cae hasta el acto 5
@@ -246,4 +280,36 @@ test('la ropa que recomienda cada clase es la que más aguanta con su árbol, y 
   }
   // Los 100 Infernalistas con guerreros recién llegados al nivel 90 llevaban 5.000 de escudo de mediana, según poe.ninja
   const {E} = D.defensas(monta('bruja-guerreros'), 87, 'E', 1); assert.ok(Math.abs(E / 5000 - 1) < .15, `${Math.round(E)} de escudo de energía`);
+});
+// Los mejores espectros. Los sitios se leen de la página y se comparan con la tabla de zonas del juego, que es la de PathFinder
+const criaturas = () => lee('espectros.html').split('<li class="criatura"').slice(1).map(x => { const n = r => x.match(r)?.[1]; return {id: n(/id="([^"]+)"/), desde: +n(/data-n="(\d+)"/), puesto: +n(/class="puesto">(\d+)</) || null, daño: +n(/Daño <b>(\d+)</) || null, zonas: [...x.matchAll(/<b>(?:<span data-en="([^"]+)">)?([^<]+)(?:<\/span>)?<\/b>, acto (\d), nivel (\d+)/g)].map(([, en, es, acto, nivel]) => ({en: en || es, es, acto: +acto, nivel: +nivel}))}; });
+test('los espectros van de más a menos daño, y cada zona es la del juego: nombre, acto y nivel', async () => {
+  const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), l = criaturas(), medidos = l.filter(x => x.puesto); let vistas = 0;
+  assert.equal(l.length, 15); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
+  assert.ok(l.filter(x => !x.puesto).every(x => !x.daño), 'un espectro sin medir lleva número');
+  for (const x of l) { assert.ok(x.zonas.length, x.id); assert.ok(x.desde >= 22 && x.desde <= Math.max(22, ...x.zonas.map(z => z.nivel)), `${x.id}: desde el ${x.desde}`);
+    for (const z of x.zonas) { const acto = zonas.findIndex(a => a.some(([, , en]) => en === z.en)), [id, es] = zonas[acto]?.find(([, , en]) => en === z.en) || []; if (!id) { assert.equal(z.en, 'Library of Kamasa'); continue; } assert.deepEqual([z.es, z.acto, z.nivel], [es, acto + 1, niveles.level(id)], x.id); vistas++; } }
+  assert.ok(vistas >= 18, String(vistas));
+});
+// Dónde capturar la tropa solo salía en una frase, a mitad de la guía, y no se encontraba
+test('cada ejército de criaturas dice en la cabecera y en «A tu nivel» dónde se capturan, y lleva a su ficha', () => {
+  const fichas = new Set([...lee('espectros.html').matchAll(/ id="([^"]+)"/g)].map(m => m[1])); let vistos = 0;
+  for (const [id, b] of Object.entries(ventana.ATLAS.builds)) {
+    const ultima = b.ejercito.final.filas.findLast(f => f.uds && f.n === 'resto'), html = lee(`clases/${b.clase}.html`).split(`<article class="build" id="${id}"`)[1].split('</article>')[0];
+    for (const [, f] of html.matchAll(/espectros\.html#([\w-]+)/g)) assert.ok(fichas.has(f), `${id}: #${f}`);
+    if (!ultima || !/^Espectro: /.test(ultima.es)) continue; const es = ultima.es.slice(10); vistos++;
+    assert.ok(html.split('</header>')[0].includes(`capturar tu ${es}</a>`) || !new RegExp(es.split(' ')[0]).test(b.tropa), `${id}: la cabecera no dice dónde capturar ${es}`);
+    assert.match(html.split(`id="${id}-nivel"`)[1].split('</section>')[0], /Dónde se captura/, id);
+  }
+  assert.ok(vistos >= 9, String(vistos));
+});
+// La fila de una criatura de paso lleva la clave de la que sustituye: a nivel 22, el Druida buscaba su Emboscador en el sitio de la hormiga
+test('«A tu nivel» manda a cada criatura a su sitio, también a las de paso', () => {
+  const SITIO = [[/Emboscador/, 'Alrededores del Vastiri'], [/Serpiente/, 'Keth'], [/Arbalestero/, 'El pasaje de la traidora'], [/Guardias? vaal/, 'Utzaal'], [/picadoras? del acto 6/, 'Nexo de pesadilla'], [/Hormigas? picadoras?/, 'Ruinas de la jungla'], [/Elemental/, 'Aggorat'], [/terracota/, 'La ciudad perdida'], [/Jabal/, 'Yermo infestado'], [/Avispas? abrumadora/, 'Arastas'], [/Enjambres? de plaga/, 'Cantera Mawdun'], [/Saqueador/, 'Alrededores del Vastiri'], [/Puñoplateado/, 'Ruinas de la jungla'], [/Sargento/, 'el mapa Ciudad vaal']], vistos = new Set();
+  for (const id of conFicha) for (const [, fila] of lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0].matchAll(/<div class="tropa-de"[^>]*>(.*?)<\/div>/g)) {
+    const [tropa, ...lineas] = fila.split('<p').slice(1), sitios = lineas.filter(x => /Dónde se (captura|doma)/.test(x));
+    for (const x of sitios) { const quien = x.match(/Dónde se (?:captura|doma) ([^:]+):/)?.[1] || tropa.split('<span>')[0], [que, donde] = SITIO.find(([r]) => r.test(quien)) || []; assert.ok(que, `${id}: ${quien}`); assert.ok(x.includes(`<b>${donde}`), `${id}: ${quien.replace(/<[^>]+>/g, '')} en ${x.match(/<b>([^<]+)/)[1]}`); vistos.add(donde + que); }
+    if (!sitios.length) assert.ok(!SITIO.some(([r]) => r.test(tropa.split('<span>')[0])), `${id}: sin sitio, ${tropa}`);
+  }
+  assert.equal(vistos.size, SITIO.length);
 });

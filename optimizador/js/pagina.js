@@ -227,7 +227,9 @@
     }
     for (const [i, texto] of avisos(p).entries()) caja.push(crea("p", otra && !i ? "" : "menor", texto));
     $("siguiente").replaceChildren(...caja);
-    $("guia").href = `../guias/clases/${ATLAS.builds[memoria.ejercito].clase}.html#${memoria.ejercito}`;
+    // La ficha «A tu nivel» de su guía, que coge de aquí el nivel del personaje. El Escudero no la tiene todavía
+    const { clase, campana } = ATLAS.builds[memoria.ejercito];
+    Object.assign($("guia"), { href: `../guias/clases/${clase}.html#${memoria.ejercito}${campana === null ? "" : "-nivel"}`, textContent: campana === null ? "Ver la guía entera" : "Tu guía, a tu nivel" });
 
     // La lista de después empieza donde acaba lo que ya se ha dicho arriba
     const dicho = new Set(otra ? [] : toca.length > DE_UNO_EN_UNO ? tiene : [...tiene, ...toca]), falta = v.ruta.findIndex((x, i) => i >= v.desde && !dicho.has(x));

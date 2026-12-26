@@ -43,6 +43,8 @@ export function enlacesRotos(web) {
 // El icono de la pestaña y lo que enseñan Discord, Reddit o WhatsApp al pegar un enlace. Esos servicios piden direcciones completas.
 // Cada página lleva la tarjeta que se llama como ella, o la de la portada si no tiene. Las hace portal/herramientas/tarjetas.py.
 const PUBLICADA_EN = 'https://ghenwy.github.io/aeon-poe2-atlas/';
+// Las letras que salen en todas las páginas se piden a la vez que los estilos. Si no, llegan con la página ya dibujada y mueven lo que estás leyendo
+const LETRAS = ['grenze-gotisch', 'grenze-400-normal', 'grenze-600-normal'];
 function presentar(web) {
   const tarjetas = join(web, 'img/tarjetas');
   if (!existsSync(tarjetas)) return;
@@ -56,7 +58,8 @@ function presentar(web) {
       url: PUBLICADA_EN + encodeURI(ruta.replace(/(^|\/)index\.html$/, '$1')), image: PUBLICADA_EN + 'img/tarjetas/' + tarjeta + '.jpg', 'image:width': 1200, 'image:height': 630};
     const etiquetas = '<link rel="icon" href="' + raiz + 'img/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="' + raiz + 'img/icono.png"><meta name="theme-color" content="#080c0c"><meta name="twitter:card" content="summary_large_image">'
       + Object.entries(datos).filter(([, valor]) => valor).map(([clave, valor]) => '<meta property="og:' + clave + '" content="' + valor + '">').join('');
-    writeFileSync(archivo, texto.replace('</title>', () => '</title>' + etiquetas));
+    const letras = texto.includes('css/aeon.css') ? LETRAS.map(f => '<link rel="preload" href="' + raiz + 'fonts/' + f + '.woff2" as="font" type="font/woff2" crossorigin>').join('') : '';
+    writeFileSync(archivo, texto.replace('</title>', () => '</title>' + letras + etiquetas));
   }
 }
 

@@ -25,7 +25,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 
 | Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
 |---|---|---|---|---|
-| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los nueve ejércitos de Bruja, los cuatro de Druida, los dos de Cazadora, el de Exploradora, los dos de Hechicera, los dos de Mercenario y los dos de Guerrero, los ordena por daño y te lleva a lo que necesitas | 0.13.0 | 1.0.1 | Publicado, con los datos de las guías. Todos los personajes y toda la tropa tienen figura 3D propia |
+| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los nueve ejércitos de Bruja, los cuatro de Druida, los dos de Cazadora, el de Exploradora, los dos de Hechicera, los dos de Mercenario y los dos de Guerrero, los ordena por daño y te lleva a lo que necesitas | 0.14.0 | 1.0.1 | Publicado, con los datos de las guías. Todos los personajes y toda la tropa tienen figura 3D propia |
 | [**Guías**](#guías) | Nueve ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora, dos de Hechicera, dos de Mercenario, dos de Guerrero y una guía de Duelista. Falta el Monje | 26-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Optimizador**](https://ghenwy.github.io/aeon-poe2-atlas/optimizador/) | Lee tu personaje y te dice dónde va el siguiente punto del árbol, qué atributo elegir y si te compensa devolver alguno | 0.3.0 | 1.0.1 | Reparte puntos para las ocho clases con guía. Ningún reparto suyo se ha jugado todavía |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3a | 1.0.1 | Uno por clase, generado desde las guías y sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
@@ -44,7 +44,7 @@ Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bru
 <a href="https://ghenwy.github.io/aeon-poe2-atlas/guias/"><img src="docs/img/guias.jpg" alt="Página donde se elige clase. Cazadora, Hechicera, Mercenario, Bruja, Druida, Guerrero y Exploradora, juntos delante de una nave en ruinas"></a>
 
 - [**Elegir ejército de Bruja**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html) · [**De Druida**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html) · [**De Cazadora**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html) · [**De Exploradora**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/exploradora.html) · [**De Hechicera**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html) · [**De Mercenario**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/mercenario.html) · [**De Guerrero**](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/guerrero.html) · [Todas las clases](https://ghenwy.github.io/aeon-poe2-atlas/guias/)
-- [Mejores espectros y bestias](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) · [Objetos comparados](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html)
+- [Los mejores espectros y dónde encontrarlos](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) · [Objetos comparados](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html)
 - [Cómo se calcula y qué falta por probar](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html)
 
 </td>

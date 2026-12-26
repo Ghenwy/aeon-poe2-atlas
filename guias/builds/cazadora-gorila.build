@@ -562,17 +562,9 @@
    "additional_text": "Espectro: Hormiga picadora del acto 6. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemRage",
-     "level_interval": [
-      1,
-      44
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
-    },
-    {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
      "level_interval": [
-      1,
+      22,
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
@@ -586,10 +578,18 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
       45,
-      100
+      64
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
@@ -605,7 +605,7 @@
      "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
      "level_interval": [
       45,
-      100
+      64
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
     },
@@ -613,7 +613,7 @@
      "id": "Metadata/Items/Gems/SupportGemExcision",
      "level_interval": [
       45,
-      100
+      64
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
     },
@@ -621,9 +621,41 @@
      "id": "Metadata/Items/Gems/SupportGemRageThree",
      "level_interval": [
       55,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      65,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemExcision",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemMinionMastery",
@@ -640,17 +672,9 @@
    "additional_text": "Espectro: Hormiga picadora del acto 6. Atadas como espectros. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes un 6 %. Hay dos que en español se llaman igual. La buena, Serrated Vermin, sale en el Nexo de pesadilla, en el acto 6.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemRage",
-     "level_interval": [
-      1,
-      44
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
-    },
-    {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
      "level_interval": [
-      1,
+      22,
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
@@ -664,10 +688,18 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
       45,
-      100
+      64
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
@@ -683,7 +715,7 @@
      "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
      "level_interval": [
       45,
-      100
+      64
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
     },
@@ -691,7 +723,7 @@
      "id": "Metadata/Items/Gems/SupportGemExcision",
      "level_interval": [
       45,
-      100
+      64
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
     },
@@ -699,9 +731,41 @@
      "id": "Metadata/Items/Gems/SupportGemRageThree",
      "level_interval": [
       55,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      65,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemExcision",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemMinionMastery",
@@ -716,39 +780,31 @@
   {
    "id": "Metadata/Items/Gems/SkillGemWolfPack",
    "level_interval": [
-    1,
-    44
+    26,
+    64
    ],
    "additional_text": "Cinco lobos que pelean por su cuenta. Ocupan sitio de compañero, así que dejan el suyo al saqueador en cuanto domes uno con Aura de celeridad.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemBrutality",
-     "level_interval": [
-      1,
-      15
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemRage",
-     "level_interval": [
-      1,
-      44
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
-    },
-    {
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
-      16,
+      26,
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      26,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
      "level_interval": [
-      25,
+      26,
       32
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
@@ -760,6 +816,46 @@
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemImpale",
+     "level_interval": [
+      45,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      45,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
     }
    ]
   },

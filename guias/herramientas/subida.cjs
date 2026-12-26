@@ -5,20 +5,19 @@ const NIVELES = [12, 16, 22, 26, 34, 38, 45], PRIMERA = 22, SEGUNDA = 38, CUARTO
 // Puntos de pasivas a cada nivel: uno por nivel y los que han dado las misiones hasta ahí. Las 24 de la campaña están hacia el 87; entre medias, repartidas
 const puntos = n => n - 1 + (n < 6 ? 0 : n < 14 ? 2 : n < 24 ? 5 : n < 33 ? 8 : n < 40 ? 12 : n < 45 ? 16 : n < 65 ? 16 + Math.floor((n - 45) / 4) : Math.min(24, 21 + Math.floor((n - 65) * 3 / 22)));
 /* Desde qué nivel pelea cada tropa: el de su gema o, si es mayor, el de la zona donde vive su animal. Las que no salen, desde PRIMERA. Zonas, según poe2db: Ruinas de la jungla, 34; Tierras húmedas quiméricas, 36; Biblioteca de Kamasa, 43; Aggorat, 44 */
-const DESDE = { enjambre: 10, estandarte: 10, guerrero: 1, osamenta: 1, tirador: 1, piromano: 6, lobos: 26, eterno: 26, segador: 31, hormiga: 34, colmillo: 36, guardia: 43, sangre: 44, sabueso: SEGUNDA, punoplateado: SEGUNDA }, llega = t => DESDE[t] || PRIMERA;
-/* Lo que se suma del ejército de mapas antes de llegar a mapas, y desde qué nivel: las gemas del 52, los animales de Arastas y del Nexo de pesadilla, la Efigie de Sylvan y, para el Guerrero, el estandarte, que vuelve con el Espíritu del corazón de la plaga.
-   El Mago de tormentas se puede tallar desde el 41, y ese paso ya dice que ocupa el sitio de uno: la etapa de campaña no lo cuenta */
-const LUEGO = { Witch: { tormenta: 52, clerigo: 52, bruto: 52 }, Druid: { avispon: 52, picadora: 64 }, Ranger: { picadora: 64 }, Sorceress: { picadora: 64 }, Huntress: { lobazmeri: 62 }, Warrior: { estandarte: 58 } };
+const DESDE = { enjambre: 10, estandarte: 10, guerrero: 1, osamenta: 1, tirador: 1, piromano: 6, lobos: 26, eterno: 26, segador: 31, hormiga: 34, colmillo: 36, tormenta: 41, guardia: 43, sangre: 44, sabueso: SEGUNDA, punoplateado: SEGUNDA }, llega = t => DESDE[t] || PRIMERA;
+/* Lo que se suma del ejército de mapas antes de llegar a mapas, y desde qué nivel: las gemas del 52, los animales de Arastas y del Nexo de pesadilla, la Efigie de Sylvan y, para el Guerrero, el estandarte, que vuelve con el Espíritu del corazón de la plaga */
+const LUEGO = { Witch: { clerigo: 52, bruto: 52 }, Druid: { avispon: 52, picadora: 64 }, Ranger: { picadora: 64 }, Sorceress: { picadora: 64 }, Huntress: { lobazmeri: 62 }, Warrior: { estandarte: 58 } };
 // El de campaña con lo que ya ha llegado del de mapas. Si lo que llega es la tropa que se lleva el Espíritu que sobra, ocupa el sitio de la de antes
 const haciaMapas = (b, n) => {
   const mapas = b.equipo.mapas.plan, llegan = mapas.filter(g => n >= (LUEGO[b.clase] || {})[g.t]), sobra = g => g.n === 'resto', nueva = llegan.filter(sobra);
   const ya = b.equipo.campana.plan.map(g => ({ ...g, sop: (mapas.find(x => x.t === g.t) || (sobra(g) && mapas.find(sobra)) || g).sop }));
   return [...ya.filter(g => !sobra(g)), ...llegan.filter(g => !sobra(g)), ...(nueva.length ? nueva : ya.filter(sobra))];
 };
-// La que hace su papel hasta entonces: otra tropa de las cuentas o un animal que no está en ellas, con lo que reserva. desde y antes: si esa tampoco se tiene desde el primer día
-const LEAPER = { es: 'Emboscadores del risco', reserva: 22 }, PROVISIONAL = {
-  Witch: { guardia: { t: 'tirador' }, segador: { t: 'tirador' }, piromano: { t: 'guerrero' } }, Huntress: { punoplateado: { t: 'carronero' }, hormiga: LEAPER }, Mercenary: { guardia: { es: 'Arbalesteros levantados', reserva: 50 } },
-  Druid: { hormiga: LEAPER, colmillo: LEAPER }, Ranger: { hormiga: LEAPER }, Sorceress: { hormiga: LEAPER, sangre: { es: 'Serpientes del clan', reserva: 58, desde: 24, antes: LEAPER } }
+// La que hace su papel hasta entonces: otra tropa de las cuentas o un animal que no está en ellas, con lo que reserva y su nombre en inglés, que dice dónde se captura en mejores-espectros.cjs. desde y antes: si esa tampoco se tiene desde el primer día
+const LEAPER = { es: 'Emboscadores del risco', en: 'Crag Leaper', reserva: 22 }, PROVISIONAL = {
+  Witch: { guardia: { t: 'tirador' }, segador: { t: 'tirador' }, piromano: { t: 'guerrero' } }, Huntress: { punoplateado: { t: 'carronero' }, hormiga: LEAPER }, Mercenary: { guardia: { es: 'Arbalesteros levantados', en: 'Risen Arbalest', reserva: 50 } },
+  Druid: { hormiga: LEAPER, colmillo: LEAPER }, Ranger: { hormiga: LEAPER }, Sorceress: { hormiga: LEAPER, sangre: { es: 'Serpientes del clan', en: 'Serpent Clan', reserva: 58, desde: 24, antes: LEAPER } }
 };
 // Los que se cuentan de uno en uno, en plural
 const VARIOS = { tirador: 'Tiradores esqueleto', guerrero: 'Guerreros esqueleto', piromano: 'Pirómanos esqueleto', segador: 'Desgarradores esqueleto', eterno: 'Zombis', guardia: 'Guardias vaal', bruto: 'Brutos esqueleto', escarcha: 'Magos de escarcha esqueleto', hormiga: 'Hormigas picadoras', picadora: 'Hormigas picadoras del acto 6', avispon: 'Avispas abrumadoras', saqueador: 'Saqueadores del clan del sol', plaga: 'Enjambres de plaga', colmillo: 'Jabalíes colmillo siniestro', sangre: 'Elementales de sangre', terracota: 'Soldados de terracota' };
@@ -32,7 +31,7 @@ const deDonde = ({ espiritu, pctEspiritu = [] }, total) => { const plano = espir
 /* La tropa de un cálculo, lista para contarla. grueso: la que se lleva el Espíritu que sobra, y los Guerreros si hay más que los dos del cetro. uno: no se cuenta de uno en uno. varios: acompaña, y hay más de uno.
    El arma viviente se llama en el juego como su habilidad */
 const nombre = ({ t, uds, es }) => t === 'arma' ? 'Arma viviente' : (uds > 1 && VARIOS[t]) || es.replace('Espectro: ', '');
-const tropas = (r, plan, antes = false) => r.filas.map((f, i) => { const { pct, unico } = TROPAS[f.t]; return { t: f.t, uds: f.uds, coste: f.coste, grueso: antes || plan[i].n === 'resto' || !!pct || f.t === 'eterno' || (f.t === 'guerrero' && f.uds > 2), uno: antes || !!pct, varios: !unico && f.uds > 1, provisional: !!plan[i].es, es: plan[i].es || nombre(f) }; }).filter(f => f.uds);
+const tropas = (r, plan, antes = false) => r.filas.map((f, i) => { const { pct, unico } = TROPAS[f.t]; return { t: f.t, uds: f.uds, coste: f.coste, grueso: antes || plan[i].n === 'resto' || !!pct || f.t === 'eterno' || (f.t === 'guerrero' && f.uds > 2), uno: antes || !!pct, varios: !unico && f.uds > 1, provisional: !!plan[i].es, es: plan[i].es || nombre(f), en: plan[i].en }; }).filter(f => f.uds);
 // Lo mismo que una fila de subida(), con el ejército ya calculado de mapas o del final
 const deEtapa = (id, ev, etapa, nivel) => { const q = builds[id].equipo[etapa], r = ev.ejercito[etapa]; return { nivel, antes: false, espiritu: r.espiritu, fuentes: deDonde(q, r.espiritu), filas: tropas(r, q.plan) }; };
 function subida(id, seq, niveles = NIVELES) {
@@ -54,7 +53,7 @@ function subida(id, seq, niveles = NIVELES) {
     const papel = q.plan.map(g => n < llega(g.t) && (otra[g.t] || {}).t);
     const plan = antes ? [{ t: b.clase === 'Warrior' ? 'estandarte' : 'enjambre', sop: [] }].filter(g => n >= llega(g.t)) : (n < CUARTO ? q.plan : haciaMapas(b, n)).flatMap(g => {
       const de = otra[g.t], p = n < llega(g.t) && (de && n < de.desde ? de.antes : de), t = (p && p.t) || g.t; if (n < (p && p.es ? PRIMERA : llega(t)) || papel.includes(g.t)) return [];
-      return [{ ...g, t, ...(p && p.es ? { es: p.es, reserva: p.reserva / TROPAS[t].coste } : {}), sop: g.sop.length ? elige(n < CUARTO ? (b.sube || {})[t] || sube(t) : g.sop, tramo) : [] }];
+      return [{ ...g, t, ...(p && p.es ? { es: p.es, en: p.en, reserva: p.reserva / TROPAS[t].coste } : {}), sop: g.sop.length ? elige(n < CUARTO ? (b.sube || {})[t] || sube(t) : g.sop, tramo) : [] }];
     });
     const r = calcula({ ...q, plan }, S, b.perfil), filas = tropas(r, plan, antes);
     const piezas = [...new Set(Object.entries(q).flatMap(([k, l]) => Array.isArray(l) && k !== 'plan' ? l.map(x => enIngles(x.de)) : []).filter(Boolean))];

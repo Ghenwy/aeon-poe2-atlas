@@ -1,5 +1,5 @@
 // Equipo de referencia por etapa. n = valor medio del modificador; se explica en la página de método.
-// electrocutado: parte del tiempo que un solo Mago de tormentas tiene electrocutado al enemigo. Dura 8 segundos, y la probabilidad es un 25 % por cada vez que su daño suma el umbral de un monstruo de ese nivel.
+// electrocutado: parte del tiempo que un solo Mago de tormentas tiene electrocutado al enemigo. Dura 8 segundos, y la probabilidad es un 25 % por cada vez que su daño suma el umbral de un monstruo de ese nivel. En campaña, uno de nivel 45.
 // extra: % del daño que se gana como otro tipo. Caos si no se dice; base 'fis' si solo cuenta el daño físico
 const gema = require('./fuente-gemas.cjs');
 // pide y da: atributos que exige y que regala ese equipo. F, Fuerza; D, Destreza; I, Inteligencia. El Timbre pide 31 de Fuerza
@@ -9,7 +9,7 @@ const E = {
     campana: {
       pide: { F: 31 },
       nivel: [{ de: 'gema a nivel 11', n: -9 }, { de: 'Trenchtimbre', n: 1 }, { de: 'cetro', n: 2 }],
-      espiritu: [{ de: 'misiones', n: 60 }, { de: 'cetro', n: 125 }, { de: 'Amanecer envolvente', n: 100 }, { de: 'Runa de la floración', n: 28 }], efi: [{ de: 'Huesos de Ullr', n: 22, solo: 'muertos' }],
+      espiritu: [{ de: 'misiones', n: 60 }, { de: 'cetro', n: 125 }, { de: 'Amanecer envolvente', n: 100 }, { de: 'Runa de la floración', n: 28 }], electrocutado: .55, efi: [{ de: 'Huesos de Ullr', n: 22, solo: 'muertos' }],
       inc: [{ de: 'cetro', n: 45 }, { de: 'Ofrenda de dolor', n: 45 }], vel: [{ de: 'Ofrenda de dolor', n: 26 }]
     },
     mapas: {
@@ -64,7 +64,7 @@ const DE_ETAPA = { campana: TRAMOS[3], mapas: TRAMOS[5], final: TRAMOS[6] };
 const FISICO = ['Feeding Frenzy I', 'Brutality II', 'Rage I', 'Rapid Attacks I'], SUBE = {
   enjambre: ['Overabundance I', 'Brutality II', 'Rage I', 'Rapid Attacks I'],
   espiritus: ['Feeding Frenzy I', 'Rage I', 'Chaos Attunement', 'Fire Attunement', 'Elemental Armament II'], sabueso: ['Feeding Frenzy I', 'Chaos Attunement', 'Cold Attunement'], segador: ['Rage I', 'Feeding Frenzy I', 'Brutality II', 'Rapid Attacks I'], guardia: ['Multishot II', 'Feeding Frenzy I', 'Brutality II'],
-  tirador: ['Feeding Frenzy I', 'Brutality II', 'Heavy Projectiles II', 'Rapid Attacks I'], piromano: ['Feeding Frenzy I', 'Immolate', 'Chaos Attunement', 'Fire Attunement', 'Elemental Armament II'], escarcha: ['Feeding Frenzy I', 'Controlled Destruction', 'Cold Attunement', 'Heavy Projectiles II'],
+  tirador: ['Feeding Frenzy I', 'Brutality II', 'Heavy Projectiles II', 'Rapid Attacks I'], piromano: ['Feeding Frenzy I', 'Immolate', 'Chaos Attunement', 'Fire Attunement', 'Elemental Armament II'], escarcha: ['Feeding Frenzy I', 'Controlled Destruction', 'Cold Attunement', 'Heavy Projectiles II'], tormenta: ['Shock', 'Controlled Destruction', 'Feeding Frenzy I'],
   arma: ['Rapid Attacks I', 'Brutality II', 'Rage I', 'Fire Attunement'], kelari: ['Bidding I', 'Brutality II', 'Supercritical', 'Chaos Attunement'], picada: ['Brutality II', 'Supercritical', 'Chaos Attunement', 'Fire Attunement'], artilleria: ['Brutality II', 'Bidding I', 'Heavy Projectiles II', 'Chaos Attunement']
 };
 const sube = t => SUBE[t] || FISICO;

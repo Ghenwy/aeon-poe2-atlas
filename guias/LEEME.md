@@ -16,7 +16,7 @@ Siete clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**
 | Ruta | Qué es |
 |---|---|
 | `index.html`, `clases/` | Índice y una página por clase, con sus builds |
-| `objetos.html`, `espectros.html`, `metodo.html` | Objetos comparados, mejores espectros y bestias, y cómo se calcula todo |
+| `objetos.html`, `espectros.html`, `metodo.html` | Objetos comparados, los mejores espectros con su sitio, bestias para domar, y cómo se calcula todo |
 | `builds/*.build` | Un archivo por build para el planificador del juego. Formato oficial de GGG, experimental |
 | `datos/*.js` | Árbol de pasivas y ruta de cada build, listos para el navegador. `atlas.js` es el resumen que lee la portada de la web. `equipo.js`, qué objetos pide cada ejército en cada etapa: de ahí salen los filtros |
 | `web/` | Estilo, visor del árbol y letras |
@@ -39,9 +39,10 @@ Siete clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**
 | Los precios | Ninguno se escribe a mano. `precios.cjs` los baja de poe.ninja. En un texto, `{cuesta:Trenchtimbre}` y `{hoy}` |
 | Cómo se reparten los atributos | `atributos.cjs` |
 | Qué ejército cabe a cada nivel hasta mapas: desde cuándo pelea cada tropa, cuál hace su papel hasta entonces y cuándo da su Espíritu cada jefe. De ahí salen «¿Vas bien?» y «A tu nivel» | `subida.cjs` |
-| La ficha «A tu nivel» | `a-tu-nivel.cjs` junta los datos, `paginas-nivel.cjs` la escribe y `../web/guia.js` la mueve. El nivel de cada paso es su clave en `campana`, en `textos/` |
+| La ficha «A tu nivel», con las gemas de cada nivel | `a-tu-nivel.cjs` junta los datos, `paginas-nivel.cjs` la escribe y `../web/guia.js` la mueve. El nivel de cada paso es su clave en `campana`, en `textos/` |
 | «Cómo aguantas tú»: qué ropa conviene y qué hacer si te matan | El bloque `defensa` de su clase en `textos/`. Las cuentas, y lo que significa cada campo, en `defensa.cjs` |
 | De dónde sale el Espíritu | `ESPIRITU` para las fichas y `FUENTES` para la página de objetos, en `textos/comun.cjs` |
+| Qué espectros se recomiendan, dónde está cada uno y cuáles no son lo que parecen | `mejores-espectros.cjs`. El orden sale solo de `espectros.cjs`, y el nombre, el acto y el nivel de cada zona, de PathFinder, por `lugares.cjs`. La página es `paginas-espectros.cjs` |
 | Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
 | El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css`, que solo coloca lo propio de una guía. Colores, letra y piezas son los de [`portal/css/aeon.css`](../portal/LEEME.md#un-solo-estilo-para-todo). La figura y la luz de cada tropa las pone `retratos.cjs` |
 

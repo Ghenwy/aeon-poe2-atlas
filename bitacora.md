@@ -603,6 +603,7 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 | Tu ejército | La cuenta de «¿Vas bien?», en los 64 niveles hasta mapas en lugar de siete, y las de mapas y del final. Solo sale una fila donde cambia algo |
 | Tú | `defensa.cjs`, nivel a nivel, y el punto de la ruta |
 | Qué llevar | La lista de objetos de cada etapa: las cuatro piezas que más daño dan de las que ya puedes ponerte, y la próxima |
+| Tus gemas | Las gemas de la guía. Cuándo se lleva cada una sale de «Tu ejército»; cuántas asistencias caben y hasta de qué nivel caen, de `TRAMOS`, en `equipo.cjs` |
 
 **Decisiones.**
 
@@ -616,6 +617,56 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 
 **El Espíritu de los jefes.** «¿Vas bien?» contaba los 30 de Ignagduk desde el 37, y su pantano es de nivel 40: en el 38 salían uno o dos esbirros de más. Los 40 del Corazón de la plaga llegan en el 58, no en el 55. Otra prueba compara esos niveles con las zonas de PathFinder.
 
-**Pendiente.** El Mago de tormentas se puede tallar desde el 41. Con una primera cuenta, sube entre un 15 y un 25 % el daño de los nueve ejércitos de la Bruja en campaña. La etapa de campaña todavía no lo lleva: solo lo dice el paso.
+**El Mago de tormentas, también en campaña.** Se puede tallar desde el 41 y lo decía el paso, pero la etapa de campaña de la Bruja no lo contaba. Contra un monstruo de nivel 45, uno solo electrocuta el 55 % del tiempo, y con la asistencia Electrocución, ocho de cada diez segundos. Los nueve ejércitos suben entre un 4 y un 14 %: el que menos, Legión vaal; los que más, los dos de Pirómanos. El que manda en campaña es el del Liche, así que el índice de las demás clases baja entre dos y cinco puntos sin que su daño cambie.
+
+**La gema del espectro en el archivo del juego.** Es la misma para todas las criaturas de una guía. El `.build` llevaba siempre las asistencias de la última, también en los niveles de la primera. Ahora las coge de «Tus gemas», y una prueba compara las dos cosas nivel a nivel. La tropa que solo sirve hasta que llega la tuya sale en el juego justo esos niveles, y no hasta el 44.
+
+**Del 1 al 21.** Seis clases empiezan sin ejército y la guía no decía con qué subir. Las habilidades salen de las guías de subida de la 1.0 de Maxroll y, para la Hechicera, de All Things How: la de Maxroll es de 2025. Lo que hace cada una y desde qué nivel se talla, de los datos del 1.0.1. Una prueba comprueba que ningún paso nombra una habilidad antes de tiempo.
 
 **Sin comprobar.** Cuántos puntos de pasivas se tienen entre el 45 y el 87. Contamos los 24 de las misiones repartidos hasta el 87.
+
+## 26-12-2026 · Que la web responda antes
+
+**De dónde sale.** Medida como la primera visita de un móvil: 390 píxeles, procesador cuatro veces más lento y 4G corriente, con un navegador recién abierto cada vez. La guía de la Bruja pasaba 3,9 segundos sin responder.
+
+| Página | Tiempo ocupada, antes | Ahora | Sale la escena, antes | Ahora |
+|---|---|---|---|---|
+| Portada | 2,1 s | 1,0 s | 4,5 s | 3,5 s |
+| Bruja | 3,9 s | 1,9 s | 5,4 s | 4,2 s |
+| Druida | 2,8 s | 0,8 s | 4,1 s | 2,7 s |
+| Bestiario | 1,5 s | 0,5 s | 3,2 s | 2,1 s |
+
+**Qué era.**
+
+- La página colocaba los nueve ejércitos de la Bruja y `guia.js` escondía ocho al final. Ahora los esconde un guion de una línea justo detrás de ellos, en `paginas.cjs`.
+- Preparar los programas de la gráfica paraba la página hasta un segundo. Se encargan todos y se pregunta si están, con `KHR_parallel_shader_compile`. El Firefox con el que se prueba, en Windows, no lo tiene y espera como antes.
+- La letra se pide a la vez que los estilos. Lo añade `componer-web.mjs` a lo que se publica.
+
+**Safari sin movimiento.** Con «Reducir movimiento», la escena se dibuja una sola vez. En la portada del móvil, más alta que la pantalla, WebKit perdía ese fotograma y quedaba el fondo negro. Ahora se guarda (`preserveDrawingBuffer`) cuando la escena está quieta.
+
+**Sin comprobar.** Un teléfono de verdad. El fallo de Safari se ha visto y arreglado en el WebKit de Playwright para Windows, no en un iPhone.
+
+## 26-12-2026 · Los mejores espectros y dónde encontrarlos
+
+Ghenwy miró la web en su móvil: se ve muy bien, pero no encontraba qué monstruos convertir en espectros, cuáles son los mejores ni dónde están. Estaba en una tabla con los sitios en inglés, a la que no llevaba ninguna guía, y en una frase a mitad de cada ficha.
+
+**De dónde sale cada cosa.**
+
+| Qué | De dónde |
+|---|---|
+| El orden | Nuestro: daño base por punto de Espíritu, con 100 para la Guardia vaal. `espectros.cjs` |
+| Los sitios | Los datos del juego que exporta Path of Building y la hoja de la wiki de espectros de Truditoru, que los ha capturado. Solo recomendamos los que salen en las dos |
+| Nombre, acto y nivel de cada zona | La tabla del juego que usa PathFinder. Una prueba los compara |
+| Cuánta gente lo lleva | poe.ninja, 124.032 personajes el 26-12-2026 |
+| Cómo se comporta en partida | Las notas de quienes los han probado, en esa misma hoja. Resumidas, no copiadas |
+
+**Decisiones.**
+
+- Los que tienen un ataque sin datos, o cuyo daño depende de cuántos proyectiles acierten, van aparte y sin número. Son cinco, y entre ellos está el más usado: el Cosechador de plaga, con 1.455 personajes. Con lo que sí sabemos de él daría 15 sobre 100, y publicarlo sería engañar.
+- Por qué lo llevan: Maxroll cambia la Guardia por el Cosechador desde el nivel 92, con un cinturón del Génesis que hace que los golpes salpiquen. Hasta entonces recomienda la Guardia, como nosotros.
+- La Avispa robasangre, 879 personajes, y casi todos los 348 del Elemental de sangre no son de ejércitos: el 95 % los sacrifica para lanzar hechizos.
+- El Excavador fervoroso salía el décimo y se inmola. El Emboscador del risco saldría el segundo y pasa más tiempo saltando que pegando. Están en «No te fíes de estos».
+- Path of Building no trae los monstruos nuevos de los actos 5 y 6. Con los datos de la wiki, los 55 que faltaban no superan a los de la lista por su ataque normal. El Subordinado entra porque sus probadores lo tienen entre los diez mejores.
+- Tu nivel lo pone `web/guia.js`: el último que diste en una guía o el del registro que leyó el optimizador. La página lo lee y no lo cambia.
+
+**Sin comprobar.** Ninguna de estas capturas la hemos hecho nosotros. Los costes de la 1.0 de los espectros pequeños los ha medido la wiki, no hay lista oficial.

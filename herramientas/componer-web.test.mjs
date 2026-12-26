@@ -66,6 +66,15 @@ test('cada página lleva su icono y la tarjeta que se ve al compartirla', t => {
   assert.doesNotMatch(lee('guias/clases/monje.html'), /og:/, 'las páginas que solo redirigen se quedan como están');
 });
 
+test('las páginas con el estilo de AEON piden sus letras desde el principio, y las demás no', t => {
+  const letras = Object.fromEntries(['grenze-gotisch', 'grenze-400-normal', 'grenze-600-normal'].map(f => ['portal/fonts/' + f + '.woff2', 'x']));
+  const web = componer(proyecto(t, {...letras, 'portal/img/tarjetas/portada.jpg': 'x', 'portal/img/icono.svg': 'x', 'portal/img/icono.png': 'x', 'portal/css/aeon.css': '',
+    'guias/clases/bruja.html': '<title>Bruja</title><link rel="stylesheet" href="../../portal/css/aeon.css">', 'guias/antigua.html': '<title>Antigua</title>'}));
+  const pide = ruta => [...readFileSync(join(web, ruta), 'utf8').matchAll(/rel="preload" href="([^"]+)" as="font"[^>]* crossorigin/g)].map(m => m[1]);
+  assert.deepEqual(pide('guias/clases/bruja.html'), ['grenze-gotisch', 'grenze-400-normal', 'grenze-600-normal'].map(f => '../../fonts/' + f + '.woff2'));
+  assert.deepEqual(pide('guias/antigua.html'), []);
+});
+
 test('el optimizador va en su carpeta, sin sus herramientas ni sus notas', t => {
   const web = componer(proyecto(t, {'optimizador/index.html': '<link href="../portal/css/portal.css">' + enlace('../guias/index.html'), 'optimizador/css/x.css': '', 'optimizador/js/mapa.js': 'const nodo = "../portal/img/losa.webp";', 'optimizador/datos/arbol.js': '', 'optimizador/LEEME.md': 'interno', 'optimizador/herramientas/genera.cjs': 'interno', 'portal/404.html': enlace('../optimizador/index.html')}));
   assert.match(readFileSync(join(web, 'optimizador/js/mapa.js'), 'utf8'), /"\.\.\/img\/losa\.webp"/);

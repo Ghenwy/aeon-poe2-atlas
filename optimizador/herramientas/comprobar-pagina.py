@@ -63,6 +63,7 @@ def comprobar(t, ancho):
     assert t.locator('#nota').inner_text() == '100' and t.locator('#devolver').is_hidden()
     assert t.locator('#van').inner_text() == '2 de 8 puntos' and t.locator('#pasos-ascendencia .estado').count() == 1
     assert 'Zutano' not in t.content() and 'Zutano' not in t.evaluate('JSON.stringify(localStorage)'), 'El nombre del personaje no sale del lector'
+    assert re.search(r'bruja\.html#bruja-[a-z]+-nivel$', t.locator('#guia').get_attribute('href'))  # lleva a su ficha
 
     # Marcar el punto lo suma. Pulsar el siguiente en el árbol, también
     t.get_by_role('button', name='Ya lo he puesto').click()

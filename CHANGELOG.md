@@ -2,6 +2,40 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Los mejores espectros y dónde encontrarlos
+
+### Guías
+
+- **[Qué monstruo capturar, y dónde está](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html).** Quince, en orden, cada uno con su zona en español, su acto y su nivel, qué hace y qué guías lo llevan. Antes era una tabla con los sitios en inglés, y ningún ejército llevaba a ella.
+- **Pones tu nivel y te dice cuál es el mejor que puedes capturar ya.** Si lo pusiste en una guía, o el optimizador leyó tu registro, sale solo.
+- **Cada ejército de criaturas dice dónde se capturan**, en la cabecera y en «A tu nivel».
+- **Los que la gente lleva y nosotros no sabemos medir van aparte, sin número**: el Cosechador de plaga, que es el más usado, el Fanático que lanza Chispa y otros tres. A sus datos les falta un ataque.
+- **Y los que parecen buenos y no lo son.** El Excavador fervoroso salía el décimo de nuestra tabla y en partida se inmola. Lo cuentan quienes lo han probado, en la wiki de espectros.
+- Al Cosechador de plaga lo llamábamos Recolector. En el juego se llama Cosechador.
+
+### Portal · 0.14.0
+
+- La portada y el bestiario llevan a la lista.
+
+## 26-12-2026 · Tus gemas, a tu nivel
+
+### Guías
+
+- **«A tu nivel» te dice también qué engarzar.** Cada habilidad que llevas a ese nivel, con sus asistencias por orden de importancia: solo las que ya se pueden tallar y las que te caben. Del nivel 1 al 90, en los veintidós ejércitos.
+- **Con qué subir hasta que montas el ejército.** Las seis clases que empiezan peleando ellas decían «sube con tu arma». Ahora dicen con qué habilidades y desde qué nivel va cada una.
+- **Los nueve ejércitos de la Bruja cuentan ya con su Mago de tormentas en campaña.** Está desde el nivel 41, ocupa el sitio de uno y electrocuta por todos: entre un 4 y un 14 % más de daño. «A tu nivel», «¿Vas bien?», las gemas, los objetos y los archivos `.build` lo llevan.
+- **El archivo del juego acierta con la gema del espectro mientras subes.** En las guías que cambian de criatura por el camino llevaba desde el principio las asistencias de la última. Ahora, a cada nivel, las de la que toca.
+
+### Portal · 0.14.0
+
+- **Todas las páginas responden antes la primera vez que entras.** Las luces y el ejército se preparan sin parar la página. En un móvil simulado con 4G, la portada y la guía de la Bruja pasan la mitad de tiempo ocupadas, y el ejército sale un segundo antes.
+- Con «Reducir movimiento» activado, la portada podía salir sin ejército en Safari. Ya no.
+- La letra llega con la página, y no después moviendo lo que estás leyendo.
+
+### Optimizador
+
+- Al leer tu registro, «Tu guía, a tu nivel» te lleva a la ficha de tu ejército con tu nivel puesto.
+
 ## 26-12-2026 · A tu nivel
 
 ### Guías

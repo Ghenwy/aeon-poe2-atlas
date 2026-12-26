@@ -98,7 +98,7 @@
       luz: "espectro", modelos: ["guardia0","guardia1","guardia2"],
       alt: "Guardia a pecho descubierto, con casco de fiera, penacho de plumas verdeazuladas, collar y faldar de oro. Levanta una vasija agrietada por la que sale luz violeta.",
       nota: "En Utzaal hay varios guardias con el mismo nombre. Observa cómo ataca cada uno antes de elegir.",
-      rasgos: [["Variante", "El que lanza bombas"], ["Al vincular", "Sigue al bombardero hasta que caiga para distinguir su cadáver del arquero y del combatiente cuerpo a cuerpo."]]
+      rasgos: [["Dónde", "Utzaal y la Biblioteca de Kamasa, al final del acto 3."], ["Variante", "El que lanza bombas"], ["Al vincular", "Sigue al bombardero hasta que caiga para distinguir su cadáver del arquero y del combatiente cuerpo a cuerpo."]]
     },
     terracota: {
       nombre: "Soldado de terracota", corto: "Terracota", tipo: "Espectro · Constructo",

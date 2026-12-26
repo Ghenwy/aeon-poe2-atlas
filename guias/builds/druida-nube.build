@@ -570,28 +570,28 @@
    "additional_text": "Espectro: Avispa abrumadora. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      22,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemRage",
      "level_interval": [
-      1,
+      22,
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
      "level_interval": [
-      1,
-      15
+      25,
+      32
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-     "level_interval": [
-      16,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
@@ -605,7 +605,7 @@
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
       45,
-      100
+      51
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
@@ -613,14 +613,54 @@
      "id": "Metadata/Items/Gems/SupportGemRageTwo",
      "level_interval": [
       45,
-      54
+      51
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      45,
+      51
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemHeavySwing",
      "level_interval": [
       45,
+      51
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      52,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      52,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      52,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+     "level_interval": [
+      52,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
@@ -648,28 +688,28 @@
    "additional_text": "Espectro: Avispa abrumadora. Sale en Arastas, en el acto 4. El Enjambre de plaga del acto 2 tiene los mismos números: si ya lo llevas, no hace falta cambiar. Un espectro sube con su gema: no hace falta volver a capturarlo.",
    "support_skills": [
     {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      22,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemRage",
      "level_interval": [
-      1,
+      22,
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
      "level_interval": [
-      1,
-      15
+      25,
+      32
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-     "level_interval": [
-      16,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
@@ -683,7 +723,7 @@
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
       45,
-      100
+      51
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
@@ -691,14 +731,54 @@
      "id": "Metadata/Items/Gems/SupportGemRageTwo",
      "level_interval": [
       45,
-      54
+      51
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      45,
+      51
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemHeavySwing",
      "level_interval": [
       45,
+      51
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      52,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      52,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      52,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+     "level_interval": [
+      52,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."

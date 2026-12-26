@@ -26,6 +26,9 @@
     e.querySelector('.origen').innerHTML = delJuego ? `El de tu personaje, según el registro que leíste el ${fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}.` : '¿Que salga solo? <a href="../../optimizador/index.html">Lee tu registro en el optimizador</a>.';
     // Los dos últimos pasos que ya deberías haber dado, y el siguiente
     const pasos = todos('.toca li'), dados = ya(pasos), sigue = pasos[dados.length]; for (const p of pasos) { p.hidden = p !== sigue && !dados.slice(-2).includes(p); p.classList.toggle('luego', p === sigue); }
+    // Cada gema y cada asistencia dice en qué niveles va puesta, como «1-21 58-90»
+    for (const x of todos('[data-va]')) x.hidden = !x.dataset.va.split(' ').some(r => { const [a, z] = r.split('-'); return a <= nivel && nivel <= z; });
+    const engarces = e.querySelector('.engarces'); engarces.parentElement.hidden = !engarces.querySelector('li:not([hidden])');
     const filas = todos('.tropa-de'), fila = ya(filas).at(-1) || filas[0]; for (const f of filas) f.hidden = f !== fila;
     e.querySelector('.tu').innerHTML = punto === undefined ? `Todavía juegas con tus propios puntos. Esta ruta empieza en el nivel ${e.dataset.dia}.` : [`Punto <b>${punto}</b> de ${e.dataset.puntos}`, `<b>${num(vida)}</b> de vida, sin contar la del equipo`, 'De ' + defensas.map((n, i) => `<b>${num(d[2 * i])}</b> a <b>${num(d[2 * i + 1])}</b> de ${n}`).join(' y de ') + ', según tu ropa'].join('<br>');
     e.querySelector('[data-ver]').hidden = punto === undefined;
@@ -38,6 +41,21 @@
     e.querySelector('[data-ver]').onclick = () => { const arbol = document.getElementById(e.id.replace(/nivel$/, 'arbol')), r = arbol.querySelector('input[type=range]'); r.value = cifras[nivel - 1][0]; r.dispatchEvent(new Event('input')); arbol.scrollIntoView(); };
   }
   pinta();
+})();
+// Los espectros. Con el último nivel que pusiste en una guía, o el de tu personaje si el optimizador ya leyó el registro, dice cuál es el mejor que puedes capturar y apaga los que te quedan lejos
+(() => {
+  const caja = document.querySelector('.por-nivel'); if (!caja) return;
+  const lee = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, { personajes = [], cual, leido } = lee('aeon-optimizador-v1'), rango = caja.querySelector('input'), fichas = [...document.querySelectorAll('.criatura')];
+  const tuyo = [...Object.values(lee('aeon-nivel')), { nivel: (personajes[cual] || personajes[0])?.nivel, cuando: +new Date(leido) }].filter(x => x.nivel).sort((a, b) => b.cuando - a.cuando)[0];
+  const pinta = n => {
+    caja.querySelector('output').textContent = rango.value = n; rango.style.setProperty('--p', (n - 1) / (rango.max - 1) * 100 + '%');
+    for (const f of fichas) f.classList.toggle('luego', +f.dataset.n > n);
+    const mejor = fichas.find(f => f.dataset.sitio && +f.dataset.n <= n);
+    caja.querySelector('.veredicto').innerHTML = mejor ? `El mejor que puedes capturar ya: <a href="#${mejor.id}">${mejor.querySelector('h3 [data-en]').textContent}</a>, en ${mejor.dataset.sitio}.` : `Todavía ninguno: Vincular espectro pide nivel ${fichas[0].closest('main').querySelector('[data-desde]').dataset.desde}.`;
+  };
+  const pon = n => pinta(Math.max(1, Math.min(+rango.max, n)));
+  rango.addEventListener('input', () => pon(+rango.value)); for (const b of caja.querySelectorAll('[data-p]')) b.onclick = () => pon(+rango.value + +b.dataset.p);
+  caja.hidden = false; if (tuyo) pon(tuyo.nivel); else { rango.value = 1; rango.style.setProperty('--p', '0%'); caja.querySelector('output').textContent = '¿?'; caja.querySelector('.veredicto').textContent = 'Ponlo y te digo cuál es el mejor que puedes capturar ya.'; }
 })();
 // Una clase con varias guías enseña solo la elegida. Sin JavaScript se ven todas seguidas.
 // Va lo último: lo de arriba enseña y esconde partes, y si se bajara antes se llegaría a otro sitio
