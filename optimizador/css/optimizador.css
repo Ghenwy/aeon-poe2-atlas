@@ -70,6 +70,8 @@ select.nombre{min-height:46px;padding-block:5px 8px;font-size:24px;color:var(--o
   .lado{width:auto;margin-top:0;padding:26px var(--canal) 60px;gap:34px}
   .lado h1+.entrada{margin-top:-18px}
 }
+/* Aquí la cabecera se queda arriba. Al bajar se recoge también el hueco que deja sobre el árbol, y hay más sitio para leer */
+@media(max-width:820px){.arbol{top:-104px}}
 @media(max-width:520px){
   /* El nombre va encima, a todo lo ancho: al lado del orbe se cortaba el nivel */
   .quien{grid-template-columns:84px 1fr;gap:0 12px}.quien>div:last-child{display:contents}.quien .nombre{grid-area:1/1/2/3}select.nombre{font-size:19px;margin-bottom:12px}

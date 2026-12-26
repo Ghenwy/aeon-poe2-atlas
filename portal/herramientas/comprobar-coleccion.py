@@ -105,6 +105,12 @@ def comprobar_portada(t, reducido):
     ejercitos = t.evaluate("""Object.values(ATLAS.builds).filter(b => b.campana !== null && b.andando !== null && b.jefe !== null)
         .map(b => [b.n, b.ejercito.final.filas.reduce((s, f) => s + (f.t === 'osamenta' ? 0 : f.uds), 0)])""")
     assert t.locator('#tablas li').count() == 3 * len(ejercitos)
+    # Donde no caben las tres listas, sale una y se elige cuál
+    una = t.viewport_size['width'] <= 1000
+    assert t.locator('#tablas ol:visible').count() == (1 if una else 3)
+    if una:
+        t.locator('#medida button', has_text='Contra jefes').click()
+        assert t.locator('#tablas .jefe').is_visible() and t.locator('#tablas ol:visible').count() == 1
     # El ejército se levanta solo al poco de abrir. Después, la flecha los enseña todos y vuelve al primero.
     t.wait_for_function("document.querySelector('#espiritu').value !== '0'")
     vistos = {}

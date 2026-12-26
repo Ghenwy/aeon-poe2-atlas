@@ -576,3 +576,17 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 **Sin comprobar.** El golpe corriente de un jefe es el que supone Path of Building. Los 500 de vida que contamos en el equipo son una suposición, la misma para cualquier ropa.
 
 **A tener en cuenta.** En el Druida, la Exploradora, la Hechicera y el Guerrero, un segundo anillo raro del Génesis rinde un 2 o un 3 % más que el Anillo del agarre eterno, y no da daño a tus enemigos. La referencia sigue siendo el único, porque se compra hecho y es barato. Cada guía lo dice.
+
+## 26-12-2026 · La web, en el móvil
+
+**De dónde sale.** Se recorrieron enteras, a 390 píxeles, la portada, las clases, los objetos, el bestiario y el optimizador. En el PC no se notaba nada de esto.
+
+**Decisiones.**
+
+- El índice de las páginas largas va detrás de un botón, abajo y a mano del pulgar. Sale al pasar la entrada, para no tapar la escena.
+- En la portada, las tres listas de «¿Quién pega más?» eran cuatro pantallas. Hasta 1.000 píxeles sale una, con el mismo selector que usa el panel. Se abre por Andando, que es el criterio de las guías.
+- En el optimizador, el árbol se queda fijo arriba, pero al bajar se recogen los 104 píxeles donde estaba la cabecera, que ahí no baja contigo.
+
+**Y dos posturas más.** `vaal.py` y `rodelero.py` admiten la 2. En `empaqueta.py`, `variantes` acepta ya varias por ficha.
+
+**Pendiente.** En la página de objetos, las tablas de cuatro columnas quedan muy estrechas en el móvil.

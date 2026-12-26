@@ -18,6 +18,14 @@
   const filas = [...$("tablas").querySelectorAll("a")], señalar = (id) => filas.forEach((a) => a.classList.toggle("vista", a.dataset.id === id));
   for (const a of filas) for (const suceso of ["pointerenter", "focus"]) a.addEventListener(suceso, () => señalar(a.dataset.id));
   $("tablas").addEventListener("pointerleave", () => señalar(null));
+  // Donde no caben a la vez, tres listas de veintidós son cuatro pantallas de móvil: sale una, la que elijas.
+  const columnas = [...$("tablas").children], botones = Ejercito.MEDIDAS.map(([k, n]) => Object.assign(document.createElement("button"), { type: "button", textContent: n, onclick: () => ver(k) }));
+  function ver(k) {
+    columnas.forEach((c) => c.classList.toggle("fuera", !c.classList.contains(k)));
+    botones.forEach((b, i) => b.setAttribute("aria-pressed", Ejercito.MEDIDAS[i][0] === k));
+  }
+  $("medida").append(...botones);
+  ver("andando");
 
   /* Clases sobre el árbol, de más a menos pasivas cercanas. La Sombra no lleva ejército y no sale. */
   const CLASES = [["Bruja", "Witch"], ["Hechicera", "Sorceress"], ["Druida", "Druid"], ["Exploradora", "Ranger"], ["Cazadora", "Huntress"], ["Monje", "Monk"], ["Mercenario", "Mercenary"], ["Duelista", "Duelist"], ["Guerrero", "Warrior"]];
