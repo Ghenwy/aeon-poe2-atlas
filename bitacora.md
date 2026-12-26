@@ -230,3 +230,61 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Sin comprobar.** La aplicación de Windows compilada con el aspecto nuevo, un equipo con gráfica modesta y un móvil de verdad.
 
 **Siguiente paso.** Dar figura al resto de tropas y a los personajes de cada clase. Cada una aparece sola en las guías en cuanto tiene render.
+
+## 26-12-2026 · Un cetro que hace acertar más
+
+**De dónde sale.** Estudiando a la Exploradora. Una de sus ascendencias, la Tiradora, marca sola y cada marca gastada deja al enemigo con debilidad crítica: todo el que le pega acierta más críticos, esbirros incluidos. Buscando quién más la da apareció Malicia, el aura del Cetro de augurio, que no aparece con ningún coste de Espíritu.
+
+**Qué ha cambiado.**
+
+- El cálculo suma un 1 % de crítico por cada acumulación: ocho en campaña, nueve en mapas y diez al final, que es el tope del juego. Cuenta con Duración prolongada en el aura.
+- Los cuatro ejércitos del Druida y El gorila cambian el Cetro temporal por el de augurio. El zoo solo lo lleva en campaña, porque después va con la Efigie de Sylvan.
+- La Bruja no cambia. Al final gana entre un 4 y un 8 % andando, pero pierde los dos guerreros y le falta un hueco de gema para tallarlos: queda como mejora opcional.
+- El truco para jefes ya no pide otro cetro. Un esqueleto tallado cuesta entre 13 y 22 de Espíritu, y con la Ofrenda de dolor son alrededor de un 40 % más contra jefes.
+- El árbol del Druida se ha buscado otra vez y coge pasivas de daño crítico. El de la Cazadora, tras tres búsquedas nuevas, sigue siendo el mejor.
+- Los `.build` nombran cada pasiva con el identificador del árbol base. Antes, las que cambian según la clase llevaban el suyo propio: el juego lo acepta, pero no es el del nodo.
+
+**Comprobado.** Los textos de Malicia y de la debilidad crítica, en poe2db y en los datos de Path of Building. Ahí consta también que un crítico de esbirro pega el doble.
+
+**Sin comprobar.** En partida, que la debilidad se mantiene en diez acumulaciones contra un jefe. Y que el planificador marca ahora las primeras pasivas de la Bruja.
+
+## 26-12-2026 · Qué objetos necesito
+
+**Decisión.** Una sola fuente para todo lo que tiene que ver con objetos. Las piezas de cada guía y el equipo de referencia del cálculo se juntan en `guias/herramientas/lista-equipo.cjs`, y de ahí salen la lista de cada guía, el texto que enseña el juego en el inventario y el filtro de cada clase. Antes iban por separado y a mano, y se contradecían.
+
+**Qué ha cambiado.**
+
+- Las piezas de una guía van en orden de lo que se nota no llevarlas. El porcentaje sale de quitar esa pieza y volver a calcular el ejército en esa etapa. Lo que el equipo de referencia no cuenta todavía, como el casco en campaña, se mide con el modificador que ya puede salir a ese nivel.
+- El nivel de objeto de cada modificador, la base de cada único y lo que hace cada engarce salen de Path of Building. Los precios, de poe.ninja, con su liga y su fecha.
+- Un filtro por clase sustituye a los tres de invocador. Se basa en NeverSink 1.0.3a, la versión que corresponde al último arreglo del 1.0.1.
+- Los dos filtros personales también se generan. Con NeverSink 1.0.3 salen idénticos a los que había, byte a byte, así que se pueden pasar a cualquier versión nueva sin rehacerlos.
+- El Cetro de augurio del Druida y de la Cazadora entra solo: su lista descuenta Malicia si no lo llevas, y los filtros lo señalan.
+
+**Fallos encontrados.** El filtro del Escudero buscaba Restricción de hierro en su base anterior a la 1.0. Los tres filtros tapaban el aviso de NeverSink en runas de hasta 17 orbes divinos. El Druida contaba dos Runas de liderazgo en mapas, en un arma con un engarce. Y un `datos/res/` atrasado devolvía el Druida a su árbol anterior sin avisar: ahora `genera-web.cjs` lo dice.
+
+**Comprobado.** Un simulador del filtro completo: todo lo que pide cada guía cae en su regla, y ninguna regla nuestra esconde ni apaga algo que NeverSink enseña. Cada hueco del inventario tiene texto en todos los niveles, sin saltos. Las páginas, en escritorio y en móvil.
+
+**Sin comprobar.** Ningún filtro nuevo se ha cargado en el juego. Tampoco se ha visto cómo enseña el planificador varias piezas en el mismo hueco según el nivel.
+
+**Siguiente paso.** Cargar un filtro en el juego. Después, si conviene, publicarlos en la web oficial de Path of Exile 2, donde se siguen y se actualizan solos.
+
+## 26-12-2026 · La Exploradora
+
+**Decisión.** Tiene guía, con un solo ejército y sin arco. Su invocación propia sí es de arco: Periferia saca enjambres azmerianos, y con los guantes Atadura solemne la cadena se alimenta sola. Se midió con cariño y no llega: el mejor ejército con arco hace un 40 % de lo que hace con cetro y mazo. Lo que la distingue de verdad es la Rastreadora, que compra también desde el inicio de la Hechicera, tiene seis puntos de más y no se frena con nada.
+
+**Qué se probó.** Trece ejércitos: con Periferia, con Granizo de viuda y Lluvia de espinas, con hormigas, avispas, hienas, lobos, rhoa y bestias domadas, con las dos ascendencias y los dos caminos de la Rastreadora.
+
+| Ejército | Comparado con La marabunta |
+|---|---|
+| La marabunta por el Camino del guerrero | 96 |
+| La marabunta con la Tiradora | 78 |
+| Lobos, saqueador domado y hormigas | 85 |
+| Lobos y avispas | 73 |
+| Granizo de viuda y Lluvia de espinas | 39 |
+| Periferia, con o sin La calamidad en camino | entre 20 y 30 |
+
+**A tener en cuenta.** Hasta la primera ascendencia no se puede comprar en la zona de la Hechicera, que es por donde empieza la ruta. La guía manda subir con el arco y devolver los puntos ese día. Los puntos de cada etapa son 66, 91 y 116, porque los seis de la ascendencia ya se tienen en campaña.
+
+**Sin comprobar.** Nada se ha jugado. El ejército es el del Hormiguero del Druida, así que lo que se vea en uno vale para el otro.
+
+**Siguiente paso.** La Hechicera y sus tres genios.

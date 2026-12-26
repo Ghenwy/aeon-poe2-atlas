@@ -89,9 +89,9 @@ def comprobar_portada(t, reducido):
     assert int(t.locator('#espiritu').input_value()) > 0, 'Cada etapa trae su Espíritu'
     # Lo que se marca en PathFinder se lee en la portada.
     t.evaluate("""localStorage.setItem('aeon-campaign-act1-v1', JSON.stringify(
-        {profiles: [{name: 'Prueba', zone: 'frey', status: {[Act1.critical[0].id]: 'done'}}], active: 0}))""")
+        {profiles: [{name: 'Prueba', zone: 'frey', status: {spirit: 'done'}}], active: 0}))""")
     t.reload(wait_until='load')
-    assert t.locator('#mejoras .firme').count() == 1
+    assert t.locator('#mejoras li').all_inner_texts() == ['Espíritu: 30 de 100', 'Pasivas de set de armas: 0 de 24', 'Mejoras permanentes: 1 de 31']
     assert '«Prueba»' in t.locator('#pendiente').inner_text()
 
 

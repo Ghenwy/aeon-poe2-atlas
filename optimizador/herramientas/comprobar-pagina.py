@@ -27,6 +27,14 @@ def lista(t):
     return [b.inner_text() for b in t.locator('#siguiente .toca b').all()]
 
 
+def en_el_centro(t, ancho):
+    """Lleva el árbol hasta la pasiva que toca y devuelve dónde ha quedado."""
+    t.get_by_role('button', name='Ver en el árbol').click()
+    t.wait_for_timeout(900)
+    caja, tapado = t.locator('#arbol').bounding_box(), t.locator('.lado').bounding_box()['width'] + 30 if ancho > 980 else 16
+    return caja['x'] + (tapado + caja['width'] - (40 if ancho > 980 else 16)) / 2, caja['y'] + (96 + caja['height'] - (56 if ancho > 980 else 24)) / 2
+
+
 def comprobar(t, ancho):
     ruta = t.evaluate("EJERCITOS.builds['bruja-tormenta'].ruta")
     seguido = "(id) => { const A = Arbol(ARBOL, PASIVAS); const p = A.pasiva(id, 'Witch'); return p.tipo === 4 ? 'Atributo' : p.es; }"
@@ -36,6 +44,14 @@ def comprobar(t, ancho):
     assert lista(t) == [como(0)]
     assert t.locator('#ejercito option').count() == t.evaluate('Object.keys(ATLAS.builds).length')
     assert t.locator('#ficha').is_hidden()
+
+    # La Rastreadora compra desde el inicio de otra clase, pero no antes de ascender
+    t.locator('#ejercito').select_option('exploradora-marabunta')
+    lista(t)
+    assert 'hasta tu primera ascendencia' in t.locator('#siguiente').inner_text()
+    assert t.locator('#llevas').get_attribute('max') == '116'
+    t.locator('#ejercito').select_option('bruja-tormenta')
+    assert lista(t) == [como(0)] and 'ascendencia' not in t.locator('#siguiente').inner_text() and t.locator('#llevas').get_attribute('max') == '110'
 
     # Un registro con dos personajes. Sale el último que tiene ejército y se puede cambiar
     sube(t, [['Sombra', 5, 0, [], []], ['Infernalista', 44, 5, ruta[:53], ['AscendancyWitch1Small7', 'AscendancyWitch1Notable7']]])
@@ -50,10 +66,7 @@ def comprobar(t, ancho):
     t.get_by_role('button', name='Ya lo he puesto').click()
     t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('54')")
     assert lista(t) == [como(54)]
-    t.get_by_role('button', name='Ver en el árbol').click()
-    t.wait_for_timeout(900)
-    caja, tapado = t.locator('#arbol').bounding_box(), t.locator('.lado').bounding_box()['width'] + 30 if ancho > 980 else 16
-    x, y = caja['x'] + (tapado + caja['width'] - (40 if ancho > 980 else 16)) / 2, caja['y'] + (96 + caja['height'] - (56 if ancho > 980 else 24)) / 2
+    x, y = en_el_centro(t, ancho)
     t.mouse.move(x, y)
     assert t.locator('.globo b').inner_text() == como(54)
     t.mouse.click(x, y)
@@ -89,6 +102,26 @@ def comprobar(t, ancho):
     lista(t)
     assert t.locator('#puntos').inner_text().startswith(str(antes[0]))
 
+    # Al volver a leer, los tres números siguen con su personaje. Y si lo lee otra página, esta se entera sola
+    sube(t, [['Infernalista', 47, 5, ruta[:56], ['AscendancyWitch1Small7', 'AscendancyWitch1Notable7']]])
+    t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('56')")
+    lista(t)
+    assert t.locator('#tiene-I').input_value() == '400' and re.search(r'Registro leído el \d+ de \w+, \d+:\d\d', t.locator('#leido').inner_text())
+    t.evaluate(f"(casos) => {{ const r = Resumen(); r.anota(({REGISTRO})(casos)); r.guarda(); }}", [['Infernalista', 48, 5, ruta[:57], []]])
+    t.reload()
+    lista(t)
+    assert t.locator('#puntos').inner_text().startswith('57') and t.locator('#tiene-I').input_value() == '400'
+    assert 'Zutano' not in t.evaluate('JSON.stringify(localStorage)')
+
+    # Si al resumen le falta el principio de un personaje, no cambia por uno a medias al que ya se conocía. A quien trae entero, sí
+    recorta = """([casos, desde]) => { const r = Resumen(); r.anota((%s)(casos).split('\\n').filter((l) => !(+(l.match(/Zutano .* nivel (\\d+)/) ?? [])[1] < desde)).join('\\n')); r.guarda();
+      for (const k of Object.keys(localStorage)) { const g = JSON.parse(localStorage[k]); if (g.texto) localStorage[k] = JSON.stringify({ ...g, recortado: true }); } }""" % REGISTRO
+    for casos, desde, quedan in (([['Infernalista', 50, 5, ruta[50:59], []]], 49, '57'), ([['Infernalista', 50, 5, ruta[:59], []]], 0, '59')):
+        t.evaluate(recorta, [casos, desde])
+        t.reload()
+        lista(t)
+        assert t.locator('#puntos').inner_text().startswith(quedan), (quedan, t.locator('#puntos').inner_text())
+
     # Alguien que se salió de la ruta: dos caminos, y el que se elige se ve en el árbol
     fuera = t.evaluate("() => { const A = Arbol(ARBOL, PASIVAS), T = [A.clase('Witch').inicio]; for (const x of T) for (const v of A.vecinos[x]) if (T.length < 36 && !T.includes(v) && A.sePuedePoner(v)) T.push(v); return T.slice(1); }")
     sube(t, [['Bruja', 36, 0, fuera, []]])
@@ -112,9 +145,32 @@ def comprobar(t, ancho):
     t.wait_for_timeout(5000)
     assert 'Todavía no hemos calculado' in t.locator('#siguiente').inner_text() and t.locator('#nota').inner_text() == '?' and t.locator('#al-juego').is_hidden()
 
-    # Un código de Path of Building, y uno que no lo es
+    # Olvidar lo borra todo, también lo que leerían las demás páginas
+    assert t.evaluate('!!Resumen.lee()')
+    t.get_by_role('button', name='Olvidar mi registro').click()
+    t.locator('#entrar').wait_for()
+    assert t.locator('#leido').is_hidden() and not t.evaluate('!!Resumen.lee()')
+    t.reload()
+    t.locator('#entrar').wait_for()
+
+    # La Rastreadora ya ascendida: sus seis puntos de más cuentan, y quitar una pasiva no se lleva las que cuelgan del otro inicio
+    suya = t.evaluate("EJERCITOS.builds['exploradora-marabunta']")
+    sube(t, [['Rastreadora', 35, 0, suya['ruta'][:40], [x[0] for x in suya['ascendencia'][:4]]]])
+    lista(t)
+    assert 'Rastreadora, nivel 35' == t.locator('#nombre').inner_text() and '40 puntos en el árbol, todos gastados' in t.locator('#puntos').inner_text()
+    assert not re.search('más pasivas que puntos|primera ascendencia', t.locator('#siguiente').inner_text())
+    x, y = en_el_centro(t, ancho)
+    for cuantos in ('41', '40'):
+        t.mouse.click(x, y)
+        t.wait_for_function(f"document.querySelector('#puntos').textContent.startsWith('{cuantos} ')")
+    sube(t, [['Tiradora', 35, 0, suya['ruta'][:3], ['AscendancyRanger1Small1']]])
+    t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('3 ')")
+    lista(t)
+    assert 'solo puede comprar la Rastreadora' in t.locator('#siguiente').inner_text() and 'te sirve igual' not in t.locator('#siguiente').inner_text() and t.locator('#devolver').is_hidden()
     t.locator('#olvidar').click()
     t.locator('#entrar').wait_for()
+
+    # Un código de Path of Building, y uno que no lo es
     t.get_by_text('Tengo un código').click()
     t.locator('#codigo').fill('esto no es un código')
     t.locator('#usar-codigo').click()

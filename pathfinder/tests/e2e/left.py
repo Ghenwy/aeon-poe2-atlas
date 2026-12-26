@@ -1,0 +1,214 @@
+"""«¿Qué me dejo atrás?» in the guide. Chromium with a simulated reader, and the web
+version with an invented Client.txt. Needs dist/ (--native) and site/."""
+import json
+import os
+from pathlib import Path
+import tempfile
+from windows import ROOT, expect, sync_playwright
+
+ACT1 = "G1_1 G1_town G1_2 G1_4 G1_5 G1_6 G1_7 G1_8 G1_9 G1_11".split()
+WITCH = ["Bruja", 14, ACT1, ["G1_11"], [], "aaaaaaaaaaaaaaaa"]
+BRIDGE = """
+window.test={queue:[],history:JSON.parse(sessionStorage.history||'null')||%s};
+window.__TAURI__={core:{invoke:async command=>{
+  if(['resume_log','hud_available','one_available','panel_size'].includes(command))return true;
+  if(command==='log_history')return test.history;
+  if(command==='poll_log')return test.queue.shift()||[false,null,[],[],[]];
+  return false;
+}}};
+""" % json.dumps(WITCH)
+
+
+def send(page, scene=None, areas=(), points=(), feats=()):
+    page.evaluate("row=>new Promise(done=>{test.queue.push(row);const t=setInterval(()=>{if(!test.queue.length){clearInterval(t);setTimeout(done,60)}},20)})",
+                  [False, scene, list(areas), list(points), list(feats)])
+
+
+def reopen(page, history):
+    page.evaluate("h=>sessionStorage.history=JSON.stringify(h)", history)
+    page.reload()
+
+
+def exercise(page):
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("request", lambda r: errors.append(r.url) if r.url.startswith("http") else None)
+    page.add_init_script(BRIDGE)
+    page.goto((ROOT / "dist/index.html").as_uri())
+    offer, stops, notice = page.locator("#recovered"), page.locator("#leftStops summary"), page.locator("#leftNotice")
+
+    # The player says once which profile the log belongs to.
+    expect(offer).to_contain_text("tu Bruja de nivel 14 sin marcar en «Bruja»")
+    page.click("#applyRecovered")
+    expect(offer).to_be_hidden()
+    expect(page.locator("#leftCount")).to_contain_text("1 de ")
+    send(page, "Terrenos de caza", ["G1_11"])
+    expect(stops.first).to_contain_text("Villafrey")
+    expect(page.locator("#leftStops > li").first).to_contain_text("Se entra desde donde estás")
+
+    # Selling in town says nothing. Moving on without the detour does, once.
+    send(page, "Campamento de Sierraclara", ["G1_town"])
+    expect(notice).to_be_hidden()
+    send(page, "Tierras de cultivo de Ogham", ["G1_13_1"])
+    expect(notice).to_contain_text("+30 de espíritu en Villafrey")
+    assert "cuervo" not in notice.inner_text().lower()
+    send(page, "Pueblo de Ogham", ["G1_13_2"])
+    expect(notice).not_to_contain_text("Villafrey")
+    # Una's lute is one door back. The spirit is the best trip after it.
+    expect(stops.nth(0)).to_contain_text("Tierras de cultivo de Ogham")
+    expect(stops.nth(1)).to_contain_text("Villafrey")
+    expect(page.locator("#leftStops > li").nth(1)).to_contain_text("Viaja a Terrenos de caza y entra desde allí")
+
+    # Both ways of settling a reward say where the mark comes from.
+    send(page, None, [], [], ["FRGemSkull1@G1_12"])
+    expect(page.locator("#leftCount")).to_contain_text("2 de ")
+    # The ring of the passive tree settles at a glance what the log cannot prove.
+    check = page.locator("#leftCheck > summary")
+    expect(check).to_have_text("Confirmar 1 de un vistazo")
+    check.click()
+    ring = page.locator("#leftRing")
+    assert ring.locator("button").count() >= 16
+    expect(ring.get_by_label("Villafrey")).to_have_attribute("aria-pressed", "true")
+    ring.get_by_label("Sierraclara").click()
+    expect(page.locator("#leftCount")).to_contain_text("3 de ")
+    expect(check).to_have_text("Todo confirmado")
+    ring.get_by_label("Sierraclara").click()
+    expect(page.locator("#leftCount")).to_contain_text("2 de ")
+    page.locator("#leftStops > li").filter(has_text="Sierraclara").locator("summary").click()
+    page.locator("#leftStops > li").filter(has_text="Sierraclara").get_by_role("button", name="Ya la tengo").click()
+    page.locator("#leftDone summary").click()
+    done = page.locator("#leftDone li")
+    expect(done.filter(has_text="espíritu")).to_contain_text("Lo dice el registro")
+    expect(done.filter(has_text="hielo")).to_contain_text("Lo marcaste tú")
+
+    # Opened again, the character is recognised and nothing is asked.
+    later = WITCH[:1] + [16, ACT1 + ["G1_13_1", "G1_13_2", "G1_14"], ["G1_11", "G1_13_1"], []] + WITCH[5:]
+    reopen(page, later)
+    expect(page.locator("#alert")).to_contain_text("del registro en «Bruja»")
+    expect(offer).to_be_hidden()
+    expect(page.locator("#leftCount")).to_contain_text("4 de ")
+    assert page.evaluate("current().level===16&&current().status.executioner==='done'")
+
+    # Another character gets a profile of its own, and coming back finds the first.
+    reopen(page, ["Duelista", 3, ["G1_1", "G1_town", "G1_2"], [], [], "bbbbbbbbbbbbbbbb"])
+    expect(offer).to_contain_text("El registro es de otro personaje, tu Duelista de nivel 3")
+    page.click("#applyRecovered")
+    expect(page.locator("#profile option:checked")).to_have_text("Duelista 2")
+    expect(page.locator("#leftCount")).to_contain_text("0 de ")
+    reopen(page, later)
+    expect(page.locator("#profile option:checked")).to_have_text("Bruja")
+    expect(page.locator("#leftCount")).to_contain_text("4 de ")
+
+    # Over the game only one line is left, and it opens the panel.
+    line = page.locator("#leftLine")
+    page.click("#compact")
+    expect(line).to_be_hidden()
+    expect(page.locator("#leftEmpty")).to_contain_text("Nada pendiente hasta aquí")
+    page.evaluate("setStatus('beira','unknown')")
+    expect(line).to_have_text("Te dejas 1 · Sierraclara: +10 % de resistencia al hielo")
+    # Two short lines at most, whatever the reward is called.
+    assert line.bounding_box()["height"] < 70, line.bounding_box()
+    line.click()
+    expect(page.locator("#left")).to_be_visible()
+
+    # A damaged profile loses the damage, not the progress.
+    page.evaluate("()=>{const d=JSON.parse(localStorage.getItem(storageKey));d.profiles[0].visited=['frey','x',7];d.profiles[0].proof='no';localStorage.setItem(storageKey,JSON.stringify(d))}")
+    reopen(page, ["Bruja", 16, [], [], [], "cccccccccccccccc"])
+    expect(page.locator("#leftCount")).to_contain_text("3 de ")
+    assert page.evaluate("JSON.stringify([profiles[0].visited,profiles[0].proof])") == '[["frey"],{}]'
+    assert not errors, errors
+    print("OK: linked once, followed on its own, told on moving on, two characters and compact line")
+
+
+def web(page, folder):
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("request", lambda r: errors.append(r.url) if r.url.startswith("http") else None)
+    log = Path(folder) / "Client.txt"
+
+    def write(name, kind, level, areas, books=()):
+        lines = ["[INFO Client 7] Connected to x.login.pathofexile2.com in 9ms."]
+        for code in areas:
+            lines += [f'[DEBUG Client 7] Generating level 9 area "{code}" with seed 3', "[INFO Client 7] [SCENE] Set Source [(null)]"]
+            if code in books:
+                lines.append("[INFO Client 7] : Has recibido 2 puntos de habilidad pasiva de set de armas.")
+        lines += ["[INFO Client 7] [SCENE] Set Source [Mansión de Ogham]", f"[INFO Client 7] : {name} ({kind}) es ahora nivel {level}",
+                  "[INFO Client 7] #otro: Achivement stored: FRGemSkull1"]
+        with log.open("a", encoding="utf-8", newline="") as file:
+            file.writelines("2026/12/24 10:00:00 1 a " + line + "\r\n" for line in lines)
+
+    act1 = ACT1 + ["G1_13_1", "G1_13_2", "G1_14", "G1_15"]
+    write("Primera", "Duelista", 5, ACT1[:4])
+    write("Segunda", "Bruja", 16, act1, ["G1_11"])
+    page.goto((ROOT / "site/index.html").as_uri())
+    expect(page.locator("#leftFile")).to_be_visible()
+    with page.expect_file_chooser() as chosen:
+        page.click("#leftFile")
+    chosen.value.set_files(log)
+    expect(page.locator("#recovered")).to_contain_text("tu Bruja de nivel 16 sin marcar en «Bruja»")
+    expect(page.locator("#runs option")).to_have_text(["Bruja · nivel 16", "Duelista · nivel 5"])
+    page.click("#applyRecovered")
+    expect(page.locator("#leftCount")).to_contain_text("1 de ")
+    page.locator("#leftStops summary").first.wait_for()
+    names = page.locator("#leftStops summary h4").all_inner_texts()
+    assert any("Villafrey" in n for n in names) and any("Mansión de Ogham" in n for n in names), names
+    # The book of Una left no line in a log which starts with the character.
+    expect(page.locator("#leftStops > li").filter(has_text="Tierras de cultivo")).to_contain_text("El registro no tiene su aviso")
+    assert page.locator("#leftStops a").first.get_attribute("href").startswith("https://poe2db.tw/")
+    assert "Segunda" not in page.evaluate("localStorage.getItem(storageKey)")
+    page.select_option("#runs", "1")
+    expect(page.locator("#recovered")).to_contain_text("otro personaje, tu Duelista de nivel 5")
+    # Read again after playing: nothing to answer.
+    write("Segunda", "Bruja", 17, ["G2_1"], [])
+    page.set_input_files("#file", log)
+    expect(page.locator("#alert")).to_contain_text("del registro en «Bruja»")
+    expect(page.locator("#recovered")).to_be_hidden()
+    assert page.evaluate("current().status.count==='done'&&current().level===17")
+    # The answer is kept. Nothing is asked again until some page reads more.
+    expect(page.locator("#leftRead")).to_contain_text("Registro leído el")
+    assert "Segunda" not in page.evaluate("JSON.stringify(localStorage)")
+    page.reload()
+    expect(page.locator("#leftCount")).to_contain_text("1 de ")
+    expect(page.locator("#recovered")).to_be_hidden()
+    elsewhere = "text=>{const r=Resumen();r.anota(text);r.guarda()}"
+    write("Segunda", "Bruja", 18, ["G2_2"], [])
+    page.evaluate(elsewhere, log.read_text(encoding="utf-8"))
+    page.reload()
+    expect(page.locator("#alert")).to_contain_text("del registro en «Bruja»")
+    assert page.evaluate("current().level===18")
+    assert page.locator("#title").inner_text() == page.evaluate("Mission.plans.get(Areas.zone('G2_2')).name")
+    write("Tercera", "Monje", 6, ["G1_1"], [])
+    page.evaluate(elsewhere, log.read_text(encoding="utf-8"))
+    page.reload()
+    expect(page.locator("#recovered")).to_contain_text("tu Monje de nivel 6")
+    page.click("#skipRecovered")
+    page.reload()
+    expect(page.locator("#recovered")).to_be_hidden()
+    # Forgetting it keeps the marks and leaves nothing for the other pages.
+    page.click("#forgetDigest")
+    expect(page.locator("#leftRead")).to_be_hidden()
+    assert page.evaluate("Resumen.lee()===null")
+    expect(page.locator("#leftCount")).to_contain_text("1 de ")
+    # A file without the game's lines is refused without losing anything.
+    log.write_text("hola\n", encoding="utf-8")
+    page.set_input_files("#file", log)
+    expect(page.locator("#logState")).to_contain_text("Sin personajes que reconocer")
+    expect(page.locator("#leftCount")).to_contain_text("1 de ")
+    assert not errors, errors
+    print("OK: a chosen Client.txt is read whole, two characters, read again, shared, forgotten and nothing sent")
+
+
+if __name__ == "__main__":
+    os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(ROOT.parent / "atlas/browsers"))
+    with sync_playwright() as runtime:
+        browser = runtime.chromium.launch()
+        for width in (1180, 400):
+            page = browser.new_context(viewport={"width": width, "height": 580}).new_page()
+            page.set_default_timeout(4000)
+            exercise(page)
+            with tempfile.TemporaryDirectory() as folder:
+                # The wall of lights is not part of this test and is slow without a graphics card.
+                page = browser.new_context(viewport={"width": width, "height": 800}, reduced_motion="reduce").new_page()
+                page.set_default_timeout(8000)
+                web(page, folder)
+        browser.close()

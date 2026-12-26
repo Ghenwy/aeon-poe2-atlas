@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="../portal/css/aeon.css">
 <link rel="stylesheet" href="src/guide.css">
 <link rel="stylesheet" href="src/companion.css">
+<link rel="stylesheet" href="src/mission.css">
+<link rel="stylesheet" href="src/permanents.css">
 </head>
 <body>
 <header class="cabecera"><a class="marca brand" href="../portal/index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase alpha">En desarrollo</span><nav class="web" aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="../optimizador/index.html">Optimizador</a><a href="../portal/index.html#filtros">Filtros</a><a href="./index.html" aria-current="page">PathFinder</a><a href="../portal/bestiario.html">Bestiario</a></nav></header>
@@ -53,6 +55,7 @@
     <section>
       <div class="row"><span class="kicker" id="zoneInfo"></span><span id="source"></span></div>
       <h2 id="title"></h2>
+      <button type="button" id="leftLine" class="aviso" title="Ver qué te dejas atrás" hidden></button>
       <div id="companion">
         <div id="panelInstrument"></div>
         <div id="itinerary"></div>
@@ -128,13 +131,36 @@
       <div class="row foot"><button id="forward">Siguiente mapa →</button><button id="allTasks">Objetivos de la zona</button></div>
     </section>
     <aside>
+      <div id="left">
+        <h3 class="filete">¿Qué me dejo atrás? <span id="leftCount"></span></h3>
+        <progress id="leftMeter" value="0" aria-label="Mejoras permanentes recogidas"></progress>
+        <div class="web">
+          <button type="button" id="leftFile" class="boton chico">Leer mi Client.txt</button>
+          <p class="menor">Elige el registro del juego y se marca solo lo que ya tienes. Se lee aquí, en tu navegador, y no se envía. En Steam está en <span class="ruta">steamapps/common/Path of Exile 2/logs</span>.</p>
+          <p id="leftRead" class="menor" hidden><span id="leftReadDate"></span> Se guarda un resumen sin nombres ni chat, que también usa el <a href="../optimizador/index.html">optimizador</a>. <button type="button" id="forgetDigest" class="enlace">Olvidarlo</button></p>
+          <label id="runsRow" hidden>Personaje del registro <select id="runs"></select></label>
+        </div>
+        <p id="leftNotice" class="aviso" role="status" hidden></p>
+        <details id="leftCheck" hidden><summary></summary>
+          <p class="menor">Abre en el juego el árbol de pasivas. Alrededor del centro están las mejoras de campaña, en estas mismas posiciones. Pulsa aquí las que ya tengas.</p>
+          <div id="leftRing" role="group" aria-label="Mejoras de campaña, como en el árbol de pasivas"></div>
+        </details>
+        <p id="leftOrder" class="menor" hidden>Primero lo que tienes a mano. Después, lo que más te aporta.</p>
+        <ol id="leftStops" class="paradas"></ol>
+        <p id="leftEmpty"></p>
+        <button type="button" id="allPermanents" class="boton chico hueco" hidden>Ver todas las mejoras</button>
+        <details id="leftDone" hidden><summary></summary><ul></ul></details>
+        <p class="menor">Se lee de Client.txt: las zonas, tu clase y nivel, los avisos de los libros de pasivas y los logros. El juego no apunta resistencias, vida ni maná, y el espíritu solo la primera vez en tu cuenta. Eso lo confirmas tú.</p>
+      </div>
+      <details id="actBook"><summary>Las mejoras de este acto <b id="total"></b></summary>
       <div id="permanentBook">
-      <div class="row"><div class="kicker">Permanentes · Acto I</div><b id="total"></b></div>
+      <div class="kicker">Permanentes · Acto I</div>
       <progress id="meter" max="5" value="0" aria-label="Recompensas confirmadas"></progress>
       <div id="perks"></div>
       <small>Selecciona una recompensa para trazar su recorrido. Marca «Completado» solo cuando hayas recibido la mejora.</small>
       </div>
       <div id="chapterRewards" hidden></div>
+      </details>
       <div id="variations" hidden></div>
     </aside>
   </div>
@@ -157,10 +183,10 @@
     <textarea id="localReport" aria-label="Observaciones guardadas en este dispositivo" rows="6" readonly hidden></textarea>
   </details>
   <details id="log"><summary>Detectar zona desde Client.txt · Opcional</summary>
-    <p>Elige el registro local del juego. Usamos la zona, su código y los avisos de puntos de pasiva de set para marcar los pasos que el registro demuestra. El espíritu, las resistencias y la vida no quedan registrados y los confirmas tú. No sube datos ni guarda líneas de chat.</p>
+    <p>Elige el registro local del juego. Usamos las zonas y su código, tu clase y nivel, los avisos de puntos de pasiva de set y los logros para marcar los pasos que el registro demuestra. Las resistencias, la vida y el maná no quedan registrados y los confirmas tú. El espíritu, solo la primera vez en tu cuenta. No sube datos ni guarda líneas de chat ni el nombre del personaje.</p>
     <div class="web">
-      <p>En navegador se consulta una vez el último tramo del archivo (256 KiB). No hay seguimiento en directo.</p>
-      <label>Consultar última escena <input type="file" id="file" accept=".txt"></label>
+      <p>En navegador se lee el archivo entero, una vez y sin enviarlo. No hay seguimiento en directo. Para ponerlo al día, vuelve a elegirlo. Se guarda un resumen sin nombres ni chat para no pedirlo en cada página de AEON.</p>
+      <label>Leer mi Client.txt <input type="file" id="file" accept=".txt"></label>
     </div>
     <div id="native" hidden>
       <p>Zona automática recuerda en este equipo la ruta que elijas. Al abrir busca la última escena en los 256 KiB finales de un registro activo en los últimos 15 minutos. Puede ser de otra sesión. Comprueba el personaje y la zona. La alternativa de una sola sesión espera al siguiente cambio.</p>
@@ -243,6 +269,12 @@
 </dialog>
 <dialog id="warning"><h2>Antes de avanzar</h2><p id="unclaimed"></p>
 <div class="row"><button id="back">Volver</button><button id="prioritize">Ver permanentes</button><button class="gold" id="leave">Continuar</button></div></dialog>
+<dialog id="permanents" aria-labelledby="permanentsTitle">
+  <div class="row"><h2 id="permanentsTitle">Mejoras permanentes</h2><button type="button" id="closePermanents">Cerrar</button></div>
+  <p id="permanentTotals" role="status"></p>
+  <div id="permanentList"><div id="permanentActs"></div>
+  <small>Comprobadas el 26-12-2026 con el juego 1.0.1, PoE2DB y el árbol de pasivas de GGG. <a class="web" href="https://github.com/Ghenwy/aeon-poe2-atlas/blob/main/pathfinder/docs/mejoras.md">Fuentes y dudas ↗</a></small></div>
+</dialog>
 <dialog id="create"><form id="profileForm">
 <h2>Nuevo personaje</h2><p>Usa un alias local, por ejemplo «Bruja · Liga 1».</p>
 <input id="alias" required maxlength="40" placeholder="Alias y liga" aria-label="Alias y liga">
@@ -250,7 +282,7 @@
 </form></dialog>
 <script src="../portal/js/aeon.js"></script><script src="../portal/js/escena.js"></script>
 <script src="src/navigation.js"></script><script src="src/catalog.js"></script><script src="src/atlas-panel.js"></script>
-<script src="src/act1.js"></script><script src="src/progress.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
-<script src="src/itineraries.js"></script><script src="src/mission.js"></script>
-<script src="src/instrument.js"></script><script src="src/companion.js"></script><script src="src/guide.js"></script>
+<script src="../portal/js/resumen.js"></script><script src="src/act1.js"></script><script src="src/areas.js"></script><script src="src/permanents.js"></script><script src="src/progress.js"></script><script src="src/journal.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
+<script src="src/itineraries.js"></script><script src="src/mission.js"></script><script src="src/left.js"></script><script src="src/left-panel.js"></script>
+<script src="src/instrument.js"></script><script src="src/companion.js"></script><script src="src/guide.js"></script><script src="src/permanents-panel.js"></script>
 </body></html>

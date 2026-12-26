@@ -53,6 +53,8 @@ function Arbol(dibujo, pasivas) {
     sePuedePoner: (id) => id in dibujo.n && dibujo.n[id][2] !== INICIO,
     // Las que dan nombre a un tramo de la ruta
     esMeta: (id, en) => [NOTABLE, CLAVE, JOYA].includes(pasiva(id, en).tipo),
+    // Los puntos que da una pasiva de ascendencia, por su clave
+    concede: (clave) => pasivas.conceden[clave] ?? 0,
     receta: (id) => (pasivas.recetas[id] || []).map((i) => pasivas.emociones[i]),
   };
 }

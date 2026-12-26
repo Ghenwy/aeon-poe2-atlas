@@ -52,19 +52,23 @@
     try {
       const { profiles, active } = JSON.parse(localStorage.getItem("aeon-campaign-act1-v1"));
       const p = profiles[active] ?? profiles[0];
-      return Act1.critical.some((g) => p.status[g.id]) ? p : null;
+      return Permanents.list.some((m) => p.status[m.key]) ? p : null;
     } catch { return null; }
   }
-  const p = perfil(), hecha = (g) => p?.status[g.id] === "done", faltan = Act1.critical.filter((g) => !["done", "skip", "na"].includes(p?.status[g.id]));
-  $("mejoras").replaceChildren(...Act1.critical.map((g) => {
+  const p = perfil(), estado = p?.status ?? {}, { spirit, passive } = Permanents.totals(estado), hechas = Permanents.list.filter((m) => estado[m.key] === "done").length;
+  $("mejoras").replaceChildren(...[["Espíritu", spirit.got, spirit.total], ["Pasivas de set de armas", passive.got, passive.total], ["Mejoras permanentes", hechas, Permanents.list.length]].map(([que, tiene, hay]) => {
     const li = document.createElement("li");
-    li.className = hecha(g) ? "estado firme" : "estado";
-    li.textContent = `${g.reward}, ${Act1.atlas[g.zone].es}${hecha(g) ? ". Hecho" : ""}`;
+    li.className = tiene === hay ? "estado firme" : "estado";
+    li.textContent = `${que}: ${p ? `${tiene} de ${hay}` : hay}`;
     return li;
   }));
-  if (p) $("pendiente").textContent = faltan.length
-    ? `A «${p.name}» le ${faltan.length === 1 ? "falta una mejora" : `faltan ${faltan.length} mejoras`} del acto I. La primera: ${faltan[0].reward}, en ${Act1.atlas[faltan[0].zone].es}.`
-    : `«${p.name}» no se deja ninguna mejora del acto I.`;
+  if (p) {
+    /* Las mismas reglas que el panel de PathFinder: solo cuenta lo que la campaña ya ha dejado atrás. Un perfil sin registro solo sabe su zona */
+    const atras = Left.review({ ...p, visited: p.visited?.length ? p.visited : [p.zone] }, null).behind.flatMap((s) => s.items);
+    $("pendiente").textContent = atras.length
+      ? `A «${p.name}» le ${atras.length === 1 ? "queda una mejora" : `quedan ${atras.length} mejoras`} atrás por recoger o confirmar. La que más le conviene: ${atras[0].gain} (${atras[0].source}).`
+      : `«${p.name}» no se ha dejado ninguna mejora por el camino.`;
+  }
 
   /* El camino de las siete preguntas se dibuja como una ruta del árbol: línea viva hasta donde se puede llegar hoy. */
   const camino = $("camino"), pasos = [...camino.children], svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), LADO = [50, 26, 56, 34, 60, 28, 48];

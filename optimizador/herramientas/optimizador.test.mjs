@@ -5,6 +5,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
 import {deflateSync} from 'node:zlib';
 
 const AQUI = dirname(fileURLToPath(import.meta.url)), RAIZ = join(AQUI, '../..'), lee = f => readFileSync(join(RAIZ, f), 'utf8'), pide = createRequire(import.meta.url);
@@ -44,11 +45,18 @@ test('el motor del navegador da las mismas cuentas que el original', {skip: !exi
   }
 });
 
-// Cada punto tiene que tocar otro ya comprado, sin repetir ninguno
-function seCompra(clase, lista, texto) {
-  const tiene = new Set([A.clase(clase).inicio]);
+// Cada punto tiene que tocar otro ya comprado, sin repetir ninguno. La Rastreadora empieza también por el inicio de otra clase
+function seCompra(clase, lista, texto, raices = []) {
+  const tiene = new Set([clase, ...raices].map(c => A.clase(c).inicio));
   lista.forEach((id, i) => { assert.ok(!tiene.has(id), `${texto}: el punto ${i + 1} se repite`); assert.ok(A.vecinos[id].some(v => tiene.has(v)), `${texto}: el punto ${i + 1} no toca nada comprado`); tiene.add(id); });
 }
+
+test('cada ruta se puede comprar punto a punto desde los inicios de su ejército, y con más nivel no se acaba', () => {
+  for (const [id, b] of builds) {
+    const raices = b.op?.raices, tope = 123 + b.N1 - 60, {tal} = plan({ejercito: id, pasivas: b.ruta, puntos: tope, ...rapido});
+    seCompra(b.clase, b.ruta, id, raices); seCompra(b.clase, tal.ruta, `${id}, hasta el final`, raices); assert.equal(tal.ruta.length, tope, id);
+  }
+});
 
 test('quien sigue la guía recibe el resto de la guía, sin recalcular nada', () => {
   for (const [id, b] of builds) for (const n of [0, 1, 37, 60, 61, b.ruta.length - 1]) {
@@ -117,6 +125,11 @@ test('del registro salen clase, nivel, puntos y pasivas, aunque llegue a trozos'
   assert.equal(PASIVAS.deAscendencia.AscendancyWitch1Notable10, 'Cancerbero leal');
 });
 
+test('los puntos que da la ascendencia cuentan como suyos', () => {
+  const b = EJERCITOS.builds['exploradora-marabunta'], suyas = b.ascendencia.slice(0, 4).map(x => x[0]), alguien = (n, asc) => personajes(entra() + sube('Uno', 'Ranger', 2) + sube('Uno', 'Rastreadora', 30) + b.ruta.slice(0, n).map(pone).join('') + asc.map(pone).join(''))[0];
+  assert.deepEqual([alguien(20, suyas).puntos, alguien(20, suyas).concedidos], [35, 6]); assert.deepEqual([alguien(20, []).puntos, alguien(20, []).concedidos], [29, 0]);
+});
+
 test('el chat no puede poner pasivas ni subir niveles', () => {
   const dice = t => linea(t), falso = 'Successfully allocated passive skill id: spells18, name: x';
   const [p] = personajes(entra() + sube('Uno', 'Bruja', 2) + pone(ruta[0]) + dice(`#Otro: ${falso}`) + dice(`Otro: ${falso}`) + dice('@From Otro: : Uno (Bruja) es ahora nivel 90') + dice('%Otro: : Has recibido 2 puntos de habilidades pasivas.') + dice('Otro: ] [INFO Client 1] ' + falso));
@@ -128,6 +141,19 @@ test('cada partida va a su personaje, también si solo entró a recolocar puntos
   const l = personajes(entra() + sube('Uno', 'Bruja', 2) + sube('Uno', 'Bruja', 3) + ruta.slice(0, 2).map(pone).join('') + sube('Vecino', 'Monje', 80) + entra() + sube('Dos', 'Duelist', 2) + pone(duelista[0]) + entra() + quita(ruta[1]) + pone(ruta[1]) + pone(ruta[2]));
   assert.deepEqual(l.map(p => [p.clase, p.nivel, p.pasivas]), [['Witch', 3, ruta.slice(0, 3)], ['Duelist', 2, [duelista[0]]]]);
   assert.ok(!JSON.stringify(l).includes('Uno'), 'el nombre del personaje no sale del lector');
+});
+
+test('a través del resumen común sale lo mismo, y cada personaje con su número', () => {
+  const Resumen = vm.runInNewContext(lee('portal/js/resumen.js') + ';Resumen', {TextEncoder}), pasa = texto => { const r = Resumen(); r.anota(texto); return personajes(r.texto()); };
+  const texto = entra() + sube('Uno', 'Bruja', 2) + ruta.slice(0, 9).map(pone).join('') + quita(ruta[8]) + linea(': Has recibido 2 puntos de habilidades pasivas.') + pone('AscendancyWitch1Notable10') + linea('#Otro: hola') + entra() + sube('Dos', 'Duelist', 7) + pone(EJERCITOS.builds['duelista-escudero'].ruta[0]) + entra() + pone(ruta[8]) + entra() + sube('Uno', 'Infernalista', 9);
+  const directo = personajes(texto), resumido = pasa(texto);
+  assert.deepEqual(resumido.map(({id, ...p}) => p), directo.map(({id, ...p}) => p)); assert.equal(directo.length, 2);
+  assert.deepEqual(directo.map(p => p.id), [null, null], 'leído sin resumir, el nombre no se da ni cambiado'); assert.ok(resumido.every(p => /^[0-9a-f]{16}$/.test(p.id))); assert.notEqual(resumido[0].id, resumido[1].id);
+  // Con años de mapas en medio, tampoco se pierde lo que puso al principio
+  const zona = c => linea(`Generating level 80 area "${c}" with seed 54321`), mapas = Array.from({length: 9000}, (_, k) => zona(`Map${k % 90}`) + (k % 60 ? '' : entra() + sube('Uno', 'Infernalista', 9))).join('');
+  assert.deepEqual(pasa(texto + mapas).map(({id, cuando, ...p}) => p), personajes(texto + mapas).map(({id, cuando, ...p}) => p));
+  // El número es siempre el mismo: así se reconoce a cada uno al volver a leer
+  assert.equal(pasa(texto + entra() + sube('Uno', 'Infernalista', 10) + sube('Vecino', 'Monje', 80))[0].id, resumido[0].id);
 });
 
 test('un registro que empieza tarde lo dice', () => { assert.equal(personajes(entra() + sube('Uno', 'Witch', 40) + pone(ruta[0]))[0].entero, false); });
@@ -143,7 +169,7 @@ test('un código de Path of Building trae el personaje y su ficha', async () => 
 test('cada ejército tiene su archivo para el juego, sin las pasivas del árbol y con las de su ascendencia', () => {
   const claves = new Set(PASIVAS.claves.split(' ')); new Function('window', builds.map(([id]) => lee(`optimizador/datos/juego/${id}.js`)).join('\n'))(ventana);
   for (const [id] of builds) { const f = ventana.JUEGO[id]; assert.ok(f.passives.length >= 8 && f.passives.every(p => p.id.startsWith('Ascendancy')), id); assert.ok(f.skills.length && f.ascendancy, id); assert.ok(!f.passives.some(p => claves.has(p.id))); }
-  // El juego llama a cada pasiva por la clave de su clase, y así van en los archivos de las guías
+  // El juego llama a cada pasiva por la clave del árbol base, y así van en los archivos de las guías
   const guia = JSON.parse(lee(`guias/builds/${WITCH}.build`)).passives.slice(0, ruta.length).map(p => p.id); assert.deepEqual(ruta.map(i => A.clave(i)), guia);
 });
 

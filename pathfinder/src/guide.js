@@ -33,7 +33,14 @@ function load(){
       && !Array.isArray(p.status) && Object.values(p.status).every(k=>Object.hasOwn(statuses,k));
     if(!Array.isArray(data.profiles)||!data.profiles.length||!data.profiles.every(valid))throw Error();
     // Upgrade alpha.2 preferences without resetting journal entries.
-    profiles=data.profiles.map(p=>({...p,scope:p.scope==='act'?'act':'zone',sort:p.sort==='near'?'near':'priority'}));
+    profiles=data.profiles.map(p=>({...p,scope:p.scope==='act'?'act':'zone',sort:p.sort==='near'?'near':'priority',
+      visited:Array.isArray(p.visited)?p.visited.filter(id=>Areas.ids.includes(id)):[],
+      proof:p.proof&&typeof p.proof==='object'&&!Array.isArray(p.proof)?p.proof:{}}));
+    // The three tattoos of the Halls used to be a single step.
+    for(const {status} of profiles)if(status['mission.totems']){
+      for(const id of ['tawhoa','tasalio','ngamahu'])status['mission.'+id]??=status['mission.totems'];
+      delete status['mission.totems'];
+    }
     if(Number.isInteger(data.active)&&profiles[data.active])active=data.active;
   }catch{
     readable=false;
@@ -57,16 +64,28 @@ function update(fields){
   Object.assign(current(),fields);
   save(); render();
 }
-function setStatus(id,value){
+function setStatus(id,value,proof){
   current().status[id]=value;
+  if(proof)current().proof[id]=proof;
+  else delete current().proof[id];
+  left.settle();
   if(current().mode==='focus' && current().target===id && ['done','na','skip'].includes(value)){
     current().mode='explore';
   }
   save();render();
 }
+// The digest being looked at. One already answered is not asked about again.
+const digestKey='aeon-pathfinder-registro';
+let digestDate=null;
+function digestAnswered(){
+  if(digestDate)try{localStorage.setItem(digestKey,digestDate);}catch{/* It asks again next time. */}
+}
 // Evidence from the game's own log only ever adds "done". The player sees
 // what was marked and can correct it like any other step.
 let lastRun=null,notice,noticeText='';
+function enter(id){
+  if(id&&!current().visited.includes(id))current().visited.push(id);
+}
 function announce(text){
   // Never replace a warning, such as progress that could not be saved.
   if(![noticeText,''].includes($('alert').textContent))return;
@@ -79,22 +98,55 @@ function stepName(id){
 }
 function credit(ids,proof='el registro'){
   if(!ids.length)return;
-  for(const id of ids)setStatus(id,'done');
+  for(const id of ids)setStatus(id,'done',proof);
   announce('Marcado por '+proof+' en «'+current().name+'» · '+ids.map(stepName).join(' · '));
 }
-// Past progress is only offered. The log cannot tell which profile it fits.
+// The log of one character. The player says once which profile it is. From
+// then on it is recognised by its number and followed without asking.
+function adopt(run){
+  const profile=current(),ids=Progress.proven(run.areas,run.points,profile.status,run.feats);
+  for(const id of ids){profile.status[id]='done';profile.proof[id]='el registro';}
+  for(const code of run.areas)enter(Areas.zone(code));
+  Object.assign(profile,{hero:run.id,level:run.level,whole:run.areas.includes('G1_1')});
+  digestAnswered();
+  left.settle();save();render();
+  if(ids.length)announce(ids.length+(ids.length===1?' paso recuperado':' pasos recuperados')+' del registro en «'+profile.name+
+    '». Revisa las mejoras que el juego no registra, como las resistencias.');
+}
 function offerProgress(){
-  const ids=lastRun?Progress.proven(lastRun[2],lastRun[3],current().status):[];
-  $('recovered').hidden=!ids.length;
-  if(!ids.length)return;
-  $('recoveredText').textContent='Client.txt demuestra '+ids.length+(ids.length===1?' paso':' pasos')+' de tu '+
-    lastRun[0]+' de nivel '+lastRun[1]+' sin marcar en «'+current().name+'».';
+  const run=lastRun,{hero,name}=current();
+  const ids=run?Progress.proven(run.areas,run.points,current().status,run.feats):[];
+  const other=!!run?.id&&!!hero&&hero!==run.id;
+  $('recovered').hidden=!run||!other&&!ids.length&&(!run.id||hero===run.id);
+  if($('recovered').hidden)return;
+  const who='tu '+run.class+' de nivel '+run.level;
+  $('recoveredText').textContent=other?'El registro es de otro personaje, '+who+'.':
+    ids.length?'Client.txt demuestra '+ids.length+(ids.length===1?' paso':' pasos')+' de '+who+' sin marcar en «'+name+'».':
+    '¿Es «'+name+'» '+who+'? Si lo es, AEON lo seguirá solo desde ahora.';
+  $('applyRecovered').textContent=other?'Crear su perfil':ids.length?'Marcar':'Sí, es este';
   $('applyRecovered').onclick=()=>{
-    for(const id of ids)setStatus(id,'done');
-    announce(ids.length+(ids.length===1?' paso recuperado':' pasos recuperados')+' del registro en «'+current().name+'». Revisa las mejoras que el juego no registra, como el espíritu.');
+    if(other){
+      const taken=n=>profiles.some(p=>p.name===n);
+      let alias=run.class;
+      for(let n=2;taken(alias);n++)alias=run.class+' '+n;
+      profiles.push({name:alias,...defaults(),zone:current().zone});
+      active=profiles.length-1;
+    }
+    adopt(run);
   };
 }
-$('skipRecovered').onclick=()=>{lastRun=null;offerProgress();};
+$('skipRecovered').onclick=()=>{lastRun=null;digestAnswered();offerProgress();};
+// A character already known is followed at once. Otherwise the player decides.
+function meet(run){
+  lastRun=run;
+  const known=profiles.findIndex(p=>run.id&&p.hero===run.id);
+  if(known<0)return offerProgress();
+  if(known!==active){
+    profiles[known].zone=current().zone;
+    active=known;
+  }
+  adopt(run);
+}
 // A visible cue belongs to a visit, never to a character or saved profile.
 let cueZone=null,cueExpiry,visitChanged=true;
 const rejected=new Set();
@@ -178,6 +230,7 @@ function manualSource(){
   $('source').textContent='Selección manual';
 }
 function visit(id,keepRoute=false){
+  left.moved(Left.leaving({...current(),visited:[...current().visited,current().zone]},id));
   visitChanged=true;
   cueZone=null;
   unavailable=false;
@@ -197,6 +250,7 @@ const gameCompass=createGameCompass();
 const tabCompass=typeof createTabCompass==='function'?createTabCompass(gameCompass):null;
 const companion=createCompanion();
 const sheets=typeof createSheets==='function'?createSheets():null;
+const left=createLeftPanel();
 function render(){
   const s=current(),zone=atlas[s.zone];
   $('profile').replaceChildren(...profiles.map((p,i)=>new Option(p.name,String(i))));
@@ -275,6 +329,7 @@ function render(){
   }
   companion.visit(sceneId,s,rows,newVisit);
   sheets?.visit(sceneId,newVisit);
+  left.show(s,sceneId);
   offerProgress();
   $('forward').disabled=unavailable;
   $('forward').hidden=$('allTasks').hidden=!!detected;
@@ -476,8 +531,44 @@ $('file').onchange=async e=>{
     if(token===epoch){
       const name=Campaign.replayName(sample);
       scene(Campaign.resolve(name),name);
+      await readRuns(f,token);
     }
   }catch{if(token===epoch)$('logState').textContent='No se pudo leer el archivo.';}
+};
+// The whole file, once and without leaving the browser, to know every step it
+// proves. What stays is a digest without names or chat, so that no other page
+// of AEON has to ask for the file again.
+async function readRuns(file,token){
+  const digest=Resumen(),reader=file.stream().pipeThrough(new TextDecoderStream()).getReader();
+  for(let part;!(part=await reader.read()).done;)digest.anota(part.value);
+  if(token!==epoch)return;
+  digestDate=digest.guarda();
+  showDigest();
+  if(showRuns(digest.texto()))$('recovered').scrollIntoView({block:'nearest'});
+  else $('logState').textContent+=' · Sin personajes que reconocer';
+}
+// A log can hold several characters: the last one played goes first.
+function showRuns(text){
+  const journal=Journal.open(),box=$('runs');
+  journal.read(text);
+  const runs=journal.runs().reverse();
+  box.replaceChildren(...runs.map((run,i)=>new Option(run.class+' · nivel '+run.level,String(i))));
+  $('runsRow').hidden=runs.length<2;
+  box.onchange=()=>meet(runs[box.value]);
+  if(runs.length)meet(runs[0]);
+  return runs[0];
+}
+function showDigest(){
+  const kept=Resumen.lee();
+  $('leftRead').hidden=!kept;
+  if(kept)$('leftReadDate').textContent='Registro leído el '+new Date(kept.cuando).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+'. Cuando avances, vuelve a leerlo.';
+  return kept;
+}
+$('forgetDigest').onclick=()=>{
+  Resumen.olvida();
+  $('runsRow').hidden=true;lastRun=null;
+  offerProgress();showDigest();
+  announce('Registro olvidado en este navegador. Lo que ya estaba marcado se queda.');
 };
 let remembered=false,connecting=false,initial=false,steam=false;
 function connectionState(){
@@ -510,9 +601,13 @@ async function stop(forget=false){
 async function poll(token){
   if(!follow||token!==epoch)return;
   try{
-    const [reset,name,areas=[],points=[]]=await invoke('poll_log');
+    const [reset,name,areas=[],points=[],feats=[]]=await invoke('poll_log');
     if(token!==epoch)return;
-    credit(Progress.proven(areas,points,current().status));
+    credit(Progress.proven(areas,points,current().status,feats));
+    for(const id of areas.map(Areas.zone).filter(Boolean)){
+      left.moved(Left.leaving(current(),id));
+      enter(id);
+    }
     const snapshot=initial;
     initial=false;
     if(name){
@@ -554,8 +649,8 @@ if(invoke){
     try{
       const run=await invoke('log_history');
       if(token!==epoch||!Array.isArray(run))return;
-      lastRun=run;
-      offerProgress();
+      const [name,level,areas,points,feats=[],id]=run;
+      meet({class:name,level,areas,points,feats,id});
     }catch{/* The live reader reports an unavailable log by itself. */}
   }
   async function connect(resume,automatic,useSteam=false){
@@ -619,6 +714,15 @@ Mission.roman.forEach((roman,index)=>{
 });
 for(const g of goals)$('target').add(new Option(g.title,g.id));
 load();$('source').textContent='Selección manual';render();
+// On the web, whatever another page of AEON has read since the last visit.
+if(!invoke){
+  const kept=showDigest();
+  if(kept&&kept.cuando>(localStorage.getItem(digestKey)||'')){
+    digestDate=kept.cuando;
+    const plan=Mission.plans.get(Areas.zone(showRuns(kept.texto)?.last));
+    if(plan)scene(Campaign.resolve(plan.en),plan.en);
+  }
+}
 // A development-only switch exercises the real WebView2 resize and restore path.
 async function desktopCheck(){
   if(!await invoke('guide_ready'))return;

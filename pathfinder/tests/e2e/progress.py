@@ -47,9 +47,9 @@ def exercise(page):
     # A live reward marks its own objective and says so.
     send(page, "Ruinas de la jungla", ["G3_3"])
     expect(page.locator("#title")).to_have_text("Ruinas de la jungla")
-    expect(page.locator("#chapterRewards")).to_contain_text("0 / 5")
+    expect(page.locator("#chapterRewards")).to_contain_text("0 / 6")
     send(page, None, [], ["G3_3"])
-    expect(page.locator("#chapterRewards")).to_contain_text("1 / 5")
+    expect(page.locator("#chapterRewards")).to_contain_text("1 / 6")
     expect(page.locator("#alert")).to_contain_text("Marcado por el registro en «Bruja»")
     # A reading without a new scene keeps the altars confirmed in this visit.
     send(page, "Villafrey", ["G1_12"])

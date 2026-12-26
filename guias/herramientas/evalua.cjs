@@ -57,7 +57,7 @@ function evalua(id) {
   if (hay) unc.sort((x, y) => y.total - x.total);
   // Las que más protegen a los esbirros: lo que ganan en vida, resistencias y resurrección, sin contar el daño
   const Uv = M.utilidad(final, { ...p, wDef: 0 }, b.clase), dano = M.utilidad(final, { ...p, wDef: 0, wVida: 0, wRes: 0, wRev: 0 }, b.clase), aguante = M.unciones(G, S(fin), s => Uv(s) - dano(s), enRuta, 4);
-  const u = unc[0], etapa = { campana: S(N1), mapas: con(85, u.id), final: con(fin, u.id) };
+  const u = unc[0], etapa = { campana: S(N1), mapas: con(N1 + 25, u.id), final: con(fin, u.id) };
   const ejercito = Object.fromEntries(Object.entries(b.equipo).map(([e, q]) => [e, calcula(q, etapa[e], p)]));
   const ref = hay ? mide(final, etapa.final) : { andando: 0, jefe: 0 }, base = nota(ref), sube = (q, s = etapa.final) => base ? (nota(mide(q, s)) / base - 1) * 100 : 0;
   const mejoras = base ? MEJORAS.map(([n, x]) => ({ n, v: sube(mezcla(final, lista(x, 'm'))) })) : [], tipo = p.comp ? 'companeros' : 'muertos';
@@ -70,7 +70,9 @@ function evalua(id) {
   const variantes = Object.fromEntries(Object.entries((b.o || {}).variantes || {}).map(([k, x]) => { const r = mide(b.con(x).equipo.final, etapa.final); return [k, { andando: (r.andando / ref.andando - 1) * 100, jefe: (r.jefe / ref.jefe - 1) * 100 }]; }));
   // Qué vale cada modificador al domar, en la bestia única y en otra cualquiera, partiendo de bestias que no traen ninguno
   const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
-  return { id, alDomar, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(85), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
+  // Nota del ejército en una etapa con otro equipo: con ella se ordena la lista de la compra
+  const notaEn = (e, q) => nota(mide(q, etapa[e]));
+  return { id, alDomar, notaEn, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
 // El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {

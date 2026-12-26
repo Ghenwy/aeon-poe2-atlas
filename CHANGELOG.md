@@ -2,6 +2,51 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Qué objetos necesitas y qué te dejas atrás
+
+### Portal · 0.5.0
+
+- **Seis de las siete preguntas de la portada tienen ya respuesta.** Se encienden dónde conseguir las mejoras permanentes y qué te dejas atrás, en los seis actos. Queda la brújula, que sigue en pruebas.
+- La portada dice cuántas mejoras le quedan atrás a tu personaje.
+- Entra la Exploradora. Son dieciséis ejércitos que comparar.
+- Los números se leen sobre los nodos encendidos.
+
+### Guías
+
+- **La Exploradora ya tiene ejército: La marabunta.** Hormigas, lobos y un enjambre con la Rastreadora, que empieza el árbol por dos sitios y a la que nada ralentiza. Hace 60 sobre 100 andando, 44 contra jefes y 58 en campaña. Falta probarla en partida.
+- **Con su arco no llega, y la guía dice cuánto falta.** Los enjambres azmerianos de Periferia y el carcaj Lluvia de espinas se quedan entre una quinta parte y un 40 %, porque sin cetro ni mazo los esbirros pierden seis niveles.
+- **Cada guía lleva su lista de objetos por etapa.** Eliges campaña, mapas o final y ves qué buscar, en orden de lo que más se nota: cuánto daño pierdes sin cada pieza, qué modificadores pueden salir ya, qué engarzar y qué cuesta hoy.
+- **El juego también te lo dice.** Con la build cargada, cada hueco del inventario explica qué va ahí a tu nivel. Vuelve a descargarla para tenerlo.
+- **Todos los precios son de hoy y llevan su fecha.** Salen de poe.ninja. Ninguno está ya escrito a mano.
+- **En Objetos,** cada modificador de esbirros con el nivel de objeto desde el que sale.
+- **Corregido en el Druida.** En mapas contábamos dos Runas de liderazgo en un arma que solo admite una.
+- **El Cetro de augurio sustituye al temporal.** Da Malicia, un aura que no gasta Espíritu y con la que casi todos tus esbirros pasan del 5 al 15 % de críticos. Sale desde el nivel 16, así que sirve también en campaña. El gorila mata un 18 % más y los cuatro ejércitos del Druida, un 8 %.
+- **En la Bruja es opcional y solo al final.** Gana entre un 4 y un 8 % andando, a cambio de los dos guerreros que regala el Cetro traqueteante. Sus builds no cambian.
+- **El truco para jefes sale mejor y más barato.** Ya no pide otro cetro: tallas un esqueleto, le clavas la Ofrenda de dolor y tu ejército hace alrededor de un 40 % más de daño al jefe. Vale para el Druida, la Cazadora y la Exploradora.
+- **El árbol del Druida cambia** a partir de la campaña, porque ahora el daño crítico cuenta.
+- **Las notas sobre 100 se mueven.** El gorila es ahora el que más mata andando, y los demás se comparan con él: Legión vaal pasa de 100 a 89 sin haber perdido nada.
+
+### Optimizador · 0.2.0
+
+- **Se acuerda de tu registro.** En tu navegador queda un resumen sin nombres ni chat. Dice de cuándo es y puedes borrarlo con «Olvidar mi registro».
+- Al volver a leerlo ya no pierde los tres atributos que copiaste, y cuenta los nodos que hayas puesto desde entonces.
+- En el móvil, el nombre del personaje ya no se corta.
+
+### Filtros · NeverSink 1.0.3a
+
+- **Uno por clase, y sale de sus guías.** Bruja, Druida, Cazadora, Exploradora, Guerrero y Duelista. Sustituyen a los de no muertos, bestias, y Escudero y arma viviente.
+- **Cambia solo con la zona.** En campaña enseña los cetros, cascos y amuletos sin identificar. En mapas, solo los que pueden traer los mejores niveles.
+- **Nuevos avisos:** tu cetro con dos engarces, las gemas de linaje que usas y, en la Cazadora, cualquier ídolo.
+- **Corregido.** El del Escudero buscaba Restricción de hierro en una base que cambió en la 1.0. Y los tres anunciaban las runas más caras con menos ruido que NeverSink.
+- Ninguno se ha cargado todavía en el juego.
+
+### PathFinder
+
+- **¿Qué me dejo atrás?** Elige tu `Client.txt` y PathFinder marca lo que ya tienes en los seis actos. Dice qué mejoras te has dejado, cuál te conviene primero, cómo llegar y por qué.
+- **Lo que el juego no apunta, lo confirmas de un vistazo.** Las resistencias, la vida y las elecciones no quedan en el registro. PathFinder dibuja el anillo de mejoras de tu árbol de pasivas para compararlo con el del juego.
+- **Todas las mejoras permanentes en una ventana.** Las 31 de la campaña y las 7 que vienen después, con qué da cada una, dónde está y cómo se consigue. Antes había 19.
+- **El registro se pide una sola vez.** PathFinder y el optimizador comparten el mismo resumen, sin nombres ni chat. Puedes olvidarlo desde cualquiera de los dos.
+
 ## 26-12-2026 · Una sola cara
 
 ### Portal · 0.4.0, y todo lo demás con él

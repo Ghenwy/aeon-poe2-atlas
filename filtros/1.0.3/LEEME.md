@@ -1,5 +1,7 @@
 # Filtros sobre NeverSink 1.0.3
 
+**La sustituye [`../1.0.3a/`](../1.0.3a/LEEME.md).** Se queda para comparar y volver atrás. Sus tres filtros de invocador ya no se generan: buscan Restricción de hierro en una base antigua y anuncian las runas más caras con menos ruido que NeverSink.
+
 Para el parche 1.0.1 del juego. **Ninguno se ha cargado todavía en el juego.** Si alguno diera error, los de `../1.0.1a/` siguen funcionando.
 
 | Archivo | Para quién |
@@ -12,13 +14,6 @@ Para el parche 1.0.1 del juego. **Ninguno se ha cargado todavía en el juego.** 
 | `originales/` | NeverSink 1.0.3 Semi-Strict sin tocar. No se edita |
 
 ## Los de invocador
-
-Son generados. Se cambian en `herramientas/genera-filtros.mjs` y se vuelven a escribir:
-
-```sh
-node herramientas/genera-filtros.mjs
-node --test herramientas/genera-filtros.test.mjs
-```
 
 | Señal | Qué es |
 |---|---|

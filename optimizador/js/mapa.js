@@ -3,7 +3,7 @@
    const mapa = Mapa(caja, { dibujo, alTocar(id), sobre(id), margen() })
      alTocar: han pulsado una pasiva. sobre: qué texto enseñar al señalarla, o null
      margen: lo que tapa la página por cada lado, en píxeles: { arriba, abajo, izquierda, derecha }
-   mapa.poner({ inicio, tiene, ruta, desde, libres, quita, nombre })   lo que hay que dibujar
+   mapa.poner({ inicios, tiene, ruta, libres, quita, nombre })   lo que hay que dibujar
    mapa.encender()      enciende el recorrido desde el inicio, en el orden en que se puso
    mapa.ver(ids)        lleva la cámara hasta esas pasivas. Sin nada, enseña todo lo tuyo
    mapa.senalar(ids)    marca unas pasivas mientras las señalas en la lista */
@@ -55,7 +55,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
   let movida = false; // si el jugador ha movido el árbol, cambiar el tamaño de la ventana no se lo recoloca
   function ver(ids, alMomento) {
     movida = !!ids?.length;
-    const l = (ids?.length ? ids : [estado.inicio, ...estado.ruta].filter((x) => x !== undefined)).map((id) => por.get(id)).filter(Boolean);
+    const l = (ids?.length ? ids : [...estado.inicios, ...estado.ruta]).map((id) => por.get(id)).filter(Boolean);
     if (!l.length) { meta = { x: 0, y: 0, z: minimo }; } else {
       const xs = l.map((n) => n.x), ys = l.map((n) => n.y), aire = ids?.length ? 900 : 420, [x0, x1, y0, y1] = [Math.min(...xs) - aire, Math.max(...xs) + aire, Math.min(...ys) - aire, Math.max(...ys) + aire];
       const m = margen(), z = limita(Math.min((W - m.izquierda - m.derecha) / (x1 - x0), (H - m.arriba - m.abajo) / (y1 - y0)));
@@ -80,7 +80,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
   };
 
   /* ---------- Dibujo ---------- */
-  let estado = { inicio: undefined, tiene: new Set(), ruta: [], orden: new Map(), libres: 0, quita: new Set(), nombre: () => "" }, senaladas = new Set(), camino = [], prende = null;
+  let estado = { inicios: [], tiene: new Set(), ruta: [], orden: new Map(), libres: 0, quita: new Set(), nombre: () => "" }, senaladas = new Set(), camino = [], prende = null;
   function repinta(todo) { if (todo) sucio = true; if (!pedido && visible) pedido = requestAnimationFrame(pinta); }
 
   function prepara(c) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); const s = cam.z * dpr; c.setTransform(s, 0, 0, s, (W / 2) * dpr - cam.x * s, (H / 2) * dpr - cam.y * s); c.lineCap = "round"; }
@@ -109,14 +109,14 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
 
   function pintaLoTuyo(t, fino, seVe, deCerca) {
     prepara(v);
-    const { orden, ruta, tiene, libres, quita, inicio } = estado, n0 = tiene.size, hoy = Math.max(1, libres), pulso = quieto.matches ? 0.6 : 0.5 + Math.sin(t / 420) * 0.5;
+    const { orden, ruta, tiene, libres, quita, inicios } = estado, n0 = tiene.size, hoy = Math.max(1, libres), pulso = quieto.matches ? 0.6 : 0.5 + Math.sin(t / 420) * 0.5;
     // Al encender, la chispa recorre las pasivas en el orden en que se pusieron
     let hasta = Infinity;
     if (prende) { hasta = ((t - (prende.ini ??= t)) / prende.dura) * n0; if (hasta >= n0) { prende = null; hasta = Infinity; } }
-    const hecho = new Path2D(), futuro = new Path2D(), fuera = new Path2D(), puesto = (id) => (id === inicio ? -1 : orden.get(id));
+    const hecho = new Path2D(), futuro = new Path2D(), fuera = new Path2D(), puesto = (id) => (inicios.includes(id) ? -1 : orden.get(id));
     for (const id of [...ruta, ...quita]) for (const o of vecinos.get(id) || []) {
       const a = puesto(id), b = puesto(o), vaFuera = quita.has(id) || quita.has(o);
-      if (vaFuera) { if ((quita.has(id) || tiene.has(id)) && (quita.has(o) || tiene.has(o) || o === inicio)) traza(fuera, por.get(id), por.get(o)); continue; }
+      if (vaFuera) { if ((quita.has(id) || tiene.has(id)) && (quita.has(o) || tiene.has(o) || inicios.includes(o))) traza(fuera, por.get(id), por.get(o)); continue; }
       if (b === undefined || b >= a) continue;
       if (a >= n0) { traza(futuro, por.get(o), por.get(id)); continue; }
       const parte = Math.min(1, hasta - a);
@@ -131,7 +131,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
 
     const disco = (n, r, relleno, borde, ancho) => { v.beginPath(); v.arc(n.x, n.y, r, 0, TAU); if (relleno) { v.fillStyle = relleno; v.fill(); } if (borde) { v.strokeStyle = borde; v.lineWidth = ancho; v.stroke(); } };
     const luz = (n, r, tono, fuerza) => { const g = v.createRadialGradient(n.x, n.y, 0, n.x, n.y, r); g.addColorStop(0, tono); g.addColorStop(1, "transparent"); v.globalAlpha = fuerza; v.fillStyle = g; v.fillRect(n.x - r, n.y - r, r * 2, r * 2); v.globalAlpha = 1; };
-    if (inicio !== undefined) { const n = por.get(inicio); luz(n, 420, BRASA, 0.35); disco(n, RADIO[INICIO], NOCHE, ORO, fino(14)); }
+    for (const n of inicios.map((id) => por.get(id))) { luz(n, 420, BRASA, 0.35); disco(n, RADIO[INICIO], NOCHE, ORO, fino(14)); }
     ruta.forEach((id, k) => {
       const n = por.get(id), r = Math.max(RADIO[n.tipo] * 1.3, (n.tipo === 1 || n.tipo === 2 ? 5 : 2.8) / cam.z);
       if (!seVe(n) || quita.has(id)) return;
@@ -230,7 +230,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
 
   return {
     ver, vecinos,
-    poner({ inicio, tiene, ruta, libres = 0, quita = [], nombre }) { estado = { inicio, tiene: new Set(tiene), ruta, orden: new Map(ruta.map((id, k) => [id, k])), libres, quita: new Set(quita), nombre }; esconde(); repinta(); },
+    poner({ inicios, tiene, ruta, libres = 0, quita = [], nombre }) { estado = { inicios, tiene: new Set(tiene), ruta, orden: new Map(ruta.map((id, k) => [id, k])), libres, quita: new Set(quita), nombre }; esconde(); repinta(); },
     encender() { if (!quieto.matches && estado.tiene.size) { prende = { dura: Math.min(2600, 500 + estado.tiene.size * 42) }; repinta(); } },
     senalar(ids = []) { senaladas = new Set(ids); repinta(); },
     esconde,

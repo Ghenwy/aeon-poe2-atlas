@@ -39,6 +39,7 @@ with sync_playwright() as p:
     page.click("#profileForm button.gold")
     assert page.inner_text("#title")=="La orilla del río"
     # Keep a distant target when following the next step through several zones.
+    page.click("#actBook > summary")
     page.locator(".perk").first.click()
     for zone in ["town","clear","wood","red"]:
         page.locator(".step button").first.click()

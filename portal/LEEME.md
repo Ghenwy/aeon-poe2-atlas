@@ -32,9 +32,10 @@ El portal no guarda cifras propias. Si cambia la fuente, cambia la portada.
 |---|---|
 | Ejércitos, costes, unidades, medidas de daño y clases con guía | `guias/datos/atlas.js`, que escribe el generador de guías |
 | Árbol, pasivas de esbirros y cercanía de cada clase | `js/datos-arbol.js`, generado con el árbol oficial |
-| Mejoras del acto I y zonas | `pathfinder/src/act1.js` |
+| Mejoras permanentes de los seis actos | `pathfinder/src/permanents.js` |
+| Qué ha quedado atrás | `pathfinder/src/left.js`, con las zonas de `areas.js` |
 | Lo que ya has recogido | El navegador del jugador, donde lo guarda PathFinder. No sale de ahí |
-| Colores del botín | Los filtros de `filtros/1.0.3/invocador/` |
+| Colores del botín | Los filtros de `filtros/1.0.3a/invocador/` |
 
 Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruja». Si dejan de ser verdad, falla `npm test` y dice cuál.
 
@@ -48,6 +49,7 @@ Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruj
 - `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama con el color de su familia. La luz de cada líder está en `LIDERES`.
 - `js/coleccion.js`: fichas, poses y efectos del bestiario.
 - `js/arbol.js`: el árbol de la portada y los sellos de ascendencia.
+- `js/resumen.js`: el resumen de `Client.txt` que comparten las páginas, para que el jugador elija el archivo una sola vez. Vuelve a escribir solo las líneas que reconoce, así que el chat no pasa, y cambia los nombres por un número. Quita las zonas y los niveles que se repiten, y no pierde ninguna pasiva ni ningún punto. Guarda hasta 1 MB: si no cabe, deja fuera las partidas más viejas y lo dice en `recortado`, para que nadie cambie un personaje entero por uno a medias. La página que lo use tiene que decirlo y dejar borrarlo.
 - `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
 - `img/legion/`: renders de la nave, la tropa, la invocadora y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
 
