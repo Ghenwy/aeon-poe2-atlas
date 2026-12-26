@@ -115,7 +115,7 @@
   },
   {
    "id": "intelligence2",
-   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Defensor pesado\nElige Destreza"
   },
   {
    "id": "energy_shield42__",
@@ -299,7 +299,7 @@
   },
   {
    "id": "attributes83",
-   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Señor de los horrores\nElige Destreza"
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "intelligence51",
@@ -897,7 +897,7 @@
    "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
    "level_interval": [
     1,
-    44
+    42
    ],
    "additional_text": "Tus arqueros de los dos primeros actos. Se tallan desde el nivel 1 y disparan de lejos. Cuando tengas tu tropa, quítalos y dale a ella todo el Espíritu.",
    "support_skills": [
@@ -921,7 +921,7 @@
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
       16,
-      44
+      42
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
@@ -937,7 +937,7 @@
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
      "level_interval": [
       33,
-      44
+      42
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
@@ -945,7 +945,7 @@
      "id": "Metadata/Items/Gems/SupportGemDecelerationTwo",
      "level_interval": [
       33,
-      44
+      42
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
     }
@@ -1061,7 +1061,7 @@
      "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
      "level_interval": [
       1,
-      32
+      44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
     },
@@ -1072,14 +1072,6 @@
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gem/SupportGemMuster",
-     "level_interval": [
-      33,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
@@ -1096,6 +1088,14 @@
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",

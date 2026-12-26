@@ -49,7 +49,7 @@ const SABUESOS = { infernal: () => 1, jauria: porEtapa(1, 3, 3) }, conMagus = as
 /* asc: ascendencia. grueso: la tropa que se lleva el Espíritu que sobra. con: acompañantes; mapas: los que caben en mapas. En campaña, antes: la tropa que hace de grueso hasta que llega la buena.
    augurio: la variante que al final cambia el Cetro traqueteante por el de augurio, que da Malicia, y se queda sin los dos guerreros. No es para quien los lleva de tropa ni para la Mano de lágrimas negras
    Cada acompañante es una tropa, o [tropa, cuántas, asistencias] */
-const ejercito = ({ asc, grueso, con, mapas = con, antes = grueso, campana = ['osamenta'], mano, augurio }) => e => {
+const ejercito = ({ asc, grueso, con, mapas = con, antes = grueso, campana = ['tormenta', 'osamenta'], mano, augurio }) => e => {
   const sopDe = t => (t === grueso && GRUESO[t]) || (SABUESOS[asc] && ARDE[t]) || SOP[t], lista = e === 'campana' ? campana : e === 'mapas' ? mapas : con;
   const tropa = x => { const [t, n = 1, s] = [].concat(x); return t.startsWith('blasfemia:') ? { t: 'blasfemia', maldice: t.split(':')[1] } : { t, ...(t === 'osamenta' ? {} : { n }), sop: engarces(e, s || sopDe(t), t) }; };
   const ultimo = e === 'campana' ? antes : grueso, plan = [{ t: 'enjambre', sop: engarces(e, sopDe('enjambre'), 'enjambre') }, ...(conMagus(asc) ? [{ t: 'espiritus', sop: engarces(e, SABUESOS[asc] ? CALAVERAS : CALAVERAS.with(3, 'Fire Attunement'), 'espiritus') }] : []), ...(SABUESOS[asc] ? [{ t: 'sabueso', uds: SABUESOS[asc](e), sop: engarces(e, SOP.sabueso, 'sabueso') }] : []), ...(ultimo === 'guerrero' || (augurio && e === 'final') || lista.some(x => [].concat(x)[0] === 'guerrero') ? [] : [{ t: 'guerrero', n: 2, sop: [] }]), ...lista.map(tropa), { t: ultimo, n: 'resto', sop: engarces(e, ultimo === 'guerrero' ? FILA : sopDe(ultimo), ultimo) }];
@@ -79,6 +79,6 @@ module.exports = {
     'bruja-tiradores': build({ ...AUGURIO, asc: 'infernal', grueso: 'tirador', con: [...NUCLEO, 'guardia'], mapas: NUCLEO }),
     'bruja-fuego': build({ ...AUGURIO, asc: 'infernal', grueso: 'piromano', con: [...NUCLEO, 'guardia'], mapas: NUCLEO }),
     // Dos únicos baratos en lugar del cetro y el cinturón raros: zombis que no gastan Espíritu, no caducan y no mueren. Sin caídos propios, Exhumar no rinde
-    'bruja-zombis': build({ asc: 'infernal', grueso: 'guardia', con: ['clerigo', 'tormenta', 'bruto', 'segador', 'eterno'], mapas: ['clerigo', 'tormenta', 'bruto', 'eterno'], campana: ['eterno'], cambia: { sin: ['cetro', 'cinturón'], con: { arma: [{ de: 'Mano de lágrimas negras', n: 11 }], vida: [{ de: 'Umbilicus Immortalis', n: 25 }] } } })
+    'bruja-zombis': build({ asc: 'infernal', grueso: 'guardia', con: ['clerigo', 'tormenta', 'bruto', 'segador', 'eterno'], mapas: ['clerigo', 'tormenta', 'bruto', 'eterno'], campana: ['tormenta', 'eterno'], cambia: { sin: ['cetro', 'cinturón'], con: { arma: [{ de: 'Mano de lágrimas negras', n: 11 }], vida: [{ de: 'Umbilicus Immortalis', n: 25 }] } } })
   }
 };

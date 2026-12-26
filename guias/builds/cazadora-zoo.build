@@ -561,14 +561,14 @@
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
    "additional_text": "Espectro: Hormiga picadora del acto 3. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "level_interval": [
-    1,
-    44
+    22,
+    64
    ],
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
      "level_interval": [
-      1,
+      22,
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
@@ -588,21 +588,61 @@
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemImpale",
+     "level_interval": [
+      45,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      45,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
     }
    ]
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
    "level_interval": [
-    1,
-    44
+    22,
+    64
    ],
    "additional_text": "Espectro: Hormiga picadora del acto 3. Las mismas hormigas del acto 3, atadas como espectros: gastan el Espíritu que sobra. Cuando tengas la Efigie de Sylvan, doma una y quita las demás.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
      "level_interval": [
-      1,
+      22,
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
@@ -622,6 +662,46 @@
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemImpale",
+     "level_interval": [
+      45,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      45,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "level_interval": [
+      55,
+      64
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
     }
    ]
   },

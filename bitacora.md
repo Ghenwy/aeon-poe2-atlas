@@ -603,6 +603,7 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 | Tu ejército | La cuenta de «¿Vas bien?», en los 64 niveles hasta mapas en lugar de siete, y las de mapas y del final. Solo sale una fila donde cambia algo |
 | Tú | `defensa.cjs`, nivel a nivel, y el punto de la ruta |
 | Qué llevar | La lista de objetos de cada etapa: las cuatro piezas que más daño dan de las que ya puedes ponerte, y la próxima |
+| Tus gemas | Las gemas de la guía. Cuándo se lleva cada una sale de «Tu ejército»; cuántas asistencias caben y hasta de qué nivel caen, de `TRAMOS`, en `equipo.cjs` |
 
 **Decisiones.**
 
@@ -616,6 +617,8 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 
 **El Espíritu de los jefes.** «¿Vas bien?» contaba los 30 de Ignagduk desde el 37, y su pantano es de nivel 40: en el 38 salían uno o dos esbirros de más. Los 40 del Corazón de la plaga llegan en el 58, no en el 55. Otra prueba compara esos niveles con las zonas de PathFinder.
 
-**Pendiente.** El Mago de tormentas se puede tallar desde el 41. Con una primera cuenta, sube entre un 15 y un 25 % el daño de los nueve ejércitos de la Bruja en campaña. La etapa de campaña todavía no lo lleva: solo lo dice el paso.
+**El Mago de tormentas, también en campaña.** Se puede tallar desde el 41 y lo decía el paso, pero la etapa de campaña de la Bruja no lo contaba. Contra un monstruo de nivel 45, uno solo electrocuta el 55 % del tiempo, y con la asistencia Electrocución, ocho de cada diez segundos. Los nueve ejércitos suben entre un 4 y un 14 %: el que menos, Legión vaal; los que más, los dos de Pirómanos. El que manda en campaña es el del Liche, así que el índice de las demás clases baja entre dos y cinco puntos sin que su daño cambie.
+
+**La gema del espectro en el archivo del juego.** Es la misma para todas las criaturas de una guía. El `.build` llevaba siempre las asistencias de la última, también en los niveles de la primera. Ahora las coge de «Tus gemas», y una prueba compara las dos cosas nivel a nivel. La tropa que solo sirve hasta que llega la tuya sale en el juego justo esos niveles, y no hasta el 44.
 
 **Sin comprobar.** Cuántos puntos de pasivas se tienen entre el 45 y el 87. Contamos los 24 de las misiones repartidos hasta el 87.
