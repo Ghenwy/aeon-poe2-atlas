@@ -15,7 +15,7 @@ flowchart LR
   optimizador --> web
   demo --> web
   filtros --> web
-  app["pathfinder/ · escritorio"] --> win["Aplicación de Windows"]
+  app["pathfinder/ · escritorio"] --> win["Programa de Windows, en las versiones de GitHub"]
   filtros["filtros/"] --> juego["Carpeta de filtros del juego"]
 ```
 

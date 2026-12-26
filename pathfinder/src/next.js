@@ -55,7 +55,13 @@ function Next({ARBOL,PASIVAS,EJERCITOS,ATLAS,Arbol,Registro,Motor,Plan}){
     // lost. A long way ahead may leave the picture, but never the next point.
     const high=Math.min(1700,Math.max(1050,bottom-top+420,(right-left+520)/1.8)),wide=high*1.8;
     const hold=(centre,point,size)=>Math.max(point-size*.32,Math.min(point+size*.32,centre));
-    const middle=[hold((left+right)/2,first.x,wide),hold((top+bottom)/2,first.y,high)];
+    // The nearest passive the character has stays too, if both fit: without it
+    // there is no telling where the next one hangs from.
+    const beside=(centre,point,own,size)=>{
+      const low=Math.max(point,own)-size/2+60,top=Math.min(point,own)+size/2-60;
+      return low>top?centre:Math.min(top,Math.max(low,centre));
+    };
+    const middle=[beside(hold((left+right)/2,first.x,wide),first.x,near[0].x,wide),beside(hold((top+bottom)/2,first.y,high),first.y,near[0].y,high)];
     const box=[middle[0]-wide/2,middle[1]-high/2,wide,high].map(Math.round);
     const inside=(node,edge=0)=>Math.abs(node.x-middle[0])<wide/2+edge&&Math.abs(node.y-middle[1])<high/2+edge;
     const own=new Set([start,...mine]),next=new Set(now),later=new Set(ahead);
@@ -91,7 +97,12 @@ function Next({ARBOL,PASIVAS,EJERCITOS,ATLAS,Arbol,Registro,Motor,Plan}){
     const name=PASIVAS.ascendencias[asc]?.[0]??PASIVAS.clases.find(one=>one.en===clase)?.es??'Personaje';
     const about={who:{clase,name,level:who.nivel,placed:who.pasivas.length}},options=armies(who);
     if(!options.length)return {state:'guideless',...about,classes:ATLAS.clases.map(one=>one.n)};
-    const army=options.includes(chosen[clase])?chosen[clase]:options[0];
+    const army=options.includes(chosen[clase])?chosen[clase]:options[0],guide=ATLAS.builds[army];
+    const choices=options.map(id=>[id,ATLAS.builds[id].n+' · '+ATLAS.builds[id].asc]);
+    // A route may start beside another class, where only one ascendancy can buy.
+    const zone=Plan.cerrada(guide,EJERCITOS.builds[army],asc);
+    if(zone)return {state:'locked',...about,army,armies:choices,by:guide.asc,ascended:!!asc,
+      zone:PASIVAS.clases.find(one=>one.en===zone).es};
     const {libres:free,enGuia:guided,supuestas:guessed,tal}=plan({ejercito:army,pasivas:who.pasivas,puntos:who.puntos,segs:.9});
     const {ruta:route,desde:done,elegir:choose,tramos:stretches}=tal;
     const named=id=>{
@@ -106,7 +117,7 @@ function Next({ARBOL,PASIVAS,EJERCITOS,ATLAS,Arbol,Registro,Motor,Plan}){
     const goal=stretches.find(one=>one.a>done+ready);
     const now=route.slice(done,done+ready),ahead=route.slice(done+ready,goal?.a??done+ready);
     return {
-      state:'ready',...about,army,armies:options.map(id=>[id,ATLAS.builds[id].n+' · '+ATLAS.builds[id].asc]),
+      state:'ready',...about,army,armies:choices,
       free,done,total:route.length,guided,
       // Without the first login some passives may be missing from the count.
       whole:who.entero&&!guessed.length&&!who.desconocidas,

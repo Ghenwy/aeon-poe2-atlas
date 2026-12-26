@@ -23,6 +23,9 @@ function log(clase,level,ids,first=2,who='85944171f73967e8'){
   return text+put(ids);
 }
 const witch=builds['bruja-tormenta'].ruta;
+// The first steps of the ascendancy of a guide, which open its starting place.
+const ascend=(id,codes=builds[id].ascendencia.slice(0,1).map(([code])=>code))=>
+  codes.map(code=>line('Successfully allocated passive skill id: '+code)).join('');
 
 test('On the route of the guide the next point is the next of the guide',()=>{
   const r=answer({text:log('Bruja',31,witch.slice(0,30))});
@@ -69,6 +72,19 @@ test('A character without a single passive is told its first one, not the next o
   assert.deepEqual([answer({text:after('Monje',2),hero:'85944171f73967e8'}).who.name,answer({text:before,hero:'af63dc4c8601ec8c'}).state],['Bruja','nobody']);
 });
 
+test('Nobody is sent to a part of the tree that their ascendancy has not opened yet',()=>{
+  const id='exploradora-marabunta',young=log('Exploradora',2,[]);
+  const locked=answer({text:young});
+  assert.deepEqual([locked.state,locked.who.name,locked.army,locked.zone,locked.by,locked.ascended],
+    ['locked','Exploradora',id,'Hechicera','Rastreadora',false]);
+  assert.ok(!('now' in locked));
+  // With another ascendancy it never opens. With its own, the route starts.
+  const other=answer({text:young+ascend(id,['AscendancyRanger1Notable1'])});
+  assert.deepEqual([other.state,other.ascended,other.who.name],['locked',true,'Tiradora']);
+  const open=answer({text:young+ascend(id)});
+  assert.deepEqual([open.state,open.who.name,open.now[0].point],['ready','Rastreadora',1]);
+});
+
 test('A character known only in part, without a guide or without passives says so',()=>{
   assert.equal(answer({text:log('Bruja',31,witch.slice(0,30),12)}).whole,false);
   const none=answer({text:log('Monje',9,witch.slice(0,3))});
@@ -80,7 +96,7 @@ test('A character known only in part, without a guide or without passives says s
 test('Every guide has its next point inside the piece of tree that is drawn',()=>{
   const spanish=en=>page.PASIVAS.clases.find(one=>one.en===en).es;
   for(const [id,{clase,ruta}] of Object.entries(builds))for(const n of [1,2,25,59,60,85]){
-    const r=answer({text:log(spanish(clase),n+2,ruta.slice(0,n)),armies:{[clase]:id}}),where=id+' '+n;
+    const r=answer({text:log(spanish(clase),n+2,ruta.slice(0,n))+ascend(id),armies:{[clase]:id}}),where=id+' '+n;
     assert.deepEqual([r.army,r.done,r.guided],[id,n,true],where);
     const [x,y,wide,high]=r.map.box,[,cx,cy]=r.map.dots.now.match(/^M(-?\d+) (-?\d+)/).map(Number);
     assert.ok(cx>x&&cx<x+wide&&cy>y&&cy<y+high,where);

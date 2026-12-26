@@ -27,6 +27,8 @@ const potencia = porNivel('RaiseZombiePlayer', 'power_charged_zombie_hit_damage_
    Un uso cada 5 segundos deja escapar al clon, que dura 4: hace falta un 25 % de recuperación. Brutalidad de Kelari da dos golpes, el cuchillo y la erupción */
 const golpeDe = (m, k, al) => D.partes(D.M[m], al, k)[0].hit;
 const kelari = al => ({ ...nada(), ordenDps: (golpeDe('SandDjinn', 'ExplosiveTeleportSandDjinn', al) * 2.2 * 4 + golpeDe('SandDjinn', 'KnifeThrowSandDjinn', al) * 2) / 5 });
+// La escuadra de artillería del Estratega solo dispara cuando se lo ordenas: seis andanadas cada 10 segundos. La ficha del juego da el daño de una
+const andanada = al => ({ ...nada(), ordenDps: golpeDe('TacticianMinion', 'DeathFromAboveDaemonMinion', al) * 6 / 10 });
 // Las botas Picada de escarabajo sacan un escarabajo cada 2 segundos y dos más por cadáver. Aquí solo van los primeros. Cada uno pega un 60 % de lo que pega uno de la Maldición de Kelari: sale de sus fichas en poe2db
 const picada = al => ({ ...nada(), autoCd: golpeDe('BeetleMinion', 'CorpseBeetleExplode', al) * .6 / 2 });
 // Espíritu que reserva cada esqueleto: baja con el nivel de la gema
@@ -91,11 +93,14 @@ const TROPAS = {
   escarabajos: { es: 'Maldición de Kelari', en: "Kelari's Malediction", coste: 0, unico: 1, hechizo: 1, uso: .5, dps: al => ({ ...nada(), autoCd: D.dano(D.M.BeetleMinion, al).total / .9 }) },
   // No es una tropa: Blasfemia convierte una maldición en aura, así que maldice sin que la lances
   blasfemia: { es: 'Blasfemia', en: 'Blasphemy', coste: 60, unico: 1, apoyo: 1, dps: nada },
+  // Tampoco lo es: lo que da está en b.estandarte. No es una habilidad de esbirros, así que su eficiencia no le llega
+  estandarte: { es: 'Estandarte de guerra', en: 'War Banner', coste: 30, unico: 1, apoyo: 1, ajena: 1, dps: nada },
   presencia: { es: 'Presencia marchitante', en: 'Withering Presence', coste: 30, unico: 1, apoyo: 1, dps: nada },
   arma: { es: 'Manifestar arma', en: 'Manifest Weapon', coste: 0, unico: 1, comp: 1, ...CUERPO, fue: 1, dex: 1 / 3, dps: deEsbirro('ManifestWeapon') },
   ruzhan: { es: 'Ruzhan', en: 'Ruzhan, the Blazing Sword', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, tipos: { fue: 1 }, dps: deEsbirro('FireDjinn', { ordenes: ['LivingBomb', 'Meteor'] }) },
   kelari: { es: 'Engaño de Kelari', en: "Kelari's Deception", coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, manda: 1, critico: 15, critDano: 50, dps: kelari },
   picada: { es: 'Enjambre de escarabajos', en: 'Beetle Swarm', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, critico: 15, dps: picada },
+  artilleria: { es: 'Fuego de apoyo', en: 'Supporting Fire', coste: 0, unico: 1, ataque: 1, proyectil: 1, area: 1, intocable: 1, manda: 1, fue: 1, disp: .2, dps: andanada },
   navira: { es: 'Navira', en: 'Navira, the Last Mirage', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, tipos: { fri: 1 }, dps: deEsbirro('WaterDjinn', { ordenes: ['ChilledGroundBurst'] }) },
   barrera: { es: 'Esbirros de barrera', en: 'Wardbound Minions', coste: 0, unico: 1, temporal: 1, porBarrera: 1, hechizo: 1, area: 1, manos: 1, uso: .67, tipos: { fri: 1 }, dps: deEsbirro('Wardbound') }
 };

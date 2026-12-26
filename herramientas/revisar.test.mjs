@@ -6,7 +6,7 @@ import {mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync} from 'node:
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {revisarTexto, revisarArchivo} from './revisar.mjs';
+import {revisarTexto, revisarArchivo, revisarPrograma} from './revisar.mjs';
 
 const C = 'C' + ':';
 const reglas = (texto, identidad = []) => revisarTexto(texto, identidad).map(h => h.regla);
@@ -82,6 +82,17 @@ test('da la línea y no repite el dato encontrado', () => {
   const [h] = revisarTexto('uno\ndos ' + secreto, []);
   assert.equal(h.linea, 2);
   assert.ok(!JSON.stringify(h).includes(secreto));
+});
+
+test('señala dentro de un programa las carpetas y el nombre de quien lo compila', () => {
+  const ve = (texto, codigo, identidad = []) => revisarPrograma(Buffer.from('\0\x01' + texto + '\0', codigo), identidad).map(h => h.regla);
+  for (const codigo of ['latin1', 'utf16le']) {
+    for (const ruta of ['\\juegos\\aeon\\registry\\src\\lib.rs', '\\juegos\\2\\a.rs', '/juegos/2/a.rs']) assert.deepEqual(ve(C + ruta, codigo), ['ruta de un PC'], codigo + ruta);
+    assert.deepEqual(ve('hecho por Pepa', codigo, ['pepa']), ['nombre de este equipo o usuario'], codigo);
+    assert.deepEqual(ve('cargo\\registry\\src\\lib.rs https://tauri.localhost/ q' + ':\\4', codigo, ['pepa']), [], codigo);
+  }
+  const impar = Buffer.concat([Buffer.from([7]), Buffer.from(C + '\\juegos\\aeon\\a.rs', 'utf16le')]);
+  assert.equal(revisarPrograma(impar, []).length, 1);
 });
 
 test('señala archivos que nunca deben subirse', () => {

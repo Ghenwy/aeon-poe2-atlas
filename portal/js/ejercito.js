@@ -26,13 +26,15 @@
     colmillo: { uno: "jabalí", varios: "jabalíes", luz: "espectro", lamina: true },
     oso: { uno: "oso", varios: "osos", luz: "bestia", lamina: true },
     lobazmeri: { uno: "lobo azmeriano", varios: "lobos azmerianos", luz: "bestia", escena: "lobos", lamina: true },
-    recipiente: { uno: "recipiente de espíritu", varios: "recipientes de espíritu", luz: "espectro" },
+    recipiente: { uno: "recipiente de espíritu", varios: "recipientes de espíritu", luz: "espectro", lamina: true },
     sargento: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila", lamina: true },
     punoplateado: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila", lamina: true },
     carronero: { uno: "hiena centauro", varios: "hienas centauro", luz: "bestia", fem: true, escena: "saqueadorB", lamina: true },
     hormigaDomada: { uno: "hormiga domada", varios: "hormigas domadas", luz: "bestia", fem: true, escena: "hormigasB", lamina: true },
-    sangre: { uno: "elemental de sangre", varios: "elementales de sangre", luz: "espectro" },
-    kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa" },
+    sangre: { uno: "elemental de sangre", varios: "elementales de sangre", luz: "espectro", lamina: true },
+    kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa", lamina: true },
+    artilleria: { uno: "escuadra de artillería", varios: "escuadras de artillería", luz: "brasa", fem: true },
+    estandarte: { uno: "estandarte de guerra", varios: "estandartes de guerra", luz: "brasa", lamina: true },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
   const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];

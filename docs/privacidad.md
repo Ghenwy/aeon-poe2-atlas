@@ -10,7 +10,7 @@ El repositorio es público. Un commit subido lo puede leer cualquiera, y borrar 
 | Datos del equipo | Rutas absolutas, usuario de Windows, nombre del equipo, detalle del hardware |
 | Datos de una persona | Nombre, correo, cuenta del juego o de Steam, dirección IP |
 | Datos de una partida | `Client.txt`, chat, capturas del juego |
-| Ejecutables compilados en casa | El `.exe` de PathFinder v6.5 lleva dentro 167 rutas de la carpeta donde se compiló. Los que se distribuyan salen de GitHub Actions |
+| Ejecutables compilados en casa | El `.exe` de PathFinder v6.5 lleva dentro 167 rutas de la carpeta donde se compiló. Los que se distribuyan salen de GitHub Actions, y `revisar.mjs --programa` busca esas rutas antes de empaquetarlos |
 | Arte del juego | Ilustraciones, iconos y logotipos de Grinding Gear Games |
 
 En los documentos se escribe «Ghenwy» o «el jugador». Las carpetas se citan desde la raíz del repositorio.

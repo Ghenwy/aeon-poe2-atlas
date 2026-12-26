@@ -72,12 +72,26 @@
       nota: "Con la habilidad activa, los insectos salen a perseguir a los enemigos cercanos cuando hay combate.",
       rasgos: [["Gema", "Enjambre voraz"], ["En combate", "Sus ataques envenenan al objetivo y rompen su armadura."]]
     },
+    kelari: {
+      nombre: "Kelari", corto: "Kelari", tipo: "Genio · Arena",
+      luz: "brasa", modelos: ["genio0"],
+      alt: "Genio encapuchado de piel cuarteada que alza una daga curva. De la cintura para abajo es un remolino de arena.",
+      nota: "Solo actúa cuando se lo mandas. Señalas, explota allí y deja un clon de arena que explota con la orden siguiente.",
+      rasgos: [["Ascendencia", "Discípula de Varashta, de la Hechicera."], ["En tu ejército", "No gasta Espíritu y nada puede herirlo."]]
+    },
     guardia: {
       nombre: "Guardia vaal", corto: "Guardia", tipo: "Espectro · Bombardero",
       luz: "espectro", modelos: ["guardia0","guardia1"],
       alt: "Guardia con máscara de bronce, tocado en abanico y una bomba levantada.",
       nota: "En Utzaal hay varios guardias con el mismo nombre. Observa cómo ataca cada uno antes de elegir.",
       rasgos: [["Variante", "El que lanza bombas"], ["Al vincular", "Sigue al bombardero hasta que caiga para distinguir su cadáver del arquero y del combatiente cuerpo a cuerpo."]]
+    },
+    sangre: {
+      nombre: "Elemental de sangre", corto: "Sangre", tipo: "Espectro · Elemental",
+      luz: "espectro", modelos: ["elemental0","elemental1"],
+      alt: "Figura descarnada hecha de sangre que se levanta de un charco, con los brazos goteando.",
+      nota: "No anda suelto. Lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que lo apuñale: lo que sale es él.",
+      rasgos: [["Dónde", "Aggorat, al final del acto 3."], ["En tu guía", "Es la tropa de Arena y sangre, un ejército de la Hechicera."]]
     },
     hormigas: {
       nombre: "Hormiga picadora", corto: "Hormiga", tipo: "Espectro · Insecto",
@@ -114,6 +128,13 @@
       nota: "Un oso de espíritu que no ocupa sitio entre tus compañeros. Salta sobre los enemigos y ruge para intimidarlos.",
       rasgos: [["Ascendencia", "Caminante espiritual, de la Cazadora."], ["En combate", "Con cada zarpazo recupera vida."]]
     },
+    recipiente: {
+      nombre: "Recipiente de espíritu", corto: "Recipiente", tipo: "Espíritu · Compañero",
+      luz: "espectro", modelos: ["recipiente0"],
+      alt: "Guiverno translúcido de luz violeta, con las alas en alto y una vasija encendida dentro del pecho.",
+      nota: "Pelea con las habilidades de oso, hombre lobo o guiverno que le engarces. El de tu guía escupe aceite, y así lo hemos dibujado.",
+      rasgos: [["Gema", "Recipiente de espíritu. También lo da la armadura Guardián olvidado."], ["Qué engarzar", "Habilidades distintas: cada una le sube el daño un 20 %."]]
+    },
     gorila: {
       nombre: "Sargento cuadrila", corto: "Gorila", tipo: "Bestia · Compañero",
       luz: "bestia", modelos: ["gorila0"],
@@ -141,6 +162,13 @@
       alt: "Avispa ninfa de perfil, iluminada de violeta desde el abdomen y los ojos.",
       nota: "Invoca a la avispa que has vinculado. El violeta permite distinguirla de la versión domada incluso si llevas las dos.",
       rasgos: [["Origen", "Cadáver de avispa ninfa"], ["En tu guía", "Busca esta variante entre los espectros y comprueba su reserva de Espíritu."]]
+    },
+    estandarte: {
+      nombre: "Estandarte de guerra", corto: "Estandarte", tipo: "Habilidad · Estandarte",
+      luz: "brasa", modelos: ["estandarte0"],
+      alt: "Estandarte rojo y rasgado, con un astro dorado de cuatro puntas y un brasero encendido en lo alto.",
+      nota: "No pelea, pero quien lo tenga cerca pega más fuerte. Plántalo entre los tuyos, no encima del jefe.",
+      rasgos: [["Gema", "Estandarte de guerra"], ["En tu guía", "Está en La compañía, del Mercenario. Con Quien pague mejor se carga solo."]]
     },
     gema: {
       nombre: "Gema de habilidad", corto: "Gema", tipo: "Gema · Habilidad",

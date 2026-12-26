@@ -238,8 +238,7 @@
     $("nombre-archivo").textContent = nombreArchivo();
   }
   const claseES = () => PASIVAS.clases.find((c) => c.en === claseActual()).es;
-  // La Rastreadora compra también desde el inicio de otra clase, pero solo cuando ya ha ascendido. Hasta entonces, o con otra ascendencia, esa clase
-  const cerrada = (p) => p?.asc !== ATLAS.builds[memoria.ejercito].ascId && delMotor(memoria.ejercito).op?.raices?.[0];
+  const cerrada = (p) => Plan.cerrada(ATLAS.builds[memoria.ejercito], delMotor(memoria.ejercito), p?.asc);
   function avisos(p) {
     const b = ATLAS.builds[memoria.ejercito], l = [], otra = cerrada(p);
     if (otra) l.push(`Esta ruta empieza en la zona de la ${PASIVAS.clases.find((c) => c.en === otra).es}, y ahí ${p?.asc ? `solo puede comprar la ${b.asc}. Con tu ascendencia no la puedes seguir.` : "no puedes comprar hasta tu primera ascendencia. Hasta ese día, pon los puntos cerca de tu inicio: luego se devuelven."}`);

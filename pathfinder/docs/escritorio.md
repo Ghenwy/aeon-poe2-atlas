@@ -94,6 +94,8 @@ cargo build --locked --manifest-path desktop/Cargo.toml
 cargo run --locked --manifest-path desktop/Cargo.toml
 ```
 
+`node tools/package.mjs` compila la versión que se reparte y deja el ZIP en `desktop/target/descarga/`. [Cómo se publica](../../docs/publicar.md#publicar-el-programa-de-windows).
+
 En Windows, `python tests/desktop_smoke.py` arranca el ejecutable con `--smoke-test`. El proceso debe recibir una confirmación del frontend tras cargar la zona, las recomendaciones y las cinco fichas. Debe reducir y restaurar el área interior, esperando a que WebView2 confirme las dimensiones de ambos estados. No prueba los permisos del juego, el foco global ni el selector de archivos.
 
 ## Qué medir al llegar a Windows

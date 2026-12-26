@@ -131,7 +131,7 @@ if __name__ == "__main__":
             sys.exit()
         browser = runtime.chromium.launch()
         for width in (1035, 340):
-            context = browser.new_context(viewport={"width": width, "height": 900})
+            context = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce")
             page = context.new_page()
             page.set_default_timeout(5000)
             exercise(page)
