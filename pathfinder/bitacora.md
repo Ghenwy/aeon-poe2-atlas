@@ -344,8 +344,9 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Por qué los objetivos no avanzaban.** La guía no recordaba qué zonas se habían pisado, el marcado acababa al entrar en el acto III y de los actos II a VI faltaban 16 mejoras.
 - **Corrección.** El cliente 1.0 sí deja un rastro del espíritu. Guarda el logro `FRGemSkull1` al usar el cráneo de Villafrey, una vez en la vida de la cuenta. Resistencias, vida, maná y elecciones siguen sin dejar nada. Se comprobó también en las pasivas asignadas.
 - **Anillo.** Las mejoras son nodos del árbol oficial de GGG, a la misma distancia del centro y ordenadas por acto. De ahí sale la confirmación de un vistazo.
-- **Contraste con un registro real.** Del personaje principal, 39 pasos y 8 de 31 mejoras demostrados sin preguntar. Siete por comprobar y 16 por delante.
+- **Contraste con un registro real.** 39 pasos y 8 de 31 mejoras demostrados sin preguntar.
 - **Descartado.** Leer con F9 otras pantallas del juego. La norma escrita solo admite la lista de misiones y el registro basta para casi todo.
+- **La web, sin pedir el archivo dos veces.** PathFinder guarda y lee el [resumen común](../portal/js/resumen.js) del optimizador. Al abrirse mira lo que otra página haya leído después de tu última respuesta y se coloca en la última zona jugada.
 - **Evidencia.** 166 pruebas del motor, siete del lector en Rust y diez recorridos de navegador. La aplicación compila. **INCONCLUSO en partida.** Falta un ejecutable nuevo y verlo mientras se juega.
 
 ## 26-12-2026 · Dónde se consiguen las mejoras permanentes
