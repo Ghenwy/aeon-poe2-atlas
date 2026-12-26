@@ -1,0 +1,48 @@
+AEON PathFinder para Windows · {version}
+EN DESARROLLO. Casi nada se ha probado jugando.
+
+
+CÓMO EMPEZAR
+
+1. Abre «AEON PathFinder». No hay que instalar nada.
+2. Windows avisará de que no conoce el programa, porque no va firmado.
+   Pulsa «Más información» y después «Ejecutar de todas formas».
+3. Pon Path of Exile 2 en ventana sin bordes.
+4. Pulsa «Usar Client.txt de Steam» o «Activar zona automática» y elige tu
+   Client.txt. Solo hace falta una vez.
+
+Si no se abre ninguna ventana, falta WebView2, que Windows 11 ya trae:
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+Si Windows 11 lo bloquea y no te da a elegir, tienes encendido el Control
+inteligente de aplicaciones. Usa la versión web, que no lo necesita.
+
+
+QUÉ HACE
+
+Lee el registro del juego mientras juegas. Te dice qué mejoras permanentes te
+dejas atrás y, si se lo pides, cuál es tu siguiente pasiva.
+
+No toca el juego, no pulsa teclas, no mira la pantalla y no envía nada.
+La brújula y los precios están en pruebas y no vienen en esta versión.
+
+
+DÓNDE GUARDA TUS DATOS
+
+En tu PC: %LOCALAPPDATA%\dev.ghenwy.aeonpathfinder
+Para quitarlo del todo, borra el programa y esa carpeta.
+
+
+AYUDA Y CÓDIGO
+
+Web:     https://ghenwy.github.io/aeon-poe2-atlas/
+Código:  https://github.com/Ghenwy/aeon-poe2-atlas
+Fallos:  https://github.com/Ghenwy/aeon-poe2-atlas/issues
+
+No adjuntes tu Client.txt al contar un fallo: lleva dentro tu chat.
+
+
+Proyecto independiente de la comunidad, sin afiliación con Grinding Gear Games
+ni aprobación suya. This product isn't affiliated with or endorsed by Grinding
+Gear Games in any way. Path of Exile 2 pertenece a Grinding Gear Games.
+Las licencias de lo que lleva dentro están en LICENCIAS.txt.
