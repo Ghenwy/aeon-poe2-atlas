@@ -2,7 +2,7 @@
 // electrocutado: parte del tiempo que un solo Mago de tormentas tiene electrocutado al enemigo. Dura 8 segundos, y la probabilidad es un 25 % por cada vez que su daño suma el umbral de un monstruo de ese nivel.
 // extra: % del daño que se gana como otro tipo. Caos si no se dice; base 'fis' si solo cuenta el daño físico
 const gema = require('./fuente-gemas.cjs');
-// pide y da: atributos que exige y que regala ese equipo. F, Fuerza; D, Destreza; I, Inteligencia. El Timbre pide 31 de Fuerza. Chober Chaber a una mano pide el triple de sus 100 de Inteligencia, y los Dedos de árbol perdonan la Fuerza y dan de 15 a 20
+// pide y da: atributos que exige y que regala ese equipo. F, Fuerza; D, Destreza; I, Inteligencia. El Timbre pide 31 de Fuerza
 const LIDERAZGO = { de: 'Runas de liderazgo', n: 20, como: 'ray', base: 'fis' };
 const E = {
   muertos: {
@@ -20,12 +20,12 @@ const E = {
       vel: [{ de: 'cetro', n: 11, solo: 'ataque' }, { de: 'Ofrenda de dolor', n: 31 }]
     },
     final: {
-      pide: { I: 300 }, da: { F: 17 },
-      nivel: [{ de: 'Chober Chaber', n: 2 }, { de: 'cetro', n: 4 }, { de: 'casco', n: 2 }, { de: 'amuleto', n: 3 }, { de: 'cinturón', n: 2 }],
-      espiritu: [{ de: 'misiones', n: 110 }, { de: 'cetro', n: 163 }, { de: 'Chober Chaber', n: 50 }, { de: 'cuerpo', n: 59 }, { de: 'amuleto', n: 48 }],
+      pide: { F: 31 },
+      nivel: [{ de: 'Trenchtimbre', n: 2 }, { de: 'cetro', n: 4 }, { de: 'casco', n: 2 }, { de: 'amuleto', n: 3 }, { de: 'cinturón', n: 2 }],
+      espiritu: [{ de: 'misiones', n: 110 }, { de: 'cetro', n: 163 }, { de: 'cuerpo', n: 59 }, { de: 'amuleto', n: 48 }],
       electrocutado: .7, efi: [{ de: 'Huesos de Ullr', n: 25, solo: 'muertos' }, { de: 'Ídolo de Ralakesh', n: 8 }, { de: 'cinturón', n: 8 }],
       inc: [{ de: 'cetro', n: 112 }, { de: 'ídolos', n: 80 }, { de: 'anillo', n: 30 }, { de: 'Ofrenda de dolor', n: 105 }],
-      vel: [{ de: 'cetro', n: 15, solo: 'ataque' }, { de: 'anillo', n: 9 }, { de: 'Ofrenda de dolor', n: 45 }], extra: [{ de: 'Evergrasping Ring', n: 20 }, LIDERAZGO]
+      vel: [{ de: 'cetro', n: 15, solo: 'ataque' }, { de: 'anillo', n: 9 }, { de: 'Ofrenda de dolor', n: 45 }], extra: [{ de: 'Evergrasping Ring', n: 20 }, { ...LIDERAZGO, de: 'Runa de liderazgo', n: 10 }]
     }
   },
   zoo: {
@@ -82,4 +82,11 @@ const conEstandarte = (q, deja = []) => {
   const p = q.plan.filter(g => !deja.includes(g.t)), resto = g => g.n === 'resto';
   return { ...q, estandarte: { mas: 25, vel: 25, dura: 10, larga: 1.35, gloria: 4, pide: 50 }, plan: [...p.filter(g => !resto(g)), { t: 'estandarte', sop: ['Prolonged Duration II', "Daresso's Passion", 'Magnified Area II'] }, ...p.filter(resto)] };
 };
-module.exports = { conEstandarte, E, ETAPAS, TRAMOS, MALICIA, mezcla, quita, porEtapa, etapas, engarces, elige, sube };
+/* La última mejora: Chober Chaber a una mano, con Dedos de árbol, en lugar del Timbre. Los mismos niveles, 50 de Espíritu y hueco para otra Runa de liderazgo, con la que se electrocuta casi siempre.
+   A una mano pide el triple de sus 100 de Inteligencia y gasta el sitio de unos guantes raros. En el equipo caben unos 170 con las mejores tiradas, y a casi todas las clases les harían falta más de 210.
+   Por eso solo es la referencia del Mercenario, que cruza muchos nodos de atributo. Los Dedos de árbol perdonan la Fuerza y dan de 15 a 20 */
+const conChober = q => {
+  const { siempre = {}, ...resto } = q.enemigo || {}, x = mezcla(quita(q, ['Trenchtimbre']), { nivel: [{ de: 'Chober Chaber', n: 2 }], espiritu: [{ de: 'Chober Chaber', n: 50 }], extra: [{ ...LIDERAZGO, n: 10 }] });
+  return { ...x, pide: { I: 300 }, da: { F: 17 }, ...(siempre.choque ? { enemigo: { ...resto, siempre: { ...siempre, choque: 19 } } } : {}) };
+};
+module.exports = { conEstandarte, conChober, E, ETAPAS, TRAMOS, MALICIA, mezcla, quita, porEtapa, etapas, engarces, elige, sube };

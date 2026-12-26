@@ -35,7 +35,7 @@
     terracota: { uno: "soldado de terracota", varios: "soldados de terracota", luz: "espectro", lamina: true },
     arma: { uno: "maza viviente", varios: "mazas vivientes", luz: "brasa", fem: true, lamina: true },
     kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa", lamina: true },
-    artilleria: { uno: "escuadra de artillería", varios: "escuadras de artillería", luz: "brasa", fem: true },
+    artilleria: { uno: "escuadra de artillería", varios: "escuadras de artillería", luz: "brasa", fem: true, lamina: true },
     estandarte: { uno: "estandarte de guerra", varios: "estandartes de guerra", luz: "brasa", lamina: true },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];

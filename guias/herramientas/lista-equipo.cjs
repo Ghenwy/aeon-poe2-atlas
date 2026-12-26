@@ -7,9 +7,9 @@ const ETAPA = { campana: { nivel: 45, a: 64, suelto: 30 }, mapas: { nivel: 65, a
 
 /* De qué objeto sale cada cosa del equipo de referencia. Un nombre nuevo en equipo.cjs o en clases/ tiene que entrar aquí o en NO_ES_OBJETO */
 const RARO = { cetro: 'Offhand1', 'Cetro temporal': 'Offhand1', casco: 'Helm1', cuerpo: 'BodyArmour1', amuleto: 'Amulet1', cinturón: 'Belt1', anillo: 'Ring2', 'anillo de crítico': 'Ring1', 'Tributo a Utula': 'BodyArmour1' };
-const UNICO = { Trenchtimbre: 'Trenchtimbre', 'Chober Chaber': 'Chober Chaber', 'Equilibrio de Mórrigan': 'Marohi Erqi', 'Amanecer envolvente': 'Enfolding Dawn', 'Huesos de Ullr': 'Bones of Ullr', 'Evergrasping Ring': 'Evergrasping Ring', 'Efigie de Sylvan': "Sylvan's Effigy", 'Efigie de Sylvan, al señalado': "Sylvan's Effigy", 'Mano de lágrimas negras': 'Hand of Weeping Black', 'Umbilicus Immortalis': 'Umbilicus Immortalis' };
+const UNICO = { Trenchtimbre: 'Trenchtimbre', 'Chober Chaber': 'Chober Chaber', 'Equilibrio de Mórrigan': 'Marohi Erqi', 'Mira cómo lo hago': 'Chober Chaber', 'Amanecer envolvente': 'Enfolding Dawn', 'Huesos de Ullr': 'Bones of Ullr', 'Evergrasping Ring': 'Evergrasping Ring', 'Efigie de Sylvan': "Sylvan's Effigy", 'Efigie de Sylvan, al señalado': "Sylvan's Effigy", 'Mano de lágrimas negras': 'Hand of Weeping Black', 'Umbilicus Immortalis': 'Umbilicus Immortalis' };
 const ENGARCE = { 'Runa de la floración': 'Rune of the Blossom', 'Runa de liderazgo': 'Greater Rune of Leadership', 'Runas de liderazgo': 'Greater Rune of Leadership', ídolo: 'Primate Idol', ídolos: 'Primate Idol', 'Ídolo del primate': 'Primate Idol', 'Ídolo de Ralakesh': 'Idol of Ralakesh', 'Ídolo del adulador': 'Idol of the Sycophant', 'Ídolo del adulador, compañeros': 'Idol of the Sycophant', 'Majestad grabada, al señalado': 'Carved Majesty', 'Runa de renombre': 'Rune of Renown' };
-const NO_ES_OBJETO = /^(gema a nivel|misiones|Ofrenda de|ascendencia|Voluntad de|Poder profano|Filacteria|Manantial|Flujo sagrado|nodos? del|Relación de|Idolatría|Sintonía|tercer anillo|Gemas implantadas|Taumaturgia avanzada|Mira cómo lo hago)/;
+const NO_ES_OBJETO = /^(gema a nivel|misiones|Ofrenda de|ascendencia|Voluntad de|Poder profano|Filacteria|Manantial|Flujo sagrado|nodos? del|Relación de|Idolatría|Sintonía|tercer anillo|Gemas implantadas|Taumaturgia avanzada)/;
 // Dónde va cada engarce y, si se puede llevar más de uno, qué da cada copia
 const DONDE = { 'Rune of the Blossom': ['BodyArmour1'], 'Greater Rune of Leadership': ['Weapon1', 'extra', 10], 'Primate Idol': ['Offhand1', 'inc', 40], 'Idol of Ralakesh': ['Helm1'], 'Idol of the Sycophant': ['Offhand1'], 'Carved Majesty': ['Gloves1'], 'Rune of Renown': ['Gloves1'] };
 // Lo que hace cada engarce que no está en la comparación de evalua.cjs. VIAL: abren un hueco de vial, que el Chamán deja vacío y cobra en Espíritu
@@ -35,7 +35,7 @@ const deQue = (o, inv) => o.mods || ((inv === 'Offhand1' && !esCetro(o)) || (/^(
 const conVial = (q, n) => ({ ...q, viales: q.viales - n, espiritu: q.espiritu.map(x => x.de === 'Flujo sagrado' ? { ...x, n: x.n - POR_VIAL * n } : x) });
 
 /* b: una build ya montada por genera-web.cjs. Devuelve por etapa { filas, luego, resto, faltan, total }.
-   filas, de más a menos daño: { h: hueco, inv, clase: 'unico' | 'raro' | 'normal' | 'engarce' | 'joya', es, en, base, bases, nivel, nivelVenta, precio, busca: [{ t, o }], efecto, n: copias, pierde: % del daño que falta sin ella, clave: por qué hace falta si no se ve en el daño, otras, t: el texto de la guía }
+   filas, de más a menos daño: { h: hueco, inv, clase: 'unico' | 'raro' | 'normal' | 'engarce' | 'joya', es, en, base, bases, nivel, nivelVenta, precio, busca: [{ t, o }], efecto, n: copias, pierde: % del daño que falta sin ella, clave: por qué hace falta si no se ve en el daño, lujo: cara para lo que da, otras, t: el texto de la guía }
    luego: lo que se cambia dentro de la misma etapa. resto: huecos sin nada concreto que buscar. faltan: atributos que tiene que poner el equipo */
 function lista(b) {
   const { ev, t, equipo } = b, hay = !!ev.base, piezas = t.equipo.filter(o => o.inv), nota = Object.fromEntries(ETAPAS.map(e => [e, hay ? ev.notaEn(e, equipo[e]) : 0])), usa = etiquetas(equipo.final);
@@ -75,7 +75,9 @@ function lista(b) {
     for (const f of filas) if (f.clase !== 'engarce') for (const x of (en(f.inv).o.alt || []).map(O.unico)) if (x.nivel <= nivel) (f.otras ||= []).push({ en: x.en, es: x.es, nivel: x.nivel });
     for (const o of t.equipo) if (!o.inv && e !== 'campana') filas.push({ h: o.h, clase: 'joya', es: o.es, t: o.t, bases: (o.base || []).map(en => ({ en, es: O.nombre(en) })) });
     filas.sort((x, y) => (y.pierde ?? -1) - (x.pierde ?? -1));
-    const total = filas.reduce((s, f) => s + (f.precio ? f.precio.div * (f.n || 1) : 0), 0);
+    // Un lujo cuesta un divino o más, y medio como poco por cada 1 % de daño. No entra en la suma de la etapa
+    for (const f of filas) { const div = f.precio ? f.precio.div * (f.n || 1) : 0; if (hay && div >= 1 && div >= .5 * (f.pierde || 0)) f.lujo = 1; }
+    const total = filas.reduce((s, f) => s + (f.precio && !f.lujo ? f.precio.div * (f.n || 1) : 0), 0);
     return [e, { filas, luego, resto: [...new Set(resto.map((h, i) => resto.indexOf(h) !== i || resto.lastIndexOf(h) !== i ? h + 's' : h))], faltan: b.atr ? b.atr[e].equipo : null, total: total ? O.enMoneda(total) : null }];
   }));
 }
@@ -103,6 +105,7 @@ function paraFiltro(listas) {
   const suma = en => { const { base, es } = O.unico(en); (unicos[base] ||= new Set()).add(es); };
   for (const f of filas) { if (f.clase === 'unico') suma(f.en); for (const o of f.otras || []) if (!o.base && (o.v === undefined || o.v >= 0)) suma(o.en); }
   for (const [b] of listas) { for (const o of b.t.equipo) for (const p of [o, o.antes]) if (p && p.u) suma(p.u); for (const en of b.t.escuderoLleva || []) suma(en); }
+  if (unicos[O.unico('Chober Chaber').base]) suma('Treefingers'); // sin ellos no cabe en una mano
   const bases = c => junta(listas.flatMap(([b]) => b.t.equipo.flatMap(o => [o, o.antes]).filter(p => p && p.base && c(p)).flatMap(p => p.base)));
   return {
     unicos: Object.fromEntries(Object.entries(unicos).sort(([a], [b]) => a < b ? -1 : 1).map(([k, v]) => [k, [...v].sort()])),
@@ -112,4 +115,4 @@ function paraFiltro(listas) {
   };
 }
 const niveles = Object.fromEntries(Object.entries(NIVELES).map(([clase, inv]) => [clase, O.tramos(inv, 'nivel').map(({ o, a, afijo }) => ({ o, n: a, afijo }))]));
-module.exports = { ETAPA, ETAPAS, lista, inventario, paraFiltro, niveles };
+module.exports = { UNICO, ENGARCE, ETAPA, ETAPAS, lista, inventario, paraFiltro, niveles };

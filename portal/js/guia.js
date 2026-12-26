@@ -6,6 +6,7 @@
     ["Sabueso infernal", "Demonio. Va por delante.", "#ff6a55", "sabuesos"],
     ["Kelari", "Brasa. Explota donde se lo mandes.", "var(--brasa)", "kelari"],
     ["Arma viviente", "Brasa. Una maza que pelea sola.", "var(--brasa)", "arma"],
+    ["Escuadra de artillería", "Brasa. Dispara cuando se lo mandas.", "var(--brasa)", "artilleria"],
     ["Estandarte de guerra", "Brasa. Hace que los demás peguen más.", "var(--brasa)", "estandarte"],
     ["Bruja", "Alma. Ilumina con su cetro.", "#7fe8d0", "invocadora"],
     ["Druida", "Bestia. Las hojas salen de sus manos.", "var(--bestia)", "druida"],

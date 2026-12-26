@@ -494,7 +494,26 @@ El árbol que se buscó para el Adalid les sienta igual o mejor a los otros dos 
 
 **Una prueba nueva** comprueba que el día del cambio el árbol cubre el Timbre y Vincular espectro.
 
-**Sin comprobar.** Cuántos puntos de pasivas se tienen de verdad a nivel 22: contamos 26.
+**Después, la campaña nivel a nivel.** `subida.cjs` repite la cuenta de campaña a los niveles 12, 16, 22, 26, 34, 38 y 45, con los puntos, las gemas, los engarces y el Espíritu que se tienen entonces. Un animal cuenta desde el nivel de la zona donde vive, según poe2db. Salieron cuatro cosas que las guías no decían:
+
+- La Cazadora coge Relación de confianza en el punto 16. Desde ahí el enjambre reserva 38 y no cabe en los 30 del rey de las nieblas. Con Amanecer envolvente, sí.
+- También le sobraban más de 140 de Espíritu entre el nivel 22 y el 34. El Emboscador del risco, el soldado de terracota y el Enjambre de plaga rinden parecido en ese hueco. Va el primero porque sale en la misma zona que su bestia. Sus nodos de atributo dan ahora los 41 de Inteligencia hacia el nivel 34, y no nunca.
+- La Guardia vaal vive en zonas de nivel 43. Hasta entonces, tres guías de la Bruja van con Tiradores.
+- Con Seguimiento gigantesco caben menos esbirros ese día. En la Bruja es el punto 40; en la Hechicera, el 39; en el Druida, el 52.
+
+Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueba que acaba en el ejército de campaña.
+
+**Y el precio.** La suma de la etapa final salía a 16 divinos, y 14 eran dos piezas: el Ídolo de Ralakesh, que da entre un 0 y un 6 % de daño, y la Mirada de Amanamu, que solo hace correr más. La Cazadora llevaba además en mapas la Majestad grabada: 17 divinos por un 5 %. Ahora es un lujo lo que cuesta un divino o más y medio, como poco, por cada 1 % de daño. Los lujos van aparte, no entran en la suma y ninguno sale antes del final. Sin ellos, un ejército terminado cuesta entre 1,4 y 2,2 divinos.
+
+**Y el mazo del final.** La etapa terminada llevaba Chober Chaber a una mano, con Dedos de árbol. Así pide 300 de Inteligencia, y entre 214 y 238 tenían que salir del equipo. Un casco, una armadura, un amuleto, un anillo y el cetro, todos con la mejor tirada, dan unos 170. Y los Dedos de árbol gastan el sitio de unos guantes raros: no quedaban huecos para las resistencias.
+
+- Lo que lleva la gente el 26-12-2026, según poe.ninja: 685 personajes con el Timbre y 240 con Chober. Entre los Infernalistas, 80 y 53.
+- El Núcleo de alma de Atmohua, que pasa un 40 % de los requisitos a Fuerza, no lo arregla. Según los foros, la Inteligencia de Chober viene de un modificador y no se convierte.
+- El vértice, un casco único que quita los requisitos del equipo, tampoco: cuesta los dos niveles del casco raro, y el ejército hace entre un 6 y un 12 % menos que con el Timbre.
+
+**Decisión.** La referencia es el Timbre, con una Runa de liderazgo. Chober es la última mejora: entre un 9 y un 20 % más andando y entre un 4 y un 17 % contra jefes. Solo lo cuenta el Mercenario, que cruza más de treinta nodos de atributo y necesita unos 120 en el equipo. Con el Timbre y una sola runa, un ejército terminado cuesta entre 1,3 y 2,1 divinos. Los árboles no cambian: cinco búsquedas nuevas con ese equipo dan la misma nota.
+
+**Sin comprobar.** Cuántos puntos de pasivas se tienen de verdad a cada nivel: contamos 26 en el 22 y 49 en el 38. Y si el juego apaga una gema o la deja entrar cuando una pasiva encarece la reserva.
 
 ## 26-12-2026 · Cada personaje, al frente de su ejército
 
@@ -509,4 +528,6 @@ El árbol que se buscó para el Adalid les sienta igual o mejor a los otros dos 
 
 **A tener en cuenta.** `guerrero` ya era el esqueleto. La receta del personaje es `titan.py` y su lámina, `lamina-titan.webp`, pero el modelo se llama `guerrero`, sin número, porque es lo que busca la escena. En `carne.py`, `rostro()` hace las caras: con `recio` pasan de finas a curtidas, y si se abre la mandíbula, gritan.
 
-**Queda.** La artillería del Mercenario.
+**Después, la artillería.** Tres arqueros, porque la gema dice que son una escuadra que dispara a la vez. Se viste uno y se copia. Van a la derecha y algo más grandes, para que se vean las flechas por encima de los granaderos.
+
+**Y la página donde se elige clase.** Era la única entrada sin nadie, y sus tarjetas tenían media anchura vacía. Ahora salen los siete juntos (`data-lider="todos"`) y cada tarjeta enseña a su personaje. El texto de la entrada enumeraba las clases: sobra, están justo debajo.

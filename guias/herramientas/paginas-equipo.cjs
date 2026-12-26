@@ -2,7 +2,7 @@
 // Las tarjetas usan las piezas comunes de AEON (portal/css/aeon.css): opciones, pieza, pierde, datos, mods, botin y etapas.
 const { PRECIOS } = require('./objetos.cjs');
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const y = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + (/^h?i/i.test(l.at(-1)) ? ' e ' : ' y ') + l.at(-1), baja = s => s[0].toLowerCase() + s.slice(1), signo = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' %';
+const y = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + (/^h?[ií]/i.test(l.at(-1)) ? ' e ' : ' y ') + l.at(-1), baja = s => s[0].toLowerCase() + s.slice(1), signo = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' %';
 const ETAPA = { campana: ['Campaña', 'Hasta la zona 64.', ' Las cuentas son del nivel 45.'], mapas: ['Mapas', 'Desde la zona 65.', ' Las cuentas son del nivel 65.'], final: ['Final', 'Desde el nivel 85.', ' Las cuentas son con el ejército terminado.'] }, ATRIBUTO = { F: 'Fuerza', D: 'Destreza', I: 'Inteligencia' };
 
 // Cómo lo enseña en el suelo el filtro de su clase. Una armadura, unos guantes o unas botas raras no llevan aviso propio
@@ -13,7 +13,7 @@ function etiqueta(f) {
   return f.clase === 'joya' || (f.bases || []).some(b => / Wombgift$/.test(b.en)) ? pon('runa', bases) : bases.length ? pon('nivel', bases) : /^Cetro/.test(f.es) ? pon('nivel', ['Cualquier cetro']) : CUALQUIERA[f.inv] ? pon('nivel', [CUALQUIERA[f.inv]]) : '';
 }
 // Un engarce, dentro de la pieza que lo lleva
-const engarce = f => `<span class="engarce"><b>${f.n > 1 ? f.n + ' × ' : ''}${h(f.es)}</b>${f.en ? ` <span class="en">${h(f.en)}</span>` : ''}<br>${h(f.efecto[0].toUpperCase() + f.efecto.slice(1))}. ${[f.pierde ? `${signo(-f.pierde)} si falta` : '', f.nivel > 1 ? `desde nivel ${f.nivel}` : '', f.precio ? f.precio.texto + (f.n > 1 ? ' la unidad' : '') : ''].filter(Boolean).map((s, i) => i ? s : s[0].toUpperCase() + s.slice(1)).join(' · ')}${f.clave ? `. ${h(f.clave)}` : ''}</span>`;
+const engarce = f => `<span class="engarce"><b>${f.n > 1 ? f.n + ' × ' : ''}${h(f.es)}</b>${f.en ? ` <span class="en">${h(f.en)}</span>` : ''}<br>${h(f.efecto[0].toUpperCase() + f.efecto.slice(1))}. ${[f.pierde ? `${signo(-f.pierde)} si falta` : '', f.nivel > 1 ? `desde nivel ${f.nivel}` : '', f.precio ? f.precio.texto + (f.n > 1 ? ' la unidad' : '') : ''].filter(Boolean).map((s, i) => i ? s : s[0].toUpperCase() + s.slice(1)).join(' · ')}${f.clave ? `. ${h(f.clave)}` : f.lujo ? '. Un lujo: déjalo para lo último.' : ''}</span>`;
 // Los huecos en los que una etapa no pide nada concreto
 const HUECO = { Casco: 'el casco', Armadura: 'la armadura', Guantes: 'los guantes', Botas: 'las botas', Amuleto: 'el amuleto', Anillo: 'el otro anillo', Anillos: 'los anillos', Cinturón: 'el cinturón', 'Mano principal': 'la mano principal', 'Mano secundaria': 'la mano secundaria' };
 function tarjeta(f, engarces) {
@@ -25,11 +25,11 @@ ${f.pierde ? `<p class="pierde" style="--v:${f.pierde}%" title="Lo que pierde tu
 }
 // Lo que falta por decir de una etapa: qué cambia más adelante, qué llevar en los demás huecos y cuánto suma todo
 function pieDeEtapa({ filas, luego, resto, faltan, total }) {
-  const atr = Object.entries(faltan || {}).filter(([, n]) => n).map(([k, n]) => `${n} de ${ATRIBUTO[k]}`), conPrecio = filas.filter(f => f.precio), caros = total && total.div >= 1 && conPrecio.length > 1 ? conPrecio.filter(f => f.precio.div * (f.n || 1) >= total.div * .2) : [];
+  const lujos = filas.filter(f => f.lujo), atr = Object.entries(faltan || {}).filter(([, n]) => n).map(([k, n]) => `${n} de ${ATRIBUTO[k]}`), conPrecio = filas.filter(f => f.precio && !f.lujo), caros = total && total.div >= 1 && conPrecio.length > 1 ? conPrecio.filter(f => f.precio.div * (f.n || 1) >= total.div * .2) : [];
   return [
     luego.length && `Más adelante en esta etapa: ${y([...new Set(luego.map(x => x.nivel))].sort((a, b) => a - b).map(n => `desde el nivel ${n}, ${y(luego.filter(x => x.nivel === n).map(x => h(x.en ? x.es : baja(x.es))))}`))}.`,
     (resto.length || atr.length) && `${resto.length ? `En ${y(resto.map(x => HUECO[x]))}, resistencias y vida o escudo de energía.` : ''}${atr.length ? ` Entre todo lo que llevas tienen que salir ${y(atr)}, para las gemas y los objetos.` : ''}`.trim(),
-    total && `Los únicos y los engarces de esta etapa sumaban ${total.texto} el ${PRECIOS.fecha}.${caros.length && caros.length < 4 ? ` Casi todo se va en ${y(caros.map(f => `${h(f.es)} (${f.precio.texto})`))}.` : ''} Una pieza rara no tiene precio fijo.`
+    total && `Los únicos y los engarces de esta etapa sumaban ${total.texto} el ${PRECIOS.fecha}.${caros.length && caros.length < 4 ? ` Casi todo se va en ${y(caros.map(f => `${h(f.es)} (${f.precio.texto}${f.n > 1 ? ' la unidad' : ''})`))}.` : ''}${lujos.length ? ` Aparte van ${lujos.length > 1 ? 'los lujos' : 'un lujo'}, para lo último: ${y(lujos.map(f => `${h(f.es)} (${f.precio.texto}${f.pierde ? ` por un ${f.pierde} % de daño` : ', y no cambia tu daño'})`))}.` : ''} Una pieza rara no tiene precio fijo.`
   ].filter(Boolean).map(t => `<p class="nota">${t}</p>`).join('\n');
 }
 /* b: la build montada, con su lista. filtro: enlace al filtro de su clase. La etapa se elige con los botones, y web/guia.js la recuerda; sin JavaScript se ven las tres seguidas */

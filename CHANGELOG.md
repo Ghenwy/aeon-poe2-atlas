@@ -2,6 +2,24 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Tu ejército, nivel a nivel
+
+### Guías
+
+- **¿Vas bien? Una tabla nueva en cada guía.** Del nivel 12 al 45: cuánto Espíritu deberías tener, de dónde sale y cuántos esbirros te caben.
+- **La Cazadora ya no deja medio Espíritu sin usar.** Del nivel 22 al 34 lo llena con espectros: al empezar, un 32 % más de daño. Y la guía avisa de la pasiva que deja sin sitio al enjambre si no llevas Amanecer envolvente.
+- La Guardia vaal de la Bruja no llega al empezar el acto 3, sino al final, hacia el nivel 43. La guía lo dice, y dónde se captura.
+- Al Druida de la jauría le caben seis hienas el primer día, no «dos o tres».
+- **Lo que cuesta de verdad un ejército.** Terminado, unos dos orbes divinos en únicos y engarces. Antes ponía dieciséis, porque sumaba dos piezas que casi no dan daño. Ahora esos lujos van aparte, con lo que aporta cada uno, y a la Cazadora ya no se le pide en mapas una runa de diecisiete divinos.
+- **El ejército terminado ya es uno que se puede llevar.** Contábamos con Chober Chaber a una mano, que pide 300 de Inteligencia. Más de 210 tenían que salir del equipo, y así no caben las resistencias. Ahora se cuenta con el Timbre de trinchera, y Chober queda como la última mejora: cada guía dice cuánto sube. También sale más barato: entre 1,3 y 2,1 orbes divinos en únicos y engarces.
+- **Por eso bajan muchas notas andando.** Legión vaal pasa de 89 a 76, y El hormiguero, de 90 a 79. El Mercenario llega a esa Inteligencia por su árbol y conserva las suyas, así que La cohorte queda segunda, detrás de El gorila.
+- **Corregido en La compañía del Mercenario.** Al final, sin Chober Chaber pierdes un 32 % del daño, no un 28 %. Una pasiva del Estratega reparte entre tus aliados un cuarto de lo que pega tu maza, y la lista de objetos no lo contaba.
+
+### Portal · 0.10.0
+
+- **Eliges clase viendo a quién vas a llevar.** La página de las guías se abre con los siete personajes juntos, y cada clase enseña el suyo en su tarjeta.
+- **Ya no queda ninguna tropa sin figura.** La última era la escuadra de artillería del Mercenario: tres arqueros con flechas encendidas. El bestiario llega a treinta fichas.
+
 ## 26-12-2026 · El Guerrero y sus soldados de barro
 
 ### Guías

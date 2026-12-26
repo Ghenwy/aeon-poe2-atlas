@@ -11,23 +11,23 @@ const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e,
 /* El equipo de referencia sin los engarces, que cada ascendencia pone a su manera. El Cetro de augurio, desde nivel 16, da Malicia.
    Sin esqueletos no hay a quién clavar la Ofrenda de dolor. ofrenda: la variante que gasta algo de Espíritu en dos guerreros. temporal: la que cambia ese cetro por el que da velocidad */
 const base = (e, { ofrenda, temporal }) => mezcla(quita(E.muertos[e], ['ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo', ...(ofrenda ? [] : ['Ofrenda de dolor'])]), { vel: temporal ? tarde(e, [{ de: 'Cetro temporal', n: porEtapa(0, 6, 8)(e) }]) : [] });
-/* Huecos de vial vacíos. Campaña: el del medallón del Valle de los titanes, un cinturón de dos y la Runa de liberación en el arma. En mapas, el Ídolo de Maxarius en la armadura y, en el único hueco del Timbre, la Runa de liderazgo. Con Chober Chaber caben las dos runas.
+/* Huecos de vial vacíos. Campaña: el del medallón del Valle de los titanes, un cinturón de dos y la Runa de liberación en el arma. Desde mapas, el Ídolo de Maxarius en la armadura y, en el único hueco del Timbre, la Runa de liderazgo.
    Bijouborne da cuatro en lugar de dos, pero casi todas las copias piden nivel 78, y los dos niveles de esbirros del cinturón del Génesis valen más */
-const VIALES = porEtapa(4, 4, 5), RAYO = n => ({ de: 'Runas de liderazgo', n, como: 'ray', base: 'fis' });
+const VIALES = 4, RAYO = { de: 'Runa de liderazgo', n: 10, como: 'ray', base: 'fis' };
 /* Lo que da cada ascendencia al ejército, con sus engarces. chaman: Flujo sagrado, Sabiduría de los maji, que suma el efecto chamánico de runas e ídolos, y Manantial furioso: 43 de Furia siempre, los 30 de base y 13 de sus nodos.
    resistente: cambia el Manantial por Crecimiento reactivo y Avatar de la evolución. La Runa de la floración da 50 de Espíritu, quita uno cada dos niveles y, al Chamán, le da un 5 % de eficiencia */
 const resistente = e => ({
-  viales: VIALES(e), espiritu: [{ de: 'Flujo sagrado', n: 40 * VIALES(e) }, ...tarde(e, [{ de: 'Runa de la floración', n: porEtapa(0, 15, 5)(e) }])], efi: [{ de: 'Runa de la floración', n: 5 }],
-  extra: tarde(e, [{ de: 'Ídolo del adulador', n: 20 }, { de: 'Ídolo del adulador, compañeros', n: 20, como: 'fue', solo: 'comp' }, RAYO(10)]), inc: tarde(e, [{ de: 'Runas de liderazgo', n: 20 }, ...(e === 'final' ? [{ de: 'Ídolo del primate', n: 40 }] : [])])
+  viales: VIALES, espiritu: [{ de: 'Flujo sagrado', n: 40 * VIALES }, ...tarde(e, [{ de: 'Runa de la floración', n: porEtapa(0, 15, 5)(e) }])], efi: [{ de: 'Runa de la floración', n: 5 }],
+  extra: tarde(e, [{ de: 'Ídolo del adulador', n: 20 }, { de: 'Ídolo del adulador, compañeros', n: 20, como: 'fue', solo: 'comp' }, RAYO]), inc: tarde(e, [{ de: 'Runa de liderazgo', n: 20 }, ...(e === 'final' ? [{ de: 'Ídolo del primate', n: 40 }] : [])])
 });
 const ASC = {
   chaman: e => ({ ...resistente(e), furia: tarde(e, [{ de: 'Manantial furioso', n: 43 }]) }), resistente,
-  oraculo: e => ({ extra: tarde(e, [RAYO(porEtapa(0, 10, 20)(e))]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]) })
+  oraculo: e => ({ extra: tarde(e, [RAYO]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]) })
 };
 /* Electrocutar depende del rayo total, no de cada golpe, así que con las Runas de liderazgo lo hace todo el ejército. Dura 8 segundos y la probabilidad es un 25 % por cada vez que el rayo suma el umbral del enemigo:
    con una runa está electrocutado algo más de la mitad del tiempo en mapas y cuatro quintas partes al final; con dos, casi siempre. Contamos esa parte del 20 %. Contra jefes, además, Desesperación a mano */
-const CHOQUE = { chaman: porEtapa(0, 11, 16), resistente: porEtapa(0, 11, 16), oraculo: porEtapa(0, 11, 19) };
-const enemigo = (e, { asc, temporal }) => ({ enemigo: { siempre: { ...(temporal ? {} : { critico: MALICIA[e] }), ...(e === 'campana' ? {} : { choque: CHOQUE[asc](e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) } });
+const CHOQUE = porEtapa(0, 11, 16);
+const enemigo = (e, { asc, temporal }) => ({ enemigo: { siempre: { ...(temporal ? {} : { critico: MALICIA[e] }), ...(e === 'campana' ? {} : { choque: CHOQUE(e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) } });
 // Claves que un invocador no quiere ni de paso: quitan el amuleto, la mitad del Espíritu, la vida, el maná o la recarga del escudo
 const VETA = [52, 39935, 61942, 14793, 18684, 33369, 33404, 45918, 49547, 51749, 55048, 56349, 56605, 57513];
 // Sin la Furia del Manantial, Furia dominante no da nada: se unge Señor de la guerra líder

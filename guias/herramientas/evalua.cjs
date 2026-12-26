@@ -1,5 +1,5 @@
 // Convierte una ruta resuelta en cifras: ejército por etapa, valor de cada mejora y comparación de objetos por hueco.
-const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita, conEstandarte } = require('./equipo.cjs'), { prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs');
+const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita, conEstandarte, conChober } = require('./equipo.cjs'), { prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs');
 // solo, mano y choque no son cifras de una lista: a quién llega, si depende de lo que señales tú y qué electrocución permite esa pieza
 const lista = (x, de) => Object.fromEntries(Object.entries(x).filter(([k]) => !['solo', 'mano', 'choque'].includes(k)).map(([k, n]) => [k, [{ de, ...(typeof n === 'object' ? n : { n }), ...(x.solo ? { solo: x.solo } : {}), ...(x.mano ? { mano: 1 } : {}) }]]));
 // Mejoras sueltas: cuánto sube el ejército final si añades solo eso
@@ -13,8 +13,10 @@ const MARCA_VIAL = ['Marca de sangre en el cinturón: un hueco de vial más', { 
 // Alternativas por hueco. de = lo que aportaba el objeto de referencia, que se quita; op = lo que aporta el nuevo
 const HUECOS = {
   muertos: [
-    { hueco: 'Mano principal', ref: 'Chober Chaber + Dedos de árbol', de: ['Chober Chaber'], op: [['Timbre de trinchera (Trenchtimbre)', { nivel: 2, extra: { n: -10, como: 'ray', base: 'fis' } }], ['Mazo raro sin mejoras de esbirros', {}]] },
-    { hueco: 'Pareja del cetro', ref: 'Chober Chaber en la otra mano', de: ['Chober Chaber'], op: [['Escudo Guardián prismático (Prism Guardian)', { espiritu: 50 }], ['Foco Convocación de carroña (Carrion Call)', { inc: 25 }], ['Foco raro', {}]] },
+    // Las dos primeras, según el mazo que lleve la referencia. Un escudo o un foco se quedan sin la Runa de liderazgo, que solo cabe en un arma de guerra. choque: el que quita o da cada opción a quien electrocuta con esas runas
+    ...[['Trenchtimbre', 'Timbre de trinchera', ['Chober Chaber con Dedos de árbol (Chober Chaber)', { nivel: 2, espiritu: 50, extra: { n: 10, como: 'ray', base: 'fis' }, choque: 19 }]], ['Chober Chaber', 'Chober Chaber + Dedos de árbol', ['Timbre de trinchera (Trenchtimbre)', { nivel: 2, extra: { n: -10, como: 'ray', base: 'fis' }, choque: 16 }]]].flatMap(([lleva, ref, otro]) => [
+    { hueco: 'Mano principal', lleva, ref, de: [lleva], op: [otro, ['Mazo raro sin mejoras de esbirros', {}]] },
+    { hueco: 'Pareja del cetro', lleva, choque: 0, ref: ref + ' en la otra mano', de: [lleva, 'Runa de liderazgo', 'Runas de liderazgo'], op: [['Escudo Guardián prismático (Prism Guardian)', { espiritu: 50 }], ['Foco Convocación de carroña (Carrion Call)', { inc: 25 }], ['Foco raro', {}]] }]),
     { hueco: 'Casco', ref: 'Raro con +2 a esbirros', de: ['casco'], op: [['Mirada lasciva (Leer Cast)', { inc: 50 }], ["Aullido del alfa (Alpha's Howl)", { espiritu: 60 }]] },
     { hueco: 'Armadura', ref: 'Rara con +59 de Espíritu', de: ['cuerpo'], op: [['Vis Mortis', { extra: 30 }], ['Amanecer envolvente (Enfolding Dawn)', { espiritu: 100 }], ['Manto de almas (Soul Mantle)', { espiritu: 75 }], ['Sacrosanto (Sacrosanctum)', { espiritu: 25, limite: 2 }]] },
     { hueco: 'Amuleto', ref: 'Raro con +3 a esbirros y +48 de Espíritu', de: ['amuleto'], op: [['Fijación de Yix (Fixation of Yix)', { vel: 15 }], ['Fusión de huesos (Bonemeld)', { nivel: 2 }]] },
@@ -77,14 +79,16 @@ function evalua(id) {
   if (base && tipo === 'muertos' && etapa.final.G) mejoras.push({ n: 'Exigencia del Soberano pálido con Liderazgo mayor', v: sube({ ...mezcla(final, lista(EXIGENCIA, 'm')), gigante: 1 }, { ...etapa.final, G: 0, Em: etapa.final.Em - 25 }) });
   const joyas = base ? perdidas(G, seq, etapa.final, s => nota(mide(final, s))) : [];
   if (joyas.length) mejoras.push({ n: `Zafiro perdido en el tiempo en el punto ${joyas[0].punto}, en lugar de uno raro`, v: ((100 + joyas[0].v) / (100 + joyas[0].rara) - 1) * 100 });
-  const huecos = base ? HUECOS[tipo].map(h => ({ hueco: h.hueco, ref: h.ref, op: h.op.map(([n, x]) => ({ n, v: sube(mezcla(quita(final, h.de), lista(x, n))) })) })) : [];
-  const L = RUNAS[tipo], conChoque = (q, choque) => choque === undefined ? q : { ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, choque } } }, pelado = conChoque(quita(final, L.quita), L.choque), sinRunas = base && nota(mide(pelado, etapa.final));
+  const conChoque = (q, choque) => choque === undefined ? q : { ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, choque } } }, propio = ((final.enemigo || {}).siempre || {}).choque;
+  const huecos = base ? HUECOS[tipo].filter(h => !h.lleva || final.nivel.some(x => x.de === h.lleva)).map(h => ({ hueco: h.hueco, ref: h.ref, op: h.op.map(([n, x]) => ({ n, v: sube(conChoque(mezcla(quita(final, h.de), lista(x, n)), propio ? x.choque ?? h.choque : undefined)) })) })) : [];
+  const L = RUNAS[tipo], pelado = conChoque(quita(final, L.quita), L.choque), sinRunas = base && nota(mide(pelado, etapa.final));
   const runas = base ? L.lista.map(([hueco, en, x, t, limite]) => ({ hueco, en, t, limite, v: (nota(mide(conChoque(mezcla(pelado, lista(x, en)), x.choque), etapa.final)) / sinRunas - 1) * 100 })).sort((a, c) => c.v - a.v) : [];
   // Cuánto baja el ejército final sin una de sus tropas, sin algo que le da el equipo o la ascendencia, y cuánto cambia con otra mezcla
   const sin = Object.fromEntries(final.plan.map(g => [g.t, base ? -sube({ ...final, plan: final.plan.filter(x => x !== g) }) : 0])), pierde = de => -sube(quita(final, [de])), quitaSop = (t, n) => -sube({ ...final, plan: final.plan.map(g => g.t === t ? { ...g, sop: g.sop.filter(x => x !== n) } : g) });
   const compara = q => { const r = mide(q, etapa.final); return { andando: (r.andando / ref.andando - 1) * 100, jefe: (r.jefe / ref.jefe - 1) * 100 }; }, variantes = Object.fromEntries(Object.entries((b.o || {}).variantes || {}).map(([k, x]) => [k, compara(b.con(x).equipo.final)]));
   // deja: a qué tropas quita el hueco de gema quien los tiene todos llenos
   if (base && !final.plan.some(g => g.t === 'estandarte')) variantes.estandarte = compara(conEstandarte(final, b.deja));
+  if (final.nivel.some(x => x.de === 'Trenchtimbre')) variantes.chober = compara(conChober(final));
   // Qué vale cada modificador al domar, en la bestia única y en otra cualquiera, partiendo de bestias que no traen ninguno
   const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
   // Nota del ejército en una etapa con otro equipo: con ella se ordena la lista de la compra

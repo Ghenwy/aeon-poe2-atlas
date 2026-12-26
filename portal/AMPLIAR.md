@@ -25,6 +25,7 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 | Enemigo, bestia y espectro de la misma especie | `avispa.py` | Una anatomía con tres posturas y materiales |
 | Algo líquido, de arena o translúcido | `elemental.py`, `genio.py` o `recipiente.py` | El material, los goterones, los granos y la parte que se deshace |
 | Una estatua o algo de barro | `terracota.py` | Barro agrietado con la luz dentro, láminas cosidas, casco, escudo y hoz |
+| Varios iguales en formación | `artilleria.py` | Un soldado vestido una vez y copiado, con su fuego |
 | Un arma suelta | `viviente.py` | Hierro al rojo, cadenas y chispas. Flota por encima de la tropa |
 | Un paño con dibujo | `estandarte.py` | El emblema se calcula en el material, y las ondas no hace falta simularlas |
 | Grupo de insectos | `enjambre.py` | Dos formaciones y un ciclo de aleteo de 12 fotogramas |
@@ -65,7 +66,7 @@ La página de la clase la escribe el [generador de guías](../guias/LEEME.md#cam
 
 1. Dar nombre y luz a sus tropas en `TROPAS`, de `js/ejercito.js`. Cada familia lleva el color de lo que invoca. El color luminoso no decora.
 2. Cambiar las cuentas escritas en `index.html`. `npm test` falla y dice cuáles.
-3. Modelar su personaje, con el nombre de la clase y sin número, como `bruja` o `druida`. En cuanto está en `js/datos-renders.js` encabeza la entrada de su guía. Su luz se elige en `LIDERES`, de `js/legion.js`. Hasta entonces, su guía enseña la tropa sin nadie delante.
+3. Modelar su personaje, con el nombre de la clase y sin número, como `bruja` o `druida`. En cuanto está en `js/datos-renders.js` encabeza la entrada de su guía. Su luz se elige en `LIDERES`, de `js/legion.js`, y su sitio junto a los demás, en `JUNTOS`. Su lámina sale sola en la página donde se elige clase. Hasta entonces, su guía enseña la tropa sin nadie delante.
 
 Los sellos no hay que dibujarlos: `Arbol.sello` los saca del árbol y ya están las 26 ascendencias.
 

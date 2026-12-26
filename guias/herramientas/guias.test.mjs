@@ -21,6 +21,19 @@ test('el día en que se monta el ejército, el árbol cubre el Timbre y Vincular
     assert.ok(f + con('Fuerza') >= 26, `${id}: ${f + con('Fuerza')} de Fuerza`);
     // Alguna pasiva de la ruta también da atributos: se deja un margen de uno o dos nodos
     if (/41 de Inteligencia/.test(paso)) assert.ok(i + con('Inteligencia') >= 31, `${id}: ${i + con('Inteligencia')} de Inteligencia. ${paso}`);
+    // La Cazadora deja los espectros para el acto 3: ahí el árbol ya tiene que dar los 41
+    if (cl === 'cazadora') assert.ok(i + 5 * b.ruta.slice(0, 45).filter(p => b.elegir[p] === 'Inteligencia').length >= 41, id);
+  }
+});
+
+// La tabla de mientras subes y la etapa de campaña son la misma cuenta: la última línea tiene que llevar la misma tropa
+const niveles = id => { const html = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), ficha = html.slice(html.indexOf(`<article class="build" id="${id}"`)); return [...ficha.match(/<table class="cuentas niveles">[\s\S]*?<\/table>/)[0].matchAll(/<tr><th scope="row">(\d+)<\/th><td><b>(\d+)<\/b>.*?<\/td><td>(.*?)<\/td><\/tr>/g)].map(m => ({nivel: +m[1], espiritu: +m[2], tropa: m[3]})); };
+test('la tabla «¿Vas bien?» acaba en el ejército de campaña de cada guía', () => {
+  for (const [id, b] of Object.entries(ventana.ATLAS.builds)) {
+    if (!b.ejercito.campana.filas.length) continue;
+    const filas = niveles(id);
+    assert.ok(filas.length > 1 && filas.every((f, i) => !i || f.nivel > filas[i - 1].nivel), id);
+    const {uds} = b.ejercito.campana.filas.findLast(f => f.uds && f.n === 'resto'), ultima = filas.at(-1).tropa.split('<span>')[0]; assert.ok(ultima.endsWith(`<b>${uds}</b> ${ultima.split('</b> ').at(-1)}`), `${id}: ${uds} en campaña y «${ultima}» en la tabla`);
   }
 });
 
@@ -86,14 +99,14 @@ test('un estandarte que no se planta no da nada', {skip: !existsSync(join(RAIZ, 
 });
 
 test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
-  const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|fuerza)|undefined|NaN/);
+  const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|foco|fuerza|inteligencia|dia\}|caben:|perdida|chicas)|undefined|NaN/);
   assert.deepEqual(T.clases.map(c => c.id).sort(), readdirSync(join(RAIZ, 'clases')).map(f => f.replace('.html', '')).sort()); assert.deepEqual(T.clases.flatMap(c => c.builds).sort(), Object.keys(B).sort());
   for (const [id, b] of Object.entries(T.builds)) for (const [e, x] of Object.entries(b.ejercito)) { const gasto = x.filas.reduce((t, f) => t + (f.uds ? f.unico ? f.coste : Math.max(0, f.uds - f.gratis) * f.coste : 0), 0); assert.ok(gasto <= x.espiritu, `${id}, ${e}: gasta ${gasto} de ${x.espiritu}`); }
 });
 
 test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {
   for (const p of paginas) {
-    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|fuerza)|undefined|NaN|\bnull\b/, p);
+    const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|foco|fuerza|inteligencia|dia\}|caben:|perdida|chicas)|undefined|NaN|\bnull\b/, p);
     for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${p} → #${id}`);
     for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split(/[?#]/); if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
   }
@@ -139,4 +152,26 @@ test('cada clase a fondo tiene una fila por ejército, y ocho de la Bruja y los 
 test('los ejércitos del Druida son solo de animales', () => {
   const {clases, builds} = ventana.ATLAS;
   for (const id of clases.find(c => c.id === 'druida').builds) for (const {filas} of Object.values(builds[id].ejercito)) { assert.ok(filas.some(f => f.t === 'lobos'), id); for (const f of filas) assert.doesNotMatch(f.es, /esqueleto|zombi|sabueso|encolerizado|Guardia vaal/i, id); }
+});
+// Pasó: a nivel 12, la Bruja contaba los Huesos de Ullr y el Timbre, que piden 16, y le cabía un arquero de más
+test('la tabla «¿Vas bien?» no cuenta en ninguna fila una pieza que todavía no se puede llevar', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {subida} = (await import('./subida.cjs')).default; let vistas = 0;
+  for (const [id, b] of Object.entries(B)) {
+    if (!ventana.ATLAS.builds[id].ejercito.campana.filas.length) continue;
+    for (const f of subida(id, b.ruta)) for (const en of f.piezas) { const o = ventana.EQUIPO.objetos[en]; assert.ok(o, en); assert.ok(o.nivel <= f.nivel, `${id}, nivel ${f.nivel}: ${en} pide ${o.nivel}`); vistas++; }
+  }
+  assert.ok(vistas > 300, `solo ${vistas}`);
+});
+// Pasó: al Herrero le faltaba el 38, donde cambia Amanecer envolvente por Tributo a Utula, porque le cabían los mismos soldados
+test('la tabla «¿Vas bien?» solo se salta un nivel si el Espíritu sigue igual', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {subida} = (await import('./subida.cjs')).default;
+  for (const [id, b] of Object.entries(B)) {
+    if (!ventana.ATLAS.builds[id].ejercito.campana.filas.length) continue;
+    const filas = niveles(id); for (const f of subida(id, b.ruta)) assert.equal(filas.findLast(x => x.nivel <= f.nivel).espiritu, f.espiritu, `${id}, nivel ${f.nivel}`);
+  }
+});
+// Pasó: el Chamán contaba desde el 22 la eficiencia de la Runa de la floración, que solo da Sabiduría de los maji, en el 38
+test('antes de la segunda ascendencia, la Runa de la floración no abarata los animales del Druida', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {subida} = (await import('./subida.cjs')).default, filas = subida('druida-hormiguero', B['druida-hormiguero'].ruta), hormiga = n => filas.find(f => f.nivel === n).filas.find(x => x.t === 'hormiga');
+  assert.ok(hormiga(34).coste > hormiga(38).coste, `${hormiga(34).coste} a nivel 34 y ${hormiga(38).coste} a nivel 38`);
 });

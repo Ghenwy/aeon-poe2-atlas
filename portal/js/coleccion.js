@@ -86,6 +86,13 @@
       nota: "Es una copia de tu maza y pelea sin nadie que la lleve. Cuando mejoras la tuya, mejora también la suya.",
       rasgos: [["Ascendencia", "Herrero de Kitava, del Guerrero."], ["En tu ejército", "No gasta Espíritu y no puede morir."]]
     },
+    artilleria: {
+      nombre: "Escuadra de artillería", corto: "Artillería", tipo: "Invocación · Arqueros",
+      luz: "brasa", modelos: ["artillero0"],
+      alt: "Tres arqueros con capacete y brigantina roja apuntan al cielo con flechas encendidas, junto a un brasero.",
+      nota: "Se colocan detrás de ti y no disparan hasta que lo mandas. Entonces cubren de flechas el sitio que señales.",
+      rasgos: [["Ascendencia", "Estratega, del Mercenario. La gema se llama Fuego de apoyo."], ["En tu ejército", "No gasta Espíritu y nada puede herirla."]]
+    },
     guardia: {
       nombre: "Guardia vaal", corto: "Guardia", tipo: "Espectro · Bombardero",
       luz: "espectro", modelos: ["guardia0","guardia1"],
