@@ -23,7 +23,7 @@ El portal no guarda cifras propias. Si cambia la fuente, cambia la portada.
 | Árbol, pasivas de esbirros y cercanía de cada clase | `js/datos-arbol.js`, generado con el árbol oficial |
 | Mejoras del acto I y zonas | `pathfinder/src/act1.js` |
 | Lo que ya has recogido | El navegador del jugador, donde lo guarda PathFinder. No sale de ahí |
-| Colores del botín | Los filtros de `filtros/1.0.3/invocador/` |
+| Colores del botín | Los filtros de `filtros/1.0.3a/invocador/` |
 
 Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruja». Si dejan de ser verdad, falla `npm test` y dice cuál.
 
