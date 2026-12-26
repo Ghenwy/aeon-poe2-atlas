@@ -3,18 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'">
 <title>AEON POE2 PathFinder · Demo en desarrollo · Acto I</title>
 <meta name="description" content="Demo en desarrollo. Sigue los desvíos del acto 1 de Path of Exile 2, encuentra los +30 de espíritu de Villafrey y revisa los cinco permanentes.">
+<link rel="stylesheet" href="../portal/css/aeon.css">
 <link rel="stylesheet" href="src/guide.css">
 <link rel="stylesheet" href="src/companion.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="./index.html"><span aria-hidden="true">✧</span> AEON <em> / </em> POE2</a>
-  <span class="alpha">Alpha.5 · En desarrollo</span>
-  <nav><a class="web" href="../portal/index.html">Portal</a><a class="web" href="../guias/index.html">Guías</a><a href="lab.html">Laboratorio de rutas</a><a class="web" href="https://github.com/Ghenwy/aeon-poe2-atlas">GitHub ↗</a><button id="openAtlas">Atlas I–VI</button><button id="compact" aria-pressed="false">Compactar</button></nav>
-</header>
+<header class="cabecera"><a class="marca brand" href="../portal/index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase alpha">En desarrollo</span><nav class="web" aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="../portal/index.html#filtros">Filtros</a><a href="./index.html" aria-current="page">PathFinder</a><a href="../portal/bestiario.html">Bestiario</a></nav></header>
+<nav class="secciones" aria-label="PathFinder"><a class="web" href="./index.html" aria-current="page">Campaña</a><a href="lab.html">Laboratorio de rutas</a><button id="openAtlas">Atlas I–VI</button><button id="compact" aria-pressed="false">Compactar</button></nav>
 <main>
   <div id="playControls" hidden>
     <div class="row">
@@ -35,11 +33,11 @@
       <button id="autoZone">Activar zona automática</button>
     </div>
   </div>
-  <div class="hero">
-    <div class="kicker">Path of Exile 2 &nbsp; / &nbsp; Acto I</div>
-    <h1>PathFinder</h1>
-    <p>Que no se te quede el espíritu en Villafrey.</p>
-  </div>
+  <section class="hero umbral" data-escena="camino" data-luz="brasa">
+    <div class="escena-fondo" aria-hidden="true"></div>
+    <div><h1>PathFinder</h1>
+    <p class="entrada">Que no se te quede el espíritu en Villafrey.</p></div>
+  </section>
   <div class="bar">
     <label>Personaje <select id="profile"></select></label>
     <button id="new">+ Perfil</button>
@@ -103,15 +101,15 @@
         <select id="evidence"></select>
         <div id="advice" hidden>
           <svg id="rose" viewBox="0 0 120 120" aria-hidden="true" hidden>
-            <circle cx="60" cy="60" r="47" fill="#0a1617" stroke="#b69863"/>
-            <circle cx="60" cy="60" r="42" fill="none" stroke="#927446" stroke-width="4" stroke-dasharray="1 4.498"/>
-            <path d="M60 18 66 50 88 32 70 54 102 60 70 66 88 88 66 70 60 102 54 70 32 88 50 66 18 60 50 54 32 32 54 50Z" fill="#263d3d" stroke="#43615a"/>
-            <g fill="#e8d0a3" font-size="12" font-family="Georgia,serif" text-anchor="middle">
+            <circle cx="60" cy="60" r="47" fill="#070d0d" stroke="#a58348"/>
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#a58348" stroke-width="4" stroke-dasharray="1 4.498"/>
+            <path d="M60 18 66 50 88 32 70 54 102 60 70 66 88 88 66 70 60 102 54 70 32 88 50 66 18 60 50 54 32 32 54 50Z" fill="#1d2a27" stroke="#5d4b2c"/>
+            <g fill="#e2bf84" font-size="12" font-weight="600" text-anchor="middle">
               <text x="60" y="10">N</text><text x="114" y="64">E</text><text x="60" y="119">S</text><text x="6" y="64">O</text>
             </g>
             <g id="pointer">
-              <path d="M60 98 52 60 68 60Z" fill="#689586"/>
-              <path d="M60 15 49 65 60 58 71 65Z" fill="#efbd6b" stroke="#ffe5a7"/>
+              <path d="M60 98 52 60 68 60Z" fill="#5d4b2c"/>
+              <path d="M60 15 49 65 60 58 71 65Z" fill="#ff9a4d" stroke="#ffe5a7"/>
               <path d="M60 15 60 58 49 65Z" fill="#fff1c4"/>
               <circle cx="60" cy="60" r="4" fill="#10191a" stroke="#ffda92" stroke-width="2"/>
             </g>
@@ -172,8 +170,11 @@
     </div>
     <p id="logState" role="status">Desconectado</p>
   </details>
-  <footer><a class="web" href="lab.html#variants">Laboratorio · Comparar ocho variantes de un mapa ficticio ↗</a><br>Guía comunitaria · 0.1.0-alpha.5 · Datos de campaña, sin coordenadas de tu partida.<br>El progreso se guarda en este dispositivo.<br>Proyecto independiente de la comunidad, sin afiliación con Grinding Gear Games ni aprobación suya. <span lang="en">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span></footer>
 </main>
+<footer class="pie"><div class="dentro">
+<p>Proyecto independiente de la comunidad, sin afiliación con Grinding Gear Games ni aprobación suya. <span lang="en">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span></p>
+<p>Guía comunitaria · 0.1.0-alpha.5 · Datos de campaña, sin coordenadas de tu partida. El progreso se guarda en este dispositivo.</p>
+<p class="web"><a href="lab.html#variants">Comparar ocho variantes de un mapa ficticio</a> y <a href="https://github.com/Ghenwy/aeon-poe2-atlas">código del proyecto</a>.</p></div></footer>
 <dialog id="navigator" aria-labelledby="atlasTitle">
   <div class="row"><h3 id="atlasTitle">Atlas de campaña</h3><button id="closeAtlas">Cerrar</button></div>
   <small>Consulta manual · No modifica tu progreso</small>
@@ -199,7 +200,7 @@
     <details id="cemeteryExample" hidden>
       <summary>Ejemplo de una visita · sin escala</summary>
       <svg viewBox="0 0 270 146" role="img" aria-label="En una visita el Mausoleo quedaba arriba y la Tumba a la derecha del transportador. No representa tu posición.">
-        <g fill="none" stroke="#546963" stroke-dasharray="2 5">
+        <g fill="none" stroke="#5b6a62" stroke-dasharray="2 5">
           <path d="M56 18V134M10 105H260"/>
           <circle cx="56" cy="105" r="36"/>
         </g>
@@ -207,8 +208,8 @@
           <path d="M71 21l6 6-6 6-6-6Z M218 113l6 6-6 6-6-6Z"/>
           <text x="84" y="31">Mausoleo</text><text x="198" y="98">Tumba</text>
         </g>
-        <g fill="#8bd0bb"><circle cx="56" cy="105" r="5"/><text x="12" y="129">Transportador</text></g>
-        <g stroke="#c7d4da"><path d="M43 48h8m-4-4v8M125 39h8m-4-4v8M66 34h8m-4-4v8M205 114h8m-4-4v8M47 109h8m-4-4v8"/></g>
+        <g fill="#7fe8d0"><circle cx="56" cy="105" r="5"/><text x="12" y="129">Transportador</text></g>
+        <g stroke="#ece3cc"><path d="M43 48h8m-4-4v8M125 39h8m-4-4v8M66 34h8m-4-4v8M205 114h8m-4-4v8M47 109h8m-4-4v8"/></g>
       </svg>
       <small>Las cruces son controles. Hay varios sin entrada. La disposición cambia entre visitas.</small>
     </details>
@@ -247,6 +248,7 @@
 <input id="alias" required maxlength="40" placeholder="Alias y liga" aria-label="Alias y liga">
 <div class="row foot"><button type="button" id="abort">Cancelar</button><button class="gold">Crear perfil</button></div>
 </form></dialog>
+<script src="../portal/js/aeon.js"></script><script src="../portal/js/escena.js"></script>
 <script src="src/navigation.js"></script><script src="src/catalog.js"></script><script src="src/atlas-panel.js"></script>
 <script src="src/act1.js"></script><script src="src/progress.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
 <script src="src/itineraries.js"></script><script src="src/mission.js"></script>

@@ -63,7 +63,13 @@ export function componer(raiz) {
 
   const paquete = spawnSync(process.execPath, [join(pathfinder, 'tools/prepare.mjs')], {stdio: 'inherit'});
   if (paquete.status) throw new Error('PathFinder no se ha podido empaquetar.');
+  // PathFinder lleva dentro su copia de lo común, para abrirse solo. En la web usa la de la raíz: así no se descarga dos veces.
   copiar(join(pathfinder, 'site'), join(web, 'pathfinder'), HACIA_EL_PORTAL);
+  rmSync(join(web, 'pathfinder/portal'), {recursive: true, force: true});
+  for (const nombre of readdirSync(join(web, 'pathfinder'), {recursive: true}).filter(f => /\.(?:html|css)$/.test(f))) {
+    const archivo = join(web, 'pathfinder', nombre), subir = nombre.startsWith('src') ? '../../' : '../';
+    writeFileSync(archivo, readFileSync(archivo, 'utf8').replace(/(["'(])(?:\.\.\/|portal\/)(css|js|img)\//g, (_, antes, carpeta) => antes + subir + carpeta + '/'));
+  }
 
   const rotos = enlacesRotos(web);
   if (rotos.length) throw new Error('Web sin publicar:\n  ' + rotos.join('\n  '));
