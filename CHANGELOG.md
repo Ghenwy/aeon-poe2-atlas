@@ -9,7 +9,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **El Mercenario ya tiene dos ejércitos de granaderos.** Guardias vaal que lanzan solas sus mismas granadas, la explosiva y la de aceite. La cohorte, con el Legionario gemita, hace 81 sobre 100 andando, 58 contra jefes y 87 en campaña. La compañía, con el Estratega, hace 62, 55 y 79, y lleva estandarte y artillería. Comparten árbol. Falta probarlos en partida.
 - **Una ascendencia de gemas que casi nadie usa para esto.** Taumaturgia avanzada saca de cada gema un segundo efecto según su calidad, y en un espectro es eficiencia de reserva: tres granaderos más. De 6.728 Legionarios gemita, 31 llevan siquiera un Enjambre voraz.
 - **Hasta el nivel 38 se sube con la ballesta.** Las pasivas de esbirros quedan a 31 puntos del inicio del Mercenario. La guía dice cuándo devolver los puntos y cambiar de oficio.
-- En los combos, qué saca de la calidad cada invocación con el Legionario gemita, y qué falta por mirar en el juego: cuánto Espíritu pide de verdad un Soldado de terracota.
+- En los combos, qué saca de la calidad cada invocación con el Legionario gemita.
 
 ### Portal, optimizador, filtros y PathFinder
 
