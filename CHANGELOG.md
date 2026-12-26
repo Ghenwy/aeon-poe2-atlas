@@ -2,6 +2,16 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## Sin publicar · Cambiar de camino cuesta menos
+
+### Optimizador
+
+- **Al cambiar de camino ya no devuelves lo que te sirve.** Primero devuelves lo que sobra, después pones el camino nuevo y así conservas el resto. La página te lleva paso a paso. En 147 personajes de prueba, los puntos devueltos de más bajan de 913 a 104.
+- Si devolver puntos no mejora nada, ya no lo propone. Antes lo hacía con quien había acabado la ruta y seguía subiendo.
+- **Vale desde el nivel 2**, aunque aún no hayas puesto ninguna pasiva.
+- La Exploradora sin ascender ya no recibe consejos que no puede comprar todavía.
+- Al devolver puntos olvida los tres atributos que copiaste, porque han cambiado.
+
 ## 26-12-2026 · Qué objetos necesitas y qué te dejas atrás
 
 ### Portal · 0.5.0
