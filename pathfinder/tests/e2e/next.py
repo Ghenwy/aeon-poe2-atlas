@@ -127,6 +127,11 @@ def exercise(page, address, route, aside, shots=None):
     expect(line).to_be_hidden()
     page.evaluate("()=>{stranger=false;delete current().hero}")
 
+    # A route that starts where this character cannot buy yet.
+    log(*lines("0000000000000002", "Exploradora", 9, []))
+    expect(state).to_contain_text("empieza en la zona de la Hechicera, y ahí no puedes comprar hasta tu primera ascendencia")
+    expect(page.locator("#nextBody")).to_be_hidden()
+
     # No guide, nobody yet, and off again: nothing else is read.
     log(*lines("0000000000000001", "Monje", 9, [aside]))
     expect(state).to_contain_text("Todavía no hay guía para Monje")
@@ -184,7 +189,8 @@ if __name__ == "__main__":
             threading.Thread(target=server.serve_forever, daemon=True).start()
             browser = runtime.chromium.launch()
             for width, height in ((1180, 1000), (400, 580), (340, 580)):
-                page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=2)
+                # Without a graphics card the lights take the whole thread. Here they stay still.
+                page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=2, reduced_motion="reduce")
                 page.set_default_timeout(8000)
                 exercise(page, f"http://127.0.0.1:{server.server_port}/index.html", route, aside, sys.argv[2] if len(sys.argv) > 2 else None)
                 page.close()

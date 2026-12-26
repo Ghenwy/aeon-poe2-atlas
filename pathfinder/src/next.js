@@ -91,7 +91,12 @@ function Next({ARBOL,PASIVAS,EJERCITOS,ATLAS,Arbol,Registro,Motor,Plan}){
     const name=PASIVAS.ascendencias[asc]?.[0]??PASIVAS.clases.find(one=>one.en===clase)?.es??'Personaje';
     const about={who:{clase,name,level:who.nivel,placed:who.pasivas.length}},options=armies(who);
     if(!options.length)return {state:'guideless',...about,classes:ATLAS.clases.map(one=>one.n)};
-    const army=options.includes(chosen[clase])?chosen[clase]:options[0];
+    const army=options.includes(chosen[clase])?chosen[clase]:options[0],guide=ATLAS.builds[army];
+    const choices=options.map(id=>[id,ATLAS.builds[id].n+' · '+ATLAS.builds[id].asc]);
+    // A route may start beside another class, where only one ascendancy can buy.
+    const zone=Plan.cerrada(guide,EJERCITOS.builds[army],asc);
+    if(zone)return {state:'locked',...about,army,armies:choices,by:guide.asc,ascended:!!asc,
+      zone:PASIVAS.clases.find(one=>one.en===zone).es};
     const {libres:free,enGuia:guided,supuestas:guessed,tal}=plan({ejercito:army,pasivas:who.pasivas,puntos:who.puntos,segs:.9});
     const {ruta:route,desde:done,elegir:choose,tramos:stretches}=tal;
     const named=id=>{
@@ -106,7 +111,7 @@ function Next({ARBOL,PASIVAS,EJERCITOS,ATLAS,Arbol,Registro,Motor,Plan}){
     const goal=stretches.find(one=>one.a>done+ready);
     const now=route.slice(done,done+ready),ahead=route.slice(done+ready,goal?.a??done+ready);
     return {
-      state:'ready',...about,army,armies:options.map(id=>[id,ATLAS.builds[id].n+' · '+ATLAS.builds[id].asc]),
+      state:'ready',...about,army,armies:choices,
       free,done,total:route.length,guided,
       // Without the first login some passives may be missing from the count.
       whole:who.entero&&!guessed.length&&!who.desconocidas,

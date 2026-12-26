@@ -8,6 +8,7 @@ La alpha.6 y la alpha.7 fueron ensayos locales.
 
 - Una casilla nueva, apagada de fábrica, dice qué pasiva te toca al subir de nivel, según la guía del ejército que sigues. Con un trozo de tu árbol, lo que da y las tres siguientes. Solo en la aplicación de Windows. [Cómo decide y qué lee](docs/siguiente-pasiva.md).
 - En modo compacto sale una línea mientras te quede un punto sin gastar.
+- Si la ruta empieza en una zona del árbol que tu personaje aún no puede comprar, lo dice en lugar de mandarte allí.
 
 ### 26-12-2026 · Se marca solo
 
