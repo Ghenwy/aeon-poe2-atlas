@@ -1,5 +1,5 @@
 // Piezas de texto que comparten varias guías. Los nombres en español de gemas y pasivas se ponen solos a partir del nombre en inglés o del identificador.
-const NINJA = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast', ninja = (q, t = 'personajes') => ({ t: `poe.ninja, ${t} del 24-12-2026`, u: NINJA + '?' + q });
+const NINJA = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast', ninja = (q, t = 'personajes', dia = '24-12-2026') => ({ t: `poe.ninja, ${t} del ${dia}`, u: NINJA + '?' + q });
 const mob = (s, t) => ({ t, u: 'https://mobalytics.gg/poe-2/builds/' + s }), cc = c => ({ t: 'poebuilds.cc, builds de esbirros de la clase', u: `https://www.poebuilds.cc/poe2/${c}/minion` }), video = (id, t) => ({ t, u: 'https://www.youtube.com/watch?v=' + id });
 
 const JOYAS = { h: 'Joyas', es: 'Zafiros raros', base: ['Sapphire'], t: 'Huecos en la ruta final: {joyas}. Busca daño de esbirros, velocidad de ataque y lanzamiento de esbirros y sus resistencias. La vida y el área de esbirros salen en rubíes.' };
@@ -32,7 +32,7 @@ const MALICIA = { g: 'Malice', grupo: 'nucleo', n: 'La da el cetro, sin Espírit
 const AUGURIO = 'Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos.';
 
 // Las da un objeto o la ascendencia. No se tallan de una gema, así que no van en los archivos .build
-const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Spirit Vessel', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield', 'Malice'];
+const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Spirit Vessel', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', "Kelari's Deception", "Kelari's Malediction", 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield', 'Malice'];
 
 // Todas las fuentes de Espíritu, para la página de objetos: qué, cuánto y cómo se consigue
 const FUENTES = [

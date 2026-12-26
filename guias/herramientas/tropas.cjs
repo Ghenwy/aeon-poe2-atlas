@@ -23,6 +23,12 @@ const domar = porNivel('SummonBeastPlayer', 'active_skill_minion_damage_+%_final
 const recipiente = al => { const m = D.S.OilBarragePlayer.levels[Math.min(20, Math.round(al / 2))].baseMultiplier * 2.1 * 3 / 1.5 * 1.4 * .6, T = D.at(D.AD, al); return { ...nada(), auto: T * m, golpes: m, ritmo: 1.2, vida: D.at(D.AL, al) * 2.1 }; };
 // Un zombi potenciado pega un 253 % más a nivel 20. La calidad de la gema sube ese aumento un 25 % y el límite, de 10 a 14
 const potencia = porNivel('RaiseZombiePlayer', 'power_charged_zombie_hit_damage_+%_final'), potenciado = f => al => { const p = f(al), k = 1 + 1.25 * potencia(al / 2) / 100; return { ...p, auto: p.auto * k, golpes: p.golpes * k }; };
+/* Kelari solo actúa cuando se lo ordenas. Su Engaño explota donde le digas y deja un clon, que explota al usarlo otra vez y pega un 20 % más. Cada uso seguido suma un 50 %, hasta el 300 %: contamos la cadena ya en su tope.
+   Un uso cada 5 segundos deja escapar al clon, que dura 4: hace falta un 25 % de recuperación. Brutalidad de Kelari da dos golpes, el cuchillo y la erupción */
+const golpeDe = (m, k, al) => D.partes(D.M[m], al, k)[0].hit;
+const kelari = al => ({ ...nada(), ordenDps: (golpeDe('SandDjinn', 'ExplosiveTeleportSandDjinn', al) * 2.2 * 4 + golpeDe('SandDjinn', 'KnifeThrowSandDjinn', al) * 2) / 5 });
+// Las botas Picada de escarabajo sacan un escarabajo cada 2 segundos y dos más por cadáver. Aquí solo van los primeros. Cada uno pega un 60 % de lo que pega uno de la Maldición de Kelari: sale de sus fichas en poe2db
+const picada = al => ({ ...nada(), autoCd: golpeDe('BeetleMinion', 'CorpseBeetleExplode', al) * .6 / 2 });
 // Espíritu que reserva cada esqueleto: baja con el nivel de la gema
 const reserva = k => n => D.S[k].levels[Math.max(1, Math.min(40, n))].spiritReservationFlat;
 const FUEGO70 = { fis: .3, fue: .7 }, MUERTO = { muerto: 1, revive: 1 }, CUERPO = { ataque: 1, cuerpo: 1 }, DOMADA = { unico: 1, comp: 1, revive: 1, ...CUERPO, disp: .2, efi: 10 };
@@ -30,7 +36,7 @@ const FUEGO70 = { fis: .3, fue: .7 }, MUERTO = { muerto: 1, revive: 1 }, CUERPO 
    intocable: el enemigo no puede dañarlo. cupo: tiene un límite y no caduca, así que Sobreabundancia da una unidad más sin pagar nada. gratis: unidades sin coste. fue y dex: aumento por punto de Fuerza y de Destreza del jugador. disp: dispersión del daño, 30 % si no se dice.
    Lo que le hacen al enemigo sin órdenes: rompe su armadura, envenena, electrocuta o lo quema. intimida: solo con su orden. disparos: proyectiles que dan de la calidad de la gema.
    bulto: sitio que ocupa en el suelo quien pelea cuerpo a cuerpo. Los insectos y las calaveras no estorban.
-   critico: probabilidad base, si no es el 5 % de todos. ruge: parte del tiempo que tiene intimidado al enemigo. anima: daño físico adicional que da a todos, repartido en el tiempo. vel: velocidad propia. efi: eficiencia de reserva que da la gema al 20 % de calidad */
+   critico: probabilidad base, si no es el 5 % de todos. critDano: daño crítico propio. ruge: parte del tiempo que tiene intimidado al enemigo. anima: daño físico adicional que da a todos, repartido en el tiempo. vel: velocidad propia. efi: eficiencia de reserva que da la gema al 20 % de calidad */
 const TROPAS = {
   guerrero: { es: 'Guerrero esqueleto', en: 'Skeletal Warrior', coste: reserva('SummonSkeletalWarriorsPlayer'), gratis: 2, ...MUERTO, ...CUERPO, bulto: 1, dps: deEsbirro('RaisedSkeletonWarriors') },
   tirador: { es: 'Tirador esqueleto', en: 'Skeletal Sniper', coste: reserva('SummonSkeletalSnipersPlayer'), ...MUERTO, ataque: 1, proyectil: 1, manda: 1, calidad: 1.2, dps: deEsbirro('RaisedSkeletonSniper') },
@@ -51,6 +57,8 @@ const TROPAS = {
   plaga: { es: 'Espectro: Enjambre de plaga', en: 'Spectre: Plague Swarm', coste: 24, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, dps: deEsbirro('PlagueSwarm', { espectro: 1 }) },
   hormiga: { es: 'Espectro: Hormiga picadora del acto 3', en: 'Spectre: Nettle Ant', coste: 24, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: .8, dps: deEsbirro('NettleAntSummoned', { espectro: 1 }) },
   picadora: { es: 'Espectro: Hormiga picadora del acto 6', en: 'Spectre: Serrated Vermin', coste: 32, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: .8, dps: deFicha({ golpe: 1.25, cada: .69 }) },
+  // Más vida y más daño que ningún otro espectro de su precio. Es lento, pero alcanza lejos
+  sangre: { es: 'Espectro: Elemental de sangre', en: 'Spectre: Blood Elemental', coste: 58, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: 1.5, dps: deEsbirro('LiquidElementalBlood', { espectro: 1 }) },
   enjambre: { es: 'Enjambre voraz', en: 'Ravenous Swarm', coste: 30, unidades: porNivel('RavenousSwarmPlayer', 'ravenous_swarm_maximum_swarm_count'), unico: 1, ...CUERPO, area: 1, intocable: 1, cupo: 1, rompe: 1, envenena: 1, dps: deEsbirro('RavenousSwarm') },
   // Los saca el Magus, que también maldice y expone: contamos que mantiene la mitad de los que caben
   espiritus: { es: 'Espíritus encolerizados', en: 'Raging Spirits', coste: 30, unidades: 12, uso: .5, unico: 1, temporal: 1, muerto: 1, ...CUERPO, disp: .2, tipos: FUEGO70, dps: deEsbirro('SummonedRagingSpirit') },
@@ -86,7 +94,8 @@ const TROPAS = {
   presencia: { es: 'Presencia marchitante', en: 'Withering Presence', coste: 30, unico: 1, apoyo: 1, dps: nada },
   arma: { es: 'Manifestar arma', en: 'Manifest Weapon', coste: 0, unico: 1, comp: 1, ...CUERPO, fue: 1, dex: 1 / 3, dps: deEsbirro('ManifestWeapon') },
   ruzhan: { es: 'Ruzhan', en: 'Ruzhan, the Blazing Sword', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, tipos: { fue: 1 }, dps: deEsbirro('FireDjinn', { ordenes: ['LivingBomb', 'Meteor'] }) },
-  kelari: { es: 'Kelari', en: 'Kelari, the Tainted Sands', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, dps: deEsbirro('SandDjinn', { ordenes: ['KnifeThrow', 'ExplosiveTeleport'] }) },
+  kelari: { es: 'Engaño de Kelari', en: "Kelari's Deception", coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, manda: 1, critico: 15, critDano: 50, dps: kelari },
+  picada: { es: 'Enjambre de escarabajos', en: 'Beetle Swarm', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, critico: 15, dps: picada },
   navira: { es: 'Navira', en: 'Navira, the Last Mirage', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, tipos: { fri: 1 }, dps: deEsbirro('WaterDjinn', { ordenes: ['ChilledGroundBurst'] }) },
   barrera: { es: 'Esbirros de barrera', en: 'Wardbound Minions', coste: 0, unico: 1, temporal: 1, porBarrera: 1, hechizo: 1, area: 1, manos: 1, uso: .67, tipos: { fri: 1 }, dps: deEsbirro('Wardbound') }
 };

@@ -82,6 +82,9 @@ test('cada asistencia sale en el archivo del juego cuando ya se puede tallar, y 
   assert.ok(vistas >= 800, `solo ${vistas} asistencias`);
 });
 
+test('lo que se engarza hasta el acto 3 ya se puede tallar en el acto 3', () => {
+  for (const p of paginas.filter(p => p.startsWith('clases/'))) for (const [, l] of lee(p).matchAll(/Hasta el acto 3<\/p><ul class="aux">(.*?)<\/ul>/g)) for (const [, nombre, nivel] of l.matchAll(/<\/i>([^<]+)<small>(\d)<\/small>/g)) assert.ok(+nivel <= 3, `${p}: ${nombre} es de nivel ${nivel}`);
+});
 test('cada guía explica de dónde sale todo su Espíritu', () => {
   let vistas = 0;
   for (const p of paginas) for (const [, tabla] of lee(p).matchAll(/De dónde sale ese Espíritu<\/h4>\s*(<table[\s\S]*?<\/table>)/g)) {

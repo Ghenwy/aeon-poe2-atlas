@@ -31,6 +31,8 @@
     punoplateado: { uno: "gorila", varios: "gorilas", luz: "bestia", escena: "gorila" },
     carronero: { uno: "hiena centauro", varios: "hienas centauro", luz: "bestia", fem: true },
     hormigaDomada: { uno: "hormiga domada", varios: "hormigas domadas", luz: "bestia", fem: true, escena: "hormigas" },
+    sangre: { uno: "elemental de sangre", varios: "elementales de sangre", luz: "espectro" },
+    kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa" },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
   const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];

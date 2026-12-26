@@ -288,3 +288,30 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Sin comprobar.** Nada se ha jugado. El ejército es el del Hormiguero del Druida, así que lo que se vea en uno vale para el otro.
 
 **Siguiente paso.** La Hechicera y sus tres genios.
+
+## 26-12-2026 · La Hechicera
+
+**Decisión.** Tiene guía, con dos ejércitos y una sola ascendencia, la Discípula de Varashta. Es la única de la clase que trae invocaciones suyas: tres genios que no gastan Espíritu, no pueden morir y solo actúan cuando se lo mandas. De los tres se queda Kelari. Su Engaño, encadenado, hace por dos puntos más del doble que la mejor orden de los otros dos. Al lado van los insectos del enjambre, La plaga, o los elementales, Arena y sangre.
+
+**Qué se probó.** Doce ejércitos, con uno y con tres genios. Los que siguen llevan ya el árbol y el equipo definitivos.
+
+| Ejército | Comparado con La plaga |
+|---|---|
+| Guardias vaal | 120 |
+| Arena y sangre | 97 |
+| La plaga sin genio, que es lo que tienen las otras dos ascendencias | 85 |
+| Chamanes serpiente | 65 |
+| Escarabajos adornados | 56 |
+| Serpientes del clan | 54 |
+
+Las Guardias vaal ganan y no entran: son el ejército de la Bruja. La guía lo dice y explica cómo ponérselas.
+
+**Lo que casi nadie juega.** Las botas Picada de escarabajo, rehechas en la 1.0, sacan escarabajos solas y se alimentan de los cadáveres. Pierden contra los Huesos de Ullr, así que son una opción con su precio puesto.
+
+**Cambios en el simulador.** Una tropa que solo obedece órdenes suma la parte de ellas que le das: en campaña, la mitad, porque la cadena se corta. Destrucción controlada deja sin críticos a quien la lleva, y antes no se descontaba. Cada tropa puede traer su propio daño crítico.
+
+**A tener en cuenta.** Casi nueve de cada diez que mandan a Kelari llevan Inoculación al caos. La ruta no pasa por ella: la guía dice a cuántos puntos queda y qué cuesta. Los porcentajes de uso de esta clase son del 26-12-2026; los de las demás, del 24.
+
+**Sin comprobar.** Nada se ha jugado. Lo primero que hay que mirar es si la cadena de Engaño aguanta con las pasivas de recuperación, y si el Elemental de sangre se puede capturar como cuenta la wiki de espectros.
+
+**Siguiente paso.** El Guerrero, con piedras vivientes y espíritus ancestrales.
