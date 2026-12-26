@@ -73,7 +73,7 @@ select.nombre{min-height:46px;padding-block:5px 8px;font-size:24px;color:var(--o
 @media(max-width:520px){
   /* El nombre va encima, a todo lo ancho: al lado del orbe se cortaba el nivel */
   .quien{grid-template-columns:84px 1fr;gap:0 12px}.quien>div:last-child{display:contents}.quien .nombre{grid-area:1/1/2/3}select.nombre{font-size:19px;margin-bottom:12px}
-  .quien>.orbe{grid-area:2/1/4/2}#puntos{align-self:end}#nota-texto{align-self:start}.quien .orbe{width:96px}.quien .orbe output{font-size:31px}
+  .quien .orbe{grid-area:2/1/4/2;width:96px}.quien .orbe output{font-size:31px}#puntos{align-self:end}#nota-texto{align-self:start}
   .renglon{grid-template-columns:auto 1fr auto;gap:2px 12px}.renglon>.enlace{grid-column:2;justify-self:start;padding-block:4px}.renglon>.tramo{min-width:44px}
   .mando-puntos{margin-inline:-8px}
 }
