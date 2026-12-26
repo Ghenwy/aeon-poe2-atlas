@@ -125,7 +125,7 @@ module.exports = {
     'druida-nube': {
       nombre: 'La nube', asc: 'Druid2', tipo: 'animales', prueba: 'publicada', tropa: 'Avispas abrumadoras', para: 'Quieres que nada las frene: vuelan por encima de los obstáculos.',
       resumen: '{uds:avispon} avispas y un enjambre en el aire, con los lobos por el suelo. Pasan por encima de los obstáculos y no se estorban alrededor de un jefe.',
-      uso: 'El Chamán con avispas ya tiene guías: GhazzyTV y Lollash usan la gigante. En la clasificación, un 0,1 % lleva la abrumadora, otro 0,1 % la gigante y un 1 % el Recolector de plagas, que es su gemelo del acto 2.',
+      uso: 'El Chamán con avispas ya tiene guías: GhazzyTV y Lollash usan la gigante. En la clasificación, un 0,1 % lleva la abrumadora, otro 0,1 % la gigante y un 1 % el Cosechador de plaga, que es su gemelo del acto 2.',
       fuentes: [AVISPAS, video('CMQKc594a20', 'GhazzyTV, prueba de la Avispa abrumadora'), WIKI('swarming-wasp-details', 'Avispa abrumadora'), WIKI('gargantuan-wasp-details', 'Avispa gigante'), SUBIDA, SUBIR],
       ascendencia: CHAMAN, extras: [MALICIA, DESESPERACION], notas: { avispon: 'Sale en Arastas, en el acto 4. El Enjambre de plaga del acto 2 tiene los mismos números: si ya lo llevas, no hace falta cambiar. ' + SUBE },
       equipo: EQUIPO,

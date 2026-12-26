@@ -2,6 +2,21 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Los mejores espectros y dónde encontrarlos
+
+### Guías
+
+- **[Qué monstruo capturar, y dónde está](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html).** Quince, en orden, cada uno con su zona en español, su acto y su nivel, qué hace y qué guías lo llevan. Antes era una tabla con los sitios en inglés, y ningún ejército llevaba a ella.
+- **Pones tu nivel y te dice cuál es el mejor que puedes capturar ya.** Si lo pusiste en una guía, o el optimizador leyó tu registro, sale solo.
+- **Cada ejército de criaturas dice dónde se capturan**, en la cabecera y en «A tu nivel».
+- **Los que la gente lleva y nosotros no sabemos medir van aparte, sin número**: el Cosechador de plaga, que es el más usado, el Fanático que lanza Chispa y otros tres. A sus datos les falta un ataque.
+- **Y los que parecen buenos y no lo son.** El Excavador fervoroso salía el décimo de nuestra tabla y en partida se inmola. Lo cuentan quienes lo han probado, en la wiki de espectros.
+- Al Cosechador de plaga lo llamábamos Recolector. En el juego se llama Cosechador.
+
+### Portal
+
+- La portada y el bestiario llevan a la lista.
+
 ## 26-12-2026 · Tus gemas, a tu nivel
 
 ### Guías
