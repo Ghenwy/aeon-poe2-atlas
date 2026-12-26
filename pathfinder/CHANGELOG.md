@@ -18,7 +18,7 @@
 - El espíritu se marca solo la primera vez que tu cuenta usa cada cráneo, porque el juego guarda un logro. También las dos primeras pruebas de ascendencia.
 - Dices una vez qué perfil es tu personaje. Desde entonces AEON lo reconoce al abrir y recoge lo que hiciste sin él.
 - **Confirmar de un vistazo** dibuja el anillo de mejoras de tu árbol de pasivas. Compáralo con el del juego y pulsa las que ya tengas.
-- La web lee tu `Client.txt` entero, en tu navegador y sin enviarlo.
+- La web lee tu `Client.txt` entero, en tu navegador y sin enviarlo. Guarda un resumen sin nombres ni chat, el mismo que usa el optimizador, para no pedírtelo en cada página. **Olvidarlo** lo borra.
 - El libro de Tujen, en el acto IV, marcaba el paso equivocado.
 
 ## 0.1.0-alpha.5 · 24-12-2026

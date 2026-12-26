@@ -18,7 +18,7 @@ const Journal=(()=>{
     return hash.toString(16).padStart(16,'0');
   }
   function open(){
-    const fresh=()=>({name:null,class:'',level:0,areas:[],points:[],feats:[]});
+    const fresh=()=>({name:null,class:'',level:0,areas:[],points:[],feats:[],last:''});
     const add=(list,item)=>{if(!list.includes(item))list.push(item);};
     const known=new Map();
     let login=fresh(),area='',rest='';
@@ -34,6 +34,7 @@ const Journal=(()=>{
         for(const code of login.areas)add(run.areas,code);
         for(const code of login.feats)add(run.feats,code);
         run.points.push(...login.points);
+        run.last=area||run.last;
       }
       login=fresh();
       area='';
@@ -66,7 +67,7 @@ const Journal=(()=>{
         if(rest)line(rest);
         rest='';
         close();
-        return [...known].map(([name,run])=>({class:run.class,level:run.level,areas:run.areas,points:run.points,feats:run.feats,id:id(name)}));
+        return [...known].map(([name,run])=>({class:run.class,level:run.level,areas:run.areas,points:run.points,feats:run.feats,last:run.last,id:id(name)}));
       }
     };
   }

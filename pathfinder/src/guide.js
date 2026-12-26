@@ -556,7 +556,7 @@ function showRuns(text){
   $('runsRow').hidden=runs.length<2;
   box.onchange=()=>meet(runs[box.value]);
   if(runs.length)meet(runs[0]);
-  return runs.length;
+  return runs[0];
 }
 function showDigest(){
   const kept=Resumen.lee();
@@ -717,7 +717,11 @@ load();$('source').textContent='Selección manual';render();
 // On the web, whatever another page of AEON has read since the last visit.
 if(!invoke){
   const kept=showDigest();
-  if(kept&&kept.cuando>(localStorage.getItem(digestKey)||'')){digestDate=kept.cuando;showRuns(kept.texto);}
+  if(kept&&kept.cuando>(localStorage.getItem(digestKey)||'')){
+    digestDate=kept.cuando;
+    const plan=Mission.plans.get(Areas.zone(showRuns(kept.texto)?.last));
+    if(plan)scene(Campaign.resolve(plan.en),plan.en);
+  }
 }
 // A development-only switch exercises the real WebView2 resize and restore path.
 async function desktopCheck(){

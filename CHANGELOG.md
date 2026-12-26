@@ -33,6 +33,14 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Corregido.** El del Escudero buscaba Restricción de hierro en una base que cambió en la 1.0. Y los tres anunciaban las runas más caras con menos ruido que NeverSink.
 - Ninguno se ha cargado todavía en el juego.
 
+### PathFinder
+
+- **¿Qué me dejo atrás?** Elige tu `Client.txt` y PathFinder marca lo que ya tienes en los seis actos. Dice qué mejoras te has dejado, cuál te conviene primero, cómo llegar y por qué.
+- **Lo que el juego no apunta, lo confirmas de un vistazo.** Las resistencias, la vida y las elecciones no quedan en el registro. PathFinder dibuja el anillo de mejoras de tu árbol de pasivas para compararlo con el del juego.
+- **Todas las mejoras permanentes en una ventana.** Las 31 de la campaña y las 7 que vienen después, con qué da cada una, dónde está y cómo se consigue. Antes había 19.
+- **El registro se pide una sola vez.** PathFinder y el optimizador comparten el mismo resumen, sin nombres ni chat. Puedes olvidarlo desde cualquiera de los dos.
+- La portada dice cuántas mejoras le quedan atrás a tu personaje.
+
 ## 26-12-2026 · Una sola cara
 
 ### Portal · 0.4.0, y todo lo demás con él

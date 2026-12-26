@@ -176,6 +176,7 @@ def web(page, folder):
     page.reload()
     expect(page.locator("#alert")).to_contain_text("del registro en «Bruja»")
     assert page.evaluate("current().level===18")
+    assert page.locator("#title").inner_text() == page.evaluate("Mission.plans.get(Areas.zone('G2_2')).name")
     write("Tercera", "Monje", 6, ["G1_1"], [])
     page.evaluate(elsewhere, log.read_text(encoding="utf-8"))
     page.reload()

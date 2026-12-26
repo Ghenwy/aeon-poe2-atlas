@@ -7,7 +7,7 @@ El panel que abre el lateral de PathFinder. Dice qué mejoras permanentes has de
 | Dónde | Qué haces tú | Qué pasa después |
 |---|---|---|
 | Aplicación de Windows | Conectar `Client.txt` una vez y decir qué perfil es tu personaje | Marca los pasos mientras juegas. Al abrirla otro día reconoce al personaje y recoge lo que hiciste sin ella |
-| Web | Pulsar **Leer mi Client.txt** y elegir el archivo | Lee el registro entero en tu navegador. Para ponerlo al día, vuelve a elegirlo |
+| Web | Pulsar **Leer mi Client.txt** y elegir el archivo, aquí o en el optimizador | Lee el registro entero en tu navegador. Para ponerlo al día, vuelve a elegirlo |
 | Sin registro | Elegir tu zona | Supone que has pasado por las anteriores y lista sus mejoras para que las confirmes |
 
 Al avanzar a un tramo nuevo de la campaña, un aviso dice lo que se queda en el anterior. Sale una sola vez y no al volver al campamento a vender. En modo compacto queda una línea con cuántas te dejas y cuál es la siguiente.
@@ -43,6 +43,8 @@ Una mejora solo se considera atrás cuando la misión principal ya va por un tra
 ## Qué se lee y qué no
 
 Las zonas, tu clase y nivel, los avisos de puntos y los logros. El chat se descarta sin guardarlo. El nombre del personaje se usa para juntar sus partidas y se convierte en un número: ni la página ni el progreso guardado lo contienen. Nada sale del equipo.
+
+En la web queda guardado el [resumen común](../../portal/js/resumen.js) de las páginas de AEON, sin nombres ni chat. Si lo escribe el optimizador, PathFinder lo mira al abrirse. Lo que ya has contestado no se vuelve a preguntar. **Olvidarlo** borra el resumen y deja las marcas.
 
 La pantalla no interviene. La única lectura de pantalla sigue siendo F9, una por pulsación.
 

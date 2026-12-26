@@ -21,8 +21,8 @@ test('Characters are told apart by login, the last one played at the end',()=>{
     login,area('G2_8'),book].join('');
   const runs=read(log);
   assert.deepEqual(runs.map(({id,...run})=>run),[
-    {class:'Duelista',level:12,areas:['G1_1','G1_11'],points:['G1_11'],feats:[]},
-    {class:'Infernalista',level:24,areas:['G1_1','G1_town'],points:['G1_town'],feats:['FRAct1Complete@G1_town']}
+    {class:'Duelista',level:12,areas:['G1_1','G1_11'],points:['G1_11'],feats:[],last:'G1_11'},
+    {class:'Infernalista',level:24,areas:['G1_1','G1_town'],points:['G1_town'],feats:['FRAct1Complete@G1_town'],last:'G1_town'}
   ]);
   assert.ok(!JSON.stringify(runs).includes('Dos'));
   // Split anywhere, even inside a line, it reads the same.
