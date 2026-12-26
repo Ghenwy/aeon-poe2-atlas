@@ -39,8 +39,8 @@ function rellena(x, ruta, ev) {
 }
 /* Las gemas de una build que lleva ejército salen del plan de cálculo, con lo que cuesta cada tropa y sus asistencias.
    grupo: la tropa que da nombre a la build, el núcleo que comparten todas, el comodín, o lo que lanzas tú. Con bestias domadas, la tropa son ellas y el texto dice cuáles */
-const NUCLEO = ['enjambre', 'lobos', 'espiritus', 'sabueso', 'tormenta', 'clerigo', 'bruto', 'guerrero'], COMPANEROS = ['oso', 'lobazmeri', 'recipiente', 'lobos', 'enjambre'], AMANO = ['osamenta', 'kelari'], DE_ASCENDENCIA = { sabueso: 'Summon Infernal Hound' };
-const REGALO = { sabueso: 'Lo da la ascendencia, sin Espíritu', oso: 'Lo da la ascendencia, sin Espíritu', lobazmeri: 'Lo da la Efigie de Sylvan, sin Espíritu', recipiente: 'Lo da el Guardián olvidado, sin Espíritu', kelari: 'Lo da la ascendencia, sin Espíritu' };
+const NUCLEO = ['enjambre', 'lobos', 'espiritus', 'sabueso', 'tormenta', 'clerigo', 'bruto', 'guerrero'], COMPANEROS = ['oso', 'lobazmeri', 'recipiente', 'lobos', 'enjambre'], AMANO = ['osamenta', 'kelari', 'artilleria', 'estandarte'], DE_ASCENDENCIA = { sabueso: 'Summon Infernal Hound' };
+const REGALO = { sabueso: 'Lo da la ascendencia, sin Espíritu', oso: 'Lo da la ascendencia, sin Espíritu', lobazmeri: 'Lo da la Efigie de Sylvan, sin Espíritu', recipiente: 'Lo da el Guardián olvidado, sin Espíritu', kelari: 'Lo da la ascendencia, sin Espíritu', artilleria: 'Lo da la ascendencia, sin Espíritu' };
 function delPlan(t, ev) {
   const f = ev.ejercito.final.filas, grueso = t.domadas ? null : f[f.length - 1].t, pct = x => TROPAS[x.t].pct, nucleo = t.domadas ? COMPANEROS : NUCLEO;
   const cuantos = (x, propia) => { const cada = `${x.coste} de Espíritu`; return REGALO[x.t] || (pct(x) ? `${cada}: reserva un ${String(pct(x)).replace('.', ',')} %, antes de eficiencia` : x.t === 'eterno' ? `${x.uds}, sin Espíritu` : x.t === 'guerrero' ? x.uds > 2 ? `${x.uds}, a ${cada} cada uno. Los dos primeros, gratis` : 'Dos, gratis' : !x.coste ? 'Sin Espíritu' : propia ? `${x.uds}, a ${cada} cada uno` : TROPAS[x.t].unico ? cada : `Uno, a ${cada}`); };
@@ -82,7 +82,7 @@ function monta(id) {
 /* ---------- Archivo .build del juego (formato oficial de GGG, versión 1) ---------- */
 function archivoBuild(b, claseES) {
   const tr = i => b.tramos.find(x => i >= x.de && i <= x.a), total = b.ruta.length;
-  const pas = b.ruta.map((p, i) => ({ id: p.clave, additional_text: `<gold>{Punto ${i + 1} de ${total}}\nTramo: ${tr(i + 1).n}` + (p.tipo === 4 ? `\nElige ${NOMBRE[b.elegir[p.id]]}` : '') })).concat(b.cam.map((x, i) => ({ id: DATOS.nodes[x.id].id, additional_text: `<gold>{Ascendencia, paso ${i + 1}}` })));
+  const pas = b.ruta.map((p, i) => ({ id: p.clave, additional_text: `<gold>{Punto ${i + 1} de ${total}}\nTramo: ${tr(i + 1).n}` + (p.tipo === 4 ? `\nElige ${NOMBRE[b.elegir[p.id]]}` : '') })).concat(b.cam.map((x, i) => { const n = DATOS.nodes[x.id], w = n.isMultipleChoiceVariant && b.t.ascendencia.find(a => a[0] === x.id); return { id: n.id, additional_text: `<gold>{Ascendencia, paso ${i + 1}}` + (w ? '\n' + limpiaJuego(w[1]) : '') }; })); // si hay que elegir entre varios efectos, dice cuál
   const gid = n => { const g = gema(n); if (!g || !g.gameId) throw Error(`${b.id}: ${n} no tiene identificador en el juego`); return g.gameId; };
   // La ficha nombra a la criatura y el juego, a la gema que se talla. Un espectro sale de la suya y una bestia, de Domar bestia: una sola entrada para todas
   const seTalla = g => /^Spectre: /.test(g.en) ? 'Spectre: {0}' : /^Companions?: /.test(g.en) ? 'Tame Beast' : g.en, skills = [];
@@ -108,7 +108,7 @@ const inicios = b => { const cl = [b.ev.clase, ...(b.ev.op.raices || [])].map(c 
 
 /* ---------- Salida ---------- */
 const base = arbolBase(), tam = {}; tam['datos/arbol.js'] = escribe('datos/arbol.js', '// Árbol de pasivas de Path of Exile 2 (datos oficiales de GGG, 1.0.1). Generado por herramientas/genera-web.cjs\nwindow.ARBOL=' + JSON.stringify(base) + ';\n');
-const todas = {}; for (const cl in C.clases) for (const id of C.clases[cl].builds) { const b = monta(id); b.claseES = C.clases[cl].n; b.cl = cl; b.optimiza = fs.existsSync(path.join(RAIZ, '..', 'optimizador', 'datos', 'juego', id + '.js')); b.huecos = b.gemas.filter(g => g.grupo !== 'antes' && !PROPIAS.includes(g.en)).length; b.comparten = C.clases[cl].builds.filter(x => plan[id].arbol && plan[x].arbol === plan[id].arbol).length; todas[id] = b; }
+const todas = {}; for (const cl in C.clases) for (const id of C.clases[cl].builds) { const b = monta(id); b.claseES = C.clases[cl].n; b.cl = cl; b.optimiza = fs.existsSync(path.join(RAIZ, '..', 'optimizador', 'datos', 'juego', id + '.js')); b.huecos = b.gemas.filter(g => g.grupo !== 'antes' && !PROPIAS.includes(g.en)).length; const juntas = C.clases[cl].builds.filter(x => plan[id].arbol && plan[x].arbol === plan[id].arbol); b.comparten = juntas.length; b.otraAsc = juntas.some(x => C.builds[x].asc !== C.builds[id].asc); todas[id] = b; }
 // Dos índices: 100 es el que más mata andando y el que más daño hace a un jefe. El Arma viviente no entra, porque depende de lo que pegues tú
 const tope = k => Math.max(...Object.values(todas).map(b => b.ev[k] || 0)); for (const b of Object.values(todas)) { b.hay = !!b.ev.base && b.t.tipo !== 'arma'; b.andando = b.hay ? Math.round(b.ev.andando / tope('andando') * 100) : null; b.jefe = b.hay ? Math.round(b.ev.jefe / tope('jefe') * 100) : null; }
 const enCampana = b => b.ev.ejercito.campana.andando;
@@ -122,7 +122,7 @@ for (const [cl, k] of Object.entries(C.clases)) { if (!k.nucleo) continue; k.bui
   const cuanto = s => conPrecio(s).replace(/\{sin:(\w+)\}/g, (_, n) => rango(b => b.ev.sin[n])).replace(/\{pierde:([^}]+)\}/g, (_, n) => rango(b => b.ev.pierde(n))).replace(/\{va:(\w+)\}/g, (_, n) => mas(n, 'andando')).replace(/\{vj:(\w+)\}/g, (_, n) => mas(n, 'jefe'));
   // Una pieza es una gema de la ficha, o algo que no es una gema y trae su propio nombre
   k.piezas = k.nucleo.piezas.map(p => { const en = p.g || p.en || DE_ASCENDENCIA[p.t] || TROPAS[p.t].en, g = p.es ? p : bs.flatMap(b => b.gemas).find(x => x.en === en && x.grupo !== 'tropa' && x.grupo !== 'antes'); return { es: g.es, en, n: g.n, papel: p.papel, d: cuanto(p.d) }; });
-  k.matriz = ascendencias(cl, k.builds.filter((x, i) => k.builds.findIndex(y => C.builds[y].tropa === C.builds[x].tropa) === i), k.ascendencias.columnas.map(c => c[0])); }
+  k.matriz = ascendencias(cl, k.ascendencias.de || k.builds.filter((x, i) => k.builds.findIndex(y => C.builds[y].tropa === C.builds[x].tropa) === i), k.ascendencias.columnas.map(c => c[0])); }
 for (const id in todas) { const b = todas[id], ruta = JSON.stringify(b.ruta.map(p => p.id)), publicado = path.join(RAIZ, `datos/${id}.js`);
   // datos/res/ no está en Git: con una copia atrasada, un árbol volvería atrás sin que nadie lo pidiera
   if (fs.existsSync(publicado) && !fs.readFileSync(publicado, 'utf8').includes(`"ruta":${ruta}`)) console.warn(`Cambia el árbol de ${id}. Si no lo has resuelto tú de nuevo, pon al día datos/res/`);

@@ -2,6 +2,27 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · El Mercenario y sus granaderos
+
+### Guías
+
+- **El Mercenario ya tiene dos ejércitos de granaderos.** Guardias vaal que lanzan solas sus mismas granadas, la explosiva y la de aceite. La cohorte, con el Legionario gemita, hace 81 sobre 100 andando, 58 contra jefes y 87 en campaña. La compañía, con el Estratega, hace 62, 55 y 79, y lleva estandarte y artillería. Comparten árbol. Falta probarlos en partida.
+- **Una ascendencia de gemas que casi nadie usa para esto.** Taumaturgia avanzada saca de cada gema un segundo efecto según su calidad, y en un espectro es eficiencia de reserva: tres granaderos más. De 6.728 Legionarios gemita, 31 llevan siquiera un Enjambre voraz.
+- **Hasta el nivel 38 se sube con la ballesta.** Las pasivas de esbirros quedan a 31 puntos del inicio del Mercenario. La guía dice cuándo devolver los puntos y cambiar de oficio.
+- En los combos, qué saca de la calidad cada invocación con el Legionario gemita, y qué falta por mirar en el juego: cuánto Espíritu pide de verdad un Soldado de terracota.
+
+### Portal, optimizador, filtros y PathFinder
+
+- El Mercenario sale en la portada y en el optimizador, y tiene su filtro. Son veinte ejércitos que comparar. La artillería y el estandarte salen todavía como llamas.
+- El trozo de árbol que enseña PathFinder con tu siguiente pasiva incluye siempre la última que llevas, también cuando los nodos están muy separados.
+
+## 26-12-2026 · Lo que vale de verdad un Cetro traqueteante
+
+### Guías
+
+- **Corregido en la Bruja: el Cetro traqueteante vale más de lo que decíamos.** La lista de objetos no contaba los guerreros esqueleto que trae su base. Quien los lleva de tropa pierde sin él un 64 % de su ejército en campaña, no un 38 %. En los demás sube entre uno y once puntos.
+- **Corregido en Objetos.** El daño con órdenes sale en los cinturones del Árbol del Génesis, no en los anillos.
+
 ## 26-12-2026 · Cada esbirro con su cuerpo, y la Hechicera
 
 ### Portal · 0.6.0

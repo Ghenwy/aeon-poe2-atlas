@@ -9,13 +9,15 @@ const ETAPA = { campana: { nivel: 45, a: 64, suelto: 30 }, mapas: { nivel: 65, a
 const RARO = { cetro: 'Offhand1', 'Cetro temporal': 'Offhand1', casco: 'Helm1', cuerpo: 'BodyArmour1', amuleto: 'Amulet1', cinturón: 'Belt1', anillo: 'Ring2', 'anillo de crítico': 'Ring1' };
 const UNICO = { Trenchtimbre: 'Trenchtimbre', 'Chober Chaber': 'Chober Chaber', 'Equilibrio de Mórrigan': 'Marohi Erqi', 'Amanecer envolvente': 'Enfolding Dawn', 'Huesos de Ullr': 'Bones of Ullr', 'Evergrasping Ring': 'Evergrasping Ring', 'Efigie de Sylvan': "Sylvan's Effigy", 'Efigie de Sylvan, al señalado': "Sylvan's Effigy", 'Mano de lágrimas negras': 'Hand of Weeping Black', 'Umbilicus Immortalis': 'Umbilicus Immortalis' };
 const ENGARCE = { 'Runa de la floración': 'Rune of the Blossom', 'Runa de liderazgo': 'Greater Rune of Leadership', 'Runas de liderazgo': 'Greater Rune of Leadership', ídolo: 'Primate Idol', ídolos: 'Primate Idol', 'Ídolo del primate': 'Primate Idol', 'Ídolo de Ralakesh': 'Idol of Ralakesh', 'Ídolo del adulador': 'Idol of the Sycophant', 'Ídolo del adulador, compañeros': 'Idol of the Sycophant', 'Majestad grabada, al señalado': 'Carved Majesty' };
-const NO_ES_OBJETO = /^(gema a nivel|misiones|Ofrenda de|ascendencia|Voluntad de|Poder profano|Filacteria|Manantial|Flujo sagrado|nodos? del|Relación de|Idolatría|Sintonía|tercer anillo)/;
+const NO_ES_OBJETO = /^(gema a nivel|misiones|Ofrenda de|ascendencia|Voluntad de|Poder profano|Filacteria|Manantial|Flujo sagrado|nodos? del|Relación de|Idolatría|Sintonía|tercer anillo|Gemas implantadas|Taumaturgia avanzada|Mira cómo lo hago)/;
 // Dónde va cada engarce y, si se puede llevar más de uno, qué da cada copia
 const DONDE = { 'Rune of the Blossom': ['BodyArmour1'], 'Greater Rune of Leadership': ['Weapon1', 'extra', 10], 'Primate Idol': ['Offhand1', 'inc', 40], 'Idol of Ralakesh': ['Helm1'], 'Idol of the Sycophant': ['Offhand1'], 'Carved Majesty': ['Gloves1'] };
 // Lo que hace cada engarce que no está en la comparación de evalua.cjs. VIAL: abren un hueco de vial, que el Chamán deja vacío y cobra en Espíritu
 const EFECTO = { 'Rune of the Blossom': '+50 de Espíritu, menos uno por cada dos niveles tuyos', 'Rune of Liberation': 'un hueco de vial más', 'Idol of Maxarius': 'un hueco de vial más', "Amanamu's Gaze": '1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %', 'Primate Idol': '40 % de daño de aliados', 'Idol of the Sycophant': '20 % del daño como un elemento al azar. Te quita 20 % de resistencias elementales' }, VIAL = ['Rune of Liberation', 'Idol of Maxarius'], POR_VIAL = 40;
 // La base que da Malicia: sin ella, el enemigo no acumula debilidad crítica
 const CON_MALICIA = 'Omen Sceptre';
+// Los guerreros esqueleto que da la base de un Cetro traqueteante: los dos que regala, o la tropa entera de quien los lleva. No salen de una gema
+const DEL_CETRO = g => g.t === 'guerrero' && !g.pagados;
 // La tropa que regala un objeto: sin él, tampoco está
 const REGALA = { 'Hand of Weeping Black': 'eterno', "Sylvan's Effigy": 'lobazmeri', 'Forgotten Warden': 'recipiente' };
 // Huecos de la comparación de evalua.cjs. Una alternativa entra si el ejército no pierde más que esto
@@ -52,7 +54,7 @@ function lista(b) {
       const sueltas = mias.length ? [] : o.u ? alFinal : claves(q0).filter(k => !hay || alFinal.some(x => x.k === k)).map(k => O.mejor(q0, k, suelto)).filter(Boolean), suma = {}; for (const x of sueltas) (suma[x.k] ||= []).push(o.u ? x : { de: 'suelta', n: x.a });
       fila.busca = o.u ? [] : mias.length ? claves(q0).map(k => { const x = mias.find(x => x.k === k); return x ? O.pideCifra(q0, k, x.n) : null; }).filter(Boolean) : sueltas;
       if (mias.length || sueltas.length || regala || o.viales) {
-        let sin = quita(q, mias.map(x => x.de)); if (inv === 'Offhand1') sin = mezcla(sin, { espiritu: [{ de: 'cetro sin mejoras', n: 100 }] }); if (o.base && o.base.includes(CON_MALICIA)) sin = { ...sin, enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, critico: 0 } } }; if (regala) sin = { ...sin, plan: sin.plan.filter(g => g.t !== regala) }; if (o.viales) sin = conVial(sin, o.viales);
+        let sin = quita(q, mias.map(x => x.de)); if (inv === 'Offhand1') sin = { ...mezcla(sin, { espiritu: [{ de: 'cetro sin mejoras', n: 100 }] }), plan: sin.plan.filter(g => !DEL_CETRO(g)) }; if (o.base && o.base.includes(CON_MALICIA)) sin = { ...sin, enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, critico: 0 } } }; if (regala) sin = { ...sin, plan: sin.plan.filter(g => g.t !== regala) }; if (o.viales) sin = conVial(sin, o.viales);
         fila.pierde = pierde(e, sin, sueltas.length && hay ? ev.notaEn(e, mezcla(q, suma)) : nota[e]);
         if (o.viales) fila.clave = `Cada hueco de vial que dejas vacío te da ${POR_VIAL} de Espíritu.`; else if (fila.pierde === 0) fila.clave = 'En esta etapa te sobra Espíritu: sin ella llevas el mismo ejército.';
       }
