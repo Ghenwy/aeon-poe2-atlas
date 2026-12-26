@@ -10,7 +10,7 @@ ALTO=dict(piro=2.15,arana=1.56,sabueso=1.52,crane=.34,bruja=2.75,
           guerrero=2.2,guardia=2.2,enjambre=2.12,
           bruto=2.3,clerigo=2.15,tormenta=2.52,desgarrador=2.3,tirador=2.6,zombi=2.05,
           hormiga=1.62,saqueador=2.42,colmillo=1.62,gorila=2.05,oso=1.72,druida=2.42,
-          genio=2.72,elemental=1.78,recipiente=2.36,estandarte=2.74,mercenario=2.12,hechicera=2.38,cazadora=2.24,exploradora=2.40,terracota=2.44,viviente=1.96)
+          genio=2.72,elemental=1.78,recipiente=2.36,estandarte=2.74,mercenario=2.12,hechicera=2.38,cazadora=2.24,exploradora=2.40,terracota=2.44,viviente=1.96,artillero=2.56)
 # Todo vetas o granos sueltos: con la calidad de los demás pesarían varias veces más. Calidad del color y de la transparencia
 LIGERAS=dict(recipiente=(60,45),hechicera=(68,55),genio=(74,65))
 # Modelo, fondo de lámina, brillo de ojos, encuadre de retrato. Quien manda el ejército no lleva retrato.
@@ -45,6 +45,7 @@ FICHAS={
     'estandarte': ('estandarte0',(74,30,14),None,(.5,.36,.50)),
     'terracota': ('terracota0',(51,30,60),(189,143,249),(.47,.34,.42)),
     'arma': ('viviente0',(74,32,12),(255,150,60),(.59,.30,.46)),
+    'artilleria': ('artillero0',(74,32,12),(255,176,84),(.47,.35,.42)),
     'druida': ('druida',(45,57,25),(190,250,130),None),
     'mercenario': ('mercenario',(74,34,14),(255,176,84),None),
     'hechicera': ('hechicera',(62,34,70),(255,204,104),None),

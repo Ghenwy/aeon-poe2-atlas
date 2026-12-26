@@ -220,6 +220,7 @@ void main(){
     recipiente: [[2, -.165], [2, .165]],
     estandarte: [[2, .215], [2, -.215]],
     arma: [[2, -.145], [2, .15], [1, -.11]],
+    artilleria: [[2, .3], [2, -.3], [1, .3]],
     piromanos: [[2, -0.15], [2, 0.165], [1, -0.075], [1, 0.09], [2, 0.31], [2, -0.3], [1, -0.21], [1, 0.225], [1, 0.36], [1, -0.34], [2, -0.45], [2, 0.44], [1, -0.46], [1, 0.02]],
     constructos: [[3, 0.32], [3, -0.35], [2, -0.055], [3, 0.5], [3, -0.54], [2, 0.235], [2, -0.225], [2, 0.38], [2, -0.375], [1, -0.02], [1, 0.155], [1, -0.14], [1, 0.29], [1, -0.28]],
     sabuesos: [[3, -0.135], [3, 0.125], [2, 0.065]],
@@ -267,14 +268,14 @@ void main(){
     hormigas: ["hormiga0", "hormiga1"], hormigasB: ["hormiga2"], saqueador: ["saqueador0", "saqueador1"], saqueadorB: ["saqueador2"],
     colmillo: ["colmillo0", "colmillo1"], gorila: ["gorila0"], oso: ["oso0"],
     kelari: ["genio0"], sangre: ["elemental0", "elemental1"], recipiente: ["recipiente0"], estandarte: ["estandarte0"],
-    terracota: ["terracota0", "terracota1"], arma: ["viviente0"],
+    terracota: ["terracota0", "terracota1"], arma: ["viviente0"], artilleria: ["artillero0"],
   };
-  const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2, hormigas: .66, hormigasB: .66, colmillo: .85, arma: 1.1 }; // las demás, 1
+  const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2, hormigas: .66, hormigasB: .66, colmillo: .85, arma: 1.1, artilleria: 1.15 }; // las demás, 1
   const FAMILIA = { escarcha: "escarcha", lobos: "bestia", avispa: "espectro", avispaB: "bestia",
     guerrero: "alma", guardia: "espectro", enjambre: "bestia",
     bruto: "alma", clerigo: "alma", tormenta: "escarcha", segador: "alma", tirador: "alma", zombi: "alma",
     hormigas: "espectro", hormigasB: "bestia", saqueador: "espectro", saqueadorB: "bestia", colmillo: "espectro", gorila: "bestia", oso: "bestia",
-    kelari: "brasa", sangre: "espectro", recipiente: "espectro", estandarte: "brasa", terracota: "espectro", arma: "brasa" };
+    kelari: "brasa", sangre: "espectro", recipiente: "espectro", estandarte: "brasa", terracota: "espectro", arma: "brasa", artilleria: "brasa" };
   // La luz que lleva quien manda el ejército. Quien no esté aquí lleva la del alma.
   const LIDERES = { druida: "bestia", cazadora: "bestia", exploradora: "espectro", hechicera: "brasa", mercenario: "brasa", guerrero: "brasa" };
 

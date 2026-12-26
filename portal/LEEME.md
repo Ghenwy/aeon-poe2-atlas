@@ -7,7 +7,7 @@ HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para a
 | Página | Qué enseña |
 |---|---|
 | `index.html` | Siete preguntas del jugador, un ejército para levantar, todos ordenados por daño, el árbol por clases, los filtros y PathFinder |
-| `bestiario.html` | Veintinueve fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
+| `bestiario.html` | Treinta fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
 | `guia-visual.html` | Todas las piezas dibujadas, con la clase que lleva cada una. Color, luz, letra, superficies, datos, lo que va encima del juego y reglas de arte |
 | `404.html` | La que sirve GitHub cuando una dirección no existe |
 

@@ -25,9 +25,10 @@ recetas = {
     'sangre': [('elemental', i, 48, 1) for i in range(2)],
     'terracota': [('terracota', i, 48, 1) for i in range(2)],
     'arma': [('viviente', 0, 48, 1)],
+    'artilleria': [('artilleria', 0, 48, 1)],
     **{k: [(k, 48, 1)] for k in ('druida','mercenario','hechicera','cazadora','exploradora','titan')},
 }
-CON_HUESOS = {'escarcha','guerrero','guardia','cetro','bruto','clerigo','tormenta','segador','tirador','zombi','druida','mercenario','hechicera','cazadora','exploradora','titan','kelari','sangre','terracota'}
+CON_HUESOS = {'escarcha','guerrero','guardia','cetro','bruto','clerigo','tormenta','segador','tirador','zombi','druida','mercenario','hechicera','cazadora','exploradora','titan','kelari','sangre','terracota','artilleria'}
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('fichas', nargs='+', choices=[*recetas,'todas'])
 parser.add_argument('--blender', default='blender')
