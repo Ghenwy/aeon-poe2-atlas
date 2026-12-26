@@ -1003,7 +1003,7 @@
     100
    ],
    "unique_name": "Treefingers",
-   "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar la maza a una mano y quitan su requisito de Fuerza. Engarza la Majestad grabada: tus compañeros ganan Fervor, un 20 % de velocidad, cuando golpean a lo que has señalado."
+   "additional_text": "<gold>{Dedos de árbol}\nTe dejan llevar la maza a una mano y quitan su requisito de Fuerza. Al final, engarza la Majestad grabada: tus compañeros ganan Fervor, un 20 % de velocidad, cuando golpean a lo que has señalado."
   },
   {
    "inventory_id": "Boots1",

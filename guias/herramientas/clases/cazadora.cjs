@@ -16,7 +16,7 @@ const ETAPAS = ['campana', 'mapas', 'final'], etapa = f => Object.fromEntries(ET
 /* Equipo de cada etapa. efigie: el zoo entero, con la Efigie de Sylvan, que admite un ídolo, y, desde nivel 70, el Guardián olvidado; hasta entonces, Amanecer envolvente. Sin ella, un Cetro de augurio raro y excepcional, con dos, y dos clases de compañero por Relación de confianza.
    maza: Marohi Erqi, 752 de daño medio con calidad, de la que el Equilibrio de Mórrigan presta un 60 % a tus compañeros. Sin esa pasiva da más Chober Chaber.
    Al final, los dos anillos son raros del Génesis: uno con daño y velocidad y otro con daño y crítico, que con el gorila rinde más que el Anillo del agarre eterno.
-   Solo contra lo que señales tú: el 75 % de la Efigie y el Fervor que da la Majestad grabada en los guantes. Tres variantes para comparar. ofrenda: con un esqueleto al que clavar la Ofrenda de dolor. pelado: con bestias que no traen ningún modificador. callada: sin señalar al jefe. temporal: con un Cetro temporal en lugar del de augurio */
+   Solo contra lo que señales tú: el 75 % de la Efigie y, al final, el Fervor que da la Majestad grabada en los guantes: costaba 17 divinos, así que en mapas no va. Tres variantes para comparar. ofrenda: con un esqueleto al que clavar la Ofrenda de dolor. pelado: con bestias que no traen ningún modificador. callada: sin señalar al jefe. temporal: con un Cetro temporal en lugar del de augurio */
 const MAROHI = 451, DEDOS = 17;
 const base = (e, { efigie, maza, ofrenda, callada, temporal }) => {
   const f = e === 'final', b = quita(E.muertos[e], ['Huesos de Ullr', 'Evergrasping Ring', 'ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo', ...(ofrenda ? [] : ['Ofrenda de dolor']), ...(e !== 'campana' && maza ? ['Trenchtimbre', 'Chober Chaber'] : []), ...(e !== 'campana' && efigie ? ['cetro', 'cuerpo'] : [])]); delete b.electrocutado; if (e === 'campana') return b;
@@ -25,7 +25,7 @@ const base = (e, { efigie, maza, ofrenda, callada, temporal }) => {
     ...(maza ? { pide: {} } : {}), da: { F: (maza || f ? DEDOS : 0) + (efigie ? 9 : 0), D: efigie ? f ? 34 : 9 : 0, I: efigie ? 9 : 0 },
     extra: [{ de: 'Runas de liderazgo', n: maza || f ? 20 : 10, como: 'ray', base: 'fis' }], ...(f ? { crit: [{ de: 'anillo de crítico', n: 40 }], danoCrit: [{ de: 'anillo de crítico', n: 28 }] } : {}),
     inc: [{ de: 'Ídolo del primate', n: f && !efigie ? 80 : 40 }, ...(f ? [{ de: 'anillo de crítico', n: 30 }] : []), ...(efigie && !callada ? [{ de: 'Efigie de Sylvan, al señalado', n: 75, solo: 'comp', mano: 1 }] : [])],
-    vel: [...(callada ? [] : [{ de: 'Majestad grabada, al señalado', n: 20, solo: 'comp', mano: 1 }]), ...(temporal && !efigie ? [{ de: 'Cetro temporal', n: f ? 8 : 6 }] : [])],
+    vel: [...(callada || !f ? [] : [{ de: 'Majestad grabada, al señalado', n: 20, solo: 'comp', mano: 1 }]), ...(temporal && !efigie ? [{ de: 'Cetro temporal', n: f ? 8 : 6 }] : [])],
     espiritu: efigie ? [{ de: 'Efigie de Sylvan', n: f ? 162 : 160 }, ...(f ? [] : [{ de: 'Amanecer envolvente', n: 100 }, { de: 'Runa de la floración', n: 18 }])] : [], arma: maza ? [{ de: 'Equilibrio de Mórrigan', n: MAROHI, solo: 'comp' }] : []
   });
 };

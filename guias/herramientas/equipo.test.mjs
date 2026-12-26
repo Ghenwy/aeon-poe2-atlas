@@ -50,3 +50,11 @@ test('los precios llevan fuente, liga y fecha, y salen en la moneda en que se pa
   const con = Object.values(EQUIPO.objetos).filter(o => o.precio).length; assert.ok(con >= Object.keys(EQUIPO.objetos).length * .9, `solo ${con} con precio`);
   for (const [v, t] of [[{div: 17.2, caos: 423, ex: 5900}, '17 orbes divinos'], [{div: 5.66, caos: 139, ex: 1942}, '5,7 orbes divinos'], [{div: 1.02, caos: 25, ex: 350}, 'un orbe divino'], [{div: .36, caos: 8.9, ex: 123}, '9 orbes de caos'], [{div: .04, caos: 1.1, ex: 14}, 'un orbe de caos'], [{div: .02, caos: .5, ex: 7}, '7 orbes exaltados'], [{div: .002, caos: .05, ex: .7}, 'un orbe exaltado o menos']]) assert.equal(cuesta(v), t);
 });
+// Pasó: en mapas, la Cazadora llevaba una runa de 17 divinos por un 5 % de daño. Y la suma del final contaba dos lujos como si hicieran falta
+test('lo que pide cada etapa se puede pagar: los lujos van aparte y no salen antes del final', () => {
+  for (const [donde, {filas, total}, , id, e] of etapas) {
+    if (ATLAS.builds[id].andando === null) continue;
+    for (const f of filas) { const div = (EQUIPO.objetos[f.en]?.precio?.div || 0) * (f.n || 1); assert.equal(!!f.lujo, div >= 1 && div >= .5 * (f.pierde || 0), `${donde}: ${f.en}`); assert.ok(e === 'final' || !f.lujo, `${donde}: ${f.en} es un lujo`); }
+    assert.ok(total.div < 4, `${donde}: ${total.texto}`);
+  }
+});
