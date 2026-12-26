@@ -66,6 +66,14 @@ def comprobar(t, ancho):
         t.locator('#tiene-' + k).blur()
     t.wait_for_function("document.querySelector('#elige').textContent.startsWith('Elige Fuerza en')")
     assert 'pusiste' not in t.locator('#de-ficha').inner_text()
+    # Lo que se confirma después cuenta: el resto del consejo no se mueve
+    consejo = lambda: t.evaluate("document.querySelector('#elige').textContent.match(/\\d+/g).map(Number)")
+    antes = consejo()
+    for k in range(antes[0] - 55):
+        t.get_by_role('button', name='Ya lo he puesto').click()
+        t.wait_for_function(f"document.querySelector('#puntos').textContent.startsWith('{56 + k}')")
+        lista(t)
+    assert consejo() == antes[1:], (antes, consejo())
     t.locator('#mas').click()
     assert t.locator('#pasos li').count() > 6
 
@@ -79,7 +87,7 @@ def comprobar(t, ancho):
     # Al volver, sigue ahí
     t.reload()
     lista(t)
-    assert t.locator('#puntos').inner_text().startswith('55')
+    assert t.locator('#puntos').inner_text().startswith(str(antes[0]))
 
     # Alguien que se salió de la ruta: dos caminos, y el que se elige se ve en el árbol
     fuera = t.evaluate("() => { const A = Arbol(ARBOL, PASIVAS), T = [A.clase('Witch').inicio]; for (const x of T) for (const v of A.vecinos[x]) if (T.length < 36 && !T.includes(v) && A.sePuedePoner(v)) T.push(v); return T.slice(1); }")
@@ -95,6 +103,14 @@ def comprobar(t, ancho):
     sube(t, [['Sombra', 5, 0, t.evaluate("() => { const A = Arbol(ARBOL, PASIVAS); return [A.vecinos[A.clase('Shadow').inicio][0]]; }"), []]])
     t.wait_for_function("document.querySelector('#siguiente').textContent.includes('Todavía no hemos calculado')")
     assert t.locator('#al-juego').is_hidden() and t.locator('#caja-ejercito').is_hidden()
+
+    # Cambiar a esa clase con las cuentas de otra a medias: lo que llega tarde no se pinta encima
+    sube(t, [['Sombra', 5, 0, t.evaluate("() => { const A = Arbol(ARBOL, PASIVAS); return [A.vecinos[A.clase('Shadow').inicio][0]]; }"), []], ['Bruja', 36, 0, fuera, []]])
+    t.locator('#personajes').wait_for()
+    t.locator('#personajes').select_option('1')
+    t.wait_for_function("document.querySelector('#siguiente').textContent.includes('Todavía no hemos calculado')")
+    t.wait_for_timeout(5000)
+    assert 'Todavía no hemos calculado' in t.locator('#siguiente').inner_text() and t.locator('#nota').inner_text() == '?' and t.locator('#al-juego').is_hidden()
 
     # Un código de Path of Building, y uno que no lo es
     t.locator('#olvidar').click()
