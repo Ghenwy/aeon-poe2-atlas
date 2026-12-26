@@ -2,6 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
 import vm from 'node:vm';
 
 const CODIGO = readFileSync(new URL('../js/resumen.js', import.meta.url), 'utf8');
@@ -21,11 +22,11 @@ const resume = (texto, {Resumen} = pagina()) => { const r = Resumen(); r.anota(t
 
 test('se queda con lo que usan los lectores, escrito como lo escribe el juego', () => {
   const libro = ': Has recibido 2 puntos de habilidad pasiva de set de armas.', mision = ': Has recibido 2 puntos de habilidades pasivas.', ingles = ': You have received 2 Weapon Set Passive Skill Points.';
-  const r = resume(entra + zona('G1_12') + sube('Zutano', 12) + pone('minion_offence12') + pone('attributes20-', 'unallocated') + linea(libro) + linea(mision) + linea(ingles) + linea('Achivement stored: FRGemSkull1') + linea(': Mengano (Witch) is now level 7'));
+  const r = resume(entra + zona('G1_12') + sube('Zutano', 12) + pone('minion_offence12') + pone('attributes20-', 'unallocated') + linea(libro) + linea(mision) + linea(ingles) + linea('Achivement stored: FRGemSkull1') + entra + linea(': Mengano (Witch) is now level 7'));
   const [alguien, otro] = [...r.matchAll(/: ([0-9a-f]{16}) \(/g)].map(m => m[1]);
   assert.deepEqual(r.trimEnd().split('\n').map(l => l.replace(/^2026\/12\/26 10:0\d:00 \[INFO Client 1\] /, '')), [
     'Connected to .login.', 'Generating level 9 area "G1_12"', `: ${alguien} (Bruja) es ahora nivel 12`, 'Successfully allocated passive skill id: minion_offence12', 'Successfully unallocated passive skill id: attributes20-',
-    libro, mision, ingles, 'Achivement stored: FRGemSkull1', `: ${otro} (Witch) is now level 7`]);
+    libro, mision, ingles, 'Achivement stored: FRGemSkull1', 'Connected to .login.', `: ${otro} (Witch) is now level 7`]);
   assert.notEqual(alguien, otro);
 });
 
@@ -46,7 +47,7 @@ test('nada de lo que escribe otro jugador pasa, aunque imite al juego', () => {
 
 test('no lleva nombres, tampoco los de quien va contigo, ni el servidor ni la semilla', () => {
   const r = resume(entra + zona('G1_2') + sube('Zutano', 3) + sube('Amiguete', 40, 'Monje') + pone('spells18'));
-  assert.equal(r.trimEnd().split('\n').length, 5);
+  assert.equal(r.trimEnd().split('\n').length, 4);
   for (const no of ['Zutano', 'Amiguete', 'par01', 'example', '54321', 'Fulano', '98765', '777']) assert.ok(!r.includes(no), no);
 });
 
@@ -66,12 +67,28 @@ test('se guarda, lo lee otra página y se olvida', () => {
   p.Resumen.olvida(); assert.equal(p.Resumen.lee(), null); assert.equal(p.guardado.size, 0);
 });
 
-test('de un registro enorme guarda lo más reciente, por partidas enteras', () => {
+// Lo que saca PathFinder del texto: zonas, libros con su sitio, logros y la última zona de cada personaje
+const Journal = createRequire(import.meta.url)('../../pathfinder/src/journal.js'), segunPathFinder = texto => { const j = Journal.open(); j.read(texto); return j.runs(); };
+const libro = linea(': Has recibido 2 puntos de habilidad pasiva de set de armas.'), mision = linea(': Has recibido 2 puntos de habilidades pasivas.'), logro = c => linea(`Achivement stored: ${c}`);
+
+test('de quien lleva años jugando no se pierde ni una pasiva ni un punto: sobran las zonas repetidas', () => {
+  const mapas = i => Array.from({length: 60}, (_, k) => zona(`Map${(i + k) % 90}`) + zona('HideoutX')).join('');
+  let todo = entra + zona('G1_1') + sube('Zutano', 2) + zona('G1_12') + libro + mision + logro('FRUno') + zona('G1_1') + pone('spells18') + entra + zona('G2_1') + sube('Mengana', 2, 'Druida') + pone('attributes3');
+  for (let i = 0; i < 200; i++) todo += entra + mapas(i) + sube('Zutano', 60) + sube('Amiguete', 80, 'Monje') + sube('Zutano', 61) + (i % 50 ? '' : zona('G3_town') + libro);
+  todo += entra + zona('G4_2') + pone('spells18', 'unallocated') + pone('spells19') + entra + zona('Map7') + sube('Zutano', 62) + zona('HideoutX');
+  const p = pagina(), r = p.Resumen(); r.anota(todo); assert.ok(r.guarda()); const {texto, recortado} = p.Resumen.lee();
+  assert.ok(todo.length > 1.45e6 && texto.length < 1e5, `${todo.length} y ${texto.length}`); assert.equal(recortado, false);
+  assert.deepEqual(segunPathFinder(texto), segunPathFinder(todo)); assert.equal(segunPathFinder(texto).at(-1).points.length, 5);
+  for (const l of ['passive skill id: spells18', 'unallocated passive skill id: spells18', 'passive skill id: spells19', 'passive skill id: attributes3', 'habilidades pasivas.']) assert.ok(texto.includes(l), l);
+  assert.ok(!texto.includes(' 80\n'), 'las subidas de quien va contigo no hacen falta');
+});
+
+test('de un registro enorme guarda lo más reciente, por partidas enteras, y dice que falta algo', () => {
   const p = pagina(), r = p.Resumen(), partidas = 400, zonas = 60;
   for (let i = 0; i < partidas; i++) r.anota(entra + Array.from({length: zonas}, (_, k) => zona(`G${i}_${k}`)).join('') + sube('Zutano', 2));
   assert.ok(r.texto().length > 1.5e6); assert.ok(r.guarda());
-  const {texto} = p.Resumen.lee(), veces = re => (texto.match(re) || []).length;
-  assert.ok(texto.length <= 1e6 && texto.length > 9e5, `${texto.length}`); assert.match(texto, /^\S+ \S+ \[INFO Client 1\] Connected to \.login\.\n/);
+  const {texto, recortado} = p.Resumen.lee(), veces = re => (texto.match(re) || []).length;
+  assert.equal(recortado, true); assert.ok(texto.length <= 1e6 && texto.length > 9e5, `${texto.length}`); assert.match(texto, /^\S+ \S+ \[INFO Client 1\] Connected to \.login\.\n/);
   assert.ok(texto.includes(`"G${partidas - 1}_${zonas - 1}"`) && !texto.includes('"G0_0"')); assert.equal(veces(/ area "/g), veces(/ login\.|\.login\./g) * zonas);
 });
 

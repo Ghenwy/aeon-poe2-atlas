@@ -149,6 +149,9 @@ test('a través del resumen común sale lo mismo, y cada personaje con su númer
   const directo = personajes(texto), resumido = pasa(texto);
   assert.deepEqual(resumido.map(({id, ...p}) => p), directo.map(({id, ...p}) => p)); assert.equal(directo.length, 2);
   assert.deepEqual(directo.map(p => p.id), [null, null], 'leído sin resumir, el nombre no se da ni cambiado'); assert.ok(resumido.every(p => /^[0-9a-f]{16}$/.test(p.id))); assert.notEqual(resumido[0].id, resumido[1].id);
+  // Con años de mapas en medio, tampoco se pierde lo que puso al principio
+  const zona = c => linea(`Generating level 80 area "${c}" with seed 54321`), mapas = Array.from({length: 9000}, (_, k) => zona(`Map${k % 90}`) + (k % 60 ? '' : entra() + sube('Uno', 'Infernalista', 9))).join('');
+  assert.deepEqual(pasa(texto + mapas).map(({id, cuando, ...p}) => p), personajes(texto + mapas).map(({id, cuando, ...p}) => p));
   // El número es siempre el mismo: así se reconoce a cada uno al volver a leer
   assert.equal(pasa(texto + entra() + sube('Uno', 'Infernalista', 10) + sube('Vecino', 'Monje', 80))[0].id, resumido[0].id);
 });

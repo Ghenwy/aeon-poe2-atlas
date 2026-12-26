@@ -114,10 +114,12 @@
   // Los tres números de la ficha, si están los tres
   const fichaDe = (p) => Object.keys(NOMBRE).every((k) => Number.isFinite(p?.ficha?.[k])) ? p.ficha : null;
 
+  // A un resumen recortado le faltan las partidas más viejas. De quien no salga entero vale lo que ya se sabía, si se sabía algo
+  const conLoSabido = (l) => [...l.map((p) => (p.entero ? p : memoria.personajes.find((x) => x.id === p.id) ?? p)), ...memoria.personajes.filter((x) => x.id && !l.some((p) => p.id === x.id))];
   // Lo último que se ha leído, aquí o en otra página de AEON. Lo que se puso a mano o con un código no se pisa
   function empieza() {
     const p = pj(), guardado = !p || p.cuando ? Resumen.lee() : null, l = guardado && guardado.cuando > (memoria.leido ?? "") ? personajesDe(guardado.texto) : [];
-    if (l.length) return estrena(l, guardado.cuando);
+    if (l.length) return estrena(guardado.recortado ? conLoSabido(l) : l, guardado.cuando);
     memoria.ejercito = elegido(p);
     actualiza(true, !!p);
   }

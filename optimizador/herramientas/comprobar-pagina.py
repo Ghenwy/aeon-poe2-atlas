@@ -113,6 +113,15 @@ def comprobar(t, ancho):
     assert t.locator('#puntos').inner_text().startswith('57') and t.locator('#tiene-I').input_value() == '400'
     assert 'Zutano' not in t.evaluate('JSON.stringify(localStorage)')
 
+    # Si al resumen le falta el principio de un personaje, no cambia por uno a medias al que ya se conocía. A quien trae entero, sí
+    recorta = """([casos, desde]) => { const r = Resumen(); r.anota((%s)(casos).split('\\n').filter((l) => !(+(l.match(/Zutano .* nivel (\\d+)/) ?? [])[1] < desde)).join('\\n')); r.guarda();
+      for (const k of Object.keys(localStorage)) { const g = JSON.parse(localStorage[k]); if (g.texto) localStorage[k] = JSON.stringify({ ...g, recortado: true }); } }""" % REGISTRO
+    for casos, desde, quedan in (([['Infernalista', 50, 5, ruta[50:59], []]], 49, '57'), ([['Infernalista', 50, 5, ruta[:59], []]], 0, '59')):
+        t.evaluate(recorta, [casos, desde])
+        t.reload()
+        lista(t)
+        assert t.locator('#puntos').inner_text().startswith(quedan), (quedan, t.locator('#puntos').inner_text())
+
     # Alguien que se salió de la ruta: dos caminos, y el que se elige se ve en el árbol
     fuera = t.evaluate("() => { const A = Arbol(ARBOL, PASIVAS), T = [A.clase('Witch').inicio]; for (const x of T) for (const v of A.vecinos[x]) if (T.length < 36 && !T.includes(v) && A.sePuedePoner(v)) T.push(v); return T.slice(1); }")
     sube(t, [['Bruja', 36, 0, fuera, []]])

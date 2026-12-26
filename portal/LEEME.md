@@ -49,7 +49,7 @@ Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruj
 - `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama con el color de su familia. La luz de cada líder está en `LIDERES`.
 - `js/coleccion.js`: fichas, poses y efectos del bestiario.
 - `js/arbol.js`: el árbol de la portada y los sellos de ascendencia.
-- `js/resumen.js`: el resumen de `Client.txt` que comparten las páginas, para que el jugador elija el archivo una sola vez. Vuelve a escribir solo las líneas que reconoce, así que el chat no pasa, y cambia los nombres por un número. Guarda hasta 1 MB, lo más reciente. La página que lo use tiene que decirlo y dejar borrarlo.
+- `js/resumen.js`: el resumen de `Client.txt` que comparten las páginas, para que el jugador elija el archivo una sola vez. Vuelve a escribir solo las líneas que reconoce, así que el chat no pasa, y cambia los nombres por un número. Quita las zonas y los niveles que se repiten, y no pierde ninguna pasiva ni ningún punto. Guarda hasta 1 MB: si no cabe, deja fuera las partidas más viejas y lo dice en `recortado`, para que nadie cambie un personaje entero por uno a medias. La página que lo use tiene que decirlo y dejar borrarlo.
 - `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
 - `img/legion/`: renders de la nave, la tropa, la invocadora y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
 
