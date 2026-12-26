@@ -82,4 +82,6 @@
     svg.innerHTML = `<path class="falta" d="${unir(false)}"/><path class="halo" d="${unir(true)}"/><path class="hecho" d="${unir(true)}"/>` +
       nodos.map(({ x, y, viva }) => `<image href="img/ui/${viva ? "nodo_on" : "nodo_off"}.webp" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}"/>`).join("");
   }).observe(camino);
+
+  new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { e.target.classList.add("cerca"); ojo.disconnect(); } }, { rootMargin: "900px" }).observe($("pathfinder"));
 })();

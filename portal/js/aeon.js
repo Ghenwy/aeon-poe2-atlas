@@ -119,6 +119,8 @@
   const puntero = { x: innerWidth * 0.7, y: innerHeight * 0.34, dentro: false, visto: 0 };
   addEventListener("pointermove", (e) => { puntero.x = e.clientX; puntero.y = e.clientY; puntero.dentro = true; puntero.visto = performance.now(); }, { passive: true });
   raiz.addEventListener("pointerleave", () => { puntero.dentro = false; });
+  /* Cuándo toca dibujar otra vez: 60 por segundo como mucho, también en pantallas de 144 o 240 Hz, y la mitad si nadie toca nada. */
+  const toca = (ahora, antes, viva) => ahora - antes > (viva || ahora - puntero.visto < 1500 ? 13 : 30);
 
   /* ---------- WebGL2, lo justo ---------- */
   function lienzo(canvas, opciones) {
@@ -167,7 +169,7 @@
     return [1, 0.33, 0.08];
   };
 
-  window.Aeon = { RUTA, nivel, quieto, puntero, lienzo, color, TODO, avisos, calma: (si) => { if (calma !== !!si) { calma = !!si; aplicar(); } } };
+  window.Aeon = { RUTA, nivel, quieto, puntero, toca, lienzo, color, TODO, avisos, calma: (si) => { if (calma !== !!si) { calma = !!si; aplicar(); } } };
 
   /* ---------- El muro ---------- */
   // La piedra se calcula una vez al abrir y se guarda como textura: relieve, grietas y un ruido suave para la bruma.
@@ -265,7 +267,7 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
     gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
     gl.bindVertexArray(null);
 
-    let W = 0, H = 0, E = 1, calidad = 1, antes = 0, pedido = 0, lentos = 0, medidos = 0, pintados = 0, perdido = false, t0 = performance.now(), luz = [1, 0.33, 0.08], alma = [0.21, 0.8, 0.63], actividad = 0;
+    let W = 0, H = 0, E = 1, calidad = 1, antes = 0, pedido = 0, lento = 0, medido = 0, pintados = 0, perdido = false, t0 = performance.now(), luz = [1, 0.33, 0.08], alma = [0.21, 0.8, 0.63];
     const ant = { x: puntero.x, y: puntero.y, w: 0 }, pos = { x: 0, y: 0 }, focos = new Float32Array(24), focosC = new Float32Array(18), losas = new Float32Array(40);
     const vistos = new Set(), ojo = new IntersectionObserver((l) => { for (const e of l) e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target); pedir(); });
     const LOSAS = ".losa,.marco,.pieza,.opcion,dialog[open],.visor", FOCOS = "[data-foco],.nodo.vivo,.opcion.recomendada,.tropa-b[aria-pressed=true]";
@@ -289,16 +291,15 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
       // Sin el foco se queda el último fotograma, cuando ya se ha encendido del todo
       if (perdido || document.hidden || nivel() === "apagadas" || (pintados > 60 && ausente())) return;
       const plenas = nivel() === "plenas", dt = Math.min(0.1, (ahora - antes) / 1000);
-      // Si nadie toca nada, a la mitad de fotogramas: la bruma y el polvo van despacio y no se nota.
-      const activo = ahora - Math.max(puntero.visto, actividad) < 1500;
-      if (plenas && !activo && ahora - antes < 30) return pedir();
-      if (plenas && activo && antes) {
-        medidos++;
-        if (ahora - antes > 26) lentos++;
-        if (medidos > 90) {
-          // Un equipo justo baja primero la resolución y, si no basta, deja la luz quieta.
-          if (lentos > 45) { if (calidad > 0.55) { calidad *= 0.72; medir(); } else descansar(); }
-          medidos = lentos = 0;
+      if (plenas && !toca(ahora, antes)) return pedir();
+      // Un equipo justo baja primero la resolución y, si no basta, deja la luz quieta. Cuenta tiempo y no fotogramas: cuanto peor va, antes se nota.
+      if (plenas && antes && ahora - t0 > 2500) {
+        const tardo = Math.min(250, ahora - antes);
+        medido += tardo;
+        if (tardo > (ahora - puntero.visto < 1500 && calidad > 0.55 ? 26 : 45)) lento += tardo;
+        if (medido > 1600) {
+          if (lento > medido / 2) { if (calidad > 0.55) { calidad *= 0.72; medir(); } else descansar(); }
+          medido = lento = 0;
         }
       }
       antes = ahora;
@@ -353,9 +354,9 @@ void main(){float z=a.w,ascua=step(.7,a.z),capa=mix(.4,1.5,z*z); vec2 q;
       if (plenas) pedir();
     }
     function pedir() { if (!pedido) pedido = requestAnimationFrame(pintar); }
-    const toca = () => { actividad = performance.now(); pedir(); };
-    addEventListener("scroll", toca, { passive: true });
-    addEventListener("resize", () => { medir(); toca(); });
+    const despierta = () => { puntero.visto = performance.now(); pedir(); };
+    addEventListener("scroll", despierta, { passive: true });
+    addEventListener("resize", () => { medir(); despierta(); });
     document.addEventListener("visibilitychange", () => { antes = 0; pedir(); });
     addEventListener("focus", () => { antes = 0; pedir(); });
     avisos.addEventListener("luces", () => { antes = 0; pedir(); });

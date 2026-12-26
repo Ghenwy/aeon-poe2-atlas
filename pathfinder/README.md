@@ -5,7 +5,7 @@
 
 <div align="center">
 
-<a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="assets/atlas.jpg" alt="Un exiliado ante el paso hacia Ogham. Abrir la guía del acto I" width="100%"></a>
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="../portal/img/pathfinder.jpg" alt="Un exiliado ante el paso hacia Ogham. Abrir la guía del acto I" width="100%"></a>
 
 # AEON POE2 PathFinder
 

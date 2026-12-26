@@ -13,7 +13,7 @@
    Sin WebGL2, o con las luces apagadas, se queda la imagen fija que pone aeon.css. */
 (() => {
   if (!window.Aeon) return;
-  const { RUTA, quieto, puntero, lienzo, color, TODO, avisos } = Aeon;
+  const { RUTA, quieto, puntero, toca, lienzo, color, TODO, avisos } = Aeon;
 
   /* ---------- Profundidad ---------- */
   // La cámara de nave.py: a 0,95 m del suelo, mirando recto, con el horizonte al 58,5 % del alto.
@@ -52,19 +52,21 @@ void main(){vec2 uv=gl_FragCoord.xy/uR; float dx=(uv.x-.5)*K,dz=(.585-uv.y)/2.5*
 
   /* ---------- Luz ---------- */
   const COMUN = `
-out vec4 o; uniform vec2 uR; uniform vec4 uCaja; uniform vec3 uCam,uLuz,uAlma; uniform vec4 uAnt; uniform float uT,uVida,uTinte; uniform sampler2D uF,uH,uD;
+out vec4 o; uniform vec2 uR,uFin; uniform vec4 uCaja; uniform vec3 uCam,uLuz,uAlma; uniform vec4 uAnt; uniform float uT,uVida,uTinte; uniform sampler2D uF,uH,uD;
 float azar(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(azar(i),azar(i+vec2(1,0)),f.x),mix(azar(i+vec2(0,1)),azar(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(17.,9.2);a*=.5;}return s;}
 // Con el nivel fijo: en un bucle, texture() hace que el compilador de Windows tarde segundos en abrir la página
 float hondo(vec2 q){return textureLod(uD,q,0.).r;}
+// Por abajo se funde con el muro
+float funde(){return clamp((uFin.y-1.+gl_FragCoord.y/uR.y)/(uFin.y-uFin.x),0.,1.);}
 // Para la luz y la niebla basta la profundidad borrosa: así no se marcan los cantos del cálculo
 float blando(vec2 q){return (textureLod(uD,q,3.).r+textureLod(uD,q+vec2(.012,0),3.).r+textureLod(uD,q-vec2(.012,0),3.).r+textureLod(uD,q+vec2(0,.03),3.).r+textureLod(uD,q-vec2(0,.03),3.).r)*.2;}
 vec2 mira(vec2 p,float s); vec3 pinta(vec2 p,vec2 q,float s);
 // Avanza de cerca a lejos hasta dar con lo que se ve desde donde está la cámara ahora
 void main(){vec2 p=(vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)-uCaja.xy)/uCaja.zw; float s=1.,s0=1.,e0=-1.; vec2 q=p;
  for(int i=0;i<=22;i++){float k=1.-float(i)/22.;s=k*k;q=mira(p,s);float e=hondo(q)-s;if(e>=0.){s=mix(s0,s,i==0?1.:e0/(e0-e));q=mira(p,s);break;}s0=s;e0=e;}
- q=clamp(q,.001,.999); vec3 c=pinta(p,q,max(blando(q),.01)); c=mix(c,.78+.24*(1.-exp((.78-c)/.24)),step(.78,c)); o=vec4(c+(azar(gl_FragCoord.xy+fract(uT))-.5)/160.,1.);}`;
+ q=clamp(q,.001,.999); vec3 c=pinta(p,q,max(blando(q),.01)); c=mix(c,.78+.24*(1.-exp((.78-c)/.24)),step(.78,c)); o=vec4(c+(azar(gl_FragCoord.xy+fract(uT))-.5)/160.,1.)*funde();}`;
 
   const NAVE = `
 const vec2 C=vec2(.5,.585),SOL=vec2(.5,.31); const float K=1.68214,Q=1./3.4;
@@ -134,7 +136,7 @@ in vec4 a; uniform vec4 uCaja; uniform vec2 uR,uNace; uniform vec3 uCam,uLuz; un
 void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=vec2(uNace.x+(a.x-.5)*uAncho*(1.+.4*v)+sin(uT*(.5+a.y)+a.x*50.)*.012,uNace.y-v*(.35+.55*a.y));
  q=vec2(.5,.585)+(q-vec2(.5,.585))/(1.-uCam.z*s*.29)-vec2(uCam.x,0.)*s*.17*.34;
  vec2 p=(uCaja.xy+q*uCaja.zw)/uR; vC=vec4(uLuz,sin(v*3.1416)*uFuerza*(.6+.4*sin(uT*(5.+9.*a.x)+a.z*30.))*mix(1.,.45,a.w)); gl_Position=vec4(p*vec2(2.,-2.)+vec2(-1.,1.),0.,1.); gl_PointSize=uE*mix(2.,8.5,a.w*a.w*a.w);}`;
-  const PAVESA_F = `in vec4 vC;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.,k=max(1.-d,0.);o=vec4((vC.rgb*k*k+vec3(1.,.9,.7)*pow(k,6.)*.7)*vC.a,1.);}`;
+  const PAVESA_F = `in vec4 vC;out vec4 o;uniform vec2 uR,uFin;float funde(){return clamp((uFin.y-1.+gl_FragCoord.y/uR.y)/(uFin.y-uFin.x),0.,1.);}void main(){float d=length(gl_PointCoord-.5)*2.,k=max(1.-d,0.);o=vec4((vC.rgb*k*k+vec3(1.,.9,.7)*pow(k,6.)*.7)*vC.a*funde(),0.);}`;
 
   // Con doble clic (file://) WebGL no puede leer las imágenes sueltas: entonces van dentro de js/datos-escenas.js.
   let sueltas;
@@ -161,7 +163,7 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
   }
 
   function montar(caja, { escena = "nave", mano = false, foco = 0.66 } = {}) {
-    const D = ESCENAS[escena], c = document.createElement("canvas"), G = D && lienzo(c, { alpha: false });
+    const D = ESCENAS[escena], c = document.createElement("canvas"), G = D && lienzo(c);
     if (!G) return null;
     const { gl, programa, textura, pon } = G;
     c.setAttribute("aria-hidden", "true");
@@ -222,7 +224,7 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
     gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
     gl.bindVertexArray(null);
 
-    let fotos = null, W = 0, H = 0, E = 1, rect = { x: 0, y: 0, ancho: 1, alto: 1 }, luz = [1, 0.62, 0.3], tinte = 0, metaLuz = luz, metaTinte = 0, antes = 0, giro = 0, impulso = 0, pedido = 0, visible = true;
+    let fotos = null, W = 0, H = 0, E = 1, rect = { x: 0, y: 0, ancho: 1, alto: 1 }, luz = [1, 0.62, 0.3], tinte = 0, metaLuz = luz, metaTinte = 0, fin = [2, 3], antes = 0, giro = 0, impulso = 0, pedido = 0, visible = true;
     const alma = normal(color(document.documentElement, "--alma")), camara = { x: 0, y: 0, z: 0 }, ant = { x: 0.6, y: 0.4, w: 0 };
 
     function medir(r) {
@@ -262,7 +264,7 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
       luz = luz.map((v, i) => v + (metaLuz[i] - v) * mezcla);
       tinte += (metaTinte - tinte) * mezcla;
 
-      const u = P.u, poner = (u) => { gl.uniform2f(u.uR, c.width, c.height); gl.uniform4f(u.uCaja, rect.x * E, rect.y * E, rect.ancho * E, rect.alto * E); gl.uniform3f(u.uCam, camara.x, camara.y, camara.z); gl.uniform3fv(u.uLuz, luz); gl.uniform1f(u.uT, t); };
+      const u = P.u, poner = (u) => { gl.uniform2f(u.uR, c.width, c.height); gl.uniform4f(u.uCaja, rect.x * E, rect.y * E, rect.ancho * E, rect.alto * E); gl.uniform3f(u.uCam, camara.x, camara.y, camara.z); gl.uniform3fv(u.uLuz, luz); gl.uniform1f(u.uT, t); gl.uniform2fv(u.uFin, fin); };
       gl.viewport(0, 0, c.width, c.height);
       gl.disable(gl.BLEND);
       gl.useProgram(P.p);
@@ -292,19 +294,23 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
     }
 
     const lista = Promise.all(D.fotos.map(foto)).then((l) => { fotos = l.map((i) => textura(i)); return true; }, () => { c.remove(); return false; });
-    c.addEventListener("webglcontextlost", () => { fotos = null; caja.classList.remove("lista"); });
-    const yo = { lienzo: c, camara, medir, teñir, pintar, lista };
+    c.addEventListener("webglcontextlost", () => { fotos = null; caja.classList.remove("lista", "honda"); });
+    /* Al principio funde la caja entera una máscara de aeon.css. Cuando la escena ya se ve, se funde cada lienzo por su cuenta, entre
+       estas dos alturas: con la máscara puesta, el navegador lo recompone todo en cada fotograma. */
+    const yo = { lienzo: c, camara, medir, teñir, pintar, lista, fundir(desde, hasta) { fin = [desde, hasta]; caja.classList.add("honda"); } };
     if (mano) return yo;
 
     /* Sola: se mide, se pinta y se para cuando no se ve */
-    const t0 = performance.now(), fotograma = (a) => { pedido = 0; if (!visible || document.hidden) return; pintar(quieto.matches ? 4 : (a - t0) / 1000, 0.72); if (!quieto.matches) pedir(); };
+    const t0 = performance.now(), funde = () => { if (desde && performance.now() - desde > 1300) yo.fundir(1 - 110 / H, 1); };
+    let desde = 0;
+    const fotograma = (a) => { pedido = 0; if (!visible || document.hidden) return; if (!quieto.matches && !toca(a, antes)) return pedir(); funde(); pintar(quieto.matches ? 4 : (a - t0) / 1000, 0.72); if (!quieto.matches) pedir(); };
     const pedir = () => { if (!pedido) pedido = requestAnimationFrame(fotograma); };
     teñir(color(caja, "--luz"), true);
     lista.then((bien) => {
       if (!bien) return;
       medir();
       pedir();
-      requestAnimationFrame(() => caja.classList.add("lista"));
+      requestAnimationFrame(() => { caja.classList.add("lista"); desde = performance.now(); });
       new ResizeObserver(() => { medir(); pedir(); }).observe(caja);
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) pedir(); }).observe(caja);
       document.addEventListener("visibilitychange", pedir);
