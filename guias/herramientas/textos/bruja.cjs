@@ -29,7 +29,7 @@ const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curs
    El precio no se escribe: sale de precios.json */
 const EQUIPO = [
   { h: 'Mano principal', inv: 'Weapon1', u: 'Trenchtimbre', es: 'Timbre de trinchera', alt: ['Prism Guardian'], t: TIMBRE + RUNA + ' Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre.' + ULTIMA },
-  { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro traqueteante raro', base: ['Rattling Sceptre'], mejora: { base: 'Omen Sceptre', variante: 'augurio' }, t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos.' },
+  { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro traqueteante raro', base: ['Rattling Sceptre'], mejora: { base: 'Omen Sceptre', variante: 'augurio' }, t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos.' },
   { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
   { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu e Inteligencia. Amanecer envolvente sigue dando más Espíritu, si aguantas sin las defensas de una rara.' },
   { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Resistencias, y Destreza o Inteligencia si te falta para las asistencias.' },
@@ -49,7 +49,7 @@ const INFERNALISTA = [
   [18348, 'Reparte el daño que recibes hacia el fuego, que es la resistencia que vas a subir. Además abre el paso a la siguiente.'],
   [46644, 'Con 2.000 de vida son 80 de Espíritu. Te reserva un tercio de la vida: cógela cuando tengas algo de escudo de energía.']
 ];
-const AMANECER1 = 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 de Espíritu sin nivel mínimo.', ENJAMBRE10 = 'Nivel 10: Enjambre voraz. ' + REY, TIMBRE16 = 'Nivel 16: Timbre de trinchera en una mano y el cetro en la otra. Pide 31 de Fuerza: con los nodos de atributo la tienes en el punto {fuerza}; antes, si tu equipo lleva algo.';
+const AMANECER1 = 'Compra Amanecer envolvente en cuanto puedas: 100 de Espíritu sin nivel mínimo. Costaba {cuesta:Enfolding Dawn} el {hoy}.', ENJAMBRE10 = 'Nivel 10: Enjambre voraz. ' + REY, TIMBRE16 = 'Nivel 16: Timbre de trinchera en una mano y el cetro en la otra. Pide 31 de Fuerza: con los nodos de atributo la tienes en el punto {fuerza}; antes, si tu equipo lleva algo.';
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const MAGO41 = 'Nivel 41: un Mago de tormentas. Ocupa el sitio de uno de tu tropa, y a cambio electrocuta por todos.', KAMASA = 'Nivel 43, al final del acto 3: captura una Guardia vaal en la Biblioteca de Kamasa o en Utzaal';
 const campana = pasos => porNivel({ 2: AMANECER1, 10: ENJAMBRE10, 16: TIMBRE16, 22: 'Primera ascendencia: Vasallo de K\'Tash. Talla Espíritus encolerizados con otra gema de espíritu: hay una segura en la Tumba dorada de La ciudad perdida. Dale al Magus un hechizo de fuego y las calaveras saldrán solas.', 38: 'Segunda ascendencia: Cancerbero leal, tu sabueso.', 41: MAGO41, 52: 'Nivel 52: Clérigo y Bruto.', 66: 'Tercera ascendencia, ya en mapas: Carne alterada.', 75: 'Cuarta ascendencia, hacia el nivel 75: Voluntad de Beidat. Son unos 70 de Espíritu más para la tropa.', ...pasos });
@@ -179,7 +179,7 @@ module.exports = {
       fuentes: [ninja('skills=Skeletal+Reaver'), video('iIHmU6ygE10', 'Nihilus_Ancients, Desgarradores en la 1.0'), video('HH9QTes8VhM', 'Nihilus_Ancients, árbol y subida'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador'], notas: { segador: 'Furia III no se quita nunca: es la que les da furia. Sin ella el ejército baja {quita:segador:Rage III}. Su orden, Enfurecer, también la da, pero les va quitando vida.' },
       equipo: equipo(),
-      campana: campana({ 1: 'Niveles 1 a 30: Tiradores esqueleto.', 31: 'Nivel 31: ya puedes cortar Desgarradores. Cambia toda la tropa de golpe.' }),
+      campana: campana({ 1: 'Niveles 1 a 30: Tiradores esqueleto.', 31: 'Nivel 31: ya puedes tallar Desgarradores. Cambia toda la tropa de golpe.' }),
       mapas: ['Anda hacia los grupos, no alrededor. Pegan de cerca, y si pasan cuatro segundos sin golpear empiezan a perder la furia.'],
       jefes: ['Ofrenda de dolor y orden del Bruto. Si el jefe se aleja, llévalos detrás de ti para que no pierdan furia.'],
       debil: ['Contra jefes es de los que menos daño hacen: no caben todos alrededor.', 'Pelean de cerca. Mueren más que los que disparan, y con áreas enormes se nota.', 'Sin nada que golpear no hay furia. Entre grupo y grupo vuelven a empezar.', VIDA]

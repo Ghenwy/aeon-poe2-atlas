@@ -43,9 +43,9 @@ const ESTANDARTE_JEFES = huecos => ({ es: 'Estandarte de guerra y Explosión fun
 // Cómo aguantas tú: lo que vale para casi todas las clases. Las cifras del juego salen de sus propios textos de ayuda y de la ficha de cada gema en poe2db
 const RESISTENCIAS = 'Fuego, hielo y rayo, al tope de 75. Cada acto que terminas te quita un 10 % de cada una: en mapas son 60, así que entre la ropa, los anillos y las joyas tienes que reunir 135 de cada.';
 const DESHIELO = 'En un hueco del cinturón, desde nivel 12. Se gasta solo y te saca de la congelación. ', SALE_DE_VIDA = 'Lo que tardan en congelarte sale sobre todo de tu vida: a quien vive del escudo le pasa antes.';
-const CONVALECENCIA = 'Una gema tuya, desde nivel 10. Reserva 30 de Espíritu y te da un botón: durante unos cuatro segundos el escudo se recarga aunque te sigan pegando. Recuperas entre un 40 y un 50 %, según su nivel, y vuelve a los 30 segundos. ';
+const CONVALECENCIA = 'Una gema tuya, desde nivel 10. Sale de una de espíritu, pestaña Elemental. Reserva 30 de Espíritu y te da un botón: durante unos cuatro segundos el escudo se recarga aunque te sigan pegando. Recuperas entre un 40 y un 50 %, según su nivel, y vuelve a los 30 segundos. ';
 const AGARRE = 'El Anillo del agarre eterno también da caos a los enemigos que tienes cerca, de un 6 a un 12 % de su daño, y el caos le quita el doble al escudo. Cámbialo por otro raro del Árbol del Génesis, con daño y velocidad de esbirros: ';
-const PAVOR = 'Otra gema tuya, desde nivel 58. Se carga con gloria, como el de guerra, y sube 4 puntos el tope de las tres resistencias, a ti y a tu ejército: de cada golpe elemental te entra casi una sexta parte menos. ';
+const PAVOR = 'Otra gema tuya, desde nivel 58. Sale de una de espíritu, y está en la pestaña de tu clase. Se carga con gloria, como el de guerra, y sube 4 puntos el tope de las tres resistencias, a ti y a tu ejército: de cada golpe elemental te entra casi una sexta parte menos. ';
 const PRISMA = 'Un escudo único, desde nivel 65, en lugar del mazo. Da {prismaD} de escudo de energía, un 25 % de bloqueo y de 10 a 20 % a las tres resistencias. Costaba {cuesta:Prism Guardian} el {hoy}, y el ejército pierde {prisma}.';
 const CON_ESCUDO = 'Amanecer envolvente casi no protege. Con una armadura rara tienes {raraD} más de escudo a nivel 45, y el ejército pierde {rara}.';
 

@@ -70,6 +70,8 @@ function lista(b) {
     for (const f of filas) if (f.clase === 'engarce' && f.pierde === 0) f.clave = 'En esta etapa no cambia nada: puedes ahorrártelo.';
     for (const f of filas) if (f.en && f.clase === 'engarce') { const r = ev.runas.find(r => r.en === f.en); f.efecto = r ? r.t : EFECTO[f.en]; if (!f.efecto) throw Error(`${b.id}: falta decir qué hace ${f.en}`); }
     if (hay && e === 'final') for (const x of ev.huecos) for (const { n, v } of x.op) { const u = (n.match(/\(([^)]+)\)$/) || [])[1], f = u && v >= CASI_IGUAL && filas.find(f => f.inv === HUECO[x.hueco] && f.clase !== 'engarce' && f.clase !== 'normal'); if (f) (f.otras ||= []).push({ en: u, es: O.unico(u).es, v: Math.round(v) }); }
+    // El anillo único es el barato. Donde otro raro del Génesis da más, se dice
+    if (hay && e === 'final') { const x = (ev.huecos.find(h => h.hueco === 'Anillo') || { op: [] }).op.find(o => /^Raro del Génesis/.test(o.n)), f = x && x.v >= 1 && filas.find(f => f.en === 'Evergrasping Ring'); if (f) (f.otras ||= []).push({ es: 'otro raro del Árbol del Génesis', v: Math.round(x.v) }); }
     // Otra base que al final mejora la de siempre. variante: la del plan de cálculo que la lleva
     if (hay && e === 'final') for (const f of filas) { const { base, variante } = en(f.inv).o.mejora || {}, x = f.clase === 'raro' && ev.variantes[variante]; if (x) (f.otras ||= []).push({ en: base, es: O.nombre(base), v: Math.round((Math.sqrt((1 + x.andando / 100) * (1 + x.jefe / 100)) - 1) * 100), base: 1 }); }
     for (const f of filas) if (f.clase !== 'engarce') for (const x of (en(f.inv).o.alt || []).map(O.unico)) if (x.nivel <= nivel) (f.otras ||= []).push({ en: x.en, es: x.es, nivel: x.nivel });
@@ -103,7 +105,7 @@ const NIVELES = { Sceptres: 'Offhand1', Helmets: 'Helm1', Amulets: 'Amulet1', Be
 function paraFiltro(listas) {
   const filas = listas.flatMap(([, l]) => Object.values(l).flatMap(x => x.filas)), junta = l => [...new Set(l)].sort(), unicos = {};
   const suma = en => { const { base, es } = O.unico(en); (unicos[base] ||= new Set()).add(es); };
-  for (const f of filas) { if (f.clase === 'unico') suma(f.en); for (const o of f.otras || []) if (!o.base && (o.v === undefined || o.v >= 0)) suma(o.en); }
+  for (const f of filas) { if (f.clase === 'unico') suma(f.en); for (const o of f.otras || []) if (o.en && !o.base && (o.v === undefined || o.v >= 0)) suma(o.en); }
   for (const [b] of listas) { for (const o of b.t.equipo) for (const p of [o, o.antes]) if (p && p.u) suma(p.u); for (const en of b.t.escuderoLleva || []) suma(en); }
   if (unicos[O.unico('Chober Chaber').base]) suma('Treefingers'); // sin ellos no cabe en una mano
   const bases = c => junta(listas.flatMap(([b]) => b.t.equipo.flatMap(o => [o, o.antes]).filter(p => p && p.base && c(p)).flatMap(p => p.base)));

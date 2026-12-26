@@ -85,6 +85,8 @@ function evalua(id) {
   const prisma = base && etapa.final.J ? final.plan.filter(g => CON_PRISMA(TROPAS[g.t])).map(g => ({ t: g.t, v: sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, nivel: (x.nivel || ejercito.final.nivel) + 2 } : x) }, { ...etapa.final, J: etapa.final.J - 1 }) })).sort((a, c) => c.v - a.v)[0] : null;
   // El de los espectros vale para cualquiera que hayas capturado, y el de las bestias, para cualquiera que hayas domado
   if (prisma) { const u = TROPAS[prisma.t]; prisma.a = /^Espectro: /.test(u.es) ? 'los espectros' : u.pct ? 'las bestias domadas' : nom(u.en) || u.es; if (prisma.v >= 3) mejoras.push({ n: `Prisma de creencia con +2 a ${prisma.a}, en lugar de un zafiro`, v: prisma.v }); }
+  // La calidad de cada gema: cuánto baja el ejército si la de esa tropa no tiene ninguna. Solo las que ganan daño con ella y se notan
+  const calidad = base ? final.plan.filter(g => TROPAS[g.t].calidad).map(g => ({ t: g.t, v: -sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, factor: (x.factor || 1) / TROPAS[g.t].calidad } : x) }) })).filter(x => x.v >= 5) : [];
   const conChoque = (q, choque) => choque === undefined ? q : { ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, choque } } }, propio = ((final.enemigo || {}).siempre || {}).choque;
   const huecos = base ? HUECOS[tipo].filter(h => !h.lleva || final.nivel.some(x => x.de === h.lleva)).map(h => ({ hueco: h.hueco, ref: h.ref, op: h.op.map(([n, x]) => ({ n, v: sube(conChoque(mezcla(quita(final, h.de), lista(x, n)), propio ? x.choque ?? h.choque : undefined)) })) })) : [];
   const L = RUNAS[tipo], pelado = conChoque(quita(final, L.quita), L.choque), sinRunas = base && nota(mide(pelado, etapa.final));
@@ -99,7 +101,7 @@ function evalua(id) {
   const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
   // Nota del ejército en una etapa con otro equipo: con ella se ordena la lista de la compra
   const notaEn = (e, q) => nota(mide(q, etapa[e]));
-  return { id, alDomar, joyas, prisma, etapa, notaEn, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
+  return { id, alDomar, joyas, prisma, calidad, etapa, notaEn, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
 // El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {

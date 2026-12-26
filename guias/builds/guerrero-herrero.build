@@ -715,7 +715,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Soldado de terracota. Se captura en La ciudad perdida, en el acto 2. En Las puertas de Halani hay uno más grande que pide el doble y, según la wiki de espectros, funciona mal: ese no. Captúralo antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Sube con su gema, así que no hace falta volver a por él. Son de barro y andan despacio, pero tienen un 54 % más de vida que una Guardia vaal.",
+   "additional_text": "Espectro: Soldado de terracota. Se captura en La ciudad perdida, en el acto 2. En Las puertas de Halani hay uno más grande que pide el doble y, según la wiki de espectros, funciona mal: ese no. Captúralo antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Sube con su gema, así que no hace falta volver a por él. Son de barro y andan despacio, pero tienen un 54 % más de vida que una Guardia vaal. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 13 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",

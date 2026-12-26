@@ -637,7 +637,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Guardia vaal. Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Captúrala antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base, y sube con su gema: no hace falta volver a por ella. Ponle calidad cuanto antes: cada punto da daño y ahorra Espíritu.",
+   "additional_text": "Espectro: Guardia vaal. Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Captúrala antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base, y sube con su gema: no hace falta volver a por ella. Contigo, la calidad de la gema da daño y además ahorra Espíritu. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 15 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",
