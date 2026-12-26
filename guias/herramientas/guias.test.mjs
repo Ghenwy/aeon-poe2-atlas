@@ -68,7 +68,7 @@ test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', 
   for (const p of paginas) {
     const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|primera|joyas|timbre|fuerza)|undefined|NaN|\bnull\b/, p);
     for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${p} → #${id}`);
-    for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split('#'); if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
+    for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(?:https?:|#)/.test(u)) continue; const [r] = u.split(/[?#]/); if (r) assert.ok(existsSync(join(RAIZ, dirname(p), decodeURIComponent(r))), `${p} → ${u}`); }
   }
 });
 

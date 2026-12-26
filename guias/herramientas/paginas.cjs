@@ -82,7 +82,8 @@ function build(b, C) {
 ${b.hay ? indices(b) : '<p class="nota">Sin índice de daño: depende de tu arma y de tus habilidades más que del ejército.</p>'}</aside></header>
 
 <section class="bloque"><h3>Árbol de pasivas, punto a punto</h3>${b.comparten > 1 ? `
-<p>Es el mismo para los ${CIFRA[b.comparten]} ejércitos de ${h(b.asc)}. Si cambias de tropa, no toques las pasivas.</p>` : ''}
+<p>Es el mismo para los ${CIFRA[b.comparten]} ejércitos de ${h(b.asc)}. Si cambias de tropa, no toques las pasivas.</p>` : ''}${b.optimiza ? `
+<p>¿Vas a medias, o te has salido de la ruta? El <a href="../../optimizador/index.html?e=${b.id}">optimizador de árbol</a> lee tu personaje y te dice qué punto toca.</p>` : ''}
 <div class="visor" data-visor="${b.id}"><div class="lienzo"><canvas tabindex="0" aria-label="Árbol de pasivas de ${h(t.nombre)}. Usa las flechas para avanzar o retroceder un punto."></canvas><div class="zoom"><button type="button" data-z="1" aria-label="Acercar">+</button><button type="button" data-z="-1" aria-label="Alejar">−</button><button type="button" data-z="0">Encajar</button></div><div class="globo" hidden></div></div>
 <div class="panel"><div class="mando"><button type="button" data-p="-1" aria-label="Punto anterior">‹</button><label>Punto <output>60</output> de ${b.ruta.length}<input type="range" min="0" max="${b.ruta.length}" value="60"></label><button type="button" data-p="1" aria-label="Punto siguiente">›</button></div><p class="ahora"></p><ul class="sumas"></ul></div></div>
 <details class="tramos"><summary>Ver los ${b.tramos.length} tramos escritos</summary><ol>${b.tramos.map(x => `<li><button type="button" data-ir="${x.a}">${x.de === x.a ? x.a : x.de + ' a ' + x.a}</button><span><b>${h(x.n)}</b> ${h(x.t)}${x.paso ? ' <i>De camino: no suma a tu ejército.</i>' : ''}</span></li>`).join('')}</ol></details>

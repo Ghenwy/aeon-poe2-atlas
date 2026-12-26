@@ -102,7 +102,7 @@ const inicios = b => { const cl = [b.ev.clase, ...(b.ev.op.raices || [])].map(c 
 
 /* ---------- Salida ---------- */
 const base = arbolBase(), tam = {}; tam['datos/arbol.js'] = escribe('datos/arbol.js', '// Árbol de pasivas de Path of Exile 2 (datos oficiales de GGG, 1.0.1). Generado por herramientas/genera-web.cjs\nwindow.ARBOL=' + JSON.stringify(base) + ';\n');
-const todas = {}; for (const cl in C.clases) for (const id of C.clases[cl].builds) { const b = monta(id); b.claseES = C.clases[cl].n; b.cl = cl; b.huecos = b.gemas.filter(g => g.grupo !== 'antes' && !PROPIAS.includes(g.en)).length; b.comparten = C.clases[cl].builds.filter(x => plan[id].arbol && plan[x].arbol === plan[id].arbol).length; todas[id] = b; }
+const todas = {}; for (const cl in C.clases) for (const id of C.clases[cl].builds) { const b = monta(id); b.claseES = C.clases[cl].n; b.cl = cl; b.optimiza = fs.existsSync(path.join(RAIZ, '..', 'optimizador', 'datos', 'juego', id + '.js')); b.huecos = b.gemas.filter(g => g.grupo !== 'antes' && !PROPIAS.includes(g.en)).length; b.comparten = C.clases[cl].builds.filter(x => plan[id].arbol && plan[x].arbol === plan[id].arbol).length; todas[id] = b; }
 // Dos índices: 100 es el que más mata andando y el que más daño hace a un jefe. El Arma viviente no entra, porque depende de lo que pegues tú
 const tope = k => Math.max(...Object.values(todas).map(b => b.ev[k] || 0)); for (const b of Object.values(todas)) { b.hay = !!b.ev.base && b.t.tipo !== 'arma'; b.andando = b.hay ? Math.round(b.ev.andando / tope('andando') * 100) : null; b.jefe = b.hay ? Math.round(b.ev.jefe / tope('jefe') * 100) : null; }
 const enCampana = b => b.ev.ejercito.campana.andando;
