@@ -2,7 +2,7 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## Sin publicar · Tu próximo punto
+## 26-12-2026 · Tu próximo punto
 
 ### Optimizador · 0.1.0
 
@@ -15,6 +15,15 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Tu ruta se guarda como archivo para el planificador del juego.
 - Las cuentas usan el equipo de referencia de cada guía, no el tuyo. Ningún reparto se ha jugado todavía.
 
+### Guías
+
+- **Corregido en los archivos para el planificador del juego.** Las 13 primeras pasivas de la Bruja, y entre una y tres de las demás clases, llevaban un identificador que el juego acepta pero que no es el de su sitio en el árbol. Si al abrir una build no te salían marcadas, descárgala otra vez.
+
+### Portal · 0.3.1
+
+- «¿Cómo distribuyo mis puntos?» lleva al optimizador.
+- Cabecera nueva, con los cuatro sitios colgados de una misma línea. En el móvil ocupa dos filas y ya no se aprieta.
+
 ## 26-12-2026 · La Cazadora a fondo
 
 ### Guías
@@ -25,7 +34,6 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Marohi Erqi en lugar de El martillo de la fe. Presta más daño a tus bestias y costaba 1 orbe de caos.
 - Caminante espiritual, Ritualista y Amazona, comparadas con los dos ejércitos. Y lo que probamos y no entra, con el motivo: el alfa, otros jefes, la montura de rhoa y el Recolector de plagas.
 - **Corregido en Espectros y bestias.** Los gorilas salían al doble de su daño, porque sumábamos dos veces el mismo golpe. Los que lanzan hechizos, como el Excavador fervoroso o la Avispa ninfa, también salían de más. La Guardia vaal y las hormigas no cambian.
-- **Corregido en los archivos para el planificador del juego.** Las 13 primeras pasivas de la Bruja, y entre una y tres de las demás clases, llevaban un identificador que el juego acepta pero que no es el de su sitio en el árbol. Si al abrir una build no te salían marcadas, descárgala otra vez.
 
 ### Portal · 0.3.0
 
