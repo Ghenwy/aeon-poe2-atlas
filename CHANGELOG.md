@@ -2,6 +2,23 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Cómo aguantas tú
+
+### Guías
+
+- **Una sección nueva en las siete clases con ejército: cómo aguantas tú.** Qué ropa llevar, cuánta vida y cuánta defensa deberías tener a los niveles 22, 34, 45, 65 y 87, y cuánta lleva la gente. Y si te matan, qué arreglar primero: cada remedio dice lo que le cuesta a tu ejército.
+- **Casi todos los invocadores deberían vestir de escudo de energía.** También el Guerrero, el Mercenario y la Exploradora: las pasivas que lo suben están al lado de las de esbirros, y la misma ruta recoge las dos. La Cazadora, de evasión y escudo a la vez.
+- **Ruta nueva para cuatro clases.** Con el árbol y la ropa de ahora, el mayor golpe físico que sobrevives es el doble con el Mercenario, entre dos y casi tres veces mayor con el Guerrero y más de cuatro con la Exploradora. A cambio, el Guerrero baja un 8 % contra jefes, y La marabunta, un 4 %. Al Druida no le cuesta nada: hace lo mismo al final, un 16 % más en campaña, y lleva un 20 % más de escudo.
+- **La Bruja, la Hechicera y la Cazadora conservan la suya.** Si ya vas por una de sus guías, no tienes que devolver ningún punto.
+- La cuarta ascendencia cambia en dos guías: el Titán acaba en Rompesuelos, y la Rastreadora, en Asalto a la carrera. Lo que había antes era para armadura y evasión.
+
+### Portal · 0.11.0
+
+- **La Guardia vaal se parece por fin a la del juego.** Pecho descubierto, casco de fiera, penacho de plumas, collar y faldar de oro. Una está a punto de lanzar la vasija y otra la hace girar con una cuerda. Sale en diez de los veintidós ejércitos.
+- **El Guerrero esqueleto también es nuevo.** Casco con nasal y crin, medio peto con las costillas a la vista, espada mellada y rodela de tablas.
+- **La tropa que da nombre al ejército va siempre delante.** En el móvil, en Legión vaal o en Lluvia de flechas solo se veían las de apoyo.
+- **El bestiario se abre con seis de sus criaturas.** Antes, la entrada estaba vacía.
+
 ## 26-12-2026 · Tu ejército, nivel a nivel
 
 ### Guías

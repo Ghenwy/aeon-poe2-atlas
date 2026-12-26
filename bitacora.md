@@ -531,3 +531,48 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 **Después, la artillería.** Tres arqueros, porque la gema dice que son una escuadra que dispara a la vez. Se viste uno y se copia. Van a la derecha y algo más grandes, para que se vean las flechas por encima de los granaderos.
 
 **Y la página donde se elige clase.** Era la única entrada sin nadie, y sus tarjetas tenían media anchura vacía. Ahora salen los siete juntos (`data-lider="todos"`) y cada tarjeta enseña a su personaje. El texto de la entrada enumeraba las clases: sobra, están justo debajo.
+
+## 26-12-2026 · Las dos figuras más antiguas y la entrada del bestiario
+
+**Qué se ha hecho.** La Guardia vaal y el Guerrero esqueleto eran de la primera tanda, con cascos y hombreras a facetas, y son las que más salen: el Guerrero, en casi toda la Bruja; la Guardia, en los ejércitos más fuertes. Las dos tienen receta nueva, `vaal.py` y `rodelero.py`. `centinelas.py` se retira.
+
+**Decisiones.**
+
+- La Guardia vestía una coraza que no lleva en el juego. Allí va a pecho descubierto, con casco dorado en forma de fiera, penacho verdeazulado y paño con flecos. Se imita la silueta y el tono; las piezas y los dibujos son propios.
+- Pinta de violeta solo su carga y los ojos. Con más luz violeta la piel se veía rosa.
+- El Guerrero enseña las costillas por el lado de la espada. El otro lo tapa el escudo, así que ahí va el peto. En la rodela lleva la estrella de AEON.
+- **La tropa principal se ve siempre delante**, aunque pelee de lejos. En un móvil solo caben los dos sitios junto a quien manda, y los ocupaban las de apoyo. Si hay sabueso, uno es suyo.
+- Un Bruto que va solo y lejos del centro lleva la maza hacia dentro. Hacia fuera se salía de la pantalla.
+- La entrada del bestiario era la última vacía. Ahora salen seis criaturas (`data-lider="tropa"`, en `GRUPOS`, de `legion.js`). Las reglas de las entradas con gente pasan de `guias/web/estilo.css` a `aeon.css`, porque ya las usan dos sitios.
+
+**A tener en cuenta.** Las plumas son pelo: un cañón y unas ciento cincuenta barbas por pluma larga. El faldar busca con rayos el borde de los muslos, y por eso vale para cualquier postura. Las capturas con la gráfica simulada necesitan unos 25 segundos: antes, la tropa aún está saliendo del suelo.
+
+## 26-12-2026 · Cómo aguantas tú
+
+**De dónde sale.** Las guías decían cuánto mata tu ejército, y de por qué te mueres tú, casi nada.
+
+**Lo que lleva la gente**, según poe.ninja el 26-12-2026, entre los que acaban de llegar al nivel 90. Mediana de vida y de escudo de energía: Infernalistas con guerreros, 2.039 y 5.000; Liches con guerreros, 1.452 y 5.772; Caminantes con Protector salvaje, 1.576 y 988. Los Titanes, Herreros, Gemita y Estrategas viven de la vida, entre 2.200 y 2.500. Convalecencia la llevan entre el 42 y el 75 % de quienes juegan Enjambre voraz con escudo.
+
+**El fallo.** El buscador de árboles guarda una parte de la nota para tu defensa. En el Guerrero, el Mercenario y la Exploradora contaba armadura y evasión, que es lo que pide su inicio. Pero las pasivas de esbirros están al lado de las de escudo: la ruta ya pasaba junto a ellas y no las cogía.
+
+**Decisión.** En `motor.cjs`, `DEFENSA` cuenta escudo de energía en todas las clases estudiadas menos en la Cazadora. Lo que cambia, con la ropa que se recomendaba antes y con la de ahora:
+
+| | Ejército al final, andando y jefes | Mayor golpe físico que sobrevives a nivel 87 |
+|---|---|---|
+| Titán | Igual y −8 % | De 2.800 a 7.600 |
+| Herrero | Igual y −7 % | De 2.600 a 5.200 |
+| Mercenario | Igual | De 2.100 a 4.100 |
+| Exploradora | −4 % | De 1.700 a 7.400 |
+| Druida | Igual, y un 16 % más en campaña | De 5.800 a 6.600 |
+
+- Varias semillas acaban en el mismo árbol en las cuatro clases. También se han vuelto a buscar los de las ascendencias con las que se comparan. El de la Hechicera da la misma nota y se queda.
+- El de la Bruja ya contaba escudo. No se ha tocado: hay quien lo está siguiendo.
+- La Cazadora se queda con su evasión. Con escudo, el ejército gana un 5 % al final, pero la ruta cruza unas veinte pasivas de atributos y entra en mapas un 20 % más floja.
+
+**Cómo se monta.** `defensa.cjs` calcula la vida, el maná, lo que protege la ropa de cada nivel y lo que cuesta cada remedio. El texto es el bloque `defensa` de cada clase, en `textos/`. Los remedios van de lo que no quita ejército a lo que más quita.
+
+**Comprobado.** A la Infernalista de nivel 87 le salen 4.900 de escudo con buena ropa, y la mediana a nivel 90 es de 5.000. Una prueba vigila esa cuenta, y que la ropa recomendada sea la que más aguanta con el árbol de cada clase.
+
+**Sin comprobar.** El golpe corriente de un jefe es el que supone Path of Building. Los 500 de vida que contamos en el equipo son una suposición, la misma para cualquier ropa.
+
+**A tener en cuenta.** En el Druida, la Exploradora, la Hechicera y el Guerrero, un segundo anillo raro del Génesis rinde un 2 o un 3 % más que el Anillo del agarre eterno, y no da daño a tus enemigos. La referencia sigue siendo el único, porque se compra hecho y es barato. Cada guía lo dice.

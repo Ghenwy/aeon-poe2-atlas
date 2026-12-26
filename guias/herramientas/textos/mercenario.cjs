@@ -1,6 +1,6 @@
 // Textos del Mercenario. Las tropas, sus asistencias y cuántas caben salen de clases/mercenario.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO } = require('./comun.cjs');
+const { ninja, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
 
 const NOTA = {
@@ -17,9 +17,9 @@ const CONTADO = { fecha: '26-12-2026', poblacion: 124027 };
 const equipo = (arma, guantes = '') => [
   { h: 'Mano principal', inv: 'Weapon1', u: 'Chober Chaber', es: 'Chober Chaber', desde: 85, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: TIMBRE + ' En mapas, engarza una Runa de liderazgo mayor.' }, t: CHOBER + LIDERAZGO + arma },
   { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro de augurio raro', base: ['Omen Sceptre'], t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. ' + AUGURIO + ' Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional.' },
-  { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias, armadura y evasión. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
-  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu, armadura y evasión', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Es la pieza que más te protege: el árbol sube a la vez la armadura y la evasión.' },
-  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 85, con: 'Weapon1', antes: { es: 'Raros', t: 'Resistencias, y los atributos que te falten.' + guantes }, t: 'Te dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta.' },
+  { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
+  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Es la pieza que más te protege, y que sea de escudo de energía puro: es lo que tu árbol multiplica.' },
+  { h: 'Guantes', inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 85, con: 'Weapon1', antes: { es: 'Raros', t: 'Escudo de energía, resistencias y los atributos que te falten.' + guantes }, t: 'Te dejan llevar Chober Chaber a una mano y quitan su requisito de Fuerza. Sin Chober no hacen falta.' },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
@@ -68,7 +68,7 @@ module.exports = {
         { t: 'estandarte', papel: 'Solo La compañía: el estandarte', d: 'Un 25 % más de daño de ataques para quien esté al lado. Se carga solo, y con una pieza barata no se cae nunca: en mapas, la Runa de renombre; al final, Pasión de Daresso. Solo lo contamos contra jefes, porque lo plantas tú. La cohorte también puede llevarlo, pero tendría que cargarlo a golpes: Explosión fundida desde lejos, con la gema a nivel 5, un acierto cada tres segundos. Haría {vj:estandarte} de daño contra jefes y {va:estandarte} andando.' },
         { es: 'Dos Runas de liderazgo mayores', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tu ejército gana un 20 % de su daño físico como rayo y electrocuta solo: según nuestras cuentas, algo más de la mitad del tiempo en mapas, donde solo cabe una, y casi siempre al final. Mientras dura, todos hacen un 20 % más.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus granaderos pasan del 5 al 15 %.' },
-        { es: 'Momento de necesidad', en: 'Time of Need', n: 'Opcional, 30 de Espíritu', papel: 'La segunda vida', d: 'Cada ocho o nueve segundos te cura y te quita maldiciones, quemaduras y hielo. Lo llevan seis de cada diez Estrategas con enjambre, porque a ellos les cuesta 15: menos que un granadero. Si te matan, es lo primero que tienes que añadir.' },
+        { es: 'Momento de necesidad', en: 'Time of Need', n: 'Opcional, 30 de Espíritu', papel: 'La segunda vida', d: 'Cada ocho o nueve segundos te cura y te quita maldiciones, quemaduras y hielo. Lo llevan seis de cada diez Estrategas con enjambre, porque a ellos les cuesta 15: menos que un granadero. Con escudo de energía te sirve sobre todo para limpiarte: mira «Cómo aguantas tú».' },
         { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Aquí no lo contamos, porque nuestra compañía va sin esqueletos. Tú decides.' }
       ]
     },
@@ -81,6 +81,21 @@ module.exports = {
         ['Estratega', 'La única con tropa propia. Se queda por detrás porque su artillería y su estandarte solo cuentan contra jefes: ahí la iguala. A cambio, sus auras cuestan la mitad, así que puede llevar más defensas.'],
         ['Cazador de brujas', 'Remata, revienta cadáveres y rompe la concentración del enemigo. Todo eso lo hacen tus golpes. A un esbirro no le llega nada.']
       ]
+    },
+    // Los campos están explicados en defensa.cjs
+    defensa: {
+      ropa: 'E', frente: 'AV', gema: { 'mercenario-compania': { pide: 15 } },
+      intro: 'Con escudo de energía, aunque tu inicio pida armadura y evasión. Las pasivas de esbirros están lejos, al lado de las de escudo, y la ruta recoge las dos, aunque más tarde que en otras clases: en campaña el árbol no lo toca, y en mapas ya lo multiplica por {por:65}. Frente a la ropa que mezcla armadura y evasión, aguantas {golpes} golpes corrientes y el mayor que sobrevives es {mayor}.',
+      bastante: 'Los mercenarios de la clasificación llevan otro árbol y viven de la vida: la mitad de los que acaban de llegar al nivel 90 pasa de 2.200 los Estrategas y de 2.500 los Gemita. A ti, el escudo te da eso y más, si lo buscas en el casco, la armadura y las botas. Al final baja un poco porque Dedos de árbol, los guantes que pide Chober Chaber, no llevan escudo.',
+      orden: [
+        ['Resistencias', RESISTENCIAS],
+        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA],
+        ['Convalecencia', CONVALECENCIA + 'A nivel 4 solo pide 21 de Inteligencia. Al Estratega le cuesta la mitad de Espíritu. {gema}'],
+        ['Estandarte de pavor', 'Solo La compañía. ' + PAVOR + 'Con Un buen plan reserva 15, y se carga solo. Lo llevan tres de cada cuatro Estrategas.'],
+        ['Fuera el anillo', AGARRE + '{anillo}'],
+        ['Una armadura rara en campaña', CON_ESCUDO]
+      ],
+      no: 'El Guardián prismático te sale caro: sin el mazo, el ejército pierde {prisma}. Y Momento de necesidad cura vida, que es lo que menos tienes: con escudo, antes Convalecencia.'
     },
     fuera: {
       intro: 'El Mercenario puede mandar a más gente. Se quedan fuera, y por qué. Los porcentajes comparan con La cohorte, con el mismo árbol y el mismo equipo.',

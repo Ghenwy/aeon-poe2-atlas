@@ -109,6 +109,10 @@ button,summary,select{cursor:pointer}
 .escena-fondo.lista canvas{opacity:1}
 .umbral .entrada{margin-top:22px;text-shadow:0 1px 3px #000,0 1px 12px #000}
 .umbral .ruta{margin-bottom:10px;font-size:17px;color:var(--ceniza);text-shadow:0 1px 3px #000}
+/* Con gente: un personaje y su ejército, todos los personajes o la tropa del bestiario */
+.umbral[data-lider]{min-height:clamp(560px,82svh,760px);align-content:center;padding-block:150px 90px}
+.umbral[data-lider] .entrada{max-width:34ch}.umbral:is([data-lider=todos],[data-lider=tropa]) h1{max-width:5.4em}
+.umbral[data-lider]>.escena-fondo::after{background:linear-gradient(90deg,#05090af0 4%,#05090a99 34%,transparent 60%),linear-gradient(#05090ab3,transparent 190px)}
 
 /* ---------- Botones: una lápida con las esquinas cortadas ---------- */
 .boton{--c:11px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 28px 12px;border:0;cursor:pointer;text-decoration:none;
@@ -334,6 +338,8 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
   .cabecera nav::before{inset:auto 0 7px;background:#6d5631}
   .umbral{min-height:420px;padding:150px var(--canal) 72px}
   .umbral>.escena-fondo::after{background:linear-gradient(#05090ae6 60px,#05090a66 240px,#05090a99)}
+  .umbral[data-lider]{min-height:0;padding-block:min(118vw,520px) 64px}
+  .umbral[data-lider]>.escena-fondo::after{background:linear-gradient(#05090ae0 96px,#05090a8c 134px,transparent 230px,transparent 46%,#05090af2 80%)}
   .secciones{inset:97px 0 auto;gap:0 18px;font-size:17px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
   .secciones>*{flex:none}
   :is(.cabecera nav,.secciones)::-webkit-scrollbar{display:none} /* Safari anterior a 18.2 no conoce scrollbar-width */

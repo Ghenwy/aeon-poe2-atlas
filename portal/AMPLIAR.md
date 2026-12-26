@@ -18,12 +18,13 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 
 | Criatura | Copia de | Qué trae |
 |---|---|---|
-| Esqueleto humano | `bruto.py`, `tirador.py` o `clerigo.py` | `esbirro.py` lleva las manos y los pies a donde digas. `piezas.py` trae armas, vendas, correas, cadenas y ropa |
+| Esqueleto humano | `rodelero.py`, `bruto.py`, `tirador.py` o `clerigo.py` | `esbirro.py` lleva las manos y los pies a donde digas. `piezas.py` trae armas, vendas, correas, cadenas y ropa. En `rodelero.py`, `chapa()` hace placas curvas con su reborde |
 | Montaje de huesos | `constructo.py` | Cadenas de vértebras, patas, hojas y ataduras |
 | Bestia de carne o pelo | `oso.py`, `gorila.py` o `colmillo.py` | `bestia.py` funde esferas en una piel y siembra el pelo, los cuernos, las garras y los ojos |
 | La misma bestia, domada y de espectro | `hormiga.py` o `saqueador.py` | Una pose más con la luz verde de los compañeros |
 | Enemigo, bestia y espectro de la misma especie | `avispa.py` | Una anatomía con tres posturas y materiales |
 | Algo líquido, de arena o translúcido | `elemental.py`, `genio.py` o `recipiente.py` | El material, los goterones, los granos y la parte que se deshace |
+| Persona de carne con oro y plumas | `vaal.py` | Penachos pluma a pluma, collar y faldar de placas que se ajustan al cuerpo, paño con cenefa y flecos |
 | Una estatua o algo de barro | `terracota.py` | Barro agrietado con la luz dentro, láminas cosidas, casco, escudo y hoz |
 | Varios iguales en formación | `artilleria.py` | Un soldado vestido una vez y copiado, con su fuego |
 | Un arma suelta | `viviente.py` | Hierro al rojo, cadenas y chispas. Flota por encima de la tropa |

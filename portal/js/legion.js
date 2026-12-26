@@ -243,7 +243,10 @@ void main(){
     // La primera escoge sus seis mejores sitios y deja pasar a las que son pocas, de menos a más. Si no, una tropa numerosa las dejaría fuera.
     const turnos = primera ? [[primera[0], Math.min(6, primera[1])], ...otras.filter(pocas).sort((a, b) => a[1] - b[1]), primera, ...otras.filter((p) => !pocas(p))] : [];
     turnos.forEach(([tipo, n]) => {
-      const vuela = VUELAN.includes(tipo), baja = ["constructos", "sabuesos"].includes(tipo), propios = [...(tipo !== primera[0] ? PUESTOS[tipo] ?? [] : []), ...(CERCA.includes(tipo) ? FRENTE : DETRAS)];
+      const vuela = VUELAN.includes(tipo), baja = ["constructos", "sabuesos"].includes(tipo), esPrimera = tipo === primera[0];
+      // La que da nombre al ejército se ve siempre delante, aunque pelee de lejos: en un móvil solo caben los dos sitios junto a quien manda. Con sabueso, uno es suyo.
+      const delante = esPrimera && !CERCA.includes(tipo) ? [[3, .15], ...(otras.some(([t]) => t === "sabuesos") ? [] : [[3, -.16]])] : [];
+      const propios = [...delante, ...(esPrimera ? [] : PUESTOS[tipo] ?? []), ...(CERCA.includes(tipo) ? FRENTE : DETRAS)];
       sitios[tipo] ??= [];
       for (const sitio of vuela ? PUESTOS[tipo] : [...propios, ...LIBRES, ...HUECOS]) {
         const [fila, dx] = sitio;
@@ -281,6 +284,11 @@ void main(){
   // Los siete personajes juntos, para la página donde se elige clase. El Guerrero va como «titan»: «guerrero» es la tropa.
   const JUNTOS = { hechicera: [3, -.135], bruja: [3, .001], titan: [3, .14], cazadora: [2, -.2], mercenario: [2, -.07], druida: [2, .073], exploradora: [2, .19] };
   for (const k in JUNTOS) { const quien = k === "titan" ? "guerrero" : k; PUESTOS[k] = [JUNTOS[k]]; MODELOS[k] = [quien]; FAMILIA[k] = LIDERES[quien] ?? "alma"; }
+  // Las entradas sin nadie al mando: todos los personajes, o la tropa más vistosa, para el bestiario.
+  const GRUPOS = {
+    todos: Object.fromEntries(Object.keys(JUNTOS).map((k) => [k, PUESTOS[k]])),
+    tropa: { guardia: [[3, 0]], gorila: [[3, -.17]], saqueador: [[3, .155]], recipiente: [[2, .092]], kelari: [[2, -.078]], bruto: [[2, -.272]], espiritus: [[2, -.18], [2, .21], [1, .02]], enjambre: [[2, .26], [1, -.3]] },
+  };
 
   function montar(caja, opciones = {}) {
     const cfg = { foco: 0.64, mando: null, libre: -1, lider: "bruja", suelo: 0.8, ...opciones };
@@ -301,7 +309,7 @@ void main(){
     let W = 0, H = 0, U = 0, arriba = 0, dpr = 1, foco = 0.5, figuras = [], lider = null, listo = false;
     let t0 = performance.now(), previo = 0, tope = 1.75, lentos = 0, vida = 0, visible = true, pedido = 0, inquieto = true, borde = [0, 1], fin = [2, 3];
     const tipos = cfg.familias ?? ["piromanos", "espiritus", "constructos", "sabuesos"];
-    let sitios = cfg.plan ? repartir(cfg.plan, cfg.libre) : Object.fromEntries(tipos.map(k => [k, PUESTOS[k]])), vez = 0;
+    let sitios = cfg.sitios ?? (cfg.plan ? repartir(cfg.plan, cfg.libre) : Object.fromEntries(tipos.map(k => [k, PUESTOS[k]]))), vez = 0;
     const cuenta = Object.fromEntries(Object.keys(sitios).map(k => [k, 0])), img = {};
     const paleta = getComputedStyle(caja);
     const colores = Object.fromEntries(Object.entries(FAMILIA).map(([k, v]) => [k, paleta.getPropertyValue("--"+v).trim()]));
@@ -359,6 +367,7 @@ void main(){
         if (suyos && !suyos.length) return;
         const f = poner(tipo, i, fila, dx, suyos?.[i % suyos.length], tipo === "espiritus" ? 0.72 + ((i * 0.37) % 0.42) : 1);
         f.voltea = ANIMALES.includes(tipo) ? dx > 0 !== (CON_GIRADA.includes(tipo) && i % 2 === 1) : dx > 0 === (i % 3 !== 0);
+        if (tipo === "bruto" && sitios.bruto.length < 3 && Math.abs(dx) > .2) f.voltea = !f.voltea; // si va solo y lejos del centro, la maza hacia dentro: hacia fuera se saldría de la pantalla
         if (tipo === "sabuesos") f.y -= U * 0.022; // que el panel de mando no les tape las zarpas
         if (tipo === "enjambre") f.y -= U * .20;
         if (tipo === "espiritus") f.vuelo = U * (0.15 + ((i * 0.618) % 1) * (W < 760 * dpr ? 0.16 : 0.24));
@@ -665,8 +674,8 @@ void main(){
 
   /* La entrada de una clase: su figura delante de la nave y su tropa detrás, ya en pie. */
   for (const u of document.querySelectorAll(".umbral[data-lider]")) {
-    const todos = u.dataset.lider === "todos", tropa = todos ? Object.keys(JUNTOS).map((k) => [k, 1]) : (u.dataset.tropa ?? "").split(",").filter(Boolean).map((x) => x.split(":")).map(([k, n]) => [k, +n]);
-    const escena = montar(u.querySelector(".escena-fondo"), { foco: todos ? 0.73 : 0.7, libre: -0.2, suelo: 0.94, sinTexto: true, lider: D[u.dataset.lider] ? u.dataset.lider : null, ...(todos ? { familias: Object.keys(JUNTOS) } : { plan: tropa }) });
+    const grupo = GRUPOS[u.dataset.lider], tropa = grupo ? Object.entries(grupo).map(([k, s]) => [k, s.length]) : (u.dataset.tropa ?? "").split(",").filter(Boolean).map((x) => x.split(":")).map(([k, n]) => [k, +n]);
+    const escena = montar(u.querySelector(".escena-fondo"), { foco: grupo ? 0.73 : 0.7, libre: -0.2, suelo: 0.94, sinTexto: true, lider: D[u.dataset.lider] ? u.dataset.lider : null, ...(grupo ? { sitios: grupo } : { plan: tropa }) });
     setTimeout(() => escena.poner(Object.fromEntries(tropa)), 350);
   }
 })();

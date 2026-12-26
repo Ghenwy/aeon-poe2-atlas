@@ -945,7 +945,7 @@
     1,
     32
    ],
-   "additional_text": "<gold>{Casco raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, resistencias y evasión. Engarza un Ídolo de Ralakesh. Es caro: déjalo para el final."
+   "additional_text": "<gold>{Casco raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, resistencias, evasión y escudo de energía. Engarza un Ídolo de Ralakesh. Es caro: déjalo para el final."
   },
   {
    "inventory_id": "Helm1",
@@ -953,7 +953,7 @@
     33,
     100
    ],
-   "additional_text": "<gold>{Casco raro}\nBusca: +2 a esbirros (41). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, resistencias y evasión. Engarza un Ídolo de Ralakesh. Es caro: déjalo para el final."
+   "additional_text": "<gold>{Casco raro}\nBusca: +2 a esbirros (41). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, resistencias, evasión y escudo de energía. Engarza un Ídolo de Ralakesh. Es caro: déjalo para el final."
   },
   {
    "inventory_id": "BodyArmour1",
@@ -970,7 +970,7 @@
     60,
     64
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 51 a 53 de Espíritu (60). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu. Cuando tengas Idolatría, engarza dos ídolos."
+   "additional_text": "<gold>{Armadura rara con Espíritu, evasión y escudo de energía}\nBusca: 51 a 53 de Espíritu (60). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu, y la pieza que más te protege. Cuando tengas Idolatría, engarza dos ídolos."
   },
   {
    "inventory_id": "BodyArmour1",
@@ -978,7 +978,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 54 a 56 de Espíritu (65). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu. Cuando tengas Idolatría, engarza dos ídolos."
+   "additional_text": "<gold>{Armadura rara con Espíritu, evasión y escudo de energía}\nBusca: 54 a 56 de Espíritu (65). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu, y la pieza que más te protege. Cuando tengas Idolatría, engarza dos ídolos."
   },
   {
    "inventory_id": "BodyArmour1",
@@ -986,7 +986,7 @@
     78,
     100
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu}\nBusca: 57 a 61 de Espíritu (78). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu. Cuando tengas Idolatría, engarza dos ídolos."
+   "additional_text": "<gold>{Armadura rara con Espíritu, evasión y escudo de energía}\nBusca: 57 a 61 de Espíritu (78). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu, y la pieza que más te protege. Cuando tengas Idolatría, engarza dos ídolos."
   },
   {
    "inventory_id": "Gloves1",
@@ -1011,7 +1011,7 @@
     1,
     100
    ],
-   "additional_text": "<gold>{Botas raras}\nVelocidad y resistencias. Una Aleación mística les pone de 10 a 15 de Espíritu en lugar de otro modificador. Los Huesos de Ullr no sirven, porque tus bestias no son no muertos. Engarza el ídolo que quieras: aquí cuenta que sea un ídolo."
+   "additional_text": "<gold>{Botas raras}\nVelocidad, evasión con escudo de energía y resistencias. Una Aleación mística les pone de 10 a 15 de Espíritu en lugar de otro modificador. Los Huesos de Ullr no sirven, porque tus bestias no son no muertos. Engarza el ídolo que quieras: aquí cuenta que sea un ídolo."
   },
   {
    "inventory_id": "Amulet1",

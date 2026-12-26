@@ -1,6 +1,8 @@
 // Busca el mejor conjunto conectado de pasivas para una build y el orden de compra.
 const { grafo, suma, lee } = require('./arbol.cjs'), { prepara, JOYA } = require('./ejercito.cjs'); const L = Math.log;
-const DEFENSA = { Witch: s => s.He || 0, Sorceress: s => s.He || 0, Monk: s => .6 * ((s.He || 0) + (s.Hv || 0)), Shadow: s => .6 * ((s.He || 0) + (s.Hv || 0)), Huntress: s => s.Hv || 0, Ranger: s => s.Hv || 0, Duelist: s => .6 * ((s.Ha || 0) + (s.Hv || 0)), Mercenary: s => .6 * ((s.Ha || 0) + (s.Hv || 0)), Warrior: s => s.Ha || 0, Druid: s => .6 * ((s.Ha || 0) + (s.He || 0)) };
+/* Qué defensa tuya cuenta en cada clase. En casi todas, el escudo de energía: sus pasivas están al lado de las de esbirros, así que es lo que menos ejército cuesta y lo que más te protege (lo mide defensa.cjs).
+   La Cazadora es la excepción: sus compañeros están junto a la evasión, y para llegar al escudo cruza media rueda. Sombra, Monje y Duelista, sin estudiar a fondo, reparten a medias */
+const escudo = s => s.He || 0, DEFENSA = { Witch: escudo, Sorceress: escudo, Druid: escudo, Warrior: escudo, Mercenary: escudo, Ranger: escudo, Huntress: s => s.Hv || 0, Monk: s => .6 * ((s.He || 0) + (s.Hv || 0)), Shadow: s => .6 * ((s.He || 0) + (s.Hv || 0)), Duelist: s => .6 * ((s.Ha || 0) + (s.Hv || 0)) };
 /* Utilidad de una suma de pasivas, en logaritmos: 0,01 equivale a un 1 % más. La mitad del daño es lo que mata andando y la otra mitad, lo que hace contra un jefe.
    b: equipo y plan de una etapa. p: { wVida, wRes, wRev, wArea, wDef } pesan el aguante de los esbirros, su área y tu defensa; soloDano los quita */
 function utilidad(b, p, clase, soloDano = false) {

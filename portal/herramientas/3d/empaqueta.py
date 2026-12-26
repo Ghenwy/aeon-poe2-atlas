@@ -7,7 +7,7 @@ from PIL import Image
 S=TALLER+'/out/s/';O=PORTAL+'/img/legion/';os.makedirs(O,exist_ok=True)
 ALTO=dict(piro=2.15,arana=1.56,sabueso=1.52,crane=.34,bruja=2.75,
           escarcha=2.24,lobo=1.65,avispa=1.72,gema=1.96,zafiro=1.96,cetro=1.96,
-          guerrero=2.2,guardia=2.2,enjambre=2.12,
+          guerrero=2.2,guardia=2.66,enjambre=2.12,
           bruto=2.3,clerigo=2.15,tormenta=2.52,desgarrador=2.3,tirador=2.6,zombi=2.05,
           hormiga=1.62,saqueador=2.42,colmillo=1.62,gorila=2.05,oso=1.72,druida=2.42,
           genio=2.72,elemental=1.78,recipiente=2.36,estandarte=2.74,mercenario=2.12,hechicera=2.38,cazadora=2.24,exploradora=2.40,terracota=2.44,viviente=1.96,artillero=2.56)
@@ -15,8 +15,8 @@ ALTO=dict(piro=2.15,arana=1.56,sabueso=1.52,crane=.34,bruja=2.75,
 LIGERAS=dict(recipiente=(60,45),hechicera=(68,55),genio=(74,65))
 # Modelo, fondo de lámina, brillo de ojos, encuadre de retrato. Quien manda el ejército no lleva retrato.
 FICHAS={
-    'guerrero': ('guerrero0',(30,50,45),(117,211,182),(.441,.322,.41)),
-    'guardia': ('guardia0',(51,27,64),(189,143,249),(.42,.24,.392)),
+    'guerrero': ('guerrero0',(30,50,45),(117,211,182),(.47,.31,.42)),
+    'guardia': ('guardia0',(51,27,64),(189,143,249),(.43,.345,.36)),
     'enjambre': ('enjambre0',(49,54,23),None,(.484,.527,.414)),
     'escarcha': ('escarcha0',(18,54,102),(105,197,255),(.464,.233,.36)),
     'lobos': ('lobo1',(45,57,25),(183,234,86),(.36,.34,.48)),

@@ -1,5 +1,5 @@
 """El Guerrero. Titán y herrero: grita, con el mazo al rojo y las piedras levantándose a sus pies.
-Se guarda como «guerrero», que es como se llama su clase. guerrero0 y guerrero1 son los esqueletos de centinelas.py."""
+Se guarda como «guerrero», que es como se llama su clase. guerrero0 y guerrero1 son los esqueletos de rodelero.py."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from carne import *
