@@ -1,6 +1,6 @@
 // Textos de la Hechicera. Las tropas, sus asistencias y cuántas caben salen de clases/hechicera.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel } = require('./comun.cjs');
+const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const DE_KELARI = ninja('class=Disciple+of+Varashta&skills=Kelari%27s+Brutality', 'Discípulas que mandan a Kelari', '26-12-2026'), MAXROLL = { t: 'Maxroll, esbirros con Discípula de Varashta', u: 'https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide' };
 
@@ -24,10 +24,10 @@ const EQUIPO = [
   { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Es la pieza con más escudo de energía, y con Rituales sagrados el escudo también te sirve de armadura.' },
   { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Resistencias, y los atributos que te falten.' },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', alt: ['Beetlebite'], engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Picada de escarabajo pega menos, pero saca escarabajos sola.' },
-  { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción. Casi la mitad de las que mandan a Kelari ha elegido la misma.' },
+  { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Desde mapas lleva la unción. Casi la mitad de las que mandan a Kelari ha elegido la misma.' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
   { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, velocidad y resistencias.' },
-  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. Vale tanto como el casco.' },
+  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. Vale tanto como el casco.' + COLATERAL },
   { ...JOYAS, t: JOYAS.t + ' Tu meta es la Exigencia del Soberano pálido con Afinidad de liderazgo mayor.' }
 ];
 
@@ -44,7 +44,7 @@ const SUBIR = { t: 'All Things How, subir de Hechicera en la 1.0', u: 'https://a
 const campana = pasos => porNivel({
   1: 'Niveles 1 a 21: sube con tus hechizos. Levanta un Muro de fuego y lanza Chispa a través: cada una se lleva fuego. Bomba de escarcha, contra lo que aguante más: le baja las resistencias. Los puntos del árbol ya van en esta ruta: el primero que ayuda a tus esbirros es el {primera}.', 10: 'Nivel 10: Enjambre voraz, con los 30 de Espíritu del Rey de las nieblas.', 14: 'Nivel 14: Orbe de tormentas, siempre puesto contra jefes, y Arco eléctrico, que pega más fuerte con lo que deja el orbe al acabarse.',
   22: 'Nivel 22, primera ascendencia: Barya de Kelari y Engaño de Kelari. Ese día deja los hechizos y ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. {dia} No te pongas antes Amanecer: la Inteligencia deja de darte maná.',
-  38: 'Segunda ascendencia: La cuarta enseñanza.', 66: 'Tercera ascendencia: Rituales sagrados. La cuarta, Barya de Navira y Maldición de Kelari.', ...pasos
+  38: 'Segunda ascendencia: La cuarta enseñanza.', 66: 'Tercera ascendencia: Rituales sagrados.', 75: 'Cuarta ascendencia, hacia el nivel 75: Barya de Navira y Maldición de Kelari.', ...pasos
 });
 const TALLA = 'Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
 const CERCA = 'No te separes mucho de tu ejército: lo que da tu cetro solo llega a unos 4 metros de ti.', RARO = 'Cuando salga un raro, gasta los tres usos de Engaño seguidos y, si ya tienes la Maldición, manda también los escarabajos.';

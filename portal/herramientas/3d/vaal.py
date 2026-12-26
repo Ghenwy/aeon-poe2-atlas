@@ -4,7 +4,6 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from carne import *
 from bestia import cuero_vivo, pelaje
-from mathutils.bvhtree import BVHTree
 
 i, spp, esc = [f(x) for f, x in zip((int, int, float), argumentos())]
 random.seed(i+211)
@@ -16,25 +15,17 @@ for lado, s in LADO.items():
     E.J['brazo.'+lado].location.x += s*.026
     E.J['cadera.'+lado].location.x += s*.012
 E.J['raiz'].location.z -= (.062,.046,.020)[i]
-def ofrece(lado, muneca, codo, dedos, palma, cierra):
-    """La mano con la palma hacia palma y los dedos hacia dedos, algo cerrada sobre lo que lleva."""
-    posar(E, puno(lado, cierra))
-    t._dos_huesos('brazo.'+lado, 'codo.'+lado, 'muneca.'+lado, muneca, codo, V((0,1,0)))
-    f, n = dedos.normalized(), palma.normalized()
-    n = (n-f*n.dot(f)).normalized()
-    t.orienta('muneca.'+lado, Matrix((n.cross(f), -n, -f)).transposed())
-    return n
 if i == 0:
     posar(E, {'raiz': (0,0,-16), 'pelvis': (-3,0,0), 'lum1': (-3,-3,-3), 'lum3': (-4,-3,-4), 'torax': (-3,-5,-8), 'cer1': (4,2,10), 'craneo': (5,3,26), 'mandibula': (3,0,0)})
     t.pisa('left', .300, -.255, 34)
     t.pisa('right', -.235, .165, -42, 8)
-    n_ = ofrece('right', V((-.455,.055,1.665)), V((-1,.30,-.42)), V((-.30,.80,.30)), V((.05,-.20,1)), 27)
-    ofrece('left', V((.560,-.395,1.420)), V((.35,.25,-1)), V((.82,-.52,.16)), V((.20,-.35,-1)), 9)
+    n_ = ofrece(t, 'right', V((-.455,.055,1.665)), V((-1,.30,-.42)), V((-.30,.80,.30)), V((.05,-.20,1)), 27)
+    ofrece(t, 'left', V((.560,-.395,1.420)), V((.35,.25,-1)), V((.82,-.52,.16)), V((.20,-.35,-1)), 9)
 elif i == 2:
     posar(E, {'raiz': (0,0,-7), 'pelvis': (0,2,0), 'lum1': (1,-1,0), 'lum3': (1,-1,0), 'torax': (3,-1,2), 'cer1': (5,1,2), 'craneo': (9,3,3), 'mandibula': (1,0,0)})
     t.pisa('left', .185, -.110, 24)
     t.pisa('right', -.180, .075, -30)
-    n_ = ofrece('left', V((.215,-.300,1.080)), V((.95,.60,-.55)), V((-.72,-.66,.06)), V((-.04,-.10,1)), 25)
+    n_ = ofrece(t, 'left', V((.215,-.300,1.080)), V((.95,.60,-.55)), V((-.72,-.66,.06)), V((-.04,-.10,1)), 25)
     chisquero, fin_ = V((-.262,-.350,1.402)), V((.128,-.425,1.420))
     palo = (fin_-chisquero).normalized()
     t.agarra('right', chisquero, -palo, V((-1,.35,-.65)), 72)
@@ -45,7 +36,7 @@ else:
     agarre = V((-.545,-.175,1.505))
     vuelo = V((-.62,-.05,-.52)).normalized()
     t.agarra('right', agarre, -vuelo, V((-.55,.45,-1)), 74)
-    n_ = ofrece('left', V((.345,-.170,1.055)), V((.95,.55,-.45)), V((-.32,-.90,.10)), V((.05,-.12,1)), 27)
+    n_ = ofrece(t, 'left', V((.345,-.170,1.055)), V((.95,.55,-.45)), V((-.32,-.90,.10)), V((.05,-.12,1)), 27)
 pe, nk = w('pelvis'), w('cer2')
 Rz, Rt, Rc = t.giro('raiz'), t.giro('torax'), t.giro('craneo')
 P, cara = t.pecho, t.cara
@@ -65,31 +56,6 @@ pluma.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .38
 caña = metal('cañón', (.30,.26,.18), (.12,.10,.07), .5, .1)
 vaso = ardiente('vasija', (.092,.039,.019), (.30,.09,1), 4.6, 7.5, .030, .13)
 mecha = luminoso('mecha', (.42,.17,1), 4)
-def cenefa(m, bandas, n=9):
-    """Franjas de otro color a lo ancho de la tela, por su altura. Las que llevan True, en dientes."""
-    t_, l = mat.nodos(m)
-    b, N = t_['Principled BSDF'], mat.N
-    sale = b.inputs['Base Color'].links[0].from_socket
-    uv = N(t_, 'ShaderNodeUVMap')
-    sp = N(t_, 'ShaderNodeSeparateXYZ')
-    l.new(uv.outputs[0], sp.inputs[0])
-    def cuenta(op, a, b_=None):
-        o = N(t_, 'ShaderNodeMath', operation=op)
-        for k, x in enumerate((a, b_)):
-            if x is None: continue
-            if isinstance(x, (int, float)): o.inputs[k].default_value = x
-            else: l.new(x, o.inputs[k])
-        return o.outputs[0]
-    diente = cuenta('MULTIPLY', cuenta('ABSOLUTE', cuenta('SUBTRACT', cuenta('FRACT', cuenta('MULTIPLY', sp.outputs[0], n)), .5)), 2)
-    for v0, v1, color, dientes in bandas:
-        f = cuenta('MULTIPLY', cuenta('GREATER_THAN', sp.outputs[1], v0), cuenta('LESS_THAN', sp.outputs[1], v1))
-        if dientes: f = cuenta('MULTIPLY', f, cuenta('GREATER_THAN', diente, cuenta('DIVIDE', cuenta('SUBTRACT', sp.outputs[1], v0), v1-v0)))
-        mx = N(t_, 'ShaderNodeMix', data_type='RGBA')
-        l.new(f, mx.inputs[0])
-        l.new(sale, mx.inputs[6])
-        mx.inputs[7].default_value = (*color, 1)
-        sale = mx.outputs[2]
-    l.new(sale, b.inputs['Base Color'])
 ORO_, AGUA = (.34,.195,.056), (.014,.190,.180)
 cenefa(lino, [(.0,.10,(.030,.050,.068),False), (.58,.600,ORO_,False), (.62,.735,ORO_,True), (.755,.775,AGUA,False), (.795,.90,AGUA,True), (.92,.945,ORO_,False), (.945,1.01,(.020,.036,.052),False)], 7)
 
@@ -97,44 +63,7 @@ cenefa(lino, [(.0,.10,(.030,.050,.068),False), (.58,.600,ORO_,False), (.62,.735,
 for n in piel.node_tree.nodes:
     if n.type == 'BUMP': n.inputs['Strength'].default_value *= .38
 hilo = pelaje('hilo', (0,(.010,.019,.030)), (.5,(.042,.080,.110)), (1,(.150,.225,.265)))
-def pinta(o, f):
-    """Dónde lleva pintura, de 0 a 1."""
-    o.data.attributes.new('tono', 'FLOAT', 'POINT').data.foreach_set('value', [f(v.co) for v in o.data.vertices])
-c = Carne()
-for lado, s in LADO.items():
-    ho, co, mu = w('brazo.'+lado), w('codo.'+lado), w('muneca.'+lado)
-    c.bola(P(s*.080,-.094,1.270), .072, (1.24,.60,.85), Rt)
-    c.bola(P(s*.094,-.102,1.240), .056, (1.18,.56,.58), Rt)
-    c.bola(P(s*.055,-.070,1.326), .056, (1.22,.7,.8), Rt)
-    c.tramo(P(s*.164,.020,1.308), P(s*.118,.010,1.085), .064, .048)
-    c.tramo(P(s*.032,.032,1.432), P(s*.166,.018,1.360), .046, .051)
-    c.bola(ho+Rt@V((s*.010,-.006,.004)), .074, (1,1.03,1.09))
-    c.tramo(ho, P(s*.120,-.072,1.306), .056, .048)
-    eb, ea = (co-ho).normalized(), (mu-co).normalized()
-    dentro = (ea-eb*ea.dot(eb)).normalized()
-    c.tramo(ho, co, .052, .040, .06)
-    c.tramo(ho.lerp(co,.27)+dentro*.019, ho.lerp(co,.80)+dentro*.016, .038, .031, .35)
-    c.tramo(ho.lerp(co,.15)-dentro*.018, ho.lerp(co,.74)-dentro*.014, .039, .029, .27)
-    c.tramo(co, mu, .048, .0265, .11)
-    c.tramo(co+dentro*.005, co.lerp(mu,.54)+dentro*.007, .045, .032, .16)
-    c.mano(t, lado, 1.12)
-    a, b = P(s*.035,-.100,1.188), bajo(s*.032,-.117,.030)
-    for k in range(34):
-        f = k/33
-        c.bola(a.lerp(b,f)+Rz@V((0,-.009*math.sin(math.pi*f),0)), .0325*(1+.085*math.cos(f*math.pi*7)), (1.14,.60,1), Rz)
-    c.tramo(P(s*.108,-.006,1.090), bajo(s*.112,-.005,.075), .042, .049)
-    ca, ro, to = w('cadera.'+lado), w('rodilla.'+lado), w('tobillo.'+lado)
-    c.tramo(ca+Rz@V((s*.010,0,.02)), ro, .096, .060, .05)
-    c.tramo(ca.lerp(ro,.30)+Rz@V((0,-.030,0)), ca.lerp(ro,.88)+Rz@V((0,-.018,0)), .062, .044, .16)
-    c.bola(ro+Rz@V((0,-.022,.004)), .050, (1,.86,1.10), Rz)
-    c.tramo(ro, to, .058, .036)
-    c.tramo(ro.lerp(to,.10)+Rz@V((0,.022,0)), ro.lerp(to,.55)+Rz@V((0,.016,0)), .046, .033, .24)
-    pie = t.giro('tobillo.'+lado)
-    c.tramo(to+pie@V((0,.018,-.020)), to+pie@V((s*.012,-.118,-.038)), .036, .023, 0, (1.25,1,.85), pie)
-c.tramo(P(0,-.084,1.305), P(0,-.089,1.150), .044, .051, 0, (1.1,.62,1), Rt)
-for z, r in ((1.12,.116),(1.17,.127),(1.23,.132),(1.29,.124),(1.35,.103)): c.bola(P(0,.008,z), r, (1.15,.80,.8), Rt)
-c.tramo(P(0,-.022,1.130), bajo(0,-.020,.050), .112, .119, 0, (1.17,.80,1), Rz)
-c.tramo(cara(0,.004,1.455), P(0,.013,1.372), .064, .074)
+c = atleta(t)
 cuerpo = c.funde('cuerpo', piel, .0034, 8, .0022, huesos(E, 'foot|calcane|talus|navicular|cuboid|cuneiform|metatars|toe'), ((.034,.0016),))
 def rayas(q):
     """Franjas de pintura en los brazos y en las espinillas."""
@@ -157,38 +86,11 @@ def guerra(q):
     return max(0, min(1, max(banda, trazo)))
 pinta(cabeza, guerra)
 E.quitar('.')
-def malla(*os_):
-    vs, fs = [], []
-    for o in os_:
-        o.data.calc_loop_triangles()
-        e = len(vs)
-        vs += [v.co for v in o.data.vertices]
-        fs += [tuple(e+k for k in x.vertices) for x in o.data.loop_triangles]
-    return BVHTree.FromPolygons(vs, fs)
 B = malla(cuerpo)
-def fuera_(p, alza):
-    """Saca de la carne un punto que se haya hundido en ella."""
-    h = B.find_nearest(p)
-    d = (p-h[0]).dot(h[1])
-    return p if d > alza else p+h[1]*(alza-d)
+fuera_ = lambda p, alza: saca(B, p, alza)
 
-# ---------- plumas: cañón y barbas, una a una
-barbas, tonos, cañones = [], [], []
-def penacho(p, d, frente, largo, ancho, cae=.18, n=60, tono=lambda f: .3+.4*f):
-    d = d.normalized()
-    z = (frente-d*d.dot(frente)).normalized()
-    x = d.cross(z)
-    q = lambda f: p+d*largo*(f-.10*f*f)-z*largo*cae*f*f
-    for j in range(n):
-        f = max(.03, min(1, .05+.95*(j+u_(-.3,.3))/(n-1)))
-        T_ = (q(f+.02)-q(f-.02)).normalized()
-        l_ = ancho*min(1,(f/.28)**.7)*(1-.60*max(0,(f-.66)/.34)**1.5)
-        va = .50+.95*f*f
-        for s in (-1,1):
-            k = l_*u_(.84,1.12)
-            barbas.append([q(f), q(f)+(x*s+T_*va).normalized()*k*.52+z*k*.05, q(f)+(x*s*.84+T_*(va+.40)).normalized()*k-z*k*.10])
-            tonos.append(max(0, min(1, tono(f)+u_(-.07,.07))))
-    cañones.append([q(0), q(.5), q(.985)])
+plumas = Plumas()
+penacho = plumas.pon
 
 # ---------- casco: cabeza de fiera con las fauces abiertas sobre la frente
 K = cara
@@ -388,8 +290,7 @@ for lado, s in LADO.items():
     for y, z, h_ in ((-.010,-.066,.046),(-.090,-.066,.018)):
         tubo([to+pie@V((s*.010-.047,y,z)), to+pie@V((s*.010-.040,y-.006,z+h_*.8)), to+pie@V((s*.010,y-.014,z+h_*1.35)), to+pie@V((s*.010+.040,y-.006,z+h_*.8)), to+pie@V((s*.010+.047,y,z))], .0085, cuero, n=26, seg=7, plano=.4, normal=lambda p: (p-(to+pie@V((s*.010,y,z)))).normalized())
 
-haz(barbas, lambda f: .0021*(1-f)**.5+.0003, pluma, 5, 3, tonos)
-haz(cañones, lambda f: .0030*(1-f)+.0005, caña, 8, 5)
+plumas.cierra(pluma, caña)
 
 # ---------- la vasija: barro con la carga dentro, cinchos de oro, cuerda y mecha encendida
 def vasija(p, r, arriba, prende=True):

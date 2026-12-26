@@ -25,6 +25,9 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 | Enemigo, bestia y espectro de la misma especie | `avispa.py` | Una anatomía con tres posturas y materiales |
 | Algo líquido, de arena o translúcido | `elemental.py`, `genio.py` o `recipiente.py` | El material, los goterones, los granos y la parte que se deshace |
 | Persona de carne con oro y plumas | `vaal.py` | Penachos pluma a pluma, collar y faldar de placas que se ajustan al cuerpo, paño con cenefa y flecos |
+| Guerrero pintado o desollado | `orok.py` o `fanatico.py` | `atleta()`, de `carne.py`, pone el cuerpo. `piel_pintada()` cuartea el barro donde diga `pinta()`, y `fibras()` peina el músculo a lo largo de cada haz |
+| Alguien con máscara y arco | `cultista.py` | Un cráneo de ciervo con su cornamenta, manto de plumas sobre los hombros, polainas de pelo y las vainas del suelo |
+| Insecto grande o cangrejo | `cosechador.py` o `cangrejo.py` | Caparazón con manchas y surcos, ojos de celdillas, alas con nervios, hojas curvas con dientes y púas por miles |
 | Una estatua o algo de barro | `terracota.py` | Barro agrietado con la luz dentro, láminas cosidas, casco, escudo y hoz |
 | Varios iguales en formación | `artilleria.py` | Un soldado vestido una vez y copiado, con su fuego |
 | Un arma suelta | `viviente.py` | Hierro al rojo, cadenas y chispas. Flota por encima de la tropa |
@@ -54,7 +57,8 @@ python -B "$d/vista.py" "$env:TALLER/out/s" "$env:TALLER/vista.jpg" escarcha0
 
 - Añade la ficha a `js/coleccion.js` con su nombre, descripción alternativa, uso, luz y poses. Reutiliza la clave de la tropa en las guías siempre que exista. Enlázala con `bestiario.html?ficha=escarcha#coleccion`, cambiando la clave.
 - Para una tropa, registra `MODELOS` y `FAMILIA` en `js/legion.js` y, si los necesita, `PUESTOS` y `TALLA`. Si pelea delante va también en `CERCA`; si es un animal, en `ANIMALES`, y si es ancha, en `ANCHOS`. Inclúyela también en `FAMILIAS` de `js/guia.js` para comparar siluetas.
-- En `js/ejercito.js`, ponle `lamina: true` y, si su clave en la escena es otra, `escena`. Desde ese momento sale con su figura y su retrato en vez de la llama, también en las guías.
+- En `js/ejercito.js`, ponle `lamina: true` y, si su clave en la escena es otra, `escena`. Si comparte escena con otra pero no aspecto, `cara` dice cuál es su retrato. Desde ese momento sale con su figura y su retrato en vez de la llama, también en las guías.
+- Si está en la lista de espectros y ninguna guía la lleva, pon su clave en `figura`, en `guias/herramientas/mejores-espectros.cjs`.
 - Los costes y las unidades no se tocan aquí. Vienen de las guías.
 
 ## Magos de hielo y otras luces

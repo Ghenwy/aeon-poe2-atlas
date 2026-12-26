@@ -49,6 +49,8 @@ const TROPAS = {
   bruto: { es: 'Bruto esqueleto', en: 'Skeletal Brute', coste: reserva('SummonSkeletalBrutesPlayer'), ...MUERTO, ...CUERPO, intimida: 1, bulto: 1.5, manda: 1, dps: deEsbirro('RaisedSkeletonBrute') },
   clerigo: { es: 'Clérigo esqueleto', en: 'Skeletal Cleric', coste: reserva('SummonSkeletalClericsPlayer'), ...MUERTO, apoyo: 1, cura: 1, dps: nada },
   // Los espectros de vida y daño normales cuestan un 35 % menos desde la 1.0: la Guardia vaal pasa de 50 a 32
+  // No pega: maldice. Solo cuenta lo que ocupa
+  rompecostillas: { es: 'Espectro: Rompecostillas', en: 'Spectre: Ribrattle', coste: 27, ...MUERTO, unico: 1, dps: nada },
   guardia: { es: 'Espectro: Guardia vaal', en: 'Spectre: Vaal Guard', coste: 32, ...MUERTO, ataque: 1, area: 1, proyectil: 1, explota: 1, movil: 1, soloCd: 1, disp: .2, tipos: { fis: .8, fue: .2 }, calidad: 1.2, dps: deEsbirro('VaalGuardMortarLiving', { espectro: 1, soloCd: 1 }) },
   recolector: { es: 'Espectro: Cosechador de plaga', en: 'Spectre: Plague Harvester', coste: 84, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, dps: deEsbirro('PlagueBringer', { espectro: 1 }) },
   /* Los animales también se atan como espectros, y como espectros cuentan como no muertos. Costes medidos en la 1.0 por la wiki de espectros de Truditoru, o los de un monstruo con la misma vida.

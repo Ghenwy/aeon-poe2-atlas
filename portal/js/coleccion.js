@@ -135,6 +135,41 @@
       nota: "Cuatro colmillos y mucha carrerilla. Embiste cada pocos segundos, y ese golpe es el que más duele.",
       rasgos: [["Dónde", "Yermo infestado y Humedales de las quimerinas, en el acto 3."], ["En tu guía", "Es la tropa de La estampida, un ejército del Druida."]]
     },
+    cosechador: {
+      nombre: "Cosechador de plaga", corto: "Cosechador", tipo: "Espectro · Insecto",
+      luz: "espectro", modelos: ["cosechador0","cosechador1"],
+      alt: "Mantis más alta que una persona, de pie sobre dos patas, con dos hoces rojas, cuatro alas de hoja seca y ojos violetas.",
+      nota: "El espectro que más se ve en los ejércitos de la clasificación. Corre, aguanta el doble que una Guardia vaal y se cura al pegar.",
+      rasgos: [["Dónde", "El Acorazado y Cantera Mawdun, en el acto 2."], ["Cuándo", "Al final del todo. Maxroll cambia la Guardia por él desde el nivel 92."]]
+    },
+    fanatico: {
+      nombre: "Fanático de caos", corto: "Fanático", tipo: "Espectro · Lanza rayos",
+      luz: "espectro", modelos: ["fanatico0","fanatico1"],
+      alt: "Guerrero vaal desollado, con corona de cuchillas de oro, lanza de obsidiana y una bola de rayo en la mano.",
+      nota: "Hay varios con el mismo nombre. El tuyo suelta chispas y, de vez en cuando, una bola grande de rayo azul.",
+      rasgos: [["Dónde", "El templo de Caos, en el acto 3."], ["En combate", "Pega de lejos. Casi todos le ponen Esquirlas salvajes II y Perforar III, para que atraviese grupos enteros."]]
+    },
+    orok: {
+      nombre: "Asesino orok", corto: "Orok", tipo: "Espectro · Caníbal",
+      luz: "espectro", modelos: ["orok0","orok1"],
+      alt: "Caníbal pintado de barro blanco como un esqueleto, con colmillos en la frente, falda de paja y una daga de hueso en cada mano.",
+      nota: "Corre y ataca deprisa. No tiene nada más que su golpe normal, y le basta.",
+      rasgos: [["Dónde", "Ciénaga de arena y Las criptas venenosas, en el acto 3."], ["Su gemelo", "El Asesino azak da los mismos números. Está en Los canales de Matlan y en El pantano de los azak."]]
+    },
+    cultista: {
+      nombre: "Arquera cultista", corto: "Arquera", tipo: "Espectro · Arquera",
+      luz: "espectro", modelos: ["cultista0","cultista1"],
+      alt: "Arquera con máscara de cráneo de ciervo, cornamenta y manto de plumas de cuervo. Apunta al cielo con una flecha de luz violeta, entre vainas moradas.",
+      nota: "Hace daño de caos desde lejos y deja caer flechas tóxicas sobre todo el grupo. Vive al principio del juego, así que tocará volver a por ella.",
+      rasgos: [["Dónde", "Villafrey, en el acto 1."], ["Quién la defiende", "La wiki de espectros la tiene entre sus diez mejores."]]
+    },
+    cangrejo: {
+      nombre: "Cangrejo tropical", corto: "Cangrejo", tipo: "Espectro · Bestia",
+      luz: "espectro", modelos: ["cangrejo0","cangrejo1"],
+      alt: "Cangrejo de patas largas con el caparazón escarchado y lleno de púas blancas. Dispara una ráfaga de ellas.",
+      nota: "Dispara ráfagas de púas que congelan. Hay dos tamaños y el que quieres es el grande: tiene más vida y pega más.",
+      rasgos: [["Dónde", "Isla Whakapanu, en el acto 4."], ["En combate", "Pega de lejos. Pon delante a alguien que aguante."]]
+    },
     lobos: {
       nombre: "Manada de lobos", corto: "Lobos", tipo: "Bestia · Compañero",
       luz: "bestia", modelos: ["lobo1", "lobo0"],

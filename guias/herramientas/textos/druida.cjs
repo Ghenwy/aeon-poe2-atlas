@@ -1,6 +1,6 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, subir } = require('./comun.cjs');
+const { ninja, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel, subir } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
 
@@ -17,24 +17,24 @@ const EQUIPO = [
   { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu', desde: 60, engarces: ['Idol of Maxarius'], antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Engarza la Runa de la floración y, desde nivel 50, el Ídolo de Maxarius, que da otro hueco de vial.' },
   { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Resistencias, y los atributos que te falten.' },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos. Un animal capturado como espectro cuenta como no muerto; los lobos, no. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
-  { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Lleva la unción.' },
+  { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Desde mapas lleva la unción.' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
   { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, velocidad y resistencias. Busca hielo: no llevas viales que te descongelen.' },
-  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], viales: 2, desde: 65, antes: { es: 'Cualquiera con dos huecos de vial', viales: 2, t: 'Mira la primera línea del cinturón: tiene de uno a tres huecos. No los llenes.' }, t: '+2 a esbirros, eficiencia de reserva y dos huecos de vial, que dejas vacíos.' },
+  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], viales: 2, desde: 65, antes: { es: 'Cualquiera con dos huecos de vial', viales: 2, t: 'Mira la primera línea del cinturón: tiene de uno a tres huecos. No los llenes.' }, t: '+2 a esbirros, eficiencia de reserva y dos huecos de vial, que dejas vacíos.' + COLATERAL },
   { ...JOYAS, t: JOYAS.t + ' Tu meta es la Exigencia del Soberano pálido con Afinidad de liderazgo mayor.' }
 ];
 
 const CHAMAN = [
   [16204, 'Va lo primero. A mitad del acto 2 ya puedes tener cuatro huecos vacíos: 160 de Espíritu que ninguna otra clase tiene a ese nivel.'],
   [42253, 'La segunda. Cada runa y cada ídolo dan además su efecto chamánico. El Ídolo del adulador, un 20 % del daño como caos para todos tus aliados. La Runa de liderazgo, un 20 % de daño. La de la floración, un 5 % de eficiencia de reserva.'],
-  [35762, 'Cuesta los cuatro últimos puntos. Tu furia se queda en 43 sin que hagas nada. Por sí sola no ayuda a tus animales: la reparte la unción, Furia dominante. No la unjas hasta tener esto.']
+  [35762, 'Cuesta los cuatro últimos puntos. Tu furia se queda en 43 sin que hagas nada. Por sí sola no ayuda a tus animales: la reparte la unción, Furia dominante. No la unjas hasta tener esto: hasta entonces, Señor de la guerra líder, que da un 9 %.']
 ];
 const SUBIR = subir('the-shapeshift-druid-leveling-guide', 'Druida');
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => porNivel({
   1: 'Niveles 1 a 21: sube como lobo, con un talismán. Antes de entrar en un grupo, levanta un Volcán: tus embates le sacan más fuego.', 6: 'Nivel 6: Acometida. Marca a un enemigo, y si muere marcado sale un lobo que te sigue. Caben cinco. También hace escupir al Volcán.', 10: 'Nivel 10: Enjambre voraz. Pide 21 de Inteligencia y empiezas con 11: el árbol te marca en qué nodos cogerla.',
   21: 'Acto 2: recoge el medallón del Valle de los titanes, que da un hueco de vial. Primera ascendencia: Flujo sagrado. Engarza la Runa de liberación, busca un cinturón con dos huecos y no te pongas ningún vial.',
-  26: 'Nivel 26: Manada de lobos.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera y cuarta ascendencia: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
+  26: 'Nivel 26: Manada de lobos.', 38: 'Segunda ascendencia: Sabiduría de los maji.', 66: 'Tercera ascendencia: Campeón druídico. Está de camino y no ayuda a tus animales.', 75: 'Cuarta ascendencia, hacia el nivel 75: Manantial furioso. Entonces unge Furia dominante en el amuleto.', ...pasos
 });
 const TALLA = 'Nivel 22: deja el talismán por Timbre de trinchera y un cetro, ponte Amanecer envolvente, que da 100 de Espíritu, y talla Vincular espectro. {dia} Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
 const PASEO = 'Andando no lances nada. Cada habilidad tuya gasta 5 de furia, y tarda unos dos segundos en volver.';

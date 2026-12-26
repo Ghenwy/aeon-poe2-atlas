@@ -2,7 +2,7 @@
 const NINJA = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast', ninja = (q, t = 'personajes', dia = '24-12-2026') => ({ t: `poe.ninja, ${t} del ${dia}`, u: NINJA + '?' + q });
 const mob = (s, t) => ({ t, u: 'https://mobalytics.gg/poe-2/builds/' + s }), cc = c => ({ t: 'poebuilds.cc, builds de esbirros de la clase', u: `https://www.poebuilds.cc/poe2/${c}/minion` }), video = (id, t) => ({ t, u: 'https://www.youtube.com/watch?v=' + id });
 
-const JOYAS = { h: 'Joyas', es: 'Zafiros raros', base: ['Sapphire'], t: 'Huecos en la ruta final: {joyas}. Busca daño de esbirros, velocidad de ataque y lanzamiento de esbirros y sus resistencias. La vida y el área de esbirros salen en rubíes.{perdida}' };
+const JOYAS = { h: 'Joyas', es: 'Zafiros raros', base: ['Sapphire'], t: 'Huecos en la ruta final: {joyas}. Busca daño de esbirros, velocidad de ataque y lanzamiento de esbirros y sus resistencias. La vida y el área de esbirros salen en rubíes.{perdida}{prisma}' };
 const JOYAS_COMP = { h: 'Joyas', es: 'Esmeraldas o zafiros raros', base: ['Emerald', 'Sapphire'], t: 'Huecos en la ruta final: {joyas}. Esmeraldas con daño y vida de compañeros, o zafiros con daño, velocidad y resistencias de esbirros. Rinden casi lo mismo.' };
 const LIDERAZGO = ' Engarza dos Runas de liderazgo mayores.', RUNA = ' Desde mapas, engarza una Runa de liderazgo mayor.';
 // Armadura y mazo para subir, que valen para cualquier clase de esbirros
@@ -74,4 +74,6 @@ const FUENTES = [
 ];
 // Los pasos de la campaña: { 16: 'Nivel 16: Timbre de trinchera' }. La clave es el nivel en que toca cada uno, y de ahí los coge «A tu nivel». Las claves enteras de un objeto salen ya ordenadas
 const porNivel = pasos => Object.entries(pasos).map(([n, t]) => ({ n: +n, t }));
-module.exports = { subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };
+/* El cinturón que piden, para el final, las cinco guías de ejércitos de Maxroll. Solo sirve a quien pega cuerpo a cuerpo */
+const COLATERAL = ' Más adelante hay uno mejor: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Con él, cada golpe alcanza también a los de al lado. Ocupa el sitio de la eficiencia, y Maxroll lo pide para el final en sus cinco guías de ejércitos.';
+module.exports = { COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };

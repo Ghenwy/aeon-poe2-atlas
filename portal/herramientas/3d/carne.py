@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from esbirro import *
 import bmesh
 import numpy as np
+from mathutils.bvhtree import BVHTree
 
 
 def huesos(E, patron, fuera=None):
@@ -19,11 +20,12 @@ def huesos(E, patron, fuera=None):
 
 
 class Carne:
-    def __init__(s): s.l = []
+    def __init__(s): s.l, s.ejes = [], []
     def bola(s, p, r, r3=(1,1,1), m3=None):
         s.l.append(T(p)@(m3.to_4x4() if m3 else Matrix())@Matrix.Diagonal((r*r3[0],r*r3[1],r*r3[2],1)))
     def tramo(s, a, b, r0, r1, giba=0, r3=(1,1,1), m3=None):
         n = max(5, int((b-a).length/(min(r0,r1)*.32)))
+        s.ejes.append((a, b, max(r0,r1)*(1+giba)*max(r3)))
         for k in range(n):
             f = k/(n-1)
             s.bola(a.lerp(b,f), (r0+(r1-r0)*f)*(1+giba*math.sin(math.pi*f)), r3, m3)
@@ -70,6 +72,100 @@ class Carne:
             s.tramo(q[-1], q[-1]+(q[-1]-q[-2]).normalized()*.026, .0090*r, .0068*r)
         q = [w(f'd{d}0.{lado}') for d in range(1,5)]
         for a, b in zip(q, q[1:]): s.tramo(a, b, .0120*r, .0120*r)
+
+
+def ofrece(t, lado, muneca, codo, dedos, palma, cierra):
+    """La mano con la palma hacia palma y los dedos hacia dedos, algo cerrada sobre lo que lleva."""
+    posar(t.E, puno(lado, cierra))
+    t._dos_huesos('brazo.'+lado, 'codo.'+lado, 'muneca.'+lado, muneca, codo, Vector((0,1,0)))
+    f, n = dedos.normalized(), palma.normalized()
+    n = (n-f*n.dot(f)).normalized()
+    t.orienta('muneca.'+lado, Matrix((n.cross(f), -n, -f)).transposed())
+    return n
+
+
+def malla(*os_):
+    """Árbol de la superficie de varios objetos, para apoyar cosas en ella."""
+    vs, fs = [], []
+    for o in os_:
+        o.data.calc_loop_triangles()
+        e = len(vs)
+        vs += [v.co for v in o.data.vertices]
+        fs += [tuple(e+k for k in x.vertices) for x in o.data.loop_triangles]
+    return BVHTree.FromPolygons(vs, fs)
+
+
+def saca(B, p, alza):
+    """Saca de la carne un punto que se haya hundido en ella."""
+    h = B.find_nearest(p)
+    d = (p-h[0]).dot(h[1])
+    return p if d > alza else p+h[1]*(alza-d)
+
+
+class Plumas:
+    """Penachos hechos barba a barba. Se van poniendo y se cierran todos juntos, en dos mallas."""
+    def __init__(s): s.barbas, s.tonos, s.cañones = [], [], []
+    def pon(s, p, d, frente, largo, ancho, cae=.18, n=60, tono=lambda f: .3+.4*f):
+        u_ = random.uniform
+        d = d.normalized()
+        z = (frente-d*d.dot(frente)).normalized()
+        x = d.cross(z)
+        q = lambda f: p+d*largo*(f-.10*f*f)-z*largo*cae*f*f
+        for j in range(n):
+            f = max(.03, min(1, .05+.95*(j+u_(-.3,.3))/(n-1)))
+            T_ = (q(f+.02)-q(f-.02)).normalized()
+            l_ = ancho*min(1,(f/.28)**.7)*(1-.60*max(0,(f-.66)/.34)**1.5)
+            va = .50+.95*f*f
+            for g in (-1,1):
+                k = l_*u_(.84,1.12)
+                s.barbas.append([q(f), q(f)+(x*g+T_*va).normalized()*k*.52+z*k*.05, q(f)+(x*g*.84+T_*(va+.40)).normalized()*k-z*k*.10])
+                s.tonos.append(max(0, min(1, tono(f)+u_(-.07,.07))))
+        s.cañones.append([q(0), q(.5), q(.985)])
+    def cierra(s, pluma, caña):
+        haz(s.barbas, lambda f: .0021*(1-f)**.5+.0003, pluma, 5, 3, s.tonos)
+        haz(s.cañones, lambda f: .0030*(1-f)+.0005, caña, 8, 5)
+
+
+def atleta(t):
+    """Los volúmenes de un guerrero a pecho descubierto, por músculos. Quien lo llama los funde con los huesos del pie."""
+    w, P, cara, c = t.w, t.pecho, t.cara, Carne()
+    pe, Rz, Rt = w('pelvis'), t.giro('raiz'), t.giro('torax')
+    bajo = lambda x, y, z: pe+Rz@Vector((x,y,z))
+    for lado, s in LADO.items():
+        ho, co, mu = w('brazo.'+lado), w('codo.'+lado), w('muneca.'+lado)
+        c.bola(P(s*.080,-.094,1.270), .072, (1.24,.60,.85), Rt)
+        c.bola(P(s*.094,-.102,1.240), .056, (1.18,.56,.58), Rt)
+        c.bola(P(s*.055,-.070,1.326), .056, (1.22,.7,.8), Rt)
+        c.tramo(P(s*.164,.020,1.308), P(s*.118,.010,1.085), .064, .048)
+        c.tramo(P(s*.032,.032,1.432), P(s*.166,.018,1.360), .046, .051)
+        c.bola(ho+Rt@Vector((s*.010,-.006,.004)), .074, (1,1.03,1.09))
+        c.tramo(ho, P(s*.120,-.072,1.306), .056, .048)
+        eb, ea = (co-ho).normalized(), (mu-co).normalized()
+        dentro = (ea-eb*ea.dot(eb)).normalized()
+        c.tramo(ho, co, .052, .040, .06)
+        c.tramo(ho.lerp(co,.27)+dentro*.019, ho.lerp(co,.80)+dentro*.016, .038, .031, .35)
+        c.tramo(ho.lerp(co,.15)-dentro*.018, ho.lerp(co,.74)-dentro*.014, .039, .029, .27)
+        c.tramo(co, mu, .048, .0265, .11)
+        c.tramo(co+dentro*.005, co.lerp(mu,.54)+dentro*.007, .045, .032, .16)
+        c.mano(t, lado, 1.12)
+        a, b = P(s*.035,-.100,1.188), bajo(s*.032,-.117,.030)
+        for k in range(34):
+            f = k/33
+            c.bola(a.lerp(b,f)+Rz@Vector((0,-.009*math.sin(math.pi*f),0)), .0325*(1+.085*math.cos(f*math.pi*7)), (1.14,.60,1), Rz)
+        c.tramo(P(s*.108,-.006,1.090), bajo(s*.112,-.005,.075), .042, .049)
+        ca, ro, to = w('cadera.'+lado), w('rodilla.'+lado), w('tobillo.'+lado)
+        c.tramo(ca+Rz@Vector((s*.010,0,.02)), ro, .096, .060, .05)
+        c.tramo(ca.lerp(ro,.30)+Rz@Vector((0,-.030,0)), ca.lerp(ro,.88)+Rz@Vector((0,-.018,0)), .062, .044, .16)
+        c.bola(ro+Rz@Vector((0,-.022,.004)), .050, (1,.86,1.10), Rz)
+        c.tramo(ro, to, .058, .036)
+        c.tramo(ro.lerp(to,.10)+Rz@Vector((0,.022,0)), ro.lerp(to,.55)+Rz@Vector((0,.016,0)), .046, .033, .24)
+        pie = t.giro('tobillo.'+lado)
+        c.tramo(to+pie@Vector((0,.018,-.020)), to+pie@Vector((s*.012,-.118,-.038)), .036, .023, 0, (1.25,1,.85), pie)
+    c.tramo(P(0,-.084,1.305), P(0,-.089,1.150), .044, .051, 0, (1.1,.62,1), Rt)
+    for z, r in ((1.12,.116),(1.17,.127),(1.23,.132),(1.29,.124),(1.35,.103)): c.bola(P(0,.008,z), r, (1.15,.80,.8), Rt)
+    c.tramo(P(0,-.022,1.130), bajo(0,-.020,.050), .112, .119, 0, (1.17,.80,1), Rz)
+    c.tramo(cara(0,.004,1.455), P(0,.013,1.372), .064, .074)
+    return c
 
 
 def rostro(t, m, infla=.0028, recio=0):
@@ -165,3 +261,83 @@ def tapiz(sup, m, na=90, nv=24, cierra=True):
     o = objeto('tapiz', vs, fs, m)
     o.modifiers.new('g', 'SOLIDIFY').thickness = .004
     return o
+
+
+def fibras(o, ejes, grueso=.0032):
+    """Deja en cada punto la dirección de su músculo: «fibra» son las coordenadas que peinan el dibujo y «tendon», lo cerca que está de un extremo."""
+    P = np.empty(len(o.data.vertices)*3, 'f')
+    o.data.vertices.foreach_get('co', P)
+    P = P.reshape(-1,3)
+    cerca = np.full(len(P), 1e9, 'f')
+    F, Q = np.zeros((len(P),3), 'f'), np.zeros(len(P), 'f')
+    for k, (a, b, r) in enumerate(ejes):
+        d = b-a
+        L = d.length
+        d = d/L
+        x = d.orthogonal().normalized()
+        y = d.cross(x)
+        R = P-np.array(a, 'f')
+        t = np.clip(R@np.array(d, 'f'), 0, L)
+        R -= t[:,None]*np.array(d, 'f')
+        m = np.linalg.norm(R, axis=1)
+        v = m/r < cerca
+        cerca[v] = (m/r)[v]
+        g = np.arctan2(R@np.array(y, 'f'), R@np.array(x, 'f'))[v]
+        F[v] = np.stack([np.cos(g)*r/grueso, np.sin(g)*r/grueso, t[v]*9+k*17.3], 1)
+        # Solo los haces finos acaban en tendón. En los gordos saldría una mancha.
+        Q[v] = (1-np.clip(np.minimum(t, L-t)[v]/(.13*L), 0, 1))*min(1, max(0, (.054-r)/.016))
+    o.data.attributes.new('fibra', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', F.reshape(-1))
+    o.data.attributes.new('tendon', 'FLOAT', 'POINT').data.foreach_set('value', Q)
+
+
+def piel_pintada(nombre, claro, oscuro, barro, sucio, brillo=.48, poro=150, grieta=34):
+    """Piel con pintura de barro seco encima, por el atributo «tono»: cuarteada y con el borde mal dado."""
+    m = bpy.data.materials.new(nombre)
+    t, l = mat.nodos(m)
+    b, N = t['Principled BSDF'], mat.N
+    tc, at = N(t, 'ShaderNodeTexCoord'), N(t, 'ShaderNodeAttribute', attribute_name='tono')
+    def ruido_(escala, detalle=6, aspereza=.65):
+        n = N(t, 'ShaderNodeTexNoise', inp={'Scale': escala, 'Detail': detalle, 'Roughness': aspereza})
+        l.new(tc.outputs['Object'], n.inputs['Vector'])
+        return n.outputs['Fac']
+    def cuenta(op, *a):
+        n = N(t, 'ShaderNodeMath', operation=op)
+        for k, x in enumerate(a):
+            if isinstance(x, (int, float)): n.inputs[k].default_value = x
+            else: l.new(x, n.inputs[k])
+        return n.outputs[0]
+    def tono(fac, *puntos):
+        r = mat.rampa(t, *puntos)
+        l.new(fac, r.inputs[0])
+        return r.outputs[0]
+    gordo, fino = ruido_(8), ruido_(poro)
+    vo = N(t, 'ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE', inp={'Scale': grieta, 'Randomness': 1})
+    l.new(tc.outputs['Object'], vo.inputs['Vector'])
+    borde = cuenta('ADD', at.outputs['Fac'], cuenta('MULTIPLY', cuenta('SUBTRACT', ruido_(46), .5), .75))
+    capa = cuenta('MULTIPLY', tono(borde, (.42,(0,0,0)), (.58,(1,1,1))), tono(vo.outputs['Distance'], (.012,(.12,)*3), (.045,(1,1,1))))
+    capa = cuenta('MULTIPLY', capa, tono(gordo, (.30,(.45,)*3), (.48,(1,1,1))))
+    mx = N(t, 'ShaderNodeMix', data_type='RGBA')
+    l.new(capa, mx.inputs[0])
+    l.new(tono(gordo, (.32,oscuro), (.66,claro)), mx.inputs[6])
+    l.new(tono(ruido_(21), (.36,sucio), (.60,barro)), mx.inputs[7])
+    ao = N(t, 'ShaderNodeAmbientOcclusion', samples=8, inp={'Distance': .05})
+    mu = N(t, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY')
+    mu.inputs[0].default_value = 1
+    l.new(mx.outputs[2], mu.inputs[6])
+    l.new(tono(ao.outputs['AO'], (.3,(.22,.17,.15)), (.85,(1,1,1))), mu.inputs[7])
+    l.new(mu.outputs[2], b.inputs['Base Color'])
+    l.new(cuenta('ADD', cuenta('MULTIPLY', capa, .88-brillo), brillo), b.inputs['Roughness'])
+    b.inputs['Subsurface Weight'].default_value, b.inputs['Subsurface Scale'].default_value = .08, .5
+    b.inputs['Subsurface Radius'].default_value = (.015,.006,.004)
+    b1 = N(t, 'ShaderNodeBump', inp={'Strength': .5, 'Distance': .002})
+    l.new(capa, b1.inputs['Height'])
+    b2 = N(t, 'ShaderNodeBump', inp={'Strength': .25, 'Distance': .002})
+    l.new(fino, b2.inputs['Height'])
+    l.new(b1.outputs[0], b2.inputs['Normal'])
+    l.new(b2.outputs[0], b.inputs['Normal'])
+    return m
+
+
+def pinta(o, f):
+    """Cuánta pintura lleva cada punto, de 0 a 1."""
+    o.data.attributes.new('tono', 'FLOAT', 'POINT').data.foreach_set('value', [f(v.co) for v in o.data.vertices])

@@ -1,6 +1,6 @@
 /* Panel de mando: elige ejército, reparte su Espíritu y mueve la escena. */
 (() => {
-  const { TROPAS, ETAPAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, manda, medidas } = Ejercito;
+  const { TROPAS, ETAPAS, enEscena, enRetrato, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, manda, medidas } = Ejercito;
 
   /* El orbe: un líquido que sube con el Espíritu. Sin WebGL queda un degradado con el mismo nivel. */
   const LIQUIDO = `
@@ -93,7 +93,7 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
         b.className = TROPAS[t].lamina ? "tropa-b" : "tropa-b sin-lamina";
         b.dataset.t = t;
         b.style.setProperty("--f", `var(--${TROPAS[t].luz})`);
-        if (TROPAS[t].lamina) b.style.setProperty("--retrato", `url(../img/legion/retrato-${enEscena(t)}.webp)`);
+        if (TROPAS[t].lamina) b.style.setProperty("--retrato", `url(../img/legion/retrato-${enRetrato(t)}.webp)`);
         b.innerHTML = "<b></b><span></span>";
         b.onclick = () => { fuera.has(t) ? fuera.delete(t) : fuera.add(t); pintar(); };
         return b;

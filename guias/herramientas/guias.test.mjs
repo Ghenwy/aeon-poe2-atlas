@@ -136,7 +136,7 @@ test('«A tu nivel» tiene las cuentas de los 90 niveles, no baja al subir y aca
 const ficha = id => {
   const f = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0], limpio = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   const pasos = [...f.split('Tu ejército')[0].matchAll(/<li data-n="(\d+)">([^<]+)</g)].map(m => ({n: +m[1], t: m[2]}));
-  const filas = [...f.matchAll(/<div class="tropa-de" data-n="(\d+)">([\s\S]*?)<\/div>/g)].map(([, n, x]) => ({n: +n, tropa: limpio(x.match(/<p>([\s\S]*?)<\/p>/)[1]), espiritu: +x.match(/<b>(\d+)<\/b> de Espíritu/)?.[1] || 0, jefes: +x.match(/jefes&nbsp;(\d+)/)?.[1] || 0}));
+  const filas = [...f.matchAll(/<div class="tropa-de" data-n="(\d+)">([\s\S]*?)<\/div>/g)].map(([, n, x]) => ({n: +n, tropa: limpio(x.match(/<p>([\s\S]*?)<\/p>/)[1]), espiritu: +x.match(/<b>(\d+)<\/b> de Espíritu/)?.[1] || 0, jefes: +x.match(/jefes&nbsp;(\d+)/)?.[1] || 0, ascendencia: +x.match(/ascendencia&nbsp;(\d+)/)?.[1] || 0}));
   return {pasos, filas, a: n => filas.findLast(x => x.n <= n) ?? filas[0]};
 };
 const conFicha = Object.keys(ventana.ATLAS.builds).filter(id => ventana.ATLAS.builds[id].ejercito.campana.filas.length);
@@ -168,6 +168,15 @@ test('el Espíritu de cada jefe cuenta desde el nivel de su zona', () => {
   for (const id of conFicha) { const {a} = ficha(id); for (let n = 1; n < 65; n++) { const f = a(n); if (f.espiritu) assert.ok(f.jefes >= hasta(n) && f.jefes <= hasta(n + 1), `${id}, nivel ${n}: ${f.jefes}`); } }
 });
 
+// Pasó: a la Bruja le salían desde el 65 los dos esbirros que caben con Voluntad de Beidat, que da la cuarta
+test('«A tu nivel» no cuenta la cuarta ascendencia hasta el 75, y ese día lo dice un paso', () => {
+  const conBeidat = conFicha.filter(id => lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-ascendencia"`)[1].split('</section>')[0].includes('Voluntad de Beidat')); assert.equal(conBeidat.length, 8);
+  for (const id of conBeidat) { const {a} = ficha(id); assert.deepEqual([65, 74].map(n => a(n).ascendencia), [0, 0], id); assert.equal(a(75).espiritu - a(74).espiritu, a(75).ascendencia, id); assert.ok(a(75).ascendencia > 60, id); }
+  for (const id of conFicha) assert.deepEqual(ficha(id).pasos.filter(p => /cuarta ascendencia/i.test(p.t)).map(p => p.n), [75], id);
+  // Y cada paso de ascendencia lleva a dónde se hace la prueba, que cuenta PathFinder
+  for (const id of conFicha) { const h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`); assert.equal((h.split(`id="${id}-nivel"`)[1].split('</section>')[0].match(/>Dónde se hace la prueba</g) || []).length, 4, id); assert.match(h.split(`id="${id}-ascendencia"`)[1].split('</section>')[0], /pathfinder\/index\.html#mejoras/, id); }
+});
+
 // «Tus gemas»: qué habilidades y qué asistencias hay puestas a un nivel
 const va = (x, n) => x.va.split(' ').some(r => { const [a, z] = r.split('-'); return +a <= n && n <= +z; });
 const gemasDe = id => { const f = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0]; return [...f.matchAll(/<li data-va="([^"]+)"><b data-en="([^"]+)">([^<]+)<\/b>(.*?)<\/li>/g)].map(([, v, en, es, l]) => ({va: v, en, es, sop: [...l.matchAll(/data-va="([^"]+)" data-en="([^"]+)"/g)].map(m => ({va: m[1], en: m[2].replace(/&#39;/g, "'")}))})); };
@@ -195,6 +204,22 @@ test('el archivo del juego y «Tus gemas» ponen las mismas asistencias a cada n
     const s = skills.find(x => x.id === (g.en === 'Bind Spectre' ? 'Metadata/Items/Gems/SkillGemBindSpectre' : gema(g.en.replace(/&#39;/g, "'"))?.gameId)); if (!s || /^Tame Beast/.test(g.en)) continue;
     for (let n = 1; n <= 90; n++) if (va(g, n)) { assert.deepEqual(s.support_skills.filter(x => x.level_interval[0] <= n && n <= x.level_interval[1]).map(x => x.id).sort(), g.sop.filter(x => va(x, n)).map(x => gema(x.en).gameId).sort(), `${id}, nivel ${n}: ${g.es}`); vistas++; } } }
   assert.ok(vistas > 5000, `solo ${vistas}`);
+});
+
+// Pasó: el cinturón del Génesis es la segunda o la tercera pieza que más vale en mapas, y solo una nota al pie de una tabla decía de dónde sale
+test('el cinturón y el anillo del Génesis, y la unción, llevan a cómo se consiguen', () => {
+  const objetos = lee('objetos.html'); for (const id of ['genesis', 'uncion']) assert.ok(objetos.includes(`id="${id}"`), id); let piezas = 0;
+  for (const id of conFicha) {
+    const h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), [arbol, equipo] = ['arbol', 'objetos'].map(s => h.split(`id="${id}-${s}"`)[1].split('</section>')[0]); assert.match(arbol, /objetos\.html#uncion/, id);
+    for (const [p] of equipo.matchAll(/<article class="pieza"[\s\S]*?<\/article>/g)) if (/Regalo del vientre/.test(p)) { assert.match(p, /objetos\.html#genesis/, id); piezas++; }
+  }
+  assert.ok(piezas > 60, `solo ${piezas}`);
+});
+test('el Prisma de creencia sale en Objetos con las cifras de las guías, y la Cazadora no lo lleva', () => {
+  const v = paginas.filter(p => p.startsWith('clases/')).flatMap(p => [...lee(p).matchAll(/Prisma de creencia con niveles para los espectros: con \+2, el daño sube un (\d+)\s%/g)].map(m => +m[1])), [, a, z] = lee('objetos.html').match(/Espectros<\/dt><dd>De un (\d+) a un (\d+)\s%/);
+  assert.ok(v.length > 10); assert.deepEqual([Math.min(...v), Math.max(...v)], [+a, +z]); assert.doesNotMatch(lee('clases/cazadora.html'), /Prisma de creencia/);
+  // Los Guerreros los da el cetro: no están entre lo que puede tocar
+  for (const p of paginas) assert.doesNotMatch(lee(p), /Prisma de creencia con \+2 a Guerrero/, p);
 });
 
 // Golpe de gracia II salía para campaña, y pide una gema sin tallar que no cae hasta el acto 5
@@ -285,8 +310,10 @@ test('la ropa que recomienda cada clase es la que más aguanta con su árbol, y 
 const criaturas = () => lee('espectros.html').split('<li class="criatura"').slice(1).map(x => { const n = r => x.match(r)?.[1]; return {id: n(/id="([^"]+)"/), desde: +n(/data-n="(\d+)"/), puesto: +n(/class="puesto">(\d+)</) || null, daño: +n(/Daño <b>(\d+)</) || null, zonas: [...x.matchAll(/<b>(?:<span data-en="([^"]+)">)?([^<]+)(?:<\/span>)?<\/b>, acto (\d), nivel (\d+)/g)].map(([, en, es, acto, nivel]) => ({en: en || es, es, acto: +acto, nivel: +nivel}))}; });
 test('los espectros van de más a menos daño, y cada zona es la del juego: nombre, acto y nivel', async () => {
   const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), l = criaturas(), medidos = l.filter(x => x.puesto); let vistas = 0;
-  assert.equal(l.length, 15); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
+  assert.equal(l.length, 17); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
   assert.ok(l.filter(x => !x.puesto).every(x => !x.daño), 'un espectro sin medir lleva número');
+  // El Rompecostillas que maldice es solo el de Villafrey. Los que ayudan no salen como «el mejor que puedes capturar», que se elige por data-sitio
+  assert.deepEqual(['rompecostillas', 'entusiasta-portaestandarte'].map(id => l.find(x => x.id === id).zonas.map(z => z.en)), [['Freythorn'], ['Aggorat']]); assert.equal((lee('espectros.html').match(/data-sitio=/g) || []).length, medidos.length);
   for (const x of l) { assert.ok(x.zonas.length, x.id); assert.ok(x.desde >= 22 && x.desde <= Math.max(22, ...x.zonas.map(z => z.nivel)), `${x.id}: desde el ${x.desde}`);
     for (const z of x.zonas) { const acto = zonas.findIndex(a => a.some(([, , en]) => en === z.en)), [id, es] = zonas[acto]?.find(([, , en]) => en === z.en) || []; if (!id) { assert.equal(z.en, 'Library of Kamasa'); continue; } assert.deepEqual([z.es, z.acto, z.nivel], [es, acto + 1, niveles.level(id)], x.id); vistas++; } }
   assert.ok(vistas >= 18, String(vistas));
@@ -312,4 +339,11 @@ test('«A tu nivel» manda a cada criatura a su sitio, también a las de paso', 
     if (!sitios.length) assert.ok(!SITIO.some(([r]) => r.test(tropa.split('<span>')[0])), `${id}: sin sitio, ${tropa}`);
   }
   assert.equal(vistos.size, SITIO.length);
+});
+// PathFinder avisa con esto al entrar en la zona de tu criatura: los nombres tienen que ser los de su tabla
+test('las capturas de cada ejército nombran zonas de PathFinder y cubren los niveles en que se llevan', async () => {
+  const zonas = new Set((await import('../../pathfinder/src/itineraries.js')).default.flatMap(a => a.map(([, , en]) => en))).add('Library of Kamasa'), {CAPTURAS} = ventana;
+  assert.deepEqual(Object.keys(CAPTURAS).filter(id => !conFicha.includes(id)), []); assert.ok(Object.keys(CAPTURAS).length >= 13);
+  for (const [id, l] of Object.entries(CAPTURAS)) for (const c of l) { assert.ok(c.es && c.en && /^\d+-\d+( \d+-\d+)*$/.test(c.va), `${id}: ${JSON.stringify(c)}`); for (const z of c.zonas) assert.ok(zonas.has(z), `${id}: ${z}`); assert.ok(c.zonas.length || c.en === 'Quadrilla Sergeant', `${id}: ${c.en} sin zona`); }
+  const guardia = CAPTURAS['bruja-tormenta'].find(c => c.en === 'Vaal Guard'); assert.deepEqual([guardia.zonas[0], guardia.va], ['Utzaal', '43-90']);
 });

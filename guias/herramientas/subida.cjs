@@ -33,7 +33,13 @@ const deDonde = ({ espiritu, pctEspiritu = [] }, total) => { const plano = espir
 const nombre = ({ t, uds, es }) => t === 'arma' ? 'Arma viviente' : (uds > 1 && VARIOS[t]) || es.replace('Espectro: ', '');
 const tropas = (r, plan, antes = false) => r.filas.map((f, i) => { const { pct, unico } = TROPAS[f.t]; return { t: f.t, uds: f.uds, coste: f.coste, grueso: antes || plan[i].n === 'resto' || !!pct || f.t === 'eterno' || (f.t === 'guerrero' && f.uds > 2), uno: antes || !!pct, varios: !unico && f.uds > 1, provisional: !!plan[i].es, es: plan[i].es || nombre(f), en: plan[i].en }; }).filter(f => f.uds);
 // Lo mismo que una fila de subida(), con el ejército ya calculado de mapas o del final
-const deEtapa = (id, ev, etapa, nivel) => { const q = builds[id].equipo[etapa], r = ev.ejercito[etapa]; return { nivel, antes: false, espiritu: r.espiritu, fuentes: deDonde(q, r.espiritu), filas: tropas(r, q.plan) }; };
+const deEtapa = (id, ev, etapa, nivel, q = builds[id].equipo[etapa], r = ev.ejercito[etapa]) => ({ nivel, antes: false, espiritu: r.espiritu, fuentes: deDonde(q, r.espiritu), filas: tropas(r, q.plan) });
+/* La etapa de mapas cuenta con las cuatro ascendencias, y la cuarta pide una prueba de nivel 75. Del Espíritu, solo sale de ella Voluntad de Beidat: hasta entonces, la misma cuenta sin él */
+const CUARTA = { nivel: 75, de: 'Voluntad de Beidat' };
+const deMapas = (id, ev, nivel) => {
+  const q = builds[id].equipo.mapas, sin = { ...q, espiritu: q.espiritu.filter(x => x.de !== CUARTA.de) };
+  return sin.espiritu.length === q.espiritu.length ? [deEtapa(id, ev, 'mapas', nivel)] : [deEtapa(id, ev, 'mapas', nivel, sin, calcula(sin, ev.etapa.mapas, builds[id].perfil)), deEtapa(id, ev, 'mapas', CUARTA.nivel)];
+};
 function subida(id, seq, niveles = NIVELES) {
   const b = builds[id], dia = b.clase === 'Witch' ? 1 : (b.cambio || {}).nivel || PRIMERA, otra = PROVISIONAL[b.clase] || {}, todos = E.muertos.campana;
   return niveles.map(n => {
@@ -60,4 +66,4 @@ function subida(id, seq, niveles = NIVELES) {
     return { nivel: n, antes, piezas, espiritu: r.espiritu, libre: Math.round(r.libre), fuentes: deDonde(q, r.espiritu), filas };
   });
 }
-module.exports = { NIVELES, subida, deEtapa, deDonde, puntos };
+module.exports = { NIVELES, subida, deEtapa, deDonde, puntos, deMapas, CUARTA };

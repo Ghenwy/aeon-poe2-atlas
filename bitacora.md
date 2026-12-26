@@ -670,3 +670,66 @@ Ghenwy miró la web en su móvil: se ve muy bien, pero no encontraba qué monstr
 - Tu nivel lo pone `web/guia.js`: el último que diste en una guía o el del registro que leyó el optimizador. La página lo lee y no lo cambia.
 
 **Sin comprobar.** Ninguna de estas capturas la hemos hecho nosotros. Los costes de la 1.0 de los espectros pequeños los ha medido la wiki, no hay lista oficial.
+
+## 26-12-2026 · El Prisma de creencia y la cuarta ascendencia
+
+**Prisma de creencia.** Lo llevan ejércitos de la clasificación y no estaba en las guías. Da de 1 a 3 niveles a una habilidad al azar, y solo cabe uno. `evalua.cjs` le da 2 a la tropa que más los agradece y le quita al ejército un zafiro raro, que es el hueco que ocupa.
+
+| Ejércitos | Con +2 |
+|---|---|
+| De espectros | Entre un 11 y un 19 % más de daño |
+| De zombis | Un 16 % |
+| De brutos, desgarradores o tiradores | Entre un 6 y un 8 %: su daño se reparte más |
+| De bestias domadas | Nada: el zafiro les da crítico a todas |
+
+- La lista de habilidades que puede dar está en poe2db. Las que se tallan están todas; los Guerreros del cetro y lo que da una ascendencia, no. La primera cuenta se los daba también a los Guerreros.
+- Con +3, los de espectros suben entre un 19 y un 30 %. Las guías dicen la cifra de +2.
+- No sabemos lo que cuesta el que lleva los niveles que tú quieres. El precio que da poe.ninja es el del más barato de todos, así que no lo ponemos.
+
+**La cuarta ascendencia.** La etapa de mapas cuenta con las cuatro, y «A tu nivel» la enseñaba desde el 65. La cuarta pide una barya de genio de nivel 75. De lo que cambia el tamaño del ejército, solo sale de ella Voluntad de Beidat, con unos 70 de Espíritu. `deMapas`, en `subida.cjs`, hace la misma cuenta sin ella hasta el 75. Las notas del ejército no cambian: salen de la campaña y del final.
+
+**Sin comprobar.** El Prisma no lo hemos llevado. Que sus niveles se sumen a los del cetro y el amuleto lo dice su texto, y así lo cuenta Path of Building.
+
+## 26-12-2026 · Espectros que ayudan
+
+La lista solo ordenaba por daño. Se han buscado en los datos del juego todos los espectros que maldicen o dan algo a sus aliados, y en la hoja de la wiki los que sus probadores llaman de apoyo.
+
+| Espectro | Qué hace | Decisión |
+|---|---|---|
+| Rompecostillas, de Villafrey | Un aura con una de tres maldiciones, al azar en cada zona. Sus datos: 60 % menos de daño, 30 % más lento, 30 % menos de resistencia al caos | Entra. 27 de Espíritu, una Guardia vaal |
+| Entusiasta portaestandarte | Cura un 5 % de la vida por segundo. Lo dice la wiki: en los datos no sale. Lo llevan 95 personajes, más que ningún otro de apoyo | Entra, con su pega: el estandarte dura poco |
+| Portador embalsamado vaal | Lo mismo con un 1 %, sin hacer nada | Se nombra en la ficha del anterior |
+| Chamán serpiente | Un 30 % más de daño físico durante 4 de cada 6 segundos | Fuera: 84 de Espíritu, y contra un jefe la maldición hace la mitad |
+| Oficial de la Orden del Crepúsculo | Da daño de rayo a los aliados cercanos | Fuera hasta saber cuánto: su efecto no está en los datos |
+
+- Llevar un Rompecostillas cuesta entre un 2 y un 8 % del daño en campaña y en mapas, y hasta un 5 % al final. Sale de repetir las cuentas de los 22 ejércitos con uno puesto.
+- En las cuentas, dos especies de espectro valen ahora por un solo tipo de esbirro, como en el juego. No cambia ningún ejército: ninguno llevaba dos.
+- El consejo está solo en la Bruja. Un esqueleto no pega con los animales del Druida ni de la Cazadora.
+
+**Sin comprobar.** No lo hemos llevado. Sus datos admiten tres maldiciones de más, y quien lo probó dice que varios juntos las suman; si convive con la del Magus, no lo sabemos.
+
+## 26-12-2026 · Las guías, leídas como un jugador nuevo
+
+Repaso de la guía de Legión vaal de principio a fin, buscando respuestas que no están donde uno las busca.
+
+- Cada guía decía qué pasiva de ascendencia coger y no dónde se hace la prueba. Lo cuenta PathFinder, en sus mejoras permanentes. Ahora lo dice también la guía, y enlaza allí. Cada paso de «A tu nivel» que habla de una ascendencia lleva a esa sección.
+- La etapa de mapas de la Bruja ponía «hacia el nivel 65» y contaba la cuarta ascendencia. Ahora dice las dos cosas.
+- El cinturón del Árbol del Génesis es la segunda o la tercera pieza que más vale en mapas. De dónde sale lo decía una nota al pie de una tabla de Objetos. Ahora tiene su sección, con los pasos de la misión del juego y los nodos que publica poe2db, y cada guía enlaza a ella. De lo que vale, el +2 a esbirros es casi todo: sin él se pierde un 20 %, y sin la eficiencia, entre un 2 y un 6 %.
+- El otro modificador que solo da Toque del pastor, daño colateral en los golpes, lo pide Maxroll para el final en sus cinco guías de ejércitos y no estaba en las nuestras. Va en el texto del cinturón de las clases cuerpo a cuerpo. No entra en las cuentas: miden el daño a un enemigo, y este no lo sube.
+- La unción pide El sauce marchito, que se abre en mapas. Las cuentas ya lo tenían en cuenta: en campaña no la llevan. El texto no lo decía, y la ficha del amuleto de campaña mandaba llevarla.
+- Al Druida se le pedía no ungir Furia dominante hasta la cuarta ascendencia, sin decirle qué ungir mientras. Señor de la guerra líder le da un 9 %.
+- La página de espectros tenía la tabla de bestias para domar y no cómo se doma.
+
+**Sin comprobar.** Ni el monasterio ni el sauce los hemos visto en partida. Los pasos son los textos de las dos misiones en los datos del juego. Dónde caen en el Atlas lo cuentan RaidDex y Game8.
+
+## 27-12-2026 · Figuras para los espectros de la lista
+
+Seis de las quince criaturas de la lista salían con una llama. Ya tienen figura cinco: Cosechador de plaga, Fanático de caos, Asesino orok, Arquera cultista y Cangrejo tropical, con dos poses cada una.
+
+- Se miraron en la wiki de espectros, para la silueta y el color. La máscara de ciervo de la Arquera es interpretación nuestra: en las capturas no se le ve la cara.
+- Siguen con la llama el Subordinado y los dos que ayudan, el Rompecostillas y el Entusiasta portaestandarte.
+- Las recetas nuevas necesitaban el cuerpo, las plumas y la cenefa de la Guardia vaal. Han pasado de `vaal.py` a `carne.py` y `piezas.py`. La Guardia no cambia: los volúmenes de su cuerpo son los mismos en las tres poses, y en las dos que se han vuelto a renderizar la imagen se aparta 2 niveles de 255 como mucho, que es ruido de la gráfica.
+- Un espectro que ninguna guía lleva dice su figura con `figura`, en `mejores-espectros.cjs`. Una tropa con la misma escena que otra y otro aspecto dice la de su retrato con `cara`, en `portal/js/ejercito.js`. Es el caso de la hormiga del acto 3.
+- El recorrido del portal en Chromium se pasaba solo en el PC de desarrollo. Ahora lo pasa también GitHub en cada propuesta, a tres anchos.
+
+**Sin comprobar.** Ninguna de las cinco se ha comparado con la criatura en partida, solo con capturas.

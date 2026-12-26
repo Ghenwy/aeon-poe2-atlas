@@ -38,11 +38,12 @@ Siete clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**
 | Qué objetos se recomiendan | Las piezas de `equipo` en `textos/` y `contenido.cjs`. El orden, los modificadores, los precios y el filtro salen solos: `lista-equipo.cjs` junta esas piezas con el equipo de referencia, y falla si no llevan lo mismo |
 | Los precios | Ninguno se escribe a mano. `precios.cjs` los baja de poe.ninja. En un texto, `{cuesta:Trenchtimbre}` y `{hoy}` |
 | Cómo se reparten los atributos | `atributos.cjs` |
-| Qué ejército cabe a cada nivel hasta mapas: desde cuándo pelea cada tropa, cuál hace su papel hasta entonces y cuándo da su Espíritu cada jefe. De ahí salen «¿Vas bien?» y «A tu nivel» | `subida.cjs` |
+| Qué ejército cabe a cada nivel hasta mapas: desde cuándo pelea cada tropa, cuál hace su papel hasta entonces y cuándo da su Espíritu cada jefe. Y hasta qué nivel no cuenta la cuarta ascendencia, en `CUARTA`. De ahí salen «¿Vas bien?» y «A tu nivel» | `subida.cjs` |
 | La ficha «A tu nivel», con las gemas de cada nivel | `a-tu-nivel.cjs` junta los datos, `paginas-nivel.cjs` la escribe y `../web/guia.js` la mueve. El nivel de cada paso es su clave en `campana`, en `textos/` |
 | «Cómo aguantas tú»: qué ropa conviene y qué hacer si te matan | El bloque `defensa` de su clase en `textos/`. Las cuentas, y lo que significa cada campo, en `defensa.cjs` |
 | De dónde sale el Espíritu | `ESPIRITU` para las fichas y `FUENTES` para la página de objetos, en `textos/comun.cjs` |
 | Qué espectros se recomiendan, dónde está cada uno y cuáles no son lo que parecen | `mejores-espectros.cjs`. El orden sale solo de `espectros.cjs`, y el nombre, el acto y el nivel de cada zona, de PathFinder, por `lugares.cjs`. La página es `paginas-espectros.cjs` |
+| Qué criatura y en qué zona avisa PathFinder | Nada: `capturas()`, en `a-tu-nivel.cjs`, escribe `datos/capturas.js` con las tropas de cada guía |
 | Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
 | El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css`, que solo coloca lo propio de una guía. Colores, letra y piezas son los de [`portal/css/aeon.css`](../portal/LEEME.md#un-solo-estilo-para-todo). La figura y la luz de cada tropa las pone `retratos.cjs` |
 

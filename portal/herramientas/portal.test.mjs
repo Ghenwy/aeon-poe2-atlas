@@ -41,7 +41,7 @@ test('cada tropa de un ejército con medidas tiene nombre, luz y retrato en el p
     const tropa = Ejercito.TROPAS[t];
     assert.ok(tropa, `${donde}: falta «${t}» en portal/js/ejercito.js`);
     assert.ok(css.includes(`--${tropa.luz}:`), `${t}: no existe la luz ${tropa.luz}`);
-    if (tropa.lamina) assert.ok(existsSync(join(RAIZ, `portal/img/legion/retrato-${Ejercito.enEscena(t)}.webp`)), `${t}: falta su retrato`);
+    if (tropa.lamina) assert.ok(existsSync(join(RAIZ, `portal/img/legion/retrato-${Ejercito.enRetrato(t)}.webp`)), `${t}: falta su retrato`);
   }
 });
 
@@ -89,6 +89,16 @@ test('cada personaje con figura encabeza su ejército, su tarjeta y la página d
     assert.match(juntos, new RegExp(`\\b${id === 'guerrero' ? 'titan' : id}:`), `${id} no sale con los demás`);
     assert.match(indice, new RegExp(`href="clases/${id}\\.html"><img class="quien"`), `${id} no sale en su tarjeta`);
   }
+});
+
+// Pinchar en un espectro de la lista abre su ficha. Con una clave que no existe, el bestiario se queda en la primera
+test('el bestiario tiene la ficha de cada figura que enlazan las guías, y dice cuántas hay', () => {
+  const fichas = [...lee('portal/js/coleccion.js').matchAll(/^    (\w+): \{\n      nombre: "([^"]+)"/gm)].map(([, clave]) => clave), piden = [...lee('guias/espectros.html').matchAll(/bestiario\.html\?ficha=(\w+)#coleccion"/g)].map(([, clave]) => clave);
+  assert.ok(piden.length > 10);
+  for (const clave of piden) assert.ok(fichas.includes(clave), clave);
+  for (const clave of fichas) for (const tipo of ['lamina', 'retrato']) assert.ok(existsSync(join(RAIZ, `portal/img/legion/${tipo}-${clave}.webp`)), `${clave}: falta ${tipo}`);
+  const CUANTAS = {35: 'Treinta y cinco'};
+  for (const f of ['portal/bestiario.html', 'portal/LEEME.md']) assert.ok(lee(f).includes(`${CUANTAS[fichas.length]} fichas`), `${f} no dice que son ${fichas.length}`);
 });
 
 test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {

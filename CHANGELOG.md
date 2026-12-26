@@ -2,6 +2,26 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Los espectros ya tienen cara
+
+### Portal · 0.15.0
+
+- **Cinco criaturas nuevas en 3D**: el Cosechador de plaga, el Fanático de caos, el Asesino orok, la Arquera cultista y el Cangrejo tropical. En la lista de espectros salían con una llama. Con ellas, el [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html?ficha=cosechador#coleccion) llega a treinta y cinco fichas.
+- **La [lista de espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) se abre con todos ellos en pie**, y los retratos son más grandes. Si pinchas uno, la criatura se abre entera en el bestiario.
+- La hormiga del acto 3 llevaba el retrato de la pálida. Ahora sale rojiza, que es como la distingues en el juego.
+
+## 26-12-2026 · Una joya que da niveles, y la cuarta ascendencia a su hora
+
+### Guías
+
+- **Prisma de creencia.** Un diamante único que da de uno a tres niveles a una sola habilidad y va en el hueco de un zafiro. Con dos niveles para tu criatura, un ejército de espectros hace entre un 11 y un 19 % más de daño. Cada guía dice cuánto le da al suyo, y en [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#prisma) está para quién compensa.
+- **[Dos espectros que no pegan y ayudan](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html#rompecostillas).** El Rompecostillas de Villafrey, en el acto 1, maldice a todo lo que se le acerca: según la zona, el enemigo pega un 60 % menos, va un 30 % más lento o pierde resistencia al caos. El Entusiasta portaestandarte de Aggorat planta un estandarte que cura. El primero está también en lo que puede hacer la Bruja si la matan.
+- **«A tu nivel» contaba la cuarta ascendencia desde el 65, y llega hacia el 75.** A la Bruja le salían dos o tres esbirros que todavía no le caben. Ahora hay una fila para cada momento.
+- **[Cómo se consigue el cinturón del Árbol del Génesis](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#genesis).** Vale una cuarta parte del daño de casi todos los ejércitos terminados, y ninguna guía decía de dónde sale. Ahora están los pasos y los tres nodos que hay que coger para que salga con esbirros. A las tropas cuerpo a cuerpo les decimos además cuál es el cinturón del final: el que hace que cada golpe alcance también a los de al lado.
+- **[Cómo se unge el amuleto](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#uncion)**: dónde, con qué y en qué orden. Es cosa de mapas, y la guía solo daba la receta.
+- **Cada guía dice dónde se hace cada prueba de ascendencia**, con enlace a los pasos en PathFinder. Antes solo decía qué coger.
+- **La tercera y la cuarta van en pasos distintos.** Al Druida se le decía que ungiera Furia dominante con la tercera, y hasta la cuarta no le da nada.
+
 ## 26-12-2026 · Los mejores espectros y dónde encontrarlos
 
 ### Guías

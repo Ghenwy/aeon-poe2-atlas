@@ -1024,7 +1024,7 @@
     1,
     15
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nDesde mapas lleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
   },
   {
    "inventory_id": "Amulet1",
@@ -1032,7 +1032,7 @@
     16,
     24
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 30 a 33 de Espíritu (16). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 30 a 33 de Espíritu (16). Entre paréntesis, desde qué nivel de objeto sale.\nDesde mapas lleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
   },
   {
    "inventory_id": "Amulet1",
@@ -1040,7 +1040,7 @@
     25,
     32
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 34 a 37 de Espíritu (25). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 34 a 37 de Espíritu (25). Entre paréntesis, desde qué nivel de objeto sale.\nDesde mapas lleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
   },
   {
    "inventory_id": "Amulet1",
@@ -1048,7 +1048,7 @@
     33,
     44
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 38 a 42 de Espíritu (33). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 38 a 42 de Espíritu (33). Entre paréntesis, desde qué nivel de objeto sale.\nDesde mapas lleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
   },
   {
    "inventory_id": "Amulet1",
@@ -1056,7 +1056,7 @@
     45,
     64
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nDesde mapas lleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
   },
   {
    "inventory_id": "Amulet1",
@@ -1064,7 +1064,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +3 a esbirros (75), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +3 a esbirros (75), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nDesde mapas lleva la unción.\nUnción: Furia dominante (Disgusto, Culpa, Sufrimiento)"
   },
   {
    "inventory_id": "Ring1",
@@ -1130,7 +1130,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros, eficiencia de reserva y dos huecos de vial, que dejas vacíos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros, eficiencia de reserva y dos huecos de vial, que dejas vacíos. Más adelante hay uno mejor: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Con él, cada golpe alcanza también a los de al lado. Ocupa el sitio de la eficiencia, y Maxroll lo pide para el final en sus cinco guías de ejércitos."
   }
  ]
 }

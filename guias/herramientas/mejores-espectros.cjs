@@ -1,12 +1,14 @@
 /* Los espectros que recomendamos, dónde está cada uno y cuáles no son lo que parecen. De aquí salen guias/espectros.html y el «dónde se captura» de cada guía.
    El orden lo ponen las cuentas de espectros.cjs: daño por punto de Espíritu, y 100 es la Guardia vaal. En «sin-medir» están los que tienen un ataque que no sale en los datos, o cuyo daño depende de cuántos proyectiles acierten: esos no llevan número.
    Cada sitio está en los datos del juego y en la hoja de la wiki de espectros, que lo ha comprobado en partida. La nota resume lo que cuentan sus probadores y lo que dicen los datos.
-   quienes: la criatura y, si la hay, otra con los mismos números. t: sus claves en tropas.cjs. zonas: por su nombre en inglés, como en lugares.cjs. donde: si no sale en la campaña */
+   En «ayudan» están los que no van por lo que pegan: tampoco llevan número.
+   quienes: la criatura y, si la hay, otra con los mismos números. t: sus claves en tropas.cjs. figura: la de portal/js/ejercito.js, si no es tropa de ninguna guía. zonas: por su nombre en inglés, como en lugares.cjs. donde: si no sale en la campaña */
 const S = require('./espectros.cjs'), { zona } = require('./lugares.cjs'), { TROPAS } = require('./tropas.cjs');
 const GRUPOS = {
   mejor: ['El mejor', ''],
   'muy-buenos': ['Muy buenos', 'La mitad de daño que una Guardia por el mismo Espíritu, y aun así por delante de todos los demás.'],
   'a-mano': ['Buenos, según por dónde vayas', 'Entre estos hay poca diferencia. Quédate con el que te pille de camino.'],
+  ayudan: ['Los que ayudan', 'No van por lo que pegan, sino por lo que hacen por los demás. Llevar uno te quita, según tu ejército, entre un 2 y un 8 % del daño.'],
   'sin-medir': ['Los que otros defienden y no sabemos medir', 'A sus datos les falta un ataque, o su daño depende de cuántos proyectiles acierten. No les ponemos número: te decimos quién los lleva.']
 };
 // gente: personajes que llevan esa criatura, no su gemela, en la clasificación de poe.ninja el día de GENTE
@@ -20,7 +22,7 @@ const LISTA = [
     nota: 'La hermana pequeña, treinta niveles antes. Muerde igual de deprisa y con menos fuerza. Cámbiala por la pálida cuando llegues al acto 6.' },
   { grupo: 'muy-buenos', id: 'elemental-de-sangre', quienes: [{ es: 'Elemental de sangre', en: 'Blood Elemental', de: 'LiquidElementalBlood', t: ['sangre'], zonas: ['Aggorat'] }],
     nota: 'No anda suelto. Lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que ella lo apuñale: lo que sale es él. Pega despacio y durísimo, y tiene más del triple de vida que una Guardia.' },
-  { grupo: 'a-mano', id: 'asesino-orok', quienes: [{ es: 'Asesino orok', en: 'Orok Throatcutter', de: 'CannibalTribeDagger', zonas: ['Sandswept Marsh', 'The Venom Crypts'] }, { es: 'Asesino azak', en: 'Azak Throatcutter', de: 'VaalSavageDagger_', zonas: ['The Matlan Waterways', 'The Azak Bog'] }],
+  { grupo: 'a-mano', id: 'asesino-orok', quienes: [{ es: 'Asesino orok', en: 'Orok Throatcutter', de: 'CannibalTribeDagger', figura: 'orok', zonas: ['Sandswept Marsh', 'The Venom Crypts'] }, { es: 'Asesino azak', en: 'Azak Throatcutter', de: 'VaalSavageDagger_', zonas: ['The Matlan Waterways', 'The Azak Bog'] }],
     nota: 'Corre y ataca deprisa. No tiene nada más que su golpe normal, y le basta.' },
   { grupo: 'a-mano', id: 'saqueador-del-clan-del-sol', quienes: [{ es: 'Saqueador del clan del sol', en: 'Sun Clan Scavenger', de: 'HyenaCentaurSpear', t: ['saqueador', 'carronero'], zonas: ['Vastiri Outskirts', 'The Bone Pits'] }],
     nota: 'Mitad hiena, con lanza. Tiene el doble de vida que una Guardia, corre y arroja la lanza más o menos una vez por pelea. Es de los primeros que puedes llevar.' },
@@ -32,15 +34,19 @@ const LISTA = [
     nota: 'De los más baratos. Vuela: llega a todas partes y no ocupa sitio alrededor de un jefe.' },
   { grupo: 'a-mano', id: 'enjambre-de-plaga', gente: 10, quienes: [{ es: 'Enjambre de plaga', en: 'Plague Swarm', de: 'PlagueSwarm', t: ['plaga'], zonas: ['Mawdun Quarry', 'Dreadnought'] }],
     nota: 'Lo mismo que la Avispa abrumadora, dos actos antes: vuela, cuesta poco y pega igual.' },
+  { grupo: 'ayudan', id: 'rompecostillas', quienes: [{ es: 'Rompecostillas', en: 'Ribrattle', coste: 27, zonas: ['Freythorn'] }],
+    nota: 'Maldice a todo lo que se le acerca. En cada zona le toca una maldición, al azar: el enemigo pega un 60 % menos, va un 30 % más lento o pierde un 30 % de resistencia al caos. Dos o tres juntos pueden sumar maldiciones distintas. A un jefe le hacen menos efecto. Tiene que ser el de Villafrey, porque el de otras zonas no maldice. Anda muy despacio.' },
+  { grupo: 'ayudan', id: 'entusiasta-portaestandarte', gente: 95, quienes: [{ es: 'Entusiasta portaestandarte', en: 'Bannerbearing Zealot', de: 'VaalZealotDaggersBannerPatrolSpectre', zonas: ['Aggorat'] }],
+    nota: 'Planta un estandarte que cura un 5 % de la vida por segundo a los aliados que estén al lado. Dura poco, y para que lo plante otra vez hay que volver a invocarlo: quien lo usa cambia de juego de armas. El Portador embalsamado vaal, de La cámara fundida, en el mismo acto, cura solo un 1 %, pero sin que hagas nada.' },
   { grupo: 'sin-medir', id: 'cosechador-de-plaga', gente: 1455, quienes: [{ es: 'Cosechador de plaga', en: 'Plague Harvester', de: 'PlagueBringer', t: ['recolector'], zonas: ['Dreadnought', 'Mawdun Quarry'] }, { es: 'Avispa gigante', en: 'Gargantuan Wasp', de: 'TwilightOrderPlagueBringer', zonas: ['Arastas'] }],
-    nota: 'El que más llevan los ejércitos de la clasificación. Corre, tiene el doble de vida que una Guardia y se cura al pegar. Es para el final del todo: Maxroll cambia la Guardia por él desde el nivel 92, con un cinturón que hace que los golpes de tus esbirros salpiquen.' },
-  { grupo: 'sin-medir', id: 'fanatico-de-la-chispa', lejos: 1, gente: 404, quienes: [{ es: 'Fanático de caos', en: 'Chaos Zealot', de: 'VaalFlayedSpearLightningUltimatium_', zonas: ['The Temple of Chaos'] }, { es: 'Fanático potenciado', en: 'Powered Zealot', de: 'VaalZealotSpearLightning', zonas: [], donde: 'mapas con grupos de vaal' }],
+    nota: 'El que más llevan los ejércitos de la clasificación. Corre, tiene el doble de vida que una Guardia y se cura al pegar. Es para el final del todo: Maxroll cambia la Guardia por él desde el nivel 92, con un cinturón del Árbol del Génesis que hace que los golpes de tus esbirros alcancen a los de al lado.' },
+  { grupo: 'sin-medir', id: 'fanatico-de-la-chispa', lejos: 1, gente: 404, quienes: [{ es: 'Fanático de caos', en: 'Chaos Zealot', de: 'VaalFlayedSpearLightningUltimatium_', figura: 'fanatico', zonas: ['The Temple of Chaos'] }, { es: 'Fanático potenciado', en: 'Powered Zealot', de: 'VaalZealotSpearLightning', zonas: [], donde: 'mapas con grupos de vaal' }],
     nota: 'Lanza Chispa. Casi todos le ponen {Wildshards II} y {Pierce III}, para que atraviese grupos enteros. Hay varios con el mismo nombre, que van con dagas, bastón o lanza: el bueno suelta chispas y, de vez en cuando, una bola grande de rayo azul.' },
   { grupo: 'sin-medir', id: 'subordinado', gente: 119, quienes: [{ es: 'Subordinado', en: 'Subservant', coste: 32, zonas: ['Den of Pleasure'] }],
     nota: 'Nuevo en la 1.0. Salta encima del enemigo una y otra vez, y ese salto no está en los datos. La wiki de espectros lo tiene entre sus diez mejores.' },
-  { grupo: 'sin-medir', id: 'arquera-cultista', lejos: 1, gente: 7, quienes: [{ es: 'Arquera cultista', en: 'Cultist Archer', de: 'PictFemaleBow', zonas: ['Freythorn'] }],
+  { grupo: 'sin-medir', id: 'arquera-cultista', lejos: 1, gente: 7, quienes: [{ es: 'Arquera cultista', en: 'Cultist Archer', de: 'PictFemaleBow', figura: 'cultista', zonas: ['Freythorn'] }],
     nota: 'Hace daño de caos desde lejos y deja caer flechas tóxicas sobre todo el grupo. También está entre los diez de la wiki. Vive en el acto 1, así que tocará volver a por ella.' },
-  { grupo: 'sin-medir', id: 'cangrejo-tropical', lejos: 1, gente: 39, quienes: [{ es: 'Cangrejo tropical, el grande', en: 'Quill Crab', de: 'QuillCrabBigTropical', zonas: ['Whakapanu Island'] }],
+  { grupo: 'sin-medir', id: 'cangrejo-tropical', lejos: 1, gente: 39, quienes: [{ es: 'Cangrejo tropical, el grande', en: 'Quill Crab', de: 'QuillCrabBigTropical', figura: 'cangrejo', zonas: ['Whakapanu Island'] }],
     nota: 'Dispara ráfagas de púas que congelan. Hay dos tamaños: el grande tiene más vida y pega más.' }
 ];
 // Los que salen altos en la tabla o en la clasificación y no te sirven
@@ -56,7 +62,7 @@ const TOPE = norma(fila('VaalGuardMortarLiving')), indice = f => norma(f) / TOPE
 let puesto = 0;
 for (const x of LISTA) {
   const [q] = x.quienes; for (const c of x.quienes) { c.sitios = c.zonas.map(zona); c.nivel = Math.min(...c.sitios.map(z => z.nivel)); }
-  x.coste = q.coste || S.coste(fila(q.de).m.spectreReservation); x.daño = x.grupo === 'sin-medir' ? null : Math.round(indice(fila(q.de)));
+  x.coste = q.coste || S.coste(fila(q.de).m.spectreReservation); x.daño = ['ayudan', 'sin-medir'].includes(x.grupo) ? null : Math.round(indice(fila(q.de)));
   x.desde = Math.max(DESDE, Math.min(...x.quienes.map(c => c.nivel))); x.puesto = x.daño ? ++puesto : null;
 }
 const enumera = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l.at(-1);
@@ -67,5 +73,8 @@ const DE_PASO = { 'Crag Leaper': { es: 'Emboscador del risco', zonas: ['Vastiri 
 for (const c of Object.values(DE_PASO)) c.sitios = c.zonas.map(zona);
 // De qué criatura sale cada tropa, por su clave en tropas.cjs o, si es de paso, por su nombre en inglés: dónde está y en qué parte de la página se cuenta. Los gorilas no se capturan: solo se doman
 const DOMADAS = { sargento: { donde: 'el mapa Ciudad vaal' }, punoplateado: { sitios: [zona('Jungle Ruins')] } }, CAPTURAS = Object.fromEntries(LISTA.flatMap(x => x.quienes.flatMap(c => (c.t || []).map(t => [t, { ...c, ficha: x.id }]))));
-const captura = t => { if (DE_PASO[t]) return { es: DE_PASO[t].es, doma: false, sitio: sitio(DE_PASO[t]), ficha: null }; const c = DOMADAS[t] || CAPTURAS[t]; return c ? { es: TROPAS[t].es.replace('Espectro: ', ''), doma: !!TROPAS[t].pct, sitio: sitio(c), ficha: c.ficha || 'domar' } : null; };
+const captura = t => {
+  const c = DE_PASO[t] || DOMADAS[t] || CAPTURAS[t], tropa = TROPAS[t]; if (!c) return null;
+  return { es: DE_PASO[t] ? c.es : tropa.es.replace('Espectro: ', ''), en: DE_PASO[t] ? t : tropa.en.replace('Spectre: ', ''), doma: !!tropa?.pct, sitio: sitio(c), zonas: (c.sitios || []).map(z => z.en), ficha: DE_PASO[t] ? null : c.ficha || 'domar' };
+};
 module.exports = { GRUPOS, LISTA, NO, GENTE, DESDE, captura, sitio, enumera };
