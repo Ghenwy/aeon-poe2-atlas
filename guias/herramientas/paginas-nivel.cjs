@@ -14,7 +14,7 @@ const tropa = f => {
 // La cara de la tropa principal. La que solo hace el papel de otra no tiene: saldría con la de la buena
 const cara = f => { const x = f.filas.find(x => x.grueso && !x.provisional); return x ? retrato(x.t, '../') : ''; };
 // Dónde está la criatura que toca. Las que se tallan o las da la ascendencia no salen aquí
-const donde = f => f.antes ? '' : f.filas.filter(x => x.grueso).map(x => captura(x.t)).filter(Boolean).map((c, i, l) => `<p class="menor">Dónde se ${c.doma ? 'doma' : 'captura'}${l.length > 1 ? ` ${h(c.es)}` : ''}: <b>${h(c.sitio)}</b>. <a href="../espectros.html#${c.ficha}">Cuál es</a></p>`).join('');
+const donde = f => f.antes ? '' : f.filas.filter(x => x.grueso).map(x => captura(x.provisional ? x.en : x.t)).filter(Boolean).map((c, i, l) => `<p class="menor">Dónde se ${c.doma ? 'doma' : 'captura'}${l.length > 1 ? ` ${h(c.es)}` : ''}: <b>${h(c.sitio)}</b>. ${c.ficha ? `<a href="../espectros.html#${c.ficha}">Cuál es</a>` : 'Solo hasta que llegues a la tuya.'}</p>`).join('');
 function niveles(b) {
   const filas = distintas(b.subida), gigante = b.ruta.findIndex(p => p.en === 'Gigantic Following') + 1;
   return `<h4>¿Vas bien? Tu ejército, nivel a nivel</h4>

@@ -62,7 +62,10 @@ for (const x of LISTA) {
 const enumera = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l.at(-1);
 // «Utzaal y Biblioteca de Kamasa, acto 3». Dos zonas de actos distintos dicen cada una el suyo
 const sitio = c => { if (c.donde) return c.donde; const actos = new Set(c.sitios.map(z => z.acto)); return actos.size === 1 ? `${enumera(c.sitios.map(z => z.es))}, acto ${c.sitios[0].acto}` : enumera(c.sitios.map(z => `${z.es}, acto ${z.acto}`)); };
-// De qué criatura sale cada tropa de tropas.cjs, dónde está y en qué parte de la página se cuenta. Los gorilas no se capturan: solo se doman
+// Las que hacen el papel de otra hasta que llega la buena, en subida.cjs. No tienen ficha, porque son de paso
+const DE_PASO = { 'Crag Leaper': { es: 'Emboscador del risco', zonas: ['Vastiri Outskirts'] }, 'Serpent Clan': { es: 'Serpiente del clan', zonas: ['Keth', 'The Lost City'] }, 'Risen Arbalest': { es: 'Arbalestero levantado', zonas: ["Traitor's Passage", 'Buried Shrines'] } };
+for (const c of Object.values(DE_PASO)) c.sitios = c.zonas.map(zona);
+// De qué criatura sale cada tropa, por su clave en tropas.cjs o, si es de paso, por su nombre en inglés: dónde está y en qué parte de la página se cuenta. Los gorilas no se capturan: solo se doman
 const DOMADAS = { sargento: { donde: 'el mapa Ciudad vaal' }, punoplateado: { sitios: [zona('Jungle Ruins')] } }, CAPTURAS = Object.fromEntries(LISTA.flatMap(x => x.quienes.flatMap(c => (c.t || []).map(t => [t, { ...c, ficha: x.id }]))));
-const captura = t => { const c = DOMADAS[t] || CAPTURAS[t]; return c ? { es: TROPAS[t].es.replace('Espectro: ', ''), doma: !!TROPAS[t].pct, sitio: sitio(c), ficha: c.ficha || 'domar' } : null; };
+const captura = t => { if (DE_PASO[t]) return { es: DE_PASO[t].es, doma: false, sitio: sitio(DE_PASO[t]), ficha: null }; const c = DOMADAS[t] || CAPTURAS[t]; return c ? { es: TROPAS[t].es.replace('Espectro: ', ''), doma: !!TROPAS[t].pct, sitio: sitio(c), ficha: c.ficha || 'domar' } : null; };
 module.exports = { GRUPOS, LISTA, NO, GENTE, DESDE, captura, sitio, enumera };
