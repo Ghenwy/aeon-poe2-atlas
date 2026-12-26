@@ -24,7 +24,7 @@ En Windows con PoE 2, el jugador confirmó que AEON identificó la zona inicial 
 
 Que el jugador vea hacia dónde empezar a moverse, qué conviene visitar primero y qué deja atrás aunque cambie la distribución. Explorador comienza con todas las categorías, tres propuestas y preferencia por espíritu. El jugador puede cambiar el plan en F8, escoger una sola meta o priorizar la salida. La confirmación de una mejora corresponde al jugador.
 
-La aplicación es independiente y local. Se revisaron otros proyectos como referencia funcional. El código y los esquemas de prueba son propios. No hay IA en ejecución, captura continua, lectura de memoria del juego, reconocimiento de semillas, tráfico del cliente ni control de entradas del juego. El lector de escenas es opcional. No hay integración con el mercado, builds ni tasación de objetos.
+La aplicación es independiente y local. Se revisaron otros proyectos como referencia funcional. El código y los esquemas de prueba son propios. No hay IA en ejecución, captura continua, lectura de memoria del juego, reconocimiento de semillas, tráfico del cliente ni control de entradas del juego. El lector de escenas es opcional. No hay integración con el mercado ni tasación de objetos. La [siguiente pasiva](siguiente-pasiva.md) sigue una guía y no crea builds.
 
 ## Cómo se ha llegado aquí
 

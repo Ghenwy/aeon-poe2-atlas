@@ -368,3 +368,11 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Quién juega.** El juego solo nombra al personaje cuando sube de nivel. Hasta entonces se deduce de la zona donde se dejó. Con dos en la misma, o en la primera zona, no se marca nada.
 - **Descartado.** Los diálogos no están en el registro. La API de GGG trae la lista exacta, pero no admite aplicaciones nuevas.
 - **Evidencia.** 169 pruebas del motor, ocho del lector en Rust y cuatro recorridos de navegador. **INCONCLUSO en partida.**
+
+## 26-12-2026 · Siguiente pasiva
+
+- **Encargo del jugador.** Que la aplicación diga qué pasiva toca, opcional y con una casilla.
+- **Decisión.** Reutiliza el lector, el motor y las rutas del optimizador. Van en un hilo que solo existe mientras contesta. Así no gasta nada al lado del juego y el panel no se para.
+- **Cambio de alcance.** El [PRD](docs/PRD.md) dejaba fuera las builds. Entra decir qué punto toca. Crearlas y compararlas sigue en el optimizador.
+- **Medida.** Contesta en una décima de segundo con un registro real de 5 MB.
+- **Sin comprobar.** El aviso al subir de nivel dentro del juego. **INCONCLUSO en partida.**

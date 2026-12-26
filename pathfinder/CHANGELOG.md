@@ -2,6 +2,11 @@
 
 ## Sin publicar
 
+### 26-12-2026 · Siguiente pasiva
+
+- Una casilla nueva, apagada de fábrica, dice qué pasiva te toca al subir de nivel, según la guía del ejército que sigues. Con un trozo de tu árbol, lo que da y las tres siguientes. Solo en la aplicación de Windows. [Cómo decide y qué lee](docs/siguiente-pasiva.md).
+- En modo compacto sale una línea mientras te quede un punto sin gastar.
+
 ### 26-12-2026 · Se marca solo
 
 - Lo que demuestra tu registro se marca al leerlo, sin preguntar, en la web y en la aplicación. Una línea lo dice y se puede deshacer.

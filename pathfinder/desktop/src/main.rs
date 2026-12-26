@@ -130,6 +130,14 @@ async fn log_history(app:tauri::AppHandle)->Result<Option<History>,String>{
     }))
 }
 
+// Passives and levels of each character, only for the optional panel of the next
+// passive and with the same log. Names stay in log.rs.
+#[tauri::command]
+async fn log_trees(app:tauri::AppHandle)->Result<Option<String>,String>{
+    let Some(path)=saved_log(&app)? else {return Ok(None)};
+    log::trees(&path).map(Some).map_err(|_|"Registro no disponible".into())
+}
+
 #[tauri::command]
 fn pin(window: WebviewWindow, enabled:bool)->Result<(),String>{
     window.set_always_on_top(enabled).map_err(|_|"No se pudo cambiar la ventana".into())
@@ -202,6 +210,6 @@ fn main() {
                 hud::open_menu(app);
             }
         }).build())
-        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,log_history,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,hud::read_missions,guide_ready,smoke_complete])
+        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,log_history,log_trees,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,hud::read_missions,guide_ready,smoke_complete])
         .run(context).expect("Error al iniciar AEON POE2 PathFinder");
 }

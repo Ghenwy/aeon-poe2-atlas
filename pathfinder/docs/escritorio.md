@@ -58,6 +58,7 @@ El juego escribe el título del mapa del mundo y repite la zona como si fueran e
 | Aviso de 2 puntos de pasiva de set de armas, ES/EN | Marca la recompensa de la zona donde se cobró. En el campamento, la primera del acto que siga pendiente |
 | Entrada en una zona a la que solo se llega tras un paso obligatorio | Marca ese paso, por ejemplo el conde al llegar al acto II |
 | Logro guardado, solo la primera vez en la cuenta | Marca el espíritu de los tres cráneos, el final de cada acto y las dos primeras pruebas de ascendencia |
+| Pasiva puesta o quitada, solo con su casilla marcada | Dice la [siguiente pasiva](siguiente-pasiva.md) |
 | Resistencias, vida, maná y jefes opcionales | Nada. El cliente 1.0 no los escribe y los confirmas tú |
 
 Las [reglas](../src/progress.js) solo pasan pasos a «hecho» y respetan los descartados. En directo cuentan para el perfil activo. Con el registro recordado, AEON lo lee una vez entero, separa los personajes por inicio de sesión y marca los pasos del último que se jugó. Se puede deshacer. El perfil queda unido a ese personaje. El nombre se usa en memoria para agrupar. A la interfaz llega un número que lo distingue de los demás. El conteo de altares sigue siendo manual y empieza de cero si sales de Villafrey y vuelves.
