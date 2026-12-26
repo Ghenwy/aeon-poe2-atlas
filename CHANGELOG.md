@@ -11,6 +11,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **[Dónde se compra](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#comprar)**: los objetos y las joyas, en el mercado; las runas, los orbes y las gemas, en el intercambio de divisas de Ange. Y qué cuatro piezas solo suelta un jefe. Cada lista de objetos lleva ahí.
 - **La calidad de la gema de tu tropa.** Nuestras cuentas dan por hecho un 20 %, y ninguna guía te mandaba subirla. En un ejército de espectros vale entre un 10 y un 15 % del daño. Ahora la ficha de la gema lo dice, con lo que pierde el tuyo.
 - El paso del nivel 10 mandaba llevar el Enjambre voraz sin decir de dónde sale. La gema la suelta el Rey de las nieblas, en Villafrey.
+- Los consejos de «Si te matan» dicen también de qué gema sale cada defensa. Y donde un segundo anillo del Árbol del Génesis da más que el único, la lista del final lo dice.
 - Los dos espectros que ayudan traen qué asistencias ponerles, y el Cosechador de plaga, por qué no va el primero si es el que más se lleva.
 
 ## 27-12-2026 · Los espectros ya tienen cara

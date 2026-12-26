@@ -95,8 +95,8 @@ module.exports = {
       orden: [
         ['Resistencias', RESISTENCIAS + ' Idolatría te quita un 4 % por cada engarce que no sea un ídolo: con las dos runas de la maza, reúne 143.'],
         ['Vial de deshielo', DESHIELO + 'Lo que tardan en congelarte sale de tu vida, y tú tienes poca.'],
-        ['Baile de fantasmas', 'Una gema tuya, desde nivel 10. Reserva 30 de Espíritu, que con Relación de confianza acaban en 34. Cada once segundos ganas un velo, hasta tres. Cuando te golpean gastas uno, y en cuatro segundos recuperas {velo} de escudo. {gema} La lleva el 45 % de los Caminantes con Enjambre voraz.'],
-        ['Bailarín del viento', 'Otra gema de 34. Cada segundo y medio suma un 10 % más de evasión, hasta un 30 %, y la pierdes entera cuando te golpean. Pide un arma marcial, y tu maza lo es. En El zoo te caben las dos al empezar mapas; con el ejército completo, una. La lleva el 40 %.'],
+        ['Baile de fantasmas', 'Una gema tuya, desde nivel 10. Sale de una de espíritu, pestaña Bastón. Reserva 30 de Espíritu, que con Relación de confianza acaban en 34. Cada once segundos ganas un velo, hasta tres. Cuando te golpean gastas uno, y en cuatro segundos recuperas {velo} de escudo. {gema} La lleva el 45 % de los Caminantes con Enjambre voraz.'],
+        ['Bailarín del viento', 'Otra gema de espíritu, que cuesta lo mismo y está en tu pestaña, Lanza. Cada segundo y medio suma un 10 % más de evasión, hasta un 30 %, y la pierdes entera cuando te golpean. Pide un arma marcial, y tu maza lo es. En El zoo te caben las dos al empezar mapas; con el ejército completo, una. La lleva el 40 %.'],
         ['Una armadura rara en campaña', 'Amanecer envolvente casi no protege. Con una rara de evasión y escudo tienes {raraD} más de evasión a nivel 45, y el ejército solo pierde {rara}.']
       ],
       no: 'También hemos buscado un árbol con escudo de energía, como el de las demás clases. Con la ruta entera da un 5 % más de ejército y aguantas más, pero para llegar cruzas unas veinte pasivas de atributos y entras en mapas con un 20 % menos.'
