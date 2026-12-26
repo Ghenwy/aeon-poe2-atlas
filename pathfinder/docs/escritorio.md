@@ -5,13 +5,22 @@
 > [!WARNING]
 > **En desarrollo.** Primer cruce y fijación observados en partida. Falta validar la orientación. [Lista para la primera sesión en Windows](prueba-windows.md) · [Estado del proyecto](estado.md)
 
+## Descargar
+
+[AEON-PathFinder-Windows.zip](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest), para Windows 10 y 11. Extrae el ZIP y abre **AEON PathFinder**. No se instala nada.
+
+- **Windows avisa de que no lo conoce**, porque no va firmado. Pulsa **Más información** y después **Ejecutar de todas formas**. Si tienes encendido el Control inteligente de aplicaciones, no da esa opción: usa la web.
+- **Qué lleva.** La lectura de `Client.txt` mientras juegas, [qué te dejas atrás](companion.md), la [siguiente pasiva](siguiente-pasiva.md) y el Atlas. No se conecta a internet ni mira la pantalla.
+- **Qué no lleva.** La brújula que lee el mapa y los precios. Están en pruebas, y las secciones de F9 de esta página son de compilaciones locales.
+- **Dónde guarda tus datos.** En `%LOCALAPPDATA%\dev.ghenwy.aeonpathfinder`. Para quitarlo todo, borra el programa y esa carpeta.
+
 ## Brújula F9 · Edición local de ensayo
 
 En la cabecera elige **Brújula F9** y pulsa **Activar F9 y minimizar**. En PoE 2 abre TAB y pulsa F9 una vez. Al recuperar el panel se desactiva el lector. [Qué se lee, cómo parar y limitaciones](vision-puntual.md).
 
 ## Solo brújula en Windows
 
-Con una indicación activa, pulsa **Solo brújula** en la cabecera. La guía se minimiza. El visor queda encima y deja pasar los clics sobre toda su superficie. Para editar, vuelve a abrir AEON desde la barra de tareas. También puedes usar **F8 global** si lo activaste y está disponible. Si cierras AEON se cierra el visor. El panel de edición sí recibe clics.
+Con una indicación activa, pulsa **Solo brújula** en la cabecera. En la descarga ese botón no sale: el mismo visor se abre con **Ver sin clics**. La guía se minimiza. El visor queda encima y deja pasar los clics sobre toda su superficie. Para editar, vuelve a abrir AEON desde la barra de tareas. También puedes usar **F8 global** si lo activaste y está disponible. Si cierras AEON se cierra el visor. El panel de edición sí recibe clics.
 
 El tiempo junto a la flecha cuenta desde el análisis o la primera referencia manual. La dirección representa un primer paso desde aquella posición. El visor la retira al cambiar de escena y a los 30 segundos, un límite preventivo aún por validar. Una imagen antigua se puede analizar pero su fecha real es desconocida. Vuelve a observar tras moverte. El icono de rombo indica que no hay rumbo. Con una zona reconocida y un objetivo pendiente puede aparecer el nombre sin flecha.
 
@@ -25,7 +34,7 @@ Este selector es de laboratorio, no forma parte de la demo ni del paquete habitu
 
 La app abre una ventana independiente de Tauri 2 con la guía incorporada. Puedes estrecharla, compactar la vista y fijarla sobre otras ventanas. El panel se puede mover con la barra de título. Es interactivo y puede tomar el foco. Un jugador confirmó la zona presente, el cambio al Cementerio y la visibilidad al volver al juego. Faltan pruebas de reconexión en partida, pantalla exclusiva, DPI y varios monitores. El visor pasivo está en la revisión local de Windows. Falta probar que los clics llegan a PoE 2 y que se recupera el panel de forma cómoda en partida.
 
-En [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/desktop.yml) selecciona una ejecución de este repositorio para la revisión que quieras verificar. GitHub puede requerir sesión para descargar los artefactos temporales. Los ejecutables son de desarrollo sin firmar. El [paquete de ensayo de Windows x64](https://github.com/Ghenwy/aeon-poe2-atlas/actions/runs/49572247606/artifacts/16893614608) de la revisión `09fdf1f` incluye el ejecutable, el simulador, la guía, la licencia, Cargo.lock y la revisión con el SHA-256. Si caduca, abre el [historial de compilaciones](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/desktop.yml) y elige el artefacto pathfinder-dev-Windows-X64 de la revisión que quieras comprobar. No hay instalador. WebView2 debe estar disponible. En Mac se compila un binario de prueba para Apple Silicon, sin paquete .app ni notarización.
+Para probar un cambio que aún no se ha publicado, elige su ejecución en las [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/desktop.yml) y descarga el artefacto pathfinder-dev-Windows-X64. Incluye el ejecutable, el simulador, la guía, la licencia, Cargo.lock y la revisión con el SHA-256. GitHub pide iniciar sesión y los borra pasado un tiempo. WebView2 debe estar disponible. En Mac se compila un binario de prueba para Apple Silicon, sin paquete .app ni notarización.
 
 **Compactar** solicita un área interior de 400 × 580 unidades lógicas y conserva el tamaño anterior para **Expandir**. En una ventana maximizada o en pantalla completa solo cambia el contenido. El botón **Pista** despliega el detalle de cada objetivo. **Objetivos de la zona** expande la guía y abre el cuaderno. El tamaño de la ventana y la escala del juego son independientes.
 

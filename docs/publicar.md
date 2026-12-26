@@ -21,7 +21,7 @@ node herramientas/comprobar-web.mjs https://ghenwy.github.io/aeon-poe2-atlas/
 
 ## Publicar el programa de Windows
 
-La descarga de la web es siempre la última versión publicada en GitHub. Primero va la versión y después la web.
+La descarga de la web es siempre la última versión publicada en GitHub. Primero va la versión y después la web: si el archivo no existe, el flujo **GitHub Pages** se para antes de publicar.
 
 1. Une a `main` el código con el número nuevo en todos sus sitios.
 2. Pon la etiqueta y súbela. El flujo **Programa de Windows** compila, comprueba que arranca y deja el ZIP en un borrador que solo ve quien administra el repositorio.

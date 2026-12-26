@@ -1,7 +1,7 @@
 > [!WARNING]
 > **EN DESARROLLO · 0.1.0-alpha.8**
 >
-> Puedes probar el demostrador del acto I. Tú eliges la zona y confirmas las recompensas. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Las pistas pueden fallar en tu instancia.
+> Puedes probar el demostrador del acto I. Tú eliges la zona y confirmas las recompensas. **El programa de Windows es un ensayo: no está validado con Path of Exile 2 ni va firmado.** Las pistas pueden fallar en tu instancia.
 
 <div align="center">
 
@@ -15,7 +15,7 @@ Aplicación de navegación de escritorio para completar la campaña de *Path of 
 
 [Qué hace la brújula](docs/brujula.md) · [Escritorio Windows](docs/escritorio.md) · [Hoja de ruta de toda la campaña](docs/ROADMAP.md) · [Pruebas locales](tests/README.md)
 
-[**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/lab.html)　·　[Estado y plan](docs/estado.md)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-atlas/issues/new?template=mapa.yml)
+[**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/)　·　[**Descargar para Windows**](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/lab.html)　·　[Estado y plan](docs/estado.md)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-atlas/issues/new?template=mapa.yml)
 
 ![Versión](https://img.shields.io/badge/alpha-0.1.0--alpha.8-553872) ![Cobertura](https://img.shields.io/badge/Acto_I-16_zonas-20534e) ![Objetivos](https://img.shields.io/badge/23_objetivos-5_permanentes-a87c39) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](../LICENSE)
 
@@ -117,7 +117,7 @@ Este ejercicio usa ocho orientaciones de un dibujo inventado. Falta comprobar co
 |---|---|
 | [Web y móvil](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) | Seleccionar zona, consultar pistas, llevar la lista y saber [qué te dejas atrás](docs/companion.md) a partir de tu `Client.txt`, sin enviarlo. [Vista móvil](docs/previews/mobile.jpg). |
 | [Descarga web sin conexión](https://github.com/Ghenwy/aeon-poe2-atlas/archive/refs/heads/main.zip) | Descomprimir la carpeta completa y abrir `pathfinder/index.html`. El almacenamiento local depende del navegador. |
-| [Escritorio experimental](docs/escritorio.md) | Ventana Tauri, modo compacto, opción de mantenerla visible, F8 global opcional y seguimiento de nuevas escenas de `Client.txt`. Windows es la prioridad. macOS está en pruebas. |
+| [Programa para Windows](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest) | Ventana que se queda encima del juego y lee `Client.txt` mientras juegas. Marca lo que el registro demuestra y dice qué te dejas atrás y cuál es tu siguiente pasiva. Modo compacto y F8 global opcional. La brújula y los precios están en pruebas y no vienen. [Cómo funciona](docs/escritorio.md). |
 
 > [!IMPORTANT]
 > En escritorio se han ensayado registros simulados. El seguimiento de escenas no confirma recompensas ni interpreta el minimapa. No hay lectura de memoria, captura continua, automatización de acciones ni IA en ejecución.
