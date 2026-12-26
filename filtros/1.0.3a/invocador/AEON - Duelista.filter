@@ -96,12 +96,11 @@ Show # AEON - su cetro, con dos engarces
 	PlayEffect Purple
 	MinimapIcon 0 Purple Diamond
 
-Show # AEON - mapas, puede traer los mejores niveles de esbirros
+Show # AEON - puede traer los mejores niveles de esbirros
 	Rarity Rare
 	Class == "Sceptres"
 	Identified False
 	UnidentifiedItemTier >= 3
-	AreaLevel >= 65
 	SetFontSize 43
 	SetBorderColor 219 122 255 255
 	SetBackgroundColor 52 13 77 245
@@ -136,6 +135,7 @@ Show # AEON - campaña, cetro sin identificar
 	Rarity Rare
 	Class == "Sceptres"
 	Identified False
+	Sockets <= 1
 	ItemLevel >= 2
 	AreaLevel <= 64
 	SetFontSize 42
@@ -148,6 +148,7 @@ Show # AEON - campaña, cetro sin identificar
 	Rarity Magic
 	Class == "Sceptres"
 	Identified False
+	Sockets <= 1
 	ItemLevel >= 2
 	AreaLevel <= 64
 	SetFontSize 38

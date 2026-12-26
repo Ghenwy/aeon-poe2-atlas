@@ -57,25 +57,31 @@ test('cada caso cae en la regla que le toca, según la zona', () => {
     ['bruja', {Class: 'Amulets', BaseType: 'Gold Amulet', Rarity: 'Rare', Identified: true, mods: ['of the Overseer']}, 'niveles de esbirros en otra pieza'],
     ['bruja', CETRO, 'su cetro, blanco para fabricar'], ['bruja', {...CETRO, Corrupted: true}, null], ['bruja', {...CETRO, ItemLevel: 77}, null], ['bruja', {...CETRO, ItemLevel: 77, Sockets: 2}, 'su cetro, con dos engarces'],
     ['bruja', en(12, {...CETRO, Rarity: 'Magic'}), 'campaña, cetro sin identificar'], ['bruja', en(4, {...CASCO, Rarity: 'Magic'}), null], ['bruja', en(30, {...CASCO, Rarity: 'Rare'}), 'campaña, amuleto o casco sin identificar'],
-    ['bruja', en(70, {...CETRO, Rarity: 'Rare'}), 'mapas, su cetro sin identificar'], ['bruja', en(70, {...CETRO, Rarity: 'Rare', UnidentifiedItemTier: 3}), 'mapas, puede traer los mejores niveles de esbirros'], ['bruja', en(70, {...CASCO, Rarity: 'Rare', UnidentifiedItemTier: 4}), 'mapas, puede traer los mejores niveles de esbirros'], ['bruja', en(70, {...CASCO, Rarity: 'Rare', UnidentifiedItemTier: 2}), null],
+    ['bruja', en(70, {...CETRO, Rarity: 'Rare'}), 'mapas, su cetro sin identificar'], ['bruja', en(70, {...CETRO, Rarity: 'Rare', UnidentifiedItemTier: 3}), 'puede traer los mejores niveles de esbirros'], ['bruja', en(70, {...CASCO, Rarity: 'Rare', UnidentifiedItemTier: 4}), 'puede traer los mejores niveles de esbirros'], ['bruja', en(70, {...CASCO, Rarity: 'Rare', UnidentifiedItemTier: 2}), null], ['bruja', en(45, {...CASCO, Rarity: 'Rare', UnidentifiedItemTier: 3}), 'puede traer los mejores niveles de esbirros'], ['bruja', en(45, {...CASCO, Rarity: 'Rare', Sockets: 2}), null],
     ['bruja', {Class: 'Boots', BaseType: 'Lattice Sandals', Rarity: 'Rare'}, null], ['bruja', {Class: 'Jewels', BaseType: 'Emerald', Rarity: 'Rare'}, null], ['bruja', {Class: 'Augment', BaseType: 'Owl Idol'}, null], ['cazadora', {Class: 'Augment', BaseType: 'Owl Idol'}, 'cualquier ídolo'],
     ['guerrero', en(12, {...CETRO, Rarity: 'Magic'}), null], ['guerrero', {Class: 'Jewels', BaseType: 'Emerald', Rarity: 'Rare'}, 'joya de esbirros'], ['duelista', {Class: 'Body Armours', BaseType: 'Knight Armour', Rarity: 'Unique'}, 'base de un único de sus guías'], ['duelista', {Class: 'Body Armours', BaseType: 'Vagabond Armour', Rarity: 'Unique'}, null]
   ];
   for (const [id, o, espera] of casos) { const r = de[id](o); if (espera) assert.equal(r.regla, espera, `${id}: ${JSON.stringify(o)}`); else assert.equal(r.regla, NEVERSINK(o).regla, `${id}: ${JSON.stringify(o)}`); }
 });
-test('una regla propia nunca esconde ni apaga lo que NeverSink enseña', () => {
+const OBJETOS = (() => {
   const tramo = tipo => { const i = ORIGINAL.indexOf(`$type->${tipo} `), z = ORIGINAL.lastIndexOf(`$type->${tipo} `); return [...new Set(comillas(activas(ORIGINAL.slice(i, ORIGINAL.indexOf('\n\n', z))).filter(l => l.includes('BaseType')).join('\n')))]; };
   const objetos = [...tramo('sockets->general').map(BaseType => ({Class: 'Augment', BaseType})), ...tramo('uniques').map(BaseType => ({Class: 'Rings', BaseType, Rarity: 'Unique'})), ...tramo('gems->lineage').map(BaseType => ({Class: 'Support Gems', BaseType})), ...tramo('specialcurrency->wombgifts').map(BaseType => ({Class: 'Wombgifts', BaseType}))];
   for (const Class of ['Sceptres', 'Helmets', 'Amulets', 'Belts', 'Rings', 'Jewels']) for (const BaseType of {Sceptres: ['Rattling Sceptre', 'Omen Sceptre', 'Chronal Sceptre', 'Stoic Sceptre'], Helmets: ['Hooded Mask', 'Ancestral Tiara'], Amulets: ['Gold Amulet', 'Stellar Amulet', 'Crimson Amulet'], Belts: ['Rawhide Belt'], Rings: ['Pearl Ring', 'Breach Ring'], Jewels: ['Sapphire', 'Emerald', 'Ruby', 'Diamond']}[Class])
     for (const Rarity of ['Normal', 'Magic', 'Rare']) for (const UnidentifiedItemTier of [0, 3, 5]) for (const Sockets of [0, 1, 2, 3]) objetos.push({Class, BaseType, Rarity, UnidentifiedItemTier, Sockets});
-  assert.ok(objetos.length > 900); let nuestras = 0;
-  for (const o of objetos) for (const AreaLevel of [12, 45, 67, 82]) { const x = {...o, AreaLevel, ItemLevel: AreaLevel}, n = NEVERSINK(x); for (const id of CLASES) { const r = de[id](x), que = `${id}: ${JSON.stringify(x)}, «${n.regla}» → «${r.regla}»`; if (r.regla !== n.regla) nuestras++; if (n.ve) assert.ok(r.ve, que); if (AreaLevel >= 65 && [6, 1].includes(n.sonido)) assert.ok(r.sonido === 6 || r.sonido === n.sonido, que); } }
+  return objetos;
+})();
+test('una regla propia nunca esconde ni apaga lo que NeverSink enseña', () => {
+  assert.ok(OBJETOS.length > 900); let nuestras = 0;
+  for (const o of OBJETOS) for (const AreaLevel of [12, 45, 67, 82]) { const x = {...o, AreaLevel, ItemLevel: AreaLevel}, n = NEVERSINK(x); for (const id of CLASES) { const r = de[id](x), que = `${id}: ${JSON.stringify(x)}, «${n.regla}» → «${r.regla}»`; if (r.regla !== n.regla) nuestras++; if (n.ve) assert.ok(r.ve, que); if (n.sonido) assert.ok(r.sonido, que); if (AreaLevel >= 65 && [6, 1].includes(n.sonido)) assert.ok(r.sonido === 6 || r.sonido === n.sonido, que); } }
   assert.ok(nuestras > 1000, nuestras + ' casos en reglas propias'); assert.equal(sonido('sockets->general', 'Carved Majesty'), 6); assert.equal(sonido('sockets->general', 'Primate Idol'), 0);
 });
 
 /* ---------- Los personales ---------- */
 test('con NeverSink 1.0.3 salen, byte a byte, los dos filtros personales que ya había', () => {
   for (const {ruta, hace} of Object.values(PERSONALES)) assert.equal(hace(original('1.0.3')), lee('1.0.3/' + ruta.join('/')));
+});
+test('las reglas de la clase no enseñan en los personales nada que Ghenwy tenga escondido', () => {
+  for (const id in PERSONALES) { const antes = filtro(PERSONALES[id].hace(ORIGINAL)), ahora = filtro(personal(id)); let escondidos = 0; for (const o of OBJETOS) for (const AreaLevel of [12, 45, 67, 82]) { const x = {...o, AreaLevel, ItemLevel: AreaLevel}; if (!antes(x).ve) { escondidos++; assert.equal(ahora(x).ve, false, `${id}: ${JSON.stringify(x)}`); } } assert.ok(escondidos > 500, `${id}: ${escondidos}`); }
 });
 test('el filtro personal de Bruja conserva sus opciones: sin equipo blanco ni azul, engarces y comercio a la vista', () => {
   const f = filtro(personal('bruja')), en = o => ({AreaLevel: 30, ItemLevel: 30, ...o}), moneda = BaseType => en({Class: 'Stackable Currency', BaseType});
