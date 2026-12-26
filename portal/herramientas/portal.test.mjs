@@ -20,13 +20,13 @@ test('todas las páginas llevan la cabecera y el pie de la portada, con sus dos 
   assert.match(trozo('portal/index.html', 'footer'), /no está afiliado a Grinding Gear Games/);
 });
 
-test('el menú de las guías lleva a los mismos sitios que el del portal', () => {
+test('todas las piezas llevan el mismo menú', () => {
   const menu = f => [...lee(f).match(/<header class="cabecera">[\s\S]*?<\/header>/)[0].matchAll(/href="([^"]+)"[^>]*>([^<]*)/g)].map(([, destino, texto]) => [texto, join(dirname(f), destino)]);
-  for (const f of ['guias/index.html', 'guias/clases/bruja.html']) assert.deepEqual(menu(f), menu('portal/index.html'), f);
+  for (const f of ['guias/index.html', 'guias/clases/bruja.html', 'optimizador/index.html', 'pathfinder/index.html', 'pathfinder/lab.html']) assert.deepEqual(menu(f), menu('portal/index.html'), f);
 });
 
 test('cada tropa de un ejército con medidas tiene nombre, luz y retrato en el portal', () => {
-  const css = lee('portal/css/portal.css');
+  const css = lee('portal/css/aeon.css');
   for (const {donde, filas} of conMedidas.flatMap(etapas)) for (const {t} of filas) {
     const tropa = Ejercito.TROPAS[t];
     assert.ok(tropa, `${donde}: falta «${t}» en portal/js/ejercito.js`);
@@ -76,7 +76,7 @@ test('las cuentas escritas en la portada son las de las guías y PathFinder', ()
 });
 
 test('la muestra de botín lleva los colores de los filtros que se descargan', () => {
-  const filtro = decodeURIComponent(portada.match(/href="\.\.\/(filtros\/[^"]+)" download>No muertos/)[1]), reglas = lee(filtro), css = lee('portal/css/portal.css');
+  const filtro = decodeURIComponent(portada.match(/href="\.\.\/(filtros\/[^"]+)" download>No muertos/)[1]), reglas = lee(filtro), css = lee('portal/css/aeon.css');
   const rgb = hex => (hex.length === 4 ? [...hex.slice(1)].map(c => c + c) : hex.slice(1).match(/../g)).map(c => parseInt(c, 16)).join(' ');
   const muestras = [...css.matchAll(/\.botin\.(\w+)\{[^}]*background:(#\w+);border-color:(#\w+)/g)];
   assert.equal(muestras.length, 4);

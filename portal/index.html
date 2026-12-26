@@ -2,10 +2,11 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AEON PoE2 · Atlas. Ejércitos de invocaciones para Path of Exile 2</title>
 <meta name="description" content="Elige ejército, reparte tus puntos, busca los objetos y no te dejes mejoras en la campaña. Todo lo que necesita un invocador de Path of Exile 2, en español y sin cuenta.">
+<link rel="stylesheet" href="css/aeon.css">
 <link rel="stylesheet" href="css/portal.css"></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="index.html#filtros">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="bestiario.html">Bestiario</a></nav></header>
+<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="../optimizador/index.html">Optimizador</a><a href="index.html#filtros">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="bestiario.html">Bestiario</a></nav></header>
 <main id="contenido">
 <section class="portada">
 <div class="escena" id="escena"></div>
@@ -28,7 +29,7 @@
 <div class="camino"><ol id="camino">
 <li class="viva"><div><h3><a href="#clases">¿Qué personaje quiero jugar?</a></h3><p>Bruja, Druida, Cazadora, Guerrero y Duelista tienen guía. Las otras cuatro clases esperan su estudio.</p></div><span>Cinco clases listas</span></li>
 <li class="viva"><div><h3><a href="#ranking">¿Qué ejército quiero construir?</a></h3><p>Nueve ejércitos de Bruja, cuatro de Druida y dos de Cazadora, comparados andando, contra jefes y en campaña.</p></div><span>Quince ejércitos</span></li>
-<li class="viva"><div><h3><a href="../guias/clases/bruja.html#bruja-fuego">¿Cómo distribuyo mis puntos?</a></h3><p>Mueve la barra hasta los puntos que tienes y verás cuál toca. Calcular la ruta de tu propio personaje todavía no se puede.</p></div><span>Árbol listo, optimizador en camino</span></li>
+<li class="viva"><div><h3><a href="../optimizador/index.html">¿Cómo distribuyo mis puntos?</a></h3><p>Dale el registro del juego y sabrá qué pasivas llevas. Te dice cuál toca, qué atributo elegir y si te compensa devolver alguna.</p></div><span>Con tu personaje</span></li>
 <li class="viva"><div><h3><a href="../guias/objetos.html">¿Qué objetos necesito?</a></h3><p>Cada objeto con lo que suma a tu ejército, y <a href="#filtros">un filtro</a> que los señala cuando caen.</p></div><span>Filtros sin probar en el juego</span></li>
 <li class="viva"><div><h3><a href="../pathfinder/index.html">¿Dónde consigo las mejoras permanentes?</a></h3><p>PathFinder te guía por las 16 zonas del acto I y sus cinco mejoras. Para los actos II a VI hay esquemas de zona y una selección.</p></div><span>Acto I completo</span></li>
 <li><div><h3><a href="https://github.com/Ghenwy/aeon-poe2-atlas/blob/main/pathfinder/docs/brujula.md">¿Hacia dónde camino?</a></h3><p>La brújula leerá tu mapa desde la aplicación de Windows. Se está probando y aún no hay instalador. En la web tienes <a href="../pathfinder/index.html">pistas para cinco zonas</a>.</p></div><span>En pruebas</span></li>
@@ -68,6 +69,8 @@
 <p>Path of Exile 2 y sus nombres pertenecen a Grinding Gear Games. Geometría del árbol: <a href="https://github.com/grindinggear/poe2-skilltree-export">datos oficiales 1.0.1</a>. Escenas y criaturas: renders 3D propios.</p>
 <p>Los huesos parten de <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © The Database Center for Life Science, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Están modificados.</p>
 <p>Los números son cálculos. Ninguna ruta se ha jugado entera. <a href="../guias/metodo.html">Cómo se hacen</a>, <a href="guia-visual.html">guía visual</a> y <a href="https://github.com/Ghenwy/aeon-poe2-atlas">código del proyecto</a>.</p></div></footer>
+<script src="js/aeon.js"></script>
+<script src="js/escena.js"></script>
 <script src="../guias/datos/atlas.js"></script>
 <script src="js/datos-arbol.js"></script>
 <script src="js/arbol.js"></script>

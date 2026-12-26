@@ -1,4 +1,4 @@
-// Reúne en _web/ lo que se publica: el portal en la raíz, PathFinder en pathfinder/, las guías en guias/ y sus filtros en filtros/.
+// Reúne en _web/ lo que se publica: el portal en la raíz, PathFinder en pathfinder/, las guías en guias/, el optimizador en optimizador/ y los filtros en filtros/.
 //   node herramientas/componer-web.mjs
 // Cada pieza enlaza a las demás por su carpeta del repositorio, así todo se puede abrir con doble clic. Aquí se quita portal/ de esos enlaces.
 import {spawnSync} from 'node:child_process';
@@ -21,7 +21,7 @@ function copiar(origen, destino, [busca, pone]) {
     if (texto !== antes) writeFileSync(archivo, texto);
   }
 }
-const DESDE_EL_PORTAL = [/\.\.\/(?=(?:guias|pathfinder|filtros)\/)/g, ''], HACIA_EL_PORTAL = ['../portal/', '../'];
+const DESDE_EL_PORTAL = [/\.\.\/(?=(?:guias|optimizador|pathfinder|filtros)\/)/g, ''], HACIA_EL_PORTAL = ['../portal/', '../'];
 
 export function enlacesRotos(web) {
   const rotos = [];
@@ -41,7 +41,7 @@ export function enlacesRotos(web) {
 }
 
 export function componer(raiz) {
-  const web = join(raiz, '_web'), portal = join(raiz, 'portal'), guias = join(raiz, 'guias'), pathfinder = join(raiz, 'pathfinder'), filtros = join(raiz, 'filtros');
+  const web = join(raiz, '_web'), portal = join(raiz, 'portal'), guias = join(raiz, 'guias'), optimizador = join(raiz, 'optimizador'), pathfinder = join(raiz, 'pathfinder'), filtros = join(raiz, 'filtros');
   rmSync(web, {recursive: true, force: true});
   mkdirSync(join(web, 'guias'), {recursive: true});
   writeFileSync(join(web, '.nojekyll'), '');
@@ -51,6 +51,7 @@ export function componer(raiz) {
 
   for (const nombre of readdirSync(guias))
     if (!FUERA_DE_LA_WEB.includes(nombre) && !nombre.endsWith('.md')) copiar(join(guias, nombre), join(web, 'guias', nombre), HACIA_EL_PORTAL);
+  for (const nombre of existsSync(optimizador) ? ['index.html', 'css', 'js', 'datos'] : []) copiar(join(optimizador, nombre), join(web, 'optimizador', nombre), HACIA_EL_PORTAL);
   for (const clase of RETIRADAS) {
     const pagina = join(web, 'guias/clases', clase + '.html');
     if (!existsSync(pagina)) writeFileSync(pagina, REDIRIGE);
@@ -63,7 +64,13 @@ export function componer(raiz) {
 
   const paquete = spawnSync(process.execPath, [join(pathfinder, 'tools/prepare.mjs')], {stdio: 'inherit'});
   if (paquete.status) throw new Error('PathFinder no se ha podido empaquetar.');
+  // PathFinder lleva dentro su copia de lo común, para abrirse solo. En la web usa la de la raíz: así no se descarga dos veces.
   copiar(join(pathfinder, 'site'), join(web, 'pathfinder'), HACIA_EL_PORTAL);
+  rmSync(join(web, 'pathfinder/portal'), {recursive: true, force: true});
+  for (const nombre of readdirSync(join(web, 'pathfinder'), {recursive: true}).filter(f => /\.(?:html|css)$/.test(f))) {
+    const archivo = join(web, 'pathfinder', nombre), subir = nombre.startsWith('src') ? '../../' : '../';
+    writeFileSync(archivo, readFileSync(archivo, 'utf8').replace(/(["'(])(?:\.\.\/|portal\/)(css|js|img)\//g, (_, antes, carpeta) => antes + subir + carpeta + '/'));
+  }
 
   const rotos = enlacesRotos(web);
   if (rotos.length) throw new Error('Web sin publicar:\n  ' + rotos.join('\n  '));

@@ -1,0 +1,159 @@
+"""Abre el optimizador con doble clic, como un jugador, y lo usa entero con personajes inventados.
+Necesita Playwright para Python y Chromium. Sin argumentos prueba tres anchos, uno detrás de otro.
+Para repartir el trabajo: comprobar-pagina.py 360"""
+import base64
+import json
+import re
+import sys
+import zlib
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+PAGINA = (Path(__file__).resolve().parents[1] / 'index.html').as_uri()
+
+# Las líneas que escribe el juego. El nombre es inventado y no debe aparecer en la página
+REGISTRO = """(casos) => { const A = Arbol(ARBOL, PASIVAS); let n = 0; const linea = (t) => `2026/12/26 ${String(10 + Math.floor(n / 3600)).padStart(2, '0')}:${String(Math.floor(n / 60) % 60).padStart(2, '0')}:${String(n++ % 60).padStart(2, '0')} ${1e6 + n} ab12cd34 [INFO Client 42] ${t}\\r\\n`;
+  return casos.map(([clase, nivel, misiones, ids, asc]) => linea('Connected to x.login.example in 1ms.') + Array.from({ length: nivel - 1 }, (_, i) => linea(`: Zutano (${clase}) es ahora nivel ${i + 2}`)).join('') + linea(': Has recibido 2 puntos de habilidades pasivas.').repeat(misiones)
+    + [...ids.map((i) => A.motor.nodes[i].id), ...asc].map((k) => linea(`Successfully allocated passive skill id: ${k}, name: X`)).join('')).join('').replaceAll('Zutano (Sombra)', 'Mengano (Sombra)'); }"""
+
+
+def sube(t, casos):
+    t.locator('#archivo').set_input_files({'name': 'Client.txt', 'mimeType': 'text/plain', 'buffer': t.evaluate(REGISTRO, casos).encode()})
+
+
+def lista(t):
+    """Espera a que acaben las cuentas y devuelve lo que toca poner ahora."""
+    t.locator('#siguiente[aria-busy=false]').wait_for()
+    return [b.inner_text() for b in t.locator('#siguiente .toca b').all()]
+
+
+def comprobar(t, ancho):
+    ruta = t.evaluate("EJERCITOS.builds['bruja-tormenta'].ruta")
+    seguido = "(id) => { const A = Arbol(ARBOL, PASIVAS); const p = A.pasiva(id, 'Witch'); return p.tipo === 4 ? 'Atributo' : p.es; }"
+    como = lambda i: t.evaluate(seguido, ruta[i])
+
+    # Sin personaje: la ruta entera desde el principio
+    assert lista(t) == [como(0)]
+    assert t.locator('#ejercito option').count() == t.evaluate('Object.keys(ATLAS.builds).length')
+    assert t.locator('#ficha').is_hidden()
+
+    # Un registro con dos personajes. Sale el último que tiene ejército y se puede cambiar
+    sube(t, [['Sombra', 5, 0, [], []], ['Infernalista', 44, 5, ruta[:53], ['AscendancyWitch1Small7', 'AscendancyWitch1Notable7']]])
+    t.locator('#ficha').wait_for()
+    assert lista(t) == [como(53)], lista(t)
+    assert t.locator('#nombre').inner_text() == 'Infernalista, nivel 44' and '53 puntos en el árbol, todos gastados' in t.locator('#puntos').inner_text()
+    assert t.locator('#nota').inner_text() == '100' and t.locator('#devolver').is_hidden()
+    assert t.locator('#van').inner_text() == '2 de 8 puntos' and t.locator('#pasos-ascendencia .estado').count() == 1
+    assert 'Zutano' not in t.content() and 'Zutano' not in t.evaluate('JSON.stringify(localStorage)'), 'El nombre del personaje no sale del lector'
+
+    # Marcar el punto lo suma. Pulsar el siguiente en el árbol, también
+    t.get_by_role('button', name='Ya lo he puesto').click()
+    t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('54')")
+    assert lista(t) == [como(54)]
+    t.get_by_role('button', name='Ver en el árbol').click()
+    t.wait_for_timeout(900)
+    caja, tapado = t.locator('#arbol').bounding_box(), t.locator('.lado').bounding_box()['width'] + 30 if ancho > 980 else 16
+    x, y = caja['x'] + (tapado + caja['width'] - (40 if ancho > 980 else 16)) / 2, caja['y'] + (96 + caja['height'] - (56 if ancho > 980 else 24)) / 2
+    t.mouse.move(x, y)
+    assert t.locator('.globo b').inner_text() == como(54)
+    t.mouse.click(x, y)
+    t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('55')")
+
+    # Sin ficha dice con qué atributos cuenta en lo ya puesto. Con ella, manda la ficha
+    assert re.search(r'pusiste \d+ en Fuerza', t.locator('#de-ficha').inner_text())
+    for k, v in (('F', '7'), ('D', '7'), ('I', '400')):
+        t.locator('#tiene-' + k).fill(v)
+        t.locator('#tiene-' + k).blur()
+    t.wait_for_function("document.querySelector('#elige').textContent.startsWith('Elige Fuerza en')")
+    assert 'pusiste' not in t.locator('#de-ficha').inner_text()
+    # Lo que se confirma después cuenta: el resto del consejo no se mueve
+    consejo = lambda: t.evaluate("document.querySelector('#elige').textContent.match(/\\d+/g).map(Number)")
+    antes = consejo()
+    for k in range(antes[0] - 55):
+        t.get_by_role('button', name='Ya lo he puesto').click()
+        t.wait_for_function(f"document.querySelector('#puntos').textContent.startsWith('{56 + k}')")
+        lista(t)
+    assert consejo() == antes[1:], (antes, consejo())
+    t.locator('#mas').click()
+    assert t.locator('#pasos li').count() > 6
+
+    # El archivo del juego: la ruta entera y los ocho puntos de ascendencia, sin repetir
+    with t.expect_download() as bajada:
+        t.locator('#bajar').click()
+    f = json.loads(Path(bajada.value.path()).read_text(encoding='utf8'))
+    claves = [p['id'] for p in f['passives']]
+    assert bajada.value.suggested_filename == 'bruja-tormenta-tu-ruta.build' and len(claves) == len(set(claves)) == len(ruta) + 8 and f['skills'] and f['ascendancy'] == 'Witch1'
+
+    # Al volver, sigue ahí
+    t.reload()
+    lista(t)
+    assert t.locator('#puntos').inner_text().startswith(str(antes[0]))
+
+    # Alguien que se salió de la ruta: dos caminos, y el que se elige se ve en el árbol
+    fuera = t.evaluate("() => { const A = Arbol(ARBOL, PASIVAS), T = [A.clase('Witch').inicio]; for (const x of T) for (const v of A.vecinos[x]) if (T.length < 36 && !T.includes(v) && A.sePuedePoner(v)) T.push(v); return T.slice(1); }")
+    sube(t, [['Bruja', 36, 0, fuera, []]])
+    t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('35')")
+    lista(t)
+    assert t.locator('.opcion').count() == 2 and t.locator('.opcion.recomendada').count() == 1
+    antes = int(t.locator('#nota').inner_text())
+    t.get_by_role('button', name='Ver este camino').click()
+    assert int(t.locator('#nota').inner_text()) > antes and 'Primero devuelve' in t.locator('#siguiente').inner_text()
+
+    # Una clase sin ejército lo dice y no inventa nada
+    sube(t, [['Sombra', 5, 0, t.evaluate("() => { const A = Arbol(ARBOL, PASIVAS); return [A.vecinos[A.clase('Shadow').inicio][0]]; }"), []]])
+    t.wait_for_function("document.querySelector('#siguiente').textContent.includes('Todavía no hemos calculado')")
+    assert t.locator('#al-juego').is_hidden() and t.locator('#caja-ejercito').is_hidden()
+
+    # Cambiar a esa clase con las cuentas de otra a medias: lo que llega tarde no se pinta encima
+    sube(t, [['Sombra', 5, 0, t.evaluate("() => { const A = Arbol(ARBOL, PASIVAS); return [A.vecinos[A.clase('Shadow').inicio][0]]; }"), []], ['Bruja', 36, 0, fuera, []]])
+    t.locator('#personajes').wait_for()
+    t.locator('#personajes').select_option('1')
+    t.wait_for_function("document.querySelector('#siguiente').textContent.includes('Todavía no hemos calculado')")
+    t.wait_for_timeout(5000)
+    assert 'Todavía no hemos calculado' in t.locator('#siguiente').inner_text() and t.locator('#nota').inner_text() == '?' and t.locator('#al-juego').is_hidden()
+
+    # Un código de Path of Building, y uno que no lo es
+    t.locator('#olvidar').click()
+    t.locator('#entrar').wait_for()
+    t.get_by_text('Tengo un código').click()
+    t.locator('#codigo').fill('esto no es un código')
+    t.locator('#usar-codigo').click()
+    t.locator('#aviso').wait_for()
+    xml = f'<PathOfBuilding2><Build level="31" className="Witch" ascendClassName="Lich"><PlayerStat stat="Str" value="20"/><PlayerStat stat="Dex" value="20"/><PlayerStat stat="Int" value="120"/></Build><Tree activeSpec="1"><Spec treeVersion="1_0" nodes="{",".join(map(str, ruta[:30]))}"/></Tree></PathOfBuilding2>'
+    t.locator('#codigo').fill(base64.urlsafe_b64encode(zlib.compress(xml.encode())).decode())
+    t.locator('#usar-codigo').click()
+    t.locator('#ficha').wait_for()
+    lista(t)
+    assert t.locator('#nombre').inner_text() == 'Liche, nivel 31' and t.locator('#tiene-I').input_value() == '120' and t.locator('#ejercito').input_value() == 'bruja-liche'
+    assert t.locator('#aviso').is_hidden()
+
+    # A mano: la barra pone los primeros puntos de la ruta
+    t.locator('#olvidar').click()
+    t.get_by_text('Prefiero ponerlo a mano').click()
+    t.locator('#ejercito').select_option('druida-hormiguero')
+    t.locator('#llevas').fill('40')
+    t.wait_for_function("document.querySelector('#puntos').textContent.startsWith('40')")
+    lista(t)
+    assert t.locator('#nota').inner_text() == '100'
+    assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'La página se sale por la derecha'
+
+
+anchos = [int(a) for a in sys.argv[1:]] or [360, 820, 1440]
+with sync_playwright() as p:
+    navegador = p.chromium.launch()
+    for ancho in anchos:
+        c = navegador.new_context(viewport={'width': ancho, 'height': 900}, reduced_motion='reduce' if ancho == 820 else 'no-preference', locale='es-ES')
+        c.add_init_script('delete window.showSaveFilePicker')  # sin él, guarda con una descarga normal, como Firefox
+        t = c.new_page()
+        t.set_default_timeout(9000)
+        fallos, pedidos = [], []
+        t.on('pageerror', lambda e: fallos.append(str(e)))
+        t.on('console', lambda m: fallos.append(m.text) if m.type == 'error' else None)
+        t.on('request', lambda r: pedidos.append(r.url) if not r.url.startswith(('file:', 'blob:', 'data:')) else None)
+        t.goto(PAGINA)
+        comprobar(t, ancho)
+        assert not fallos, fallos
+        assert not pedidos, pedidos
+        c.close()
+        print(f'{ancho} px: bien')
+    navegador.close()

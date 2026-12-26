@@ -1,91 +1,69 @@
 <!doctype html>
 <html lang="es">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'">
 <title>AEON POE2 PathFinder · Laboratorio en desarrollo</title>
-<style>
-*{box-sizing:border-box}body{background:radial-gradient(ellipse at top left,#153032,transparent 70%),#090f14;color:#e9f0e9;font:15px/1.5 system-ui;margin:0}main{max-width:1210px;margin:auto;padding:4vw 3vw}header,.between,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1,h2,p{margin:0}h1,h2{font:normal clamp(26px,3.4vw,46px) Georgia,serif}h2{font-size:26px}
-small,.label{color:#9cbbb6} .label{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#dbbb81}
-button,select{background:#1c3035;color:#eef2e8;border:1px solid #3c555a;border-radius:7px;font:inherit;padding:9px 13px;cursor:pointer}
-button:hover,select:hover{border-color:#f3d192}.gold{background:#ebce95;color:#1d2726;font-weight:650}
-.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:30px 0 16px}
-section,aside,dialog{background:#101e23;border:1px solid #33464a;border-radius:14px;padding:22px}
-section{background:linear-gradient(150deg,#182a2b,#0f1a21)}svg{display:block;width:100%;margin:10px auto}text{font:16px system-ui;fill:#c0d3ce;paint-order:stroke;stroke:#142426;stroke-width:5px}
-svg g[role]{cursor:pointer}svg g[role]:hover circle,svg g:focus circle{stroke:white;stroke-width:4}
-.route{display:flex;align-items:center;gap:13px;padding:16px 0;border-bottom:1px solid #2a3b40}
-.arrow{font-size:28px;min-width:34px}.route b,.route small{display:block}.route button{margin-left:auto;font-size:12px}
-aside h2{margin:6px 0 12px}#notice{margin-top:20px;color:#e4c48e;font-size:14px}#unknown{color:#a5bdb9;margin-top:12px;font-size:13px}
-footer{color:#9bb2b1;font-size:13px}dialog{max-width:min(550px,95vw);color:inherit;background:#122429f7;max-height:92vh}
-dialog::backdrop{background:#03080bbb;backdrop-filter:blur(4px)}fieldset{border:1px solid #3a5256;margin:15px 0;border-radius:8px}legend{color:#ebce95}label{display:inline-block;margin:5px}input{accent-color:#e4c48e}#filters label{width:45%}#filters button{font-size:13px;padding:4px 10px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:20px 12px}section,aside{padding:14px}#filters label{width:95%}}
-
-#variants{margin-top:16px;scroll-margin-top:10px}
-#variants p{color:#aec2bf;max-width:68ch;margin:8px 0;font-size:14px}
-#variants label{margin:6px 12px 6px 0;display:inline-grid;gap:4px}
-#variants select,#variants button,#inspect button{font-size:14px;padding:7px 10px}
-#variants .verdict{border-left:2px solid #cfab6c;background:#0c171b;padding:12px 16px;margin:14px 0}
-#verdict{color:#ffda95;font-family:Georgia,serif;font-size:22px}
-#variants .verdict p{margin:2px 0}
-#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(214px,100%),1fr));gap:10px}
-#cards button{display:grid;justify-items:center;background:#0e1b20;color:#ebce95}
-#variants svg{max-width:260px;margin:0}
-#inspect{width:min(540px,94vw);padding:16px}
-#inspect .between{gap:6px}
-#diagram{overflow:auto;max-height:58vh;margin:12px 0;background:#0a1519}
-#diagram svg{margin:0}
-#diagram.zoom svg{width:155%;max-width:none}
-#inspectTitle{font-size:21px}
-#inspectHint{display:block;margin-top:10px}
-#variants :focus-visible,#inspect :focus-visible{outline:2px solid #9ae3cb;outline-offset:3px}
-@media(max-width:540px){#variants{padding:14px}#variants label{display:grid}#inspect button{font-size:12px}}
-</style>
-<main>
-<header>
-<div><a href="index.html" class="label">← VOLVER A LA CAMPAÑA</a><h1>PathFinder</h1></div>
-<div class="between"><select id="player" aria-label="Personaje"><option>Bruja</option><option>Duelista</option></select>
-<button id="open" class="gold">F8 · Navegación</button></div></header>
-<div class="layout">
-<section><div class="between"><h2>Valle del eco</h2><span class="label">Alfa en desarrollo · Zona ficticia</span></div>
+<link rel="stylesheet" href="../portal/css/aeon.css">
+<link rel="stylesheet" href="src/guide.css">
+<link rel="stylesheet" href="src/lab.css">
+</head>
+<body>
+<header class="cabecera"><a class="marca brand" href="../portal/index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase alpha">En desarrollo</span><nav class="web" aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="../optimizador/index.html">Optimizador</a><a href="../portal/index.html#filtros">Filtros</a><a href="./index.html" aria-current="page">PathFinder</a><a href="../portal/bestiario.html">Bestiario</a></nav></header>
+<nav class="secciones" aria-label="PathFinder"><a href="index.html">Campaña</a><a href="./lab.html" aria-current="page">Laboratorio de rutas</a></nav>
+<main class="lab">
+<section class="umbral" data-luz="alma">
+<h1>Laboratorio</h1>
+<p class="entrada">Un valle inventado para ver cómo elige PathFinder el camino. No lee nada de tu partida.</p>
+</section>
+<div class="bar"><label>Personaje <select id="player"><option>Bruja</option><option>Duelista</option></select></label>
+<label class="zone">Posición <select id="position"></select></label>
+<button id="open" class="gold"><kbd>F8</kbd> Navegación</button></div>
+<div class="columns">
+<section><div class="row"><h2>Valle del eco</h2><span class="kicker">Zona ficticia</span></div>
 <svg id="map" viewBox="0 0 730 455" aria-label="Mapa de prueba interactivo"></svg>
-<div class="between"><label>Posición <select id="position"></select></label><small>Selecciona un punto para simular el avance.</small></div></section>
-<aside><div id="badge" class="label"></div><h2 id="modeName"></h2>
+<small>Selecciona un punto del mapa para simular que has llegado hasta él.</small></section>
+<aside><div id="badge" class="kicker"></div><h2 id="modeName"></h2>
 <small>Rumbo desde tu posición hasta el primer cruce o destino de cada ruta.</small>
 <div id="routes" aria-live="polite"></div>
 <p id="notice"></p><p id="unknown"></p>
 </aside></div>
-<section><div class="between"><b id="progress"></b><button id="reset">Reiniciar personaje</button></div>
+<section class="losa"><div class="row"><h3 id="progress"></h3><button id="reset">Reiniciar personaje</button></div>
 <div id="done"></div><small id="storage">Progreso manual guardado solo en este navegador.</small></section>
-<section id="variants" aria-labelledby="fordTitle">
-<div class="between"><span class="label">Cartografía · Ejercicio ficticio</span><button id="clearClues">Reiniciar pistas</button></div>
+<section class="losa" id="variants" aria-labelledby="fordTitle">
+<div class="row"><span class="kicker">Cartografía · Ejercicio ficticio</span><button id="clearClues">Reiniciar pistas</button></div>
 <h2 id="fordTitle">El vado de los espejos</h2>
 <p>Estás en la entrada. Prueba a situar el puente al sur. Quedan dos caminos posibles. Añade el río al este para ver qué rumbo comparten las pistas.</p>
-<label>Puente <select id="bridge"></select></label>
-<label>Río <select id="river"></select></label>
+<div class="pistas"><label class="campo">Puente <select id="bridge"></select></label>
+<label class="campo">Río <select id="river"></select></label></div>
 <div class="verdict" aria-live="polite"><div id="verdict"></div><p id="explain"></p></div>
-<small>Abre un plano para ampliarlo, girarlo o reflejarlo. El trazo dorado va de la entrada a la salida pasando por el río.</small>
+<small>Abre un plano para ampliarlo, girarlo o reflejarlo. El trazo de luz va de la entrada a la salida pasando por el río.</small>
 <div id="cards"></div>
 </section>
-<footer><span>0.1.0-alpha.5 · Sin conexión a PoE 2 · Datos simulados</span><span>El trazo dorado indica la primera ruta.</span><span>Proyecto independiente de la comunidad, sin afiliación con Grinding Gear Games ni aprobación suya. <span lang="en">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span></span></footer>
 </main>
+<footer class="pie"><div class="dentro">
+<p>Proyecto independiente de la comunidad, sin afiliación con Grinding Gear Games ni aprobación suya. <span lang="en">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span></p>
+<p>0.1.0-alpha.5 · Sin conexión a PoE 2 · Datos simulados. El trazo de luz indica la primera ruta.</p></div></footer>
 <dialog id="inspect" aria-labelledby="inspectTitle">
-<div class="between"><h2 id="inspectTitle"></h2><button id="closeMap">Cerrar</button></div>
+<div class="row"><h3 id="inspectTitle"></h3><button id="closeMap">Cerrar</button></div>
 <div id="diagram" tabindex="0" aria-label="Plano ampliable"></div>
-<div class="between"><button id="turnMap">Girar 90°</button><button id="mirrorMap">Reflejar</button><button id="zoomMap">Ampliar</button></div>
+<div class="row"><button id="turnMap">Girar 90°</button><button id="mirrorMap">Reflejar</button><button id="zoomMap">Ampliar</button></div>
 <small id="inspectHint"></small>
 </dialog>
 <dialog id="panel"><form id="config">
-<div class="between"><h2>Centro de navegación</h2><button type="button" id="cancel">Cerrar</button></div>
+<div class="row"><h2>Navegación</h2><button type="button" id="cancel">Cerrar</button></div>
 <fieldset><legend>Destino</legend><div id="modes"></div><select id="target" aria-label="Objetivo concreto"></select></fieldset>
 <fieldset id="filters"><legend>Objetivos del explorador</legend><div id="checks"></div>
 <button type="button" id="all">Todos</button> <button type="button" id="none">Ninguno</button></fieldset>
-<div class="between"><label>Orden <select id="sort"><option value="route">Ruta con espíritu primero</option><option value="near">Proximidad</option><option value="priority">Importancia</option></select></label>
+<div class="row"><label>Orden <select id="sort"><option value="route">Ruta con espíritu primero</option><option value="near">Proximidad</option><option value="priority">Importancia</option></select></label>
 <label>Visibles <select id="limit"><option>1</option><option>2</option><option>3</option><option>5</option></select></label></div>
 <p id="warning" role="alert"></p>
-<div class="between"><button type="button" id="defaults">Restablecer filtros</button><button class="gold" id="apply">Aplicar ruta</button></div>
+<div class="row foot"><button type="button" id="defaults">Restablecer filtros</button><button class="gold" id="apply">Aplicar ruta</button></div>
 </form></dialog>
-<dialog id="leave"><h2>Exploración incompleta</h2><p id="missing"></p><br><div class="between">
+<dialog id="leave"><h2>Exploración incompleta</h2><p id="missing"></p><div class="row foot">
 <button id="back">Seguir explorando</button><button id="proceed" class="gold">Ir a la salida igualmente</button></div></dialog>
+<script src="../portal/js/aeon.js"></script>
 <script src="src/engine.js"></script><script src="src/fixture.js"></script><script src="src/app.js"></script>
 <script src="src/patterns.js"></script><script src="src/ford.js"></script>
-</html>
+</body></html>

@@ -5,7 +5,7 @@
   "license": "MIT",
   "engines": {"node": ">=22.16"},
   "scripts": {
-    "test": "node --test \"herramientas/*.test.mjs\" \"guias/herramientas/*.test.mjs\" \"portal/herramientas/*.test.mjs\" \"pathfinder/tests/*.test.js\"",
+    "test": "node --test \"herramientas/*.test.mjs\" \"guias/herramientas/*.test.mjs\" \"portal/herramientas/*.test.mjs\" \"optimizador/herramientas/*.test.mjs\" \"pathfinder/tests/*.test.js\"",
     "revisar": "node herramientas/revisar.mjs",
     "web": "node herramientas/componer-web.mjs"
   }

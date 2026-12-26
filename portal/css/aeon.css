@@ -1,0 +1,351 @@
+/* AEON. El único sitio donde se define cómo se ve el proyecto: colores, letra, cabecera, piezas y movimiento.
+   Lo enlazan el portal, las guías, PathFinder y las herramientas nuevas, siempre antes que sus propios estilos:
+     <link rel="stylesheet" href="../portal/css/aeon.css">
+   Cada pieza está dibujada y explicada en guia-visual.html. La luz que se mueve la pone js/aeon.js.
+   Una clase por pieza y sin selectores largos: así cada página puede ajustar lo suyo sin pelearse con esto. */
+
+@font-face{font-family:"Grenze Gotisch";src:url(../fonts/grenze-gotisch.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Grenze;src:url(../fonts/grenze-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Grenze;src:url(../fonts/grenze-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Grenze;src:url(../fonts/grenze-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  /* Piedra: lo que no está vivo */
+  --noche:#080c0c; --cripta:#0e1616; --losa:#18211f; --veta:#33433f;
+  /* Texto */
+  --hueso:#ece3cc; --ceniza:#a9b8b0;
+  /* Metal: la marca, lo que se puede pulsar y los filos */
+  --oro:#e2bf84; --laton:#a58348; --bronce:#5d4b2c;
+  /* Luz: solo la llevan las invocaciones y lo que las mejora */
+  --brasa:#ff9a4d; --alma:#7fe8d0; --escarcha:#71baff; --bestia:#a9cf5a; --espectro:#b9a0ff; --demonio:#ff6a55;
+  /* Rareza: el código que todo jugador ya conoce */
+  --normal:#c8c8c8; --magico:#8f8fff; --raro:#ffff77; --unico:#d9793a; --gema:#1ba29b;
+  /* Medidas de daño: las mismas tres series en todas partes */
+  --campana:#8b9c94; --andando:#d08a35; --jefe:#2fa892;
+
+  --titulo:"Grenze Gotisch",Grenze,Georgia,serif;
+  --texto:Grenze,Georgia,serif;
+  /* Un solo eje: cabecera, título y contenido empiezan en --margen */
+  --ancho:1240px; --canal:clamp(18px,4.4vw,64px); --margen:max(var(--canal),50vw - var(--ancho)/2);
+  --corte:10px;               /* la esquina cortada de lápidas, paneles y campos */
+  --prende:.24s cubic-bezier(.2,.7,.2,1); --lento:.9s cubic-bezier(.2,.7,.2,1);
+  --luz:var(--brasa);         /* la luz de la página: la cambia data-luz */
+}
+/* La luz de una familia. Vale para la página entera, para un bloque o para una pieza suelta */
+[data-luz]{--f:var(--luz)}
+[data-luz=brasa]{--luz:var(--brasa)}[data-luz=alma]{--luz:var(--alma)}[data-luz=escarcha]{--luz:var(--escarcha)}[data-luz=bestia]{--luz:var(--bestia)}[data-luz=espectro]{--luz:var(--espectro)}[data-luz=demonio]{--luz:var(--demonio)}[data-luz=oro]{--luz:var(--oro)}[data-luz=hueso]{--luz:var(--hueso)}
+
+/* ---------- Base ---------- */
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px;background:var(--noche)}
+body{margin:0;color:var(--hueso);font:400 19px/1.5 var(--texto);font-variant-numeric:lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* El muro. Quieto detrás de todo; js/aeon.js lo cambia por uno con relieve y luz */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(#070b0bdb,#070b0be8),url(../img/ui/losa.webp) 50%/cover}
+h1,h2,h3,h4,h5,p,ul,ol,dl,dd,figure{margin:0}
+h1,h2{font-family:var(--titulo);text-wrap:balance;letter-spacing:.002em;
+  /* Títulos fundidos: metal gastado dentro de la letra */
+  color:transparent;background:linear-gradient(#fff3d8 8%,#d9bd8c 52%,#8d6a3c 96%);background-clip:text;-webkit-background-clip:text;padding-block:.06em .16em;margin-block:-.06em 0;filter:drop-shadow(0 1px 0 #2b1a0a) drop-shadow(0 3px 1px #000) drop-shadow(0 8px 26px #000b)}
+h1{font-size:clamp(54px,8vw,116px);line-height:.88;font-weight:560}
+h2{font-size:clamp(36px,4.4vw,62px);line-height:.98;font-weight:520}
+/* La gótica solo en grande: por debajo de 36 px, Grenze romana, que se lee mejor */
+h3{font:600 clamp(23px,1.9vw,27px)/1.14 var(--texto);text-wrap:balance}
+h4,h5{font:600 21px/1.24 var(--texto)}
+p{max-width:66ch;text-wrap:pretty}
+a{color:var(--oro);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--hueso)}
+b,strong{font-weight:600}
+small,.menor{font-size:16.5px;line-height:1.42;color:var(--ceniza)}
+.entrada{font-size:clamp(20px,1.7vw,23px);line-height:1.45;max-width:58ch}
+.en{font-weight:400;font-style:normal;font-size:.86em;color:var(--ceniza)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+:focus-visible{outline:2px solid var(--alma);outline-offset:3px}
+[hidden]{display:none!important}
+::selection{background:#2f6f63;color:#fff}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:12px;top:12px;z-index:99;background:var(--noche);padding:10px}
+.dentro{width:min(var(--ancho),100% - 2*var(--canal));margin-inline:auto}
+.seccion{padding-block:clamp(56px,8vw,112px)}.seccion>.dentro>h2{margin-bottom:14px}.seccion>.dentro>h2+p{margin-bottom:34px}
+
+/* ---------- Cabecera: la misma en todas las páginas ---------- */
+.cabecera{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px clamp(16px,2.6vw,34px);padding:14px var(--margen)}
+.marca{display:flex;align-items:center;gap:10px;font:600 25px/1 var(--texto);letter-spacing:.14em;color:var(--oro);text-decoration:none;white-space:nowrap}
+.marca i{color:#7d8a80;font-weight:400}
+.marca svg{width:28px;height:28px;transition:filter var(--prende),rotate var(--lento)}
+.marca:hover svg{rotate:90deg;filter:drop-shadow(0 0 8px var(--oro))}
+.fase{margin-right:auto;padding:4px 10px 5px;font-size:15px;line-height:1.1;color:#efd19c;background:#1e211dcc;border:1px solid #826637;border-radius:3px;white-space:nowrap}
+/* El menú es un camino: un nodo por destino y encendido el sitio donde estás */
+.cabecera nav{position:relative;display:flex;gap:clamp(14px,2.2vw,32px)}
+.cabecera nav::before{content:"";position:absolute;inset:auto 0 6px;height:1px;background:linear-gradient(90deg,transparent,#6d5631 10% 90%,transparent)}
+.cabecera nav a{position:relative;padding:8px 2px 17px;color:var(--hueso);text-decoration:none;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 12px #000}
+.cabecera nav a::after{content:"";position:absolute;left:50%;bottom:2px;width:9px;height:9px;translate:-50%;rotate:45deg;border:1px solid #8a6f42;background:#0b1110;transition:background var(--prende),box-shadow var(--prende),border-color var(--prende)}
+.cabecera nav a:hover{color:var(--oro)}
+.cabecera nav a:hover::after{border-color:var(--oro);background:#5d4623}
+.cabecera nav a[aria-current]::after{background:#ffd9a0;border-color:#fff0cf;box-shadow:0 0 12px 1px #ff9a4d,0 0 26px #ff7a2a}
+/* Con js/aeon.js la cabecera te sigue al bajar */
+.viva .cabecera{position:fixed}
+.viva .cabecera::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;pointer-events:none;opacity:.5;transition:opacity var(--prende);background:linear-gradient(#070b0bf5 35%,#070b0bcc 62%,transparent)}
+.viva.bajando .cabecera::before{opacity:1}
+/* Segundo nivel, dentro de una sección */
+.secciones{position:absolute;inset:84px 0 auto;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding-inline:var(--margen);font-size:18px}
+.secciones>*{padding:6px 0;color:var(--ceniza);text-decoration:none;border:0;border-bottom:1px solid transparent;background:none}
+.secciones>:is(a,button):hover{color:var(--hueso);border-color:var(--laton)}
+.secciones [aria-current]{color:var(--hueso);border-color:var(--oro)}
+/* Interruptor de luces: lo añade js/aeon.js al final de la cabecera */
+.luces{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:none;color:var(--oro)}
+.luces svg{width:22px;height:22px;transition:filter var(--prende)}
+.luces:hover svg{filter:drop-shadow(0 0 8px var(--brasa))}
+.luces[data-nivel=suaves]{color:var(--laton)}.luces[data-nivel=apagadas]{color:#6c7a72}
+
+/* ---------- Umbral: la entrada de cada página, con su escena detrás ---------- */
+.umbral{position:relative;isolation:isolate;display:grid;align-content:end;min-height:clamp(440px,64svh,660px);padding:178px var(--margen) clamp(72px,8vw,112px)}
+.umbral>.escena-fondo{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#05090a;mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
+.umbral>.escena-fondo::before{content:"";position:absolute;inset:0;background:url(../img/legion/nave_h.webp) 50% 45%/cover,url(../img/legion/nave_f.webp) 50% 45%/cover;background-blend-mode:screen}
+.umbral>.escena-fondo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#05090aeb 6%,#05090a8c 46%,transparent 74%),linear-gradient(#05090ab3,transparent 190px)}
+.escena-fondo canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.1s}
+.escena-fondo.lista canvas{opacity:1}
+.umbral .entrada{margin-top:22px;text-shadow:0 1px 3px #000,0 1px 12px #000}
+.umbral .ruta{margin-bottom:10px;font-size:17px;color:var(--ceniza);text-shadow:0 1px 3px #000}
+
+/* ---------- Botones: una lápida con las esquinas cortadas ---------- */
+.boton{--c:11px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 28px 12px;border:0;cursor:pointer;text-decoration:none;
+  font:600 21px/1.05 var(--texto);color:#1d1206;text-shadow:0 1px 0 #ffe6b070;background:linear-gradient(#ffe9bd66,transparent 45%,#3a1c0666),url(../img/ui/placa.webp) 50%/cover var(--oro);box-shadow:inset 0 0 0 2px #fff1c840,inset 0 0 0 3px #4a2c0d99;transition:filter var(--prende);
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.boton:hover{color:#1d1206;filter:brightness(1.18)}
+.boton:active{filter:brightness(.92)}
+.boton.hueco{color:var(--hueso);text-shadow:0 1px 2px #000;background:url(../img/ui/placa.webp) 50%/cover var(--laton);box-shadow:none;position:relative;isolation:isolate}
+.boton.hueco::before{content:"";position:absolute;inset:2px;z-index:-1;background:linear-gradient(#0c1312cc,#070b0be6),url(../img/ui/losa.webp) 30% 40%/700px #0b1110;clip-path:inherit}
+.boton:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--alma)}
+.boton:disabled{filter:grayscale(.8) brightness(.6);cursor:default}
+.boton.chico{--c:7px;min-height:40px;padding:6px 16px 8px;font-size:18px}
+.boton.chico:not(.hueco){background:linear-gradient(#fff0cc99,#ffdf9a66 60%,#ffcf7a2e),url(../img/ui/placa.webp) 50%/cover var(--oro)}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.enlace{padding:9px 0;border:0;background:none;color:var(--oro);text-decoration:underline;text-decoration-color:#776042;text-decoration-thickness:1px;text-underline-offset:.23em}
+.enlace:hover{color:var(--hueso)}
+.redondo{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--bronce);background:#0b1312;font-size:24px;line-height:1;color:var(--hueso);transition:border-color var(--prende)}
+.redondo:hover{border-color:var(--oro)}.redondo:disabled{opacity:.35;cursor:default}
+
+/* ---------- Superficies ---------- */
+/* Losa: el panel de siempre. Piedra con un filo que coge luz por arriba */
+.losa{position:relative;padding:clamp(18px,2.1vw,30px);border:1px solid #37453f;border-radius:3px;
+  background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918eb,#0a1010f5),url(../img/ui/losa.webp) 40% 30%/1200px #0c1312;box-shadow:0 1px 0 #000,0 26px 50px -26px #000,inset 0 1px 0 #ffffff1f,inset 0 0 60px #0007}
+/* Marco de hierro: solo para lo que en el juego también lo lleva, un objeto o el panel de mando */
+.marco{border:30px solid transparent;border-image:url(../img/ui/marco.webp) 104/50px/12px stretch;position:relative;isolation:isolate}
+.marco::before{content:"";position:absolute;inset:-22px;z-index:-1;background:linear-gradient(#0a1010b8,#070b0bd9),url(../img/ui/losa.webp) 50%/cover #0a1010;box-shadow:inset 0 0 60px #000;
+  clip-path:polygon(30px 0,calc(100% - 30px) 0,100% 30px,100% calc(100% - 30px),calc(100% - 30px) 100%,30px 100%,0 calc(100% - 30px),0 30px)}
+.remate{height:clamp(56px,9vw,128px);margin:0 auto calc(clamp(56px,9vw,128px)/-2);position:relative;z-index:5;width:min(880px,94vw);background:url(../img/ui/remate.webp) 50%/contain no-repeat;pointer-events:none;filter:drop-shadow(0 8px 14px #000c)}
+/* Filete: título corto, línea con dos rombos y, si hace falta, una cuenta */
+.filete{display:flex;align-items:center;gap:18px;color:var(--oro);font:600 21px/1.2 var(--texto)}
+.filete::before{content:"";order:1;flex:1;height:9px;background:#ae8d56;--m:calc(50% - .5px);--n:calc(50% + .5px);
+  clip-path:polygon(0 50%,4.5px 0,9px var(--m),calc(100% - 9px) var(--m),calc(100% - 4.5px) 0,100% 50%,calc(100% - 4.5px) 100%,calc(100% - 9px) var(--n),9px var(--n),4.5px 100%)}
+.filete>span{order:2;font-weight:400;font-size:18px;color:var(--ceniza);font-variant-numeric:lining-nums tabular-nums}
+.pie{margin-top:clamp(56px,8vw,104px);padding-block:44px 54px;border-top:1px solid #2a3330;color:var(--ceniza);font-size:16px;background:linear-gradient(#070b0bb0,#070b0be6)}
+.pie .dentro{display:grid;gap:8px}.pie p{max-width:86ch}
+
+/* ---------- Estados: se distinguen por la forma, no solo por el color ---------- */
+.estado{display:inline-flex;align-items:center;gap:9px;font-size:17px;color:var(--oro)}
+.estado::before{content:"";flex:none;width:10px;height:10px;rotate:45deg;border:1.5px solid currentColor}
+.estado.firme::before{background:currentColor;box-shadow:0 0 10px -1px currentColor}
+.estado.duda::before{border-style:dotted;border-width:2px}
+.estado.gris{color:var(--ceniza)}
+.sello{display:inline-block;font-size:15px;line-height:1;padding:4px 8px 5px;border:1px solid var(--veta);border-radius:3px;color:var(--hueso);white-space:nowrap}
+.sello.propia{border-color:var(--oro);color:var(--oro)}
+.aviso{display:flex;align-items:center;gap:12px;padding:10px 16px 11px;max-width:none;background:linear-gradient(90deg,#3a2a12e6,#17150fe6 70%);border-left:3px solid var(--oro);color:#f6e2bb}
+.aviso::before{content:"";flex:none;width:9px;height:9px;rotate:45deg;background:var(--oro)}
+
+/* ---------- Nodos y caminos: una pasiva, una zona o un paso ---------- */
+.nodo{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;background:url(../img/ui/nodo_off.webp) 50%/contain no-repeat;font:600 19px/1 var(--texto);color:var(--hueso);text-shadow:0 1px 3px #000,0 0 6px #000}
+.nodo.vivo{background-image:url(../img/ui/nodo_on.webp);filter:drop-shadow(0 0 9px #ff7a2a99)}
+/* Paradas de una ruta, en orden. La línea arde hasta donde has llegado */
+.paradas{list-style:none;padding:0;display:grid}
+.parada{position:relative;display:grid;grid-template-columns:44px 1fr;gap:2px 18px;padding-bottom:26px}
+.parada:not(:last-child)::before{content:"";position:absolute;left:20px;top:40px;bottom:-4px;width:4px;background:repeating-linear-gradient(#8b7a55 0 4px,transparent 4px 12px)}
+.parada.hecha:not(:last-child)::before{background:#ffd9a0;box-shadow:0 0 10px 1px #ff7a2a99}
+.parada>.nodo{grid-row:1/span 9;align-self:start}
+.parada>*{grid-column:2}.parada>.nodo{grid-column:1}
+.parada h4{padding-top:8px}
+.premio{color:var(--oro);font-weight:600}
+.parada .acciones{margin-top:10px}
+.parada.hecha :is(h4,p){color:var(--ceniza)}
+
+/* ---------- Controles ---------- */
+/* Botones que eligen uno de varios */
+.etapas{display:flex;gap:2px}
+.etapas button{flex:1;min-height:40px;padding:4px 14px 6px;border:1px solid var(--veta);background:#0b1312;font-size:17px;line-height:1;color:var(--ceniza);transition:border-color var(--prende),color var(--prende),background var(--prende)}
+.etapas button:hover{color:var(--hueso);border-color:var(--laton)}
+.etapas [aria-pressed=true]{color:var(--hueso);border-color:var(--oro);background:linear-gradient(#3a2d16,#231b0e);box-shadow:inset 0 0 18px #e2bf841f}
+.pestanas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,260px),1fr));gap:10px;scroll-margin-top:92px}
+.pestanas>*{position:relative;display:grid;align-content:start;padding:10px 18px 12px;border:1px solid #33403b;box-shadow:inset 0 1px 0 #ffffff14;border-radius:3px;background:linear-gradient(#121b1ae6,#0b1111f2);color:var(--hueso);text-align:left;text-decoration:none;line-height:1.25;transition:border-color var(--prende)}
+.pestanas>* span{color:var(--ceniza);font-size:16px}
+.pestanas>:hover{border-color:var(--laton)}
+.pestanas>:is([aria-current],[aria-pressed=true],[aria-selected=true]){border-color:var(--oro);background:linear-gradient(#2a2213,#120f0a);box-shadow:inset 0 1px 0 #ffe6b04d,0 0 30px -12px var(--f,var(--oro))}
+.pestanas>:is([aria-current],[aria-pressed=true],[aria-selected=true]) b{color:var(--oro)}
+/* Etiqueta y campo */
+.campo{display:grid;gap:5px;font-size:17px;color:var(--ceniza)}
+:where(.campo) :is(select,input,textarea),:is(select,input,textarea).control{width:100%;min-height:44px;padding:8px 14px 9px;border:1px solid #3b4943;border-radius:3px;background:#070c0c;box-shadow:inset 0 3px 9px #000;font-size:18px;color:var(--hueso)}
+:where(.campo) :is(select,input,textarea):hover,.control:hover{border-color:var(--laton)}
+:where(.campo) select,select.control{appearance:none;padding-right:40px;background:linear-gradient(45deg,transparent 50%,var(--oro) 0) calc(100% - 20px) 55%/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--oro) 0) calc(100% - 13px) 55%/7px 7px no-repeat,#070c0c}
+.soltar{display:grid;place-items:center;gap:6px;padding:26px 20px;border:1.5px dashed #6d5a36;border-radius:3px;background:#070c0c99;text-align:center;color:var(--ceniza);cursor:pointer;transition:border-color var(--prende),background var(--prende)}
+.soltar:is(:hover,.encima){border-color:var(--oro);background:#1a160d}
+option{background:#0e1616;color:var(--hueso)}
+/* Casillas y opciones: un rombo que se enciende, como los estados */
+input:is([type=checkbox],[type=radio]){appearance:none;flex:none;width:15px;height:15px;margin:3px 6px;border:1.5px solid var(--laton);background:#070c0c;rotate:45deg;cursor:pointer;transition:background var(--prende),box-shadow var(--prende)}
+input[type=radio]{border-radius:50%}
+input:is([type=checkbox],[type=radio]):hover{border-color:var(--oro)}
+input:is([type=checkbox],[type=radio]):checked{border-color:#ffe6b5;background:var(--oro);box-shadow:0 0 12px -1px #ff9a4d}
+.casilla{display:flex;align-items:center;gap:7px;font-size:18px;cursor:pointer}
+/* Deslizador: el canal de Espíritu, con su calavera */
+input[type=range]{--p:50%;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border:2px solid;border-color:#201a12 #6d5631 #a58348 #4a3a20;border-radius:8px;background:linear-gradient(#ffffff59,transparent 45%,#0006),linear-gradient(90deg,#0d4a45,var(--alma)) 0/var(--p) 100% no-repeat,#030606;box-shadow:0 0 22px -5px var(--alma),0 2px 6px #000}
+input[type=range]::-moz-range-track{height:10px;border:2px solid #6d5631;border-radius:8px;background:linear-gradient(90deg,#0d4a45,var(--alma)) 0/var(--p) 100% no-repeat,#030606}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:42px;height:44px;margin-top:-18px;border:0;background:url(../img/ui/calavera.webp) 50%/contain no-repeat;filter:drop-shadow(0 0 9px var(--alma)) drop-shadow(0 2px 3px #000)}
+input[type=range]::-moz-range-thumb{width:42px;height:44px;border:0;background:url(../img/ui/calavera.webp) 50%/contain no-repeat;filter:drop-shadow(0 0 9px var(--alma))}
+progress{appearance:none;display:block;width:100%;height:12px;border:2px solid;border-color:#201a12 #6d5631 #a58348 #4a3a20;border-radius:8px;background:#030606;overflow:hidden}
+progress::-webkit-progress-bar{background:#030606}
+progress::-webkit-progress-value{background:linear-gradient(#ffffff59,transparent 45%,#0005),linear-gradient(90deg,#7a4a16,#ffc87a);transition:inline-size .6s}
+progress::-moz-progress-bar{background:linear-gradient(90deg,#7a4a16,#ffc87a)}
+/* Orbe: la esfera del Espíritu. Se llena con --nivel. En la portada, el líquido lo pinta js/mando.js */
+.orbe{position:relative;width:124px;aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 8px 16px #000)}
+.orbe::before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 34% 26%,#d8fff52e,transparent 40%),linear-gradient(0deg,#0c4f47,#3fc4ab var(--nivel,0%),#050b0b 0);transition:background .5s}
+.orbe::after{content:"";position:absolute;inset:0;background:url(../img/ui/orbe.webp) 50%/contain no-repeat}
+.orbe output{position:relative;z-index:1;font:600 38px/1 var(--titulo);color:#f2fffb;text-shadow:0 0 14px #001c18,0 2px 3px #000,0 0 3px #000}
+summary{padding:8px 0;color:var(--oro);list-style:none;width:fit-content}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";display:inline-block;width:8px;height:8px;margin:0 12px .12em 3px;rotate:45deg;border:1.5px solid currentColor;transition:background var(--prende),box-shadow var(--prende)}
+details[open]>summary::before{background:currentColor;box-shadow:0 0 10px currentColor}
+summary:hover{color:var(--hueso)}
+dialog{width:min(560px,94vw);max-height:92vh;padding:clamp(18px,2.4vw,30px);border:1px solid #7d643a;border-radius:3px;color:var(--hueso);background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918f2,#0a1010fa),url(../img/ui/losa.webp) 40% 30%/1100px #0c1312;box-shadow:0 40px 90px #000,inset 0 1px 0 #ffe6b033,inset 0 0 70px #000a}
+dialog::backdrop{background:#020505cc}
+fieldset{margin:0;padding:12px 16px 14px;border:1px solid var(--veta);border-radius:3px}legend{padding:0 8px;color:var(--oro);font-weight:600}
+kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46554e;border-radius:3px;background:#141d1b;font:600 .84em/1.1 var(--texto);text-align:center;color:var(--oro)}
+/* Acercar, alejar y encajar, encima de un mapa o de un árbol */
+.zoom{position:absolute;right:12px;top:12px;z-index:2;display:flex;gap:6px}
+.zoom button{min-width:42px;height:42px;padding:0 13px 2px;border:1px solid var(--bronce);background:#0b1312e6;font-size:18px;line-height:1;transition:border-color var(--prende)}
+.zoom button:hover{border-color:var(--oro)}
+/* Texto flotante, como el de un objeto en el juego */
+.globo{position:absolute;z-index:6;max-width:320px;padding:11px 15px 13px;background:linear-gradient(#0d1413f7,#070b0bfa);border:1px solid;border-color:var(--laton) var(--bronce) #2f2616 var(--bronce);box-shadow:0 14px 34px #000d;font-size:16.5px;line-height:1.35;pointer-events:none}
+.globo b{display:block;color:var(--oro);font-size:18px}.globo p{white-space:pre-line;margin-top:4px}.globo .menor{font-size:15px}
+
+/* ---------- Datos ---------- */
+.campana{--s:var(--campana)}.andando{--s:var(--andando)}.jefe{--s:var(--jefe)}
+.medidas{display:grid;gap:3px}
+.medidas div{display:grid;grid-template-columns:96px 1fr 32px;gap:10px;align-items:center;font-size:17px;line-height:1.25}
+.medidas dt{color:var(--ceniza)}.medidas dd{grid-area:1/3;text-align:right;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.medidas div::after{content:"";grid-area:1/2;height:9px;width:var(--v);border-radius:0 3px 3px 0;background:linear-gradient(#ffffff2e,transparent 60%),var(--s);transition:width .5s}
+.tabla{width:100%;border-collapse:collapse;font-size:17.5px;line-height:1.35}
+.tabla :is(th,td){padding:10px 18px 11px 0;border-bottom:1px solid #26312e;text-align:left;vertical-align:top;font-weight:400}
+.tabla thead th{color:var(--ceniza);font-size:16px}.tabla th[scope=row]{font-weight:600}
+.tabla .n{text-align:right;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.tabla abbr{text-decoration:none;color:var(--oro);cursor:help}
+/* Pares de nombre y valor */
+.datos{display:grid;font-size:17.5px;line-height:1.35}
+.datos>div{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:12px;padding-block:7px 8px;border-bottom:1px solid #222c29}
+.datos dt{color:var(--ceniza)}
+
+/* Renglones: una cosa por línea, con su tramo delante, su cifra detrás y, si hace falta, un botón */
+.renglones{list-style:none;padding:0;display:grid}
+.renglon{display:grid;grid-template-columns:auto 1fr auto auto;gap:2px 16px;align-items:center;padding:10px 0 11px;border-bottom:1px solid #222c29}
+.renglon>.tramo{min-width:58px;color:var(--oro);font-variant-numeric:lining-nums tabular-nums}
+.renglon p{font-size:17px;line-height:1.35;color:var(--ceniza)}
+.renglon .suma{font-weight:600;color:var(--alma);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.renglon.activo{background:linear-gradient(90deg,color-mix(in srgb,var(--f,var(--alma)) 14%,transparent),transparent 70%)}
+/* Opciones: dos o tres caminos con sus medidas. La recomendada lleva el filo de oro */
+.opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.opcion{position:relative;display:grid;gap:10px;align-content:start;padding:18px 22px 20px;border:1px solid #33403b;box-shadow:inset 0 1px 0 #ffffff14;border-radius:3px;background:linear-gradient(#121b1ae6,#0b1111f2)}
+.opcion.recomendada{border-color:var(--oro);background:linear-gradient(#2a221399,#0f0f0bf2 130px);box-shadow:inset 0 1px 0 #ffe6b04d,0 0 34px -16px var(--oro)}
+
+/* ---------- La tropa: --f es la luz de su familia ---------- */
+.retrato{position:relative;display:block;width:84px;aspect-ratio:300/170;overflow:hidden;background:#060a0a;border:1px solid color-mix(in srgb,var(--f,var(--oro)) 46%,#1c1710);box-shadow:inset 0 0 14px #000}
+.retrato img{display:block;width:100%;height:100%;object-fit:cover}
+/* La que aún no tiene figura sale como una llama de su color, igual que en la escena */
+.retrato.llama::before{content:"";position:absolute;left:50%;top:-6%;translate:-50%;height:112%;aspect-ratio:128/208;background:url(../img/legion/llama.webp) 0 0/2400% 100%;filter:grayscale(1) brightness(1.5)}
+.retrato.llama::after{content:"";position:absolute;inset:0;background:var(--f,var(--alma));mix-blend-mode:multiply}
+.lamina{position:relative;overflow:hidden;background:linear-gradient(#0a1010,color-mix(in srgb,var(--f) 22%,#0a1010));border-bottom:3px solid var(--f)}
+.lamina img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+
+/* ---------- Objetos: --r es la rareza ---------- */
+.objeto{text-align:center;--r:var(--unico);line-height:1.35}
+.objeto header{margin:-6px -6px 14px;padding:12px 10px 13px;color:var(--r);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--r) 26%,transparent),transparent);border-bottom:1px solid color-mix(in srgb,var(--r) 45%,transparent)}
+.objeto header b{display:block;font:600 27px/1.1 var(--texto)}
+.objeto .mod{color:#a5a5ff;margin:0 auto}.objeto hr{border:0;height:1px;margin:12px 12%;background:linear-gradient(90deg,transparent,var(--r),transparent)}
+.objeto .por{color:var(--ceniza);font-size:17px;margin:0 auto}
+/* Así se ve en el suelo con nuestros filtros. Los colores son los de los propios filtros */
+.botin{display:inline-block;padding:5px 16px 7px;font:600 21px/1.15 var(--texto);border:2px solid;box-shadow:0 0 26px -4px currentColor}
+.botin.unico{color:#fff;background:#6e2d0a;border-color:#ff963c;box-shadow:0 0 28px -4px #ff963c}
+.botin.nivel{color:var(--raro);background:#340d4d;border-color:#db7aff;box-shadow:0 0 28px -4px #db7aff}
+.botin.duda{color:var(--raro);background:#1d1830;border-color:#ad97dd;box-shadow:none}
+.botin.runa{color:#fff;background:#084642;border-color:#5af0dc;box-shadow:0 0 28px -4px #5af0dc}
+.botin.chico{padding:2px 9px 4px;font-size:16px;border-width:1px;box-shadow:none}
+/* Un objeto recomendado: qué es, cuánto pierdes sin él y qué buscarle */
+.pieza{--r:var(--raro);display:grid;gap:10px;align-content:start;padding:16px 20px 18px;border:1px solid color-mix(in srgb,var(--r) 24%,#2c3733);border-radius:3px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--r) 34%,transparent);background:linear-gradient(color-mix(in srgb,var(--r) 9%,transparent),transparent 84px),linear-gradient(#101817eb,#0a1010f5)}
+.pieza h4{color:var(--r)}
+.pierde{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:17px;max-width:none}
+.pierde b{font-variant-numeric:lining-nums tabular-nums;color:var(--alma)}
+.pierde::after{content:"";height:9px;width:var(--v);background:linear-gradient(#ffffff2e,transparent 60%),var(--andando);border-radius:0 3px 3px 0}
+.mods{list-style:none;padding:0;color:#a5a5ff;font-size:17.5px;line-height:1.35;display:grid;gap:3px}.mods small{margin-left:8px;font-size:15px}
+/* Precio de un objeto. Va dentro de .objeto */
+.precio .cifra{font:560 46px/1 var(--titulo);color:#fff3d8;margin:0 auto}
+.precio .rango{color:var(--ceniza);margin:2px auto 8px}
+.precio .cifra.texto{font:600 24px/46px var(--texto);color:var(--ceniza)}
+
+/* ---------- Encima del juego: se lee de un vistazo y no gasta nada ----------
+   Fondo casi opaco, sin texturas, sombras grandes, filtros ni animación. El juego se queda la gráfica. */
+.sobre-juego{border:1px solid #96794a;border-radius:4px;background:#0a1110f5;color:var(--hueso);box-shadow:inset 0 0 0 3px #0a1110,inset 0 0 0 4px #5d4b2c80;font:400 16px/1.35 var(--texto);font-variant-numeric:lining-nums;user-select:none}
+.sobre-juego :is(.boton,.nodo.vivo,.estado.firme)::before{box-shadow:none}
+.sobre-juego.objeto{padding:14px 16px 15px}.sobre-juego.objeto header{margin:-14px -16px 8px;padding:8px 10px 9px}.sobre-juego.objeto header b{font-size:20px}
+.sobre-juego .cifra{font-size:38px}.sobre-juego small,.sobre-juego .menor{font-size:15px}
+
+/* ---------- Espina: en las páginas largas, dónde estás. La monta js/aeon.js con los h2 ---------- */
+.espina{position:fixed;left:calc(var(--margen) - 62px);top:50%;translate:0 -50%;z-index:4;display:grid;gap:0;list-style:none;padding:0}
+.espina a{position:relative;display:block;width:34px;height:30px;text-decoration:none;color:var(--hueso);font-size:16px;line-height:30px}
+.espina a::after{content:"";position:absolute;left:12px;top:10px;width:9px;height:9px;rotate:45deg;border:1px solid #8a6f42;background:#0b1110;transition:background var(--prende),box-shadow var(--prende)}
+.espina li+li a::before{content:"";position:absolute;left:16px;top:-10px;width:1px;height:20px;background:#5d4b2c}
+.espina a span{position:absolute;left:34px;top:0;padding:0 12px 1px;white-space:nowrap;background:#070b0bf0;border:1px solid var(--bronce);opacity:0;visibility:hidden;translate:-6px;transition:opacity var(--prende),translate var(--prende)}
+.espina a:is(:hover,:focus-visible) span{opacity:1;visibility:visible;translate:0}
+.espina .pasada a::before,.espina [aria-current]::before{background:#ffc98a}
+.espina .pasada a::after{background:#8a6a36;border-color:#c79d5c}
+.espina [aria-current]::after{background:#ffd9a0;border-color:#fff0cf;box-shadow:0 0 12px 1px #ff9a4d,0 0 24px #ff7a2a}
+@media(max-width:1379px){.espina{display:none}}
+
+/* ---------- Muro vivo ---------- */
+.muro{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.muro.listo{opacity:1}
+[data-luces=apagadas] .muro{display:none}
+
+/* ---------- Tamaños ---------- */
+@media(max-width:960px){.marca{font-size:21px;letter-spacing:.1em}.marca svg{width:24px;height:24px}}
+@media(max-width:820px){
+  body{font-size:18px}
+  html{scroll-padding-top:16px}
+  /* En pantalla pequeña la cabecera se queda arriba: son dos filas y taparían lo que estás leyendo */
+  .cabecera,.viva .cabecera{position:absolute;flex-wrap:wrap;gap:0 12px;padding:10px var(--canal) 4px}
+  .viva .cabecera::before{content:none}
+  .marca{font-size:20px;gap:8px;letter-spacing:.1em}.marca svg{width:22px;height:22px}
+  .fase{margin-left:auto;margin-right:0}
+  .luces{order:1;width:34px;height:34px}
+  /* El menú pasa a una segunda fila que se desliza con el dedo: cabe cualquier número de destinos */
+  .cabecera nav{order:2;flex:1 0 100%;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);gap:22px;overflow-x:auto;scrollbar-width:none;font-size:18px}
+  .cabecera nav::before{inset:auto 0 7px;background:#6d5631}
+  .umbral{min-height:420px;padding:150px var(--canal) 72px}
+  .umbral>.escena-fondo::after{background:linear-gradient(#05090ae6 60px,#05090a66 240px,#05090a99)}
+  .secciones{inset:97px 0 auto;gap:0 18px;font-size:17px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  .secciones>*{flex:none}
+  .marco{border-width:24px;border-image-width:40px}
+  .tabla{display:block;overflow-x:auto}
+}
+@media(max-width:360px){.cabecera,.viva .cabecera{column-gap:8px}.marca{font-size:17px;gap:6px;letter-spacing:.06em}.fase{padding:3px 7px 4px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media(forced-colors:active){.medidas div::after,.pierde::after{background:Highlight;forced-color-adjust:none}}
+/* Esquina cortada de verdad donde el navegador ya sabe hacerla */
+@supports(corner-shape:bevel){
+  .losa,dialog,.pieza,.pestanas>*,.sobre-juego{border-radius:var(--corte);corner-shape:bevel}
+  .opcion{border-radius:var(--corte);corner-shape:bevel}
+  .etapas button,.redondo,.zoom button,.soltar,.fase,.sello,kbd,fieldset,.campo :is(select,input,textarea),.control{border-radius:6px;corner-shape:bevel}
+}
+/* Pasar de una parte a otra sin parpadeo: la cabecera se queda y cambia lo demás */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .cabecera{view-transition-name:cabecera}
+  ::view-transition-group(*){animation-duration:.28s}
+}

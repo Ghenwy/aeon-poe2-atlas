@@ -329,3 +329,11 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Evidencia.** Última edición del autor, 9-5-2026. La 0.5.0, del 29-5-2026, acortó áreas sin nombrarlas. En siete vistas de las cinco zonas capturadas, las láminas de otras zonas encajan igual o mejor que las propias.
 - **Corrección.** Las 22 zonas que se daban por fijas tienen en realidad pistas para elegir entre variantes. Las láminas del Mausoleo son un esquema y no se pueden comparar con los muros.
 - **Siguiente paso.** Si F9 reconoce una lámina en partida, esa sí se puede proponer.
+
+## 26-12-2026 · Aspecto común de AEON
+
+- **Decisión del jugador.** Todo AEON con una sola guía visual. PathFinder pasa a los estilos de `portal/css/aeon.css`. Mandan la lectura rápida y no quitarle gráfica al juego.
+- **Cambio.** `guide.css`, `companion.css` y `hud.css` solo colocan lo propio. `lab.css` es nuevo. Los mapas del laboratorio ya no llevan colores escritos en el código. `prepare.mjs` mete en el paquete una copia de lo común y, en la aplicación, abre con las luces apagadas y sin la portada en relieve.
+- **Política de seguridad.** Se añade `font-src 'self'` y se quita `'unsafe-inline'` del laboratorio. Sigue sin haber conexiones.
+- **Evidencia.** 138 pruebas de Node. En Chromium: laboratorio, guía, Companion, panel F9, juego, Atlas y 119 escenas con 719 peticiones sintéticas. Visor a 316 × 108, 354 × 308 y 400 × 410; panel compacto a 340 y 400 px.
+- **Pendiente.** Compilar y verla en WebView2 y en partida, con el juego en ventana sin bordes.

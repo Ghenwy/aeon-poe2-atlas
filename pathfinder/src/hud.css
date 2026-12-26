@@ -1,36 +1,36 @@
-*{box-sizing:border-box}
+/* Visor sin clics, encima del juego. Manda la flecha: fondo casi opaco, sin texturas, sombras ni animación. */
 [hidden]{display:none!important}
+html,body{margin:0;background:transparent;overflow:hidden}
+body::before{content:none}
+main{width:100vw;padding:8px 13px 8px 9px;border:1px solid #96794a;border-radius:8px;background:#091011f5;box-shadow:inset 0 0 0 3px #091011,inset 0 0 0 4px #5d4b2c80;user-select:none}
+.instrument{height:90px;gap:12px}
+.instrument strong{margin:1px 0;font-size:20px;line-height:1.08}
+.instrument .heading>span,.schemeCaption,.instrument time,.instrument small{font-size:15px;line-height:1.15}
+.instrument .heading b:not(:empty){font-size:14px;line-height:17px}
 .instrument .forecast b{font-size:21px}
-.instrument:has(.forecast:not([hidden])) strong{margin:1px 0;font-size:16px;-webkit-line-clamp:1}
+.instrument:has(.forecast:not([hidden])) strong{font-size:17px;-webkit-line-clamp:1}
 .instrument:has(.forecast:not([hidden])) .heading{line-height:1.1}
-html,body{margin:0;background:transparent;overflow:hidden;font-family:"Segoe UI",sans-serif}
-main{
-  width:100vw;padding:8px 13px 8px 8px;
-  background:linear-gradient(104deg,rgba(8,21,24,.97),rgba(8,17,20,.89));
-  box-shadow:inset 0 0 0 3px #0e1a1b,inset 0 0 0 4px #99836152;
-  border:1px solid #ae956d;border-radius:12px;user-select:none
-}
-.instrument{height:90px}
 .instrument strong,.missionNext{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#hudPlan{margin:6px 0 4px 5px;padding-top:8px;border-top:1px solid #7764437a}
-#hudPlan svg{max-height:124px}
+#hudPlan{margin:6px 0 4px 4px;padding-top:7px;border-top:1px solid #5d4b2c}
+#hudPlan svg{max-height:124px;margin:4px auto}
+.missionNext{font-size:17px;line-height:1.2}.missionHint{font-size:15.5px;line-height:1.28;margin-top:3px}
 [data-density=compact] .missionHint{display:none}
 [data-density=compact] #hudPlan svg{max-height:111px}
-[data-density=compact] .missionNext{font-size:14px}
+[data-density=compact] .missionNext{font-size:16px}
+@supports(corner-shape:bevel){main{border-radius:11px;corner-shape:bevel}}
 @media(max-width:310px){
-  .instrument{gap:7px}.instrument svg{width:62px}.instrument strong{font-size:16px}
-  .instrument .heading>span,.schemeCaption{font-size:10px;letter-spacing:0}
-  .instrument .heading b:not(:empty){font-size:11px;padding:0 3px}
-  .missionHint,.missionNext{font-size:13px;line-height:1.25}
+  .instrument{gap:8px}.instrument svg{width:62px}.instrument strong{font-size:17px}
+  .instrument .heading>span,.schemeCaption,.instrument time,.instrument small{font-size:14px}
+  .instrument .heading b:not(:empty){font-size:13px;padding:0 4px}
+  .missionHint,.missionNext{font-size:15px;line-height:1.2}
 }
 @media(max-width:240px){
   .instrument .forecast span{display:none}
   .instrument .forecast b{font-size:17px}
   .instrument .instruction:has(span:last-child:not([hidden])) span{font-size:18px}
-  main{padding:8px}.instrument{gap:4px}.instrument svg{width:42px}
-  .instrument strong{font-size:14px;-webkit-line-clamp:3}
-  .instrument small,.instrument time{font-size:10px}
-  .instrument .heading>span{font-size:9px}
+  main{padding:8px}.instrument{gap:5px}.instrument svg{width:42px}
+  .instrument strong{font-size:15px;-webkit-line-clamp:3}
+  .instrument .heading>span,.instrument small,.instrument time,.schemeCaption{font-size:12.5px}
   .instrument .instruction span{font-size:22px}
-  .schemeCaption{font-size:9px}.missionNext{font-size:12px;-webkit-line-clamp:3}
+  .missionNext{font-size:14px;-webkit-line-clamp:3}
 }

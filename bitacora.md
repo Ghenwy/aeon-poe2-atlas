@@ -194,3 +194,39 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Sin comprobar.** Nada se ha jugado. Lo que más conviene mirar: cuánto tiempo pasa disparando el recipiente de espíritu, si las bestias grandes se estorban alrededor de un jefe y si el planificador del juego entiende varias bestias con la misma gema.
 
 **Siguiente paso.** La Exploradora. En el portal faltan las figuras del gorila, el oso y la hiena centauro.
+
+## 26-12-2026 · Tu próximo punto
+
+**Decisión.** Una página que responda a «¿cómo distribuyo mis puntos?» con el personaje de quien pregunta, y con lo mínimo que hacer a mano. No es otro árbol para planear: de eso ya hay. Esta sabe lo que llevas puesto y da un paso cada vez.
+
+**Qué hemos descubierto.** El cliente 1.0 escribe en `Client.txt` cada pasiva que se pone o se quita, con el identificador de los datos oficiales, y cada subida de nivel. De un personaje real salieron todas sus pasivas, sin escribir nada. PathFinder ya lee ese archivo, así que puede seguir el árbol en directo con el mismo lector.
+
+**Cómo está hecho.**
+
+- Usa el motor de las guías tal cual, empaquetado para el navegador. Quien sigue la ruta de la guía recibe la misma ruta. Solo se busca otra para quien se salió.
+- Devolver puntos se propone si cada uno rinde al menos un 0,5 % al final. En cuatro personajes de prueba, buscar siete veces más tiempo mejoró como mucho un 2 % lo que la página encuentra en unos segundos.
+- La página no puede enviar nada: se lo impide su propia política, y las pruebas lo vigilan.
+- El archivo hay que elegirlo cada vez. Chrome y Edge no dejan guardar el permiso para `Archivos de programa`, donde Steam instala el juego. Lo automático del todo tiene que venir de PathFinder.
+
+**Comprobado.** El motor da las mismas cuentas en el navegador que en las guías, con todos los ejércitos. Cada reparto se puede comprar punto a punto. La página entera, usada a 360, 820 y 1440 píxeles en Chromium.
+
+**Sin comprobar.** Ningún reparto se ha jugado, ni se ha cargado en el juego un archivo personalizado. Tampoco en Firefox, en Safari ni en un teléfono de verdad.
+
+**Siguiente paso.** Que PathFinder use el lector y siga el árbol sin tocar nada.
+
+## 26-12-2026 · Una sola cara
+
+**Decisión.** Ghenwy ve cada parte bien por separado y el conjunto como una chaqueta de retales. Pide una guía visual común de verdad, una sola herramienta y excelencia en luces, partículas, sombras y capas. La identidad aprobada el 24 es la base y no se rediseña: se extiende.
+
+**Qué ha cambiado.**
+
+- Colores, letra y piezas salen de un archivo, `portal/css/aeon.css`. Las hojas de las guías y de PathFinder solo colocan lo suyo. Había tres copias de la cabecera, cuatro paletas parecidas y dos juegos de fuentes.
+- La luz la pone `portal/js/aeon.js`. El muro lleva tallado el árbol oficial y la profundidad de la nave se calcula con las mismas medidas del taller de Blender, sin renders nuevos ni descargas.
+- La aguja de la brújula se recorta de la ilustración y gira sobre una esfera limpia. El primer intento giraba el disco entero y emborronaba el borde.
+- Encima del juego manda la lectura: sin texturas, luces ni animación. La aplicación arranca con las luces apagadas.
+
+**Comprobado.** Las 15 páginas a 320, 360 y 768 px, sin desbordes. Cinco de ellas, a ojo, con las luces apagadas o sin movimiento. Las pruebas de Node, las del portal a tres anchos y siete recorridos de PathFinder en navegador. Unas 60 imágenes por segundo en el PC de desarrollo, con el juego abierto.
+
+**Sin comprobar.** La aplicación de Windows compilada con el aspecto nuevo, un equipo con gráfica modesta y un móvil de verdad.
+
+**Siguiente paso.** Dar figura al resto de tropas y a los personajes de cada clase. Cada una aparece sola en las guías en cuanto tiene render.
