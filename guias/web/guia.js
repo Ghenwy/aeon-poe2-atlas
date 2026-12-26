@@ -55,7 +55,7 @@
   };
   const pon = n => pinta(Math.max(1, Math.min(+rango.max, n)));
   rango.addEventListener('input', () => pon(+rango.value)); for (const b of caja.querySelectorAll('[data-p]')) b.onclick = () => pon(+rango.value + +b.dataset.p);
-  caja.hidden = false; if (tuyo) pon(tuyo.nivel); else { rango.value = rango.max; caja.querySelector('output').textContent = '¿?'; caja.querySelector('.veredicto').textContent = 'Ponlo y te digo cuál es el mejor que puedes capturar ya.'; }
+  caja.hidden = false; if (tuyo) pon(tuyo.nivel); else { rango.value = 1; rango.style.setProperty('--p', '0%'); caja.querySelector('output').textContent = '¿?'; caja.querySelector('.veredicto').textContent = 'Ponlo y te digo cuál es el mejor que puedes capturar ya.'; }
 })();
 // Una clase con varias guías enseña solo la elegida. Sin JavaScript se ven todas seguidas.
 // Va lo último: lo de arriba enseña y esconde partes, y si se bajara antes se llegaría a otro sitio

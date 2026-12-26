@@ -13,7 +13,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Y los que parecen buenos y no lo son.** El Excavador fervoroso salía el décimo de nuestra tabla y en partida se inmola. Lo cuentan quienes lo han probado, en la wiki de espectros.
 - Al Cosechador de plaga lo llamábamos Recolector. En el juego se llama Cosechador.
 
-### Portal
+### Portal · 0.14.0
 
 - La portada y el bestiario llevan a la lista.
 
