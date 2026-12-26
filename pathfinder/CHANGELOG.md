@@ -1,5 +1,12 @@
 # CHANGELOG · AEON POE2 PathFinder
 
+## Sin publicar
+
+### 26-12-2026 · Se marca solo
+
+- Lo que demuestra tu registro se marca al leerlo, sin preguntar, en la web y en la aplicación. Una línea lo dice y se puede deshacer.
+- AEON sabe con qué personaje entras por la zona donde lo dejaste. Si hay dos en la misma, no marca nada hasta que uno suba de nivel.
+
 ## 0.1.0-alpha.5 · 24-12-2026
 
 ### 26-12-2026 · ¿Dónde consigo las mejoras permanentes?

@@ -93,10 +93,12 @@ def native(runtime, folder, executable):
     with desktop(runtime, folder, hidden=True, executable=executable) as (page, _):
         page.click("#autoZone")
         expect(page.locator("#title")).to_have_text("Terrenos de caza")
-        # The first sample may be another character's. It is offered, not applied.
-        expect(page.locator("#recovered")).to_contain_text("4 pasos de tu Bruja de nivel 12")
+        # What the log proves of the character that is playing is marked at once.
+        expect(page.locator("#recovered")).to_contain_text("4 pasos marcados en «Bruja». Los demuestra el registro de tu Bruja de nivel 12")
+        expect(page.locator("#total")).to_have_text("1 / 5")
+        page.get_by_role("button", name="Deshacer").click()
         expect(page.locator("#total")).to_have_text("0 / 5")
-        page.click("#applyRecovered")
+        page.get_by_role("button", name="Marcar", exact=True).click()
         expect(page.locator("#total")).to_have_text("1 / 5")
         area("G1_12", "Villafrey")
         expect(page.locator("#title")).to_have_text("Villafrey")

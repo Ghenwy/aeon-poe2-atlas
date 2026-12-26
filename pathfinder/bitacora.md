@@ -360,3 +360,11 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Descartado.** Mezclar lo de después de la campaña con los seis actos. El jugador lo vería como olvidado antes de poder conseguirlo.
 - **Evidencia.** 167 pruebas del motor y diez recorridos de navegador, uno nuevo para la ventana a tres anchuras. **INCONCLUSO en partida.**
 - **Siguiente paso.** Ver la ventana en el ejecutable y resolver las dos dudas jugando.
+
+## 26-12-2026 · Se marca solo lo que demuestra el registro
+
+- **Causa.** El jugador tenía la mayoría de sus pasos demostrados a la espera de un botón que no encontraba.
+- **Cambio.** Se marcan al leer el registro, con **Deshacer**. Un perfil sin nada marcado toma el nombre de la clase. Si el abierto es de otro personaje, se crea uno.
+- **Quién juega.** El juego solo nombra al personaje cuando sube de nivel. Hasta entonces se deduce de la zona donde se dejó. Con dos en la misma, o en la primera zona, no se marca nada.
+- **Descartado.** Los diálogos no están en el registro. La API de GGG trae la lista exacta, pero no admite aplicaciones nuevas.
+- **Evidencia.** 169 pruebas del motor, ocho del lector en Rust y cuatro recorridos de navegador. **INCONCLUSO en partida.**

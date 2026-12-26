@@ -109,23 +109,24 @@ fn stop_log(app:tauri::AppHandle, reader: State<'_,Reader>, forget:bool) -> Resu
 }
 
 #[tauri::command]
-fn poll_log(reader: State<'_,Reader>) -> Result<(bool,Option<String>,Vec<String>,Vec<String>,Vec<String>),String>{
+fn poll_log(reader: State<'_,Reader>) -> Result<(bool,Option<String>,Vec<String>,Vec<String>,Vec<String>,bool,bool),String>{
     let mut guard=reader.lock().map_err(|_|"Registro ocupado")?;
     let tail=guard.as_mut().ok_or("Registro desconectado")?;
     let update=tail.poll().map_err(|_|"Registro no disponible. Reintentando…")?;
-    Ok((update.reset,update.scene,update.areas,update.points,update.feats))
+    Ok((update.reset,update.scene,update.areas,update.points,update.feats,update.login,update.grown))
 }
 
-// Class, level, proven area codes and number of the last character played. Only
+// Class, level, proven area codes and number of the last character played, and
+// whether it is certainly the one in the game now. Only
 // for the log the player asked AEON to remember. Its name stays in log.rs.
-type History=(String,u32,Vec<String>,Vec<String>,Vec<String>,String);
+type History=(String,u32,Vec<String>,Vec<String>,Vec<String>,String,bool);
 #[tauri::command]
 async fn log_history(app:tauri::AppHandle)->Result<Option<History>,String>{
     let Some(path)=saved_log(&app)? else {return Ok(None)};
     let mut runs=log::history(&path).map_err(|_|"Registro no disponible")?;
     Ok(runs.pop().map(|run|{
         let id=run.id();
-        (run.class,run.level,run.areas,run.points,run.feats,id)
+        (run.class,run.level,run.areas,run.points,run.feats,id,run.now)
     }))
 }
 

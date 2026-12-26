@@ -18,18 +18,26 @@ const Journal=(()=>{
     return hash.toString(16).padStart(16,'0');
   }
   function open(){
-    const fresh=()=>({name:null,class:'',level:0,areas:[],points:[],feats:[],last:''});
+    const fresh=()=>({name:null,class:'',level:0,areas:[],points:[],feats:[],last:'',now:false});
     const add=(list,item)=>{if(!list.includes(item))list.push(item);};
     const known=new Map();
     let login=fresh(),area='',rest='';
+    // The game only names who levels up. Otherwise the login belongs to the one
+    // character that was last seen where it begins, except on the first shore.
+    function whose([first]){
+      const here=first&&first!=='G1_1'?[...known].filter(([,run])=>run.last===first):[];
+      return here.length===1?here[0][0]:null;
+    }
     function close(){
-      const {name}=login;
+      const name=login.name||whose(login.areas);
+      if(name||login.areas.length)for(const run of known.values())run.now=false;
       if(name){
         const run=known.get(name)||fresh();
         // The last one played goes to the end.
         known.delete(name);
         known.set(name,run);
-        run.class=login.class;
+        run.class=login.class||run.class;
+        run.now=true;
         run.level=Math.max(run.level,login.level);
         for(const code of login.areas)add(run.areas,code);
         for(const code of login.feats)add(run.feats,code);
@@ -67,7 +75,7 @@ const Journal=(()=>{
         if(rest)line(rest);
         rest='';
         close();
-        return [...known].map(([name,run])=>({class:run.class,level:run.level,areas:run.areas,points:run.points,feats:run.feats,last:run.last,id:id(name)}));
+        return [...known].map(([name,run])=>({class:run.class,level:run.level,areas:run.areas,points:run.points,feats:run.feats,last:run.last,now:run.now,id:id(name)}));
       }
     };
   }

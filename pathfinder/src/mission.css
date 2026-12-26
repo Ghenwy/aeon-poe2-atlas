@@ -9,6 +9,8 @@
 .ruta{overflow-wrap:anywhere;color:var(--hueso,#ece3cc)}
 #leftStops{margin:14px 0 0}
 #leftStops .parada{padding-bottom:10px}
+/* Al copiar la lista, el número no sale dos veces */
+#leftStops .nodo{user-select:none}
 #leftStops summary{list-style:none;cursor:pointer;display:grid;width:100%;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;margin:0}
 #leftStops summary::before{grid-area:1/2;align-self:center;margin:0}
 #leftStops summary::-webkit-details-marker{display:none}

@@ -9,6 +9,11 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Si el equipo va justo, la luz se para un rato y vuelve sola.** Antes se quedaba quieta hasta recargar la página.
 - La aplicación de Windows abre con las luces encendidas, como la web.
 
+### PathFinder
+
+- **Lo que demuestra tu registro se marca solo.** Eliges tu `Client.txt` y ya está: una línea dice cuántos pasos ha marcado, y se puede deshacer.
+- Si tienes varios personajes, sabe con cuál has entrado por la zona donde lo dejaste.
+
 ## 26-12-2026 · Qué objetos necesitas y qué te dejas atrás
 
 ### Portal · 0.5.0

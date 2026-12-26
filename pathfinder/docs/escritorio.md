@@ -60,7 +60,7 @@ El juego escribe el título del mapa del mundo y repite la zona como si fueran e
 | Logro guardado, solo la primera vez en la cuenta | Marca el espíritu de los tres cráneos, el final de cada acto y las dos primeras pruebas de ascendencia |
 | Resistencias, vida, maná y jefes opcionales | Nada. El cliente 1.0 no los escribe y los confirmas tú |
 
-Las [reglas](../src/progress.js) solo pasan pasos a «hecho» y respetan los descartados. En directo cuentan para el perfil activo. Con el registro recordado, AEON lo lee una vez entero, separa los personajes por inicio de sesión y ofrece los pasos del último que se jugó con su clase y nivel. Al aceptarlo, el perfil queda unido a ese personaje y las siguientes veces se pone al día sin preguntar. El nombre se usa en memoria para agrupar. A la interfaz llega un número que lo distingue de los demás. El conteo de altares sigue siendo manual y empieza de cero si sales de Villafrey y vuelves.
+Las [reglas](../src/progress.js) solo pasan pasos a «hecho» y respetan los descartados. En directo cuentan para el perfil activo. Con el registro recordado, AEON lo lee una vez entero, separa los personajes por inicio de sesión y marca los pasos del último que se jugó. Se puede deshacer. El perfil queda unido a ese personaje. El nombre se usa en memoria para agrupar. A la interfaz llega un número que lo distingue de los demás. El conteo de altares sigue siendo manual y empieza de cero si sales de Villafrey y vuelves.
 
 Con esos datos, el panel [¿Qué me dejo atrás?](companion.md) dice qué mejoras quedan por recoger y en qué orden.
 
