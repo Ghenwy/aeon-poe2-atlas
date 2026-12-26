@@ -16,7 +16,7 @@ const sheets=f9&&process.argv.includes('--sheets');
 if(sheets)extra.push('src/tab-sheet.js','src/sheets-panel.js');
 // Lo común de AEON (../portal): estilos, letra, piezas de hierro y luz. Va dentro, en portal/, para que la carpeta funcione sola.
 // Al publicar la web, componer-web.mjs quita esta copia y enlaza la de la raíz.
-const comun=['css/aeon.css','js/aeon.js','js/talla.js',...['400-normal','400-italic','600-normal','gotisch'].map(f=>'fonts/grenze-'+f+'.woff2'),
+const comun=['css/aeon.css','js/aeon.js','js/talla.js','js/resumen.js',...['400-normal','400-italic','600-normal','gotisch'].map(f=>'fonts/grenze-'+f+'.woff2'),
   ...['losa','placa','marco','calavera','orbe','nodo_on','nodo_off'].map(f=>'img/ui/'+f+'.webp'),
   ...native?[]:['js/escena.js','js/datos-escenas.js','img/pathfinder.jpg','img/ui/remate.webp','img/legion/nave_f.webp','img/legion/nave_h.webp','img/legion/llama.webp']];
 rmSync(out,{recursive:true,force:true});

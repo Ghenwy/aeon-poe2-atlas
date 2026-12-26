@@ -134,7 +134,7 @@ def web(page, folder):
                 lines.append("[INFO Client 7] : Has recibido 2 puntos de habilidad pasiva de set de armas.")
         lines += ["[INFO Client 7] [SCENE] Set Source [Mansión de Ogham]", f"[INFO Client 7] : {name} ({kind}) es ahora nivel {level}",
                   "[INFO Client 7] #otro: Achivement stored: FRGemSkull1"]
-        with log.open("a", encoding="utf-8") as file:
+        with log.open("a", encoding="utf-8", newline="") as file:
             file.writelines("2026/12/24 10:00:00 1 a " + line + "\r\n" for line in lines)
 
     act1 = ACT1 + ["G1_13_1", "G1_13_2", "G1_14", "G1_15"]
@@ -164,13 +164,37 @@ def web(page, folder):
     expect(page.locator("#alert")).to_contain_text("del registro en «Bruja»")
     expect(page.locator("#recovered")).to_be_hidden()
     assert page.evaluate("current().status.count==='done'&&current().level===17")
+    # The answer is kept. Nothing is asked again until some page reads more.
+    expect(page.locator("#leftRead")).to_contain_text("Registro leído el")
+    assert "Segunda" not in page.evaluate("JSON.stringify(localStorage)")
+    page.reload()
+    expect(page.locator("#leftCount")).to_contain_text("1 de ")
+    expect(page.locator("#recovered")).to_be_hidden()
+    elsewhere = "text=>{const r=Resumen();r.anota(text);r.guarda()}"
+    write("Segunda", "Bruja", 18, ["G2_2"], [])
+    page.evaluate(elsewhere, log.read_text(encoding="utf-8"))
+    page.reload()
+    expect(page.locator("#alert")).to_contain_text("del registro en «Bruja»")
+    assert page.evaluate("current().level===18")
+    write("Tercera", "Monje", 6, ["G1_1"], [])
+    page.evaluate(elsewhere, log.read_text(encoding="utf-8"))
+    page.reload()
+    expect(page.locator("#recovered")).to_contain_text("tu Monje de nivel 6")
+    page.click("#skipRecovered")
+    page.reload()
+    expect(page.locator("#recovered")).to_be_hidden()
+    # Forgetting it keeps the marks and leaves nothing for the other pages.
+    page.click("#forgetDigest")
+    expect(page.locator("#leftRead")).to_be_hidden()
+    assert page.evaluate("Resumen.lee()===null")
+    expect(page.locator("#leftCount")).to_contain_text("1 de ")
     # A file without the game's lines is refused without losing anything.
     log.write_text("hola\n", encoding="utf-8")
     page.set_input_files("#file", log)
     expect(page.locator("#logState")).to_contain_text("Sin personajes que reconocer")
     expect(page.locator("#leftCount")).to_contain_text("1 de ")
     assert not errors, errors
-    print("OK: a chosen Client.txt is read whole, two characters, read again and nothing sent")
+    print("OK: a chosen Client.txt is read whole, two characters, read again, shared, forgotten and nothing sent")
 
 
 if __name__ == "__main__":

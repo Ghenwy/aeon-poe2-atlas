@@ -36,6 +36,16 @@ test('A name becomes the same number as in the application',()=>{
   assert.equal(Journal.id('Ñu').length,16);
 });
 
+test('The digest shared by the pages gives the same characters as the file',()=>{
+  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../../portal/js/resumen.js'),'utf8');
+  const digest=new Function(source+';return Resumen;')()();
+  const log=[login,area('G1_1'),area('G1_11'),book,level('Uno','Duelista',12),login,area('G1_1'),area('G1_12'),
+    line('Achivement stored: FRGemSkull1'),line('#Otro: hola'),level('Dos','Bruja',14)].join('');
+  digest.anota(log);
+  assert.deepEqual(read(digest.texto()),read(log));
+  assert.ok(!/Uno|Dos|hola/.test(digest.texto()));
+});
+
 test('Two books in the same place are two, in either language',()=>{
   const en=line(': You have received 2 Weapon Set Passive Skill Points.');
   assert.deepEqual(read(login,area('G1_town'),en,en,line(': Dos (Witch) is now level 9'))[0].points,['G1_town','G1_town']);

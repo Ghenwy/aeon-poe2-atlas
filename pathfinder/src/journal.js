@@ -9,8 +9,10 @@ const Journal=(()=>{
   // The game writes it with that misspelling.
   const feat=/^Achie?vement stored: (\w{1,64})$/;
   const up=/^: (\S+) \(([^()]{1,40})\) (?:es ahora nivel|is now level) (\d+)\.?$/;
-  // FNV-1a, to know a character again without keeping the name.
+  // FNV-1a, to know a character again without keeping the name. The digest
+  // shared by the pages of AEON already brings the number.
   function id(name){
+    if(/^[0-9a-f]{16}$/.test(name))return name;
     let hash=0xcbf29ce484222325n;
     for(const byte of new TextEncoder().encode(name))hash=BigInt.asUintN(64,(hash^BigInt(byte))*0x100000001b3n);
     return hash.toString(16).padStart(16,'0');

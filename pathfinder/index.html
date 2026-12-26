@@ -137,6 +137,7 @@
         <div class="web">
           <button type="button" id="leftFile" class="boton chico">Leer mi Client.txt</button>
           <p class="menor">Elige el registro del juego y se marca solo lo que ya tienes. Se lee aquí, en tu navegador, y no se envía. En Steam está en <span class="ruta">steamapps/common/Path of Exile 2/logs</span>.</p>
+          <p id="leftRead" class="menor" hidden><span id="leftReadDate"></span> Se guarda un resumen sin nombres ni chat, que también usa el <a href="../optimizador/index.html">optimizador</a>. <button type="button" id="forgetDigest" class="enlace">Olvidarlo</button></p>
           <label id="runsRow" hidden>Personaje del registro <select id="runs"></select></label>
         </div>
         <p id="leftNotice" class="aviso" role="status" hidden></p>
@@ -184,7 +185,7 @@
   <details id="log"><summary>Detectar zona desde Client.txt · Opcional</summary>
     <p>Elige el registro local del juego. Usamos las zonas y su código, tu clase y nivel, los avisos de puntos de pasiva de set y los logros para marcar los pasos que el registro demuestra. Las resistencias, la vida y el maná no quedan registrados y los confirmas tú. El espíritu, solo la primera vez en tu cuenta. No sube datos ni guarda líneas de chat ni el nombre del personaje.</p>
     <div class="web">
-      <p>En navegador se lee el archivo entero, una vez y sin enviarlo. No hay seguimiento en directo. Para ponerlo al día, vuelve a elegirlo.</p>
+      <p>En navegador se lee el archivo entero, una vez y sin enviarlo. No hay seguimiento en directo. Para ponerlo al día, vuelve a elegirlo. Se guarda un resumen sin nombres ni chat para no pedirlo en cada página de AEON.</p>
       <label>Leer mi Client.txt <input type="file" id="file" accept=".txt"></label>
     </div>
     <div id="native" hidden>
@@ -281,7 +282,7 @@
 </form></dialog>
 <script src="../portal/js/aeon.js"></script><script src="../portal/js/escena.js"></script>
 <script src="src/navigation.js"></script><script src="src/catalog.js"></script><script src="src/atlas-panel.js"></script>
-<script src="src/act1.js"></script><script src="src/areas.js"></script><script src="src/permanents.js"></script><script src="src/progress.js"></script><script src="src/journal.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
+<script src="../portal/js/resumen.js"></script><script src="src/act1.js"></script><script src="src/areas.js"></script><script src="src/permanents.js"></script><script src="src/progress.js"></script><script src="src/journal.js"></script><script src="src/campaign.js"></script><script src="src/landmarks.js"></script><script src="src/field.js"></script><script src="src/field-panel.js"></script>
 <script src="src/itineraries.js"></script><script src="src/mission.js"></script><script src="src/left.js"></script><script src="src/left-panel.js"></script>
 <script src="src/instrument.js"></script><script src="src/companion.js"></script><script src="src/guide.js"></script><script src="src/permanents-panel.js"></script>
 </body></html>

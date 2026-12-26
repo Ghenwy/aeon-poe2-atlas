@@ -74,6 +74,12 @@ function setStatus(id,value,proof){
   }
   save();render();
 }
+// The digest being looked at. One already answered is not asked about again.
+const digestKey='aeon-pathfinder-registro';
+let digestDate=null;
+function digestAnswered(){
+  if(digestDate)try{localStorage.setItem(digestKey,digestDate);}catch{/* It asks again next time. */}
+}
 // Evidence from the game's own log only ever adds "done". The player sees
 // what was marked and can correct it like any other step.
 let lastRun=null,notice,noticeText='';
@@ -102,6 +108,7 @@ function adopt(run){
   for(const id of ids){profile.status[id]='done';profile.proof[id]='el registro';}
   for(const code of run.areas)enter(Areas.zone(code));
   Object.assign(profile,{hero:run.id,level:run.level,whole:run.areas.includes('G1_1')});
+  digestAnswered();
   left.settle();save();render();
   if(ids.length)announce(ids.length+(ids.length===1?' paso recuperado':' pasos recuperados')+' del registro en «'+profile.name+
     '». Revisa las mejoras que el juego no registra, como las resistencias.');
@@ -128,7 +135,7 @@ function offerProgress(){
     adopt(run);
   };
 }
-$('skipRecovered').onclick=()=>{lastRun=null;offerProgress();};
+$('skipRecovered').onclick=()=>{lastRun=null;digestAnswered();offerProgress();};
 // A character already known is followed at once. Otherwise the player decides.
 function meet(run){
   lastRun=run;
@@ -529,21 +536,40 @@ $('file').onchange=async e=>{
   }catch{if(token===epoch)$('logState').textContent='No se pudo leer el archivo.';}
 };
 // The whole file, once and without leaving the browser, to know every step it
-// proves. A log can hold several characters: the last one played goes first.
+// proves. What stays is a digest without names or chat, so that no other page
+// of AEON has to ask for the file again.
 async function readRuns(file,token){
-  const journal=Journal.open(),reader=file.stream().pipeThrough(new TextDecoderStream()).getReader();
-  for(let part;!(part=await reader.read()).done;)journal.read(part.value);
+  const digest=Resumen(),reader=file.stream().pipeThrough(new TextDecoderStream()).getReader();
+  for(let part;!(part=await reader.read()).done;)digest.anota(part.value);
   if(token!==epoch)return;
-  const runs=journal.runs().reverse(),box=$('runs');
+  digestDate=digest.guarda();
+  showDigest();
+  if(showRuns(digest.texto()))$('recovered').scrollIntoView({block:'nearest'});
+  else $('logState').textContent+=' · Sin personajes que reconocer';
+}
+// A log can hold several characters: the last one played goes first.
+function showRuns(text){
+  const journal=Journal.open(),box=$('runs');
+  journal.read(text);
+  const runs=journal.runs().reverse();
   box.replaceChildren(...runs.map((run,i)=>new Option(run.class+' · nivel '+run.level,String(i))));
   $('runsRow').hidden=runs.length<2;
   box.onchange=()=>meet(runs[box.value]);
-  if(runs.length){
-    meet(runs[0]);
-    $('recovered').scrollIntoView({block:'nearest'});
-  }
-  else $('logState').textContent+=' · Sin personajes que reconocer';
+  if(runs.length)meet(runs[0]);
+  return runs.length;
 }
+function showDigest(){
+  const kept=Resumen.lee();
+  $('leftRead').hidden=!kept;
+  if(kept)$('leftReadDate').textContent='Registro leído el '+new Date(kept.cuando).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+'. Cuando avances, vuelve a leerlo.';
+  return kept;
+}
+$('forgetDigest').onclick=()=>{
+  Resumen.olvida();
+  $('runsRow').hidden=true;lastRun=null;
+  offerProgress();showDigest();
+  announce('Registro olvidado en este navegador. Lo que ya estaba marcado se queda.');
+};
 let remembered=false,connecting=false,initial=false,steam=false;
 function connectionState(){
   $('autoZone').disabled=connecting;
@@ -688,6 +714,11 @@ Mission.roman.forEach((roman,index)=>{
 });
 for(const g of goals)$('target').add(new Option(g.title,g.id));
 load();$('source').textContent='Selección manual';render();
+// On the web, whatever another page of AEON has read since the last visit.
+if(!invoke){
+  const kept=showDigest();
+  if(kept&&kept.cuando>(localStorage.getItem(digestKey)||'')){digestDate=kept.cuando;showRuns(kept.texto);}
+}
 // A development-only switch exercises the real WebView2 resize and restore path.
 async function desktopCheck(){
   if(!await invoke('guide_ready'))return;
