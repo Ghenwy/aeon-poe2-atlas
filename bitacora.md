@@ -213,3 +213,20 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Sin comprobar.** Ningún reparto se ha jugado, ni se ha cargado en el juego un archivo personalizado. Tampoco en Firefox, en Safari ni en un teléfono de verdad.
 
 **Siguiente paso.** Que PathFinder use el lector y siga el árbol sin tocar nada.
+
+## 26-12-2026 · Una sola cara
+
+**Decisión.** Ghenwy ve cada parte bien por separado y el conjunto como una chaqueta de retales. Pide una guía visual común de verdad, una sola herramienta y excelencia en luces, partículas, sombras y capas. La identidad aprobada el 24 es la base y no se rediseña: se extiende.
+
+**Qué ha cambiado.**
+
+- Colores, letra y piezas salen de un archivo, `portal/css/aeon.css`. Las hojas de las guías y de PathFinder solo colocan lo suyo. Había tres copias de la cabecera, cuatro paletas parecidas y dos juegos de fuentes.
+- La luz la pone `portal/js/aeon.js`. El muro lleva tallado el árbol oficial y la profundidad de la nave se calcula con las mismas medidas del taller de Blender, sin renders nuevos ni descargas.
+- La aguja de la brújula se recorta de la ilustración y gira sobre una esfera limpia. El primer intento giraba el disco entero y emborronaba el borde.
+- Encima del juego manda la lectura: sin texturas, luces ni animación. La aplicación arranca con las luces apagadas.
+
+**Comprobado.** Las 15 páginas a 320, 360 y 768 px, sin desbordes. Cinco de ellas, a ojo, con las luces apagadas o sin movimiento. Las pruebas de Node, las del portal a tres anchos y siete recorridos de PathFinder en navegador. Unas 60 imágenes por segundo en el PC de desarrollo, con el juego abierto.
+
+**Sin comprobar.** La aplicación de Windows compilada con el aspecto nuevo, un equipo con gráfica modesta y un móvil de verdad.
+
+**Siguiente paso.** Dar figura al resto de tropas y a los personajes de cada clase. Cada una aparece sola en las guías en cuanto tiene render.

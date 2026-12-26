@@ -97,7 +97,8 @@ def comprobar_portada(t, reducido):
 
 PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None,
-    'guias/index.html': None, 'guias/clases/bruja.html': None, 'guias/objetos.html': None, 'pathfinder/index.html': None,
+    'guias/index.html': None, 'guias/clases/bruja.html': None, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
+    'pathfinder/lab.html': None,
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])
 with sync_playwright() as p:

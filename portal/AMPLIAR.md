@@ -47,7 +47,7 @@ python -B "$d/vista.py" "$env:TALLER/out/s" "$env:TALLER/vista.jpg" escarcha0
 
 - Añade la ficha a `js/coleccion.js` con su nombre, descripción alternativa, uso, luz y poses. Reutiliza la clave de la tropa en las guías siempre que exista. Enlázala con `bestiario.html?ficha=escarcha#coleccion`, cambiando la clave.
 - Para una tropa, registra `MODELOS` en `js/legion.js` y, si los necesita, `PUESTOS`, `TALLA` y `FAMILIA`. Inclúyela también en `FAMILIAS` de `js/guia.js` para comparar siluetas.
-- En `js/ejercito.js`, ponle `lamina: true` y, si su clave en la escena es otra, `escena`. Desde ese momento sale con su figura y su retrato en vez de la llama verde.
+- En `js/ejercito.js`, ponle `lamina: true` y, si su clave en la escena es otra, `escena`. Desde ese momento sale con su figura y su retrato en vez de la llama, también en las guías.
 - Los costes y las unidades no se tocan aquí. Vienen de las guías.
 
 ## Magos de hielo y otras luces
@@ -60,7 +60,7 @@ La página de la clase la escribe el [generador de guías](../guias/LEEME.md#cam
 
 1. Dar nombre y luz a sus tropas en `TROPAS`, de `js/ejercito.js`. Cada familia lleva el color de lo que invoca. El color luminoso no decora.
 2. Cambiar las cuentas escritas en `index.html`. `npm test` falla y dice cuáles.
-3. Modelar su personaje. La figura central es siempre la Bruja, porque `js/legion.js` pide el modelo `bruja` por su nombre. Hasta entonces, la escena no representa a la clase nueva.
+3. Modelar su personaje, con el nombre de la clase: `druida0`. En cuanto está en `js/datos-renders.js` encabeza la entrada de su guía. Su luz se elige en `LIDERES`, de `js/legion.js`. Hasta entonces, su guía enseña la tropa sin nadie delante.
 
 Los sellos no hay que dibujarlos: `Arbol.sello` los saca del árbol y ya están las 26 ascendencias.
 

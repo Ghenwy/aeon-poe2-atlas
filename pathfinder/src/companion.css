@@ -1,67 +1,76 @@
-/* One dial and one itinerary for the interactive guide and the passive visor. */
-.instrument{--accent:#e0ba78;display:flex;align-items:center;gap:12px;min-width:0;color:var(--accent)}
-.instrument[data-tone=route]{--accent:#8debd9}
+/* El instrumento y el esquema de la ruta. Los usan el panel (index.html) y el visor sin clics (hud.html).
+   --accent dice qué clase de rumbo es: alma si la ruta es firme, oro si es una prueba, escarcha si solo es una marca. */
+.instrument{--accent:var(--oro);display:flex;align-items:center;gap:16px;min-width:0;color:var(--accent)}
+.instrument[data-tone=route]{--accent:var(--alma)}
 .instrument[data-tone=probe]{--accent:#ffcf77}
 .instrument[data-tone=marker]{--accent:#a1cfff}
-.instrument[data-tone=expired]{--accent:#d8b8a0}
+.instrument[data-tone=expired]{--accent:#c9b3a0}
 .instrument svg{width:90px;flex-shrink:0}
 .instrument .copy{min-width:0;flex:1}
-.instrument .heading{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
-.instrument .heading>span,.schemeCaption{font:650 11px/1.3 "Segoe UI",sans-serif;letter-spacing:1px;text-transform:uppercase}
-.instrument .heading b,.instrument time{white-space:nowrap;font-variant-numeric:tabular-nums}
-.instrument .heading b:not(:empty){font-size:13px;line-height:20px;padding:0 6px;border-radius:4px;color:#0b1415;background:var(--accent)}
-.instrument time{font-size:13px;color:#e1d8c8}
+.instrument .heading{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.instrument .heading>span,.schemeCaption{font:600 16px/1.25 var(--texto)}
+.instrument .heading b,.instrument time{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.instrument .heading b:not(:empty){font-size:15px;line-height:20px;padding:0 7px 1px;border-radius:3px;color:#0b1415;background:var(--accent)}
+.instrument time{font-size:15px;color:var(--ceniza)}
 .instrument .instruction{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
 .instrument .instruction span{font:700 33px/1.05 "Segoe UI Symbol",sans-serif}
 .instrument .instruction:has(span:last-child:not([hidden])){flex-wrap:wrap;gap:3px}
 .instrument .instruction:has(span:last-child:not([hidden])) span{font-size:26px}
 .instrument .forecast{display:flex;align-items:center;gap:10px;line-height:1.2}
-.instrument .forecast span{font-size:13px;color:#c5d6d4}
+.instrument .forecast span{font-size:15px;color:var(--ceniza)}
 .instrument .forecast b{font:700 25px/1.15 "Segoe UI Symbol",sans-serif;white-space:nowrap}
-.instrument strong{margin:4px 0;font:600 19px/1.13 "Segoe UI",sans-serif;color:#fff4db}
-.instrument small{display:block;color:#ccdbd8;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.scheme{min-width:0;color:#edd09e;overflow-wrap:anywhere}
-.schemeCaption{display:flex;align-items:center;justify-content:space-between;gap:4px;color:#c7ac7c}
-.schemeCaption b{white-space:nowrap;letter-spacing:.5px;color:#a6e2d3}
-.schemeCaption b::after{content:" pasos";text-transform:none;font-weight:400}
-.scheme svg{display:block;width:100%;max-height:166px;margin:6px auto 4px;overflow:visible}
-.scheme g{color:#bacdc7}
-.scheme .landmark{color:#8facc4}
-.scheme .locked,.scheme .inactive{color:#899e9d}
-.scheme .done{color:#7ee1ba}
-.scheme .next{color:#ffd27c}
-.scheme circle,.scheme path{stroke:currentColor;fill:#0c1a1d;stroke-width:1.55;stroke-linejoin:round}
+.instrument strong{margin:3px 0;font:600 23px/1.12 var(--texto);color:#fff4db}
+.instrument small{display:block;color:var(--ceniza);font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* Esquema de la zona: lo hecho arde y lo siguiente lleva tu luz, igual que en el árbol de pasivas */
+.scheme{min-width:0;color:var(--oro);overflow-wrap:anywhere}
+.schemeCaption{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--ceniza)}
+.schemeCaption b{white-space:nowrap;color:var(--alma)}
+.schemeCaption b::after{content:" pasos";font-weight:400}
+.scheme svg{display:block;width:100%;max-height:176px;margin:8px auto 6px;overflow:visible}
+.scheme g{color:#bcc9bf}
+.scheme .landmark{color:#93a89f}
+.scheme .locked,.scheme .inactive{color:#7f918a}
+.scheme .done{color:#ffbe6e}
+.scheme .next{color:var(--alma)}
+.scheme circle,.scheme path{stroke:currentColor;fill:#0c1514;stroke-width:1.6;stroke-linejoin:round}
+.scheme .done>circle:first-of-type{fill:#b4531c}
 .scheme .links path{stroke-width:2;fill:none;stroke-opacity:.72}
-.scheme .links .locked,.scheme .links .inactive,.scheme .links .trail{stroke-dasharray:4 4;stroke-width:1.3;stroke-opacity:.48}
+.scheme .links .locked,.scheme .links .inactive,.scheme .links .trail{stroke-dasharray:4 4;stroke-width:1.4;stroke-opacity:.55}
+.scheme .links .done{stroke-width:2.6;stroke-opacity:1}
 .scheme .tick{fill:none;stroke-linecap:round}
 .scheme .halo{opacity:.42}
 .scheme .fill{fill:currentColor}
-.scheme text{fill:currentColor;font:600 13px "Segoe UI",sans-serif;paint-order:stroke;stroke:#0b171b;stroke-width:4px}
-.scheme .next text{font-weight:750}
-.missionNext{color:#ffdc95;font:600 15px/1.28 "Segoe UI",sans-serif}
-.missionHint{color:#c3d6cf;font:400 14px/1.42 "Segoe UI",sans-serif;margin-top:6px}
-.desktop .hero{display:none}
-#hudDensity,#openPlan{font-size:13px;padding:5px 7px}
-#companion{border:1px solid #8a764d;border-radius:8px;background:radial-gradient(ellipse at 20% 5%,#1d3938a0,transparent 58%),#0b161a;box-shadow:inset 0 0 0 3px #0f201f,inset 0 0 0 4px #a38a5430;margin:13px 0 18px;padding:14px 18px;overflow-wrap:anywhere}
-#itinerary{border-top:1px solid #415151;padding-top:10px;margin-top:11px}
-#itinerary svg{background-image:linear-gradient(#8bd0bb08 1px,transparent 1px),linear-gradient(90deg,#8bd0bb08 1px,transparent 1px);background-size:20px 20px}
-#missionControls{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:12px}
-#missionControls button{padding:7px 10px;color:#f6d79a;border-color:#967342;font-size:13px}
-#missionBook{padding:0;border:0;background:none;margin:0;font-size:13px}
+.scheme text{fill:currentColor;font:600 14.5px var(--texto);paint-order:stroke;stroke:#080e0d;stroke-width:4px}
+.missionNext{color:#ffe2a8;font:600 18px/1.28 var(--texto)}
+.missionHint{color:var(--ceniza);font:400 17px/1.4 var(--texto);margin-top:5px}
+#hudDensity,#openPlan{font-size:16px}
+
+/* En la web y en la ventana grande, el instrumento es el panel de mando: hierro alrededor y la esfera del Espíritu */
+#companion{margin:16px 0 20px;padding:4px 8px 6px;border:30px solid transparent;border-image:url(../../portal/img/ui/marco.webp) 104/50px/12px stretch;position:relative;isolation:isolate;overflow-wrap:anywhere}
+#companion::before{content:"";position:absolute;inset:-22px;z-index:-1;background:radial-gradient(ellipse at 18% 8%,#17302bb3,transparent 60%),#080e0d;clip-path:polygon(30px 0,calc(100% - 30px) 0,100% 30px,100% calc(100% - 30px),calc(100% - 30px) 100%,30px 100%,0 calc(100% - 30px),0 30px)}
+#panelInstrument>svg{box-sizing:border-box;width:158px;margin:-34px 0 -20px -30px;padding:28px;background:url(../../portal/img/ui/orbe.webp) 50%/contain no-repeat;filter:drop-shadow(0 8px 14px #000)}
+#itinerary{border-top:1px solid var(--veta);padding-top:12px;margin-top:14px}
+#missionControls{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:14px}
 #missionBook[open]{width:100%}
 #missionBook summary{padding:5px 0}
-#missionList label{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:7px 0;border-top:1px solid #344643}
-#missionList select{font-size:13px;padding:6px 3px;max-width:48%}
+#missionList label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #26312e;font-size:17px}
+#missionList select{max-width:48%;min-height:38px;padding-block:4px 6px;font-size:16px}
 #panelInstrument[data-mission]+#itinerary .missionNext,#hudInstrument[data-mission]+#hudPlan .missionNext{display:none}
-.compact #companion{margin:5px 0 10px;padding:10px 12px}
-.compact .instrument strong{font-size:16px}
-.compact .missionHint,.compact .missionNext{font-size:13px}
+
+/* Compacto: al lado del juego cada píxel cuenta y el marco sobra */
+.compact #companion{margin:5px 0 9px;padding:9px 12px 10px;border:1px solid #75603a;border-image:none}
+.compact #companion::before{inset:0;clip-path:none;background:#080e0d}
+.compact .instrument strong{font-size:18px}
+.compact .instrument small,.compact .instrument .heading>span{font-size:15px}
+.compact .missionHint,.compact .missionNext{font-size:16px;line-height:1.28}
 .compact #missionControls{margin-top:7px}
-.compact #missionControls button{padding:5px 7px}
+.compact #missionControls button{min-height:34px;padding:3px 12px 5px;font-size:16px}
 .compact #itinerary{margin-top:7px;padding-top:7px}
-.compact #playControls label,.compact #playControls button,.compact #hudDensity{font-size:12px}
+.compact #playControls label,.compact #playControls button,.compact #hudDensity{font-size:15px}
+.compact #playControls button,.compact #playControls select{min-height:32px;padding-block:2px 4px}
 .compact #playControls .row{justify-content:flex-start;column-gap:9px}
-.compact #playControls{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px;padding:5px 7px}
+.compact #playControls{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px;padding:6px 9px 7px}
 @media(min-height:520px){
   .compact:has(#tabArrow:not([hidden])):not(:has(#panelF9[aria-pressed=true])) #playControls{position:sticky;top:0;z-index:2}
   .compact:has(#tabArrow:not([hidden])):not(:has(#panelF9[aria-pressed=true])) :is(button,input,select,summary){scroll-margin-top:155px}
@@ -72,34 +81,29 @@
 .compact #playControls #playHud{justify-self:start}
 .compact #playControls .playStatus{grid-column:1/-1;margin:0;padding-top:4px}
 .compact #oneHint{display:none}
-.compact section{padding:8px}
-.compact #title{font-size:20px;margin:0}
-.compact #source{display:none}
 .compact #itinerary svg{max-height:114px;margin:2px auto}
-.compact .instrument svg{width:58px}
+.compact #panelInstrument>svg{width:60px;margin:0;padding:0;background:none;filter:none}
 .compact #panelInstrument:not([data-mission])+#itinerary .missionHint{display:none}
-#variations,#atlasScheme{border-top:1px solid #425457;padding-top:14px;margin-top:12px}
+#variations,#atlasScheme{border-top:1px solid var(--veta);padding-top:14px;margin-top:12px}
 #variations small{display:block;line-height:1.3}
 .desktop:not(.compact) #permanentBook:has(+ #chapterRewards + #variations:not([hidden])) .perk{padding:7px 4px}
-#variations svg{display:block;width:100%;margin:5px 0}
-#variations .clearing{fill:#1e383b;stroke:#84aaac;stroke-dasharray:3 2}
-#variations .boss{fill:#a34031;stroke:#ff998b;stroke-width:2}
-#variations .altar{fill:#23806d;stroke:#92f2cb;stroke-width:2}
-#variations text{fill:#ded6bf;font:13px system-ui}
+#variations svg{display:block;width:100%;margin:6px 0}
+#variations .clearing{fill:#16211e;stroke:#8fa39a;stroke-dasharray:3 2}
+#variations .boss{fill:#8d2f22;stroke:var(--demonio);stroke-width:2}
+#variations .altar{fill:#1d6a5a;stroke:var(--alma);stroke-width:2}
+#variations text{fill:var(--ceniza);font:600 14.5px var(--texto)}
 #atlasCard:has(#atlasLinks[open]) #atlasScheme{display:none}
 #atlasScheme .missionHint{display:none}
 @media(max-width:300px){.schemeCaption b::after{content:""}}
-@media(max-width:385px){
-  .compact #playControls:has(#oneRow:not([hidden]))>.row:first-child{display:flex;padding-right:82px}
-}
-@media(min-width:660px){.desktop:not(.compact) #playControls .row{gap:9px}.desktop:not(.compact) #panelInstrument svg{width:100px}}
-@media(max-width:365px){#companion{padding:9px}#panelInstrument svg{width:56px}#panelInstrument strong{font-size:15px}.schemeCaption{font-size:10px}}
+@media(max-width:385px){.compact #playControls:has(#oneRow:not([hidden]))>.row:first-child{display:flex}.compact #playControls:has(#oneRow:not([hidden])) #openPlan{margin-right:96px}}
+@media(max-width:600px){#companion{border-width:22px;border-image-width:36px;padding:2px}#companion::before{inset:-16px}#panelInstrument>svg{width:112px;padding:20px;margin:-22px 0 -14px -20px}.instrument strong{font-size:20px}}
+@media(max-width:365px){#panelInstrument strong{font-size:17px}.compact #companion{padding:8px 9px}}
 /* Reference maps. Black background on purpose: the drawings are white lines. */
-#sheets{padding:10px 14px}#sheets p{font-size:13px;color:#c3d6cf;margin:8px 0}#sheets .actions button{font-size:12px;padding:5px 8px}
+#sheets p{font-size:16px;margin:8px 0}
 .sheetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.sheet{position:relative;display:block;width:100%;padding:0;border:1px solid #415151;border-radius:6px;background:#000;overflow:hidden;line-height:0}
-.sheet.white{border-color:#9db5b0}.sheet.orange{border-color:#a8713a}button.sheet:hover{border-color:#ffd27c}
+main .sheet{position:relative;display:block;width:100%;min-height:0;padding:0;border:1px solid #46554e;background:#000;overflow:hidden;line-height:0}
+main .sheet.white{border-color:#9db5b0}main .sheet.orange{border-color:#a8713a}main button.sheet:hover{border-color:var(--oro)}
 .sheet img{width:100%;height:auto}.sheet.open{max-width:420px;margin:auto}
-.sheet .pin{position:absolute;padding:0;border:2px solid transparent;border-radius:6px;background:none;cursor:pointer}
-.sheet .pin:hover{border-color:#fff4db}.sheet .pin.chosen{border-color:#8debd9;box-shadow:0 0 0 3px #8debd955}.sheet .pin.done{background:#0b1415b0}
+main .sheet .pin{position:absolute;min-height:0;padding:0;border:2px solid transparent;border-radius:6px;corner-shape:round;background:none}
+main .sheet .pin:hover{border-color:#fff4db}main .sheet .pin.chosen{border-color:var(--alma);box-shadow:0 0 0 3px #7fe8d055}main .sheet .pin.done{background:#0b1415b0}
 .sheet .you{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#ffcf77;border:2px solid #0b1415;box-shadow:0 0 0 2px #ffcf77}
