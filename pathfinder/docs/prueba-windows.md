@@ -1,6 +1,15 @@
 # AEON POE2 PathFinder · Primera prueba en Windows
 
-## Próxima partida · alpha.5
+## Próxima partida · alpha.8
+
+Basta una sesión normal de campaña. Esta versión no lleva la brújula con F9.
+
+1. Cierra cualquier otra copia de AEON, porque comparten tu progreso.
+2. Conecta `Client.txt`. Debería marcar solo lo que demuestra el registro y decir cuántos pasos son. Si no es tu personaje, pulsa **Deshacer**.
+3. Abre **Confirmar de un vistazo** y compáralo con el centro del árbol de pasivas. Apunta si en el juego se distinguen las mejoras que te faltan.
+4. Marca la casilla de la siguiente pasiva. Al subir de nivel debería decir cuál toca, y callarse al ponerla.
+
+## Ensayo de la brújula · alpha.5
 
 Todo lo demás se ha comprobado sin el juego. Esto solo se puede ver jugando. Basta una sesión normal de campaña, sin rutas especiales.
 

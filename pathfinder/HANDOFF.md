@@ -1,12 +1,14 @@
 # AEON POE2 PathFinder · Relevo de desarrollo
 
+**26-12-2026 · 0.1.0-alpha.8 · LISTO_PARA_REVISION local.** Se prepara con `node tools/prepare.mjs --native` y se compila sin características opcionales: ni lectura de pantalla ni conexión a internet. Marca sola lo que demuestra el registro, dice la siguiente pasiva y abre con las luces encendidas. [Qué mirar](docs/prueba-windows.md#próxima-partida--alpha8). **INCONCLUSO en partida.**
+
 **26-12-2026 · Siguiente pasiva · LISTO_PARA_REVISION local.** Opcional y apagada de fábrica. [Cómo decide y qué lee](docs/siguiente-pasiva.md). La lógica está en [next.js](src/next.js) y corre en [un hilo aparte](src/next-worker.js) con los archivos del optimizador. Falta verla jugando.
 
 **26-12-2026 · Mejoras permanentes · LISTO_PARA_REVISION local.** Ventana con las 31 de la campaña y las 7 posteriores. Los datos están solo en [permanents.js](src/permanents.js) y la ventana, en [permanents-panel.js](src/permanents-panel.js). [Fuentes, dudas y qué hacer tras un parche](docs/mejoras.md). Falta verla en el ejecutable y resolver en partida dos dudas: el +10 % al rayo de la Bestia ciega y si el elixir, la lección y los tatuajes se pueden cambiar.
 
 **26-12-2026 · ¿Qué me dejo atrás? · LISTO_PARA_REVISION local.** Panel nuevo para los seis actos. [Cómo decide y qué lee](docs/companion.md). La lógica está en [left.js](src/left.js), lo que demuestra el registro en [progress.js](src/progress.js) y el lector de la web en [journal.js](src/journal.js). Falta compilar un ejecutable y verlo jugando. Su aspecto depende de `portal/css/aeon.css`.
 
-**24-12-2026 · Ensayo 0.1.0-alpha.5 de Windows.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · SHA-256 `007C00FA6767EEE57D247CB692D15F8C531D059EB1153DB8012DA7AF14D610F8`. Es la copia que hay que probar en partida. [Qué mirar](docs/prueba-windows.md#próxima-partida--alpha5). Lleva las láminas de referencia, así que no se puede distribuir. Sigue al motor nuevo de alpha.4, [tab-explore.js](src/tab-explore.js). En los mismos 1.092 cruces simulados la flecha acerca al destino en 78 de cada 100, frente a 23 en la v6.5. [Qué cambió y cómo se midió](docs/motor-v64.md#motor-nuevo-en-alpha4). El motor anterior solo queda para **Analizar PNG**. **INCONCLUSO en partida.**
+**24-12-2026 · Ensayo 0.1.0-alpha.5 de Windows.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · SHA-256 `007C00FA6767EEE57D247CB692D15F8C531D059EB1153DB8012DA7AF14D610F8`. Es la copia que hay que probar en partida. [Qué mirar](docs/prueba-windows.md#ensayo-de-la-brújula--alpha5). Lleva las láminas de referencia, así que no se puede distribuir. Sigue al motor nuevo de alpha.4, [tab-explore.js](src/tab-explore.js). En los mismos 1.092 cruces simulados la flecha acerca al destino en 78 de cada 100, frente a 23 en la v6.5. [Qué cambió y cómo se midió](docs/motor-v64.md#motor-nuevo-en-alpha4). El motor anterior solo queda para **Analizar PNG**. **INCONCLUSO en partida.**
 
 **Antes de tocar la brújula**, `node tools/measure.mjs`. Mide aciertos, no flechas. Lo que queda por ganar está en conocer el destino. Elegir mejor la salida ya da poco.
 

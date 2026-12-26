@@ -1,5 +1,5 @@
 > [!WARNING]
-> **IN DEVELOPMENT · 0.1.0-alpha.5**
+> **IN DEVELOPMENT · 0.1.0-alpha.8**
 >
 > The web demo lets you pick an area and check off rewards manually. The desktop prototype has not been tested with a live PoE 2 client. There is no stable installer. Landmarks may differ in your instance.
 

@@ -1,5 +1,5 @@
 > [!WARNING]
-> **EN DESARROLLO · 0.1.0-alpha.5**
+> **EN DESARROLLO · 0.1.0-alpha.8**
 >
 > Puedes probar el demostrador del acto I. Tú eliges la zona y confirmas las recompensas. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Las pistas pueden fallar en tu instancia.
 
@@ -17,7 +17,7 @@ Aplicación de navegación de escritorio para completar la campaña de *Path of 
 
 [**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/lab.html)　·　[Estado y plan](docs/estado.md)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-atlas/issues/new?template=mapa.yml)
 
-![Versión](https://img.shields.io/badge/alpha-0.1.0--alpha.5-553872) ![Cobertura](https://img.shields.io/badge/Acto_I-16_zonas-20534e) ![Objetivos](https://img.shields.io/badge/23_objetivos-5_permanentes-a87c39) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](../LICENSE)
+![Versión](https://img.shields.io/badge/alpha-0.1.0--alpha.8-553872) ![Cobertura](https://img.shields.io/badge/Acto_I-16_zonas-20534e) ![Objetivos](https://img.shields.io/badge/23_objetivos-5_permanentes-a87c39) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](../LICENSE)
 
 </div>
 
