@@ -1,6 +1,6 @@
 /* Panel de mando: elige ejército, reparte su Espíritu y mueve la escena. */
 (() => {
-  const { TROPAS, ETAPAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, medidas } = Ejercito;
+  const { TROPAS, ETAPAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, medidas } = Ejercito;
 
   /* El orbe: un líquido que sube con el Espíritu. Sin WebGL queda un degradado con el mismo nivel. */
   const LIQUIDO = `
@@ -105,7 +105,7 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
         ultima && !fuera.has(ultima.t) && `${ultima.coste - libre === 1 ? "Falta" : "Faltan"} ${ultima.coste - libre} de Espíritu para ${(uds[ultima.t] ? ["otro", "otra"] : ["el primer", "la primera"])[+!!TROPAS[ultima.t].fem]} ${nombre(ultima.t, 1)}.`,
         filas.some((f) => uds[f.t] && !TROPAS[f.t].lamina) && "Las llamas verdes son tropas sin modelar todavía.",
       ].filter(Boolean).join(" ");
-      if (listo) escena.poner(Object.fromEntries(filas.map((f) => [enEscena(f.t), uds[f.t]])));
+      if (listo) escena.poner(enPie(ej, uds));
     }
     const llenar = () => { lleno = true; barra.value = ATLAS.builds[id].ejercito[etapa].espiritu; pintar(); };
 
