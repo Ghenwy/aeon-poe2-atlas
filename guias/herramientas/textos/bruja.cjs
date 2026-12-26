@@ -100,6 +100,7 @@ module.exports = {
         ['Vial de deshielo', DESHIELO + SALE_DE_VIDA],
         ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Convalecencia', CONVALECENCIA + 'Quita el Clérigo para hacerle hueco. {gema} La lleva el 71 % de los Infernalistas con enjambre.'],
+        ['Un Rompecostillas', 'Un espectro que no pega: maldice a todo lo que se le acerca. En una zona de cada tres, más o menos, el enemigo pega un 60 % menos, y en otra va un 30 % más lento. Se captura en Villafrey, acto 1, con otra gema Vincular espectro. En campaña, el ejército pierde {rompe}.', '../espectros.html#rompecostillas'],
         ['Una armadura rara en campaña', CON_ESCUDO],
         ['Guardián prismático', PRISMA + ' Lo lleva el 77 %.']
       ],

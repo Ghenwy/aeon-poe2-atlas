@@ -1,12 +1,14 @@
 /* Los espectros que recomendamos, dónde está cada uno y cuáles no son lo que parecen. De aquí salen guias/espectros.html y el «dónde se captura» de cada guía.
    El orden lo ponen las cuentas de espectros.cjs: daño por punto de Espíritu, y 100 es la Guardia vaal. En «sin-medir» están los que tienen un ataque que no sale en los datos, o cuyo daño depende de cuántos proyectiles acierten: esos no llevan número.
    Cada sitio está en los datos del juego y en la hoja de la wiki de espectros, que lo ha comprobado en partida. La nota resume lo que cuentan sus probadores y lo que dicen los datos.
+   En «ayudan» están los que no van por lo que pegan: tampoco llevan número.
    quienes: la criatura y, si la hay, otra con los mismos números. t: sus claves en tropas.cjs. zonas: por su nombre en inglés, como en lugares.cjs. donde: si no sale en la campaña */
 const S = require('./espectros.cjs'), { zona } = require('./lugares.cjs'), { TROPAS } = require('./tropas.cjs');
 const GRUPOS = {
   mejor: ['El mejor', ''],
   'muy-buenos': ['Muy buenos', 'La mitad de daño que una Guardia por el mismo Espíritu, y aun así por delante de todos los demás.'],
   'a-mano': ['Buenos, según por dónde vayas', 'Entre estos hay poca diferencia. Quédate con el que te pille de camino.'],
+  ayudan: ['Los que ayudan', 'No van por lo que pegan, sino por lo que hacen por los demás. Llevar uno te quita, según tu ejército, entre un 2 y un 8 % del daño.'],
   'sin-medir': ['Los que otros defienden y no sabemos medir', 'A sus datos les falta un ataque, o su daño depende de cuántos proyectiles acierten. No les ponemos número: te decimos quién los lleva.']
 };
 // gente: personajes que llevan esa criatura, no su gemela, en la clasificación de poe.ninja el día de GENTE
@@ -32,6 +34,10 @@ const LISTA = [
     nota: 'De los más baratos. Vuela: llega a todas partes y no ocupa sitio alrededor de un jefe.' },
   { grupo: 'a-mano', id: 'enjambre-de-plaga', gente: 10, quienes: [{ es: 'Enjambre de plaga', en: 'Plague Swarm', de: 'PlagueSwarm', t: ['plaga'], zonas: ['Mawdun Quarry', 'Dreadnought'] }],
     nota: 'Lo mismo que la Avispa abrumadora, dos actos antes: vuela, cuesta poco y pega igual.' },
+  { grupo: 'ayudan', id: 'rompecostillas', quienes: [{ es: 'Rompecostillas', en: 'Ribrattle', coste: 27, zonas: ['Freythorn'] }],
+    nota: 'Maldice a todo lo que se le acerca. En cada zona le toca una maldición, al azar: el enemigo pega un 60 % menos, va un 30 % más lento o pierde un 30 % de resistencia al caos. Dos o tres juntos pueden sumar maldiciones distintas. A un jefe le hacen menos efecto. Tiene que ser el de Villafrey, porque el de otras zonas no maldice. Anda muy despacio.' },
+  { grupo: 'ayudan', id: 'entusiasta-portaestandarte', gente: 95, quienes: [{ es: 'Entusiasta portaestandarte', en: 'Bannerbearing Zealot', de: 'VaalZealotDaggersBannerPatrolSpectre', zonas: ['Aggorat'] }],
+    nota: 'Planta un estandarte que cura un 5 % de la vida por segundo a los aliados que estén al lado. Dura poco, y para que lo plante otra vez hay que volver a invocarlo: quien lo usa cambia de juego de armas. El Portador embalsamado vaal, de La cámara fundida, en el mismo acto, cura solo un 1 %, pero sin que hagas nada.' },
   { grupo: 'sin-medir', id: 'cosechador-de-plaga', gente: 1455, quienes: [{ es: 'Cosechador de plaga', en: 'Plague Harvester', de: 'PlagueBringer', t: ['recolector'], zonas: ['Dreadnought', 'Mawdun Quarry'] }, { es: 'Avispa gigante', en: 'Gargantuan Wasp', de: 'TwilightOrderPlagueBringer', zonas: ['Arastas'] }],
     nota: 'El que más llevan los ejércitos de la clasificación. Corre, tiene el doble de vida que una Guardia y se cura al pegar. Es para el final del todo: Maxroll cambia la Guardia por él desde el nivel 92, con un cinturón que hace que los golpes de tus esbirros salpiquen.' },
   { grupo: 'sin-medir', id: 'fanatico-de-la-chispa', lejos: 1, gente: 404, quienes: [{ es: 'Fanático de caos', en: 'Chaos Zealot', de: 'VaalFlayedSpearLightningUltimatium_', zonas: ['The Temple of Chaos'] }, { es: 'Fanático potenciado', en: 'Powered Zealot', de: 'VaalZealotSpearLightning', zonas: [], donde: 'mapas con grupos de vaal' }],
@@ -56,7 +62,7 @@ const TOPE = norma(fila('VaalGuardMortarLiving')), indice = f => norma(f) / TOPE
 let puesto = 0;
 for (const x of LISTA) {
   const [q] = x.quienes; for (const c of x.quienes) { c.sitios = c.zonas.map(zona); c.nivel = Math.min(...c.sitios.map(z => z.nivel)); }
-  x.coste = q.coste || S.coste(fila(q.de).m.spectreReservation); x.daño = x.grupo === 'sin-medir' ? null : Math.round(indice(fila(q.de)));
+  x.coste = q.coste || S.coste(fila(q.de).m.spectreReservation); x.daño = ['ayudan', 'sin-medir'].includes(x.grupo) ? null : Math.round(indice(fila(q.de)));
   x.desde = Math.max(DESDE, Math.min(...x.quienes.map(c => c.nivel))); x.puesto = x.daño ? ++puesto : null;
 }
 const enumera = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l.at(-1);

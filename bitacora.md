@@ -689,3 +689,21 @@ Ghenwy miró la web en su móvil: se ve muy bien, pero no encontraba qué monstr
 **La cuarta ascendencia.** La etapa de mapas cuenta con las cuatro, y «A tu nivel» la enseñaba desde el 65. La cuarta pide una barya de genio de nivel 75. De lo que cambia el tamaño del ejército, solo sale de ella Voluntad de Beidat, con unos 70 de Espíritu. `deMapas`, en `subida.cjs`, hace la misma cuenta sin ella hasta el 75. Las notas del ejército no cambian: salen de la campaña y del final.
 
 **Sin comprobar.** El Prisma no lo hemos llevado. Que sus niveles se sumen a los del cetro y el amuleto lo dice su texto, y así lo cuenta Path of Building.
+
+## 26-12-2026 · Espectros que ayudan
+
+La lista solo ordenaba por daño. Se han buscado en los datos del juego todos los espectros que maldicen o dan algo a sus aliados, y en la hoja de la wiki los que sus probadores llaman de apoyo.
+
+| Espectro | Qué hace | Decisión |
+|---|---|---|
+| Rompecostillas, de Villafrey | Un aura con una de tres maldiciones, al azar en cada zona. Sus datos: 60 % menos de daño, 30 % más lento, 30 % menos de resistencia al caos | Entra. 27 de Espíritu, una Guardia vaal |
+| Entusiasta portaestandarte | Cura un 5 % de la vida por segundo. Lo dice la wiki: en los datos no sale. Lo llevan 95 personajes, más que ningún otro de apoyo | Entra, con su pega: el estandarte dura poco |
+| Portador embalsamado vaal | Lo mismo con un 1 %, sin hacer nada | Se nombra en la ficha del anterior |
+| Chamán serpiente | Un 30 % más de daño físico durante 4 de cada 6 segundos | Fuera: 84 de Espíritu, y contra un jefe la maldición hace la mitad |
+| Oficial de la Orden del Crepúsculo | Da daño de rayo a los aliados cercanos | Fuera hasta saber cuánto: su efecto no está en los datos |
+
+- Llevar un Rompecostillas cuesta entre un 2 y un 8 % del daño en campaña y en mapas, y hasta un 5 % al final. Sale de repetir las cuentas de los 22 ejércitos con uno puesto.
+- En las cuentas, dos especies de espectro valen ahora por un solo tipo de esbirro, como en el juego. No cambia ningún ejército: ninguno llevaba dos.
+- El consejo está solo en la Bruja. Un esqueleto no pega con los animales del Druida ni de la Cazadora.
+
+**Sin comprobar.** No lo hemos llevado. Sus datos admiten tres maldiciones de más, y quien lo probó dice que varios juntos las suman; si convive con la del Magus, no lo sabemos.

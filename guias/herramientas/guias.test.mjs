@@ -299,8 +299,10 @@ test('la ropa que recomienda cada clase es la que más aguanta con su árbol, y 
 const criaturas = () => lee('espectros.html').split('<li class="criatura"').slice(1).map(x => { const n = r => x.match(r)?.[1]; return {id: n(/id="([^"]+)"/), desde: +n(/data-n="(\d+)"/), puesto: +n(/class="puesto">(\d+)</) || null, daño: +n(/Daño <b>(\d+)</) || null, zonas: [...x.matchAll(/<b>(?:<span data-en="([^"]+)">)?([^<]+)(?:<\/span>)?<\/b>, acto (\d), nivel (\d+)/g)].map(([, en, es, acto, nivel]) => ({en: en || es, es, acto: +acto, nivel: +nivel}))}; });
 test('los espectros van de más a menos daño, y cada zona es la del juego: nombre, acto y nivel', async () => {
   const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), l = criaturas(), medidos = l.filter(x => x.puesto); let vistas = 0;
-  assert.equal(l.length, 15); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
+  assert.equal(l.length, 17); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
   assert.ok(l.filter(x => !x.puesto).every(x => !x.daño), 'un espectro sin medir lleva número');
+  // El Rompecostillas que maldice es solo el de Villafrey. Los que ayudan no salen como «el mejor que puedes capturar», que se elige por data-sitio
+  assert.deepEqual(['rompecostillas', 'entusiasta-portaestandarte'].map(id => l.find(x => x.id === id).zonas.map(z => z.en)), [['Freythorn'], ['Aggorat']]); assert.equal((lee('espectros.html').match(/data-sitio=/g) || []).length, medidos.length);
   for (const x of l) { assert.ok(x.zonas.length, x.id); assert.ok(x.desde >= 22 && x.desde <= Math.max(22, ...x.zonas.map(z => z.nivel)), `${x.id}: desde el ${x.desde}`);
     for (const z of x.zonas) { const acto = zonas.findIndex(a => a.some(([, , en]) => en === z.en)), [id, es] = zonas[acto]?.find(([, , en]) => en === z.en) || []; if (!id) { assert.equal(z.en, 'Library of Kamasa'); continue; } assert.deepEqual([z.es, z.acto, z.nivel], [es, acto + 1, niveles.level(id)], x.id); vistas++; } }
   assert.ok(vistas >= 18, String(vistas));
