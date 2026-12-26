@@ -2,17 +2,19 @@
 //   node herramientas/revisar.mjs                    lo que hay ahora en la carpeta y no está ignorado
 //   node herramientas/revisar.mjs --historial [rango] cada commit: mensaje, autor y archivos
 //   node herramientas/revisar.mjs --carpeta _web      una carpeta ya preparada para publicar
+//   node herramientas/revisar.mjs --programa a.exe    un ejecutable antes de repartirlo
 // El gancho .githooks/pre-push lo llama solo en cada subida. Política completa en docs/privacidad.md.
 import {spawnSync} from 'node:child_process';
 import {readFileSync, readdirSync, realpathSync} from 'node:fs';
 import {hostname, userInfo} from 'node:os';
-import {join, relative} from 'node:path';
+import {basename, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const RUTA_USUARIO = /[A-Za-z]:(?:\\\\|[\\/])Users(?:\\\\|[\\/])[\p{L}\p{N}_-][^\s"'`<>|*?]*/giu;
 const RUTA_WINDOWS = /(?<![\p{L}\p{N}_\\])(?:[A-Za-z]:(?:\\\\|\\)|[A-Z]:\/)(?!(?:Program Files|ProgramData|Windows|Users)(?![\p{L}\p{N}_]))[\p{L}\p{N}_.][^\s"'`<>|*?]*/gu;
 const RUTA_UNIX = /(?<![\p{L}\p{N}_.~-])\/(?:home|Users|(?:mnt\/)?[a-z]\/Users)\/(?![<%$.…])[\p{L}\p{N}_.-]+/gu;
 const RUTA_EN_BINARIO = /[A-Za-z]:[\\/]Users[\\/][\w.-]+/g;
+const RUTA_EN_PROGRAMA = /(?<![A-Za-z0-9])[A-Za-z]:[\\/](?:[\w. -]+[\\/]){2,}[\w. -]+/g; // dos carpetas: con menos saltan bytes sueltos
 const CORREO_PUBLICO = /^(?:noreply@(?:github|anthropic)\.com|git@github\.com|.+@users\.noreply\.github\.com|.+@example\.(?:com|org|net))$/i;
 const ip = m => m.split('.').every(n => +n < 256) && !/^(?:127\.|0\.0\.0\.0)/.test(m);
 
@@ -39,11 +41,12 @@ const IMAGEN = /\.(?:jpe?g|png|webp|gif|avif|bmp|tiff?)$/i;
 const CARPETAS_DE_IMAGEN = /^(?:pathfinder\/(?:assets|docs\/previews)|portal\/img|guias\/img|docs\/img)\//;
 
 const escapa = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const palabra = n => new RegExp('(?<![\\p{L}\\p{N}_])' + escapa(n) + '(?![\\p{L}\\p{N}_])', 'giu');
 const muestra = m => m.slice(0, 3) + '… (' + m.length + ' caracteres)';
 
 export function revisarTexto(texto, identidad) {
   const reglas = [...REGLAS, ...identidad.filter(n => n.length > 3).map(n =>
-    ['nombre de este equipo o usuario', new RegExp('(?<![\\p{L}\\p{N}_])' + escapa(n) + '(?![\\p{L}\\p{N}_])', 'giu')])];
+    ['nombre de este equipo o usuario', palabra(n)])];
   const hallazgos = [];
   for (const [regla, patron, vale = () => true] of reglas)
     texto = texto.replace(patron, (m, ...resto) => {
@@ -82,6 +85,14 @@ export function revisarArchivo(ruta, datos, identidad, {publicada = false} = {})
   if (datos.subarray(0, 8000).includes(0))
     return (datos.toString('latin1').match(RUTA_EN_BINARIO) ?? []).map(m => ({regla: 'ruta de un PC', linea: 0, muestra: muestra(m)}));
   return revisarTexto(datos.toString('utf8'), identidad);
+}
+
+// Un compilador deja dentro del programa las carpetas donde trabajó, con el nombre de quien compila.
+// Windows guarda parte de los textos en dos bytes por letra, y pueden empezar en posición impar.
+export function revisarPrograma(datos, identidad) {
+  const textos = [datos.toString('latin1'), datos.toString('utf16le'), datos.subarray(1).toString('utf16le')];
+  const reglas = [['ruta de un PC', RUTA_EN_PROGRAMA], ...identidad.filter(n => n.length > 3).map(n => ['nombre de este equipo o usuario', palabra(n)])];
+  return reglas.flatMap(([regla, patron]) => textos.flatMap(t => t.match(patron) ?? []).map(m => ({regla, linea: 0, muestra: muestra(m)})));
 }
 
 const git = (args, input) => {
@@ -135,6 +146,7 @@ function principal([modo, ...resto]) {
   const identidad = process.env.CI ? [] : [userInfo().username, hostname()];
   let r;
   if (modo === '--carpeta') r = revisarCarpeta(resto[0], identidad);
+  else if (modo === '--programa') r = {total: '1 programa', hallazgos: revisarPrograma(readFileSync(resto[0]), identidad).map(h => ({...h, donde: basename(resto[0])}))};
   else if (modo === '--historial') r = revisarHistorial(resto.length ? resto : ['HEAD'], identidad);
   else if (modo === '--pre-push') {
     const nuevos = readFileSync(0, 'utf8').split('\n').map(l => l.split(' ')[1]).filter(id => id && !/^0+$/.test(id));

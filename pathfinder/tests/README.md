@@ -1,5 +1,17 @@
 # Repetir la verificación
 
+## La descarga de Windows
+
+`node --test tests/package.test.js` comprueba qué se queda fuera, qué licencias entran y que los textos dicen lo mismo. `node tools/package.mjs` monta el ZIP y se para si encuentra algo que no se reparte o rutas del PC.
+
+La compilación definitiva no conoce `--test-hidden` y guarda sus datos donde el programa de verdad. En un PC donde ya se use AEON, dale antes otro identificador:
+
+```powershell
+$env:TAURI_CONFIG = '{"identifier":"dev.ghenwy.aeonpathfinder.ensayo"}'
+node tools/package.mjs
+python tests/desktop_smoke.py "desktop/target/descarga/zip/AEON PathFinder.exe"
+```
+
 ## Siguiente pasiva
 
 `node --test tests/next.test.js` pregunta por todas las guías con registros inventados. `python tests/e2e/next.py` comprueba que viene apagada, el aviso al subir de nivel, el punto gastado, quien se sale de la guía, la clase sin guía y tres anchuras. Sirve `dist/`, preparado con `--native`, por HTTP, porque una página abierta como archivo no puede crear un hilo. Con la ruta del ejecutable usa el lector nativo con un `Client.txt` inventado. En Rust, `trees_keep_passives_and_levels_without_names_or_chat` cubre lo que sale del registro.
