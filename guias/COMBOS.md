@@ -183,7 +183,6 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 4. Con Furia III, ¿el enjambre muestra Furia?
 5. Con el Chamán, ata dos animales distintos y ponles Congregación. ¿Sube el daño en la ficha al sacar el segundo?
 6. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
-7. En La ciudad perdida, en el acto 2, captura un Soldado de terracota de los que saltan en emboscada. ¿Cuánto Espíritu pide? Path of Building dice 16 para esa versión y 53 para la normal, y con la rebaja de la 1.0 quedaría en unos 10: cabrían más de cincuenta. Mira también si te siguen, porque en los datos son muy lentos.
 
 ## Para quien mantiene las guías
 

@@ -398,12 +398,12 @@ Las Guardias vaal ganan y no entran: son el ejército de la Bruja. La guía lo d
 
 Dos niveles más para lo que pide Inteligencia y un 26 % de eficiencia de reserva para el espectro valen más que el estandarte y la artillería, que solo cuentan contra jefes. Los dos ejércitos comparten árbol: el que se buscó para el Legionario le sienta mejor al Estratega que los suyos.
 
-**Otros soldados, comparados con los granaderos.** Degolladores azak, 65; Cazadores orok, 52; Lanceros azak, 51; Soldados desenterrados, 49; Arbalesteros levantados y Soldados del crepúsculo, 40; Lanzadoras de jabalina faridun, 38; Guerreros ancestrales, 37; Ejecutores vaal, 35; Oficiales del crepúsculo, 31. La Manada de lobos no mueve la cuenta más de un 3 %.
+**Otros soldados, comparados con los granaderos.** Degolladores azak, 65; Soldados de terracota, 55; Cazadores orok, 52; Lanceros azak, 51; Soldados desenterrados, 49; Arbalesteros levantados y Soldados del crepúsculo, 40; Lanzadoras de jabalina faridun, 38; Guerreros ancestrales, 37; Ejecutores vaal, 35; Oficiales del crepúsculo, 31. La Manada de lobos no mueve la cuenta más de un 3 %.
 
 **Cambios en el simulador.** El Estandarte de guerra cuenta el tiempo que está plantado, con lo que alargan sus asistencias y sus pasivas. No es una habilidad de esbirros, así que la eficiencia de reserva de esbirros no le llega. La escuadra de artillería entra como tropa que solo obedece órdenes.
 
 **A tener en cuenta.** El inicio del Mercenario está a 31 nodos de atributo de la primera pasiva de esbirros. Por eso la guía manda subir con la ballesta hasta la segunda ascendencia. El estandarte se deja a nivel 4, porque lo que da no crece con el nivel. Los porcentajes de uso son del 26-12-2026.
 
-**Sin comprobar.** Nada se ha jugado. Lo primero que hay que mirar: cuántas granadas dan de verdad al mismo enemigo, y cuánto Espíritu pide un Soldado de terracota de los que saltan en emboscada. Si son 10, hay un ejército nuevo.
+**Sin comprobar.** Nada se ha jugado. Lo primero que hay que mirar: cuántas granadas dan de verdad al mismo enemigo.
 
 **Siguiente paso.** El Guerrero. Primer vistazo: su arma viviente sola pega muy poco, y sus piedras y espíritus ancestrales piden atacar o plantar tótems sin parar. Hay que buscarle tropa.
