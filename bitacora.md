@@ -355,3 +355,21 @@ Las Guardias vaal ganan y no entran: son el ejército de la Bruja. La guía lo d
 **Lo que compensa.** Con Disparo múltiple II, el Pirómano sí tira tres bombas. Entra como quinta asistencia, en lugar de Armamento elemental II.
 
 **Para que no se repita.** Una prueba compara lo que contamos por la calidad de cada tropa con los datos del juego.
+
+## 26-12-2026 · Firefox, Safari y el móvil
+
+**De dónde sale.** Nadie había abierto la web fuera de Chrome. Ghenwy autorizó descargar Firefox 141 y WebKit 26, el motor de Safari, en la carpeta de herramientas.
+
+**Qué se encontró.**
+
+- En Safari, los retratos de la tabla de ejércitos crecían hasta tapar el texto. La imagen ya no cuenta para el alto de su marco.
+- En Firefox la portada iba a 15 fotogramas por segundo. Tardaba 38 milisegundos en dibujar el ejército con el procesador, y la máscara que funde la escena con el muro obligaba a recomponerlo todo cada vez.
+- En una pantalla de 180 Hz se dibujaba 180 veces por segundo.
+
+**Decisión.** El ejército se dibuja con WebGL. Son las mismas órdenes que en 2D, así que quien añada una figura no nota la diferencia, y sin gráfica se vuelve al 2D. Cada lienzo se funde solo. Ningún bucle pasa de 60 dibujos por segundo, y en reposo van a 30. Un equipo lento baja la resolución y luego deja la luz quieta en unos ocho segundos.
+
+**Figuras medianas.** `img/legion/media` guarda cada figura a mitad de tamaño. Las usan el móvil y las pantallas de hasta 1080p. Las escribe `empaqueta.py`.
+
+**Comprobado.** Las posiciones de todos los elementos de nueve páginas en los dos motores, comparadas con Chrome a 390 y 1440 píxeles. Y todos los botones de esas páginas en Firefox.
+
+**Sin comprobar.** Un iPhone de verdad, y Firefox con su propia ventana y la gráfica del equipo.

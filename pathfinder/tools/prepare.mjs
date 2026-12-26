@@ -21,13 +21,13 @@ if(native)windows.push('src/next.js','src/next-worker.js','src/next-panel.js','s
 // Lo común de AEON (../portal): estilos, letra, piezas de hierro y luz. Va dentro, en portal/, para que la carpeta funcione sola.
 // Al publicar la web, componer-web.mjs quita esta copia y enlaza la de la raíz.
 const comun=['css/aeon.css','js/aeon.js','js/talla.js','js/resumen.js',...['400-normal','400-italic','600-normal','gotisch'].map(f=>'fonts/grenze-'+f+'.woff2'),
-  ...['losa','placa','marco','calavera','orbe','nodo_on','nodo_off'].map(f=>'img/ui/'+f+'.webp'),
-  ...native?[]:['js/escena.js','js/datos-escenas.js','img/pathfinder.jpg','img/ui/remate.webp','img/legion/nave_f.webp','img/legion/nave_h.webp','img/legion/llama.webp']];
+  ...['losa','placa','marco','calavera','orbe','nodo_on','nodo_off'].map(f=>'img/ui/'+f+'.webp'),'img/pathfinder.jpg',
+  ...native?[]:['js/escena.js','js/datos-escenas.js','img/ui/remate.webp','img/legion/nave_f.webp','img/legion/nave_h.webp','img/legion/llama.webp']];
 rmSync(out,{recursive:true,force:true});
 for(const name of comun)cpSync('../portal/'+name,out+'/portal/'+name);
 for(const name of next)cpSync('../'+name,out+'/'+name);
-for(const name of ['','/src','/assets']) mkdirSync(out+name,{recursive:true});
-for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/field.js','src/field-panel.js','src/guide.js','src/guide.css','src/lab.css','src/app.js','src/patterns.js','src/ford.js','src/engine.js','src/fixture.js','assets/atlas.jpg',
+for(const name of ['','/src']) mkdirSync(out+name,{recursive:true});
+for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src/landmarks.js','src/field.js','src/field-panel.js','src/guide.js','src/guide.css','src/lab.css','src/app.js','src/patterns.js','src/ford.js','src/engine.js','src/fixture.js',
   'src/progress.js','src/navigation.js','src/catalog.js','src/atlas-panel.js','src/itineraries.js','src/mission.js',
   'src/companion.js','src/companion.css','src/instrument.js',
   'src/areas.js','src/permanents.js','src/permanents-panel.js','src/permanents.css','src/journal.js','src/left.js','src/left-panel.js','src/mission.css',...windows,...extra]) {

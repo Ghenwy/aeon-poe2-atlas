@@ -1,5 +1,6 @@
 """PNG de Blender -> WebP recortado para la web + js/datos-renders.js"""
 from rutas import TALLER,PORTAL
+from mediana import guarda
 import json,os,glob,sys
 from pathlib import Path
 from PIL import Image
@@ -76,9 +77,9 @@ for j in sorted(glob.glob(S+'*.json')):
         # pie: centro horizontal del encuadre y apoyo a la altura del suelo (los cráneos, su centro)
         p['pie']=[[.5,.5]] if base=='crane' else [[.5,(a[3]-(.02*H if base!='sabueso' else .045*H))/H]]
     D[n]=dict(w=w,h=al,alto=round(ALTO[base]*al/H,4),**{k:[[round((x*W-b[0])/w,4),round((y*H-b[1])/al,4)] for x,y in v] for k,v in p.items()})
-    f.crop(b).save(O+n+'_f.webp',quality=82,method=6,alpha_quality=90)
+    f.crop(b).save(O+n+'_f.webp',quality=82,method=6,alpha_quality=90);guarda(f.crop(b),n+'_f')
     # la toma de fuego se suma: basta el color sobre negro, con su alfa para que no manche
-    h.crop(b).save(O+n+'_h.webp',quality=80,method=6,alpha_quality=80)
+    h.crop(b).save(O+n+'_h.webp',quality=80,method=6,alpha_quality=80);guarda(h.crop(b),n+'_h')
 L=[] if coleccion else sorted(glob.glob(TALLER+'/out/ll/*.png'))
 if L:
     fr=[Image.open(x).convert('RGB') for x in L];w,h=fr[0].size;t=Image.new('RGBA',(w*len(fr),h))

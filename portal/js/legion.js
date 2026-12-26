@@ -22,14 +22,16 @@
 
   /* ---------- Imágenes ---------- */
   const cache = new Map();
-  function imagen(n) {
-    if (!cache.has(n)) cache.set(n, new Promise((bien, mal) => {
+  // Las figuras están también a mitad de tamaño, en media/. Si falta la mediana vale la grande.
+  function imagen(n, mediana) {
+    const ruta = (mediana === true ? "media/" : "") + n;
+    if (!cache.has(ruta)) cache.set(ruta, new Promise((bien, mal) => {
       const i = new Image();
       i.onload = () => bien(i);
-      i.onerror = () => mal(new Error("No se pudo cargar " + n));
-      i.src = RUTA + n + ".webp";
+      i.onerror = () => mediana === true ? imagen(n).then(bien, mal) : mal(new Error("No se pudo cargar " + n));
+      i.src = RUTA + ruta + ".webp";
     }));
-    return cache.get(n);
+    return cache.get(ruta);
   }
 
   /* ---------- Bruma delante de la tropa ---------- */
@@ -87,9 +89,10 @@ void main(){
 
   /* ---------- Brillos sueltos: ojos, halos y pavesas ---------- */
   /* El pincel: las órdenes del lienzo 2D que usa el ejército, hechas con la gráfica. Son unas 700 piezas por fotograma, y en 2D
-     Firefox las calcula con el procesador en cuanto llevan escala o balanceo. Sin gráfica devuelve null y se dibuja en 2D. */
+     Firefox las calcula con el procesador en cuanto llevan escala o balanceo. Sin gráfica devuelve null y se dibuja en 2D.
+     También al abrir la página con doble clic: ahí el navegador no deja pasar las imágenes a la gráfica. */
   function pincel(l, alVolver) {
-    const m = window.Aeon && Aeon.nivel() !== "apagadas" ? Aeon.lienzo(l) : null;
+    const m = window.Aeon && Aeon.nivel() !== "apagadas" && location.protocol !== "file:" ? Aeon.lienzo(l) : null;
     if (!m) return null;
     const { gl, programa, textura } = m, MAX = 3000, V = new Float32Array(MAX * 30), LADOS = [[0, 0], [1, 0], [0, 1], [0, 1], [1, 0], [1, 1]];
     let P, texturas, tandas = [], n = 0, vez = 0, ruta = null, pila = [], e = { m: [1, 0, 0, 1, 0, 0], alfa: 1, suma: false, corte: null };
@@ -377,18 +380,25 @@ void main(){
       }
     }
 
+    // El suelo de la primera fila se apoya en el borde superior del panel de mando.
+    const suelo = (r) => cfg.mando ? cfg.mando.getBoundingClientRect().top - r.top + 6 : r.height * cfg.suelo;
+    // En el móvil la escena se encoge para dejar el texto encima, sobre fondo oscuro.
+    const altura = (r, f) => Math.max((suelo(r) / FILAS[3].y) * (r.width < 760 && !cfg.sinTexto ? 0.74 : 1), (r.width * Math.max(f, 1 - f) * 2) / PROPORCION);
+    // En un móvil y en una pantalla normal las figuras miden menos de la mitad que su render: basta la mediana, que pesa la mitad
+    const basta = (r = caja.getBoundingClientRect()) => r.width < 760 || altura(r, cfg.foco) * Math.min(devicePixelRatio || 1, tope) <= 1100;
+    let mediana = basta();
+
     function medir() {
       const r = caja.getBoundingClientRect();
       if (!r.width || !r.height || !listo) return;
+      if (mediana && !basta(r)) {
+        mediana = false;
+        for (const n in img) if (n !== "llama") cargar(n, true).then(() => { crear(); pedir(); });
+      }
       dpr = Math.min(devicePixelRatio || 1, tope);
       foco = r.width < 760 ? 0.5 : cfg.foco;
       caja.style.setProperty("--foco", foco * 100 + "%");
-      // El suelo de la primera fila se apoya en el borde superior del panel de mando.
-      const suelo = cfg.mando ? cfg.mando.getBoundingClientRect().top - r.top + 6 : r.height * cfg.suelo;
-      // En el móvil la escena se encoge para dejar el texto encima, sobre fondo oscuro.
-      const estrecho = r.width < 760 && !cfg.sinTexto;
-      const alto = Math.max((suelo / FILAS[3].y) * (estrecho ? 0.74 : 1), (r.width * Math.max(foco, 1 - foco) * 2) / PROPORCION);
-      const tapa = suelo - alto * FILAS[3].y;
+      const alto = altura(r, foco), tapa = suelo(r) - alto * FILAS[3].y;
       for (const n of [nave, brasas]) Object.assign(n.style, { height: alto + "px", width: alto * PROPORCION + "px", top: tapa + "px", left: r.width * foco - (alto * PROPORCION) / 2 + "px" });
       const F = Math.min(1, (tapa + alto) / r.height);
       caja.style.setProperty("--fin", F * 100 + "%");
@@ -459,7 +469,7 @@ void main(){
       if (f.fila < 2) return;
       c.save();
       c.beginPath();
-      c.rect(0, f.y, W, f.talla * 0.75);
+      c.rect(-W, f.y, 3 * W, f.talla * 0.75); // de sobra por los lados: la cámara lo mueve
       c.clip();
       c.translate(f.x, f.y);
       c.scale(f.voltea ? -1 : 1, -0.62);
@@ -511,7 +521,7 @@ void main(){
       apoyo(f, e * e, calor);
       c.save();
       c.beginPath();
-      c.rect(0, 0, W, f.y + f.talla * 0.09);
+      c.rect(-W, 0, 3 * W, f.y + f.talla * 0.09);
       c.clip();
       c.translate(f.x + tiembla, f.y + hunde);
       c.transform(f.voltea ? -1 : 1, 0, quieto.matches ? 0 : Math.sin(t * 1.1 + f.fase) * 0.008, 1, 0, 0);
@@ -608,7 +618,7 @@ void main(){
     const pedir = () => { if (!pedido && listo) pedido = requestAnimationFrame(pintar); };
 
     // Si falta un render, la escena sale con los demás en lugar de quedarse a oscuras.
-    const cargar = async (n) => { img[n] ??= await imagen(n); };
+    const cargar = async (n, otra) => { if (otra || !img[n]) img[n] = await imagen(n, mediana && n !== "llama"); };
     const traer = async (tropas) => {
       const pedidos = [...(quien ? [quien] : []), ...tropas.flatMap((k) => MODELOS[k] ?? [])];
       await Promise.allSettled([...(tropas.some(arde) ? [cargar("llama")] : []), ...pedidos.map((n) => Promise.all([cargar(n + "_f"), cargar(n + "_h")]))]);

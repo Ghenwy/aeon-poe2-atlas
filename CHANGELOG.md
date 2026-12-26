@@ -10,7 +10,11 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **El Druida va al frente de sus ejércitos,** en la portada y en su página.
 - La misma bestia lleva luz verde si la has domado y violeta si la llevas de espectro.
 - Quedan como llama tres tropas: el recipiente de espíritu, el elemental de sangre y el genio de arena.
+- **La portada va fluida también en Firefox.** El ejército lo dibuja ahora la gráfica, no el procesador. Y en pantallas de 144 Hz o más ya no se dibuja el triple para nada.
 - **Si el equipo va justo, la luz se para un rato y vuelve sola.** Antes se quedaba quieta hasta recargar la página.
+- **Corregido en el iPhone.** Los retratos de la tabla de ejércitos tapaban el texto de al lado.
+- En los móviles estrechos caben enteros los botones de etapa y el nombre del ejército.
+- **Pesa casi la mitad en el móvil.** La portada pasa de 2,9 MB a 1,6, y PathFinder ya no baja dos veces la misma ilustración.
 - Al pegar un enlace en Discord, Reddit o WhatsApp sale una imagen de esa página, y cada pestaña lleva el icono de AEON.
 
 ### Guías

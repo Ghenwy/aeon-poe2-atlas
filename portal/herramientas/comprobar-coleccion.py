@@ -53,6 +53,8 @@ def comprobar_coleccion(t, reducido):
     t.locator('#figura').scroll_into_view_if_needed()
     t.wait_for_function("document.querySelector('#figura').dataset.modelo === 'escarcha0'")
     t.wait_for_timeout(180)
+    t.evaluate('Aeon.calma(true)')  # el muro se mueve detrás de la figura, y no es lo que se mide
+    t.wait_for_timeout(120)
     def cambia():
         a = t.locator('#figura').screenshot()
         t.wait_for_timeout(190)

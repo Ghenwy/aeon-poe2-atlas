@@ -13,7 +13,7 @@ main p{max-width:74ch}
 
 /* Entrada: la ilustración, con profundidad, y la mesa de ruta apoyada en su borde */
 .hero{margin:0 calc(-1*var(--margen));min-height:clamp(420px,60svh,600px);padding-bottom:128px}
-.hero>.escena-fondo::before{background:url(../assets/atlas.jpg) 60% 55%/cover}
+.hero>.escena-fondo::before{background:url(../../portal/img/pathfinder.jpg) 60% 55%/cover}
 .hero>.escena-fondo::after{background:linear-gradient(90deg,#05090ae6 4%,#05090a80 32%,transparent 56%),linear-gradient(#05090ab3,transparent 190px)}
 .bar{position:relative;z-index:2;margin:-74px 0 22px;padding:16px 22px 18px;border:1px solid #37453f;border-radius:3px;background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918f2,#0a1010f7);box-shadow:0 26px 50px -26px #000,inset 0 1px 0 #ffffff1f}
 .bar label{display:grid;gap:4px;font-size:16px;color:var(--ceniza)}

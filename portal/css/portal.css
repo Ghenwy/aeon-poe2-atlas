@@ -85,8 +85,9 @@
 .pasos{margin:30px 0 20px;padding-left:1.2em;display:grid;gap:6px;max-width:66ch}.pasos li::marker{color:var(--oro);font-weight:600}
 .mejoras{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:7px;text-shadow:0 1px 8px #000}.mejoras li{color:var(--hueso)}.mejoras li::before{color:var(--oro);flex:none}
 
-/* Franja de PathFinder */
-.puerta{position:relative;min-height:min(640px,86vh);display:grid;align-items:center;background:linear-gradient(90deg,#060b0be0,#060b0b66 45%,transparent 70%),url(../img/pathfinder.jpg) 70% 50%/cover}
+/* Franja de PathFinder. Está al final y su ilustración pesa 285 KB: portada.js la pide al acercarse */
+.puerta{--vista:none}.puerta.cerca{--vista:url(../img/pathfinder.jpg)}
+.puerta{position:relative;min-height:min(640px,86vh);display:grid;align-items:center;background:linear-gradient(90deg,#060b0be0,#060b0b66 45%,transparent 70%),var(--vista) 70% 50%/cover #060b0b}
 .puerta .dentro{padding:80px 0}.puerta p{margin:18px 0 26px;max-width:38ch;text-shadow:0 1px 10px #000}
 
 @media (max-width:1000px){
@@ -107,6 +108,6 @@
   .elige{gap:6px}.elige .redondo{width:34px}.elige a{font-size:22px}.elige span{font-size:15px}
   .camino svg{width:64px}.camino li{padding-left:80px}
   .tropas{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:6px}.tropa-b:last-child:nth-child(odd){grid-column:1/-1}.tropa-b{min-height:66px;padding:5px 9px 6px}.tropa-b b{font-size:27px}
-  .puerta{background:linear-gradient(0deg,#060b0bf2 30%,#060b0b55 75%,transparent),url(../img/pathfinder.jpg) 78% 50%/cover;align-items:end}
+  .puerta{background:linear-gradient(0deg,#060b0bf2 30%,#060b0b55 75%,transparent),var(--vista) 78% 50%/cover #060b0b;align-items:end}
 }
 @media (max-width:350px){.mando .etapas button{font-size:14.5px;padding-inline:2px}}
