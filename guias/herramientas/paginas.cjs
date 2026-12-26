@@ -53,7 +53,7 @@ ${porEtapas(filas, `<tfoot><tr><th scope="row">Total</th>${ETAPAS.map(e => `<td>
 /* Mientras subes: el Espíritu y la tropa que tocan a cada nivel. Uno en el que no cambia nada no sale */
 const CORTO = { misiones: 'jefes', cetro: 'cetro', 'Amanecer envolvente': 'Amanecer', 'Runa de la floración': 'runa', 'Flujo sagrado': 'viales vacíos', 'nodo del Estratega': 'ascendencia', 'Tributo a Utula': 'ascendencia', arbol: 'árbol' }, enumera = l => l.join(', ').replace(/, ([^,]*)$/, ' y $1');
 function niveles(b) {
-  const firma = f => f.filas.map(x => (x.grueso && !x.uno ? x.uds : '') + x.es).join(), filas = b.subida.filter((f, i, l) => !i || firma(f) !== firma(l[i - 1])), gigante = b.ruta.findIndex(p => p.en === 'Gigantic Following') + 1;
+  const firma = f => [f.espiritu, ...f.fuentes.map(x => x.de + x.n), ...f.filas.map(x => (x.grueso && !x.uno ? x.uds : '') + x.es)].join(), filas = b.subida.filter((f, i, l) => !i || firma(f) !== firma(l[i - 1])), gigante = b.ruta.findIndex(p => p.en === 'Gigantic Following') + 1;
   const tropa = f => { const con = f.filas.filter(x => !x.grueso && x.t !== 'guerrero' && x.t !== 'osamenta').map(x => x.es); return enumera(f.filas.filter(x => x.grueso).map(x => x.uno ? h(x.es) : `<b>${x.uds}</b> ${h(x.es)}`)) + (f.antes ? '<span>con tu arma de subir</span>' : con.length ? `<span>con ${h(enumera(con))}</span>` : ''); };
   return `<h4>¿Vas bien? Tu ejército, nivel a nivel</h4>
 <p>Lo que te cabe en campaña si sigues la ruta con el equipo de esta guía. ¿Llevas menos? Mira qué Espíritu te falta. Si tu nivel no sale, vale la línea de antes.</p>

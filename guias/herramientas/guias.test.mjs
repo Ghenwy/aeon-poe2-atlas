@@ -27,10 +27,11 @@ test('el día en que se monta el ejército, el árbol cubre el Timbre y Vincular
 });
 
 // La tabla de mientras subes y la etapa de campaña son la misma cuenta: la última línea tiene que llevar la misma tropa
+const niveles = id => { const html = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), ficha = html.slice(html.indexOf(`<article class="build" id="${id}"`)); return [...ficha.match(/<table class="cuentas niveles">[\s\S]*?<\/table>/)[0].matchAll(/<tr><th scope="row">(\d+)<\/th><td><b>(\d+)<\/b>.*?<\/td><td>(.*?)<\/td><\/tr>/g)].map(m => ({nivel: +m[1], espiritu: +m[2], tropa: m[3]})); };
 test('la tabla «¿Vas bien?» acaba en el ejército de campaña de cada guía', () => {
   for (const [id, b] of Object.entries(ventana.ATLAS.builds)) {
     if (!b.ejercito.campana.filas.length) continue;
-    const html = lee(`clases/${b.clase}.html`), ficha = html.slice(html.indexOf(`<article class="build" id="${id}"`)), filas = [...ficha.match(/<table class="cuentas niveles">[\s\S]*?<\/table>/)[0].matchAll(/<tr><th scope="row">(\d+)<\/th><td><b>(\d+)<\/b>.*?<\/td><td>(.*?)<\/td><\/tr>/g)].map(m => ({nivel: +m[1], espiritu: +m[2], tropa: m[3]}));
+    const filas = niveles(id);
     assert.ok(filas.length > 1 && filas.every((f, i) => !i || f.nivel > filas[i - 1].nivel), id);
     const {uds} = b.ejercito.campana.filas.findLast(f => f.uds && f.n === 'resto'), ultima = filas.at(-1).tropa.split('<span>')[0]; assert.ok(ultima.endsWith(`<b>${uds}</b> ${ultima.split('</b> ').at(-1)}`), `${id}: ${uds} en campaña y «${ultima}» en la tabla`);
   }
@@ -160,6 +161,14 @@ test('la tabla «¿Vas bien?» no cuenta en ninguna fila una pieza que todavía 
     for (const f of subida(id, b.ruta)) for (const en of f.piezas) { const o = ventana.EQUIPO.objetos[en]; assert.ok(o, en); assert.ok(o.nivel <= f.nivel, `${id}, nivel ${f.nivel}: ${en} pide ${o.nivel}`); vistas++; }
   }
   assert.ok(vistas > 300, `solo ${vistas}`);
+});
+// Pasó: al Herrero le faltaba el 38, donde cambia Amanecer envolvente por Tributo a Utula, porque le cabían los mismos soldados
+test('la tabla «¿Vas bien?» solo se salta un nivel si el Espíritu sigue igual', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {subida} = (await import('./subida.cjs')).default;
+  for (const [id, b] of Object.entries(B)) {
+    if (!ventana.ATLAS.builds[id].ejercito.campana.filas.length) continue;
+    const filas = niveles(id); for (const f of subida(id, b.ruta)) assert.equal(filas.findLast(x => x.nivel <= f.nivel).espiritu, f.espiritu, `${id}, nivel ${f.nivel}`);
+  }
 });
 // Pasó: el Chamán contaba desde el 22 la eficiencia de la Runa de la floración, que solo da Sabiduría de los maji, en el 38
 test('antes de la segunda ascendencia, la Runa de la floración no abarata los animales del Druida', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
