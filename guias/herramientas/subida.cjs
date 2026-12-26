@@ -20,7 +20,7 @@ const enIngles = de => UNICO[de] || ENGARCE[de], pide = de => UNICO[de] ? O.unic
 // De dónde sale un total de Espíritu: cada pieza, lo que suma un porcentaje sobre ellas y, si falta algo, el árbol
 const deDonde = ({ espiritu, pctEspiritu = [] }, total) => { const plano = espiritu.filter(x => x.n), suma = l => l.reduce((s, x) => s + x.n, 0), l = [...plano, ...pctEspiritu.map(x => ({ de: x.de, n: Math.round(suma(plano) * x.n / 100) }))], resto = total - suma(l); return resto > 0 ? [...l, { de: 'arbol', n: resto }] : l; };
 // La tropa de un cálculo, lista para contarla. grueso: la que se lleva el Espíritu que sobra. uno: no se cuenta de uno en uno
-const tropas = (r, plan, antes = false) => r.filas.map((f, i) => ({ t: f.t, uds: f.uds, coste: f.coste, grueso: antes || plan[i].n === 'resto' || !!TROPAS[f.t].pct || f.t === 'eterno', uno: antes || !!TROPAS[f.t].pct, es: plan[i].es || (TROPAS[f.t].pct || !VARIOS[f.t] ? f.es : VARIOS[f.t]) })).filter(f => f.uds);
+const tropas = (r, plan, antes = false) => r.filas.map((f, i) => ({ t: f.t, uds: f.uds, coste: f.coste, grueso: antes || plan[i].n === 'resto' || !!TROPAS[f.t].pct || f.t === 'eterno', uno: antes || !!TROPAS[f.t].pct, provisional: !!plan[i].es, es: plan[i].es || (TROPAS[f.t].pct || !VARIOS[f.t] ? f.es : VARIOS[f.t]) })).filter(f => f.uds);
 // Lo mismo que una fila de subida(), con el ejército ya calculado de mapas o del final
 const deEtapa = (id, ev, etapa, nivel) => { const q = builds[id].equipo[etapa], r = ev.ejercito[etapa]; return { nivel, antes: false, espiritu: r.espiritu, fuentes: deDonde(q, r.espiritu), filas: tropas(r, q.plan) }; };
 function subida(id, seq, niveles = NIVELES) {

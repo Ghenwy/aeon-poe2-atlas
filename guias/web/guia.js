@@ -44,9 +44,10 @@
     e.querySelector('[data-ver]').hidden = punto === undefined;
     const etapa = nivel < 65 ? 'campana' : nivel < 87 ? 'mapas' : 'final'; for (const l of todos('.llevar')) { l.hidden = l.dataset.etapa !== etapa; const o = [...l.children], puedes = ya(o).slice(0, 4), luego = o.filter(x => +x.dataset.n > nivel).sort((a, b) => a.dataset.n - b.dataset.n)[0]; for (const x of o) { x.hidden = x !== luego && !puedes.includes(x); x.classList.toggle('luego', x === luego); } }
   } };
-  const pon = n => { nivel = Math.max(1, Math.min(tope, n)); delJuego = false; try { localStorage.setItem(CLAVE, JSON.stringify({ ...lee(CLAVE), [clase]: { nivel, cuando: Date.now() } })); } catch {} pinta(); };
+  // guia: la que mirabas al ponerlo. La portada se abre con ella
+  const pon = (n, guia) => { nivel = Math.max(1, Math.min(tope, n)); delJuego = false; try { localStorage.setItem(CLAVE, JSON.stringify({ ...lee(CLAVE), [clase]: { nivel, guia, cuando: Date.now() } })); } catch {} pinta(); };
   for (const { e, cifras } of fichas) {
-    e.querySelector('input').addEventListener('input', ev => pon(+ev.target.value)); for (const b of e.querySelectorAll('[data-p]')) b.onclick = () => pon(nivel + +b.dataset.p);
+    const { id } = e.closest('.build'); e.querySelector('input').addEventListener('input', ev => pon(+ev.target.value, id)); for (const b of e.querySelectorAll('[data-p]')) b.onclick = () => pon(nivel + +b.dataset.p, id);
     e.querySelector('[data-ver]').onclick = () => { const arbol = document.getElementById(e.id.replace(/nivel$/, 'arbol')), r = arbol.querySelector('input[type=range]'); r.value = cifras[nivel - 1][0]; r.dispatchEvent(new Event('input')); arbol.scrollIntoView(); };
   }
   pinta();
