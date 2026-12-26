@@ -150,12 +150,17 @@ def comprobar_portada(t, reducido):
     assert '«Prueba»' in t.locator('#pendiente').inner_text()
     # Quien vuelve se encuentra su ejército y un botón a lo que le toca. Manda lo último: aquí, lo que puso a mano
     t.evaluate("""localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, ejercito: 'bruja-liche', leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Witch', nivel: 30 }] }));
-        localStorage.setItem('aeon-nivel', JSON.stringify({ Druid: { nivel: 42, guia: 'druida-hormiguero', cuando: +new Date('2026/12/27') } }))""")
+        localStorage.setItem('aeon-nivel', JSON.stringify({ Druid: { nivel: 42, guia: 'druida-jauria', cuando: +new Date('2026/12/27') } }))""")
     t.reload(wait_until='load')
-    assert t.locator('#ejercito').get_attribute('href').endswith('druida.html#druida-hormiguero')
+    assert t.locator('#ejercito').get_attribute('href').endswith('druida.html#druida-jauria')
     assert t.locator('#empezar').inner_text() == 'Seguir a nivel 42'
     t.locator('#empezar').click()
-    t.wait_for_url('**/guias/clases/druida.html#druida-hormiguero-nivel')
+    t.wait_for_url('**/guias/clases/druida.html#druida-jauria-nivel')
+    t.wait_for_load_state('load')
+    t.evaluate('document.fonts.ready')
+    t.wait_for_timeout(300)
+    arriba, margen = t.evaluate("[document.getElementById('druida-jauria-nivel').getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)]")
+    assert abs(arriba - margen) < 3, ('No cae en la ficha', arriba, margen)
 
 
 PAGINAS = {

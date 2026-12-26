@@ -364,7 +364,8 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
   .tabla{display:block;overflow-x:auto}
 }
 @media(max-width:360px){.cabecera,.viva .cabecera{column-gap:8px}.marca{font-size:17px;gap:6px;letter-spacing:.06em}.fase{padding:3px 7px 4px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* Cero, y no casi cero: con cualquier duración, lo que cambia de sitio tarda un fotograma y los saltos caen donde estaba */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:0s!important;animation-duration:.01ms!important}}
 @media(forced-colors:active){.medidas div::after,.pierde::after{background:Highlight;forced-color-adjust:none}}
 /* Esquina cortada de verdad donde el navegador ya sabe hacerla */
 @supports(corner-shape:bevel){

@@ -1,16 +1,3 @@
-// Una clase con varias guías enseña solo la elegida. Sin JavaScript se ven todas seguidas.
-(() => {
-  const builds = [...document.querySelectorAll('.build')], barra = document.querySelector('.pestanas'); let actual = builds[0];
-  const muestra = () => {
-    // La dirección puede nombrar una guía o una de sus partes, como #bruja-liche-gemas
-    const meta = document.getElementById(decodeURIComponent(location.hash.slice(1))), v = meta && meta.closest('.build'); actual = v || actual;
-    if (barra) { builds.forEach(b => b.hidden = b !== actual); barra.querySelectorAll('a').forEach(a => a.hash === '#' + actual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
-    // Antes de bajar: el árbol de la guía que aparece empuja lo que tiene debajo, y se llegaría a otra parte
-    window.montarVisores && window.montarVisores();
-    if (v) (barra && v === meta ? barra : meta).scrollIntoView();
-  };
-  if (builds.length) { addEventListener('hashchange', muestra); muestra(); }
-})();
 // La lista de objetos enseña una etapa cada vez y se acuerda de la tuya en todas las guías. Sin JavaScript se ven las tres seguidas.
 (() => {
   const CLAVE = 'aeon-etapa', listas = [...document.querySelectorAll('[data-equipo]')], etapas = ['campana', 'mapas', 'final'];
@@ -51,4 +38,24 @@
     e.querySelector('[data-ver]').onclick = () => { const arbol = document.getElementById(e.id.replace(/nivel$/, 'arbol')), r = arbol.querySelector('input[type=range]'); r.value = cifras[nivel - 1][0]; r.dispatchEvent(new Event('input')); arbol.scrollIntoView(); };
   }
   pinta();
+})();
+// Una clase con varias guías enseña solo la elegida. Sin JavaScript se ven todas seguidas.
+// Va lo último: lo de arriba enseña y esconde partes, y si se bajara antes se llegaría a otro sitio
+(() => {
+  const builds = [...document.querySelectorAll('.build')], barra = document.querySelector('.pestanas'); let actual = builds[0];
+  if (!builds.length) return;
+  // Al abrir un enlace se baja hasta su parte, de golpe. Al recargar o volver atrás no: el navegador ya te devuelve a donde estabas
+  let baja = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+  const muestra = salto => {
+    // La dirección puede nombrar una guía o una de sus partes, como #bruja-liche-gemas
+    const meta = document.getElementById(decodeURIComponent(location.hash.slice(1))), v = meta && meta.closest('.build'); actual = v || actual;
+    if (barra) { builds.forEach(b => b.hidden = b !== actual); barra.querySelectorAll('a').forEach(a => a.hash === '#' + actual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
+    // Antes de bajar: el árbol de la guía que aparece empuja lo que tiene debajo, y se llegaría a otra parte
+    window.montarVisores && window.montarVisores();
+    if (v && (salto || baja)) (barra && v === meta ? barra : meta).scrollIntoView(salto ? {} : { behavior: 'instant' });
+  };
+  addEventListener('hashchange', muestra); muestra();
+  // La letra llega después y cambia el alto de lo que hay encima: se vuelve a bajar, si nadie ha tocado la página
+  for (const s of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(s, () => baja = false, { once: true, passive: true });
+  document.fonts.ready.then(() => muestra());
 })();
