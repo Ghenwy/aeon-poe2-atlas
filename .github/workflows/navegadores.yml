@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        motor: [firefox]  # WebKit, sin gráfica, tarda aquí más de veinte minutos: se pasa en local
+        motor: [firefox, webkit]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
