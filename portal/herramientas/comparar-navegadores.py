@@ -13,10 +13,11 @@ from playwright.sync_api import sync_playwright
 WEB = Path(__file__).resolve().parents[2] / '_web'
 ANCHOS, MARGEN = (390, 1280), 20
 PAGINAS = [p.relative_to(WEB).as_posix() for p in sorted(WEB.rglob('*.html')) if p.name != '404.html' and 'http-equiv="refresh"' not in p.read_text(encoding='utf8')]
-# Baja hasta el final para que lleguen las imágenes que se cargan al acercarse, y mide
+# Pide las imágenes que esperan a que te acerques y mide. En WebKit, la que se queda sin pedir no llega nunca, y la prueba se paraba ahí
 MIDE = """async () => {
+  for (const i of document.images) i.loading = 'eager';
   for (let y = 0; y < document.documentElement.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); }
-  await Promise.all([...document.images].filter((i) => i.offsetParent).map((i) => i.decode().catch(() => {})));
+  await Promise.all([...document.images].filter((i) => i.offsetParent).map((i) => Promise.race([i.decode().catch(() => {}), new Promise((r) => setTimeout(r, 8000))])));
   const camino = (e) => e === document.body ? '' : camino(e.parentElement) + '>' + e.tagName + [...e.parentElement.children].filter((h) => h.tagName === e.tagName).indexOf(e);
   const piezas = [...document.querySelectorAll('img, svg, input:not([type=range]), select, .retrato, .orbe')].filter((e) => !e.parentElement.closest('svg'));
   return { sale: document.documentElement.scrollWidth - innerWidth, piezas: Object.fromEntries(piezas.map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width)
@@ -33,6 +34,8 @@ def medidas(navegador, raiz):
     salida = {}
     for ancho in ANCHOS:
         t = navegador.new_page(viewport={'width': ancho, 'height': 800}, reduced_motion='reduce')
+        # Sin luces: aquí no se miden, y en un equipo sin gráfica solo hacen esperar
+        t.add_init_script("localStorage.setItem('aeon-luces', 'apagadas')")
         for pagina in PAGINAS:
             t.goto(raiz + pagina)
             t.evaluate('document.fonts.ready.then(() => true)')

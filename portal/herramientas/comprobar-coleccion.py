@@ -116,6 +116,8 @@ with sync_playwright() as p:
             for pagina, usar in PAGINAS.items():
                 t = browser.new_page(viewport={'width':ancho,'height':940}, reduced_motion=modo)
                 t.set_default_timeout(9000)
+                if 'MOTOR' in os.environ:  # aquí se prueba el uso, y sin gráfica las luces solo hacen esperar
+                    t.add_init_script("localStorage.setItem('aeon-luces', 'apagadas')")
                 fallos = []
                 t.on('pageerror', lambda e: fallos.append(str(e)))
                 t.on('requestfailed', lambda r: fallos.append(r.url))
