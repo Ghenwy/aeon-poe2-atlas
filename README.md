@@ -1,7 +1,7 @@
 > [!WARNING]
 > **EN DESARROLLO**
 >
-> Ya puedes usar la web, las guías, los filtros y la demo de campaña, pero siguen cambiando y casi nada se ha probado jugando. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Mira [en qué punto está cada pieza](#qué-hay-y-en-qué-punto-está).
+> Ya puedes usar la web, las guías, los filtros y PathFinder, pero siguen cambiando y casi nada se ha probado jugando. **El programa de Windows es un ensayo: no está validado con Path of Exile 2 ni va firmado.** Mira [en qué punto está cada pieza](#qué-hay-y-en-qué-punto-está).
 
 <div align="center">
 
@@ -13,7 +13,7 @@
 
 Guías de builds de invocaciones, filtros de objetos y una aplicación que te acompaña en la campaña de *Path of Exile 2*. En español y sin cuenta.
 
-[**🧭 Abrir la web**](https://ghenwy.github.io/aeon-poe2-atlas/)　·　[Guías](#guías)　·　[Filtros](#filtros)　·　[PathFinder](pathfinder/README.md)　·　[Documentación](docs/README.md)　·　[English](pathfinder/docs/english.md)
+[**🧭 Abrir la web**](https://ghenwy.github.io/aeon-poe2-atlas/)　·　[**Descargar PathFinder para Windows**](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest)　·　[Guías](#guías)　·　[Filtros](#filtros)　·　[PathFinder](pathfinder/README.md)　·　[Documentación](docs/README.md)　·　[English](pathfinder/docs/english.md)
 
 ![Estado](https://img.shields.io/badge/estado-en_desarrollo-a87c39) ![Juego](https://img.shields.io/badge/PoE_2-parche_1.0.1-553872) ![PathFinder](https://img.shields.io/badge/PathFinder-0.1.0--alpha.8-20534e) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
 
@@ -29,7 +29,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 | [**Guías**](#guías) | Nueve ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora, dos de Hechicera, dos de Mercenario y una guía de Guerrero y Duelista. Falta el Monje | 26-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Optimizador**](https://ghenwy.github.io/aeon-poe2-atlas/optimizador/) | Lee tu personaje y te dice dónde va el siguiente punto del árbol, qué atributo elegir y si te compensa devolver alguno | 0.3.0 | 1.0.1 | Reparte puntos para las ocho clases con guía. Ningún reparto suyo se ha jugado todavía |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3a | 1.0.1 | Uno por clase, generado desde las guías y sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
-| [**PathFinder**](pathfinder/README.md) | Qué te dejas atrás en los seis actos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.8 | 1.0.1 | La web se puede usar. La brújula de escritorio tiene motor nuevo y falta probarla jugando |
+| [**PathFinder**](pathfinder/README.md) | Qué te dejas atrás en los seis actos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.8 | 1.0.1 | Se puede usar en la web y [en Windows](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest). La brújula está en pruebas y no viene en la descarga |
 
 Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de cada decisión, en la [bitácora](bitacora.md).
 
@@ -57,7 +57,7 @@ Elige tu zona y confirma las mejoras que ya tienes. Antes de cambiar de mapa ver
 <a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="pathfinder/docs/previews/campaign.jpg" alt="PathFinder en Terrenos de caza. El siguiente paso, el esquema de la zona y los cinco permanentes del acto I"></a>
 
 - [Probar la demo](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) en el navegador o en el móvil
-- [Ensayo de Windows](pathfinder/docs/escritorio.md) para quien quiera ayudar a probarlo
+- [Descargar para Windows](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest) y llevarlo encima del juego. [Cómo funciona](pathfinder/docs/escritorio.md)
 - [Hoja de ruta hasta la 1.0](pathfinder/docs/ROADMAP.md)
 
 </td>

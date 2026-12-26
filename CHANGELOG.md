@@ -2,6 +2,13 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · PathFinder, también mientras juegas
+
+### PathFinder · 0.1.0-alpha.8
+
+- **Ya se puede descargar para Windows.** Es un ZIP con el programa y no se instala nada. Lee tu registro mientras juegas, en una ventana encima del juego. No va firmado, así que Windows avisa la primera vez. La brújula y los precios siguen en pruebas y no vienen dentro.
+- La portada y PathFinder llevan la descarga y el enlace al código en GitHub.
+
 ## 26-12-2026 · El Mercenario y sus granaderos
 
 ### Portal · 0.7.0

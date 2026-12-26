@@ -31,6 +31,8 @@ jobs:
           node-version: 22
       - run: node herramientas/componer-web.mjs
       - run: node herramientas/revisar.mjs --carpeta _web
+      - name: La descarga de PathFinder existe
+        run: curl --fail --silent --show-error --location --head --output /dev/null "$(grep -o 'https://github.com/[^"]*/releases/latest/download/[^"]*' _web/pathfinder/index.html)"
       - uses: actions/upload-artifact@v4
         with:
           name: web
