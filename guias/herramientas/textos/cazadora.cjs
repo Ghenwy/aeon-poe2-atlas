@@ -1,6 +1,6 @@
 // Textos de la Cazadora. Las tropas, sus asistencias y cuántas caben salen de clases/cazadora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO , porNivel, subir } = require('./comun.cjs');
+const { ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO , COLATERAL, porNivel, subir } = require('./comun.cjs');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Caminante espiritual (HelmBreaker)', u: 'https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide' }, CAMINANTES = ninja('class=Spirit+Walker', 'Caminantes espirituales'), DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u });
 const NOTAS_1_0 = { t: 'Notas oficiales de la 1.0', u: 'https://pathofexile2.com/news/683' };
 
@@ -26,7 +26,7 @@ const PIEZAS = {
   Amuleto: { inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Desde mapas lleva la unción.' },
   'Primer anillo': { inv: 'Ring1', es: 'Raro del Génesis con crítico', base: ['Signet Wombgift'], t: 'Daño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases.' },
   'Segundo anillo': { inv: 'Ring2', es: 'Raro del Génesis con velocidad', base: ['Signet Wombgift'], t: 'Daño y velocidad de esbirros, y resistencias.' },
-  Cinturón: { inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva.' },
+  Cinturón: { inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva.' + COLATERAL },
   Joyas: { es: 'Zafiros raros', base: ['Sapphire'], t: 'Huecos en la ruta final: {joyas}. Busca daño, velocidad y daño crítico de esbirros. Son muchos: si aún no tienes con qué llenarlos, deja para el final los últimos tramos del árbol. La Exigencia del Soberano pálido con Afinidad de liderazgo mayor es para más adelante: pide siete piezas con mejoras de esbirros, y entonces puedes ungir Señor de la guerra líder.' }
 };
 const equipo = (cambios = {}) => Object.entries({ ...PIEZAS, ...cambios }).map(([k, o]) => ({ h: k.replace(/^(Primer|Segundo) a/, 'A'), ...o }));
