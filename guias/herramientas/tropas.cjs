@@ -1,32 +1,36 @@
 // Las tropas: cuánto Espíritu cuestan, cuántas salen y cuánto pega cada una sin aumentos. Todo sale de los datos del 1.0.1.
 const D = require('./dps.cjs');
 const espectro = id => D.Z[Object.keys(D.Z).find(k => k.endsWith('/' + id))];
-// dps(nivel) devuelve lo que pega una unidad sin aumentos: auto sube con la velocidad; autoCd tiene espera propia y no. golpes = ataques por segundo × multiplicador, para el daño de arma añadido.
+// dps(nivel) devuelve lo que pega una unidad sin aumentos: auto sube con la velocidad; autoCd tiene espera propia y no. golpes = ataques por segundo × multiplicador × lo que pega un monstruo de su clase, para el daño de arma añadido: desde la 1.0, los fuertes lo aprovechan más.
 // Mientras usa una habilidad con espera deja de dar golpes normales: se descuentan. soloCd: tropa que se queda lejos y solo usa la habilidad con espera, como la Guardia vaal y su granada
 // domada: Domar bestia sube todo el daño de la bestia según el nivel de la gema, un 84 % a nivel 20
 const deEsbirro = (id, op = {}) => al => {
   const m = op.espectro ? espectro(id) : D.M[id], d = D.dano(m, al, { monstruo: !!op.espectro }), T = D.at(D.AD, al), doma = op.domada ? 1 + domar(al / 2) / 100 : 1, base = T * m.damage * (m.baseDamageIgnoresAttackSpeed ? 1 : m.attackTime) * (op.espectro ? D.fix(al) * D.MD[al] / D.AD[al] : 1);
   const libre = op.soloCd ? null : d.libre, porSegundo = libre ? libre.hit * libre.rate : 0, cds = d.cds.filter(x => !x.orden), ordenes = d.cds.filter(x => x.orden), ocupa = x => porSegundo * (x.tiempo || 0);
-  const suma = (l, f) => l.reduce((t, x) => t + f(x), 0), fisico = l => suma(l.filter(x => x && !x.spell), x => x.hit * x.rate / base), golpea = l => suma(l.filter(x => x && !x.spell), x => x.rate);
+  const suma = (l, f) => l.reduce((t, x) => t + f(x), 0), fisico = l => suma(l.filter(x => x && !x.spell), x => x.hit * x.rate / base) * m.damage * (op.espectro ? D.OCULTO : 1), golpea = l => suma(l.filter(x => x && !x.spell), x => x.rate);
   return { auto: porSegundo * doma, autoCd: suma(cds, x => (x.hit - ocupa(x)) * x.rate) * doma, golpes: fisico([libre]) * doma, golpesCd: fisico(cds) * doma, ritmo: golpea([libre]), ritmoCd: golpea(cds), ordenGolpe: ordenes.length ? Math.max(0, ...ordenes.map(x => x.hit - ocupa(x))) * doma : 0, ordenDps: suma(ordenes, x => Math.max(0, x.hit - ocupa(x)) * x.rate) * doma, vida: D.at(D.AL, al) * m.life };
 };
 // Esbirros que Path of Building aún no trae. Cifras de su ficha en poe2db, como múltiplos del daño base de un aliado de su nivel
-const deFicha = ({ golpe = 0, cada = 1, hechizo, vida = 1 }) => al => { const T = D.at(D.AD, al), x = T * golpe / cada; return { auto: x, autoCd: 0, golpes: hechizo ? 0 : 1 / cada, golpesCd: 0, ritmo: hechizo ? 0 : 1 / cada, ritmoCd: 0, ordenGolpe: 0, ordenDps: 0, vida: D.at(D.AL, al) * vida }; };
+const deFicha = ({ golpe = 0, cada = 1, hechizo, vida = 1 }) => al => { const T = D.at(D.AD, al), x = T * golpe / cada; return { auto: x, autoCd: 0, golpes: hechizo ? 0 : golpe / cada, golpesCd: 0, ritmo: hechizo ? 0 : 1 / cada, ritmoCd: 0, ordenGolpe: 0, ordenDps: 0, vida: D.at(D.AL, al) * vida }; };
 // Cuervos amenazantes: daño continuo de la bandada, un 5 % más por cuervo, y Vuelo de la locura, que golpea cada 0,12 segundos durante 5
 const VUELOS = 5 / .12, bandada = al => { const T = D.at(D.AD, al), base = 3.885209 * 7.2 * (1 + .25 * (al - 1)) * Math.pow(1.0415, al - 1) * 33.3333 / 60; return { auto: 0, autoCd: base * (1 + .05 * 25), golpes: 0, golpesCd: 0, ritmo: 0, ritmoCd: 0, ordenGolpe: T * .67 * 5.5 * VUELOS, ordenDps: T * .67 * 5.5 * VUELOS / 10, vida: 0 }; };
 // Unidades que da la gema según su nivel (estadística del propio juego)
 const porNivel = (k, st) => { const x = Object.values(D.S[k].statSets)[0], i = Object.keys(x.stats).find(i => x.stats[i] === st); return n => x.levels[Math.max(1, Math.min(40, Math.round(n)))][i]; };
+const nada = () => ({ auto: 0, autoCd: 0, golpes: 0, golpesCd: 0, ritmo: 0, ritmoCd: 0, ordenGolpe: 0, ordenDps: 0, vida: 0 });
 const domar = porNivel('SummonBeastPlayer', 'active_skill_minion_damage_+%_final');
+/* Recipiente de espíritu: pelea con las habilidades de forma animal que le engarces y su propio daño, un 210 % del de un aliado. Cada habilidad distinta le sube el daño un 20 %.
+   Contamos Aluvión de aceite, tres proyectiles cada segundo y medio, seis de cada diez segundos: el resto se le va en la otra habilidad y en moverse */
+const recipiente = al => { const m = D.S.OilBarragePlayer.levels[Math.min(20, Math.round(al / 2))].baseMultiplier * 2.1 * 3 / 1.5 * 1.4 * .6, T = D.at(D.AD, al); return { ...nada(), auto: T * m, golpes: m, ritmo: 1.2, vida: D.at(D.AL, al) * 2.1 }; };
 // Un zombi potenciado pega un 253 % más a nivel 20. La calidad de la gema sube ese aumento un 25 % y el límite, de 10 a 14
 const potencia = porNivel('RaiseZombiePlayer', 'power_charged_zombie_hit_damage_+%_final'), potenciado = f => al => { const p = f(al), k = 1 + 1.25 * potencia(al / 2) / 100; return { ...p, auto: p.auto * k, golpes: p.golpes * k }; };
 // Espíritu que reserva cada esqueleto: baja con el nivel de la gema
 const reserva = k => n => D.S[k].levels[Math.max(1, Math.min(40, n))].spiritReservationFlat;
-const nada = () => ({ auto: 0, autoCd: 0, golpes: 0, golpesCd: 0, ritmo: 0, ritmoCd: 0, ordenGolpe: 0, ordenDps: 0, vida: 0 });
-const FUEGO70 = { fis: .3, fue: .7 }, MUERTO = { muerto: 1, revive: 1 }, CUERPO = { ataque: 1, cuerpo: 1 };
+const FUEGO70 = { fis: .3, fue: .7 }, MUERTO = { muerto: 1, revive: 1 }, CUERPO = { ataque: 1, cuerpo: 1 }, DOMADA = { unico: 1, comp: 1, revive: 1, ...CUERPO, disp: .2, efi: 10 };
 /* calidad: lo que suma la gema al 20 %. rabia: con furia, los desgarradores ganan un 1 % de daño y un 3 % de velocidad por punto, hasta 30, y la calidad lo sube un 20 %. La furia les llega con Furia III o con su orden.
    intocable: el enemigo no puede dañarlo. cupo: tiene un límite y no caduca, así que Sobreabundancia da una unidad más sin pagar nada. gratis: unidades sin coste. fue y dex: aumento por punto de Fuerza y de Destreza del jugador. disp: dispersión del daño, 30 % si no se dice.
    Lo que le hacen al enemigo sin órdenes: rompe su armadura, envenena, electrocuta o lo quema. intimida: solo con su orden. disparos: proyectiles que dan de la calidad de la gema.
-   bulto: sitio que ocupa en el suelo quien pelea cuerpo a cuerpo. Los insectos y las calaveras no estorban */
+   bulto: sitio que ocupa en el suelo quien pelea cuerpo a cuerpo. Los insectos y las calaveras no estorban.
+   critico: probabilidad base, si no es el 5 % de todos. ruge: parte del tiempo que tiene intimidado al enemigo. anima: daño físico adicional que da a todos, repartido en el tiempo. vel: velocidad propia. efi: eficiencia de reserva que da la gema al 20 % de calidad */
 const TROPAS = {
   guerrero: { es: 'Guerrero esqueleto', en: 'Skeletal Warrior', coste: reserva('SummonSkeletalWarriorsPlayer'), gratis: 2, ...MUERTO, ...CUERPO, bulto: 1, dps: deEsbirro('RaisedSkeletonWarriors') },
   tirador: { es: 'Tirador esqueleto', en: 'Skeletal Sniper', coste: reserva('SummonSkeletalSnipersPlayer'), ...MUERTO, ataque: 1, proyectil: 1, manda: 1, calidad: 1.2, dps: deEsbirro('RaisedSkeletonSniper') },
@@ -55,12 +59,18 @@ const TROPAS = {
   // Con la Mano de lágrimas negras no caducan y salen siempre potenciados. Con el Umbilicus Immortalis no mueren, pero pegan menos cuanto más heridos están: contamos un 80 %
   eterno: { es: 'Zombi', en: 'Raise Zombie', coste: 0, unidades: 14, unico: 1, temporal: 1, muerto: 1, ...CUERPO, uso: .8, bulto: 1, dps: potenciado(deEsbirro('RaisedZombie')) },
   sabueso: { es: 'Sabueso infernal', en: 'Infernal Hound', coste: 0, unidades: 1, unico: 1, ...CUERPO, revive: 1, bulto: 1.2, quema: 1, dps: deEsbirro('SummonedHellhound') },
-  lobos: { es: 'Manada de lobos', en: 'Wolf Pack', coste: 60, unidades: porNivel('WolfPackPlayer', 'skill_wolf_pack_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, bulto: .8, dps: deEsbirro('WolfMinion') },
-  lobazmeri: { es: 'Lobo azmeriano', en: 'Azmerian Wolf', coste: 0, unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('AzmerianWolf') },
-  oso: { es: 'Protector salvaje', en: 'Wild Protector', coste: 0, unico: 1, comp: 1, revive: 1, ...CUERPO, area: 1, dps: deEsbirro('BearCompanion') },
-  zekoa: { es: 'Zekoa, el Aplastacráneos', en: 'Zekoa, the Headcrusher', pct: 47.4, unico: 1, comp: 1, revive: 1, ...CUERPO, area: 1, dps: deEsbirro('QuadrillaBossMinion2', { espectro: 1, domada: 1 }) },
-  carronero: { es: 'Saqueador del clan del sol', en: 'Sun Clan Scavenger', pct: 42.3, unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('HyenaCentaurSpear', { espectro: 1, domada: 1 }) },
-  jabali: { es: 'Jabalí colmillo siniestro', en: 'Diretusk Boar', pct: 39, unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('GoreCharger', { espectro: 1, domada: 1 }) },
+  lobos: { es: 'Manada de lobos', en: 'Wolf Pack', coste: 60, unidades: n => porNivel('WolfPackPlayer', 'skill_wolf_pack_size')(n) + (n >= 20 ? 1 : 0), unico: 1, comp: 1, revive: 1, ...CUERPO, bulto: .8, dps: deEsbirro('WolfMinion') },
+  // Aúlla cada 20 segundos: durante 8, sus aliados ganan un 20 % del daño como físico
+  lobazmeri: { es: 'Lobo azmeriano', en: 'Azmerian Wolf', coste: 0, unico: 1, comp: 1, revive: 1, ...CUERPO, anima: 8, bulto: 1.2, dps: deEsbirro('AzmerianWolf') },
+  // Ruge cada 12 segundos e intimida durante 8
+  oso: { es: 'Protector salvaje', en: 'Wild Protector', coste: 0, unico: 1, comp: 1, revive: 1, ...CUERPO, ruge: .67, bulto: 1.5, dps: deEsbirro('BearCompanion') },
+  recipiente: { es: 'Recipiente de espíritu', en: 'Spirit Vessel', coste: 0, unico: 1, comp: 1, revive: 1, ataque: 1, area: 1, proyectil: 1, vel: 25, dps: recipiente },
+  // Bestias domadas. Puñoplateado, Zekoa y el Sargento cuadrila son el mismo gorila, con un 15 % de crítico. El Sargento reserva menos
+  punoplateado: { es: 'Puñoplateado poderoso', en: 'Mighty Silverfist', pct: 47.4, ...DOMADA, critico: 15, bulto: 2, dps: deEsbirro('QuadrillaBossMinion1', { espectro: 1, domada: 1 }) },
+  sargento: { es: 'Sargento cuadrila', en: 'Quadrilla Sergeant', pct: 42.3, ...DOMADA, critico: 15, bulto: 2, dps: deEsbirro('SoulCoreQuadrillaMinion', { espectro: 1, domada: 1 }) },
+  carronero: { es: 'Saqueador del clan del sol', en: 'Sun Clan Scavenger', pct: 42.3, ...DOMADA, bulto: 1.5, dps: deEsbirro('HyenaCentaurSpear', { espectro: 1, domada: 1 }) },
+  jabali: { es: 'Jabalí colmillo siniestro', en: 'Diretusk Boar', pct: 39, ...DOMADA, bulto: 1.5, dps: deEsbirro('GoreCharger', { espectro: 1, domada: 1 }) },
+  hormigaDomada: { es: 'Hormiga picadora del acto 3', en: 'Nettle Ant', pct: 24.9, ...DOMADA, bulto: .8, dps: deEsbirro('NettleAntSummoned', { espectro: 1, domada: 1 }) },
   hienas: { es: 'Compañeros hiénidos', en: 'Cackling Companions', coste: 0, unidades: porNivel('HyenaCacklePlayer', 'skill_hyena_cackle_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, bulto: .8, dps: deEsbirro('HyenaMinion') },
   licantropos: { es: 'Manada de hombres lobo', en: 'Werewolf Pack', coste: 0, unidades: porNivel('WerewolfPackPlayer', 'skill_werewolf_pack_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, bulto: 1, dps: deFicha({ golpe: 1.05, cada: 1.17, vida: 1.05 }) },
   acometida: { es: 'Lobos de Acometida', en: 'Pounce', coste: 0, unidades: 6, unico: 1, ...CUERPO, manos: 1, uso: .5, bulto: .8, dps: deEsbirro('WolfMinion') },

@@ -8,7 +8,7 @@ const requisito = (parte, nivel) => { const r = parte ? Math.round((5 + (nivel -
 // El atributo de una asistencia. Cada una que engarzas pide 5, y las de todas tus habilidades se suman
 const color = a => { const g = gema(a); return K.find(k => g[PARTE[k]]) || null; };
 // La gema de la que sale una tropa. Lo que dan el cetro, el arma o la ascendencia no se talla y no pide nada
-const deTropa = t => { const u = TROPAS[t]; return t === 'guerrero' || t === 'sabueso' ? null : /^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.pct ? 'Tame Beast' : u.en; };
+const DE_BALDE = new Set(['guerrero', 'sabueso', 'oso', 'lobazmeri', 'recipiente']), deTropa = t => { const u = TROPAS[t]; return DE_BALDE.has(t) ? null : /^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.pct ? 'Tame Beast' : u.en; };
 /* etapas: { etapa: { habilidades: gemas que se tallan, asistencias: todas las engarzadas, pasivas: ids comprados hasta ahí, equipo: { pide, da } } }, en orden.
    Devuelve por etapa y atributo lo que se pide, lo que ya tienes sin elegir nada, los nodos de atributo puestos ahí y lo que falta en el equipo. Y nodo: qué elegir en cada nodo de atributo de la ruta.
    Un nodo comprado no cambia de una etapa a otra. Primero, Fuerza y Destreza, que casi no salen en el equipo de quien lleva escudo de energía; el resto, a Inteligencia */

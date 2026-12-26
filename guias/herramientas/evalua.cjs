@@ -1,6 +1,7 @@
 // Convierte una ruta resuelta en cifras: ejército por etapa, valor de cada mejora y comparación de objetos por hueco.
-const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita } = require('./equipo.cjs'), { prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs');
-const lista = (x, de) => Object.fromEntries(Object.entries(x).filter(([k]) => k !== 'solo').map(([k, n]) => [k, [{ de, ...(typeof n === 'object' ? n : { n }), ...(x.solo ? { solo: x.solo } : {}) }]]));
+const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita } = require('./equipo.cjs'), { prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs');
+// solo, mano y choque no son cifras de una lista: a quién llega, si depende de lo que señales tú y qué electrocución permite esa pieza
+const lista = (x, de) => Object.fromEntries(Object.entries(x).filter(([k]) => !['solo', 'mano', 'choque'].includes(k)).map(([k, n]) => [k, [{ de, ...(typeof n === 'object' ? n : { n }), ...(x.solo ? { solo: x.solo } : {}), ...(x.mano ? { mano: 1 } : {}) }]]));
 // Mejoras sueltas: cuánto sube el ejército final si añades solo eso
 const MEJORAS = [
   ['+1 nivel a las habilidades de esbirros', { nivel: 1 }], ['+50 de Espíritu', { espiritu: 50 }], ['10 % de eficiencia de reserva', { efi: 10 }], ['20 % del daño como caos adicional', { extra: 20 }],
@@ -18,11 +19,11 @@ const HUECOS = {
     { hueco: 'Cinturón', ref: 'Raro del Génesis con +2 a esbirros y 8 % de eficiencia', de: ['cinturón'], op: [['Raro sin mejoras de esbirros', {}]] },
     { hueco: 'Botas', ref: 'Huesos de Ullr (Bones of Ullr)', de: ['Huesos de Ullr'], op: [['Raras', {}]] }
   ],
-  zoo: [
-    { hueco: 'Mano principal', ref: 'El martillo de la fe + Dedos de árbol', de: ['El equilibrio de la Mórrigan'], op: [['Chober Chaber', { nivel: 2, espiritu: 50, arma: { n: 105, solo: 'comp' } }], ['Mazo raro de dos manos con 450 de daño medio', { arma: { n: 270, solo: 'comp' } }]] },
-    { hueco: 'Casco', ref: 'Raro con +2 a esbirros', de: ['casco'], op: [['Mirada lasciva (Leer Cast)', { inc: 50 }], ["Aullido del alfa (Alpha's Howl)", { espiritu: 60 }]] },
+  companeros: [
+    { hueco: 'Mano principal', ref: 'Marohi Erqi + Dedos de árbol', de: ['Equilibrio de Mórrigan'], op: [['El martillo de la fe (The Hammer of Faith)', { arma: { n: 398, solo: 'comp' } }], ['Chober Chaber', { nivel: 2, espiritu: 50, arma: { n: 105, solo: 'comp' } }], ['Mazo raro de dos manos con 450 de daño medio', { arma: { n: 270, solo: 'comp' } }]] },
+    { hueco: 'Casco', ref: 'Raro con +2 a esbirros', de: ['casco'], op: [['Mirada lasciva (Leer Cast)', { inc: 50 }]] },
     { hueco: 'Amuleto', ref: 'Raro con +3 a esbirros y +48 de Espíritu', de: ['amuleto'], op: [['Fijación de Yix (Fixation of Yix)', { vel: 15 }]] },
-    { hueco: 'Anillo', ref: 'Anillo del agarre eterno (Evergrasping Ring)', de: ['Evergrasping Ring'], op: [['Raro del Génesis: 30 % de daño y 9 % de velocidad', { inc: 30, vel: 9 }]] },
+    { hueco: 'Anillo', ref: 'Raro del Génesis: 30 % de daño, 40 % de crítico y 28 % de daño crítico', de: ['anillo de crítico'], op: [['Anillo del agarre eterno (Evergrasping Ring)', { extra: 20 }], ['Otro raro con 30 % de daño y 9 % de velocidad', { inc: 30, vel: 9 }]] },
     { hueco: 'Cinturón', ref: 'Raro del Génesis con +2 a esbirros y 8 % de eficiencia', de: ['cinturón'], op: [['Raro sin mejoras de esbirros', {}]] }
   ]
 };
@@ -35,11 +36,12 @@ const RUNAS = {
     ['Mazo', 'Greater Rune of Leadership', RAYO, '10 % del daño físico de esbirros como rayo adicional'], ['Mazo', 'Soul Core of Azcapa', { espiritu: 15 }, '+15 de Espíritu'],
     ['Casco', 'Idol of Ralakesh', { efi: 8 }, '8 % de eficiencia de reserva de esbirros', 1], ['Casco', "Atziri's Soul Core of Devotion", { pctEspiritu: 5 }, '1 % de Espíritu por objeto corrupto, contando cinco', 1], ['Armadura', 'Carved Majesty', { espiritu: 9 }, '+3 de Espíritu por ídolo engarzado, contando tres', 1]
   ] },
-  zoo: { quita: ['Ídolos del primate', 'Ídolo de Ralakesh', 'Runas de liderazgo'], lista: [
+  // La Runa de liderazgo vale sobre todo porque electrocuta: con una sola ya lo haces más de ocho de cada diez segundos
+  companeros: { quita: ['Ídolo del primate', 'Ídolo de Ralakesh', 'Runas de liderazgo', 'Majestad grabada, al señalado'], choque: 0, lista: [
     // Un elemento al azar en cada golpe. El enemigo resiste los tres igual, así que da lo mismo cuál se ponga
-    ['Cetro', 'Idol of the Sycophant', { extra: { n: 20, como: 'fue' }, solo: 'comp' }, '20 % del daño de compañeros como elemento al azar. Les quita 20 % de resistencias elementales', 1], ['Cetro', 'Hawk Idol', { vel: 12, solo: 'comp' }, '12 % de velocidad de ataque de compañeros', 1], ['Cetro', 'Primate Idol', { inc: 40 }, '40 % de daño de aliados'],
-    ['Cetro', 'Rune of the Hunt', { inc: 30, solo: 'comp' }, '30 % de daño de compañeros', 1], ['Cetro', 'Ancient Rune of the Horde', { vel: 8 }, '8 % de velocidad de ataque y lanzamiento', 1],
-    ['Mazo', 'Greater Rune of Leadership', RAYO, '10 % del daño físico de esbirros como rayo adicional'], ['Mazo', 'Perfect Iron Rune', { arma: 19, solo: 'comp' }, '20 % de daño físico del mazo, que prestas a tus compañeros'], ['Casco', 'Idol of Ralakesh', { efi: 8 }, '8 % de eficiencia de reserva de esbirros', 1]
+    ['Cetro', 'Primate Idol', { inc: 40 }, '40 % de daño de aliados'], ['Cetro', 'Hawk Idol', { vel: 12, solo: 'comp' }, '12 % de velocidad de ataque de compañeros', 1], ['Cetro', 'Snake Idol', { vel: 10, solo: 'ataque' }, '10 % de velocidad de ataque de aliados'],
+    ['Cetro', 'Rune of the Hunt', { inc: 30, solo: 'comp' }, '30 % de daño de compañeros', 1], ['Cetro', 'Ancient Rune of the Horde', { vel: 8 }, '8 % de velocidad de ataque y lanzamiento', 1], ['Cetro', 'Idol of the Sycophant', { extra: { n: 20, como: 'fue' }, solo: 'comp' }, '20 % del daño de compañeros como elemento al azar. Les quita 20 % de resistencias elementales', 1],
+    ['Mazo', 'Greater Rune of Leadership', { ...RAYO, choque: 17 }, '10 % del daño físico de esbirros como rayo adicional, que además electrocuta'], ['Guantes', 'Carved Majesty', { vel: 20, solo: 'comp', mano: 1 }, 'Fervor, 20 % de velocidad, para los compañeros que golpean a lo que has señalado', 1], ['Casco', 'Idol of Ralakesh', { efi: 8 }, '8 % de eficiencia de reserva de esbirros', 1]
   ] }
 };
 // Exigencia del Soberano pálido con Liderazgo mayor y siete piezas con mejoras de esbirros: ya son gigantes, así que sobra Seguimiento gigantesco y su 25 % menos de eficiencia
@@ -58,15 +60,17 @@ function evalua(id) {
   const u = unc[0], etapa = { campana: S(N1), mapas: con(85, u.id), final: con(fin, u.id) };
   const ejercito = Object.fromEntries(Object.entries(b.equipo).map(([e, q]) => [e, calcula(q, etapa[e], p)]));
   const ref = hay ? mide(final, etapa.final) : { andando: 0, jefe: 0 }, base = nota(ref), sube = (q, s = etapa.final) => base ? (nota(mide(q, s)) / base - 1) * 100 : 0;
-  const mejoras = base ? MEJORAS.map(([n, x]) => ({ n, v: sube(mezcla(final, lista(x, 'm'))) })) : [], tipo = final.espiritu.some(x => /Sylvan/.test(x.de)) ? 'zoo' : 'muertos';
+  const mejoras = base ? MEJORAS.map(([n, x]) => ({ n, v: sube(mezcla(final, lista(x, 'm'))) })) : [], tipo = p.comp ? 'companeros' : 'muertos';
   if (base && tipo === 'muertos' && etapa.final.G) mejoras.push({ n: 'Exigencia del Soberano pálido con Liderazgo mayor', v: sube({ ...mezcla(final, lista(EXIGENCIA, 'm')), gigante: 1 }, { ...etapa.final, G: 0, Em: etapa.final.Em - 25 }) });
   const huecos = base ? HUECOS[tipo].map(h => ({ hueco: h.hueco, ref: h.ref, op: h.op.map(([n, x]) => ({ n, v: sube(mezcla(quita(final, h.de), lista(x, n))) })) })) : [];
-  const L = RUNAS[tipo], pelado = quita(final, L.quita), sinRunas = base && nota(mide(pelado, etapa.final));
-  const runas = base ? L.lista.map(([hueco, en, x, t, limite]) => ({ hueco, en, t, limite, v: (nota(mide(mezcla(pelado, lista(x, en)), etapa.final)) / sinRunas - 1) * 100 })).sort((a, c) => c.v - a.v) : [];
+  const L = RUNAS[tipo], conChoque = (q, choque) => choque === undefined ? q : { ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, choque } } }, pelado = conChoque(quita(final, L.quita), L.choque), sinRunas = base && nota(mide(pelado, etapa.final));
+  const runas = base ? L.lista.map(([hueco, en, x, t, limite]) => ({ hueco, en, t, limite, v: (nota(mide(conChoque(mezcla(pelado, lista(x, en)), x.choque), etapa.final)) / sinRunas - 1) * 100 })).sort((a, c) => c.v - a.v) : [];
   // Cuánto baja el ejército final sin una de sus tropas, sin algo que le da el equipo o la ascendencia, y cuánto cambia con otra mezcla
-  const sin = Object.fromEntries(final.plan.filter(g => g.n !== 'resto').map(g => [g.t, base ? -sube({ ...final, plan: final.plan.filter(x => x !== g) }) : 0])), pierde = de => -sube(quita(final, [de])), quitaSop = (t, n) => -sube({ ...final, plan: final.plan.map(g => g.t === t ? { ...g, sop: g.sop.filter(x => x !== n) } : g) });
+  const sin = Object.fromEntries(final.plan.map(g => [g.t, base ? -sube({ ...final, plan: final.plan.filter(x => x !== g) }) : 0])), pierde = de => -sube(quita(final, [de])), quitaSop = (t, n) => -sube({ ...final, plan: final.plan.map(g => g.t === t ? { ...g, sop: g.sop.filter(x => x !== n) } : g) });
   const variantes = Object.fromEntries(Object.entries((b.o || {}).variantes || {}).map(([k, x]) => { const r = mide(b.con(x).equipo.final, etapa.final); return [k, { andando: (r.andando / ref.andando - 1) * 100, jefe: (r.jefe / ref.jefe - 1) * 100 }]; }));
-  return { id, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(85), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
+  // Qué vale cada modificador al domar, en la bestia única y en otra cualquiera, partiendo de bestias que no traen ninguno
+  const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
+  return { id, alDomar, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(85), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
 // El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {

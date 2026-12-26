@@ -18,8 +18,9 @@ const ESPIRITU = {
   cuerpo: ['Tu armadura rara', 'Un modificador: de 43 a 46 desde nivel de objeto 46, de 51 a 53 desde 60 y de 57 a 61 desde 78. Amanecer envolvente da más, pero una rara te protege.'],
   amuleto: ['Tu amuleto', 'El mismo modificador: de 38 a 42 desde nivel de objeto 33 y de 47 a 50 desde 54.'],
   'Chober Chaber': ['Chober Chaber', 'Siempre trae 50. A una mano pide 300 de Inteligencia.'],
-  "Sylvan's Effigy": ['Efigie de Sylvan', 'Un cetro único, desde el nivel 62. Trae de 50 a 75 % de Espíritu aumentado.'],
+  'Efigie de Sylvan': ['Efigie de Sylvan', 'Un cetro único, desde el nivel 62. Trae de 50 a 75 % de Espíritu aumentado.'],
   'Voluntad de Beidat': ['Voluntad de Beidat', 'Una pasiva de tu ascendencia. Uno por cada 25 de vida máxima, y te reserva un tercio de la vida.'],
+  'nodo del Caminante': ['Camino a Idolatría', 'Una pasiva pequeña de tu ascendencia.'],
   'Flujo sagrado': ['Huecos de vial vacíos', 'Flujo sagrado, de tu ascendencia, da 40 por cada hueco que dejes sin llenar.'],
   arbol: ['Tu árbol', 'Las pasivas de la ruta que suben el Espíritu.']
 };
@@ -27,7 +28,7 @@ const ESPIRITU = {
 const DOLOR = { g: 'Pain Offering', n: 'Sin Espíritu', aux: ['Danse Macabre', 'Sacrificial Offering', 'Magnified Area II', 'Meat Shield II', 'Minion Mastery'], nota: 'A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.' };
 
 // Las da un objeto o la ascendencia. No se tallan de una gema, así que no van en los archivos .build
-const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield'];
+const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Spirit Vessel', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield'];
 
 // Todas las fuentes de Espíritu, para la página de objetos: qué, cuánto y cómo se consigue
 const FUENTES = [

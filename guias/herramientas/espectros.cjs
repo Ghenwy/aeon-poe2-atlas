@@ -1,7 +1,7 @@
 // Clasificación de espectros y bestias por daño base y reserva. Uso: node espectros.cjs [nivel de esbirro] [nombre]
 const D = require('./dps.cjs'), al = +(process.argv[2] || 40), T = D.AD[al], re = process.argv[3] && new RegExp(process.argv[3], 'i');
-// Dónde salen dos monstruos que en los datos no tienen lugar, según la wiki de espectros
-for (const [id, l] of [['NettleAntSummoned', ['Jungle Ruins (Act 3)', 'Infested Barrens (Act 3)']], ['LiquidElementalBlood', ['Aggorat (Act 3)']]]) D.Z[Object.keys(D.Z).find(k => k.endsWith('/' + id))].spawnLocation = l;
+// Dónde salen los que en los datos no tienen lugar, según la wiki de espectros y sus fichas de poe2db. jefe: único, aunque su coste no lo diga
+for (const [id, l, jefe] of [['NettleAntSummoned', ['Jungle Ruins (Act 3)', 'Infested Barrens (Act 3)']], ['LiquidElementalBlood', ['Aggorat (Act 3)']], ['QuadrillaBossMinion1', ['Jungle Ruins (Act 3)'], 1], ['QuadrillaBossMinion2', ['Rupture (Map)', 'Riverside (Map)'], 1], ['SoulCoreQuadrillaMinion', ['Vaal City (Map)'], 1]]) Object.assign(D.Z[Object.keys(D.Z).find(k => k.endsWith('/' + id))], { spawnLocation: l, jefe });
 const filas = Object.entries(D.Z).map(([id, m]) => ({ id, m, d: D.dano(m, al, { monstruo: true }) })).filter(f => f.d.total);
 // Monstruos de la 1.0 que Path of Building aún no trae y que solo tienen un ataque normal. Cifras de su ficha en poe2db
 for (const [name, golpe, cada, life, spectreReservation, companionReservation, lugar] of [['Serrated Vermin', 1.25, .69, 1, 50, 30, 'Nexus of Nightmare (Act 6)']]) filas.push({ id: name, m: { name, life, spectreReservation, companionReservation, monsterCategory: 'Beast', spawnLocation: { 1: lugar } }, d: { total: T * golpe / cada, libre: { hit: T * golpe, rate: 1 / cada }, cds: [] } });

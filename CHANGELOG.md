@@ -2,6 +2,21 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · La Cazadora a fondo
+
+### Guías
+
+- **La Cazadora pasa de una guía a dos ejércitos de bestias domadas.** El gorila lleva pocas y enormes. El zoo, siete clases de compañero. Comparten árbol y ascendencia, y sustituyen a La domadora.
+- **El gorila** es el segundo de todos nuestros ejércitos en daño andando, con 95 sobre 100. Contra jefes hace 65, y en campaña va justo: 32. Falta probarlo en partida.
+- **Qué buscar al domar.** Una tabla dice cuánto sube tu ejército cada modificador que conserva la bestia. El que manda es Críticos adicionales en el gorila: entre un 22 y un 44 % más de daño.
+- Marohi Erqi en lugar de El martillo de la fe. Presta más daño a tus bestias y costaba 1 orbe de caos.
+- Caminante espiritual, Ritualista y Amazona, comparadas con los dos ejércitos. Y lo que probamos y no entra, con el motivo: el alfa, otros jefes, la montura de rhoa y el Recolector de plagas.
+- **Corregido en Espectros y bestias.** Los gorilas salían al doble de su daño, porque sumábamos dos veces el mismo golpe. Los que lanzan hechizos, como el Excavador fervoroso o la Avispa ninfa, también salían de más. La Guardia vaal y las hormigas no cambian.
+
+### Portal · 0.3.0
+
+- Los dos ejércitos de la Cazadora se pueden poner en pie y comparar con los demás. Las bestias domadas reservan una parte de tu Espíritu, así que su coste se mueve con él.
+
 ## 24-12-2026 · Lo que puedes ponerte en cada acto
 
 ### Guías
