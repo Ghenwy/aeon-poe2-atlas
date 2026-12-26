@@ -1,11 +1,11 @@
 > [!WARNING]
-> **EN DESARROLLO · 0.1.0-alpha.5**
+> **EN DESARROLLO · 0.1.0-alpha.8**
 >
 > Puedes probar el demostrador del acto I. Tú eliges la zona y confirmas las recompensas. **Todavía no hay una versión de escritorio validada con Path of Exile 2 ni un instalador estable.** Las pistas pueden fallar en tu instancia.
 
 <div align="center">
 
-<a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="assets/atlas.jpg" alt="Un exiliado ante el paso hacia Ogham. Abrir la guía del acto I" width="100%"></a>
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/"><img src="../portal/img/pathfinder.jpg" alt="Un exiliado ante el paso hacia Ogham. Abrir la guía del acto I" width="100%"></a>
 
 # AEON POE2 PathFinder
 
@@ -17,7 +17,7 @@ Aplicación de navegación de escritorio para completar la campaña de *Path of 
 
 [**🧭 Probar la demo**](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/)　·　[**Laboratorio ficticio**](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/lab.html)　·　[Estado y plan](docs/estado.md)　·　[English](docs/english.md)　·　[Reportar una ruta](https://github.com/Ghenwy/aeon-poe2-atlas/issues/new?template=mapa.yml)
 
-![Versión](https://img.shields.io/badge/alpha-0.1.0--alpha.5-553872) ![Cobertura](https://img.shields.io/badge/Acto_I-16_zonas-20534e) ![Objetivos](https://img.shields.io/badge/23_objetivos-5_permanentes-a87c39) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](../LICENSE)
+![Versión](https://img.shields.io/badge/alpha-0.1.0--alpha.8-553872) ![Cobertura](https://img.shields.io/badge/Acto_I-16_zonas-20534e) ![Objetivos](https://img.shields.io/badge/23_objetivos-5_permanentes-a87c39) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](../LICENSE)
 
 </div>
 
@@ -60,7 +60,7 @@ Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una 
 
 ## Las mejoras permanentes de los seis actos
 
-**Ver todas las mejoras**, en el panel lateral, abre las 31 de la campaña y las 7 que vienen después. Dice qué da cada una, dónde está, cómo se consigue y dónde se cobra. Marca las que ya tengas y sabrás cuánto espíritu y cuántas pasivas te faltan. [De dónde sale cada dato y qué no se ha podido confirmar](docs/mejoras.md).
+**Ver todas las mejoras**, en el panel lateral, abre las 30 de la campaña y las 7 que vienen después. Dice qué da cada una, dónde está, cómo se consigue y dónde se cobra. Marca las que ya tengas y sabrás cuánto espíritu y cuántas pasivas te faltan. [De dónde sale cada dato y qué no se ha podido confirmar](docs/mejoras.md).
 
 ## Antes de dejar el acto I
 

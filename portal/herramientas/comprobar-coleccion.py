@@ -1,7 +1,9 @@
 """Abre con doble clic, como un jugador, el portal, las guías y PathFinder, y usa la portada y el bestiario.
 Necesita Playwright para Python y Chromium. Sin argumentos prueba tres anchos con y sin movimiento.
-Para repartir el trabajo: comprobar-coleccion.py 360 reduce"""
+Para repartir el trabajo: comprobar-coleccion.py 360 reduce
+Con la variable MOTOR=firefox o MOTOR=webkit prueba ese navegador, si Playwright lo tiene."""
 import json
+import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -19,9 +21,18 @@ for nombre, m in modelos.items():
         assert all(0 <= v <= 1 for v in punto), (nombre, punto)
 
 
+# Las poses de cada ficha, en el orden en que salen
+POSES = {
+    **{k: [k + '0', k + '1'] for k in ('escarcha', 'guerrero', 'guardia', 'enjambre', 'bruto', 'clerigo', 'tormenta', 'tirador', 'zombi', 'saqueador', 'colmillo')},
+    'piromanos': [f'piro{i}' for i in range(6)], 'segador': ['desgarrador0', 'desgarrador1'], 'hormigas': ['hormiga0', 'hormiga1'], 'lobos': ['lobo1', 'lobo0'],
+    'gorila': ['gorila0'], 'oso': ['oso0'], 'ninfa': ['avispa0'], 'avispaB': ['avispa1'], 'avispa': ['avispa2'],
+    'gema': ['gema'], 'zafiro': ['zafiro'], 'cetro': ['cetro'],
+}
+
+
 def comprobar_coleccion(t, reducido):
     retratos = t.locator('#retratos button')
-    assert retratos.count() >= 12
+    assert sorted(b.get_attribute('data-id') for b in retratos.all()) == sorted(POSES)
     for b in retratos.all():
         clave = b.get_attribute('data-id')
         b.click()
@@ -32,14 +43,9 @@ def comprobar_coleccion(t, reducido):
         assert (portal / 'img/legion' / f'lamina-{clave}.webp').is_file()
         assert b.locator('img').evaluate('img=>img.decode().then(()=>img.naturalWidth)') == 300
         t.locator('#figura').scroll_into_view_if_needed()
-        t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+{
-            'escarcha':'escarcha0', 'lobos':'lobo1', 'ninfa':'avispa0', 'avispaB':'avispa1', 'avispa':'avispa2',
-            'guerrero':'guerrero0', 'guardia':'guardia0', 'enjambre':'enjambre0', 'piromanos':'piro0'
-        }.get(clave,clave)+"'")
+        t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+POSES[clave][0]+"'")
         assert t.locator('#pausa').is_visible() == (not reducido and clave != 'ninfa')
-        for modelo in {'escarcha':['escarcha1'], 'lobos':['lobo0'], 'guerrero':['guerrero1'],
-                       'guardia':['guardia1'], 'enjambre':['enjambre1'],
-                       'piromanos':[f'piro{i}' for i in range(1,6)]}.get(clave, []):
+        for modelo in POSES[clave][1:]:
             t.locator('#pose').click()
             t.locator('#figura').scroll_into_view_if_needed()
             t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+modelo+"'")
@@ -47,6 +53,8 @@ def comprobar_coleccion(t, reducido):
     t.locator('#figura').scroll_into_view_if_needed()
     t.wait_for_function("document.querySelector('#figura').dataset.modelo === 'escarcha0'")
     t.wait_for_timeout(180)
+    t.evaluate('Aeon.calma(true)')  # el muro se mueve detrás de la figura, y no es lo que se mide
+    t.wait_for_timeout(120)
     def cambia():
         a = t.locator('#figura').screenshot()
         t.wait_for_timeout(190)
@@ -91,7 +99,7 @@ def comprobar_portada(t, reducido):
     t.evaluate("""localStorage.setItem('aeon-campaign-act1-v1', JSON.stringify(
         {profiles: [{name: 'Prueba', zone: 'frey', status: {spirit: 'done'}}], active: 0}))""")
     t.reload(wait_until='load')
-    assert t.locator('#mejoras li').all_inner_texts() == ['Espíritu: 30 de 100', 'Pasivas de set de armas: 0 de 24', 'Mejoras permanentes: 1 de 31']
+    assert t.locator('#mejoras li').all_inner_texts() == ['Espíritu: 30 de 100', 'Pasivas de set de armas: 0 de 24', 'Mejoras permanentes: 1 de 30']
     assert '«Prueba»' in t.locator('#pendiente').inner_text()
 
 
@@ -102,7 +110,7 @@ PAGINAS = {
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = getattr(p, os.environ.get('MOTOR', 'chromium')).launch()
     for ancho in anchos:
         for modo in modos:
             for pagina, usar in PAGINAS.items():

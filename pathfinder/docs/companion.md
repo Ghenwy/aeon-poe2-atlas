@@ -6,8 +6,8 @@ El panel que abre el lateral de PathFinder. Dice qué mejoras permanentes has de
 
 | Dónde | Qué haces tú | Qué pasa después |
 |---|---|---|
-| Aplicación de Windows | Conectar `Client.txt` una vez y decir qué perfil es tu personaje | Marca los pasos mientras juegas. Al abrirla otro día reconoce al personaje y recoge lo que hiciste sin ella |
-| Web | Pulsar **Leer mi Client.txt** y elegir el archivo, aquí o en el optimizador | Lee el registro entero en tu navegador. Para ponerlo al día, vuelve a elegirlo |
+| Aplicación de Windows | Conectar `Client.txt` una vez | Marca lo que ya demuestra el registro, con **Deshacer** por si no es tu personaje, y los pasos mientras juegas. Al abrirla otro día reconoce al personaje y recoge lo que hiciste sin ella |
+| Web | Pulsar **Leer mi Client.txt** y elegir el archivo, aquí o en el optimizador | Lee el registro entero en tu navegador y marca lo que demuestra, también con **Deshacer**. Para ponerlo al día, vuelve a elegirlo |
 | Sin registro | Elegir tu zona | Supone que has pasado por las anteriores y lista sus mejoras para que las confirmes |
 
 Al avanzar a un tramo nuevo de la campaña, un aviso dice lo que se queda en el anterior. Sale una sola vez y no al volver al campamento a vender. En modo compacto queda una línea con cuántas te dejas y cuál es la siguiente.
@@ -26,7 +26,9 @@ Al avanzar a un tramo nuevo de la campaña, un aviso dice lo que se queda en el 
 
 **Resistencias, vida, maná y elecciones no dejan rastro.** Salen como «Sin confirmar» y con un clic se quedan como recogidas. Los libros sí dejan rastro siempre. Si el registro sigue al personaje desde la primera zona y falta el aviso de uno, el panel lo da por pendiente.
 
-**Confirmar de un vistazo.** En el árbol oficial de GGG, las mejoras de campaña que no son libros están en un anillo alrededor del centro, ordenadas por acto. El panel dibuja ese mismo anillo con el número de cada parada. Se abre el árbol en el juego, se compara y se pulsan las que ya se tienen. Las posiciones salen del árbol 1.0.1. Falta ver en partida cómo distingue el juego las recogidas de las que no.
+**No hay otra vía hoy.** El registro no guarda los diálogos. GGG da la lista exacta en su API, pero no admite aplicaciones nuevas.
+
+**Confirmar de un vistazo.** En el árbol oficial de GGG, las mejoras de campaña que no son libros están en un anillo alrededor del centro, ordenadas por acto. El panel dibuja ese mismo anillo con el número de cada parada. Se abre el árbol en el juego y se compara. Las que faltan salen con una interrogación, según [un vídeo de la 1.0](https://www.youtube.com/watch?v=J7gWiWPJEG4). Si no hay ninguna, **Tengo las 6**, o las que sean, las confirma de una vez. Las posiciones salen del árbol 1.0.1. Falta ver la interrogación en partida.
 
 **Un libro usado en otra zona** se marca solo si no puede ser otro. Con dos posibles no se marca ninguno, para no dar por cobrado el que falta.
 
@@ -67,7 +69,7 @@ node tools/areas.mjs local/world_areas.json
 
 ## Límites
 
-- En la aplicación, el personaje se reconoce al conectar. Si cambias de personaje sin cerrarla, elige tú el perfil.
+- El juego no dice con qué personaje entras. AEON lo deduce de la zona donde lo dejaste, y solo si el registro ha visto empezar a todos tus personajes y no le falta ninguna visita. Con dos en la misma zona, al empezar uno nuevo o si al registro le falta algo, espera a que suba de nivel.
 - El primer nombre que sube de nivel en una sesión da nombre a esa sesión. En grupo puede ser el de un compañero.
 - El viaje cuenta puertas entre zonas, no metros. Da por activados los puntos de ruta de las zonas que has pisado.
 - **INCONCLUSO en partida.** Se ha probado con registros simulados y con un registro real ya escrito, no mientras se juega.

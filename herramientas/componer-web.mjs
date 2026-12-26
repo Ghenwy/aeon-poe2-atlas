@@ -40,6 +40,26 @@ export function enlacesRotos(web) {
   return rotos;
 }
 
+// El icono de la pestaña y lo que enseñan Discord, Reddit o WhatsApp al pegar un enlace. Esos servicios piden direcciones completas.
+// Cada página lleva la tarjeta que se llama como ella, o la de la portada si no tiene. Las hace portal/herramientas/tarjetas.py.
+const PUBLICADA_EN = 'https://ghenwy.github.io/aeon-poe2-atlas/';
+function presentar(web) {
+  const tarjetas = join(web, 'img/tarjetas');
+  if (!existsSync(tarjetas)) return;
+  for (const f of readdirSync(web, {recursive: true, withFileTypes: true})) {
+    if (!f.isFile() || !f.name.endsWith('.html') || f.name === '404.html') continue;
+    const archivo = join(f.parentPath, f.name), texto = readFileSync(archivo, 'utf8'), titulo = texto.match(/<title>([^<]*)<\/title>/)?.[1];
+    if (!titulo || texto.includes('http-equiv="refresh"')) continue;
+    const ruta = relative(web, archivo).replaceAll('\\', '/'), raiz = '../'.repeat(ruta.split('/').length - 1);
+    const nombre = f.name === 'index.html' ? ruta.split('/').at(-2) : f.name.slice(0, -5), tarjeta = existsSync(join(tarjetas, nombre + '.jpg')) ? nombre : 'portada';
+    const datos = {type: 'website', site_name: 'AEON PoE2', locale: 'es_ES', title: titulo.replaceAll('"', '&quot;'), description: texto.match(/<meta name="description" content="([^"]*)"/)?.[1],
+      url: PUBLICADA_EN + encodeURI(ruta.replace(/(^|\/)index\.html$/, '$1')), image: PUBLICADA_EN + 'img/tarjetas/' + tarjeta + '.jpg', 'image:width': 1200, 'image:height': 630};
+    const etiquetas = '<link rel="icon" href="' + raiz + 'img/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="' + raiz + 'img/icono.png"><meta name="theme-color" content="#080c0c"><meta name="twitter:card" content="summary_large_image">'
+      + Object.entries(datos).filter(([, valor]) => valor).map(([clave, valor]) => '<meta property="og:' + clave + '" content="' + valor + '">').join('');
+    writeFileSync(archivo, texto.replace('</title>', () => '</title>' + etiquetas));
+  }
+}
+
 export function componer(raiz) {
   const web = join(raiz, '_web'), portal = join(raiz, 'portal'), guias = join(raiz, 'guias'), optimizador = join(raiz, 'optimizador'), pathfinder = join(raiz, 'pathfinder'), filtros = join(raiz, 'filtros');
   rmSync(web, {recursive: true, force: true});
@@ -72,6 +92,7 @@ export function componer(raiz) {
     writeFileSync(archivo, readFileSync(archivo, 'utf8').replace(/(["'(])(?:\.\.\/|portal\/)(css|js|img)\//g, (_, antes, carpeta) => antes + subir + carpeta + '/'));
   }
 
+  presentar(web);
   const rotos = enlacesRotos(web);
   if (rotos.length) throw new Error('Web sin publicar:\n  ' + rotos.join('\n  '));
   return web;

@@ -4,7 +4,7 @@
   /* Escena y panel, con los ejércitos que ya tienen las tres medidas. Se empieza por el de fuego, o por el que diga ?e=, y se pasa revista con las flechas. */
   const ids = ATLAS.clases.flatMap((c) => c.builds).filter((id) => Ejercito.MEDIDAS.every(([k]) => ATLAS.builds[id][k] !== null));
   const pedido = new URLSearchParams(location.search).get("e"), inicial = ids.includes(pedido) ? pedido : "bruja-fuego";
-  const escena = Legion.montar($("escena"), { foco: 0.655, libre: -0.34, mando: $("mando"), plan: Ejercito.plan(ATLAS.builds[inicial]) });
+  const escena = Legion.montar($("escena"), { foco: 0.655, libre: -0.34, mando: $("mando"), lider: Ejercito.manda(ATLAS.builds[inicial]), plan: Ejercito.plan(ATLAS.builds[inicial]) });
   const mando = Mando.montar(escena, {
     ids, inicial,
     alCambiar(ej, id) { $("ejercito").textContent = ej.n; $("ejercito").href = guia(id); },
@@ -82,4 +82,6 @@
     svg.innerHTML = `<path class="falta" d="${unir(false)}"/><path class="halo" d="${unir(true)}"/><path class="hecho" d="${unir(true)}"/>` +
       nodos.map(({ x, y, viva }) => `<image href="img/ui/${viva ? "nodo_on" : "nodo_off"}.webp" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}"/>`).join("");
   }).observe(camino);
+
+  new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { e.target.classList.add("cerca"); ojo.disconnect(); } }, { rootMargin: "900px" }).observe($("pathfinder"));
 })();

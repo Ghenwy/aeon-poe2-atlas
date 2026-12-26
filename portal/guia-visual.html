@@ -23,7 +23,7 @@
 <section class="seccion"><div class="dentro"><h2>Color</h2><p>Siempre con su variable, nunca con el número. Están en <code>css/aeon.css</code>.</p>
 <div class="muestras"><div style="background:#080c0c;color:#ece3cc"><b>noche</b>#080c0c<br>Fondo</div><div style="background:#0e1616;color:#ece3cc"><b>cripta</b>#0e1616<br>Panel</div><div style="background:#18211f;color:#ece3cc"><b>losa</b>#18211f<br>Relieve</div><div style="background:#33433f;color:#ece3cc"><b>veta</b>#33433f<br>Líneas</div><div style="background:#a9b8b0;color:#080c0c"><b>ceniza</b>#a9b8b0<br>Texto menor</div><div style="background:#ece3cc;color:#080c0c"><b>hueso</b>#ece3cc<br>Texto</div></div>
 <div class="muestras"><div style="background:#e2bf84;color:#080c0c"><b>oro</b>#e2bf84<br>Marca, enlaces y elegido</div><div style="background:#a58348;color:#080c0c"><b>laton</b>#a58348<br>Filos y al pasar el ratón</div><div style="background:#5d4b2c;color:#ece3cc"><b>bronce</b>#5d4b2c<br>Filos en sombra</div></div>
-<div class="muestras"><div style="background:#ff9a4d;color:#080c0c"><b>brasa</b>#ff9a4d<br>Pirómanos y espíritus</div><div style="background:#7fe8d0;color:#080c0c"><b>alma</b>#7fe8d0<br>Tu Espíritu e invocadora</div><div style="background:#71baff;color:#080c0c"><b>escarcha</b>#71baff<br>Magos de hielo</div><div style="background:#b9a0ff;color:#080c0c"><b>espectro</b>#b9a0ff<br>Espectros</div><div style="background:#a9cf5a;color:#080c0c"><b>bestia</b>#a9cf5a<br>Compañeros</div><div style="background:#ff6a55;color:#080c0c"><b>demonio</b>#ff6a55<br>Sabuesos y demonios</div></div>
+<div class="muestras"><div style="background:#ff9a4d;color:#080c0c"><b>brasa</b>#ff9a4d<br>Pirómanos y espíritus</div><div style="background:#7fe8d0;color:#080c0c"><b>alma</b>#7fe8d0<br>Tu Espíritu e invocadora</div><div style="background:#71baff;color:#080c0c"><b>escarcha</b>#71baff<br>Magos de hielo y de tormentas</div><div style="background:#b9a0ff;color:#080c0c"><b>espectro</b>#b9a0ff<br>Espectros</div><div style="background:#a9cf5a;color:#080c0c"><b>bestia</b>#a9cf5a<br>Compañeros</div><div style="background:#ff6a55;color:#080c0c"><b>demonio</b>#ff6a55<br>Sabuesos y demonios</div></div>
 <p class="menor">Rareza de objetos: <b style="color:var(--normal)">normal</b>, <b style="color:var(--magico)">magico</b>, <b style="color:var(--raro)">raro</b>, <b style="color:var(--unico)">unico</b> y <b style="color:var(--gema)">gema</b>. Solo en objetos. Las barras de daño usan siempre <b style="color:var(--campana)">campana</b>, <b style="color:var(--andando)">andando</b> y <b style="color:var(--jefe)">jefe</b>.</p></div></section>
 
 <section class="seccion" id="luz"><div class="dentro"><h2>Luz</h2><p>Cuatro capas, de la más lejana a la más cercana. Las pone <code>js/aeon.js</code> en cualquier página que lo enlace.</p>
@@ -31,11 +31,11 @@
 <div><h3>La escena</h3><p>Solo en la entrada. Al mover el ratón, las columnas de la nave se desplazan más que el fondo, y la brújula de PathFinder busca tu puntero.</p></div>
 <div><h3>Las piezas</h3><p>Cada losa proyecta su sombra en el muro. Un nodo encendido y una opción recomendada, además, lo alumbran.</p></div>
 <div><h3>Polvo y pavesas</h3><p>Lo que pasa por delante. Poco, pequeño y solo donde ya hay luz.</p></div></div>
-<h3 style="margin:44px 0 10px">Tres niveles</h3><p>Los cambia el jugador con la llama de la cabecera y su navegador los recuerda. Si el equipo va justo, bajan solos.</p>
+<h3 style="margin:44px 0 10px">Tres niveles</h3><p>Los cambia el jugador con la llama de la cabecera y su navegador los recuerda. Si el equipo va justo, la luz se para un rato y vuelve sola.</p>
 <table class="tabla" style="margin-top:14px"><tbody>
-<tr><th scope="row">Plenas</th><td>Las cuatro capas en movimiento. Así abre la web.</td></tr>
+<tr><th scope="row">Plenas</th><td>Las cuatro capas en movimiento. Así abren la web y la aplicación, que además se queda quieta cuando vuelves al juego.</td></tr>
 <tr><th scope="row">Suaves</th><td>La misma luz, quieta. También para quien pide menos movimiento en su sistema.</td></tr>
-<tr><th scope="row">Apagadas</th><td>Una imagen fija, sin usar la gráfica. Así van la aplicación de Windows y todo lo que se pone encima del juego.</td></tr></tbody></table>
+<tr><th scope="row">Apagadas</th><td>Una imagen fija, sin usar la gráfica. Así va lo que se pone encima del juego: el visor, el panel compacto y los precios.</td></tr></tbody></table>
 <details><summary>Cómo se pide en una página</summary><table class="tabla"><tbody>
 <tr><th scope="row"><code>data-luz="bestia"</code></th><td>La familia que manda en la página, en un bloque o en una pieza.</td></tr>
 <tr><th scope="row"><code>data-escena="nave"</code></th><td>En <code>.umbral</code>. La otra es <code>camino</code>. Necesita <code>js/escena.js</code>.</td></tr>
@@ -63,7 +63,7 @@
 
 <section class="seccion"><div class="dentro"><h2>Superficies</h2>
 <div class="piezario">
-<div><article class="losa"><h3 class="filete">Permanentes<span>9 de 31</span></h3><progress max="31" value="9" aria-label="Ejemplo" style="margin:14px 0"></progress><p class="menor">La losa es el panel de siempre. El filete junta un título corto y una cuenta.</p></article><code>losa · filete</code></div>
+<div><article class="losa"><h3 class="filete">Permanentes<span>9 de 30</span></h3><progress max="30" value="9" aria-label="Ejemplo" style="margin:14px 0"></progress><p class="menor">La losa es el panel de siempre. El filete junta un título corto y una cuenta.</p></article><code>losa · filete</code></div>
 <div><article class="objeto marco" style="--r:var(--raro)"><header><b>Nombre de ejemplo</b>Cetro raro</header><p class="mod">Los modificadores van en azul, uno por línea</p><hr><p class="por">Debajo, por qué le sirve a tu ejército.</p></article><code>marco · objeto (--r es la rareza)</code></div>
 </div></div></section>
 

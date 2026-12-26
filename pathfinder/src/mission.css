@@ -9,6 +9,8 @@
 .ruta{overflow-wrap:anywhere;color:var(--hueso,#ece3cc)}
 #leftStops{margin:14px 0 0}
 #leftStops .parada{padding-bottom:10px}
+/* Al copiar la lista, el número no sale dos veces */
+#leftStops .nodo{user-select:none}
 #leftStops summary{list-style:none;cursor:pointer;display:grid;width:100%;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;margin:0}
 #leftStops summary::before{grid-area:1/2;align-self:center;margin:0}
 #leftStops summary::-webkit-details-marker{display:none}
@@ -22,7 +24,9 @@
 #leftRing{position:relative;width:min(330px,100%);aspect-ratio:1;margin:14px auto 6px;display:grid;place-items:center}
 #leftRing::before{content:"";position:absolute;inset:5%;border:1px solid var(--bronce,#5d4b2c);border-radius:50%}
 #leftRing kbd{margin:0}
-.hito{position:absolute;translate:-50% -50%;width:23px;height:23px;padding:0;border-radius:50%;font:600 13px/1 var(--texto,Georgia,serif);color:var(--oro,#e2bf84);background:#0b1110;border:1px solid var(--oro,#e2bf84);cursor:pointer}
+#allPermanents{margin:12px 0 16px}
+#leftAll{margin:4px 0 12px}
+.hito{position:absolute;translate:-50% -50%;width:23px;height:23px;min-height:0;padding:0;border-radius:50%;corner-shape:round;font:600 13px/1 var(--texto,Georgia,serif);color:var(--oro,#e2bf84);background:#0b1110;border:1px solid var(--oro,#e2bf84);cursor:pointer}
 .hito.hecho{color:#211405;background:var(--oro,#e2bf84)}
 .hito.lejos{width:15px;height:15px;border-color:var(--veta,#33433f)}
 #leftDone ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}

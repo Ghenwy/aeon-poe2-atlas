@@ -14,7 +14,7 @@ const NOTA = {
   segador: 'Uno, para que Congregación cuente un tipo más.',
   guardia: 'Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma.',
   osamenta: 'Saca constructos de los cadáveres. Cada esqueleto tuyo que cae también deja uno, así que funciona contra jefes.',
-  eterno: 'Con el cetro no caducan, no piden cadáver y salen siempre potenciados. Cada uno que levantas te quita un 20 % de tu vida y tu escudo: de uno en uno y con el frasco a mano. Con calidad al 20 % caben 14 en lugar de 10.',
+  eterno: 'Con el cetro no caducan, no piden cadáver y salen siempre potenciados. Cada uno que levantas te quita un 20 % de tu vida y tu escudo: de uno en uno y con el frasco a mano. La calidad de la gema sube lo que ganan por ir potenciados.',
   guerrero: 'Los dos que regala el Cetro traqueteante. Reciben los golpes y sirven de estaca para la ofrenda.'
 };
 // Tropas que solo llevas hasta que llega la buena
@@ -53,7 +53,7 @@ const AMANECER1 = 'En cuanto puedas comerciar, compra Amanecer envolvente: 100 d
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => Object.values({ 2: AMANECER1, 10: ENJAMBRE10, 16: TIMBRE16, 20: 'Primera ascendencia: Vasallo de K\'Tash. Corta Espíritus encolerizados y dale al Magus un hechizo de fuego: las calaveras saldrán solas.', 38: 'Segunda ascendencia: Cancerbero leal, tu sabueso.', 41: 'Nivel 41: un Mago de tormentas.', 52: 'Nivel 52: Clérigo y Bruto.', ...pasos });
 const VIDA = 'La Voluntad de Beidat te reserva un tercio de la vida. Si te matan, cámbiala por dos sabuesos más y conserva la vida entera.';
-const PIROMANO = 'Con calidad al 20 % tira tres bombas en lugar de una: súbela lo primero. Con Inmolar no prende al enemigo, pero de eso se encarga el sabueso.';
+const PIROMANO = 'Con Disparo múltiple II tira tres bombas en lugar de una, algo más flojas. Con Inmolar no prende al enemigo, pero de eso se encarga el sabueso.';
 const GUARDIA = 'Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base.';
 
 module.exports = {
@@ -92,7 +92,7 @@ module.exports = {
   builds: {
     'bruja-zombis': {
       nombre: 'Los que no mueren', asc: 'Witch1', tipo: 'zombis', prueba: 'propia', tropa: 'Zombis', para: 'Estás en campaña o en los primeros mapas y quieres andar y no hacer nada más.',
-      resumen: '{uds:eterno} zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña mata {campana:bruja-tormenta} andando que Legión vaal, y en mapas aguanta el ritmo hasta que encuentres un buen cetro.',
+      resumen: '{uds:eterno} zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: unos 3 y 1 orbes exaltados el 24-12-2026. En campaña matan {campana:bruja-guerreros} andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro.',
       uso: '38 personajes llevan la Mano de lágrimas negras y el 82 % levanta zombis con ella. 14 llevan el Umbilicus Immortalis. No hemos encontrado a nadie que junte los dos: lo demás es cuenta nuestra.',
       fuentes: [ninja('items=Hand+of+Weeping+Black', 'quién lleva la Mano,'), ninja('items=Umbilicus+Immortalis', 'quién lleva el Umbilicus,'), { t: 'poe2db, Mano de lágrimas negras', u: 'https://poe2db.tw/sp/Hand_of_Weeping_Black' }, { t: 'poe2db, Umbilicus Immortalis', u: 'https://poe2db.tw/sp/Umbilicus_Immortalis' }],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador'], notas: { guardia: GUARDIA + ' Se llevan el Espíritu que los zombis no gastan.' },
@@ -101,9 +101,9 @@ module.exports = {
         Cinturón: { u: 'Umbilicus Immortalis', es: 'Umbilicus Immortalis', clave: 'Sin él, los zombis mueren.', t: 'Desde nivel 24. Tus no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte, así que úsalo.' }
       }),
       campana: campana({ 1: 'Niveles 1 a 25: Tiradores esqueleto y Exhumar.', 20: 'Primera ascendencia: Vasallo de K\'Tash. El Magus maldice y expone por ti. Corta Espíritus encolerizados cuando te quepan: el enjambre va antes.', 24: 'Nivel 26: ponte la Mano de lágrimas negras y el Umbilicus Immortalis. Levanta los zombis de uno en uno, con el frasco de vida a mano.', 36: 'Acto 3: captura una Guardia vaal para el Espíritu que sobre.' }),
-      mapas: ['Anda. Los zombis van delante y nadie puede quitártelos. Cuando los veas con poca vida, bebe.', 'No tengas prisa por cambiar. Con un cetro raro de +4 a esbirros y el resto del equipo al día, los espectros hacen bastante más y los esqueletos lo igualan.'],
+      mapas: ['Anda. Los zombis van delante y nadie puede quitártelos. Cuando los veas con poca vida, bebe.', 'No tengas prisa por cambiar. Con un cetro raro de +4 a esbirros y el resto del equipo al día, los espectros hacen casi el doble y casi todos los esqueletos lo pasan.'],
       jefes: ['No pueden morir, así que sirven de muro en cualquier pelea. Ofrenda de dolor y orden del Bruto.', 'No llevas Exhumar: si nadie tuyo cae, contra un jefe solo no saca nada.'],
-      debil: ['Sin probar en partida. No sabemos si los zombis te siguen al cambiar de zona o hay que volver a levantarlos.', 'Contamos que pegan un 20 % menos por ir heridos. Si fuera la mitad, en campaña Legión vaal los pasaría por poco.', 'Levantar los 14 cuesta casi tres veces tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'El cetro no da Espíritu: te quedas con el de las misiones y el resto del equipo.', VIDA]
+      debil: ['Sin probar en partida. No sabemos si los zombis te siguen al cambiar de zona o hay que volver a levantarlos.', 'Contamos que pegan un 20 % menos por ir heridos. Si fuera la mitad, en campaña aún matarían algo más que los esqueletos.', 'Levantar los {uds:eterno} cuesta casi dos veces y media tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'El cetro no da Espíritu: te quedas con el de las misiones y el resto del equipo.', VIDA]
     },
     'bruja-tormenta': {
       nombre: 'Legión vaal', asc: 'Witch1', tipo: 'espectros', prueba: 'publicada', tropa: 'Guardias vaal', para: 'Quieres el ejército que más pega y no te importa ir a capturarlo.',
@@ -175,7 +175,7 @@ module.exports = {
       equipo: equipo(),
       campana: campana({ 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.', 60: 'Si vienes de nuestra guía Legión de fuego hasta el nivel 50, sigue por aquí: es la misma idea, terminada.' }),
       mapas: ['Anda y no te pares. El sabueso prende al grupo y las bombas caen encima.', 'El Magus gasta tu maná. Si te quedas sin él, quítale Bomba de escarcha.'],
-      jefes: ['Ofrenda de dolor y Exhumar. El Magus maldice y expone: eso es lo que baja la resistencia al fuego.', 'Contra un jefe quieto, cambia Armamento elemental de los Pirómanos por Área concentrada.'],
+      jefes: ['Ofrenda de dolor y Exhumar. El Magus maldice y expone: eso es lo que baja la resistencia al fuego.', 'Contra un jefe quieto, cambia Disparo múltiple II de los Pirómanos por Área concentrada: una bomba en lugar de tres, pero más fuerte.'],
       debil: ['Los jefes finales resisten un 50 % del daño elemental, y aquí hay mucho fuego.', 'Si muere el sabueso, el enemigo se apaga e Inmolar deja de sumar hasta que resucite.', VIDA]
     },
     'bruja-magos': {

@@ -9,7 +9,7 @@ const SOP = {
   segador: ['Rage III', 'Muster', 'Feeding Frenzy II', 'Minion Mastery', 'Chaos Attunement'],
   bruto: ['Muster', 'Feeding Frenzy II', 'Minion Mastery', 'Chaos Attunement', 'Cold Attunement'],
   tirador: ['Muster', 'Feeding Frenzy II', 'Impale', 'Brutality II', 'Heft'],
-  piromano: ['Muster', 'Feeding Frenzy II', 'Elemental Focus', 'Fire Attunement', 'Elemental Armament II'],
+  piromano: ['Muster', 'Feeding Frenzy II', 'Elemental Focus', 'Fire Attunement', 'Multishot II'],
   escarcha: ['Muster', 'Feeding Frenzy II', 'Controlled Destruction', 'Elemental Focus', 'Cold Attunement'],
   guardia: ['Multishot II', 'Muster', 'Feeding Frenzy II', 'Chaos Attunement', 'Minion Mastery'],
   osamenta: ['Muster', 'Feeding Frenzy II', 'Rage III', 'Impale', 'Minion Mastery'],
@@ -25,7 +25,7 @@ const GRUESO = {
 // Con un sabueso cerca el enemigo está siempre ardiendo, así que Inmolar rinde más que lo que sustituye
 const ARDE = {
   enjambre: ['Culling Strike II', "Uruk's Smelting", 'Rage III', 'Immolate', 'Overabundance I'],
-  piromano: ['Muster', 'Feeding Frenzy II', 'Immolate', 'Elemental Focus', 'Elemental Armament II']
+  piromano: ['Muster', 'Feeding Frenzy II', 'Immolate', 'Elemental Focus', 'Multishot II']
 };
 const FILA = ['Muster', 'Feeding Frenzy II', 'Rage III', 'Impale', 'Minion Mastery']; // guerreros que sí pelean
 const CALAVERAS = ['Muster', 'Feeding Frenzy II', 'Rage III', 'Immolate', 'Elemental Focus'];

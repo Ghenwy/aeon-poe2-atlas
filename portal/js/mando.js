@@ -1,6 +1,6 @@
 /* Panel de mando: elige ejército, reparte su Espíritu y mueve la escena. */
 (() => {
-  const { TROPAS, ETAPAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, medidas } = Ejercito;
+  const { TROPAS, ETAPAS, enEscena, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, manda, medidas } = Ejercito;
 
   /* El orbe: un líquido que sube con el Espíritu. Sin WebGL queda un degradado con el mismo nivel. */
   const LIQUIDO = `
@@ -64,10 +64,26 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = texto;
-      b.onclick = () => { etapa = e; tarjetas(); llenar(); };
+      b.onclick = () => {
+        const antes = cabeza();
+        etapa = e;
+        listo &&= cabeza() === antes;
+        tarjetas();
+        llenar();
+        if (!listo) formar();
+      };
       $("etapas").append(b);
       return b;
     });
+
+    // La figura que encabeza la etapa. Si cambia, la escena se forma otra vez con esa tropa delante.
+    const cabeza = () => plan(ATLAS.builds[id], etapa)[0][0];
+    async function formar() {
+      listo = false;
+      if (!(await escena.formar(plan(ATLAS.builds[id], etapa), manda(ATLAS.builds[id])))) return;
+      listo = true;
+      pintar();
+    }
 
     function tarjetas() {
       $("medidas").innerHTML = medidas(ATLAS.builds[id]);
@@ -109,16 +125,14 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
     }
     const llenar = () => { lleno = true; barra.value = ATLAS.builds[id].ejercito[etapa].espiritu; pintar(); };
 
-    async function elegir(nuevo) {
+    function elegir(nuevo) {
       id = nuevo;
       fuera.clear();
       listo = false;
       tarjetas();
       lleno ? llenar() : pintar();
       alCambiar(ATLAS.builds[id], id);
-      if (!(await escena.formar(plan(ATLAS.builds[id])))) return;
-      listo = true;
-      pintar();
+      formar();
     }
     document.querySelectorAll("[data-paso]").forEach((b) => (b.onclick = () => elegir(ids[(ids.indexOf(id) + +b.dataset.paso + ids.length) % ids.length])));
 

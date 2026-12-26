@@ -82,7 +82,7 @@ function digestAnswered(){
 }
 // Evidence from the game's own log only ever adds "done". The player sees
 // what was marked and can correct it like any other step.
-let lastRun=null,notice,noticeText='';
+let lastRun=null,stranger=false,notice,noticeText='';
 function enter(id){
   if(id&&!current().visited.includes(id))current().visited.push(id);
 }
@@ -101,51 +101,93 @@ function credit(ids,proof='el registro'){
   for(const id of ids)setStatus(id,'done',proof);
   announce('Marcado por '+proof+' en «'+current().name+'» · '+ids.map(stepName).join(' · '));
 }
-// The log of one character. The player says once which profile it is. From
-// then on it is recognised by its number and followed without asking.
+// The log of one character, in the open profile. From then on it is recognised
+// by its number.
 function adopt(run){
   const profile=current(),ids=Progress.proven(run.areas,run.points,profile.status,run.feats);
   for(const id of ids){profile.status[id]='done';profile.proof[id]='el registro';}
   for(const code of run.areas)enter(Areas.zone(code));
-  Object.assign(profile,{hero:run.id,level:run.level,whole:run.areas.includes('G1_1')});
+  Object.assign(profile,{hero:run.id,level:run.level,whole:run.areas.includes('G1_1'),refused:undefined});
+  stranger=false;
   digestAnswered();
   left.settle();save();render();
-  if(ids.length)announce(ids.length+(ids.length===1?' paso recuperado':' pasos recuperados')+' del registro en «'+profile.name+
-    '». Revisa las mejoras que el juego no registra, como las resistencias.');
+  return ids.length;
 }
+const steps=n=>n+(n===1?' paso':' pasos');
+const whose=run=>'tu '+run.class+' de nivel '+run.level;
+function freeName(name){
+  let alias=name;
+  for(let n=2;profiles.some(p=>p.name===alias);n++)alias=name+' '+n;
+  return alias;
+}
+function newProfile(run){
+  profiles.push({name:freeName(run.class),...defaults(),zone:current().zone});
+  active=profiles.length-1;
+}
+// One line above the guide with a main button and another one beside it.
+function ask(text,main,then,other,instead){
+  $('recovered').hidden=!text;
+  $('recoveredText').textContent=text;
+  $('applyRecovered').textContent=main;$('applyRecovered').onclick=then;
+  $('skipRecovered').textContent=other;$('skipRecovered').onclick=instead;
+}
+const askNothing=()=>{told=null;ask('','',null,'',null);};
+// The character just linked. Its line stays until the player answers it.
+let told=null;
+// Only when the log cannot tell who is playing, or the player has undone it.
 function offerProgress(){
   const run=lastRun,{hero,name}=current();
+  if(told&&told===hero)return;
   const ids=run?Progress.proven(run.areas,run.points,current().status,run.feats):[];
   const other=!!run?.id&&!!hero&&hero!==run.id;
-  $('recovered').hidden=!run||!other&&!ids.length&&(!run.id||hero===run.id);
-  if($('recovered').hidden)return;
-  const who='tu '+run.class+' de nivel '+run.level;
-  $('recoveredText').textContent=other?'El registro es de otro personaje, '+who+'.':
-    ids.length?'Client.txt demuestra '+ids.length+(ids.length===1?' paso':' pasos')+' de '+who+' sin marcar en «'+name+'».':
-    '¿Es «'+name+'» '+who+'? Si lo es, AEON lo seguirá solo desde ahora.';
-  $('applyRecovered').textContent=other?'Crear su perfil':ids.length?'Marcar':'Sí, es este';
-  $('applyRecovered').onclick=()=>{
-    if(other){
-      const taken=n=>profiles.some(p=>p.name===n);
-      let alias=run.class;
-      for(let n=2;taken(alias);n++)alias=run.class+' '+n;
-      profiles.push({name:alias,...defaults(),zone:current().zone});
-      active=profiles.length-1;
-    }
+  const settled=!!run?.id&&profiles.some(p=>p.hero===run.id);
+  if(!run||settled&&hero!==run.id||!other&&!ids.length&&(!run.id||settled))return askNothing();
+  ask(other?'El registro es de otro personaje, '+whose(run)+'.':
+    ids.length?'Client.txt demuestra '+steps(ids.length)+' de '+whose(run)+' sin marcar en «'+name+'».':
+    '¿Es «'+name+'» '+whose(run)+'? Si lo es, AEON lo seguirá solo desde ahora.',
+  other?'Crear su perfil':ids.length?'Marcar':'Sí, es este',()=>{
+    if(other)newProfile(run);
+    askNothing();
     adopt(run);
-  };
+  },'Ahora no',()=>{lastRun=null;digestAnswered();askNothing();});
 }
-$('skipRecovered').onclick=()=>{lastRun=null;digestAnswered();offerProgress();};
-// A character already known is followed at once. Otherwise the player decides.
+// The first time AEON meets a character. What the log proves is marked without
+// asking: in the open profile if it is nobody's yet, and if not in a new one.
+// A profile without a single mark takes the name of the character.
+function link(run){
+  const before=structuredClone({profiles,active});
+  const blank=p=>!p.hero&&!p.visited.length&&!Object.keys(p.status).length;
+  const own=profiles.findIndex(p=>blank(p)&&p.name===run.class);
+  if(blank(current())||current().hero){
+    if(own>=0){profiles[own].zone=current().zone;active=own;}
+    else if(blank(current()))current().name=freeName(run.class);
+    else newProfile(run);
+  }
+  const count=adopt(run);
+  ask((count?steps(count)+(count===1?' marcado':' marcados')+' en «'+current().name+'». '+(count===1?'Lo':'Los')+' demuestra el registro de '+whose(run)+'.':
+    'AEON sigue a '+whose(run)+' en «'+current().name+'».'),'Vale',askNothing,'Deshacer',()=>{
+    ({profiles,active}=before);
+    told=null;
+    current().refused=run.id;
+    save();render();
+    lastRun=run;offerProgress();
+  });
+  told=run.id;
+}
+// A character already known is followed at once. With nobody certain at the
+// keyboard, no profile changes by itself.
 function meet(run){
   lastRun=run;
   const known=profiles.findIndex(p=>run.id&&p.hero===run.id);
-  if(known<0)return offerProgress();
+  if(known<0)return run.id&&run.now!==false&&current().refused!==run.id?link(run):offerProgress();
   if(known!==active){
+    if(run.now===false)return askNothing();
     profiles[known].zone=current().zone;
     active=known;
   }
-  adopt(run);
+  const count=adopt(run);
+  if(count)announce(steps(count)+(count===1?' recuperado':' recuperados')+' del registro en «'+current().name+
+    '». Revisa las mejoras que el juego no registra, como las resistencias.');
 }
 // A visible cue belongs to a visit, never to a character or saved profile.
 let cueZone=null,cueExpiry,visitChanged=true;
@@ -421,6 +463,8 @@ function setCompact(compact){
   document.body.classList.toggle('compact',compact);
   $('compact').textContent=compact?'Expandir':'Compactar';
   $('compact').setAttribute('aria-pressed',String(compact));
+  // The small panel sits over the game: no wall, no lights. The player's own choice comes back on expand.
+  window.Aeon?.calma(compact);
   if(!invoke)return;
   // Queue quick toggles so a late resize never overwrites the restored size.
   resizeQueue=resizeQueue.then(async()=>{
@@ -554,7 +598,7 @@ function showRuns(text){
   const runs=journal.runs().reverse();
   box.replaceChildren(...runs.map((run,i)=>new Option(run.class+' · nivel '+run.level,String(i))));
   $('runsRow').hidden=runs.length<2;
-  box.onchange=()=>meet(runs[box.value]);
+  box.onchange=()=>meet({...runs[box.value],now:true});
   if(runs.length)meet(runs[0]);
   return runs[0];
 }
@@ -584,7 +628,7 @@ function connectionState(){
     'Elige Client.txt una vez. AEON recordará su ruta y buscará la última zona al abrir.';
 }
 async function stop(forget=false){
-  follow=false;initial=false;epoch++;clearTimeout(timer);
+  follow=false;initial=false;stranger=false;epoch++;clearTimeout(timer);
   lastRun=null;
   $('logState').textContent='Desconectado';
   cueZone=null;visitChanged=true;
@@ -595,18 +639,28 @@ async function stop(forget=false){
   try{
     await invoke('stop_log',{forget});
     if(forget)remembered=false;
+    window.dispatchEvent(new Event('aeon-grown'));
   }catch{message('No se pudo desconectar u olvidar el registro. Revisa los permisos antes de reiniciar.');}
   finally{connecting=false;connectionState();}
 }
 async function poll(token){
   if(!follow||token!==epoch)return;
   try{
-    const [reset,name,areas=[],points=[],feats=[]]=await invoke('poll_log');
+    const [reset,name,areas=[],points=[],feats=[],login=false,grown=false]=await invoke('poll_log');
     if(token!==epoch)return;
-    credit(Progress.proven(areas,points,current().status,feats));
-    for(const id of areas.map(Areas.zone).filter(Boolean)){
-      left.moved(Left.leaving(current(),id));
-      enter(id);
+    if(grown)window.dispatchEvent(new Event('aeon-grown'));
+    // Someone enters, maybe with another character. Until the log tells who it
+    // is nothing is marked. Once it does, its whole history comes along.
+    if(login&&remembered)stranger=true;
+    if(stranger){
+      if(areas.length||grown)await recover(token);
+      if(token!==epoch)return;
+    }else{
+      credit(Progress.proven(areas,points,current().status,feats));
+      for(const id of areas.map(Areas.zone).filter(Boolean)){
+        left.moved(Left.leaving(current(),id));
+        enter(id);
+      }
     }
     const snapshot=initial;
     initial=false;
@@ -631,6 +685,17 @@ async function poll(token){
   }
   if(token===epoch)timer=setTimeout(()=>poll(token),600);
 }
+async function recover(token){
+  try{
+    const run=await invoke('log_history');
+    if(token!==epoch||!Array.isArray(run))return;
+    const [name,level,areas,points,feats=[],id,now]=run;
+    stranger=now===false;
+    if(stranger&&profiles.some(p=>p.hero===id))announce('No se sabe con qué personaje has entrado hasta que suba de nivel. Hasta entonces no se marca nada.');
+    else meet({class:name,level,areas,points,feats,id,now});
+    window.dispatchEvent(new Event('aeon-grown'));
+  }catch{/* The live reader reports an unavailable log by itself. */}
+}
 if(invoke){
   document.body.classList.add('desktop');
   $('native').hidden=false;
@@ -645,14 +710,6 @@ if(invoke){
   window.addEventListener('aeon-menu',options);
   $('playControls').hidden=false;
   if(typeof setupPlayHud==='function')setupPlayHud();
-  async function recover(token){
-    try{
-      const run=await invoke('log_history');
-      if(token!==epoch||!Array.isArray(run))return;
-      const [name,level,areas,points,feats=[],id]=run;
-      meet({class:name,level,areas,points,feats,id});
-    }catch{/* The live reader reports an unavailable log by itself. */}
-  }
   async function connect(resume,automatic,useSteam=false){
     if(connecting||follow)return;
     const token=++epoch;

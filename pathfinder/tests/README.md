@@ -1,5 +1,9 @@
 # Repetir la verificación
 
+## Siguiente pasiva
+
+`node --test tests/next.test.js` pregunta por todas las guías con registros inventados. `python tests/e2e/next.py` comprueba que viene apagada, el aviso al subir de nivel, el punto gastado, quien se sale de la guía, la clase sin guía y tres anchuras. Sirve `dist/`, preparado con `--native`, por HTTP, porque una página abierta como archivo no puede crear un hilo. Con la ruta del ejecutable usa el lector nativo con un `Client.txt` inventado. En Rust, `trees_keep_passives_and_levels_without_names_or_chat` cubre lo que sale del registro.
+
 ## Mejoras permanentes
 
 `node --test tests/permanents.test.js` comprueba los totales, que cada mejora diga dónde, cómo y con qué fuente, y que esté en el esquema de su zona. `python tests/e2e/permanents.py` abre la ventana en la web y en la aplicación, a tres anchuras. Necesita `site/` y `dist/`, este preparado con `--native`. Las cantidades se contrastan [con el árbol de GGG](../docs/mejoras.md#tras-un-parche).

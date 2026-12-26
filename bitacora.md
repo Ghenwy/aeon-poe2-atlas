@@ -231,6 +231,8 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 
 **Siguiente paso.** Dar figura al resto de tropas y a los personajes de cada clase. Cada una aparece sola en las guías en cuanto tiene render.
 
+**Después de publicarlo.** Ghenwy prefiere las luces encendidas de fábrica. En la web ya lo estaban. En la aplicación las habíamos apagado para no quitarle gráfica al juego: ahora abre encendida, pero solo dibuja mientras la ventana tiene el foco, y el modo compacto va sin luces.
+
 ## 26-12-2026 · Un cetro que hace acertar más
 
 **De dónde sale.** Estudiando a la Exploradora. Una de sus ascendencias, la Tiradora, marca sola y cada marca gastada deja al enemigo con debilidad crítica: todo el que le pega acierta más críticos, esbirros incluidos. Buscando quién más la da apareció Malicia, el aura del Cetro de augurio, que no aparece con ningún coste de Espíritu.
@@ -288,3 +290,96 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Sin comprobar.** Nada se ha jugado. El ejército es el del Hormiguero del Druida, así que lo que se vea en uno vale para el otro.
 
 **Siguiente paso.** La Hechicera y sus tres genios.
+
+## 26-12-2026 · La Hechicera
+
+**Decisión.** Tiene guía, con dos ejércitos y una sola ascendencia, la Discípula de Varashta. Es la única de la clase que trae invocaciones suyas: tres genios que no gastan Espíritu, no pueden morir y solo actúan cuando se lo mandas. De los tres se queda Kelari. Su Engaño, encadenado, hace por dos puntos más del doble que la mejor orden de los otros dos. Al lado van los insectos del enjambre, La plaga, o los elementales, Arena y sangre.
+
+**Qué se probó.** Doce ejércitos, con uno y con tres genios. Los que siguen llevan ya el árbol y el equipo definitivos.
+
+| Ejército | Comparado con La plaga |
+|---|---|
+| Guardias vaal | 120 |
+| Arena y sangre | 97 |
+| La plaga sin genio, que es lo que tienen las otras dos ascendencias | 85 |
+| Chamanes serpiente | 65 |
+| Escarabajos adornados | 56 |
+| Serpientes del clan | 54 |
+
+Las Guardias vaal ganan y no entran: son el ejército de la Bruja. La guía lo dice y explica cómo ponérselas.
+
+**Lo que casi nadie juega.** Las botas Picada de escarabajo, rehechas en la 1.0, sacan escarabajos solas y se alimentan de los cadáveres. Pierden contra los Huesos de Ullr, así que son una opción con su precio puesto.
+
+**Cambios en el simulador.** Una tropa que solo obedece órdenes suma la parte de ellas que le das: en campaña, la mitad, porque la cadena se corta. Destrucción controlada deja sin críticos a quien la lleva, y antes no se descontaba. Cada tropa puede traer su propio daño crítico.
+
+**A tener en cuenta.** Casi nueve de cada diez que mandan a Kelari llevan Inoculación al caos. La ruta no pasa por ella: la guía dice a cuántos puntos queda y qué cuesta. Los porcentajes de uso de esta clase son del 26-12-2026; los de las demás, del 24.
+
+**Sin comprobar.** Nada se ha jugado. Lo primero que hay que mirar es si la cadena de Engaño aguanta con las pasivas de recuperación, y si el Elemental de sangre se puede capturar como cuenta la wiki de espectros.
+
+**Siguiente paso.** El Guerrero, con piedras vivientes y espíritus ancestrales.
+
+## 26-12-2026 · La joya perdida en el tiempo
+
+**Decisión.** Un Zafiro perdido en el tiempo entra en las guías donde gana a una joya rara por más de punto y medio. Son catorce. En el hueco pegado a los nodos de esbirros de la Bruja abarca tres notables y siete pequeñas: por eso rinde de un 4 a un 11 %, según el ejército. En la Cazadora no compensa, porque sus ocho huecos abarcan poco y sus joyas llevan daño crítico.
+
+**Cómo se cuenta.** Con lo mejor que puede traer: 2 % de daño por cada pasiva pequeña, y 2 % de velocidad y 12 % de daño crítico por cada notable. Los nodos de atributo no cuentan. La 1.0 recortó los radios un 30 %, y el cálculo ya lo lleva. El radio grande quita un 25 % a las pequeñas que abarca, así que solo compensa en el segundo hueco.
+
+**No entra en el equipo de referencia.** Las notas sobre 100 no cambian: es una mejora aparte, como la Exigencia del Soberano pálido.
+
+**Sin comprobar.** El precio. Son joyas raras y poe.ninja no las tasa.
+
+## 26-12-2026 · Cada tropa con su cuerpo
+
+**Decisión.** Las once tropas que salían como llamas y el Druida tienen figura propia, con el estilo aprobado el 24-12-2026. En la portada manda la clase del ejército si ya tiene personaje, y si no, la Bruja.
+
+**Qué ha cambiado.**
+
+- El taller tiene dos piezas nuevas. `esbirro.py` lleva las manos y los pies del esqueleto a donde se le diga, y `bestia.py` hace la piel, el pelo y los cuernos de un animal. Con ellas, cada receta ocupa unas cien líneas.
+- `rig.py` pone la articulación de la cadera junto a la rodilla. No se ha tocado, porque movería las figuras ya publicadas: `esbirro.py` la recoloca.
+- `coleccion.py --grafica` calcula con la tarjeta de vídeo. Una pose pasa de varios minutos a medio.
+- Una tropa numerosa dejaba sin sitio en la escena a las que van solas: el texto decía «1 clérigo» y no se veía. Ahora cogen sitio antes de que la primera llene la nave.
+- Cada etapa se forma con la tropa que la encabeza. En la campaña del Muro de brutos salen delante los desgarradores.
+
+**Comprobado.** Los dieciocho ejércitos en sus tres etapas, las veintitrés fichas con todas sus poses, y 60 cuadros por segundo a 1080p con tarjeta de vídeo.
+
+**Sin comprobar.** Un teléfono de verdad.
+
+**Queda.** Tres llamas: el recipiente de espíritu, el elemental de sangre y el genio de arena. Y los personajes de las demás clases.
+
+## 26-12-2026 · La calidad que solo tiene el Legionario gemita
+
+**Qué estaba mal.** Dos guías de la Bruja contaban efectos de calidad que una Bruja no puede tener: las tres bombas del Pirómano y los cuatro zombis de más. En poe2db salen junto a los normales, pero llevan la marca «Alternate quality: Advanced Thaumaturgy», una pasiva del Legionario gemita. Path of Building los guarda aparte, en `altQualityStats`. El hilo de los combos ya tenía apuntado el límite bueno, 10 zombis.
+
+**Cuánto cambia.** Legión de fuego pierde un 26 % andando y un 16 % contra jefes; El aquelarre, un 15 y un 9 %; Los que no mueren, un 14 y un 16 %. En campaña los zombis siguen por delante de cualquier ejército de esqueletos, pero ya no de las Guardias vaal. El árbol común de la Bruja no cambia.
+
+**Lo que compensa.** Con Disparo múltiple II, el Pirómano sí tira tres bombas. Entra como quinta asistencia, en lugar de Armamento elemental II.
+
+**Para que no se repita.** Una prueba compara lo que contamos por la calidad de cada tropa con los datos del juego.
+
+## 26-12-2026 · Firefox, Safari y el móvil
+
+**De dónde sale.** Nadie había abierto la web fuera de Chrome. Ghenwy autorizó descargar Firefox 141 y WebKit 26, el motor de Safari, en la carpeta de herramientas.
+
+**Qué se encontró.**
+
+- En Safari, los retratos de la tabla de ejércitos crecían hasta tapar el texto. La imagen ya no cuenta para el alto de su marco.
+- En Firefox la portada iba a 15 fotogramas por segundo. Tardaba 38 milisegundos en dibujar el ejército con el procesador, y la máscara que funde la escena con el muro obligaba a recomponerlo todo cada vez.
+- En una pantalla de 180 Hz se dibujaba 180 veces por segundo.
+
+**Decisión.** El ejército se dibuja con WebGL. Son las mismas órdenes que en 2D, así que quien añada una figura no nota la diferencia, y sin gráfica se vuelve al 2D. Cada lienzo se funde solo. Ningún bucle pasa de 60 dibujos por segundo, y en reposo van a 30. Un equipo lento baja la resolución y luego deja la luz quieta en unos ocho segundos.
+
+**Figuras medianas.** `img/legion/media` guarda cada figura a mitad de tamaño. Las usan el móvil y las pantallas de hasta 1080p. Las escribe `empaqueta.py`.
+
+**Comprobado.** Las posiciones de todos los elementos de nueve páginas en los dos motores, comparadas con Chrome a 390 y 1440 píxeles. Y todos los botones de esas páginas en Firefox.
+
+**Sin comprobar.** Un iPhone de verdad, y Firefox con su propia ventana y la gráfica del equipo.
+
+## 26-12-2026 · El optimizador, recorrido como un jugador nuevo
+
+**Qué se ha mirado.** Los veinte ejércitos, con la Hechicera que aún no está publicada, del primer punto al último: 2.466 situaciones. Y 147 personajes que no siguen la guía: quien va a por el notable más cercano, quien reparte al azar y quien llevaba otro ejército de su clase.
+
+**Qué se ha encontrado.** Todo lo que aconseja se puede comprar en ese momento, salvo a la Exploradora antes de ascender. Pero en 92 de los 147 mandaba devolver pasivas que luego hacía poner otra vez: las daba por perdidas en cuanto se quedaban sin camino.
+
+**Decisión.** El cambio se da en orden: devolver lo que sobra, poner el camino nuevo, devolver el viejo y poner el resto. Con 20 puntos o menos no siempre llega para el camino nuevo, y entonces sale mejor empezar otra vez: a ese nivel cuesta poco oro.
+
+**Sin comprobar.** El precio en oro de cada punto devuelto y si el juego deja encadenar los cuatro pasos sin cerrar el árbol.

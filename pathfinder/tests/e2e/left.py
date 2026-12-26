@@ -19,9 +19,9 @@ window.__TAURI__={core:{invoke:async command=>{
 """ % json.dumps(WITCH)
 
 
-def send(page, scene=None, areas=(), points=(), feats=()):
+def send(page, scene=None, areas=(), points=(), feats=(), login=False, grown=False):
     page.evaluate("row=>new Promise(done=>{test.queue.push(row);const t=setInterval(()=>{if(!test.queue.length){clearInterval(t);setTimeout(done,60)}},20)})",
-                  [False, scene, list(areas), list(points), list(feats)])
+                  [False, scene, list(areas), list(points), list(feats), login, grown])
 
 
 def reopen(page, history):
@@ -37,9 +37,17 @@ def exercise(page):
     page.goto((ROOT / "dist/index.html").as_uri())
     offer, stops, notice = page.locator("#recovered"), page.locator("#leftStops summary"), page.locator("#leftNotice")
 
-    # The player says once which profile the log belongs to.
+    # What the log proves is marked without asking. One button undoes it, and
+    # then AEON only offers it.
+    expect(offer).to_contain_text("Los demuestra el registro de tu Bruja de nivel 14")
+    expect(page.locator("#leftCount")).to_contain_text("1 de ")
+    page.get_by_role("button", name="Deshacer").click()
+    expect(page.locator("#leftCount")).to_contain_text("0 de ")
+    assert page.evaluate("Object.keys(current().status).length===0&&!current().hero")
+    page.reload()
     expect(offer).to_contain_text("tu Bruja de nivel 14 sin marcar en «Bruja»")
-    page.click("#applyRecovered")
+    expect(page.locator("#leftCount")).to_contain_text("0 de ")
+    page.get_by_role("button", name="Marcar", exact=True).click()
     expect(offer).to_be_hidden()
     expect(page.locator("#leftCount")).to_contain_text("1 de ")
     send(page, "Terrenos de caza", ["G1_11"])
@@ -80,6 +88,17 @@ def exercise(page):
     done = page.locator("#leftDone li")
     expect(done.filter(has_text="espíritu")).to_contain_text("Lo dice el registro")
     expect(done.filter(has_text="hielo")).to_contain_text("Lo marcaste tú")
+    # The game draws a question mark on what is missing. With none of them, one press settles all.
+    everything = page.locator("#leftAll")
+    expect(everything).to_be_hidden()
+    for name in ("Villafrey", "Sierraclara"):
+        ring.get_by_label(name).click()
+    expect(check).to_have_text("Confirmar 2 de un vistazo")
+    expect(everything).to_have_text("Tengo las 2")
+    everything.click()
+    expect(check).to_have_text("Todo confirmado")
+    expect(everything).to_be_hidden()
+    expect(page.locator("#leftCount")).to_contain_text("3 de ")
 
     # Opened again, the character is recognised and nothing is asked.
     later = WITCH[:1] + [16, ACT1 + ["G1_13_1", "G1_13_2", "G1_14"], ["G1_11", "G1_13_1"], []] + WITCH[5:]
@@ -90,13 +109,38 @@ def exercise(page):
     assert page.evaluate("current().level===16&&current().status.executioner==='done'")
 
     # Another character gets a profile of its own, and coming back finds the first.
-    reopen(page, ["Duelista", 3, ["G1_1", "G1_town", "G1_2"], [], [], "bbbbbbbbbbbbbbbb"])
-    expect(offer).to_contain_text("El registro es de otro personaje, tu Duelista de nivel 3")
-    page.click("#applyRecovered")
-    expect(page.locator("#profile option:checked")).to_have_text("Duelista 2")
+    chosen = page.locator("#profile option:checked")
+    duelist = ["Duelista", 3, ["G1_1", "G1_town", "G1_2"], [], [], "bbbbbbbbbbbbbbbb"]
+    reopen(page, duelist)
+    expect(offer).to_contain_text("1 paso marcado en «Duelista». Lo demuestra el registro de tu Duelista de nivel 3")
+    expect(chosen).to_have_text("Duelista")
     expect(page.locator("#leftCount")).to_contain_text("0 de ")
+    page.get_by_role("button", name="Vale").click()
+    expect(offer).to_be_hidden()
+    # A third one, without a blank profile left for it.
+    reopen(page, ["Duelista", 2, ["G1_1", "G1_town"], [], [], "dddddddddddddddd"])
+    expect(chosen).to_have_text("Duelista 2")
+    page.get_by_role("button", name="Deshacer").click()
+    expect(chosen).to_have_text("Duelista")
+    assert page.evaluate("profiles.length") == 2
+
+    # The same without closing AEON: entering with the first one is noticed.
+    page.evaluate("h=>{test.history=h}", later)
+    send(page, "Campamento de Sierraclara", ["G1_town"], login=True)
+    expect(chosen).to_have_text("Bruja")
+    expect(page.locator("#leftCount")).to_contain_text("4 de ")
+    # Two of them were last seen here. Nothing is marked until one levels up.
+    page.evaluate("h=>{test.history=h}", later + [False])
+    send(page, "Vastiri", ["G2_1"], login=True)
+    expect(page.locator("#alert")).to_contain_text("No se sabe con qué personaje has entrado")
+    send(page, None, [], ["G1_13_1"])
+    assert page.evaluate("profiles.every(p=>!p.status.count&&!p.visited.includes('caravan'))")
+    page.evaluate("h=>{test.history=h}", duelist[:1] + [4, duelist[2] + ["G2_1"]] + duelist[3:] + [True])
+    send(page, grown=True)
+    expect(chosen).to_have_text("Duelista")
+    assert page.evaluate("profiles.map(p=>p.status.count||'')") == ["", "done"]
     reopen(page, later)
-    expect(page.locator("#profile option:checked")).to_have_text("Bruja")
+    expect(chosen).to_have_text("Bruja")
     expect(page.locator("#leftCount")).to_contain_text("4 de ")
 
     # Over the game only one line is left, and it opens the panel.
@@ -113,11 +157,11 @@ def exercise(page):
 
     # A damaged profile loses the damage, not the progress.
     page.evaluate("()=>{const d=JSON.parse(localStorage.getItem(storageKey));d.profiles[0].visited=['frey','x',7];d.profiles[0].proof='no';localStorage.setItem(storageKey,JSON.stringify(d))}")
-    reopen(page, ["Bruja", 16, [], [], [], "cccccccccccccccc"])
+    reopen(page, ["Bruja", 16, [], [], [], WITCH[5]])
     expect(page.locator("#leftCount")).to_contain_text("3 de ")
     assert page.evaluate("JSON.stringify([profiles[0].visited,profiles[0].proof])") == '[["frey"],{}]'
     assert not errors, errors
-    print("OK: linked once, followed on its own, told on moving on, two characters and compact line")
+    print("OK: marked without asking, undone, told on moving on, three characters, a doubt and compact line")
 
 
 def web(page, folder):
@@ -145,9 +189,8 @@ def web(page, folder):
     with page.expect_file_chooser() as chosen:
         page.click("#leftFile")
     chosen.value.set_files(log)
-    expect(page.locator("#recovered")).to_contain_text("tu Bruja de nivel 16 sin marcar en «Bruja»")
+    expect(page.locator("#recovered")).to_contain_text("Los demuestra el registro de tu Bruja de nivel 16")
     expect(page.locator("#runs option")).to_have_text(["Bruja · nivel 16", "Duelista · nivel 5"])
-    page.click("#applyRecovered")
     expect(page.locator("#leftCount")).to_contain_text("1 de ")
     page.locator("#leftStops summary").first.wait_for()
     names = page.locator("#leftStops summary h4").all_inner_texts()
@@ -157,7 +200,8 @@ def web(page, folder):
     assert page.locator("#leftStops a").first.get_attribute("href").startswith("https://poe2db.tw/")
     assert "Segunda" not in page.evaluate("localStorage.getItem(storageKey)")
     page.select_option("#runs", "1")
-    expect(page.locator("#recovered")).to_contain_text("otro personaje, tu Duelista de nivel 5")
+    expect(page.locator("#recovered")).to_contain_text("en «Duelista». Lo demuestra el registro de tu Duelista de nivel 5")
+    page.click("#applyRecovered")
     # Read again after playing: nothing to answer.
     write("Segunda", "Bruja", 17, ["G2_1"], [])
     page.set_input_files("#file", log)
@@ -181,9 +225,10 @@ def web(page, folder):
     page.evaluate(elsewhere, log.read_text(encoding="utf-8"))
     page.reload()
     expect(page.locator("#recovered")).to_contain_text("tu Monje de nivel 6")
-    page.click("#skipRecovered")
+    expect(page.locator("#profile option:checked")).to_have_text("Monje")
     page.reload()
     expect(page.locator("#recovered")).to_be_hidden()
+    page.select_option("#profile", label="Bruja")
     # Forgetting it keeps the marks and leaves nothing for the other pages.
     page.click("#forgetDigest")
     expect(page.locator("#leftRead")).to_be_hidden()

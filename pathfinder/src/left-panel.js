@@ -50,9 +50,13 @@ function createLeftPanel(){
   // log cannot prove is settled by comparing one with the other.
   function compare(profile,stops){
     const drawn=Permanents.list.filter(item=>item.tree in Left.ring);
-    const doubts=stops.flatMap(stop=>stop.items).filter(item=>item.tree in Left.ring&&!item.sure).length;
+    const unsure=stops.flatMap(stop=>stop.items).filter(item=>item.tree in Left.ring&&!item.sure),doubts=unsure.length;
     $('leftCheck').hidden=!doubts&&!$('leftCheck').open;
     $('leftCheck').querySelector('summary').textContent=doubts?'Confirmar '+doubts+' de un vistazo':'Todo confirmado';
+    // The game marks what is missing. Without a single mark, one press settles them all.
+    $('leftAll').hidden=doubts<2;
+    $('leftAll').textContent='Tengo las '+doubts;
+    $('leftAll').onclick=()=>{for(const {key} of unsure)setStatus(key,'done');};
     $('leftRing').replaceChildren(element('kbd','P'),...drawn.map(item=>{
       const angle=Left.ring[item.tree]*Math.PI/180,done=profile.status[item.key]==='done';
       const at=stops.findIndex(stop=>stop.zone===item.zone);

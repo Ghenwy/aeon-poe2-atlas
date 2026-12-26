@@ -5,7 +5,7 @@
 
    const registro = Registro(A);          A: el árbol de js/datos.js
    registro.lee(trozo);                   tantas veces como haga falta, aunque corte una línea por la mitad
-   registro.personajes();                 del último que se jugó al primero */
+   registro.personajes();                 del último que se jugó al primero, también quien aún no ha puesto ninguna pasiva */
 function Registro(A) {
   const PONE = "Successfully allocated passive skill id: ", QUITA = "Successfully unallocated passive skill id: ";
   const NIVEL = /^: (\S+) \((.+)\) (?:es ahora nivel|is now level) (\d+)/;
@@ -89,7 +89,7 @@ function Registro(A) {
       return [...porNombre].map(([nombre, p]) => {
         const ascendencia = [...p.ascendencia], { clase, asc } = A.quien(p.clase, ascendencia), pasivas = [...p.pasivas], concedidos = ascendencia.reduce((s, c) => s + A.concede(c), 0);
         return { id: /^[0-9a-f]{16}$/.test(nombre) ? nombre : null, clase, asc, nivel: p.nivel, misiones: p.misiones, concedidos, puntos: Math.max(p.nivel - 1 + p.misiones + concedidos, pasivas.length), pasivas, ascendencia, cuando: p.cuando, entero: p.primero <= 2, desconocidas: p.desconocidas.size };
-      }).filter((p) => p.pasivas.length).sort((a, b) => (a.cuando < b.cuando ? 1 : -1));
+      }).filter((p) => p.puntos).sort((a, b) => (a.cuando < b.cuando ? 1 : -1));
     },
     // Cambios de alguien que no se ha podido reconocer
     sueltos: () => sueltos,

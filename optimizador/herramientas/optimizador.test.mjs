@@ -46,15 +46,15 @@ test('el motor del navegador da las mismas cuentas que el original', {skip: !exi
 });
 
 // Cada punto tiene que tocar otro ya comprado, sin repetir ninguno. La Rastreadora empieza también por el inicio de otra clase
-function seCompra(clase, lista, texto, raices = []) {
-  const tiene = new Set([clase, ...raices].map(c => A.clase(c).inicio));
+function seCompra(clase, lista, texto, {raices = [], ya = []} = {}) {
+  const tiene = new Set([...[clase, ...raices].map(c => A.clase(c).inicio), ...ya]);
   lista.forEach((id, i) => { assert.ok(!tiene.has(id), `${texto}: el punto ${i + 1} se repite`); assert.ok(A.vecinos[id].some(v => tiene.has(v)), `${texto}: el punto ${i + 1} no toca nada comprado`); tiene.add(id); });
 }
 
 test('cada ruta se puede comprar punto a punto desde los inicios de su ejército, y con más nivel no se acaba', () => {
   for (const [id, b] of builds) {
     const raices = b.op?.raices, tope = 123 + b.N1 - 60, {tal} = plan({ejercito: id, pasivas: b.ruta, puntos: tope, ...rapido});
-    seCompra(b.clase, b.ruta, id, raices); seCompra(b.clase, tal.ruta, `${id}, hasta el final`, raices); assert.equal(tal.ruta.length, tope, id);
+    seCompra(b.clase, b.ruta, id, {raices}); seCompra(b.clase, tal.ruta, `${id}, hasta el final`, {raices}); assert.equal(tal.ruta.length, tope, id);
   }
 });
 
@@ -100,15 +100,38 @@ function rodeo(clase, cuantas, semilla) {
   while (l.length < cuantas) { const borde = [...dentro].flatMap(i => G.adj[i]).filter(j => !dentro.has(j)); s = (s * 1664525 + 1013904223) % 4294967296; const j = borde[s % borde.length]; dentro.add(j); l.push(+G.ids[j]); }
   return l;
 }
-test('fuera de la ruta, los dos planes se pueden comprar y devolver nunca acaba peor', () => {
-  for (const [id, clase, n, semilla] of [[WITCH, 'Witch', 30, 3], ['druida-hormiguero', 'Druid', 45, 5], ['cazadora-zoo', 'Huntress', 70, 7], ['duelista-escudero', 'Duelist', 20, 9]]) {
-    const pasivas = rodeo(clase, n, semilla), r = plan({ejercito: id, pasivas, puntos: n + 2, ...rapido}), {tal, devolver: d} = r;
-    assert.equal(r.libres, 2); assert.equal(r.supuestas.length, 0); assert.deepEqual(new Set(tal.ruta.slice(0, n)), new Set(pasivas), id); seCompra(clase, tal.ruta, id);
-    assert.ok(d && d.quita.length, id); seCompra(clase, d.ruta, id + ', devolviendo'); assert.ok(d.nota.final >= tal.nota.final - 1, `${id}: ${d.nota.final} y ${tal.nota.final}`);
-    assert.equal(d.quita.length + d.desde, n); assert.ok(d.ruta.slice(0, d.desde).every(i => pasivas.includes(i)));
-    // Se devuelven por las puntas: lo que queda sigue unido en cada paso
-    let queda = pasivas.slice(); for (const q of d.quita) { queda = queda.filter(i => i !== q); const tiene = new Set([A.clase(clase).inicio]); let antes; do { antes = tiene.size; for (const i of queda) if (A.vecinos[i].some(v => tiene.has(v))) tiene.add(i); } while (tiene.size > antes); assert.equal(tiene.size, queda.length + 1, `${id}: al devolver ${q} se corta el árbol`); }
+// Alguien que va a por el notable más cercano, uno detrás de otro, como quien juega por primera vez
+function aSuAire(clase, cuantas) {
+  const inicio = A.clase(clase).inicio, l = [];
+  while (l.length < cuantas) {
+    const viene = new Map([inicio, ...l].map(x => [x, null])); let meta;
+    for (const x of viene.keys()) { if (viene.get(x) !== null && A.pasiva(x, clase).tipo === 1) { meta = x; break; } for (const y of A.vecinos[x]) if (!viene.has(y) && A.sePuedePoner(y) && !A.motor.nodes[y].unlockConstraint) viene.set(y, x); }
+    const camino = []; for (let x = meta; viene.get(x) !== null; x = viene.get(x)) camino.unshift(x); l.push(...camino);
   }
+  return l.slice(0, cuantas);
+}
+test('fuera de la ruta, los dos planes se pueden comprar, devolver nunca acaba peor y se devuelve lo mínimo', () => {
+  const casos = [[WITCH, rodeo('Witch', 30, 3)], ['druida-hormiguero', rodeo('Druid', 45, 5)], ['cazadora-zoo', rodeo('Huntress', 70, 7)], ['duelista-escudero', rodeo('Duelist', 20, 9)], [WITCH, aSuAire('Witch', 8)], [WITCH, aSuAire('Witch', 45)], ['guerrero-herrero', aSuAire('Warrior', 80)], ['bruja-guerreros', EJERCITOS.builds['bruja-liche'].ruta.slice(0, 105)]];
+  for (const [id, pasivas] of casos) for (const sueltos of [0, 2]) {
+    const {clase} = EJERCITOS.builds[id], n = pasivas.length, caso = `${id} con ${n} puntos y ${sueltos} sueltos`, r = plan({ejercito: id, pasivas, puntos: n + sueltos, ...rapido}), {tal, devolver: d} = r;
+    assert.equal(r.libres, sueltos); assert.equal(r.supuestas.length, 0); assert.deepEqual(new Set(tal.ruta.slice(0, n)), new Set(pasivas), caso); seCompra(clase, tal.ruta, caso);
+    if (!d) continue;
+    assert.ok(d.nota.final >= tal.nota.final - 1, `${caso}: ${d.nota.final} y ${tal.nota.final}`); assert.ok(d.nota.final > tal.nota.final - 1 && d.nota.final + d.nota.ahora > tal.nota.final + tal.nota.ahora - 1, `${caso}: no mejora nada`);
+    // Paso a paso: nunca se corta el árbol, nunca se pone sin punto y al final queda lo que dice la ruta
+    const tiene = new Set(pasivas), unido = () => { const q = [A.clase(clase).inicio], visto = new Set(q); for (const x of q) for (const y of A.vecinos[x]) if (tiene.has(y) && !visto.has(y)) { visto.add(y); q.push(y); } return visto.size === tiene.size + 1; };
+    let libres = sueltos, devueltos = 0;
+    for (const {quita = [], pon = []} of d.pasos) {
+      for (const i of quita) { assert.ok(tiene.delete(i), caso); libres++; devueltos++; assert.ok(unido(), `${caso}: al devolver ${i} se corta el árbol`); }
+      for (const i of pon) { assert.ok(!tiene.has(i) && libres-- > 0, `${caso}: no hay punto para ${i}`); tiene.add(i); assert.ok(unido(), `${caso}: ${i} no toca nada`); }
+    }
+    assert.deepEqual(tiene, new Set(d.ruta.slice(0, n + sueltos)), caso); assert.equal(devueltos, d.quita.length); seCompra(clase, d.ruta.slice(n + sueltos), caso, {ya: d.ruta.slice(0, n + sueltos)});
+    // Lo que sirve no se devuelve. Con muy pocos puntos no llega para el camino nuevo, y entonces sale más a cuenta empezar otra vez
+    const final = new Set(d.ruta.slice(0, Math.max(EJERCITOS.builds[id].N2, n))), deMas = d.quita.filter(i => final.has(i)).length; assert.ok(d.pasos.length <= 4, caso); if (n >= 30) assert.ok(deMas <= (sueltos ? 0 : 2), `${caso}: devuelve ${deMas} que vuelve a poner`);
+  }
+});
+
+test('quien ya tiene la ruta entera y sigue subiendo no tiene nada que devolver', () => {
+  for (const id of [WITCH, 'cazadora-zoo']) { const {ruta: r} = EJERCITOS.builds[id], largo = plan({ejercito: id, pasivas: r, puntos: 123, ...rapido}).tal.ruta; for (const n of [111, 116, 123]) { const p = plan({ejercito: id, pasivas: largo.slice(0, n), ...rapido}); assert.equal(p.devolver, null, `${id} con ${n}`); assert.equal(p.tal.nota.final, 100); } }
 });
 
 test('si al registro le falta un trozo, las pasivas sueltas se unen', () => {

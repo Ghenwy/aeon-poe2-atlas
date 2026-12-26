@@ -9,6 +9,13 @@
       nota: "Cuando tu primera línea aguanta el golpe, el resto del ejército gana tiempo para atacar.",
       rasgos: [["Gema", "Mago de escarcha esqueleto"], ["Orden", "Apunta a tus esbirros agrupados para cubrirlos con armadura de hielo."]]
     },
+    tormenta: {
+      nombre: "Mago de tormentas", corto: "Tormentas", tipo: "Invocación · No muerto",
+      luz: "escarcha", modelos: ["tormenta0","tormenta1"],
+      alt: "Esqueleto con manto azul y un báculo de ramas retorcidas que encierra un rayo.",
+      nota: "Lanza rayos desde lejos. El báculo le chispea hasta cuando está parado, así que lo encontrarás enseguida.",
+      rasgos: [["Gema", "Mago de tormentas esqueleto"], ["Orden", "Cae un rayo sobre cada esqueleto que haya en el suelo y electrocuta alrededor."]]
+    },
     guerrero: {
       nombre: "Guerrero esqueleto", corto: "Guerrero", tipo: "Invocación · No muerto",
       luz: "alma", modelos: ["guerrero0","guerrero1"],
@@ -16,12 +23,47 @@
       nota: "La rodela y la espada te permiten localizarlo entre los esqueletos de primera línea.",
       rasgos: [["Equipo", "Cetro traqueteante"], ["En tu guía", "Comprueba qué guerreros aporta el cetro antes de reservar Espíritu para más unidades."]]
     },
+    bruto: {
+      nombre: "Bruto esqueleto", corto: "Bruto", tipo: "Invocación · No muerto",
+      luz: "alma", modelos: ["bruto0","bruto1"],
+      alt: "Esqueleto ancho y encapuchado con un mazo de hierro más grande que su torso.",
+      nota: "El mazo lo delata desde lejos. Pega despacio, muy fuerte, y aturde a los enemigos que ya se tambalean.",
+      rasgos: [["Gema", "Bruto esqueleto"], ["Orden", "Un grito de guerra que intimida a los enemigos cercanos."]]
+    },
+    segador: {
+      nombre: "Desgarrador esqueleto", corto: "Desgarrador", tipo: "Invocación · No muerto",
+      luz: "alma", modelos: ["desgarrador0","desgarrador1"],
+      alt: "Esqueleto con hombreras de cuero y un hacha en cada mano.",
+      nota: "Dos hachas y ningún escudo. Cuanta más furia junta, más rápido y más fuerte pega.",
+      rasgos: [["Gema", "Desgarrador esqueleto"], ["Orden", "Enfurecer. Ganan furia con cada golpe y van perdiendo vida."]]
+    },
+    tirador: {
+      nombre: "Tirador esqueleto", corto: "Tirador", tipo: "Invocación · No muerto",
+      luz: "alma", modelos: ["tirador0","tirador1"],
+      alt: "Esqueleto con casco y esclavina que tensa un arco largo.",
+      nota: "Se queda atrás y dispara de lejos. Si lo ves en primera línea, te falta alguien delante.",
+      rasgos: [["Gema", "Tirador esqueleto"], ["Orden", "Flecha de gas. Deja una nube que envenena y que explota con una habilidad detonadora."]]
+    },
     piromanos: {
       nombre: "Pirómano esqueleto", corto: "Pirómano", tipo: "Invocación · No muerto",
       luz: "brasa", modelos: ["piro0","piro1","piro2","piro3","piro4","piro5"], efecto: "llama",
       alt: "Esqueleto encapuchado con una vasija de fuego en alto.",
       nota: "Reconócelo por la vasija en llamas. Ataca a distancia desde detrás de los guerreros.",
       rasgos: [["Gema", "Pirómano esqueleto"], ["En tu guía", "En Legión de fuego, el Muro de fuego lo lanza el Magus demonio. Los proyectiles que lo cruzan ganan fuego."]]
+    },
+    clerigo: {
+      nombre: "Clérigo esqueleto", corto: "Clérigo", tipo: "Invocación · No muerto",
+      luz: "alma", modelos: ["clerigo0","clerigo1"],
+      alt: "Esqueleto con capucha clara, estola granate y un incensario encendido colgando de la mano.",
+      nota: "No pelea. Cura a los demás esbirros y levanta a los esqueletos que caen.",
+      rasgos: [["Gema", "Clérigo esqueleto"], ["En tu guía", "Los nueve ejércitos de la Bruja llevan uno."]]
+    },
+    zombi: {
+      nombre: "Zombi", corto: "Zombi", tipo: "Invocación · No muerto",
+      luz: "alma", modelos: ["zombi0","zombi1"],
+      alt: "Cadáver encorvado con la piel rota, un grillete en la muñeca y los brazos por delante.",
+      nota: "Sale de un cadáver, va despacio y dura poco. Con una carga de poder sale potenciado, y otros dos con él.",
+      rasgos: [["Gema", "Levantar zombi"], ["En tu guía", "Con la Mano de lágrimas negras no caducan. De ahí sale un ejército entero."]]
     },
     enjambre: {
       nombre: "Enjambre voraz", corto: "Enjambre", tipo: "Invocación · Insectos",
@@ -37,12 +79,47 @@
       nota: "En Utzaal hay varios guardias con el mismo nombre. Observa cómo ataca cada uno antes de elegir.",
       rasgos: [["Variante", "El que lanza bombas"], ["Al vincular", "Sigue al bombardero hasta que caiga para distinguir su cadáver del arquero y del combatiente cuerpo a cuerpo."]]
     },
+    hormigas: {
+      nombre: "Hormiga picadora", corto: "Hormiga", tipo: "Espectro · Insecto",
+      luz: "espectro", modelos: ["hormiga0","hormiga1"],
+      alt: "Hormiga gigante de caparazón pálido, con mandíbulas dentadas y patas como estacas.",
+      nota: "Hay dos con el mismo nombre. La pálida muerde más fuerte. La rojiza y peluda sale antes, y es con la que empiezas.",
+      rasgos: [["La pálida", "En el Nexo de pesadilla, acto 6."], ["La rojiza", "En las Ruinas de la jungla y en el Yermo infestado, acto 3."]]
+    },
+    saqueador: {
+      nombre: "Saqueador del clan del sol", corto: "Hiena", tipo: "Espectro · Hiena centauro",
+      luz: "espectro", modelos: ["saqueador0","saqueador1"],
+      alt: "Centauro con cuerpo de hiena rayada, torso humano y una lanza levantada.",
+      nota: "Medio humano, medio hiena. Aguanta el doble que un espectro normal, corre y de vez en cuando arroja la lanza.",
+      rasgos: [["Dónde", "Alrededores del Vastiri y La llanura de huesos, en el acto 2."], ["Domado", "Cuenta como compañero. En tus guías lo verás con luz verde."]]
+    },
+    colmillo: {
+      nombre: "Jabalí colmillo siniestro", corto: "Jabalí", tipo: "Espectro · Bestia",
+      luz: "espectro", modelos: ["colmillo0","colmillo1"],
+      alt: "Jabalí enorme de lomo erizado, con cuatro colmillos curvos.",
+      nota: "Cuatro colmillos y mucha carrerilla. Embiste cada pocos segundos, y ese golpe es el que más duele.",
+      rasgos: [["Dónde", "Yermo infestado y Humedales de las quimerinas, en el acto 3."], ["En tu guía", "Es la tropa de La estampida, un ejército del Druida."]]
+    },
     lobos: {
       nombre: "Manada de lobos", corto: "Lobos", tipo: "Bestia · Compañero",
       luz: "bestia", modelos: ["lobo1", "lobo0"],
       alt: "Lobo gris de orejas erguidas, cuello alto y cola espesa.",
       nota: "Una sola habilidad llama a la manada. Los lobos se acercan a la presa y atacan cuerpo a cuerpo.",
       rasgos: [["Gema", "Manada de lobos"], ["En tu guía", "Distingue los lobos de la manada del lobo azmeriano. Se cuentan por separado."]]
+    },
+    oso: {
+      nombre: "Protector salvaje", corto: "Oso", tipo: "Espíritu · Compañero",
+      luz: "bestia", modelos: ["oso0"],
+      alt: "Oso de pelaje oscuro con vetas de luz verde y la boca abierta.",
+      nota: "Un oso de espíritu que no ocupa sitio entre tus compañeros. Salta sobre los enemigos y ruge para intimidarlos.",
+      rasgos: [["Ascendencia", "Caminante espiritual, de la Cazadora."], ["En combate", "Con cada zarpazo recupera vida."]]
+    },
+    gorila: {
+      nombre: "Sargento cuadrila", corto: "Gorila", tipo: "Bestia · Compañero",
+      luz: "bestia", modelos: ["gorila0"],
+      alt: "Gorila de cuatro brazos y cuernos cortos, con dos puños en el suelo y la boca abierta.",
+      nota: "Cuatro brazos, y el que más pega de los que se pueden domar. Puñoplateado poderoso y Zekoa son el mismo animal.",
+      rasgos: [["Habilidad", "Domar bestia, con El orden natural del Caminante espiritual."], ["Dónde", "Puñoplateado, en las Ruinas de la jungla del acto 3. El Sargento, en el mapa Ciudad vaal."]]
     },
     ninfa: {
       nombre: "Avispa ninfa", corto: "Ninfa", tipo: "Enemigo · Bestia",

@@ -321,7 +321,7 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Descartado con pruebas.** «Entra al Mausoleo» no demuestra la Tumba. Estaba en pantalla a las 00:18 y la primera entrada a la Tumba fue a las 00:21. «Reconstruye el Cuerno» se pide antes de tener las piezas, no después.
 - **Contraste.** Frases ES/EN de PoE2DB. 1.340 estados pasados por las reglas, sin marcas adelantadas.
 - **Evidencia.** 92 de 92 frases en 16 capturas con la lista a la vista. Cero marcas falsas en 23. 63 de 74 tareas dibujadas sobre escenarios reales. **INCONCLUSO en partida**, ninguna de las 37 tareas se ha visto aún.
-- **LISTO_PARA_REVISION local.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · SHA-256 `007C00FA6767EEE57D247CB692D15F8C531D059EB1153DB8012DA7AF14D610F8`. 213 pruebas del proyecto, 20 de Rust con F9, once recorridos de interfaz y cinco en WebView2 aislado. Siguiente paso, [la próxima partida](docs/prueba-windows.md#próxima-partida--alpha5).
+- **LISTO_PARA_REVISION local.** `local/play/f9-alpha.5/aeon-pathfinder.exe` · SHA-256 `007C00FA6767EEE57D247CB692D15F8C531D059EB1153DB8012DA7AF14D610F8`. 213 pruebas del proyecto, 20 de Rust con F9, once recorridos de interfaz y cinco en WebView2 aislado. Siguiente paso, [la próxima partida](docs/prueba-windows.md#ensayo-de-la-brújula--alpha5).
 
 ## 24-12-2026 · Precisión de las láminas de Exile-UI
 
@@ -337,6 +337,7 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Política de seguridad.** Se añade `font-src 'self'` y se quita `'unsafe-inline'` del laboratorio. Sigue sin haber conexiones.
 - **Evidencia.** 138 pruebas de Node. En Chromium: laboratorio, guía, Companion, panel F9, juego, Atlas y 119 escenas con 719 peticiones sintéticas. Visor a 316 × 108, 354 × 308 y 400 × 410; panel compacto a 340 y 400 px.
 - **Pendiente.** Compilar y verla en WebView2 y en partida, con el juego en ventana sin bordes.
+- **Cambio posterior, a petición del jugador.** La aplicación abre con las luces encendidas. Medido en Chromium con el paquete de escritorio: 30 fotogramas por segundo en reposo, 60 al mover el ratón, y ni un dibujo sin el foco o en compacto. Quien las apague a mano, así se quedan.
 
 ## 26-12-2026 · ¿Qué me dejo atrás?
 
@@ -344,7 +345,7 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Por qué los objetivos no avanzaban.** La guía no recordaba qué zonas se habían pisado, el marcado acababa al entrar en el acto III y de los actos II a VI faltaban 16 mejoras.
 - **Corrección.** El cliente 1.0 sí deja un rastro del espíritu. Guarda el logro `FRGemSkull1` al usar el cráneo de Villafrey, una vez en la vida de la cuenta. Resistencias, vida, maná y elecciones siguen sin dejar nada. Se comprobó también en las pasivas asignadas.
 - **Anillo.** Las mejoras son nodos del árbol oficial de GGG, a la misma distancia del centro y ordenadas por acto. De ahí sale la confirmación de un vistazo.
-- **Contraste con un registro real.** 39 pasos y 8 de 31 mejoras demostrados sin preguntar.
+- **Contraste con un registro real.** Los pasos y las mejoras que demuestra se marcan sin preguntar nada.
 - **Descartado.** Leer con F9 otras pantallas del juego. La norma escrita solo admite la lista de misiones y el registro basta para casi todo.
 - **La web, sin pedir el archivo dos veces.** PathFinder guarda y lee el [resumen común](../portal/js/resumen.js) del optimizador. Al abrirse mira lo que otra página haya leído después de tu última respuesta y se coloca en la última zona jugada.
 - **Evidencia.** 166 pruebas del motor, siete del lector en Rust y diez recorridos de navegador. La aplicación compila. **INCONCLUSO en partida.** Falta un ejecutable nuevo y verlo mientras se juega.
@@ -355,7 +356,40 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Decisión.** Una sola lista, [permanents.js](src/permanents.js). Antes las cantidades estaban repartidas entre `mission.js`, `itineraries.js` y `act1.js`, y un parche obligaba a cambiarlas en tres sitios.
 - **Corrección.** De 19 mejoras a 31. El pantano de los azak y Los canales de Matlan estaban colgados del Yermo, que en la 1.0 no lleva a ninguno de los dos.
 - **Contraste.** Las 19 mejoras que GGG publica en su árbol 1.0.1 dan lo mismo que la lista. Los nombres y las zonas salen de PoE2DB, y los pasos, de varias guías de la 1.0.
-- **Sin confirmar.** El +10 % al rayo de la Bestia ciega, que GGG no incluye en su árbol. Y si el elixir, la lección y los tatuajes se pueden cambiar: las guías no coinciden. [Detalle](docs/mejoras.md#sin-confirmar-o-en-desacuerdo).
+- **Sin confirmar.** El +10 % al rayo de la Bestia ciega, que GGG no incluye en su árbol. Y si el elixir, la lección y los tatuajes se pueden cambiar: las guías no coinciden. [Detalle](docs/mejoras.md).
 - **Descartado.** Mezclar lo de después de la campaña con los seis actos. El jugador lo vería como olvidado antes de poder conseguirlo.
 - **Evidencia.** 167 pruebas del motor y diez recorridos de navegador, uno nuevo para la ventana a tres anchuras. **INCONCLUSO en partida.**
 - **Siguiente paso.** Ver la ventana en el ejecutable y resolver las dos dudas jugando.
+
+## 26-12-2026 · Se marca solo lo que demuestra el registro
+
+- **Causa.** El jugador tenía la mayoría de sus pasos demostrados a la espera de un botón que no encontraba.
+- **Cambio.** Se marcan al leer el registro, con **Deshacer**. Un perfil sin nada marcado toma el nombre de la clase. Si el abierto es de otro personaje, se crea uno.
+- **Quién juega.** El juego solo nombra al personaje cuando sube de nivel. Hasta entonces se deduce de la zona donde se dejó. Con dos en la misma, o en la primera zona, no se marca nada.
+- **Descartado.** Los diálogos no están en el registro. La API de GGG trae la lista exacta, pero no admite aplicaciones nuevas.
+- **Evidencia.** 169 pruebas del motor, ocho del lector en Rust y cuatro recorridos de navegador. **INCONCLUSO en partida.**
+
+## 26-12-2026 · Siguiente pasiva
+
+- **Encargo del jugador.** Que la aplicación diga qué pasiva toca, opcional y con una casilla.
+- **Decisión.** Reutiliza el lector, el motor y las rutas del optimizador. Van en un hilo que solo existe mientras contesta. Así no gasta nada al lado del juego y el panel no se para.
+- **Cambio de alcance.** El [PRD](docs/PRD.md) dejaba fuera las builds. Entra decir qué punto toca. Crearlas y compararlas sigue en el optimizador.
+- **Medida.** Contesta en una décima de segundo con un registro real de 5 MB.
+- **Sin comprobar.** El aviso al subir de nivel dentro del juego. **INCONCLUSO en partida.**
+
+## 26-12-2026 · Las dos dudas de las mejoras, resueltas
+
+- **Por qué.** El jugador no quiere datos inventados y la lista tenía dos sin confirmar.
+- **Bestia ciega.** Fuera de la lista. Las notas de la 0.4.0 cambiaron su recompensa por una runa, y el avance de la 1.0 enseña un anillo con todas las mejoras donde no está. La tabla de misiones de PoE2DB conserva la poción antigua.
+- **Elecciones.** Se pueden cambiar las siete. El mismo avance enseña cómo.
+- **Lección.** Cinco guías repetían el dato antiguo. Que lo digan muchas no lo prueba. Antes de aceptar algo, mirar también las notas de los parches de acceso anticipado.
+- **Evidencia.** 168 pruebas del motor, y la lista coincide con las 19 mejoras del árbol 1.0.1.
+
+## 26-12-2026 · Dos fallos con más de un personaje
+
+- **De dónde salen.** De la revisión automática de la propuesta 13, antes de publicar.
+- **Entradas sin nombre.** Se daban a quien se había quedado en esa zona, aunque pudiera ser un personaje que el registro nunca ha nombrado. Ahora solo si el registro ha visto empezar a todos y nadie ha aparecido en otro sitio. Con un registro real sigue sabiendo quién juega.
+- **Lo que queda sin cubrir.** Un registro nuevo en el que solo sale un personaje, y otro anterior a ese registro que se quedó en la misma zona y entra sin subir de nivel. No hay nada en el registro que los distinga.
+- **Siguiente pasiva.** Contestaba por el personaje anterior si el nuevo no tenía ninguna puesta. Ahora sigue al perfil abierto, y calla si no se sabe quién ha entrado.
+- **Resumen común.** Guarda también la primera zona de cada entrada. Sin ella, la web no podía saber quién entraba.
+- **Evidencia.** 329 pruebas del proyecto, ocho del lector en Rust y los recorridos, también con el programa. Las pruebas nuevas fallan con el código anterior.

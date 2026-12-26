@@ -1,0 +1,30 @@
+/* «Siguiente pasiva». Las piezas son las de portal/css/aeon.css. El trozo de
+   árbol se pinta una vez por cambio y sin animación: la gráfica es del juego. */
+.columns:has(>#next){grid-template-rows:auto 1fr}
+.columns:has(>#next)>aside{grid-area:1/2/span 2}
+.compact .columns>#next{margin-top:10px}
+#next h3{margin:0}
+#nextState{margin:8px 0 0}
+#nextBody{display:grid;gap:12px;margin:14px 0}
+#nextBody p{margin:0}
+#nextMap{position:relative;overflow:hidden;border:1px solid var(--veta);border-radius:3px;background:radial-gradient(ellipse at 50% 45%,#14201e,var(--noche) 80%)}
+#nextMap svg{display:block;width:100%}
+#nextMap path{vector-effect:non-scaling-stroke;stroke-linecap:round}
+#nextMap .links{fill:none;stroke:#847452;stroke-opacity:.5;stroke-width:1.5px}
+#nextMap .links.mine{stroke:var(--oro);stroke-opacity:1;stroke-width:3px;filter:drop-shadow(0 0 60px var(--brasa))}
+#nextMap .links.ahead{stroke:var(--hueso);stroke-dasharray:5 5}
+#nextMap .links.now{stroke:var(--alma);stroke-opacity:1;stroke-width:3px;stroke-dasharray:5 5}
+#nextMap .dots{fill:#3a4744}
+#nextMap .dots.mine{fill:var(--oro);stroke:#fff3d8;stroke-width:1px}
+#nextMap .dots.ahead{fill:var(--noche);stroke:var(--hueso);stroke-width:1.5px}
+#nextMap .dots.now{fill:color-mix(in srgb,var(--alma) 35%,var(--noche));stroke:var(--alma);stroke-width:3px;filter:drop-shadow(0 0 70px var(--alma))}
+#nextMap span{position:absolute;translate:-50% -50%;white-space:nowrap;font:600 15px/1 var(--texto);color:var(--hueso);text-shadow:0 0 4px var(--noche),0 0 4px var(--noche),0 0 8px var(--noche);pointer-events:none}
+#nextMap .mine{color:var(--oro)}
+#nextMap .now{color:var(--alma);font-size:17px}
+#nextPoints{margin:0}
+#nextPoints .renglon{grid-template-columns:auto 1fr;padding-inline:10px}
+#nextPoints .tramo{min-width:34px}
+#nextPoints b{font-size:18px}
+#nextLine{display:none;width:100%;margin:10px 0;text-align:left;font:inherit;border-width:0 0 0 3px;cursor:pointer}
+.compact #nextLine:not([hidden]){display:flex;padding:7px 12px 8px;font-size:16px;line-height:1.3}
+@media(max-width:940px){.columns:has(>#next)>aside{grid-area:auto}}

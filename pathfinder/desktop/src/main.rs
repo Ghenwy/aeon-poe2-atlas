@@ -109,24 +109,33 @@ fn stop_log(app:tauri::AppHandle, reader: State<'_,Reader>, forget:bool) -> Resu
 }
 
 #[tauri::command]
-fn poll_log(reader: State<'_,Reader>) -> Result<(bool,Option<String>,Vec<String>,Vec<String>,Vec<String>),String>{
+fn poll_log(reader: State<'_,Reader>) -> Result<(bool,Option<String>,Vec<String>,Vec<String>,Vec<String>,bool,bool),String>{
     let mut guard=reader.lock().map_err(|_|"Registro ocupado")?;
     let tail=guard.as_mut().ok_or("Registro desconectado")?;
     let update=tail.poll().map_err(|_|"Registro no disponible. Reintentando…")?;
-    Ok((update.reset,update.scene,update.areas,update.points,update.feats))
+    Ok((update.reset,update.scene,update.areas,update.points,update.feats,update.login,update.grown))
 }
 
-// Class, level, proven area codes and number of the last character played. Only
+// Class, level, proven area codes and number of the last character played, and
+// whether it is certainly the one in the game now. Only
 // for the log the player asked AEON to remember. Its name stays in log.rs.
-type History=(String,u32,Vec<String>,Vec<String>,Vec<String>,String);
+type History=(String,u32,Vec<String>,Vec<String>,Vec<String>,String,bool);
 #[tauri::command]
 async fn log_history(app:tauri::AppHandle)->Result<Option<History>,String>{
     let Some(path)=saved_log(&app)? else {return Ok(None)};
     let mut runs=log::history(&path).map_err(|_|"Registro no disponible")?;
     Ok(runs.pop().map(|run|{
         let id=run.id();
-        (run.class,run.level,run.areas,run.points,run.feats,id)
+        (run.class,run.level,run.areas,run.points,run.feats,id,run.now)
     }))
+}
+
+// Passives and levels of each character, only for the optional panel of the next
+// passive and with the same log. Names stay in log.rs.
+#[tauri::command]
+async fn log_trees(app:tauri::AppHandle)->Result<Option<String>,String>{
+    let Some(path)=saved_log(&app)? else {return Ok(None)};
+    log::trees(&path).map(Some).map_err(|_|"Registro no disponible".into())
 }
 
 #[tauri::command]
@@ -201,6 +210,6 @@ fn main() {
                 hud::open_menu(app);
             }
         }).build())
-        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,log_history,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,hud::read_missions,guide_ready,smoke_complete])
+        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,log_history,log_trees,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,hud::read_missions,guide_ready,smoke_complete])
         .run(context).expect("Error al iniciar AEON POE2 PathFinder");
 }

@@ -1,5 +1,26 @@
 # CHANGELOG · AEON POE2 PathFinder
 
+## 0.1.0-alpha.8 · 26-12-2026
+
+La alpha.6 y la alpha.7 fueron ensayos locales.
+
+### 26-12-2026 · Siguiente pasiva
+
+- Una casilla nueva, apagada de fábrica, dice qué pasiva te toca al subir de nivel, según la guía del ejército que sigues. Con un trozo de tu árbol, lo que da y las tres siguientes. Solo en la aplicación de Windows. [Cómo decide y qué lee](docs/siguiente-pasiva.md).
+- En modo compacto sale una línea mientras te quede un punto sin gastar.
+
+### 26-12-2026 · Se marca solo
+
+- Lo que demuestra tu registro se marca al leerlo, sin preguntar, en la web y en la aplicación. Una línea lo dice y se puede deshacer.
+- AEON sabe con qué personaje entras por la zona donde lo dejaste. Si hay dos en la misma, o al registro le falta algo, no marca nada hasta que uno suba de nivel.
+- **Confirmar de un vistazo** dice en qué fijarse: en el árbol del juego, lo que te falta sale con una interrogación. Si no hay ninguna, un botón las confirma todas.
+- Los puntos de ese anillo vuelven a ser redondos. Con el aspecto nuevo salían alargados.
+
+### 26-12-2026 · Una mejora que ya no existe
+
+- **La Bestia ciega no da resistencia al rayo.** GGG cambió su recompensa por una runa en la 0.4.0. Las mejoras de campaña son 30, no 31. Si la tenías marcada, no pasa nada. [Por qué](docs/mejoras.md#resuelto-para-no-volver-a-añadirlo).
+- **Todo lo que elegiste se puede cambiar.** También el elixir, la lección y los tatuajes. Antes decíamos que no estaba claro.
+
 ## 0.1.0-alpha.5 · 24-12-2026
 
 ### 26-12-2026 · ¿Dónde consigo las mejoras permanentes?
@@ -25,7 +46,7 @@
 
 - La guía, el laboratorio, la ventana de escritorio y el visor usan los estilos comunes de `portal/css/aeon.css`. Cambian los colores, las letras y los botones. No cambia qué hace cada cosa ni dónde está.
 - En la web, la entrada tiene profundidad y la aguja de la brújula gira hacia el puntero.
-- La aplicación de Windows arranca con las luces apagadas: ni muro ni animaciones mientras juegas. Se pueden encender con la llama de la cabecera.
+- La aplicación de Windows abre con las luces encendidas. Solo se mueven mientras miras la ventana: al volver al juego se quedan quietas y no gastan gráfica. El modo compacto va sin ellas. Se apagan con la llama de la cabecera.
 - Visor sobre el juego: fondo casi opaco, sin texturas ni sombras, y la flecha con el trazo entero.
 
 ### 24-12-2026 · Enlaces a la web

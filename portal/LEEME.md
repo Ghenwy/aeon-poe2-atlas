@@ -6,8 +6,8 @@ HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para a
 
 | Página | Qué enseña |
 |---|---|
-| `index.html` | Siete preguntas del jugador, un ejército para levantar, los trece ordenados por daño, el árbol por clases, los filtros y PathFinder |
-| `bestiario.html` | Doce fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
+| `index.html` | Siete preguntas del jugador, un ejército para levantar, todos ordenados por daño, el árbol por clases, los filtros y PathFinder |
+| `bestiario.html` | Veintitrés fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
 | `guia-visual.html` | Todas las piezas dibujadas, con la clase que lleva cada una. Color, luz, letra, superficies, datos, lo que va encima del juego y reglas de arte |
 | `404.html` | La que sirve GitHub cuando una dirección no existe |
 
@@ -51,7 +51,7 @@ Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruj
 - `js/arbol.js`: el árbol de la portada y los sellos de ascendencia.
 - `js/resumen.js`: el resumen de `Client.txt` que comparten las páginas, para que el jugador elija el archivo una sola vez. Vuelve a escribir solo las líneas que reconoce, así que el chat no pasa, y cambia los nombres por un número. Quita las zonas y los niveles que se repiten, y no pierde ninguna pasiva ni ningún punto. Guarda hasta 1 MB: si no cabe, deja fuera las partidas más viejas y lo dice en `recortado`, para que nadie cambie un personaje entero por uno a medias. La página que lo use tiene que decirlo y dejar borrarlo.
 - `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
-- `img/legion/`: renders de la nave, la tropa, la invocadora y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
+- `img/legion/`: renders de la nave, la tropa, la Bruja, el Druida y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
 
 Para actualizar el árbol tras un parche, desde la raíz del repositorio. Escribe también `js/talla.js`:
 
@@ -63,10 +63,12 @@ El archivo de origen es el `data.json` de [poe2-skilltree-export](https://github
 
 Si cambia un render de la nave o la ilustración de PathFinder, `node portal/herramientas/datos-escenas.mjs` rehace `js/datos-escenas.js`.
 
+Si cambia el aspecto de una cabecera, `python -B portal/herramientas/tarjetas.py` rehace `img/tarjetas/`, la imagen que sale al pegar un enlace, y `img/icono.png`. Al montar la web, cada página recibe la que se llama como ella.
+
 ## Pruebas
 
 - `npm test` comprueba, sin navegador, que cabeceras, avisos, tropas, cuentas y colores coinciden con las guías, los filtros y PathFinder.
-- `python -B portal/herramientas/comprobar-coleccion.py` abre el portal, las guías y PathFinder como con doble clic, a 360, 820 y 1440 px, con y sin movimiento. Pasa revista a todos los ejércitos y a las doce fichas. Necesita Playwright para Python y Chromium.
+- `python -B portal/herramientas/comprobar-coleccion.py` abre el portal, las guías y PathFinder como con doble clic, a 360, 820 y 1440 px, con y sin movimiento. Pasa revista a todos los ejércitos y a todas las fichas. Necesita Playwright para Python y Chromium.
 - `node portal/herramientas/cobertura.cjs` cuenta qué tropas de las guías tienen lámina y retrato.
 
 ## Reglas
