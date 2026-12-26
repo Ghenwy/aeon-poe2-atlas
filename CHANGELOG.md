@@ -2,6 +2,19 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · La Hechicera, y una joya para catorce guías
+
+### Guías
+
+- **La Hechicera ya tiene dos ejércitos: La plaga, y Arena y sangre.** Hormigas en uno, elementales de sangre en el otro, y en los dos Kelari, un genio que explota donde señales, cada vez más fuerte. Hacen 51 y 49 sobre 100 andando, 50 y 49 contra jefes, y 45 y 41 en campaña. Comparten árbol. Falta probarlos en partida.
+- **Un combo que se alimenta solo y que casi nadie lleva.** Las botas Picada de escarabajo, de un orbe exaltado, sacan escarabajos que corren y explotan, y otros dos de cada cadáver. La guía dice cuánto daño cuesta ponérselas.
+- **Una joya que casi dobla lo que da un hueco.** Catorce guías dicen en qué hueco del árbol rinde más un Zafiro perdido en el tiempo, qué tiene que traer y cuánto sube el daño: hasta un 11 % en la Exploradora, un 9 % en la Hechicera y un 8 % en el Druida, cuando uno raro da un 3 %. Cuenta con el radio más corto de la 1.0.
+- **Corregido en la Bruja.** Destrucción controlada deja sin críticos a quien la lleva, y no lo descontábamos. Solo la usan los magos esqueleto, y ningún ejército cambia más de un punto.
+
+### Portal, optimizador y filtros
+
+- La Hechicera sale en la portada y en el optimizador, y tiene su filtro. Son dieciocho ejércitos que comparar.
+
 ## 26-12-2026 · Qué objetos necesitas y qué te dejas atrás
 
 ### Portal · 0.5.0

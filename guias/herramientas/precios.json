@@ -34,6 +34,14 @@
    "caos": 8.7,
    "ex": 121
   },
+  "Beetlebite": {
+   "div": 0.00288,
+   "caos": 0.0729,
+   "ex": 1,
+   "base": "Threaded Shoes",
+   "nivel": 16,
+   "enVenta": 8218
+  },
   "Bijouborne": {
    "div": 0.00284,
    "caos": 0.0705,
@@ -185,6 +193,11 @@
    "base": "Knight Armour",
    "nivel": 45,
    "enVenta": 1930
+  },
+  "Kurgal's Leash": {
+   "div": 0.00447,
+   "caos": 0.11,
+   "ex": 1.53
   },
   "Leer Cast": {
    "div": 0.00288,

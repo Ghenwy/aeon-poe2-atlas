@@ -117,6 +117,21 @@ Es la base de sus [dos ejércitos](clases/cazadora.html). Nada de esto se lanza,
 
 **Truco para jefes.** Un Clérigo esqueleto al que clavar la Ofrenda de dolor sube el daño contra jefes un 40 y un 42 %, y cuesta poco más de 20 de Espíritu. [Cálculo]
 
+## Hechicera: un genio que encadena y escarabajos que se alimentan solos
+
+Es la base de sus [dos ejércitos](clases/hechicera.html). Kelari obedece órdenes; los escarabajos, no.
+
+| Pieza | Qué pasa | Cuánto vale |
+|---|---|---|
+| Engaño de Kelari, en cadena | Explota donde apuntes y deja un clon 4 segundos. El uso siguiente hace explotar también al clon, y cada uno seguido pega un 50 % más, hasta el 300 %. Guarda tres usos. [Dato] | Más de la cuarta parte del daño contra jefes. Andando no se cuenta. [Cálculo] |
+| Picada de escarabajo (botas, nivel 16) | Sale un escarabajo cada 2 segundos, y dos más por cada cadáver, uno cada 1,2 segundos. Corren hacia el enemigo y explotan sin que hagas nada: matan, hay más cadáveres y salen más. [Dato] | En lugar de los Huesos de Ullr, un 15 % menos andando; un 11 %, si nunca faltan cadáveres. En campaña, de un 3 a un 14 % menos. [Cálculo] |
+| Maldición de Kelari | Saca dos escarabajos de cada cadáver, que te siguen hasta que los mandas a explotar todos a la vez. Pegan más que los de las botas. [Dato] | Sin contar |
+| Control de Kurgal (asistencia de linaje) | Un 30 % del daño de Kelari como caos, además del suyo. [Dato] | |
+
+Las botas cuestan un orbe exaltado. En poe.ninja, el 26-12-2026, las llevaban 51 personajes, y solo tres tenían la Maldición. Lo que no se sabe es cuántos cadáveres llegan a tiempo para los dos. [Jugando]
+
+**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, cerca de un 36 % más de daño contra jefes. [Cálculo]
+
 ## Semillas para las demás clases
 
 Salen de los textos del juego. Sin calcular, para cuando toque cada una.

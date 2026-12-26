@@ -8,6 +8,7 @@ Para el parche 1.0.1 del juego, con su último arreglo del 25-12-2026. **Ninguno
 | `invocador/AEON - Druida.filter` | Los cuatro del Druida |
 | `invocador/AEON - Cazadora.filter` | Los dos de bestias domadas |
 | `invocador/AEON - Exploradora.filter` | La marabunta |
+| `invocador/AEON - Hechicera.filter` | La plaga, y Arena y sangre |
 | `invocador/AEON - Guerrero.filter` | El Arma viviente |
 | `invocador/AEON - Duelista.filter` | El Escudero |
 | `bruja/Bruja - Esbirros, 2 engarces y comercio.filter` | El filtro personal de Bruja: sin equipo blanco ni azul, con los dos engarces y lo que se vende a la vista |

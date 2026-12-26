@@ -75,12 +75,12 @@ test('la escena guarda sitio para cada tropa de cada etapa y suma las que compar
 });
 
 test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {
-  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
-  const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora, exploradora] = ['bruja', 'druida', 'cazadora', 'exploradora'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
+  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
+  const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora, exploradora, hechicera] = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
   // El juego tiene diez clases y la Sombra se queda fuera, porque su camino no lleva ejército.
   for (const frase of [
     `${Ejercito.lista(guias)} tienen guía. Las otras ${NUMERO[9 - guias.length]} clases esperan su estudio.`, `${Mayuscula(NUMERO[guias.length])} clases listas`,
-    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora y ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora])} ejércitos`, `Para sus ${NUMERO[bruja]} ejércitos.`, `Para sus ${NUMERO[druida]} ejércitos de animales.`, `Para sus ${NUMERO[cazadora]} ejércitos de bestias.`, `Para ${exploradora === 1 ? 'su ejército' : `sus ${NUMERO[exploradora]} ejércitos`} de hormigas y lobos.`,
+    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora, ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora y ${NUMERO[hechicera]} de Hechicera`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora + hechicera])} ejércitos`, `Para sus ${NUMERO[bruja]} ejércitos.`, `Para sus ${NUMERO[druida]} ejércitos de animales.`, `Para sus ${NUMERO[cazadora]} ejércitos de bestias.`, `Para ${exploradora === 1 ? 'su ejército' : `sus ${NUMERO[exploradora]} ejércitos`} de hormigas y lobos.`, `Para sus ${NUMERO[hechicera]} ejércitos con genio.`,
     `Son ${Permanents.list.length} en los seis actos y ${Permanents.after.length} más al terminar.`,
   ]) assert.ok(portada.includes(frase), `portal/index.html ya no dice: ${frase}`);
 });
