@@ -1,0 +1,48 @@
+name: Programa de Windows
+# Compila lo que se descarga. Con una etiqueta de PathFinder deja además la versión en un borrador que nadie ve.
+# Publicar ese borrador es un paso aparte, después de probar el ZIP: docs/publicar.md
+on:
+  push:
+    tags: ['pathfinder-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compilar:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: pathfinder
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      # Sin caché: lo que se reparte se compila entero
+      - run: node tools/package.mjs
+      - run: python tests/desktop_smoke.py "desktop/target/descarga/zip/AEON PathFinder.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: programa
+          if-no-files-found: error
+          path: |
+            pathfinder/desktop/target/descarga/AEON-PathFinder-Windows.zip
+            pathfinder/desktop/target/descarga/notas.md
+  borrador:
+    if: github.ref_type == 'tag'
+    needs: compilar
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: programa
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" AEON-PathFinder-Windows.zip --draft --verify-tag --title "PathFinder ${TAG#pathfinder-v} · En desarrollo" --notes-file notas.md
