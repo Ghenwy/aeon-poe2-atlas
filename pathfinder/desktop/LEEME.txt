@@ -8,8 +8,9 @@ CÓMO EMPEZAR
 2. Windows avisará de que no conoce el programa, porque no va firmado.
    Pulsa «Más información» y después «Ejecutar de todas formas».
 3. Pon Path of Exile 2 en ventana sin bordes.
-4. Pulsa «Usar Client.txt de Steam» o «Activar zona automática» y elige tu
-   Client.txt. Solo hace falta una vez.
+4. Pulsa «Usar Client.txt de Steam». Si ese botón no sale, pulsa «Activar
+   zona automática» y elige Client.txt en la carpeta logs del juego. Solo
+   hace falta una vez.
 
 Si no se abre ninguna ventana, falta WebView2, que Windows 11 ya trae:
 https://developer.microsoft.com/microsoft-edge/webview2/
