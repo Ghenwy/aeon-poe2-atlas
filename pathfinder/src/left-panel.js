@@ -29,7 +29,7 @@ function createLeftPanel(){
     actions.append(own,skip);
     // The application never leaves its own page.
     if(!invoke){
-      const link=element('a','Ver en PoE2DB','menor');
+      const link=element('a','Ver en PoE2DB');
       link.href=item.link;link.target='_blank';link.rel='noopener';
       actions.append(link);
     }

@@ -9,10 +9,11 @@
 .ruta{overflow-wrap:anywhere;color:var(--hueso,#ece3cc)}
 #leftStops{margin:14px 0 0}
 #leftStops .parada{padding-bottom:10px}
-#leftStops summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;margin:0}
+#leftStops summary{list-style:none;cursor:pointer;display:grid;width:100%;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;margin:0}
 #leftStops summary::before{grid-area:1/2;align-self:center;margin:0}
 #leftStops summary::-webkit-details-marker{display:none}
 #leftStops summary h4{padding:0}
+#leftStops summary small{white-space:nowrap}
 #leftStops details{padding:0;margin:0;border:0;background:none}
 #leftStops details>p{margin:6px 0}
 .mejora{display:grid;gap:6px;margin:12px 0;padding-left:14px;border-left:1px solid var(--veta,#33433f)}
