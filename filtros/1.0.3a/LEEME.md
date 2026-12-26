@@ -26,7 +26,7 @@ node --test herramientas/genera-filtros.test.mjs
 | Señal | Qué es |
 |---|---|
 | Naranja con estrella | La base de un único que piden las guías de esa clase. Sin identificar no se sabe cuál es |
-| Morado con rombo | Niveles de esbirros en una pieza identificada, su cetro con dos engarces o blanco para fabricar y, en mapas, las piezas raras de nivel 3 o más sin identificar |
+| Morado con rombo | Niveles de esbirros en una pieza identificada, su cetro con dos engarces o blanco para fabricar, y las piezas raras de nivel 3 o más sin identificar |
 | Turquesa con hexágono | Una runa, un ídolo, una joya, una gema de linaje o un regalo del Génesis que usan las guías |
 | Lavanda | Sin identificar. Puede traer niveles de esbirros |
 
@@ -35,8 +35,8 @@ El mismo archivo vale de principio a fin: en campaña enseña los cetros, cascos
 Lo que prueba el simulador:
 
 - Todo lo que pide cada guía, en cada etapa, cae en su regla.
-- Ninguna regla nuestra esconde algo que NeverSink enseña, ni hace sonar menos lo que él anuncia como caro.
-- Con NeverSink 1.0.3 salen, byte a byte, los dos filtros personales que ya había.
+- Ninguna regla nuestra esconde ni deja sin sonido algo que NeverSink anuncia, y lo que él señala como caro suena igual.
+- Con NeverSink 1.0.3 salen, byte a byte, los dos filtros personales que ya había, y las reglas de la clase no enseñan nada que ellos escondan.
 
 Un nombre de base que el juego no conoce impide cargar el archivo entero, así que la prueba exige que cada uno aparezca en el filtro de NeverSink.
 

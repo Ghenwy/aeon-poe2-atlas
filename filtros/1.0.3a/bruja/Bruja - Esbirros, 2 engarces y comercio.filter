@@ -51,17 +51,6 @@ Show # AEON - su cetro, con dos engarces
 	PlayEffect Purple
 	MinimapIcon 0 Purple Diamond
 
-Show # AEON - su cetro, blanco para fabricar
-	Rarity Normal
-	Corrupted False
-	Mirrored False
-	ItemLevel >= 78
-	BaseType == "Omen Sceptre" "Rattling Sceptre"
-	SetFontSize 40
-	SetBorderColor 219 122 255 255
-	SetBackgroundColor 52 13 77 245
-	MinimapIcon 2 Purple Diamond
-
 Show # AEON - niveles de esbirros en otra pieza
 	Rarity Magic Rare
 	Class == "Amulets" "Belts" "Helmets"
@@ -74,12 +63,11 @@ Show # AEON - niveles de esbirros en otra pieza
 	PlayEffect Purple
 	MinimapIcon 1 Purple Diamond
 
-Show # AEON - mapas, puede traer los mejores niveles de esbirros
+Show # AEON - puede traer los mejores niveles de esbirros
 	Rarity Rare
 	Class == "Sceptres" "Amulets" "Helmets"
 	Identified False
 	UnidentifiedItemTier >= 3
-	AreaLevel >= 65
 	SetFontSize 43
 	SetBorderColor 219 122 255 255
 	SetBackgroundColor 52 13 77 245
@@ -131,7 +119,7 @@ Show # AEON - gema de asistencia de linaje, de lo caro
 	MinimapIcon 0 Cyan Hexagon
 
 Show # AEON - joya de esbirros
-	Rarity Magic Rare
+	Rarity Rare
 	Class == "Jewels"
 	BaseType == "Sapphire"
 	SetFontSize 43
@@ -167,6 +155,7 @@ Show # AEON - campaña, cetro sin identificar
 	Rarity Rare
 	Class == "Sceptres"
 	Identified False
+	Sockets <= 1
 	ItemLevel >= 2
 	AreaLevel <= 64
 	SetFontSize 42
@@ -179,6 +168,7 @@ Show # AEON - campaña, amuleto o casco sin identificar
 	Rarity Rare
 	Class == "Amulets" "Helmets"
 	Identified False
+	Sockets <= 1
 	ItemLevel >= 5
 	AreaLevel <= 64
 	SetFontSize 42
@@ -191,6 +181,7 @@ Show # AEON - campaña, cetro sin identificar
 	Rarity Magic
 	Class == "Sceptres"
 	Identified False
+	Sockets <= 1
 	ItemLevel >= 2
 	AreaLevel <= 64
 	SetFontSize 38
@@ -201,6 +192,7 @@ Show # AEON - campaña, amuleto o casco sin identificar
 	Rarity Magic
 	Class == "Amulets" "Helmets"
 	Identified False
+	Sockets <= 1
 	ItemLevel >= 5
 	AreaLevel <= 64
 	SetFontSize 38

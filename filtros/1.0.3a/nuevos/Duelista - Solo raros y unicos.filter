@@ -40,7 +40,7 @@ Show # AEON - base de un único de sus guías
 	MinimapIcon 0 Orange Star
 
 Show # AEON - niveles de esbirros en un cetro
-	Rarity Magic Rare
+	Rarity Rare
 	Class == "Sceptres"
 	Identified True
 	HasExplicitMod >=1 "Taskmaster's" "Despot's" "Overseer's" "Slavedriver's" "of the Taskmaster" "of the Despot" "of the Overseer" "of the Slavedriver" "of the Tyrant"
@@ -52,7 +52,7 @@ Show # AEON - niveles de esbirros en un cetro
 	MinimapIcon 1 Purple Diamond
 
 Show # AEON - su cetro, con dos engarces
-	Rarity Normal Magic Rare
+	Rarity Rare
 	Class == "Sceptres"
 	Sockets >= 2
 	SetFontSize 45
@@ -62,12 +62,11 @@ Show # AEON - su cetro, con dos engarces
 	PlayEffect Purple
 	MinimapIcon 0 Purple Diamond
 
-Show # AEON - mapas, puede traer los mejores niveles de esbirros
+Show # AEON - puede traer los mejores niveles de esbirros
 	Rarity Rare
 	Class == "Sceptres"
 	Identified False
 	UnidentifiedItemTier >= 3
-	AreaLevel >= 65
 	SetFontSize 43
 	SetBorderColor 219 122 255 255
 	SetBackgroundColor 52 13 77 245
@@ -87,7 +86,7 @@ Show # AEON - runa o ídolo de sus guías
 	MinimapIcon 1 Cyan Hexagon
 
 Show # AEON - joya de esbirros
-	Rarity Magic Rare
+	Rarity Rare
 	Class == "Jewels"
 	BaseType == "Emerald" "Sapphire"
 	SetFontSize 43
@@ -102,6 +101,7 @@ Show # AEON - campaña, cetro sin identificar
 	Rarity Rare
 	Class == "Sceptres"
 	Identified False
+	Sockets <= 1
 	ItemLevel >= 2
 	AreaLevel <= 64
 	SetFontSize 42
@@ -109,16 +109,6 @@ Show # AEON - campaña, cetro sin identificar
 	SetBackgroundColor 29 24 48 235
 	PlayEffect Purple
 	MinimapIcon 2 Purple Diamond
-
-Show # AEON - campaña, cetro sin identificar
-	Rarity Magic
-	Class == "Sceptres"
-	Identified False
-	ItemLevel >= 2
-	AreaLevel <= 64
-	SetFontSize 38
-	SetBorderColor 173 151 221 255
-	SetBackgroundColor 29 24 48 235
 
 # Duelista - variante local de NeverSink 1.0.1a Semi-Strict
 # Solo equipo raro y unico. Frascos, gemas, moneda y misiones siguen las reglas base.

@@ -57,6 +57,8 @@ const porSonido = (nombre, tipo, bases, condiciones, estilo) => [6, 1, 0].map(s 
 // Desde la 1.0 los niveles de esbirros de un cetro son un prefijo. Los que ya existían los llevan como sufijo, y ahí hay uno más
 const enSufijo = a => 'of the ' + a.replace(/'s$/, ''), afijos = clase => EQUIPO.niveles[clase].map(x => x.afijo);
 const primero = clase => EQUIPO.niveles[clase][0].o, CAMPANA = 'AreaLevel <= 64', MAPAS = 'AreaLevel >= 65', junta = l => [...new Set(l)];
+// Una pieza con dos engarces es excepcional y NeverSink la anuncia con sonido: un aviso discreto nuestro no puede taparla
+const SENCILLO = 'Sockets <= 1';
 export function reglas(id) {
   const k = EQUIPO.clases[id], cetro = k.afijos.includes('Sceptres'), otras = k.afijos.filter(c => c !== 'Sceptres'), caen = otras.filter(c => c !== 'Belts'), suCetro = k.cetros.length ? `BaseType == ${lista(k.cetros)}` : 'Class == "Sceptres"', sinIdentificar = 'Identified False';
   return [
@@ -67,7 +69,7 @@ export function reglas(id) {
     ] : []),
     ...(k.cetros.length ? [regla('su cetro, blanco para fabricar', ['Rarity Normal', 'Corrupted False', 'Mirrored False', `ItemLevel >= ${EQUIPO.niveles.Sceptres.at(-1).o}`, suCetro], 'base')] : []),
     ...(otras.length ? [regla('niveles de esbirros en otra pieza', ['Rarity Magic Rare', `Class == ${lista(otras)}`, 'Identified True', `HasExplicitMod >=1 ${lista(junta(otras.flatMap(afijos)))}`], 'nivel')] : []),
-    regla('mapas, puede traer los mejores niveles de esbirros', ['Rarity Rare', `Class == ${lista([...(cetro ? ['Sceptres'] : []), ...caen])}`, sinIdentificar, 'UnidentifiedItemTier >= 3', MAPAS], 'nivel'),
+    regla('puede traer los mejores niveles de esbirros', ['Rarity Rare', `Class == ${lista([...(cetro ? ['Sceptres'] : []), ...caen])}`, sinIdentificar, 'UnidentifiedItemTier >= 3'], 'nivel'),
     ...porSonido('runa o ídolo de sus guías', 'sockets->general', k.engarces, ['Class == "Augment"'], 'pieza'),
     ...(k.idolos ? porSonido('cualquier ídolo', 'sockets->general', IDOLOS, ['Class == "Augment"'], 'pieza') : []),
     ...porSonido('gema de asistencia de linaje', 'gems->lineage', k.linaje, [], 'pieza'),
@@ -75,8 +77,8 @@ export function reglas(id) {
     ...(k.regalos.length ? [regla('regalo del Árbol del Génesis', [`BaseType == ${lista(k.regalos)}`], 'pieza')] : []),
     ...(k.cetros.length ? [regla('mapas, su cetro sin identificar', ['Rarity Rare', suCetro, sinIdentificar, MAPAS], 'raro')] : []),
     ...[['Rare', 'raro'], ['Magic', 'candidato']].flatMap(([rareza, estilo]) => [
-      ...(cetro ? [regla(`campaña, cetro sin identificar`, [`Rarity ${rareza}`, 'Class == "Sceptres"', sinIdentificar, `ItemLevel >= ${primero('Sceptres')}`, CAMPANA], estilo)] : []),
-      ...(caen.length ? [regla(`campaña, ${caen.map(c => ({Helmets: 'casco', Amulets: 'amuleto'})[c]).join(' o ')} sin identificar`, [`Rarity ${rareza}`, `Class == ${lista(caen)}`, sinIdentificar, `ItemLevel >= ${Math.min(...caen.map(primero))}`, CAMPANA], estilo)] : [])
+      ...(cetro ? [regla(`campaña, cetro sin identificar`, [`Rarity ${rareza}`, 'Class == "Sceptres"', sinIdentificar, SENCILLO, `ItemLevel >= ${primero('Sceptres')}`, CAMPANA], estilo)] : []),
+      ...(caen.length ? [regla(`campaña, ${caen.map(c => ({Helmets: 'casco', Amulets: 'amuleto'})[c]).join(' o ')} sin identificar`, [`Rarity ${rareza}`, `Class == ${lista(caen)}`, sinIdentificar, SENCILLO, `ItemLevel >= ${Math.min(...caen.map(primero))}`, CAMPANA], estilo)] : [])
     ])
   ];
 }
@@ -113,12 +115,14 @@ const DE_BRUJA = `# Bruja invocadora | PoE 2 1.0.0c | NeverSink 1.0.1a Semi-Stri
   ['Candidato - cetro', 'Rarity Magic', 'Class == "Sceptres"', 'Identified False', 'ItemLevel >= 2', ...DISCRETO], ['Candidato - casco o amuleto', 'Rarity Magic', 'Class == "Helmets" "Amulets"', 'Identified False', 'ItemLevel >= 5', ...DISCRETO],
   ['Corrupcion - el implicito de un casco puede incluir un nivel de esbirros', 'Rarity Normal Magic', 'Class == "Helmets"', 'Corrupted True', ...DISCRETO], ['Amanamu - el nombre del prefijo no garantiza el efecto concreto', 'Rarity Magic Rare', 'Class == "Foci"', 'Identified True', `HasExplicitMod >=1 "Amanamu's"`, ...DISCRETO]
 ].map(([nombre, ...l]) => bloque('Show # ' + nombre, ...l)).join('') + '# Equipo restante de rareza normal o magica\n';
+// ajusta: qué reglas de la clase le valen, y con qué rarezas. En el de Duelista no hay nada blanco ni azul; en el de Bruja, solo los engarces y los candidatos que ya tenía
+const soloRaro = r => { const [linea, l] = r.match(/^\tRarity (.+)$/m) || []; if (!linea) return r; const quedan = l.split(' ').filter(x => x === 'Rare' || x === 'Unique'); return quedan.length ? r.replace(linea, '\tRarity ' + quedan.join(' ')) : null; };
 export const PERSONALES = {
-  duelista: {ruta: ['nuevos', 'Duelista - Solo raros y unicos.filter'], hace: base => '# Duelista - variante local de NeverSink 1.0.1a Semi-Strict\n# Solo equipo raro y unico. Frascos, gemas, moneda y misiones siguen las reglas base.\n' + SOLO_RAROS + sinCapas(base)},
-  bruja: {ruta: ['bruja', 'Bruja - Esbirros, 2 engarces y comercio.filter'], hace: base => DE_BRUJA + SOLO_RAROS + comercio(sinCapas(base))}
+  duelista: {ajusta: soloRaro, ruta: ['nuevos', 'Duelista - Solo raros y unicos.filter'], hace: base => '# Duelista - variante local de NeverSink 1.0.1a Semi-Strict\n# Solo equipo raro y unico. Frascos, gemas, moneda y misiones siguen las reglas base.\n' + SOLO_RAROS + sinCapas(base)},
+  bruja: {ajusta: r => /^Show # AEON - (?:su cetro, blanco|joya de esbirros)/.test(r) ? soloRaro(r) : r, ruta: ['bruja', 'Bruja - Esbirros, 2 engarces y comercio.filter'], hace: base => DE_BRUJA + SOLO_RAROS + comercio(sinCapas(base))}
 };
 // Los personales llevan delante las reglas de su clase
-export const personal = id => comenta([`${EQUIPO.clases[id].n}, filtro personal | Parche ${EQUIPO.parche} | NeverSink ${VERSION} Semi-Strict`, 'Primero, las reglas de sus guías. Debajo, las opciones de siempre sobre la versión nueva de NeverSink.', ...LEYENDA]) + '\n\n' + reglas(id).join('\n\n') + '\n\n' + PERSONALES[id].hace(ORIGINAL);
+export const personal = id => comenta([`${EQUIPO.clases[id].n}, filtro personal | Parche ${EQUIPO.parche} | NeverSink ${VERSION} Semi-Strict`, 'Primero, las reglas de sus guías. Debajo, las opciones de siempre sobre la versión nueva de NeverSink.', ...LEYENDA]) + '\n\n' + reglas(id).map(PERSONALES[id].ajusta).filter(Boolean).join('\n\n') + '\n\n' + PERSONALES[id].hace(ORIGINAL);
 
 /* Todo lo que se escribe en filtros/<versión>/: [carpeta, archivo, texto]. Las huellas sirven para comprobar la copia instalada en el juego */
 export const archivos = () => [...Object.entries(EQUIPO.clases).map(([id, k]) => ['invocador', k.filtro + '.filter', genera(id)]), ...Object.entries(PERSONALES).map(([id, {ruta}]) => [...ruta, personal(id)])];
