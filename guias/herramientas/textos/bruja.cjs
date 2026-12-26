@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA } = require('./comun.cjs');
+const { ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -89,6 +89,21 @@ module.exports = {
         ['Maga de sangre', 'La que menos suma. Lo que maldices pierde un 15 % de vida, y no compensa.'.slice(0, -1) + '. Dominar levanta durante 15 segundos hasta 12 monstruos que mates malditos: no lo contamos, porque depende de qué mates.'],
         ['Liche abisal', 'Fuera. No tiene el Conducto nigromántico, que es lo que hace bueno al Liche. Y dos de sus pasivas van contra un ejército: una cambia tus esqueletos por almas para ti y otra hace que las ofrendas te mejoren a ti.']
       ]
+    },
+    // Los campos están explicados en defensa.cjs
+    defensa: {
+      ropa: 'E', gema: { deja: 'clerigo' },
+      intro: 'Con escudo de energía. El árbol lo multiplica por {por:45} en campaña, por {por:65} en mapas y por {por:87} con la ruta entera, y la vida no la toca. En el casco, los guantes y la armadura busca primero escudo, luego vida.',
+      bastante: 'De los 100 Infernalistas con guerreros que acaban de llegar al nivel 90, la mitad pasa de 5.000 de escudo y de 2.000 de vida, y uno de cada cuatro no llega a 3.900 de escudo. El Liche va parecido: la mitad pasa de 5.700.',
+      orden: [
+        ['Resistencias', RESISTENCIAS + ' Al Infernalista, Carne alterada le pasa a fuego una quinta parte del hielo y del rayo: que empiece por el fuego.'],
+        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA],
+        ['Fuera el anillo', AGARRE + '{anillo}'],
+        ['Convalecencia', CONVALECENCIA + 'Quita el Clérigo para hacerle hueco. {gema} La lleva el 71 % de los Infernalistas con enjambre.'],
+        ['Una armadura rara en campaña', CON_ESCUDO],
+        ['Guardián prismático', PRISMA + ' Lo lleva el 77 %.']
+      ],
+      no: 'Lo que no te conviene es Inoculación al caos, que te deja con 1 de vida. En la ruta va Defensor pesado, que deja pasar un 5 % de cada golpe a través del escudo, y el Liche suma otro 10 % con Forma sin alma: te mataría cualquier cosa.'
     }
   },
   builds: {

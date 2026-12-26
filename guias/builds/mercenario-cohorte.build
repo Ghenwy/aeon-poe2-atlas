@@ -7,443 +7,443 @@
  "passives": [
   {
    "id": "armour_and_evasion2",
-   "additional_text": "<gold>{Punto 1 de 110}\nTramo: Señor de los horrores"
+   "additional_text": "<gold>{Punto 1 de 110}\nTramo: Señor de la guerra líder"
   },
   {
    "id": "strength34",
-   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
   },
   {
    "id": "strength33_",
-   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
+   "additional_text": "<gold>{Punto 3 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
   },
   {
    "id": "strength32",
-   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
+   "additional_text": "<gold>{Punto 4 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
   },
   {
    "id": "strength31",
-   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Señor de la guerra líder\nElige Fuerza"
   },
   {
    "id": "strength86",
-   "additional_text": "<gold>{Punto 6 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 6 de 110}\nTramo: Señor de la guerra líder\nElige Inteligencia"
   },
   {
    "id": "attributes64",
-   "additional_text": "<gold>{Punto 7 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 7 de 110}\nTramo: Señor de la guerra líder\nElige Inteligencia"
   },
   {
    "id": "strength40_",
-   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 8 de 110}\nTramo: Señor de la guerra líder\nElige Inteligencia"
   },
   {
-   "id": "strength41",
-   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "id": "strength50",
+   "additional_text": "<gold>{Punto 9 de 110}\nTramo: Señor de la guerra líder\nElige Inteligencia"
   },
   {
-   "id": "strength42",
-   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "id": "strength79",
+   "additional_text": "<gold>{Punto 10 de 110}\nTramo: Señor de la guerra líder\nElige Inteligencia"
   },
   {
-   "id": "strength22",
-   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "id": "strength76",
+   "additional_text": "<gold>{Punto 11 de 110}\nTramo: Señor de la guerra líder\nElige Inteligencia"
   },
   {
-   "id": "strength21",
-   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "id": "attributes59_",
+   "additional_text": "<gold>{Punto 12 de 110}\nTramo: Señor de la guerra líder\nElige Inteligencia"
   },
   {
-   "id": "strength19",
-   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "id": "strength75",
+   "additional_text": "<gold>{Punto 13 de 110}\nTramo: Señor de la guerra líder\nElige Inteligencia"
   },
   {
-   "id": "strength58",
-   "additional_text": "<gold>{Punto 14 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "id": "auras20",
+   "additional_text": "<gold>{Punto 14 de 110}\nTramo: Señor de la guerra líder"
   },
   {
-   "id": "strength57",
-   "additional_text": "<gold>{Punto 15 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "id": "auras21",
+   "additional_text": "<gold>{Punto 15 de 110}\nTramo: Señor de la guerra líder"
   },
   {
-   "id": "strength11",
-   "additional_text": "<gold>{Punto 16 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "id": "auras23",
+   "additional_text": "<gold>{Punto 16 de 110}\nTramo: Señor de la guerra líder"
   },
   {
-   "id": "strength10",
-   "additional_text": "<gold>{Punto 17 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "id": "auras25",
+   "additional_text": "<gold>{Punto 17 de 110}\nTramo: Señor de los horrores"
   },
   {
-   "id": "strength9",
+   "id": "attributes82",
    "additional_text": "<gold>{Punto 18 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "strength8",
+   "id": "strength73",
    "additional_text": "<gold>{Punto 19 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "intelligence34",
+   "id": "attributes58",
    "additional_text": "<gold>{Punto 20 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "intelligence33_",
+   "id": "attributes48",
    "additional_text": "<gold>{Punto 21 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "intelligence40",
+   "id": "strength68",
    "additional_text": "<gold>{Punto 22 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "intelligence39",
+   "id": "strength67",
    "additional_text": "<gold>{Punto 23 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "intelligence37",
+   "id": "attributes71",
    "additional_text": "<gold>{Punto 24 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "intelligence38",
+   "id": "strength65_",
    "additional_text": "<gold>{Punto 25 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "intelligence2",
+   "id": "strength64",
    "additional_text": "<gold>{Punto 26 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "intelligence49",
+   "id": "attributes5",
    "additional_text": "<gold>{Punto 27 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "attributes14",
+   "id": "attributes70",
    "additional_text": "<gold>{Punto 28 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "attributes13",
+   "id": "attributes84",
    "additional_text": "<gold>{Punto 29 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "attributes83",
+   "id": "strength48",
    "additional_text": "<gold>{Punto 30 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "intelligence51",
+   "id": "strength47",
    "additional_text": "<gold>{Punto 31 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "minion_offence7",
-   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Señor de los horrores"
+   "id": "strength46",
+   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "minion_offence9",
-   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Señor de los horrores"
+   "id": "attributes4",
+   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "minion_offence10_",
-   "additional_text": "<gold>{Punto 34 de 110}\nTramo: Señor de los horrores"
+   "id": "intelligence8",
+   "additional_text": "<gold>{Punto 34 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
-   "id": "minion_offence11",
-   "additional_text": "<gold>{Punto 35 de 110}\nTramo: Señor de los horrores"
-  },
-  {
-   "id": "minion_offence12_",
-   "additional_text": "<gold>{Punto 36 de 110}\nTramo: Señor de los horrores"
-  },
-  {
-   "id": "minion_offence14",
-   "additional_text": "<gold>{Punto 37 de 110}\nTramo: Señor de los horrores"
-  },
-  {
-   "id": "minion_offence1",
-   "additional_text": "<gold>{Punto 38 de 110}\nTramo: Enjambre mortal"
-  },
-  {
-   "id": "minion_offence13",
-   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Enjambre mortal"
-  },
-  {
-   "id": "minion_offence41",
-   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Carne cristalina"
-  },
-  {
-   "id": "minion_offence42",
-   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Carne cristalina"
-  },
-  {
-   "id": "minion_offence4",
-   "additional_text": "<gold>{Punto 42 de 110}\nTramo: Carne cristalina"
-  },
-  {
-   "id": "minion_offence18",
-   "additional_text": "<gold>{Punto 43 de 110}\nTramo: Carne cristalina"
-  },
-  {
-   "id": "minion_offence19",
-   "additional_text": "<gold>{Punto 44 de 110}\nTramo: Carne cristalina"
-  },
-  {
-   "id": "minion_defence21",
-   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Carne cristalina"
-  },
-  {
-   "id": "duelist_mercenary_notable1",
-   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Curtido en la batalla"
-  },
-  {
-   "id": "intelligence41__",
-   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Portador del orden\nElige Inteligencia"
-  },
-  {
-   "id": "intelligence71",
-   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Portador del orden\nElige Inteligencia"
+   "id": "intelligence72",
+   "additional_text": "<gold>{Punto 35 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
   },
   {
    "id": "attributes3",
-   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Portador del orden\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 36 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+  },
+  {
+   "id": "intelligence71",
+   "additional_text": "<gold>{Punto 37 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+  },
+  {
+   "id": "intelligence41__",
+   "additional_text": "<gold>{Punto 38 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+  },
+  {
+   "id": "attributes83",
+   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+  },
+  {
+   "id": "intelligence51",
+   "additional_text": "<gold>{Punto 40 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+  },
+  {
+   "id": "minion_offence7",
+   "additional_text": "<gold>{Punto 41 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence9",
+   "additional_text": "<gold>{Punto 42 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_defence11__",
+   "additional_text": "<gold>{Punto 43 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence11",
+   "additional_text": "<gold>{Punto 44 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence12_",
+   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence14",
+   "additional_text": "<gold>{Punto 46 de 110}\nTramo: Señor de los horrores"
+  },
+  {
+   "id": "minion_offence10_",
+   "additional_text": "<gold>{Punto 47 de 110}\nTramo: Guardián silencioso"
   },
   {
    "id": "sentinels5",
-   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Portador del orden"
+   "additional_text": "<gold>{Punto 48 de 110}\nTramo: Guardián silencioso"
   },
   {
    "id": "sentinels4",
-   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Portador del orden"
+   "additional_text": "<gold>{Punto 49 de 110}\nTramo: Guardián silencioso"
   },
   {
    "id": "sentinels1",
-   "additional_text": "<gold>{Punto 52 de 110}\nTramo: Portador del orden"
-  },
-  {
-   "id": "sentinels2",
-   "additional_text": "<gold>{Punto 53 de 110}\nTramo: Portador del orden"
-  },
-  {
-   "id": "sentinels10",
-   "additional_text": "<gold>{Punto 54 de 110}\nTramo: Portador del orden"
+   "additional_text": "<gold>{Punto 50 de 110}\nTramo: Guardián silencioso"
   },
   {
    "id": "sentinels9",
-   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Guardián silencioso"
+   "additional_text": "<gold>{Punto 51 de 110}\nTramo: Guardián silencioso"
+  },
+  {
+   "id": "sentinels2",
+   "additional_text": "<gold>{Punto 52 de 110}\nTramo: Portador del orden"
+  },
+  {
+   "id": "sentinels10",
+   "additional_text": "<gold>{Punto 53 de 110}\nTramo: Portador del orden"
   },
   {
    "id": "sentinels3",
-   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Protector sagrado"
+   "additional_text": "<gold>{Punto 54 de 110}\nTramo: Protector sagrado"
   },
   {
    "id": "sentinels11",
-   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Protector sagrado"
+   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Protector sagrado"
   },
   {
    "id": "minion_reservation6",
-   "additional_text": "<gold>{Punto 58 de 110}\nTramo: No sientes dolor"
-  },
-  {
-   "id": "armour_and_evasion26",
-   "additional_text": "<gold>{Punto 59 de 110}\nTramo: No sientes dolor"
-  },
-  {
-   "id": "armour_and_evasion28",
-   "additional_text": "<gold>{Punto 60 de 110}\nTramo: No sientes dolor"
+   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Mano izquierda de la oscuridad"
   },
   {
    "id": "minion_defence8",
-   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Mano izquierda de la oscuridad"
+   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Mano izquierda de la oscuridad"
   },
   {
    "id": "minion_defence10",
-   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Mano izquierda de la oscuridad"
+   "additional_text": "<gold>{Punto 58 de 110}\nTramo: Mano izquierda de la oscuridad"
   },
   {
    "id": "minion_defence17",
-   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Mano izquierda de la oscuridad"
+   "additional_text": "<gold>{Punto 59 de 110}\nTramo: Mano izquierda de la oscuridad"
   },
   {
    "id": "minion_defence16",
-   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Mano izquierda de la oscuridad"
+   "additional_text": "<gold>{Punto 60 de 110}\nTramo: Mano izquierda de la oscuridad"
   },
   {
    "id": "minion_offence8",
-   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Mano derecha de la oscuridad"
   },
   {
    "id": "minion_offence22",
-   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Mano derecha de la oscuridad"
   },
   {
    "id": "minion_offence27_",
-   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Mano derecha de la oscuridad"
   },
   {
    "id": "minion_offence28",
-   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Mano derecha de la oscuridad"
+   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Mano derecha de la oscuridad"
   },
   {
-   "id": "armour_and_evasion8",
-   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Plan alternativo"
+   "id": "minion_defence2",
+   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Defensor pesado"
   },
   {
-   "id": "armour_and_evasion9",
-   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Plan alternativo"
+   "id": "minion_defence3",
+   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Defensor pesado"
   },
   {
-   "id": "armour_and_evasion4",
-   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Plan alternativo"
+   "id": "energy_shield_and_armour8",
+   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Defensor pesado"
   },
   {
-   "id": "armour_and_evasion13",
-   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Plan alternativo"
+   "id": "energy_shield_and_armour6_",
+   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Defensor pesado"
   },
   {
-   "id": "minion_defence5",
-   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Multitud creciente"
+   "id": "attributes13",
+   "additional_text": "<gold>{Punto 69 de 110}\nTramo: Defensor pesado\nElige Destreza"
   },
   {
-   "id": "minion_defence6",
-   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Multitud creciente"
+   "id": "attributes14",
+   "additional_text": "<gold>{Punto 70 de 110}\nTramo: Defensor pesado\nElige Destreza"
   },
   {
-   "id": "minion_defence7",
-   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Multitud creciente"
+   "id": "intelligence49",
+   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
   },
   {
-   "id": "minion_offence40",
-   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Multitud creciente"
+   "id": "intelligence2",
+   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Defensor pesado\nElige Inteligencia"
   },
   {
-   "id": "minion_offence3",
-   "additional_text": "<gold>{Punto 77 de 110}\nTramo: Muertos inquietos"
+   "id": "energy_shield42__",
+   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Defensor pesado"
   },
   {
-   "id": "minion_offence5",
-   "additional_text": "<gold>{Punto 78 de 110}\nTramo: Muertos inquietos"
+   "id": "energy_shield43",
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Defensor pesado"
   },
   {
-   "id": "minion_offence6",
-   "additional_text": "<gold>{Punto 79 de 110}\nTramo: Muertos inquietos"
+   "id": "energy_shield38",
+   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Defensor pesado"
   },
   {
-   "id": "minion_offence39",
-   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Muertos inquietos"
+   "id": "energy_shield41",
+   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
-   "id": "attributes33",
-   "additional_text": "<gold>{Punto 81 de 110}\nTramo: Seguimiento gigantesco\nElige Destreza"
-  },
-  {
-   "id": "intelligence48",
-   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
+   "id": "energy_shield29",
+   "additional_text": "<gold>{Punto 77 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "attributes78",
-   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 78 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
   },
   {
    "id": "attributes62",
-   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 79 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
   },
   {
    "id": "minion_reservation11",
-   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Seguimiento gigantesco"
+   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "minion_reservation12",
-   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Seguimiento gigantesco"
+   "additional_text": "<gold>{Punto 81 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "minion_reservation13_",
-   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Seguimiento gigantesco"
+   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "minion_reservation15_",
-   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Seguimiento gigantesco"
+   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "minion_reservation16",
-   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Seguimiento gigantesco"
-  },
-  {
-   "id": "minion_defence32",
-   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Yugo del mal"
-  },
-  {
-   "id": "minion_defence24",
-   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Yugo del mal"
-  },
-  {
-   "id": "minion_defence25",
-   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Yugo del mal"
-  },
-  {
-   "id": "minion_defence40_",
-   "additional_text": "<gold>{Punto 93 de 110}\nTramo: Yugo del mal"
+   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Seguimiento gigantesco"
   },
   {
    "id": "jewel_slot2009",
-   "additional_text": "<gold>{Punto 94 de 110}\nTramo: Yugo del mal"
+   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_offence18",
+   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_offence19",
+   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Carne cristalina"
+  },
+  {
+   "id": "minion_defence21",
+   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Carne cristalina"
   },
   {
    "id": "intelligence47",
-   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Yugo del mal\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Yugo del mal\nElige Inteligencia"
   },
   {
    "id": "minion_reservation1",
-   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Yugo del mal"
+   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Yugo del mal"
   },
   {
    "id": "minion_offence29",
-   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Yugo del mal"
+   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Yugo del mal"
   },
   {
    "id": "minion_offence31",
-   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Yugo del mal"
+   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Yugo del mal"
   },
   {
    "id": "minion_offence30_",
-   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Yugo del mal"
+   "additional_text": "<gold>{Punto 93 de 110}\nTramo: Yugo del mal"
   },
   {
    "id": "minion_offence33_",
-   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Yugo del mal"
+   "additional_text": "<gold>{Punto 94 de 110}\nTramo: Yugo del mal"
   },
   {
    "id": "minion_reservation4",
-   "additional_text": "<gold>{Punto 101 de 110}\nTramo: Encarnación entrópica"
+   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Encarnación entrópica"
   },
   {
    "id": "minion_reservation14",
-   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Encarnación entrópica"
+   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Encarnación entrópica"
+  },
+  {
+   "id": "minion_offence17",
+   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence39",
+   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Muertos inquietos"
+  },
+  {
+   "id": "minion_offence6",
+   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "minion_offence5",
+   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "minion_offence3",
+   "additional_text": "<gold>{Punto 101 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "minion_offence40",
+   "additional_text": "<gold>{Punto 102 de 110}\nTramo: Multitud creciente"
+  },
+  {
+   "id": "intelligence48",
+   "additional_text": "<gold>{Punto 103 de 110}\nTramo: Últimos puntos\nElige Inteligencia"
+  },
+  {
+   "id": "minion_defence32",
+   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "minion_defence24",
+   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "minion_defence25",
+   "additional_text": "<gold>{Punto 106 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "minion_defence40_",
+   "additional_text": "<gold>{Punto 107 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "minion_offence41",
+   "additional_text": "<gold>{Punto 108 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "minion_offence42",
+   "additional_text": "<gold>{Punto 109 de 110}\nTramo: Últimos puntos"
   },
   {
    "id": "minion_reservation5",
-   "additional_text": "<gold>{Punto 103 de 110}\nTramo: Comandante profano"
-  },
-  {
-   "id": "armour_and_evasion3",
-   "additional_text": "<gold>{Punto 104 de 110}\nTramo: Comandante profano"
-  },
-  {
-   "id": "armour_and_evasion25",
-   "additional_text": "<gold>{Punto 105 de 110}\nTramo: Comandante profano"
-  },
-  {
-   "id": "armour_and_evasion27",
-   "additional_text": "<gold>{Punto 106 de 110}\nTramo: Comandante profano"
-  },
-  {
-   "id": "attributes53",
-   "additional_text": "<gold>{Punto 107 de 110}\nTramo: Comandante profano\nElige Inteligencia"
-  },
-  {
-   "id": "auras8",
-   "additional_text": "<gold>{Punto 108 de 110}\nTramo: Comandante profano"
-  },
-  {
-   "id": "auras6",
-   "additional_text": "<gold>{Punto 109 de 110}\nTramo: Comandante profano"
-  },
-  {
-   "id": "auras19",
-   "additional_text": "<gold>{Punto 110 de 110}\nTramo: Comandante profano"
+   "additional_text": "<gold>{Punto 110 de 110}\nTramo: Últimos puntos"
   },
   {
    "id": "AscendancyMercenary3Small1",
@@ -849,7 +849,7 @@
     1,
     32
    ],
-   "additional_text": "<gold>{Casco raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, resistencias, armadura y evasión. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final."
+   "additional_text": "<gold>{Casco raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final."
   },
   {
    "inventory_id": "Helm1",
@@ -857,7 +857,7 @@
     33,
     100
    ],
-   "additional_text": "<gold>{Casco raro}\nBusca: +2 a esbirros (41). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, resistencias, armadura y evasión. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final."
+   "additional_text": "<gold>{Casco raro}\nBusca: +2 a esbirros (41). Entre paréntesis, desde qué nivel de objeto sale.\nEl resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final."
   },
   {
    "inventory_id": "BodyArmour1",
@@ -874,7 +874,7 @@
     60,
     64
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu, armadura y evasión}\nBusca: 51 a 53 de Espíritu (60). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu. Es la pieza que más te protege: el árbol sube a la vez la armadura y la evasión."
+   "additional_text": "<gold>{Armadura rara con Espíritu y escudo de energía}\nBusca: 51 a 53 de Espíritu (60). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu. Es la pieza que más te protege, y que sea de escudo de energía puro: es lo que tu árbol multiplica."
   },
   {
    "inventory_id": "BodyArmour1",
@@ -882,7 +882,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu, armadura y evasión}\nBusca: 54 a 56 de Espíritu (65). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu. Es la pieza que más te protege: el árbol sube a la vez la armadura y la evasión."
+   "additional_text": "<gold>{Armadura rara con Espíritu y escudo de energía}\nBusca: 54 a 56 de Espíritu (65). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu. Es la pieza que más te protege, y que sea de escudo de energía puro: es lo que tu árbol multiplica."
   },
   {
    "inventory_id": "BodyArmour1",
@@ -890,7 +890,7 @@
     78,
     100
    ],
-   "additional_text": "<gold>{Armadura rara con Espíritu, armadura y evasión}\nBusca: 57 a 61 de Espíritu (78). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu. Es la pieza que más te protege: el árbol sube a la vez la armadura y la evasión."
+   "additional_text": "<gold>{Armadura rara con Espíritu y escudo de energía}\nBusca: 57 a 61 de Espíritu (78). Entre paréntesis, desde qué nivel de objeto sale.\nHasta +61 de Espíritu. Es la pieza que más te protege, y que sea de escudo de energía puro: es lo que tu árbol multiplica."
   },
   {
    "inventory_id": "Gloves1",
@@ -898,7 +898,7 @@
     1,
     84
    ],
-   "additional_text": "<gold>{Guantes raros}\nResistencias, y los atributos que te falten."
+   "additional_text": "<gold>{Guantes raros}\nEscudo de energía, resistencias y los atributos que te falten."
   },
   {
    "inventory_id": "Gloves1",
@@ -924,7 +924,7 @@
     1,
     15
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Comandante profano (Culpa, Aislamiento, Aislamiento)"
   },
   {
    "inventory_id": "Amulet1",
@@ -932,7 +932,7 @@
     16,
     24
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 30 a 33 de Espíritu (16). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 30 a 33 de Espíritu (16). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Comandante profano (Culpa, Aislamiento, Aislamiento)"
   },
   {
    "inventory_id": "Amulet1",
@@ -940,7 +940,7 @@
     25,
     32
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 34 a 37 de Espíritu (25). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +1 a esbirros (5), 34 a 37 de Espíritu (25). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Comandante profano (Culpa, Aislamiento, Aislamiento)"
   },
   {
    "inventory_id": "Amulet1",
@@ -948,7 +948,7 @@
     33,
     44
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 38 a 42 de Espíritu (33). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 38 a 42 de Espíritu (33). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Comandante profano (Culpa, Aislamiento, Aislamiento)"
   },
   {
    "inventory_id": "Amulet1",
@@ -956,7 +956,7 @@
     45,
     64
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +2 a esbirros (41), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Comandante profano (Culpa, Aislamiento, Aislamiento)"
   },
   {
    "inventory_id": "Amulet1",
@@ -964,7 +964,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Amuleto raro}\nBusca: +3 a esbirros (75), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Señor de la guerra líder (Miedo, Miedo, Paranoia)"
+   "additional_text": "<gold>{Amuleto raro}\nBusca: +3 a esbirros (75), 47 a 50 de Espíritu (54). Entre paréntesis, desde qué nivel de objeto sale.\nLleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».\nUnción: Comandante profano (Culpa, Aislamiento, Aislamiento)"
   },
   {
    "inventory_id": "Ring1",

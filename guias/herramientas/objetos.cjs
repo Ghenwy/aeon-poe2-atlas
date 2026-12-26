@@ -7,13 +7,15 @@ const TITULOS = Object.fromEntries(fs.readFileSync(path.join(__dirname, 'datos/e
 const titulo = en => TITULOS[en.replace(/['’,]/g, '').replace(/ /g, '_')] || nom(en), may = s => s[0].toUpperCase() + s.slice(1);
 const nombre = en => { const t = titulo(en); if (!t) throw Error(`Falta el nombre en español de ${en}: añade su página con titulos.sh`); return may(t); };
 
-const BASES = {}; for (const f of archivos('bases')) for (const b of Object.values(L.all(lee(f), 'itemBases'))) BASES[b.name] ||= { tipo: b.type, nivel: (b.req || {}).level || 1 };
+// Armadura, evasión y escudo de energía de una pieza. deUnico: una base que solo existe para un único
+const PROTEGE = (A = 0, V = 0, E = 0) => ({ A, V, E });
+const BASES = {}; for (const f of archivos('bases')) for (const b of Object.values(L.all(lee(f), 'itemBases'))) BASES[b.name] ||= { tipo: b.type, clase: b.subType, nivel: (b.req || {}).level || 1, protege: PROTEGE((b.armour || {}).Armour, (b.armour || {}).Evasion, (b.armour || {}).EnergyShield), ...(b.hidden ? { deUnico: 1 } : {}) };
 /* Un único: nombre, base, una línea por versión y sus modificadores. Las líneas que solo valen para una versión llevan su número delante, y manda la última.
    Restricción de hierro cambió de base en la 1.0: un filtro escrito a mano seguía buscando la antigua */
-const UNICOS = {};
+const UNICOS = {}, media = x => x ? x.match(/\d+/g).slice(0, 2).reduce((s, n) => s + n / 2, 0) : 0; // refuerza: cuánto sube el propio único lo que protege su base, a media tirada
 for (const f of archivos('uniques')) for (const [, t] of lee(f).matchAll(/\[\[\n([\s\S]*?)\]\]/g)) {
   const [en, ...l] = t.trim().split('\n'), v = String(l.filter(x => /^Version: /.test(x)).length), vale = x => { const m = x.match(/^\{version:([\d,]+)\}/); return !m || m[1].split(',').includes(v); }, limpio = x => x.replace(/^(\{[^}]*\})+/, '');
-  const base = l.filter(vale).map(limpio).find(x => BASES[x]), pide = l.map(x => x.match(/^(?:Requires Level |LevelReq: )(\d+)/)).find(Boolean); if (base) UNICOS[en] = { en, base, nivel: Math.max(BASES[base].nivel, pide ? +pide[1] : 1) };
+  const base = l.filter(vale).map(limpio).find(x => BASES[x]), pide = l.map(x => x.match(/^(?:Requires Level |LevelReq: )(\d+)/)).find(Boolean); if (base) UNICOS[en] = { en, base, nivel: Math.max(BASES[base].nivel, pide ? +pide[1] : 1), refuerza: media(l.filter(vale).map(limpio).find(x => /^\(\d+-\d+\)% increased (Armour|Evasion|Energy)/.test(x))) };
 }
 const precio = en => { const p = PRECIOS.objetos[en]; return p ? { div: p.div, texto: cuesta(p) } : null; };
 // Una suma de precios en divinos, en la moneda en que se paga. El cambio es el del día de la lista
@@ -60,5 +62,5 @@ const TABLA = [
   ['Cinturón del Génesis', 'Niveles de esbirros', 'Belt1', 'nivel'], ['Cinturón del Génesis', 'Eficiencia de reserva, fabricada en el Árbol', 'Belt1', 'efi', ' %'], ['Cinturón del Génesis', 'Daño con órdenes', escalones(CINTURON, 'MinionCommandSkillDamage'), 0, ' %'],
   ['Anillo del Génesis', 'Daño de esbirros', 'Ring', 'inc', ' %'], ['Anillo del Génesis', 'Velocidad de esbirros', 'Ring', 'vel', ' %'], ['Anillo del Génesis', 'Probabilidad de crítico', 'Ring', 'crit', ' %'], ['Anillo del Génesis', 'Daño crítico', 'Ring', 'danoCrit', ' %']
 ].map(([pieza, que, de, k, unidad]) => { const l = typeof de === 'string' ? BUSCA[de][k][0] : de; return [pieza, que, l[0].tipo, l.map(e => [unidad === undefined ? '+' + e.a : (e.a === e.b ? e.a : e.a + ' a ' + e.b) + unidad, e.o])]; });
-module.exports = { PRECIOS, BASES, TABLA, nombre, precio, enMoneda, unico, engarce, pideCifra, mejor, claves, tramos: (inv, k) => deHueco(inv)[k][0].map(e => ficha(k, deHueco(inv)[k], e)) };
+module.exports = { PRECIOS, BASES, MODS, pesa, TABLA, nombre, precio, enMoneda, unico, engarce, pideCifra, mejor, claves, tramos: (inv, k) => deHueco(inv)[k][0].map(e => ficha(k, deHueco(inv)[k], e)) };
 if (require.main === module) for (const n of process.argv.slice(2)) console.log(UNICOS[n] ? unico(n) : engarce(n));
