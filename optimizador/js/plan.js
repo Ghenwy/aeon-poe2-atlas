@@ -176,4 +176,7 @@ function Plan(M, A, E) {
 
   return calcula;
 }
+/* La Rastreadora compra también desde el inicio de otra clase, pero solo cuando ya ha ascendido. Hasta entonces, o con otra ascendencia, da esa clase.
+   guia: la de ATLAS.builds. cuentas: la de EJERCITOS.builds. asc: la ascendencia que lleva */
+Plan.cerrada = (guia, cuentas, asc) => (asc !== guia.ascId && cuentas.op?.raices?.[0]) || null;
 if (typeof module !== "undefined") module.exports = Plan;

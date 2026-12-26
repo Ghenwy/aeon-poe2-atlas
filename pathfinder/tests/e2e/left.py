@@ -248,7 +248,7 @@ if __name__ == "__main__":
     with sync_playwright() as runtime:
         browser = runtime.chromium.launch()
         for width in (1180, 400):
-            page = browser.new_context(viewport={"width": width, "height": 580}).new_page()
+            page = browser.new_context(viewport={"width": width, "height": 580}, reduced_motion="reduce").new_page()
             page.set_default_timeout(4000)
             exercise(page)
             with tempfile.TemporaryDirectory() as folder:

@@ -18,6 +18,7 @@ Todo sale del [optimizador](../../optimizador/LEEME.md): su lector del registro,
 - **De quién.** Del personaje del perfil abierto, aunque no haya puesto ninguna pasiva. Si no se sabe con cuál has entrado, espera a que suba de nivel.
 - **Qué ejército.** El de tu clase con el que más pasivas compartes. Si varios comparten árbol, el que más mata andando. Se puede cambiar y se acuerda para cada clase.
 - **Qué punto.** Si vas por la ruta de la guía, el siguiente de la guía. Si te has salido, la busca desde donde estás y lo dice. Tarda un par de segundos.
+- **Zona cerrada.** La Rastreadora empieza su ruta en la zona de la Hechicera, donde solo compra quien ya ha ascendido. Hasta entonces el panel lo dice en lugar de dar una pasiva.
 - **Cuántos te quedan.** Los del nivel y los que dan los libros, menos los que ya has puesto.
 - **Qué atributo.** El que piden las gemas de esa guía.
 

@@ -45,6 +45,9 @@
     if(answer.state==='guideless')return quiet('Todavía no hay guía para '+answer.who.name+'. Las hay para '+
       answer.classes.slice(0,-1).join(', ')+' y '+answer.classes.at(-1)+'.');
     const {who,free,done,total,now,then,goal,guided,whole,map}=answer;
+    if(answer.state==='locked')return quiet(who.name+' de nivel '+who.level+'. La ruta de tu ejército empieza en la zona de la '+answer.zone+', y ahí '+(answer.ascended?
+      'solo puede comprar la '+answer.by+'. Con tu ascendencia no la puedes seguir.':
+      'no puedes comprar hasta tu primera ascendencia. Hasta ese día, pon los puntos cerca de tu inicio: luego se devuelven.'));
     const names=now.map(one=>'«'+one.name+'»');
     $('nextState').textContent=who.name+' de nivel '+who.level+' · '+done+' de '+points(total)+'. '+
       (!now.length?'Has terminado la ruta.':free?'Tienes '+points(free)+' para poner.':'El siguiente, en cuanto subas de nivel.');
