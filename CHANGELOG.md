@@ -11,6 +11,16 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Los nueve ejércitos de la Bruja cuentan ya con su Mago de tormentas en campaña.** Está desde el nivel 41, ocupa el sitio de uno y electrocuta por todos: entre un 4 y un 14 % más de daño. «A tu nivel», «¿Vas bien?», las gemas, los objetos y los archivos `.build` lo llevan.
 - **El archivo del juego acierta con la gema del espectro mientras subes.** En las guías que cambian de criatura por el camino llevaba desde el principio las asistencias de la última. Ahora, a cada nivel, las de la que toca.
 
+### Portal · 0.14.0
+
+- **Todas las páginas responden antes la primera vez que entras.** Las luces y el ejército se preparan sin parar la página. En un móvil simulado con 4G, la portada y la guía de la Bruja pasan la mitad de tiempo ocupadas, y el ejército sale un segundo antes.
+- Con «Reducir movimiento» activado, la portada podía salir sin ejército en Safari. Ya no.
+- La letra llega con la página, y no después moviendo lo que estás leyendo.
+
+### Optimizador
+
+- Al leer tu registro, «Tu guía, a tu nivel» te lleva a la ficha de tu ejército con tu nivel puesto.
+
 ## 26-12-2026 · A tu nivel
 
 ### Guías

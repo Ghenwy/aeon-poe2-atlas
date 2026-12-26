@@ -624,3 +624,24 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 **Del 1 al 21.** Seis clases empiezan sin ejército y la guía no decía con qué subir. Las habilidades salen de las guías de subida de la 1.0 de Maxroll y, para la Hechicera, de All Things How: la de Maxroll es de 2025. Lo que hace cada una y desde qué nivel se talla, de los datos del 1.0.1. Una prueba comprueba que ningún paso nombra una habilidad antes de tiempo.
 
 **Sin comprobar.** Cuántos puntos de pasivas se tienen entre el 45 y el 87. Contamos los 24 de las misiones repartidos hasta el 87.
+
+## 26-12-2026 · Que la web responda antes
+
+**De dónde sale.** Medida como la primera visita de un móvil: 390 píxeles, procesador cuatro veces más lento y 4G corriente, con un navegador recién abierto cada vez. La guía de la Bruja pasaba 3,9 segundos sin responder.
+
+| Página | Tiempo ocupada, antes | Ahora | Sale la escena, antes | Ahora |
+|---|---|---|---|---|
+| Portada | 2,1 s | 1,0 s | 4,5 s | 3,5 s |
+| Bruja | 3,9 s | 1,9 s | 5,4 s | 4,2 s |
+| Druida | 2,8 s | 0,8 s | 4,1 s | 2,7 s |
+| Bestiario | 1,5 s | 0,5 s | 3,2 s | 2,1 s |
+
+**Qué era.**
+
+- La página colocaba los nueve ejércitos de la Bruja y `guia.js` escondía ocho al final. Ahora los esconde un guion de una línea justo detrás de ellos, en `paginas.cjs`.
+- Preparar los programas de la gráfica paraba la página hasta un segundo. Se encargan todos y se pregunta si están, con `KHR_parallel_shader_compile`. El Firefox con el que se prueba, en Windows, no lo tiene y espera como antes.
+- La letra se pide a la vez que los estilos. Lo añade `componer-web.mjs` a lo que se publica.
+
+**Safari sin movimiento.** Con «Reducir movimiento», la escena se dibuja una sola vez. En la portada del móvil, más alta que la pantalla, WebKit perdía ese fotograma y quedaba el fondo negro. Ahora se guarda (`preserveDrawingBuffer`) cuando la escena está quieta.
+
+**Sin comprobar.** Un teléfono de verdad. El fallo de Safari se ha visto y arreglado en el WebKit de Playwright para Windows, no en un iPhone.
