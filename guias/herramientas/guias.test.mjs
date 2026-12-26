@@ -152,3 +152,12 @@ test('los ejércitos del Druida son solo de animales', () => {
   const {clases, builds} = ventana.ATLAS;
   for (const id of clases.find(c => c.id === 'druida').builds) for (const {filas} of Object.values(builds[id].ejercito)) { assert.ok(filas.some(f => f.t === 'lobos'), id); for (const f of filas) assert.doesNotMatch(f.es, /esqueleto|zombi|sabueso|encolerizado|Guardia vaal/i, id); }
 });
+// Pasó: a nivel 12, la Bruja contaba los Huesos de Ullr y el Timbre, que piden 16, y le cabía un arquero de más
+test('la tabla «¿Vas bien?» no cuenta en ninguna fila una pieza que todavía no se puede llevar', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {subida} = (await import('./subida.cjs')).default; let vistas = 0;
+  for (const [id, b] of Object.entries(B)) {
+    if (!ventana.ATLAS.builds[id].ejercito.campana.filas.length) continue;
+    for (const f of subida(id, b.ruta)) for (const en of f.piezas) { const o = ventana.EQUIPO.objetos[en]; assert.ok(o, en); assert.ok(o.nivel <= f.nivel, `${id}, nivel ${f.nivel}: ${en} pide ${o.nivel}`); vistas++; }
+  }
+  assert.ok(vistas > 300, `solo ${vistas}`);
+});
