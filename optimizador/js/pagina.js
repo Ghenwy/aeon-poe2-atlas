@@ -120,9 +120,13 @@
   }
 
   /* ---------- Cuentas ---------- */
-  let espera = 0;
+  let espera = 0, turno = 0;
   function avisa(texto) { $("aviso").hidden = !texto; $("aviso").textContent = texto ?? ""; }
   async function actualiza(encuadra, estreno) {
+    // Lo que se estuviera calculando ya no vale, aunque ahora no haya nada que calcular
+    const mio = ++turno;
+    clearTimeout(espera);
+    document.body.classList.remove("calculando");
     recuerda();
     pintaPersonaje();
     pintaEjercitos();
@@ -132,11 +136,10 @@
     if (!memoria.ejercito) { plan = null; pintaSinEjercito(p); $("siguiente").ariaBusy = "false"; return; }
     // Si va a tardar, se dice donde saldrá la nota. Casi siempre es inmediato
     $("siguiente").ariaBusy = "true";
-    clearTimeout(espera);
     espera = setTimeout(() => { document.body.classList.add("calculando"); $("nota").textContent = "…"; $("nota-texto").textContent = "Buscando el mejor reparto para ti. Son unos segundos."; }, 160);
     let r;
-    try { r = await calculo.plan({ ejercito: memoria.ejercito, pasivas: p?.pasivas ?? [], puntos: p?.puntos ?? 0, ficha: fichaDe(p), segs: 0.9 }); } catch (e) { console.error(e); clearTimeout(espera); return avisa("Las cuentas han fallado. Recarga la página y prueba otra vez."); }
-    if (!r) return; // lo ha cancelado otro cambio
+    try { r = await calculo.plan({ ejercito: memoria.ejercito, pasivas: p?.pasivas ?? [], puntos: p?.puntos ?? 0, ficha: fichaDe(p), segs: 0.9 }); } catch (e) { console.error(e); if (mio !== turno) return; clearTimeout(espera); return avisa("Las cuentas han fallado. Recarga la página y prueba otra vez."); }
+    if (!r || mio !== turno) return; // ha habido otro cambio mientras tanto
     clearTimeout(espera);
     document.body.classList.remove("calculando");
     $("siguiente").ariaBusy = "false";
