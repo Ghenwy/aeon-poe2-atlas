@@ -9,7 +9,7 @@ const GRUPOS = {
   'a-mano': ['Buenos, según por dónde vayas', 'Entre estos hay poca diferencia. Quédate con el que te pille de camino.'],
   'sin-medir': ['Los que otros defienden y no sabemos medir', 'A sus datos les falta un ataque, o su daño depende de cuántos proyectiles acierten. No les ponemos número: te decimos quién los lleva.']
 };
-// gente: personajes que lo llevan en la clasificación de poe.ninja, el día de GENTE
+// gente: personajes que llevan esa criatura, no su gemela, en la clasificación de poe.ninja el día de GENTE
 const GENTE = { fecha: '26-12-2026', de: 124032 };
 const LISTA = [
   { grupo: 'mejor', id: 'guardia-vaal', lejos: 1, gente: 576, quienes: [{ es: 'Guardia vaal', en: 'Vaal Guard', de: 'VaalGuardMortarLiving', t: ['guardia'], zonas: ['Utzaal', 'Library of Kamasa'] }],
@@ -28,11 +28,13 @@ const LISTA = [
     nota: 'Anda despacio y aguanta: un 54 % más de vida que una Guardia. El de Las puertas de Halani pide el doble de Espíritu, y ese no te conviene.' },
   { grupo: 'a-mano', id: 'jabali-colmillo-siniestro', quienes: [{ es: 'Jabalí colmillo siniestro', en: 'Diretusk Boar', de: 'GoreCharger', t: ['colmillo', 'jabali'], zonas: ['Infested Barrens', 'Chimeral Wetlands'] }],
     nota: 'Embiste cada pocos segundos, y ese golpe es el que más duele.' },
-  { grupo: 'a-mano', id: 'avispa-abrumadora', gente: 71, quienes: [{ es: 'Avispa abrumadora', en: 'Swarming Wasp', de: 'TwilightOrderPlagueSwarm', t: ['avispon'], zonas: ['Arastas'] }, { es: 'Enjambre de plaga', en: 'Plague Swarm', de: 'PlagueSwarm', t: ['plaga'], zonas: ['Mawdun Quarry', 'Dreadnought'] }],
+  { grupo: 'a-mano', id: 'avispa-abrumadora', gente: 71, quienes: [{ es: 'Avispa abrumadora', en: 'Swarming Wasp', de: 'TwilightOrderPlagueSwarm', t: ['avispon'], zonas: ['Arastas'] }],
     nota: 'De los más baratos. Vuela: llega a todas partes y no ocupa sitio alrededor de un jefe.' },
+  { grupo: 'a-mano', id: 'enjambre-de-plaga', gente: 10, quienes: [{ es: 'Enjambre de plaga', en: 'Plague Swarm', de: 'PlagueSwarm', t: ['plaga'], zonas: ['Mawdun Quarry', 'Dreadnought'] }],
+    nota: 'Lo mismo que la Avispa abrumadora, dos actos antes: vuela, cuesta poco y pega igual.' },
   { grupo: 'sin-medir', id: 'cosechador-de-plaga', gente: 1455, quienes: [{ es: 'Cosechador de plaga', en: 'Plague Harvester', de: 'PlagueBringer', t: ['recolector'], zonas: ['Dreadnought', 'Mawdun Quarry'] }, { es: 'Avispa gigante', en: 'Gargantuan Wasp', de: 'TwilightOrderPlagueBringer', zonas: ['Arastas'] }],
     nota: 'El que más llevan los ejércitos de la clasificación. Corre, tiene el doble de vida que una Guardia y se cura al pegar. Es para el final del todo: Maxroll cambia la Guardia por él desde el nivel 92, con un cinturón que hace que los golpes de tus esbirros salpiquen.' },
-  { grupo: 'sin-medir', id: 'fanatico-de-la-chispa', lejos: 1, gente: 404 + 89, quienes: [{ es: 'Fanático de caos', en: 'Chaos Zealot', de: 'VaalFlayedSpearLightningUltimatium_', zonas: ['The Temple of Chaos'] }, { es: 'Fanático potenciado', en: 'Powered Zealot', de: 'VaalZealotSpearLightning', zonas: [], donde: 'mapas con grupos de vaal' }],
+  { grupo: 'sin-medir', id: 'fanatico-de-la-chispa', lejos: 1, gente: 404, quienes: [{ es: 'Fanático de caos', en: 'Chaos Zealot', de: 'VaalFlayedSpearLightningUltimatium_', zonas: ['The Temple of Chaos'] }, { es: 'Fanático potenciado', en: 'Powered Zealot', de: 'VaalZealotSpearLightning', zonas: [], donde: 'mapas con grupos de vaal' }],
     nota: 'Lanza Chispa. Casi todos le ponen {Wildshards II} y {Pierce III}, para que atraviese grupos enteros. Hay varios con el mismo nombre, que van con dagas, bastón o lanza: el bueno suelta chispas y, de vez en cuando, una bola grande de rayo azul.' },
   { grupo: 'sin-medir', id: 'subordinado', gente: 119, quienes: [{ es: 'Subordinado', en: 'Subservant', coste: 32, zonas: ['Den of Pleasure'] }],
     nota: 'Nuevo en la 1.0. Salta encima del enemigo una y otra vez, y ese salto no está en los datos. La wiki de espectros lo tiene entre sus diez mejores.' },
@@ -45,7 +47,7 @@ const LISTA = [
 const NO = [
   { es: 'Excavador fervoroso', en: 'Zealous Excavator', nota: 'Las cuentas lo ponen arriba, pero se inmola. Mientras revive, no pega nadie.' },
   { es: 'Emboscador del risco', en: 'Crag Leaper', nota: 'Según los datos sería el segundo. En partida pasa más tiempo saltando que pegando. Úsalo de apaño en el acto 2 si tu guía te lo pide, y nada más.' },
-  { es: 'Arbalestero levantado', en: 'Risen Arbalest', nota: 'Dispara bien, pero anda tan despacio que lo dejas atrás.' },
+  { es: 'Arbalestero levantado', en: 'Risen Arbalest', nota: 'Las cuentas lo ponen alto, y es de los que más despacio andan: lo dejas atrás.' },
   { es: 'Avispa robasangre', en: 'Bloodthief Wasp', nota: 'La llevan 879 personajes, y casi ninguno en un ejército: la sacrifican para lanzar sus hechizos. Apenas hace daño.' }
 ];
 const DESDE = 22; // Vincular espectro no se talla antes
