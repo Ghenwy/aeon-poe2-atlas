@@ -1,0 +1,78 @@
+/* Lo propio del optimizador. Todo lo demás está en ../../portal/css/aeon.css */
+
+/* El árbol ocupa la pantalla y se queda quieto. La columna pasa por delante, y su rueda mueve la página */
+.mesa{--col:min(500px,38vw);position:relative}
+.arbol{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 68% 48%,#14201e,var(--noche) 72%)}
+.arbol canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.arbol canvas[tabindex]{cursor:grab}.arbol canvas[tabindex]:active{cursor:grabbing}
+.arbol canvas:focus-visible{outline-offset:-4px}
+.arbol::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070b0bf7 calc(var(--margen) + var(--col)*.7),#070b0bbd calc(var(--margen) + var(--col)),transparent calc(var(--margen) + var(--col) + 170px)),linear-gradient(#05090ae0,transparent 130px)}
+.arbol .zoom{top:88px;right:var(--canal)}
+.arbol .globo.fijo{pointer-events:auto}.globo .boton{margin-top:10px}.globo>span{display:block}.globo p+.menor{margin-top:6px;color:var(--oro)}
+.leyenda{position:absolute;right:var(--canal);bottom:20px;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px;list-style:none;padding:0;font-size:16px;color:var(--ceniza);text-shadow:0 1px 3px #000}
+.leyenda li{display:flex;align-items:center;gap:8px}
+.leyenda li::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--hueso);background:var(--noche)}
+.leyenda .tuyo::before{border-color:#fff3d8;background:var(--oro);box-shadow:0 0 9px var(--brasa)}
+.leyenda .ahora::before{border-color:var(--alma);box-shadow:0 0 10px var(--alma)}
+.leyenda .luego::before{opacity:.75}
+.leyenda .fuera::before{content:"×";display:grid;place-items:center;width:15px;height:15px;border-color:var(--ceniza);font:600 13px/1 var(--texto);color:var(--hueso)}
+
+.lado{position:relative;z-index:3;display:grid;gap:40px;align-content:start;width:calc(var(--margen) + var(--col));margin-top:-100svh;padding:112px 0 90px var(--margen)}
+.lado h1{font-size:clamp(50px,5.4vw,88px)}
+.lado h2{font-size:clamp(34px,3.2vw,46px)}
+.lado h1+.entrada{margin-top:-24px;font-size:20px}
+.lado section>*+*{margin-top:14px}
+
+/* Panel de mando */
+.mando-puntos{display:grid;gap:18px;margin-inline:-14px}
+.mando-puntos::before{background-size:auto,cover} /* es más alto que la losa, y repetida se le ve la costura */
+.mando-puntos details+details{margin-top:2px}.mando-puntos details>*+*{margin-top:8px}
+.mando-puntos details p{font-size:17.5px;line-height:1.42}
+.soltar{padding:20px 18px 16px}
+.quien{display:grid;grid-template-columns:104px 1fr;gap:6px 18px;align-items:center}
+.nombre{font:600 27px/1.14 var(--texto);color:var(--oro)}
+.quien p{margin-block:2px 5px}
+select.nombre{min-height:46px;padding-block:5px 8px;font-size:24px;color:var(--oro);margin-bottom:5px}
+/* El orbe de la portada, aquí con la nota del árbol */
+.orbe{position:relative;width:116px;aspect-ratio:1;margin:-6px 0 -6px -10px;display:grid;place-items:center;filter:drop-shadow(0 8px 16px #000)}
+.orbe::before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 34% 26%,#d8fff52e,transparent 40%),linear-gradient(0deg,#0c4f47,#3fc4ab var(--nivel,0%),#050b0b 0);transition:background .5s}
+.orbe::after{content:"";position:absolute;inset:0;background:url(../../portal/img/ui/orbe.webp) 50%/contain no-repeat}
+.orbe output{position:relative;z-index:1;font:600 38px/1 var(--titulo);color:#f2fffb;text-shadow:0 0 14px #001c18,0 2px 3px #000,0 0 3px #000}
+
+#siguiente{padding-top:16px;border-top:1px solid #2f3b37}
+#siguiente>*+*{margin-top:10px}
+.cuando{color:var(--ceniza)}
+.toca{list-style:none;padding:0;display:grid;gap:10px}
+.toca li{position:relative;padding-left:34px}
+/* La misma marca que late en el árbol */
+.toca li::before{content:"";position:absolute;left:4px;top:7px;width:14px;height:14px;border-radius:50%;border:2px solid var(--alma);background:radial-gradient(circle,var(--alma) 32%,var(--noche) 38%);box-shadow:0 0 12px var(--alma)}
+.toca b{display:block;font-size:24px;line-height:1.15;color:var(--hueso)}
+.toca p{font-size:17.5px;line-height:1.38}
+.toca li+li b{font-size:21px}
+.botones{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.secundarias{display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid #2f3b37;padding-top:6px}
+.secundarias .enlace{font-size:17.5px;cursor:pointer}
+.calculando #siguiente,.calculando #despues{opacity:.55;transition:opacity .3s}
+
+#pasos .renglon:hover{background:linear-gradient(90deg,#e2bf8414,transparent)}
+#pasos .renglon .menor{font-size:16px}
+#mas{margin-top:4px}
+.opcion .medidas div{grid-template-columns:104px 1fr 34px}
+.tres-campos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#cuenta-atributos .renglon{grid-template-columns:1fr}
+.pasos{padding-left:1.2em;display:grid;gap:5px}.pasos li::marker{color:var(--oro);font-weight:600}
+
+@media(max-width:980px){
+  .mesa{--col:100%}
+  .arbol{height:54svh;z-index:4;border-bottom:1px solid #2a3330}
+  .arbol::after{background:linear-gradient(#05090ae0,transparent 130px)}
+  .arbol .zoom{top:auto;bottom:10px;right:var(--canal)}
+  .leyenda{display:none}
+  .lado{width:auto;margin-top:0;padding:26px var(--canal) 60px;gap:34px}
+  .lado h1+.entrada{margin-top:-18px}
+}
+@media(max-width:520px){
+  .quien{grid-template-columns:84px 1fr;gap:6px 12px}.orbe{width:96px}.orbe output{font-size:31px}
+  .renglon{grid-template-columns:auto 1fr auto;gap:2px 12px}.renglon>.enlace{grid-column:2;justify-self:start;padding-block:4px}.renglon>.tramo{min-width:44px}
+  .mando-puntos{margin-inline:-8px}
+}

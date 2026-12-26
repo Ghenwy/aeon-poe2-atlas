@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu próximo punto. Optimizador del árbol de pasivas · AEON PoE2</title>
+<meta name="description" content="Lee tu personaje de Path of Exile 2 y te dice en qué pasiva va el siguiente punto, qué atributo elegir y si te compensa devolver alguno. En español, gratis y sin cuenta.">
+<!-- Esta página abre un archivo con tu chat dentro. El propio navegador le impide enviar nada fuera -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<link rel="stylesheet" href="../portal/css/aeon.css"><link rel="stylesheet" href="css/optimizador.css"></head>
+<body data-luz="alma">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><a class="marca" href="../portal/index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="../portal/index.html#filtros">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="../portal/bestiario.html">Bestiario</a></nav></header>
+<main id="contenido" class="mesa">
+<div class="arbol" id="arbol"><canvas aria-hidden="true"></canvas><canvas tabindex="0" role="img" aria-label="Árbol de pasivas"></canvas>
+ <div class="zoom"><button type="button" data-zoom="1" aria-label="Acercar">+</button><button type="button" data-zoom="-1" aria-label="Alejar">−</button><button type="button" data-zoom="0">Encajar</button></div>
+ <ul class="leyenda" aria-hidden="true"><li class="tuyo">Lo tuyo</li><li class="ahora">Lo que toca</li><li class="luego">Después</li><li class="fuera" hidden>Para devolver</li></ul>
+ <div class="globo" hidden></div></div>
+<div class="lado">
+ <h1>Tu próximo punto</h1>
+ <p class="entrada" id="entrada">Dinos qué personaje llevas. El árbol te enseña dónde va el siguiente punto y todos los que vienen después.</p>
+ <div class="mando-puntos marco">
+  <section id="entrar" aria-label="Tu personaje">
+   <label class="soltar" id="soltar"><input type="file" id="archivo" accept=".txt" class="oculto"><span class="boton">Leer mi personaje</span><span>Elige <b>Client.txt</b> o suéltalo aquí</span></label>
+   <p class="menor">Es el registro que escribe el juego. Se lee en tu navegador y no se envía a ningún sitio. El chat se salta sin leerlo.</p>
+   <details><summary>¿Dónde está Client.txt?</summary><p>En Steam, haz clic derecho en Path of Exile 2, elige Administrar, Ver archivos locales, y entra en la carpeta <b>logs</b>. Si usas el cliente de Grinding Gear Games, está en la carpeta donde lo instalaste, también en <b>logs</b>.</p></details>
+   <details><summary>Tengo un código de Path of Building</summary><label class="campo">Pega el código entero<textarea id="codigo" rows="3" spellcheck="false" autocomplete="off"></textarea></label><button type="button" class="boton chico" id="usar-codigo">Usar este código</button></details>
+   <details id="a-mano"><summary>Prefiero ponerlo a mano</summary><label class="campo">Puntos que llevas de la ruta: <output id="llevas-v">0</output><input type="range" id="llevas" min="0" max="110" value="0"></label><p class="menor">Si no has seguido la ruta, toca las pasivas en el árbol. Se pone el camino entero hasta la que elijas.</p></details>
+  </section>
+  <section id="ficha" hidden aria-label="Tu personaje">
+   <div class="quien"><div class="orbe" id="orbe"><output id="nota">0</output></div>
+    <div><p class="nombre" id="nombre"></p><select class="control nombre" id="personajes" aria-label="Personaje"></select><p id="puntos"></p><p class="menor" id="nota-texto"></p></div></div>
+  </section>
+  <section id="siguiente" aria-live="polite"></section>
+  <label class="campo" id="caja-ejercito">Ejército que quieres llevar<select id="ejercito"></select></label>
+  <p class="aviso" id="aviso" role="status" hidden></p>
+  <div class="secundarias" id="secundarias" hidden><label class="enlace" for="archivo">Volver a leer</label><button type="button" class="enlace" id="olvidar">Quitar este personaje</button><a class="enlace" id="guia" href="../guias/index.html">Ver la guía entera</a></div>
+ </div>
+ <section id="devolver" hidden><h2>¿Devuelvo puntos?</h2><p id="veredicto"></p><div class="opciones" id="opciones"></div></section>
+ <section id="despues"><h3 class="filete">Lo que viene después<span id="quedan"></span></h3><ol class="renglones" id="pasos"></ol><button type="button" class="enlace" id="mas" hidden></button></section>
+ <section id="atributos" hidden><h2>Qué atributo elegir</h2><p id="elige"></p><p class="menor">Cada gema de asistencia pide 5 de su atributo, y se suman todas. Por eso no da igual qué pones en cada nodo.</p>
+  <div class="tres-campos"><label class="campo">Fuerza<input type="number" class="control" id="tiene-F" min="0" max="999" inputmode="numeric"></label><label class="campo">Destreza<input type="number" class="control" id="tiene-D" min="0" max="999" inputmode="numeric"></label><label class="campo">Inteligencia<input type="number" class="control" id="tiene-I" min="0" max="999" inputmode="numeric"></label></div>
+  <p class="menor" id="de-ficha">Copia los tres números de tu ficha del juego, que se abre con la tecla C, y ajustamos la cuenta a tu equipo. Sin ellos damos por hecho que elegiste los nodos anteriores como dice la guía.</p>
+  <ul class="renglones" id="cuenta-atributos"></ul></section>
+ <section id="al-juego"><h2>Llévalo al juego</h2><p>Baja tu ruta y el árbol del juego te la marca, punto a punto.</p>
+  <button type="button" class="boton" id="bajar">Guardar para el juego</button>
+  <ol class="pasos"><li>Guárdalo en Documentos, My Games, Path of Exile 2, BuildPlanner.</li><li>Abre el árbol del juego con la tecla P.</li><li>Arriba a la izquierda, abre el planificador y elige <b id="nombre-archivo"></b>.</li></ol></section>
+ <section class="letra"><h3 class="filete">Cómo se calcula</h3><p class="menor">Es el mismo motor de las guías: prueba miles de caminos y se queda con el que más ejército da, contando daño y aguante. Usa el equipo de referencia de cada etapa, no el tuyo. Son cálculos, no pruebas en partida. <a href="../guias/metodo.html">Cómo se hacen</a>.</p></section>
+</div>
+</main>
+<footer class="pie"><div class="dentro">
+<p>Este producto no está afiliado a Grinding Gear Games ni cuenta con su respaldo. <span lang="en">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span></p>
+<p>Path of Exile 2 y sus nombres pertenecen a Grinding Gear Games. Geometría del árbol: <a href="https://github.com/grindinggear/poe2-skilltree-export">datos oficiales 1.0.1</a>. Escenas y criaturas: renders 3D propios.</p>
+<p>Los huesos parten de <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © The Database Center for Life Science, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Están modificados.</p>
+<p>Los números son cálculos. Ninguna ruta se ha jugado entera. <a href="../guias/metodo.html">Cómo se hacen</a>, <a href="../portal/guia-visual.html">guía visual</a> y <a href="https://github.com/Ghenwy/aeon-poe2-atlas">código del proyecto</a>.</p></div></footer>
+<script src="../guias/datos/atlas.js"></script>
+<script src="../guias/datos/arbol.js"></script>
+<script src="datos/arbol.js"></script>
+<script src="datos/ejercitos.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/registro.js"></script>
+<script src="js/codigo.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/pagina.js"></script>
+</body></html>
