@@ -21,7 +21,7 @@ const domar = porNivel('SummonBeastPlayer', 'active_skill_minion_damage_+%_final
 /* Recipiente de espíritu: pelea con las habilidades de forma animal que le engarces y su propio daño, un 210 % del de un aliado. Cada habilidad distinta le sube el daño un 20 %.
    Contamos Aluvión de aceite, tres proyectiles cada segundo y medio, seis de cada diez segundos: el resto se le va en la otra habilidad y en moverse */
 const recipiente = al => { const m = D.S.OilBarragePlayer.levels[Math.min(20, Math.round(al / 2))].baseMultiplier * 2.1 * 3 / 1.5 * 1.4 * .6, T = D.at(D.AD, al); return { ...nada(), auto: T * m, golpes: m, ritmo: 1.2, vida: D.at(D.AL, al) * 2.1 }; };
-// Un zombi potenciado pega un 253 % más a nivel 20. La calidad de la gema sube ese aumento un 25 % y el límite, de 10 a 14
+// Un zombi potenciado pega un 253 % más a nivel 20, y la calidad de la gema sube ese aumento un 25 %
 const potencia = porNivel('RaiseZombiePlayer', 'power_charged_zombie_hit_damage_+%_final'), potenciado = f => al => { const p = f(al), k = 1 + 1.25 * potencia(al / 2) / 100; return { ...p, auto: p.auto * k, golpes: p.golpes * k }; };
 /* Kelari solo actúa cuando se lo ordenas. Su Engaño explota donde le digas y deja un clon, que explota al usarlo otra vez y pega un 20 % más. Cada uso seguido suma un 50 %, hasta el 300 %: contamos la cadena ya en su tope.
    Un uso cada 5 segundos deja escapar al clon, que dura 4: hace falta un 25 % de recuperación. Brutalidad de Kelari da dos golpes, el cuchillo y la erupción */
@@ -32,15 +32,15 @@ const picada = al => ({ ...nada(), autoCd: golpeDe('BeetleMinion', 'CorpseBeetle
 // Espíritu que reserva cada esqueleto: baja con el nivel de la gema
 const reserva = k => n => D.S[k].levels[Math.max(1, Math.min(40, n))].spiritReservationFlat;
 const FUEGO70 = { fis: .3, fue: .7 }, MUERTO = { muerto: 1, revive: 1 }, CUERPO = { ataque: 1, cuerpo: 1 }, DOMADA = { unico: 1, comp: 1, revive: 1, ...CUERPO, disp: .2, efi: 10 };
-/* calidad: lo que suma la gema al 20 %. rabia: con furia, los desgarradores ganan un 1 % de daño y un 3 % de velocidad por punto, hasta 30, y la calidad lo sube un 20 %. La furia les llega con Furia III o con su orden.
+/* calidad: lo que suma la gema al 20 %, sin el efecto que poe2db marca como «Advanced Thaumaturgy»: ese solo lo tiene el Legionario gemita, y son suyos el segundo y tercer proyectil del Pirómano y los cuatro zombis de más. rabia: con furia, los desgarradores ganan un 1 % de daño y un 3 % de velocidad por punto, hasta 30, y la calidad lo sube un 20 %. La furia les llega con Furia III o con su orden.
    intocable: el enemigo no puede dañarlo. cupo: tiene un límite y no caduca, así que Sobreabundancia da una unidad más sin pagar nada. gratis: unidades sin coste. fue y dex: aumento por punto de Fuerza y de Destreza del jugador. disp: dispersión del daño, 30 % si no se dice.
-   Lo que le hacen al enemigo sin órdenes: rompe su armadura, envenena, electrocuta o lo quema. intimida: solo con su orden. disparos: proyectiles que dan de la calidad de la gema.
+   Lo que le hacen al enemigo sin órdenes: rompe su armadura, envenena, electrocuta o lo quema. intimida: solo con su orden.
    bulto: sitio que ocupa en el suelo quien pelea cuerpo a cuerpo. Los insectos y las calaveras no estorban.
    critico: probabilidad base, si no es el 5 % de todos. critDano: daño crítico propio. ruge: parte del tiempo que tiene intimidado al enemigo. anima: daño físico adicional que da a todos, repartido en el tiempo. vel: velocidad propia. efi: eficiencia de reserva que da la gema al 20 % de calidad */
 const TROPAS = {
   guerrero: { es: 'Guerrero esqueleto', en: 'Skeletal Warrior', coste: reserva('SummonSkeletalWarriorsPlayer'), gratis: 2, ...MUERTO, ...CUERPO, bulto: 1, dps: deEsbirro('RaisedSkeletonWarriors') },
   tirador: { es: 'Tirador esqueleto', en: 'Skeletal Sniper', coste: reserva('SummonSkeletalSnipersPlayer'), ...MUERTO, ataque: 1, proyectil: 1, manda: 1, calidad: 1.2, dps: deEsbirro('RaisedSkeletonSniper') },
-  piromano: { es: 'Pirómano esqueleto', en: 'Skeletal Arsonist', coste: reserva('SummonSkeletalArsonistsPlayer'), ...MUERTO, ataque: 1, area: 1, proyectil: 1, explota: 1, disparos: 2, manda: 1, tipos: FUEGO70, calidad: 2, dps: deEsbirro('RaisedSkeletonArsonist') },
+  piromano: { es: 'Pirómano esqueleto', en: 'Skeletal Arsonist', coste: reserva('SummonSkeletalArsonistsPlayer'), ...MUERTO, ataque: 1, area: 1, proyectil: 1, explota: 1, manda: 1, tipos: FUEGO70, dps: deEsbirro('RaisedSkeletonArsonist') },
   escarcha: { es: 'Mago de escarcha esqueleto', en: 'Skeletal Frost Mage', coste: reserva('SummonSkeletalFrostMagesPlayer'), ...MUERTO, hechizo: 1, proyectil: 1, manda: 1, tipos: { fri: 1 }, calidad: 1.2, dps: deEsbirro('RaisedSkeletonFrostMage') },
   tormenta: { es: 'Mago de tormentas esqueleto', en: 'Skeletal Storm Mage', coste: reserva('SummonSkeletalStormMagesPlayer'), ...MUERTO, hechizo: 1, movil: 1, electrocuta: 1, manda: 1, tipos: { ray: 1 }, dps: deEsbirro('RaisedSkeletonStormMage') },
   segador: { es: 'Desgarrador esqueleto', en: 'Skeletal Reaver', coste: reserva('SummonSkeletalReaversPlayer'), ...MUERTO, ...CUERPO, rabia: 1.2, bulto: 1, manda: 1, dps: deEsbirro('RaisedSkeletonReaver') },
@@ -65,7 +65,7 @@ const TROPAS = {
   osamenta: { es: 'Exhumar', en: 'Unearth', coste: 0, unidades: porNivel('UnearthPlayer', 'base_number_of_skeletal_constructs_allowed'), unico: 1, temporal: 1, muerto: 1, ...CUERPO, uso: .5, bulto: .8, manos: 1, dps: deEsbirro('UnearthBoneConstruct') },
   zombi: { es: 'Levantar zombi', en: 'Raise Zombie', coste: 0, unidades: 10, unico: 1, temporal: 1, muerto: 1, ...CUERPO, uso: .8, bulto: 1, manos: 1, dps: deEsbirro('RaisedZombie') },
   // Con la Mano de lágrimas negras no caducan y salen siempre potenciados. Con el Umbilicus Immortalis no mueren, pero pegan menos cuanto más heridos están: contamos un 80 %
-  eterno: { es: 'Zombi', en: 'Raise Zombie', coste: 0, unidades: 14, unico: 1, temporal: 1, muerto: 1, ...CUERPO, uso: .8, bulto: 1, dps: potenciado(deEsbirro('RaisedZombie')) },
+  eterno: { es: 'Zombi', en: 'Raise Zombie', coste: 0, unidades: 10, unico: 1, temporal: 1, muerto: 1, ...CUERPO, uso: .8, bulto: 1, dps: potenciado(deEsbirro('RaisedZombie')) },
   sabueso: { es: 'Sabueso infernal', en: 'Infernal Hound', coste: 0, unidades: 1, unico: 1, ...CUERPO, revive: 1, bulto: 1.2, quema: 1, dps: deEsbirro('SummonedHellhound') },
   lobos: { es: 'Manada de lobos', en: 'Wolf Pack', coste: 60, unidades: n => porNivel('WolfPackPlayer', 'skill_wolf_pack_size')(n) + (n >= 20 ? 1 : 0), unico: 1, comp: 1, revive: 1, ...CUERPO, bulto: .8, dps: deEsbirro('WolfMinion') },
   // Aúlla cada 20 segundos: durante 8, sus aliados ganan un 20 % del daño como físico

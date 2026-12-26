@@ -345,3 +345,13 @@ Las Guardias vaal ganan y no entran: son el ejército de la Bruja. La guía lo d
 **Sin comprobar.** Un teléfono de verdad.
 
 **Queda.** Tres llamas: el recipiente de espíritu, el elemental de sangre y el genio de arena. Y los personajes de las demás clases.
+
+## 26-12-2026 · La calidad que solo tiene el Legionario gemita
+
+**Qué estaba mal.** Dos guías de la Bruja contaban efectos de calidad que una Bruja no puede tener: las tres bombas del Pirómano y los cuatro zombis de más. En poe2db salen junto a los normales, pero llevan la marca «Alternate quality: Advanced Thaumaturgy», una pasiva del Legionario gemita. Path of Building los guarda aparte, en `altQualityStats`. El hilo de los combos ya tenía apuntado el límite bueno, 10 zombis.
+
+**Cuánto cambia.** Legión de fuego pierde un 26 % andando y un 16 % contra jefes; El aquelarre, un 15 y un 9 %; Los que no mueren, un 14 y un 16 %. En campaña los zombis siguen por delante de cualquier ejército de esqueletos, pero ya no de las Guardias vaal. El árbol común de la Bruja no cambia.
+
+**Lo que compensa.** Con Disparo múltiple II, el Pirómano sí tira tres bombas. Entra como quinta asistencia, en lugar de Armamento elemental II.
+
+**Para que no se repita.** Una prueba compara lo que contamos por la calidad de cada tropa con los datos del juego.

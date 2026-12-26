@@ -258,7 +258,7 @@ function asistencias(lista = [], u, { e = {}, clases = 0, extraen = true, veneno
   const r = { mas: 1, por: Object.fromEntries(TIPOS.map(t => [t, 1])), gana: {}, vel: 0, velMas: 1, nivel: 0, cd: 0, limite: 0, masOrden: 1, masDot: 1, reserva: 1, empala: 0, extrae: 1, gigante: false, furia: false, critMas: 1, critBase: 1, critPor: 1, nunca: false, propio: {} }, t = u.tipos || { fis: 1 };
   for (const n of lista) {
     const f = ASISTENCIAS[n]; if (!f || (f.pide && !e[f.pide]) || (f.empala && !extraen)) continue; if (f.si && !f.si(u)) throw Error(`${n} no sirve para ${u.es}`);
-    r.mas *= (f.mas || 1) * (f.congrega ? 1 + f.congrega * clases : 1) * (f.disparos ? (u.disparos === 2 ? 1.5 : f.disparos) : 1);
+    r.mas *= (f.mas || 1) * (f.congrega ? 1 + f.congrega * clases : 1) * (f.disparos || 1);
     for (const x in f.por) r.por[x] *= f.por[x]; if (f.tope) r.por.fis *= 1 + f.tope / 2 * (1 + (u.disp ?? .3)); if (f.empala) r.empala = veneno ? .36 : .3;
     for (const x in f.gana) r.gana[x] = (r.gana[x] || 0) + f.gana[x] / 100; for (const x in f.ganaDe) r.gana.cao = (r.gana.cao || 0) + f.ganaDe[x] / 100 * (t[x] || 0);
     r.vel += f.vel || 0; r.velMas *= f.velMas || 1; r.nivel += f.nivel || 0; r.cd += f.cd || 0; r.limite += f.limite || 0; r.masOrden *= f.masOrden || 1; r.masDot *= f.masDot || 1; r.reserva *= f.reserva || 1; r.extrae *= f.extrae || 1; r.critMas *= f.critMas || 1; r.critBase += f.critBase || 0; r.critPor *= f.critPor || 1;

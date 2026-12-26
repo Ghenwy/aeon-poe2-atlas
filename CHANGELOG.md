@@ -19,6 +19,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Un combo que se alimenta solo y que casi nadie lleva.** Las botas Picada de escarabajo, de un orbe exaltado, sacan escarabajos que corren y explotan, y otros dos de cada cadáver. La guía dice cuánto daño cuesta ponérselas.
 - **Una joya que casi dobla lo que da un hueco.** Catorce guías dicen en qué hueco del árbol rinde más un Zafiro perdido en el tiempo, qué tiene que traer y cuánto sube el daño: hasta un 11 % en la Exploradora, un 9 % en la Hechicera y un 8 % en el Druida, cuando uno raro da un 3 %. Cuenta con el radio más corto de la 1.0.
 - **Corregido en la Bruja.** Destrucción controlada deja sin críticos a quien la lleva, y no lo descontábamos. Solo la usan los magos esqueleto, y ningún ejército cambia más de un punto.
+- **Corregido: ni el Pirómano tira tres bombas por la calidad de su gema, ni caben 14 zombis.** Son dos efectos que solo tiene el Legionario gemita, y los contábamos en la Bruja. Legión de fuego baja de 53 a 39 sobre 100 andando y de 64 a 54 contra jefes; El aquelarre, de 51 a 43 y de 64 a 59; Los que no mueren, de 55 a 48 y de 57 a 48, y en campaña de 83 a 70. Si llevas Pirómanos, cambia Armamento elemental II por Disparo múltiple II: con ella sí tiran tres.
 
 ### Optimizador y filtros
 
