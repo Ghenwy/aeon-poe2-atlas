@@ -99,6 +99,20 @@ def comprobar_indice(t, reducido):
     assert gema.inner_text() == gema.get_attribute('data-en') != espanol
 
 
+def comprobar_nivel(t, reducido):
+    # La ficha «A tu nivel»: el nivel sale de lo que guardó el optimizador y se puede cambiar
+    t.evaluate("""localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Druid', nivel: 41, cuando: '2026/12/26 19:00:00' }] }))""")
+    t.reload(wait_until='load')
+    ficha = t.locator('#druida-hormiguero-nivel')
+    assert ficha.locator('output').inner_text() == '41' and 'tu personaje' in ficha.locator('.origen').inner_text()
+    ficha.locator('[data-p="1"]').click()
+    t.reload(wait_until='load')
+    assert ficha.locator('output').inner_text() == '42'  # manda lo último que pones
+    ficha.locator('[data-ver]').click()
+    assert t.locator('#druida-hormiguero-arbol output').inner_text() == ficha.locator('.tu b').first.inner_text()
+    assert ficha.locator('.tropa-de:visible').count() == 1 and ficha.locator('.toca li:visible').count() == 3
+
+
 def comprobar_portada(t, reducido):
     t.locator('.escena.lista').wait_for()
     assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/(escarcha|lobo|avispa)\\d_/.test(r.name))"), 'La portada carga modelos que no usa'
@@ -137,7 +151,7 @@ def comprobar_portada(t, reducido):
 
 PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None,
-    'guias/index.html': None, 'guias/clases/bruja.html': comprobar_indice, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
+    'guias/index.html': None, 'guias/clases/bruja.html': comprobar_indice, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
     'pathfinder/lab.html': None,
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])

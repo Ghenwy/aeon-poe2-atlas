@@ -1,5 +1,5 @@
 // Plantillas HTML. Reciben los datos ya calculados y devuelven la página completa.
-const { equipoPorEtapa } = require('./paginas-equipo.cjs'), { TABLA, PRECIOS, precio } = require('./objetos.cjs'), cuesta = n => `${precio(n).texto} el ${PRECIOS.fecha}`;
+const { equipoPorEtapa } = require('./paginas-equipo.cjs'), { niveles, aTuNivel } = require('./paginas-nivel.cjs'), { TABLA, PRECIOS, precio } = require('./objetos.cjs'), cuesta = n => `${precio(n).texto} el ${PRECIOS.fecha}`;
 // El aspecto es el común de AEON (portal/css/aeon.css). Aquí solo se elige qué pieza lleva cada cosa. El catálogo es portal/guia-visual.html
 const { retrato, lamina, suyas, luz, entrada, personaje } = require('./retratos.cjs');
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -50,16 +50,6 @@ function espiritu(b, C) {
 ${porEtapas(filas, `<tfoot><tr><th scope="row">Total</th>${ETAPAS.map(e => `<td>${num(b.ev.ejercito[e].espiritu)}</td>`).join('')}</tr></tfoot>`)}
 <p class="nota">${b.resto ? `Si te falta, lleva menos unidades de ${tropa}: las demás tropas se pagan antes.` : `Si te falta, deja para el final la última de la lista, ${tropa}.`} Y si el juego no te deja activar una gema aunque te sobre Espíritu, mira el cetro. Tiene que estar en los dos juegos de armas: en el inventario, haz clic derecho sobre el «I» que lleva encima.</p>`;
 }
-/* Mientras subes: el Espíritu y la tropa que tocan a cada nivel. Uno en el que no cambia nada no sale */
-const CORTO = { misiones: 'jefes', cetro: 'cetro', 'Amanecer envolvente': 'Amanecer', 'Runa de la floración': 'runa', 'Flujo sagrado': 'viales vacíos', 'nodo del Estratega': 'ascendencia', 'Tributo a Utula': 'ascendencia', arbol: 'árbol' }, enumera = l => l.join(', ').replace(/, ([^,]*)$/, ' y $1');
-function niveles(b) {
-  const firma = f => [f.espiritu, ...f.fuentes.map(x => x.de + x.n), ...f.filas.map(x => (x.grueso && !x.uno ? x.uds : '') + x.es)].join(), filas = b.subida.filter((f, i, l) => !i || firma(f) !== firma(l[i - 1])), gigante = b.ruta.findIndex(p => p.en === 'Gigantic Following') + 1;
-  const tropa = f => { const con = f.filas.filter(x => !x.grueso && x.t !== 'guerrero' && x.t !== 'osamenta').map(x => x.es); return enumera(f.filas.filter(x => x.grueso).map(x => x.uno ? h(x.es) : `<b>${x.uds}</b> ${h(x.es)}`)) + (f.antes ? '<span>con tu arma de subir</span>' : con.length ? `<span>con ${h(enumera(con))}</span>` : ''); };
-  return `<h4>¿Vas bien? Tu ejército, nivel a nivel</h4>
-<p>Lo que te cabe en campaña si sigues la ruta con el equipo de esta guía. ¿Llevas menos? Mira qué Espíritu te falta. Si tu nivel no sale, vale la línea de antes.</p>
-<table class="cuentas niveles"><thead><tr><th scope="col">Nivel</th><th scope="col">Espíritu</th><th scope="col">Tu ejército</th></tr></thead><tbody>${filas.map(f => `<tr><th scope="row">${f.nivel}</th><td><b>${f.espiritu}</b><span>${f.fuentes.map(x => `${CORTO[x.de]}&nbsp;${x.n}`).join(', ')}</span></td><td>${tropa(f)}</td></tr>`).join('')}</tbody></table>${gigante ? `
-<p class="nota">En el punto ${gigante}${gigante > b.ev.N1 ? ', ya en mapas,' : ''} está Seguimiento gigantesco: tus esbirros crecen y pegan más, pero cada uno reserva más. Ese día te caben menos.</p>` : ''}`;
-}
 const ATRIBUTO = { F: 'Fuerza', D: 'Destreza', I: 'Inteligencia' }, letra = k => `<i class="atr ${k}" title="${ATRIBUTO[k]}">${k}</i>`;
 function atributos(b) {
   if (!b.atr) return ''; const falta = { F: 0, D: 0, I: 0 };
@@ -99,7 +89,7 @@ function build(b, C) {
 <div class="acciones"><a class="boton" href="../builds/${b.id}.build" download>Descargar para el juego</a><a class="enlace" href="${h(filtro(C, b.cl))}" download>Filtro de objetos</a><a class="enlace" href="../metodo.html#build">Cómo se usan</a></div></div>
 <aside class="ficha-d"><dl><div><dt>Tipo</dt><dd>${h(tipo.n)}</dd></div><div><dt>Procedencia</dt><dd>${sello(t.prueba)}</dd></div>${b.hay ? `<div><dt>Espíritu final</dt><dd>${num(f.espiritu)}</dd></div>` : ''}<div><dt>Parche</dt><dd>${C.parche}</dd></div></dl>
 ${b.hay ? indices(b) : '<p class="nota">Sin índice de daño: depende de tu arma y de tus habilidades más que del ejército.</p>'}</aside></header>
-
+${aTuNivel(b)}
 <section class="bloque" id="${b.id}-arbol"><h3>Árbol de pasivas, punto a punto</h3>${b.comparten > 1 ? `
 <p>${b.otraAsc ? `Es el mismo para los ${CIFRA[b.comparten]} ejércitos de la clase: lo que cambia es la ascendencia.` : `Es el mismo para los ${CIFRA[b.comparten]} ejércitos de ${h(b.asc)}. Si cambias de tropa, no toques las pasivas.`}</p>` : ''}${b.optimiza ? `
 <p>¿Vas a medias, o te has salido de la ruta? El <a href="../../optimizador/index.html?e=${b.id}">optimizador de árbol</a> lee tu personaje y te dice qué punto toca.</p>` : ''}
@@ -114,7 +104,7 @@ ${ejercito(b, C)}
 
 ${equipoPorEtapa(b, C, filtro(C, b.cl))}
 ${mejoras(b)}
-<section class="bloque" id="${b.id}-jugar"><h3>Cómo se juega</h3><div class="tres"><div><h4>Campaña</h4><ol>${t.campana.map(x => `<li>${h(x)}</li>`).join('')}</ol></div><div><h4>Mapas</h4>${t.mapas.map(x => `<p>${h(x)}</p>`).join('')}</div><div><h4>Jefes</h4>${t.jefes.map(x => `<p>${h(x)}</p>`).join('')}</div></div></section>
+<section class="bloque" id="${b.id}-jugar"><h3>Cómo se juega</h3><div class="tres"><div><h4>Campaña</h4><ol>${t.campana.map(x => `<li>${h(x.t)}</li>`).join('')}</ol></div><div><h4>Mapas</h4>${t.mapas.map(x => `<p>${h(x)}</p>`).join('')}</div><div><h4>Jefes</h4>${t.jefes.map(x => `<p>${h(x)}</p>`).join('')}</div></div></section>
 <section class="bloque dos" id="${b.id}-debil"><div><h3>Puntos débiles</h3><ul class="lista">${t.debil.map(x => `<li>${h(x)}</li>`).join('')}</ul></div><div><h3>Fuentes</h3><ul class="lista">${t.fuentes.map(f => `<li><a href="${h(f.u)}">${h(f.t)}</a></li>`).join('')}</ul><p class="menor">Los porcentajes de uso son de poe.ninja, ${num((t.contado || C).poblacion)} personajes, ${(t.contado || C).fecha}.</p></div></section>
 </article>`;
 }

@@ -1,0 +1,25 @@
+// Lo que una guía enseña nivel a nivel: la ficha «A tu nivel», que mueve web/guia.js, y la tabla «¿Vas bien?». Los datos vienen de a-tu-nivel.cjs y de subida.cjs
+const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* Mientras subes: el Espíritu y la tropa que tocan a cada nivel. Uno en el que no cambia nada no sale */
+const CORTO = { misiones: 'jefes', cetro: 'cetro', 'Amanecer envolvente': 'Amanecer', 'Runa de la floración': 'runa', 'Flujo sagrado': 'viales vacíos', 'nodo del Estratega': 'ascendencia', 'Tributo a Utula': 'ascendencia', 'Voluntad de Beidat': 'ascendencia', 'nodo del Caminante': 'ascendencia', cuerpo: 'armadura', amuleto: 'amuleto', 'Efigie de Sylvan': 'Efigie', 'Chober Chaber': 'Chober', arbol: 'árbol' }, enumera = l => l.join(', ').replace(/, ([^,]*)$/, ' y $1');
+const firma = f => [f.espiritu, ...f.fuentes.map(x => x.de + x.n), ...f.filas.map(x => (x.grueso && !x.uno ? x.uds : '') + x.es)].join(), distintas = l => l.filter((f, i) => !i || firma(f) !== firma(l[i - 1])), deDonde = f => f.fuentes.map(x => `${CORTO[x.de]}&nbsp;${x.n}`).join(', ');
+const tropa = f => { const con = f.filas.filter(x => !x.grueso && x.t !== 'guerrero' && x.t !== 'osamenta').map(x => x.es); return enumera(f.filas.filter(x => x.grueso).map(x => x.uno ? h(x.es) : `<b>${x.uds}</b> ${h(x.es)}`)) + (f.antes ? '<span>con tu arma de subir</span>' : con.length ? `<span>con ${h(enumera(con))}</span>` : ''); };
+function niveles(b) {
+  const filas = distintas(b.subida), gigante = b.ruta.findIndex(p => p.en === 'Gigantic Following') + 1;
+  return `<h4>¿Vas bien? Tu ejército, nivel a nivel</h4>
+<p>Lo que te cabe en campaña si sigues la ruta con el equipo de esta guía. ¿Llevas menos? Mira qué Espíritu te falta. Si tu nivel no sale, vale la línea de antes.</p>
+<table class="cuentas niveles"><thead><tr><th scope="col">Nivel</th><th scope="col">Espíritu</th><th scope="col">Tu ejército</th></tr></thead><tbody>${filas.map(f => `<tr><th scope="row">${f.nivel}</th><td><b>${f.espiritu}</b><span>${deDonde(f)}</span></td><td>${tropa(f)}</td></tr>`).join('')}</tbody></table>${gigante ? `
+<p class="nota">En el punto ${gigante}${gigante > b.ev.N1 ? ', ya en mapas,' : ''} está Seguimiento gigantesco: tus esbirros crecen y pegan más, pero cada uno reserva más. Ese día te caben menos.</p>` : ''}`;
+}
+/* Sale solo con JavaScript: sin él, está todo en la tabla de arriba y en «Cómo se juega» */
+function aTuNivel(b) {
+  if (!b.nivel) return ''; const { clase, dia, cifras, defensas, ejercito, pasos, objetos } = b.nivel;
+  return `<section class="bloque a-tu-nivel" id="${b.id}-nivel" data-clase="${clase}" data-dia="${dia}" data-puntos="${b.ruta.length}" data-defensas="${h(defensas.join('|'))}" data-cifras="${h(JSON.stringify(cifras))}" hidden><h3>A tu nivel</h3>
+<div class="losa"><div class="paso"><button type="button" class="redondo" data-p="-1" aria-label="Un nivel menos">‹</button><label>Nivel <output>1</output><input type="range" min="1" max="${cifras.length}" value="1"></label><button type="button" class="redondo" data-p="1" aria-label="Un nivel más">›</button></div>
+<p class="menor origen"></p>
+<div class="ahora-mismo"><div><h4>Qué toca</h4><ol class="toca">${pasos.map(x => `<li data-n="${x.n}">${h(x.t)}</li>`).join('')}</ol></div>
+<div><h4>Tu ejército</h4>${distintas(ejercito).map(f => `<div class="tropa-de" data-n="${f.nivel}"><p>${tropa(f)}</p><p class="menor"><b>${f.espiritu}</b> de Espíritu: ${deDonde(f)}. Desde el nivel ${f.nivel}.</p></div>`).join('')}</div>
+<div><h4>Tú</h4><p class="tu"></p><button type="button" class="enlace" data-ver>Verlo en el árbol</button></div>
+<div><h4>Qué llevar</h4>${Object.entries(objetos).map(([e, l]) => `<ul class="llevar" data-etapa="${e}">${l.map(o => `<li data-n="${o.n}">${h(o.es)} <small>−${o.pierde}&nbsp;%</small></li>`).join('')}</ul>`).join('')}<p class="menor">Lo que pierde tu ejército sin cada pieza. <a href="#${b.id}-objetos">Todos los objetos</a></p></div></div></div></section>`;
+}
+module.exports = { niveles, aTuNivel, enumera };

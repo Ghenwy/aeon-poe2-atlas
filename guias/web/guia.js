@@ -27,3 +27,27 @@
   for (const b of botones) b.onclick = () => { en = !en; try { localStorage.setItem(CLAVE, en ? 'en' : 'es'); } catch {} pinta(); };
   if (botones.length) pinta();
 })();
+// «A tu nivel». Lo coge del optimizador, si allí ya se leyó el registro del juego, o del último que pusiste. Vale para todas las guías de la clase
+(() => {
+  const CLAVE = 'aeon-nivel', fichas = [...document.querySelectorAll('.a-tu-nivel')].map(e => ({ e, cifras: JSON.parse(e.dataset.cifras), defensas: e.dataset.defensas.split('|') })); if (!fichas.length) return;
+  const lee = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, num = n => n.toLocaleString('es-ES', { useGrouping: 'always' }), clase = fichas[0].e.dataset.clase, tope = fichas[0].cifras.length;
+  const puesto = lee(CLAVE)[clase], { personajes = [], cual, leido } = lee('aeon-optimizador-v1'), suyo = [personajes[cual], ...personajes].find(p => p && p.clase === clase && p.nivel && p.cuando), fecha = suyo ? new Date(leido) : null;
+  let delJuego = !!suyo && !(puesto && puesto.cuando > fecha), nivel = Math.min(tope, delJuego ? suyo.nivel : puesto ? puesto.nivel : 1);
+  const pinta = () => { for (const { e, cifras, defensas } of fichas) {
+    const ya = l => l.filter(x => +x.dataset.n <= nivel), todos = s => [...e.querySelectorAll(s)], rango = e.querySelector('input'), [punto, vida, ...d] = cifras[nivel - 1];
+    e.hidden = false; e.querySelector('output').textContent = rango.value = nivel; rango.style.setProperty('--p', (nivel - 1) / (tope - 1) * 100 + '%');
+    e.querySelector('.origen').innerHTML = delJuego ? `El de tu personaje, según el registro que leíste el ${fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}.` : '¿Que salga solo? <a href="../../optimizador/index.html">Lee tu registro en el optimizador</a>.';
+    // Los dos últimos pasos que ya deberías haber dado, y el siguiente
+    const pasos = todos('.toca li'), dados = ya(pasos), sigue = pasos[dados.length]; for (const p of pasos) { p.hidden = p !== sigue && !dados.slice(-2).includes(p); p.classList.toggle('luego', p === sigue); }
+    const filas = todos('.tropa-de'), fila = ya(filas).at(-1) || filas[0]; for (const f of filas) f.hidden = f !== fila;
+    e.querySelector('.tu').innerHTML = punto === undefined ? `Todavía juegas con tus propios puntos. Esta ruta empieza en el nivel ${e.dataset.dia}.` : [`Punto <b>${punto}</b> de ${e.dataset.puntos}`, `<b>${num(vida)}</b> de vida, sin contar la del equipo`, 'De ' + defensas.map((n, i) => `<b>${num(d[2 * i])}</b> a <b>${num(d[2 * i + 1])}</b> de ${n}`).join(' y de ') + ', según tu ropa'].join('<br>');
+    e.querySelector('[data-ver]').hidden = punto === undefined;
+    const etapa = nivel < 65 ? 'campana' : nivel < 87 ? 'mapas' : 'final'; for (const l of todos('.llevar')) { l.hidden = l.dataset.etapa !== etapa; const o = [...l.children], puedes = ya(o).slice(0, 4), luego = o.filter(x => +x.dataset.n > nivel).sort((a, b) => a.dataset.n - b.dataset.n)[0]; for (const x of o) { x.hidden = x !== luego && !puedes.includes(x); x.classList.toggle('luego', x === luego); } }
+  } };
+  const pon = n => { nivel = Math.max(1, Math.min(tope, n)); delJuego = false; try { localStorage.setItem(CLAVE, JSON.stringify({ ...lee(CLAVE), [clase]: { nivel, cuando: Date.now() } })); } catch {} pinta(); };
+  for (const { e, cifras } of fichas) {
+    e.querySelector('input').addEventListener('input', ev => pon(+ev.target.value)); for (const b of e.querySelectorAll('[data-p]')) b.onclick = () => pon(nivel + +b.dataset.p);
+    e.querySelector('[data-ver]').onclick = () => { const arbol = document.getElementById(e.id.replace(/nivel$/, 'arbol')), r = arbol.querySelector('input[type=range]'); r.value = cifras[nivel - 1][0]; r.dispatchEvent(new Event('input')); arbol.scrollIntoView(); };
+  }
+  pinta();
+})();

@@ -590,3 +590,24 @@ Cada guía enseña esa cuenta en la tabla «¿Vas bien?», y una prueba comprueb
 **Y dos posturas más.** `vaal.py` y `rodelero.py` admiten la 2. En `empaqueta.py`, `variantes` acepta ya varias por ficha.
 
 **Pendiente.** En la página de objetos, las tablas de cuatro columnas quedan muy estrechas en el móvil.
+
+## 26-12-2026 · A tu nivel
+
+**De dónde sale.** Una guía ocupa más de veinte pantallas en el móvil, y quien está jugando solo necesita una: la de su nivel. Casi todo estaba ya calculado, pero repartido.
+
+**Qué junta.** `a-tu-nivel.cjs` monta los datos y `paginas-nivel.cjs` la ficha. `web/guia.js` enseña lo que toca.
+
+| En la ficha | De dónde sale |
+|---|---|
+| Qué toca | Los pasos de la campaña. En `textos/`, `porNivel` guarda ahora con cada uno el nivel en que toca. Se ven los dos últimos y el siguiente |
+| Tu ejército | La cuenta de «¿Vas bien?», en 16 niveles en lugar de siete, y las de mapas y del final |
+| Tú | `defensa.cjs`, nivel a nivel, y el punto de la ruta |
+| Qué llevar | La lista de objetos de cada etapa: las cuatro piezas que más daño dan de las que ya puedes ponerte, y la próxima |
+
+**Decisiones.**
+
+- Tu nivel sale de lo que guardó el optimizador en tu navegador al leer el registro, si es de esa clase. Si después lo cambias a mano, manda lo tuyo. Nada sale del navegador.
+- Hasta el día en que montas el ejército vas con tu arma y tus puntos: la ficha no enseña piezas ni defensa que todavía no te sirven.
+- Sin JavaScript la ficha no sale. Todo lo que dice está también más abajo.
+
+**Sin comprobar.** Cuántos puntos de pasivas se tienen entre el 45 y el 87. Contamos los 24 de las misiones repartidos hasta el 87.

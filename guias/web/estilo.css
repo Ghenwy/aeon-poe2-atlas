@@ -68,6 +68,12 @@
 .ficha-d dt{color:var(--ceniza)}
 .indices{margin-top:18px}.indices p{font-size:16.5px;line-height:1.4;color:var(--ceniza);margin-bottom:8px}
 
+/* A tu nivel: lo de ahora, junto */
+.ahora-mismo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:24px 40px;margin-top:22px}.ahora-mismo h4{color:var(--oro);margin-bottom:6px}
+.a-tu-nivel .origen{margin-top:10px}.ahora-mismo p span{display:block;color:var(--ceniza);font-size:16.5px}.ahora-mismo .menor{margin-top:6px}.a-tu-nivel .tu b,.tropa-de b{color:var(--alma);font-variant-numeric:lining-nums tabular-nums}
+.toca,.llevar{list-style:none;padding:0;display:grid;gap:10px;line-height:1.38}.toca li{padding-left:14px;border-left:3px solid var(--alma)}.toca .luego{border-color:var(--bronce)}.llevar{gap:4px}.llevar small{color:var(--alma)}.llevar .luego{order:1}
+.ahora-mismo .luego{color:var(--ceniza)}.ahora-mismo .luego::before{content:"Después. ";font-weight:600}.llevar .luego::before{content:"Al nivel " attr(data-n) ". "}.llevar .luego small{display:none}
+
 /* Árbol: es el panel de mando de la build, por eso lleva marco */
 .visor{display:grid;grid-template-columns:1.9fr 1fr}
 .lienzo{position:relative;height:min(74vh,680px);background:radial-gradient(ellipse at 50% 45%,#121c1bcc,#060a0ae6 78%)}
