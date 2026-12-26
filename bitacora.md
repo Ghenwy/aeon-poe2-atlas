@@ -430,8 +430,8 @@ Dos niveles más para lo que pide Inteligencia y un 26 % de eficiencia de reserv
 
 **Qué ha cambiado.** `pathfinder/tools/package.mjs` prepara, compila y monta el ZIP con las licencias de todo lo que lleva dentro. Se para si se cuela una de esas tres cosas o si el programa nombra una carpeta del PC. El flujo **Programa de Windows** hace lo mismo con cada etiqueta y deja un borrador. El botón **Solo brújula** ya no sale donde no hay brújula.
 
-**Comprobado.** En un PC con Windows 11, con el ZIP recién extraído y un registro inventado: arranca, sigue las zonas, marca lo que demuestra, dice la siguiente pasiva y se acuerda al volver a abrir. No abre conexiones a internet, no necesita librerías aparte y Microsoft Defender no encuentra nada.
+**Comprobado.** En un PC con Windows 11, con el ZIP recién extraído y un registro inventado: arranca, sigue las zonas, marca lo que demuestra, dice la siguiente pasiva y se acuerda al volver a abrir. No abre conexiones a internet, no necesita librerías aparte y Microsoft Defender no encuentra nada. Al abrirlo como recién descargado, Windows dice que «protegió su PC» y deja seguir con «Más información» y «Ejecutar de todas formas».
 
-**Sin comprobar.** El flujo de GitHub, que solo corre al subir la etiqueta. Las palabras exactas del aviso de Windows. Windows 10. Y todo lo demás, jugando.
+**Sin comprobar.** Windows 10, el Control inteligente de aplicaciones encendido y, jugando, casi todo.
 
-**Siguiente paso.** Publicar la versión, abrirla descargada con el navegador y después publicar la web.
+**Siguiente paso.** La brújula, cuando se la vea acertar en una partida.
