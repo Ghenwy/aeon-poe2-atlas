@@ -33,7 +33,7 @@ flowchart LR
 
 Todo se ve igual porque sale del mismo sitio: [`portal/css/aeon.css`](../portal/LEEME.md#un-solo-estilo-para-todo) para colores, letra y piezas, y `portal/js/aeon.js` para la luz. Cada carpeta lo enlaza como `../portal/…`, así que también funciona con doble clic.
 
-PathFinder tiene que poder ir solo, porque es una aplicación. Al empaquetarlo, `pathfinder/tools/prepare.mjs` mete dentro una copia de lo común y ajusta los enlaces. En la aplicación, las luces van apagadas para dejarle la gráfica al juego. Al montar la web, esa copia sobra y se usa la de la raíz.
+PathFinder tiene que poder ir solo, porque es una aplicación. Al empaquetarlo, `pathfinder/tools/prepare.mjs` mete dentro una copia de lo común y ajusta los enlaces. En la aplicación, la luz solo se mueve mientras miras la ventana, y el modo compacto va sin ella, para dejarle la gráfica al juego. Al montar la web, esa copia sobra y se usa la de la raíz.
 
 ## La web
 

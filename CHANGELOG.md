@@ -2,6 +2,13 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## Sin publicar
+
+### En todas partes
+
+- **Si el equipo va justo, la luz se para un rato y vuelve sola.** Antes se quedaba quieta hasta recargar la página.
+- La aplicación de Windows abre con las luces encendidas, como la web.
+
 ## 26-12-2026 · Una sola cara
 
 ### Portal · 0.4.0, y todo lo demás con él

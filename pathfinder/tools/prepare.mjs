@@ -28,8 +28,8 @@ for (const name of ['index.html','lab.html','src/act1.js','src/campaign.js','src
   let data=readFileSync(name);
   if(/\.(?:html|css)$/.test(name))data=data.toString().replace(/((?:\.\.\/)*)\.\.\/portal\/(css|js|img)\//g,'$1portal/$2/');
   if (native && name.endsWith('.html')) data=data.toString().replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/i,'');
-  // La aplicación comparte gráfica con el juego: arranca con las luces apagadas y sin la portada en relieve.
-  if(native&&name==='index.html')data=data.replace('<html lang="es">','<html lang="es" data-luces="apagadas">').replace('<script src="portal/js/escena.js"></script>','');
+  // La aplicación comparte gráfica con el juego: la luz solo se mueve mientras miras la ventana, y va sin la portada en relieve.
+  if(native&&name==='index.html')data=data.replace('<html lang="es">','<html lang="es" data-reposo="sin-foco">').replace('<script src="portal/js/escena.js"></script>','');
   if(native&&name==='index.html'){
     data=data.replace('<script src="src/guide.js">','<script src="src/play.js"></script><script src="src/guide.js">');
   }

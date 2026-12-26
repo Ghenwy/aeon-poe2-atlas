@@ -230,3 +230,5 @@ La [guía visual](portal/guia-visual.html#coleccion) añade doce fichas. Once es
 **Sin comprobar.** La aplicación de Windows compilada con el aspecto nuevo, un equipo con gráfica modesta y un móvil de verdad.
 
 **Siguiente paso.** Dar figura al resto de tropas y a los personajes de cada clase. Cada una aparece sola en las guías en cuanto tiene render.
+
+**Después de publicarlo.** Ghenwy prefiere las luces encendidas de fábrica. En la web ya lo estaban. En la aplicación las habíamos apagado para no quitarle gráfica al juego: ahora abre encendida, pero solo dibuja mientras la ventana tiene el foco, y el modo compacto va sin luces.
