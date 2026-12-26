@@ -247,3 +247,30 @@ def hojas(lista, m, dobla=.32, ancho=.34):
     o.data.attributes.new('tono', 'FLOAT', 'POINT').data.foreach_set('value', tt)
     o.modifiers.new('g', 'SOLIDIFY').thickness = .0012
     return o
+
+
+def cenefa(m, bandas, n=9):
+    """Franjas de otro color a lo ancho de la tela, por su altura. Las que llevan True, en dientes."""
+    t_, l = mat.nodos(m)
+    b, N = t_['Principled BSDF'], mat.N
+    sale = b.inputs['Base Color'].links[0].from_socket
+    uv = N(t_, 'ShaderNodeUVMap')
+    sp = N(t_, 'ShaderNodeSeparateXYZ')
+    l.new(uv.outputs[0], sp.inputs[0])
+    def cuenta(op, a, b_=None):
+        o = N(t_, 'ShaderNodeMath', operation=op)
+        for k, x in enumerate((a, b_)):
+            if x is None: continue
+            if isinstance(x, (int, float)): o.inputs[k].default_value = x
+            else: l.new(x, o.inputs[k])
+        return o.outputs[0]
+    diente = cuenta('MULTIPLY', cuenta('ABSOLUTE', cuenta('SUBTRACT', cuenta('FRACT', cuenta('MULTIPLY', sp.outputs[0], n)), .5)), 2)
+    for v0, v1, color, dientes in bandas:
+        f = cuenta('MULTIPLY', cuenta('GREATER_THAN', sp.outputs[1], v0), cuenta('LESS_THAN', sp.outputs[1], v1))
+        if dientes: f = cuenta('MULTIPLY', f, cuenta('GREATER_THAN', diente, cuenta('DIVIDE', cuenta('SUBTRACT', sp.outputs[1], v0), v1-v0)))
+        mx = N(t_, 'ShaderNodeMix', data_type='RGBA')
+        l.new(f, mx.inputs[0])
+        l.new(sale, mx.inputs[6])
+        mx.inputs[7].default_value = (*color, 1)
+        sale = mx.outputs[2]
+    l.new(sale, b.inputs['Base Color'])
