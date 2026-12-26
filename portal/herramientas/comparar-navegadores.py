@@ -1,5 +1,6 @@
 """Abre la web en Firefox y en WebKit, el motor de Safari, y la compara con Chromium. Las imágenes, dibujos y campos tienen que
 medir lo mismo, y ninguna página puede salirse por los lados. El texto no se compara: cada navegador parte las líneas a su manera.
+Tampoco las barras deslizantes, que llenan el hueco que les deja el texto.
 Antes hay que montar la web con: node herramientas/componer-web.mjs. Necesita Playwright para Python con los tres navegadores.
 Sin argumentos prueba los dos. Para uno solo: comparar-navegadores.py webkit"""
 import sys
@@ -17,7 +18,7 @@ MIDE = """async () => {
   for (let y = 0; y < document.documentElement.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); }
   await Promise.all([...document.images].filter((i) => i.offsetParent).map((i) => i.decode().catch(() => {})));
   const camino = (e) => e === document.body ? '' : camino(e.parentElement) + '>' + e.tagName + [...e.parentElement.children].filter((h) => h.tagName === e.tagName).indexOf(e);
-  const piezas = [...document.querySelectorAll('img, svg, input, select, .retrato, .orbe')].filter((e) => !e.parentElement.closest('svg'));
+  const piezas = [...document.querySelectorAll('img, svg, input:not([type=range]), select, .retrato, .orbe')].filter((e) => !e.parentElement.closest('svg'));
   return { sale: document.documentElement.scrollWidth - innerWidth, piezas: Object.fromEntries(piezas.map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width)
     .map(([e, r]) => [camino(e), [Math.round(r.width), Math.round(r.height), e.tagName.toLowerCase() + (e.id && '#' + e.id) + (e.getAttribute('class') ? '.' + e.getAttribute('class') : '')]])) };
 }"""
