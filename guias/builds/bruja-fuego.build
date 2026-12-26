@@ -481,7 +481,7 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemUnearth",
-   "additional_text": "Saca constructos de los cadáveres. Cada esqueleto tuyo que cae también deja uno, así que funciona contra jefes.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 1, pestaña Ocultismo.\nSaca constructos de los cadáveres. Cada esqueleto tuyo que cae también deja uno, así que funciona contra jefes.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -575,7 +575,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Espectro: Guardia vaal. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Guardia vaal. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",
@@ -699,7 +699,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
@@ -785,7 +785,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
-   "additional_text": "Con Disparo múltiple II tira tres bombas en lugar de una, algo más flojas. Con Inmolar no prende al enemigo, pero de eso se encarga el sabueso.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 3, pestaña Ocultismo.\nCon Disparo múltiple II tira tres bombas en lugar de una, algo más flojas. Con Inmolar no prende al enemigo, pero de eso se encarga el sabueso.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemFireInfusion",
@@ -871,7 +871,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
-   "additional_text": "Calaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nCalaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
@@ -965,7 +965,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalStormMage",
-   "additional_text": "Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño mientras dura. Electrocución dobla la probabilidad: según nuestras cuentas, lo tiene así tres de cada cuatro segundos en mapas y nueve de cada diez al final.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 11, pestaña Ocultismo.\nCon uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño mientras dura. Electrocución dobla la probabilidad: según nuestras cuentas, lo tiene así tres de cada cuatro segundos en mapas y nueve de cada diez al final.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemConduction",
@@ -1027,7 +1027,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
-   "additional_text": "Cura a los demás y levanta a los esqueletos caídos. No ataca.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 13, pestaña Ocultismo.\nCura a los demás y levanta a los esqueletos caídos. No ataca.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemArcaneTempo",
@@ -1089,7 +1089,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalBrute",
-   "additional_text": "Uno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 13, pestaña Ocultismo.\nUno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemColdInfusion",
@@ -1159,7 +1159,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemPainOffering",
-   "additional_text": "A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nA nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
@@ -1244,7 +1244,7 @@
     1,
     15
    ],
-   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +1 a esbirros (2), 27 a 32 % de Espíritu (8), 35 a 44 % de daño de aliados (8), 5 a 7 % de velocidad de ataque de aliados (5). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos."
+   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +1 a esbirros (2), 27 a 32 % de Espíritu (8), 35 a 44 % de daño de aliados (8), 5 a 7 % de velocidad de ataque de aliados (5). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Offhand1",
@@ -1252,7 +1252,7 @@
     16,
     24
    ],
-   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +1 a esbirros (2), 33 a 38 % de Espíritu (16), 45 a 54 % de daño de aliados (16), 8 a 10 % de velocidad de ataque de aliados (20). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos."
+   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +1 a esbirros (2), 33 a 38 % de Espíritu (16), 45 a 54 % de daño de aliados (16), 8 a 10 % de velocidad de ataque de aliados (20). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Offhand1",
@@ -1260,7 +1260,7 @@
     25,
     32
    ],
-   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +2 a esbirros (25), 33 a 38 % de Espíritu (16), 45 a 54 % de daño de aliados (16), 8 a 10 % de velocidad de ataque de aliados (20). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos."
+   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +2 a esbirros (25), 33 a 38 % de Espíritu (16), 45 a 54 % de daño de aliados (16), 8 a 10 % de velocidad de ataque de aliados (20). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Offhand1",
@@ -1268,7 +1268,7 @@
     33,
     44
    ],
-   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +2 a esbirros (25), 39 a 44 % de Espíritu (33), 55 a 64 % de daño de aliados (33), 11 a 13 % de velocidad de ataque de aliados (35). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos."
+   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +2 a esbirros (25), 39 a 44 % de Espíritu (33), 55 a 64 % de daño de aliados (33), 11 a 13 % de velocidad de ataque de aliados (35). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Offhand1",
@@ -1276,7 +1276,7 @@
     45,
     54
    ],
-   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +2 a esbirros (25), 45 a 50 % de Espíritu (46), 65 a 74 % de daño de aliados (46), 11 a 13 % de velocidad de ataque de aliados (35). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos."
+   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +2 a esbirros (25), 45 a 50 % de Espíritu (46), 65 a 74 % de daño de aliados (46), 11 a 13 % de velocidad de ataque de aliados (35). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Offhand1",
@@ -1284,7 +1284,7 @@
     55,
     64
    ],
-   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +3 a esbirros (55), 51 a 55 % de Espíritu (60), 75 a 89 % de daño de aliados (60), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos."
+   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +3 a esbirros (55), 51 a 55 % de Espíritu (60), 75 a 89 % de daño de aliados (60), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Offhand1",
@@ -1292,7 +1292,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +3 a esbirros (55), 56 a 60 % de Espíritu (75), 90 a 104 % de daño de aliados (70), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos."
+   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +3 a esbirros (55), 56 a 60 % de Espíritu (75), 90 a 104 % de daño de aliados (70), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Offhand1",
@@ -1300,7 +1300,7 @@
     78,
     81
    ],
-   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +4 a esbirros (78), 56 a 60 % de Espíritu (75), 90 a 104 % de daño de aliados (70), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos."
+   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +4 a esbirros (78), 56 a 60 % de Espíritu (75), 90 a 104 % de daño de aliados (70), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Offhand1",
@@ -1308,7 +1308,7 @@
     82,
     100
    ],
-   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +4 a esbirros (78), 61 a 65 % de Espíritu (82), 105 a 119 % de daño de aliados (82), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se cortan de una gema. Engarza Ídolos del primate en todos los huecos."
+   "additional_text": "<gold>{Cetro traqueteante raro}\nBusca: +4 a esbirros (78), 61 a 65 % de Espíritu (82), 105 a 119 % de daño de aliados (82), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos."
   },
   {
    "inventory_id": "Helm1",

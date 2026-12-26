@@ -91,6 +91,8 @@ def exercise(page):
     # The game draws a question mark on what is missing. With none of them, one press settles all.
     everything = page.locator("#leftAll")
     expect(everything).to_be_hidden()
+    # A zone never entered leaves no doubt. The skull was taken in this one.
+    page.evaluate("enter('frey')")
     for name in ("Villafrey", "Sierraclara"):
         ring.get_by_label(name).click()
     expect(check).to_have_text("Confirmar 2 de un vistazo")
@@ -148,17 +150,47 @@ def exercise(page):
     page.click("#compact")
     expect(line).to_be_hidden()
     expect(page.locator("#leftEmpty")).to_contain_text("Nada pendiente hasta aquí")
+    # What the log cannot know is asked, and two buttons settle it.
+    ask = page.locator("#leftAsk")
+    expect(ask).to_be_hidden()
     page.evaluate("setStatus('beira','unknown')")
+    expect(line).to_be_hidden()
+    expect(ask).to_contain_text("¿La tienes ya? +10 % de resistencia al hielo · Sierraclara")
+    ask.get_by_role("button", name="Sí").click()
+    expect(ask).to_be_hidden()
+    expect(line).to_be_hidden()
+    assert page.evaluate("current().status.beira") == "done"
+    page.evaluate("setStatus('beira','unknown')")
+    ask.get_by_role("button", name="No").click()
+    expect(ask).to_be_hidden()
     expect(line).to_have_text("Te dejas 1 · Sierraclara: +10 % de resistencia al hielo")
     # Two short lines at most, whatever the reward is called.
     assert line.bounding_box()["height"] < 70, line.bounding_box()
     line.click()
     expect(page.locator("#left")).to_be_visible()
 
+    # In the third act the first one is out of the way. It was the first thing the
+    # player saw in a real game, and the log cannot tell that it was taken.
+    third = ["G2_1", "G2_town", "G2_6", "G2_9_2", "G2_12", "G3_1", "G3_town", "G3_3", "G3_4", "G3_6_1", "G3_2_2", "G3_9", "G3_11"]
+    reopen(page, ["Bruja", 40, later[2] + ["G1_2", "G1_12", "G1_15"] + third, ["G1_11", "G1_town", "G3_3"], ["FRGemSkull1@G1_12"], WITCH[5]])
+    page.evaluate("setStatus('beira','unknown')")
+    send(page, "Apex of Filth", ["G3_11"])
+    expect(page.locator("#title")).to_have_text("Ápice de la inmundicia")
+    other = page.locator("#leftOther")
+    assert all("Acto III" in stop for stop in page.locator("#leftStops h4").all_inner_texts())
+    expect(other.locator(":scope > summary")).to_contain_text("En otros actos · ")
+    expect(other.locator("h4").filter(has_text="Sierraclara")).to_be_hidden()
+    other.locator(":scope > summary").click()
+    expect(other.locator("h4").filter(has_text="Sierraclara")).to_be_visible()
+    page.click("#compact")
+    for text in (line.inner_text(), ask.inner_text()):
+        assert "Sierraclara" not in text, text
+    page.click("#compact")
+
     # A damaged profile loses the damage, not the progress.
     page.evaluate("()=>{const d=JSON.parse(localStorage.getItem(storageKey));d.profiles[0].visited=['frey','x',7];d.profiles[0].proof='no';localStorage.setItem(storageKey,JSON.stringify(d))}")
     reopen(page, ["Bruja", 16, [], [], [], WITCH[5]])
-    expect(page.locator("#leftCount")).to_contain_text("3 de ")
+    expect(page.locator("#leftCount")).to_contain_text("4 de ")
     assert page.evaluate("JSON.stringify([profiles[0].visited,profiles[0].proof])") == '[["frey"],{}]'
     assert not errors, errors
     print("OK: marked without asking, undone, told on moving on, three characters, a doubt and compact line")

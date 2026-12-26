@@ -481,7 +481,7 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemWarBanner",
-   "additional_text": "Daño para el Escudero.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Espada o Ballesta.\nDaño para el Escudero.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
@@ -519,7 +519,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemDefianceBanner",
-   "additional_text": "Defensa para los dos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 8, pestaña Espada o Ballesta.\nDefensa para los dos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
@@ -557,7 +557,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBlasphemy",
-   "additional_text": "Una maldición permanente a tu alrededor.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 8, pestaña Ocultismo.\nUna maldición permanente a tu alrededor.",
    "support_skills": []
   }
  ],

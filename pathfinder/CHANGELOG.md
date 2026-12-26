@@ -1,5 +1,13 @@
 # CHANGELOG · AEON POE2 PathFinder
 
+## Sin publicar
+
+### 27-12-2026 · Lo que te dejas atrás, primero lo de tu acto
+
+- Lo primero de la lista es siempre del acto en el que estás. En el acto III salía delante una mejora del I. Lo de otros actos queda plegado en **En otros actos** y no sale en la ventana compacta.
+- AEON ya no dice que te dejas algo que puede que tengas. Las resistencias, la vida y las elecciones no quedan en el registro: en la ventana compacta pregunta **¿La tienes ya?**, con Sí y No.
+- Lo de una zona en la que nunca has entrado sale como pendiente, no como dudoso. [Cómo decide](docs/companion.md#en-qué-orden).
+
 ## 0.1.0-alpha.8 · 26-12-2026
 
 La alpha.6 y la alpha.7 fueron ensayos locales.

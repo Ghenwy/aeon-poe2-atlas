@@ -1,6 +1,6 @@
 // Textos de la Hechicera. Las tropas, sus asistencias y cuántas caben salen de clases/hechicera.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel } = require('./comun.cjs');
+const { REY, ninja, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const DE_KELARI = ninja('class=Disciple+of+Varashta&skills=Kelari%27s+Brutality', 'Discípulas que mandan a Kelari', '26-12-2026'), MAXROLL = { t: 'Maxroll, esbirros con Discípula de Varashta', u: 'https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide' };
 
@@ -42,7 +42,7 @@ const DISCIPULA = [
 const SUBIR = { t: 'All Things How, subir de Hechicera en la 1.0', u: 'https://allthings.how/path-of-exile-2-sorceress-leveling-build/' };
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const campana = pasos => porNivel({
-  1: 'Niveles 1 a 21: sube con tus hechizos. Levanta un Muro de fuego y lanza Chispa a través: cada una se lleva fuego. Bomba de escarcha, contra lo que aguante más: le baja las resistencias. Los puntos del árbol ya van en esta ruta: el primero que ayuda a tus esbirros es el {primera}.', 10: 'Nivel 10: Enjambre voraz, con los 30 de Espíritu del Rey de las nieblas.', 14: 'Nivel 14: Orbe de tormentas, siempre puesto contra jefes, y Arco eléctrico, que pega más fuerte con lo que deja el orbe al acabarse.',
+  1: 'Niveles 1 a 21: sube con tus hechizos. Levanta un Muro de fuego y lanza Chispa a través: cada una se lleva fuego. Bomba de escarcha, contra lo que aguante más: le baja las resistencias. Los puntos del árbol ya van en esta ruta: el primero que ayuda a tus esbirros es el {primera}.', 10: 'Nivel 10: Enjambre voraz. ' + REY + ' También te da los 30 de Espíritu que hacen falta.', 14: 'Nivel 14: Orbe de tormentas, siempre puesto contra jefes, y Arco eléctrico, que pega más fuerte con lo que deja el orbe al acabarse.',
   22: 'Nivel 22, primera ascendencia: Barya de Kelari y Engaño de Kelari. Ese día deja los hechizos y ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. {dia} No te pongas antes Amanecer: la Inteligencia deja de darte maná.',
   38: 'Segunda ascendencia: La cuarta enseñanza.', 66: 'Tercera ascendencia: Rituales sagrados.', 75: 'Cuarta ascendencia, hacia el nivel 75: Barya de Navira y Maldición de Kelari.', ...pasos
 });

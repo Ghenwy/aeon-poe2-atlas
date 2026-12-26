@@ -57,6 +57,7 @@
       <div class="row"><span class="kicker" id="zoneInfo"></span><span id="source"></span></div>
       <h2 id="title"></h2>
       <button type="button" id="leftLine" class="aviso" title="Ver qué te dejas atrás" hidden></button>
+      <div id="leftAsk" class="aviso" hidden><p><b>¿La tienes ya?</b> <span id="leftAskText"></span></p><div class="acciones"><button type="button" id="leftYes" class="boton chico">Sí</button><button type="button" id="leftNo" class="boton chico hueco">No</button></div></div>
       <div id="companion">
         <div id="panelInstrument"></div>
         <div id="itinerary"></div>
@@ -150,6 +151,7 @@
         <p id="leftOrder" class="menor" hidden>Primero lo que tienes a mano. Después, lo que más te aporta.</p>
         <ol id="leftStops" class="paradas"></ol>
         <p id="leftEmpty"></p>
+        <details id="leftOther" hidden><summary></summary><ol class="paradas"></ol></details>
         <button type="button" id="allPermanents" class="boton chico hueco" hidden>Ver todas las mejoras</button>
         <details id="leftDone" hidden><summary></summary><ul></ul></details>
         <p class="menor">Se lee de Client.txt: las zonas, tu clase y nivel, los avisos de los libros de pasivas y los logros. El juego no apunta resistencias, vida ni maná, y el espíritu solo la primera vez en tu cuenta. Eso lo confirmas tú.</p>

@@ -1,6 +1,6 @@
 // Textos del Guerrero. Las tropas, sus asistencias y cuántas caben salen de clases/guerrero.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { ninja, cc, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, ninja, cc, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , COLATERAL, porNivel, subir } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = { t: 'Wiki de espectros de Truditoru, Soldado de terracota', u: 'https://poe2spectrewiki.com/terracotta-soldier-details/' };
 
 const NOTA = {
@@ -49,7 +49,7 @@ const SIN_PROBAR = 'Sin probar en partida. El daño base de los espectros sí co
 // El camino es el mismo hasta las ascendencias: cada una pone las suyas
 const campana = x => porNivel({
   1: 'Niveles 1 a 21: juega de Guerrero de maza. Embate rodante aturde; cuando a un enemigo le salga una luz encima, Destrozahuesos lo revienta con todo lo que tenga al lado. Pon los puntos cerca de tu inicio. Luego los devuelves: hasta el punto {primera} esta ruta casi solo da atributos.',
-  10: 'Nivel 10: con los 30 de Espíritu del Rey de las nieblas, Estandarte de guerra. Mientras pegues tú, ese 25 % más es para ti. Pide 13 de Destreza y empiezas con 7. Desde el 15, engarza la Runa de renombre en los guantes.',
+  10: 'Nivel 10: Estandarte de guerra. ' + REY + ' También te da los 30 de Espíritu que hacen falta. Mientras pegues tú, ese 25 % más es para ti. Pide 13 de Destreza y empiezas con 7. Desde el 15, engarza la Runa de renombre en los guantes.',
   6: 'Nivel 6: Tótem de onda sísmica, para jefes. Clávalo a su espalda y durará más.', 14: 'Nivel 14: Golpe perfecto, tu pegada contra jefes. Mantén el botón y suéltalo justo cuando el arma se ponga roja.',
   22: 'Nivel 22, La ciudad perdida: talla Vincular espectro y captura un Soldado de terracota. Hoy montas el ejército: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1. {dia} Ponte Timbre de trinchera, un Cetro de augurio y Amanecer envolvente. Cambia el estandarte por el Enjambre voraz.',
   23: 'Desde el mismo nivel 22, Foco sísmico. Es tu golpe hasta el final. Con Roca escurridiza I ya salen rocas al gritar, hasta ocho.',

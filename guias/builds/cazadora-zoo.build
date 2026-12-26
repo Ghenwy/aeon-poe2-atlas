@@ -481,7 +481,7 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemTameBeast",
-   "additional_text": "Compañero: Sargento cuadrila. Es el jefe de la Ciudad vaal, un mapa. Zekoa, que sale en los mapas Grieta y Ribera, es el mismo animal y reserva algo más. El ejército no pierde ni un 1 %, así que no cambies uno bueno. Búscalo con Críticos adicionales. En campaña, Puñoplateado poderoso.\nCompañero: Saqueador del clan del sol. De las bestias que no son jefes, la que más pega por lo que reserva. Sale en los Alrededores del Vastiri y en La llanura de huesos, en el acto 2. Búscalo con Aura de daño físico adicional. Asistencias: Frenesí voraz II, Empalar, Furia III, Brutalidad II, Giro pesado.\nCompañero: Hormiga picadora del acto 3. La pequeña: reserva poco y muerde cada 0,69 segundos. Sale en las Ruinas de la jungla y en el Yermo infestado, en el acto 3. Búscala con Aura de celeridad. Asistencias: Frenesí voraz II, Empalar, Furia III, Brutalidad II, Ataques rápidos II.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Lanza.\nCompañero: Sargento cuadrila. Es el jefe de la Ciudad vaal, un mapa. Zekoa, que sale en los mapas Grieta y Ribera, es el mismo animal y reserva algo más. El ejército no pierde ni un 1 %, así que no cambies uno bueno. Búscalo con Críticos adicionales. En campaña, Puñoplateado poderoso.\nCompañero: Saqueador del clan del sol. De las bestias que no son jefes, la que más pega por lo que reserva. Sale en los Alrededores del Vastiri y en La llanura de huesos, en el acto 2. Búscalo con Aura de daño físico adicional. Asistencias: Frenesí voraz II, Empalar, Furia III, Brutalidad II, Giro pesado.\nCompañero: Hormiga picadora del acto 3. La pequeña: reserva poco y muerde cada 0,69 segundos. Sale en las Ruinas de la jungla y en el Yermo infestado, en el acto 3. Búscala con Aura de celeridad. Asistencias: Frenesí voraz II, Empalar, Furia III, Brutalidad II, Ataques rápidos II.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
@@ -559,7 +559,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Espectro: Hormiga picadora del acto 3. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Hormiga picadora del acto 3. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "level_interval": [
     22,
     64
@@ -707,17 +707,17 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemOilBarrage",
-   "additional_text": "Va dentro del Recipiente de espíritu, que da el Guardián olvidado.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 9, pestaña Primalismo.\nVa dentro del Recipiente de espíritu, que da el Guardián olvidado.",
    "support_skills": []
   },
   {
    "id": "Metadata/Items/Gem/SkillGemWyvernDevour",
-   "additional_text": "Va dentro del Recipiente de espíritu, que da el Guardián olvidado.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Primalismo.\nVa dentro del Recipiente de espíritu, que da el Guardián olvidado.",
    "support_skills": []
   },
   {
    "id": "Metadata/Items/Gems/SkillGemWolfPack",
-   "additional_text": "De cinco a nueve según el nivel de la gema. Con calidad al 20 % sale uno más.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 8, pestaña Primalismo.\nDe cinco a nueve según el nivel de la gema. Con calidad al 20 % sale uno más.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -811,7 +811,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
@@ -873,7 +873,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemFreezingMark",
-   "additional_text": "Lo único que lanzas tú. Con una asistencia le sobra. Contra lo que señalas, la Majestad grabada de los guantes da Fervor a tus bestias, y la Efigie de Sylvan, si la llevas, más daño. Se gasta al congelar, y tu ejército no congela: por eso dura entera. La Señal del tirador, que es la que más se usa, la gasta el primer golpe crítico.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Arco o Bastón.\nLo único que lanzas tú. Con una asistencia le sobra. Contra lo que señalas, la Majestad grabada de los guantes da Fervor a tus bestias, y la Efigie de Sylvan, si la llevas, más daño. Se gasta al congelar, y tu ejército no congela: por eso dura entera. La Señal del tirador, que es la que más se usa, la gasta el primer golpe crítico.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemPersistence",

@@ -733,3 +733,35 @@ Seis de las quince criaturas de la lista salían con una llama. Ya tienen figura
 - El recorrido del portal en Chromium se pasaba solo en el PC de desarrollo. Ahora lo pasa también GitHub en cada propuesta, a tres anchos.
 
 **Sin comprobar.** Ninguna de las cinco se ha comparado con la criatura en partida, solo con capturas.
+
+## 27-12-2026 · Escenas más ligeras
+
+La entrada de la lista de espectros enseña nueve criaturas, una de cada, y bajaba las diecinueve poses que tienen entre todas. `traer()`, en `legion.js`, pide ahora tantas poses como unidades caben en la escena. Lo que se ve no cambia: con una unidad siempre salía la primera pose.
+
+| Figuras y fondo de la escena, en un móvil de 390 px | Antes | Ahora |
+|---|---|---|
+| Lista de espectros | 1.253 KB | 662 KB |
+| Portada | 1.095 KB | 797 KB |
+| Bestiario | 865 KB | 688 KB |
+| Guía de la Bruja | 645 KB | 553 KB |
+
+El lanzador de las figuras se niega a arrancar en Windows con el juego abierto. Un render se lleva la gráfica entera, y se había colado uno durante una partida.
+
+La portada carga uno a uno los guiones de PathFinder que usa. `left.js` empezó a necesitar `itineraries.js` para ordenar por acto, la portada no lo cargaba y perdía el aviso de lo que te dejas atrás. Lo cazó el recorrido en Chromium antes de publicarlo. Ahora hay además una prueba que lo mira sin navegador.
+
+## 27-12-2026 · De qué gema sale cada habilidad
+
+Las guías decían desde qué nivel se talla cada esbirro y no con qué. Hay dos gemas para las habilidades, la de habilidad y la de espíritu, y la que hace falta no se deduce: un espectro gasta Espíritu y sale de la de habilidad.
+
+- poe2db reparte 291 gemas entre las dos. La regla que sale de ahí es exacta: las de grado 4, 8 y 14 son de la de espíritu, y las de grado impar, de la de habilidad. Lo calcula `sinTallar`, en `atributos.cjs`. La pestaña del panel no está en los datos y va escrita: si una guía usa una gema nueva, el generador pide la suya.
+- El panel tiene diez pestañas, tantas como clases. Que se abre por la tuya, y que el Enjambre voraz está en la de la Bruja, lo cuenta Maxroll en sus guías del Druida y de la Hechicera.
+- Las tres gemas de espíritu seguras de la campaña salen de las páginas de secretos de Maxroll, revisadas para la 1.0: el Rey de las nieblas, la Tumba dorada e Ignagduk. La Bruja necesita la primera a nivel 10, para el Enjambre voraz, y otra con la primera ascendencia, para los Espíritus encolerizados.
+- Desde la 1.0, el Encapuchado devuelve sin tallar una gema ya tallada, a cambio de oro. Se pierden la calidad y los engarces abiertos.
+
+Buscando más respuestas que faltaran, han salido otras dos.
+
+- **La calidad de las gemas.** Las cuentas la ponen al 20 % y solo lo decía el método. En un espectro es un 20 % más de daño, y para el ejército entero, entre un 10 y un 15 %. `evalua.cjs` lo mide ahora por tropa, y la ficha lo dice si pasa de un 5 %. Los Desgarradores se quedan en un 4 %.
+- **Dónde se compra.** Las guías daban precios sin decir el sitio. Los únicos, las raras y las joyas van al mercado; las runas, los ídolos, los orbes, las gemas y las asistencias de linaje, al intercambio de divisas. La lista del intercambio es la del 1.0 en poe2db. Ange y sus fechas los cuentan Maxroll y MGN.
+- Cuatro piezas de las guías solo las suelta un jefe, según sus fichas: el Prisma de creencia, la Exigencia del Soberano pálido, la Efigie de Sylvan y el Guardián olvidado.
+
+**Sin comprobar.** No hemos visto el panel de tallado en el juego: el nombre en español de cada pestaña es el que da poe2db. Las fuentes no coinciden en si el intercambio se abre antes del acto 4 en alguna ciudad, así que la guía dice lo seguro. Tampoco decimos cuánta calidad da cada prisma: en 2024 pasó de un 1 a un 5 %, y no hay nada escrito sobre la 1.0.

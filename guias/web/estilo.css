@@ -8,7 +8,7 @@
 .ruta{font-size:17px;color:var(--ceniza)}
 .bloque{padding-block:34px}
 .bloque>h2+*,.bloque>h3+*{margin-top:16px}
-.bloque>p+.tipos,.bloque>p+.visor,.bloque>p+.pasos,.bloque>.tipos+p,.bloque>.pasos+p{margin-top:20px}.bloque>*+h4{margin-top:28px}.bloque>p+h3{margin-top:26px}
+.bloque>p+.tipos,.bloque>p+.visor,.bloque>p+.pasos,.bloque>.tipos+p,.bloque>.pasos+p,.bloque>.tipos+.pasos{margin-top:20px}.bloque>*+h4{margin-top:28px}.bloque>p+h3{margin-top:26px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}
 .dos h2{font-size:clamp(30px,3vw,42px);margin-bottom:16px}.dos h3{margin-bottom:12px}.dos .lista+.menor{margin-top:14px}
 :is(ul,ol).lista+p{margin-top:16px}
@@ -120,7 +120,7 @@ details.tramos{margin-top:14px}
 .aux .linaje{box-shadow:inset 0 0 0 1px var(--oro)}.aux small{margin-left:7px;font-size:15px;color:var(--ceniza)}
 .cuando{margin-top:8px;font-size:16px;color:var(--ceniza)}.cuando+.aux{margin-top:4px}
 .atr{display:inline-block;min-width:17px;margin-right:6px;padding:1px 3px 3px;border-radius:3px;font:600 14px/1 var(--texto);text-align:center;color:#0b1110;background:var(--c)}.F{--c:#e08a76}.D{--c:#9cc26a}.I{--c:#86aee6}
-.clave .atr{margin-inline:3px 4px}.clave span{white-space:nowrap}
+.clave+.clave{margin-top:12px}.clave .atr{margin-inline:3px 4px}.clave span{white-space:nowrap}
 /* Cuentas por etapas: Espíritu y atributos */
 .cuentas{border-collapse:collapse;width:100%;margin-top:10px;font-size:17.5px;line-height:1.35;font-variant-numeric:lining-nums tabular-nums}
 .cuentas th,.cuentas td{padding:10px 0 10px 28px;border-bottom:1px solid #26312e;vertical-align:top;font-weight:400;text-align:right;width:15%}

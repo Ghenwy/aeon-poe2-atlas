@@ -80,7 +80,7 @@
   }));
   if (p) {
     /* Las mismas reglas que el panel de PathFinder: solo cuenta lo que la campaña ya ha dejado atrás. Un perfil sin registro solo sabe su zona */
-    const atras = Left.review({ ...p, visited: p.visited?.length ? p.visited : [p.zone] }, null).behind.flatMap((s) => s.items);
+    const { behind, other } = Left.review({ ...p, visited: p.visited?.length ? p.visited : [p.zone] }, null), atras = [...behind, ...other].flatMap((s) => s.items);
     $("pendiente").textContent = atras.length
       ? `A «${p.name}» le ${atras.length === 1 ? "queda una mejora" : `quedan ${atras.length} mejoras`} atrás por recoger o confirmar. La que más le conviene: ${atras[0].gain} (${atras[0].source}).`
       : `«${p.name}» no se ha dejado ninguna mejora por el camino.`;

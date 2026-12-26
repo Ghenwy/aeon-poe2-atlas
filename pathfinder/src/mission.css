@@ -7,17 +7,17 @@
 #left .web{display:grid;gap:8px;justify-items:start;margin:0 0 14px}
 #left .web p{margin:0}
 .ruta{overflow-wrap:anywhere;color:var(--hueso,#ece3cc)}
-#leftStops{margin:14px 0 0}
-#leftStops .parada{padding-bottom:10px}
+#left .paradas{margin:14px 0 0}
+#left .paradas .parada{padding-bottom:10px}
 /* Al copiar la lista, el número no sale dos veces */
-#leftStops .nodo{user-select:none}
-#leftStops summary{list-style:none;cursor:pointer;display:grid;width:100%;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;margin:0}
-#leftStops summary::before{grid-area:1/2;align-self:center;margin:0}
-#leftStops summary::-webkit-details-marker{display:none}
-#leftStops summary h4{padding:0}
-#leftStops summary small{white-space:nowrap}
-#leftStops details{padding:0;margin:0;border:0;background:none}
-#leftStops details>p{margin:6px 0}
+#left .paradas .nodo{user-select:none}
+#left .paradas summary{list-style:none;cursor:pointer;display:grid;width:100%;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;margin:0}
+#left .paradas summary::before{grid-area:1/2;align-self:center;margin:0}
+#left .paradas summary::-webkit-details-marker{display:none}
+#left .paradas summary h4{padding:0}
+#left .paradas summary small{white-space:nowrap}
+#left .paradas details{padding:0;margin:0;border:0;background:none}
+#left .paradas details>p{margin:6px 0}
 .mejora{display:grid;gap:6px;margin:12px 0;padding-left:14px;border-left:1px solid var(--veta,#33433f)}
 .mejora p{margin:0}
 .mejora .pasos{margin:0;padding-left:20px;display:grid;gap:3px}
@@ -34,3 +34,7 @@
 /* Solo hace falta cuando el lateral está escondido */
 #leftLine{display:none;width:100%;margin:10px 0;text-align:left;font:inherit;border-width:0 0 0 3px;cursor:pointer}
 .compact #leftLine:not([hidden]){display:flex;padding:7px 12px 8px;font-size:16px;line-height:1.3}
+#leftAsk{display:none}
+.compact #leftAsk:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 12px;margin:10px 0;padding:7px 12px 8px;font-size:16px;line-height:1.3}
+#leftAsk::before{content:none}
+#leftAsk p{flex:1 1 210px;margin:0}
