@@ -1,6 +1,6 @@
 # AEON POE2 PathFinder · Relevo de desarrollo
 
-**26-12-2026 · Mejoras permanentes · LISTO_PARA_REVISION local.** Ventana con las 31 de la campaña y las 7 posteriores. Los datos están solo en [permanents.js](src/permanents.js) y la ventana, en [permanents-panel.js](src/permanents-panel.js). [Fuentes, dudas y qué hacer tras un parche](docs/mejoras.md). Falta verla en el ejecutable y resolver en partida dos dudas: el +10 % al rayo de la Bestia ciega y si el elixir, la lección y los tatuajes se pueden cambiar.
+**26-12-2026 · Mejoras permanentes · LISTO_PARA_REVISION local.** Ventana con las 30 de la campaña y las 7 posteriores. Los datos están solo en [permanents.js](src/permanents.js) y la ventana, en [permanents-panel.js](src/permanents-panel.js). [Fuentes, dudas y qué hacer tras un parche](docs/mejoras.md).
 
 **26-12-2026 · ¿Qué me dejo atrás? · LISTO_PARA_REVISION local.** Panel nuevo para los seis actos. [Cómo decide y qué lee](docs/companion.md). La lógica está en [left.js](src/left.js), lo que demuestra el registro en [progress.js](src/progress.js) y el lector de la web en [journal.js](src/journal.js). Falta compilar un ejecutable y verlo jugando. Su aspecto depende de `portal/css/aeon.css`.
 

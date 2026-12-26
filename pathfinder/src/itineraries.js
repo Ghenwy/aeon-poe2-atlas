@@ -231,7 +231,7 @@ const Itineraries=[
       [[["Puerto"]],[["Clan","krutog","Revisa el viaje a la Isla del clan"],["Anclas","hartlin","Revisa el viaje a la Bahía de las anclas"],["Whakapanu","diamora","Revisa el viaje a Whakapanu"]],[["Barco"]]]],
     ["kin","Isla del clan","Isle of Kin","paso",
       "Busca la mina y el corral de bestias. Recorre el borde lejano para localizar la entrada a las madrigueras.",
-      [[["Costa"]],[["Bestia","blind","Usa la poción de la Bestia ciega"]],[["Madrigueras"]]]],
+      [[["Costa"]],[["Bestia","blind","Derrota a la Bestia ciega y lleva la runa en blanco a Dannig"]],[["Madrigueras"]]]],
     ["warrens","Madrigueras volcánicas","Volcanic Warrens","retorno",
       "Busca el túnel hacia el extremo contrario a la entrada y revisa los recodos laterales.",
       [[["Túnel"]],[["Krutog","krutog","Derrota a Krutog y revisa su recompensa"]],[["Barco"]]]],

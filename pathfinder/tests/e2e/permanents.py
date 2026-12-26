@@ -43,12 +43,12 @@ def web(page):
     window, acts = page.locator("#permanents"), page.locator("#permanentActs > details")
     page.click("#allPermanents")
     expect(window).to_be_visible()
-    expect(page.locator("#permanentTotals")).to_have_text("0 de 31 recogidas · Espíritu 0 de 100 · Pasivas de set de armas 0 de 24")
+    expect(page.locator("#permanentTotals")).to_have_text("0 de 30 recogidas · Espíritu 0 de 100 · Pasivas de set de armas 0 de 24")
     # All of them, and only the act of the player open.
     expect(acts).to_have_count(7)
     expect(page.locator("#permanentActs > details[open] > summary")).to_have_text("Acto I0 de 5")
     expect(acts.last.locator("summary").first).to_have_text("Después de la campaña0 de 7")
-    assert page.locator("#permanentActs input[type=checkbox]").count() == 38
+    assert page.locator("#permanentActs input[type=checkbox]").count() == 37
     fits(page)
 
     # What it is, where, how and what for.
@@ -65,25 +65,20 @@ def web(page):
 
     # One click settles it here, in the panel and in the saved profile. Another one takes it back.
     king.get_by_role("checkbox").check()
-    expect(page.locator("#permanentTotals")).to_contain_text("1 de 31 recogidas · Espíritu 30 de 100")
+    expect(page.locator("#permanentTotals")).to_contain_text("1 de 30 recogidas · Espíritu 30 de 100")
     expect(acts.first.locator("summary").first).to_have_text("Acto I1 de 5")
-    expect(page.locator("#leftCount")).to_contain_text("1 de 31")
+    expect(page.locator("#leftCount")).to_contain_text("1 de 30")
     assert page.evaluate("JSON.parse(localStorage.getItem(storageKey)).profiles[0].status.spirit") == "done"
     assert king.locator("details").evaluate("d=>d.open")
     king.get_by_role("checkbox").uncheck()
-    expect(page.locator("#permanentTotals")).to_contain_text("0 de 31 recogidas · Espíritu 0 de 100")
+    expect(page.locator("#permanentTotals")).to_contain_text("0 de 30 recogidas · Espíritu 0 de 100")
 
-    # The other acts: a doubt is never told as a fact, a choice lists its options, and a claim its place.
-    for name in ["Acto III", "Acto IV"]:
-        page.locator("#permanentActs > details > summary").filter(has_text=name).first.click()
-    blind = row(page, "Isla del clan")
-    expect(blind.locator("summary")).to_contain_text("Dato por confirmar")
-    blind.locator("summary").click()
-    expect(blind).to_contain_text("GGG no incluye esta mejora en el árbol")
+    # The other acts: a choice lists its options, and a claim its place.
+    page.locator("#permanentActs > details > summary").filter(has_text="Acto III").click()
     venom = row(page, "Las criptas venenosas")
     venom.locator("summary").click()
     expect(venom.locator("ul li")).to_have_count(3)
-    expect(venom).to_contain_text("Las guías no coinciden en si se puede cambiar después")
+    expect(venom).to_contain_text("Se puede cambiar después")
     expect(venom).to_contain_text("Entrega el veneno a Servi en el Campamento del zigurat")
 
     # What comes after the campaign has no zone of ours and counts apart.
@@ -91,7 +86,7 @@ def web(page):
     boon = row(page, "Bendición de Uhtred")
     boon.get_by_role("checkbox").check()
     expect(acts.last.locator("summary").first).to_have_text("Después de la campaña1 de 7")
-    expect(page.locator("#permanentTotals")).to_contain_text("0 de 31 recogidas · Espíritu 0 de 100")
+    expect(page.locator("#permanentTotals")).to_contain_text("0 de 30 recogidas · Espíritu 0 de 100")
     boon.locator("summary").click()
     expect(boon.get_by_role("button")).to_have_count(0)
     fits(page)
@@ -150,4 +145,4 @@ if __name__ == "__main__":
             run(page)
             page.close()
         browser.close()
-    print("OK: 38 rewards, how to get each one, marks, doubts, options and three widths")
+    print("OK: 37 rewards, how to get each one, marks, options and three widths")

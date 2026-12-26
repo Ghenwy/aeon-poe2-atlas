@@ -36,13 +36,10 @@ test('A choice lists its options and tells whether it can be changed later',()=>
     for(const o of p.options)assert.ok(o.name&&o.gain,p.id);
     assert.equal(!!p.swap,p.options.length>0,p.id);
   }
-  // Every guide agrees about these two. The other five are told as a doubt.
-  const sure=Permanents.list.filter(p=>p.swap.startsWith('Se puede cambiar')).map(p=>p.id);
-  assert.deepEqual(sure,['medallion','justice']);
 });
 
 test('What could not be confirmed says why, and nothing else carries a doubt',()=>{
-  assert.deepEqual(Permanents.list.filter(p=>!p.verified).map(p=>p.id),['blind']);
+  assert.deepEqual(Permanents.list.filter(p=>!p.verified).map(p=>p.id),[]);
   for(const p of Permanents.list)assert.equal(!!p.doubt,!p.verified,p.id);
 });
 

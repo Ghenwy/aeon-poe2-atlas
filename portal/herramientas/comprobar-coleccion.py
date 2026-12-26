@@ -91,7 +91,7 @@ def comprobar_portada(t, reducido):
     t.evaluate("""localStorage.setItem('aeon-campaign-act1-v1', JSON.stringify(
         {profiles: [{name: 'Prueba', zone: 'frey', status: {spirit: 'done'}}], active: 0}))""")
     t.reload(wait_until='load')
-    assert t.locator('#mejoras li').all_inner_texts() == ['Espíritu: 30 de 100', 'Pasivas de set de armas: 0 de 24', 'Mejoras permanentes: 1 de 31']
+    assert t.locator('#mejoras li').all_inner_texts() == ['Espíritu: 30 de 100', 'Pasivas de set de armas: 0 de 24', 'Mejoras permanentes: 1 de 30']
     assert '«Prueba»' in t.locator('#pendiente').inner_text()
 
 

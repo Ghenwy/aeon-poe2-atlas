@@ -355,7 +355,15 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Decisión.** Una sola lista, [permanents.js](src/permanents.js). Antes las cantidades estaban repartidas entre `mission.js`, `itineraries.js` y `act1.js`, y un parche obligaba a cambiarlas en tres sitios.
 - **Corrección.** De 19 mejoras a 31. El pantano de los azak y Los canales de Matlan estaban colgados del Yermo, que en la 1.0 no lleva a ninguno de los dos.
 - **Contraste.** Las 19 mejoras que GGG publica en su árbol 1.0.1 dan lo mismo que la lista. Los nombres y las zonas salen de PoE2DB, y los pasos, de varias guías de la 1.0.
-- **Sin confirmar.** El +10 % al rayo de la Bestia ciega, que GGG no incluye en su árbol. Y si el elixir, la lección y los tatuajes se pueden cambiar: las guías no coinciden. [Detalle](docs/mejoras.md#sin-confirmar-o-en-desacuerdo).
+- **Sin confirmar.** El +10 % al rayo de la Bestia ciega, que GGG no incluye en su árbol. Y si el elixir, la lección y los tatuajes se pueden cambiar: las guías no coinciden. [Detalle](docs/mejoras.md).
 - **Descartado.** Mezclar lo de después de la campaña con los seis actos. El jugador lo vería como olvidado antes de poder conseguirlo.
 - **Evidencia.** 167 pruebas del motor y diez recorridos de navegador, uno nuevo para la ventana a tres anchuras. **INCONCLUSO en partida.**
 - **Siguiente paso.** Ver la ventana en el ejecutable y resolver las dos dudas jugando.
+
+## 26-12-2026 · Las dos dudas de las mejoras, resueltas
+
+- **Por qué.** El jugador no quiere datos inventados y la lista tenía dos sin confirmar.
+- **Bestia ciega.** Fuera de la lista. Las notas de la 0.4.0 cambiaron su recompensa por una runa, y el avance de la 1.0 enseña un anillo con todas las mejoras donde no está. La tabla de misiones de PoE2DB conserva la poción antigua.
+- **Elecciones.** Se pueden cambiar las siete. El mismo avance enseña cómo.
+- **Lección.** Cinco guías repetían el dato antiguo. Que lo digan muchas no lo prueba. Antes de aceptar algo, mirar también las notas de los parches de acceso anticipado.
+- **Evidencia.** 168 pruebas del motor, y la lista coincide con las 19 mejoras del árbol 1.0.1.
