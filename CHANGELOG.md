@@ -2,6 +2,29 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 26-12-2026 · Una sola cara
+
+### Todo AEON
+
+- **La portada, las guías, PathFinder y su laboratorio son ya la misma herramienta.** Misma cabecera, mismas letras, mismos botones y mismo color para cada cosa. Antes cada parte llevaba su propio estilo.
+- **La luz responde.** Detrás de cada página hay un muro de piedra con el árbol de pasivas tallado, y tu ratón lo alumbra. Los paneles proyectan sombra y la nave tiene profundidad: las columnas se mueven más que el fondo.
+- **La nave toma el color de tu ejército.** Brasa si llevas fuego, violeta si llevas espectros, verde si llevas bestias.
+- **Tú decides cuánta luz.** La llama de la cabecera cambia entre plenas, suaves y apagadas, y se recuerda. Si el equipo va justo, baja sola. Sin tarjeta gráfica se ve la imagen fija.
+- En el móvil, los menús se deslizan con el dedo y los ejércitos de cada clase van en una tira.
+
+### Guías
+
+- Cada clase abre con su tropa en la nave, y cada esbirro lleva su retrato al lado del nombre.
+
+### PathFinder
+
+- La ilustración de la entrada tiene profundidad y la aguja de la brújula gira hacia tu puntero.
+- El panel de «Siguiente paso» lleva el marco de hierro y la esfera de la portada. La ventana compacta y el visor que va sobre el juego se quedan sin adornos, con la flecha a contraste alto.
+
+### Guía visual
+
+- Ahora es el catálogo de todas las piezas, con la clase que lleva cada una, y explica cómo funciona la luz.
+
 ## 26-12-2026 · La Cazadora a fondo
 
 ### Guías
