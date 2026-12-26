@@ -82,7 +82,7 @@ o.data.shade_smooth()
 ALMA = (.24,1,.46)
 ojos = [s.ojo(K(x*.064,-.150,.040), .0125, ALMA, 30) for x in (-1,1)]
 
-plato(alto=1.72, centro=.66, res=(int(1240*esc),int(880*esc)), cam_z=1.0, dist=5.5)
+plato(alto=1.72, centro=.60, res=(int(1240*esc),int(880*esc)), cam_z=1.0, dist=5.5)
 luz('AREA', (-.8,-2.1,1.9), 108, (1,.86,.68), 1.4)
 luz('AREA', (.7,-.4,2.0), 36, ALMA, 1.1, (0,0,.7), grupo='f')
 luz('AREA', (-1.4,.5,1.2), 26, ALMA, 1.0, (0,0,.7), grupo='f')
