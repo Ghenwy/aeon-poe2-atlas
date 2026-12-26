@@ -6,7 +6,6 @@ const Permanents=(()=>{
   const patch='1.0.1';
   const points='+2 pasivas de set de armas';
   const use='Usa el libro de especialización con clic derecho.';
-  const unsure='Las guías no coinciden en si se puede cambiar después. Elige como si no se pudiera.';
   // act, zone (scheme), area (code in Client.txt), id and what it gives.
   // needs: earlier tasks. claim: where it is collected if not in that area.
   // tree: node of GGG's own passive tree export that carries the reward.
@@ -31,7 +30,7 @@ const Permanents=(()=>{
       source:'Kabala, Reina constrictora',page:'Keth',boss:true,
       how:['Busca el foso de Kabala en Keth. No está en el camino a La ciudad perdida.','Derrótala y recoge el libro.',use]},
     {act:2,zone:'titans',area:'G2_6',id:'medallion',type:'charm',value:1,gain:'+1 espacio para viales y una mejora de viales',tree:22820,
-      source:'Promesas antiguas',page:'Valley_of_the_Titans',swap:'Se puede cambiar volviendo al altar.',
+      source:'Promesas antiguas',page:'Valley_of_the_Titans',
       how:['Consigue la reliquia del clan de Kabala. La sueltan los monstruos de Keth.',
         'Consigue la reliquia del Clan del sol. La sueltan los saqueadores de La llanura de huesos.',
         'Coloca las dos en el altar del medallón y elige un clan.'],
@@ -53,7 +52,7 @@ const Permanents=(()=>{
       source:'Puñoplateado poderoso',page:'Jungle_Ruins',boss:true,
       how:['Derrota a Puñoplateado en las Ruinas de la jungla.',use]},
     {act:3,zone:'venom',area:'G3_4',id:'venom',type:'choice',gain:'Un elixir a elegir entre tres',tree:52660,
-      source:'Los muertos reptantes',page:'The_Venom_Crypts',side:true,swap:unsure,
+      source:'Los muertos reptantes',page:'The_Venom_Crypts',side:true,
       claim:{area:'G3_town',text:'Entrega el veneno a Servi en el Campamento del zigurat'},
       how:['Registra el cadáver de Las criptas venenosas y recoge su veneno.','Llévaselo a Servi, elige un elixir y bébelo.'],
       options:[['De piedra','Umbral de aturdimiento aumentado un 25 %'],
@@ -75,12 +74,8 @@ const Permanents=(()=>{
       how:['Consigue un corazón sacrificial. Lo sueltan los goliats vaal de Utzaal y Aggorat.',
         'Recoge la daga sacrificial, junto al altar de Aggorat.','Coloca el corazón y sacrifícalo antes de entrar en Las cámaras negras.']},
 
-    {act:4,zone:'kin',area:'G4_1_1',id:'blind',type:'resistance',value:10,gain:'+10 % de resistencia al rayo',verified:false,
-      source:'La bestia ciega',page:'Isle_of_Kin',boss:true,
-      doubt:'La ficha de la poción lo dice, pero GGG no incluye esta mejora en el árbol de la 1.0.1. Compara tu resistencia antes y después de beberla.',
-      how:['Derrota a la Bestia ciega en la arena de la Isla del clan.','Bebe la poción de sulfito con clic derecho.']},
     {act:4,zone:'whakapanu',area:'G4_3_1',id:'lesson',type:'choice',gain:'Una lección de defensa a elegir entre dos',tree:61963,needs:['shark'],
-      source:'Medicina tribal',page:'Whakapanu_Island',boss:true,swap:unsure,
+      source:'Medicina tribal',page:'Whakapanu_Island',boss:true,
       claim:{area:'G4_11_1a',text:'Entrega la aleta a Kaimana en Ngakanu o, si ya ha vuelto, en Marca del rey'},
       how:['Derrota al Gran Blanco en la Isla Whakapanu y recoge la aleta de tiburón.','Entrégasela a Kaimana y elige una lección.',
         'Usa la lección con clic derecho.'],
@@ -96,15 +91,15 @@ const Permanents=(()=>{
       how:['Libera a Matiki en las Madrigueras volcánicas para poder viajar al Ojo.','Supera las tres pruebas de temple.',
         'Entra en la sala silenciosa y presenta tus respetos ante Navali.']},
     {act:4,zone:'halls',area:'G4_4_2',id:'tawhoa',type:'choice',gain:'+5 de destreza o +5 % de resistencia al rayo',tree:30762,
-      source:'Prueba de Tawhoa',page:'Halls_of_the_Dead',side:true,swap:unsure,
+      source:'Prueba de Tawhoa',page:'Halls_of_the_Dead',side:true,
       how:['Completa la Prueba de Tawhoa y recoge el tatuaje en blanco.','Entrégalo en el Tótem de Hinekora, elige y úsalo.'],
       options:[['Destreza','+5 de destreza'],['Rayo','+5 % de resistencia al rayo']]},
     {act:4,zone:'halls',area:'G4_4_2',id:'tasalio',type:'choice',gain:'+5 de inteligencia o +5 % de resistencia al hielo',tree:61559,
-      source:'Prueba de Tasalio',page:'Halls_of_the_Dead',side:true,swap:unsure,
+      source:'Prueba de Tasalio',page:'Halls_of_the_Dead',side:true,
       how:['Completa la Prueba de Tasalio y recoge el tatuaje en blanco.','Entrégalo en el Tótem de Hinekora, elige y úsalo.'],
       options:[['Inteligencia','+5 de inteligencia'],['Hielo','+5 % de resistencia al hielo']]},
     {act:4,zone:'halls',area:'G4_4_2',id:'ngamahu',type:'choice',gain:'+5 de fuerza o +5 % de resistencia al fuego',tree:7855,
-      source:'Prueba de Ngamahu',page:'Halls_of_the_Dead',side:true,swap:unsure,
+      source:'Prueba de Ngamahu',page:'Halls_of_the_Dead',side:true,
       how:['Completa la Prueba de Ngamahu y recoge el tatuaje en blanco.','Entrégalo en el Tótem de Hinekora, elige y úsalo.'],
       options:[['Fuerza','+5 de fuerza'],['Fuego','+5 % de resistencia al fuego']]},
     {act:4,zone:'halls',area:'G4_4_2',id:'yama',type:'passive',value:2,gain:points,
@@ -112,7 +107,7 @@ const Permanents=(()=>{
       claim:{area:'G4_4_3',text:'Entrega la moneda de plata a Navali en La prueba de los ancestros'},
       how:['Derrota a Yama el Blanco y recoge la moneda de plata.','Cruza el portal y dásela a Navali.','Usa el tatuaje de Hinekora con clic derecho.']},
     {act:4,zone:'prison',area:'G4_5_1',id:'justice',type:'choice',gain:'Recuperación de vida o de maná con frascos aumentada un 30 %',tree:64768,needs:['forael'],
-      source:'Diosa de la justicia',page:'Abandoned_Prison',boss:true,swap:'Se puede cambiar volviendo a la estatua.',
+      source:'Diosa de la justicia',page:'Abandoned_Prison',boss:true,
       how:['Consigue la llave de la capilla. La sueltan los monstruos de la Prisión abandonada.','Derrota a Forael en la capilla.','Elige en la estatua.'],
       options:[['Vida','Recuperación de vida con frascos aumentada un 30 %'],['Maná','Recuperación de maná con frascos aumentada un 30 %']]},
 
@@ -175,8 +170,9 @@ const Permanents=(()=>{
     choice:'Elige según tu build. Solo cuenta una opción a la vez.',
     ascendancy:'Abre tu ascendencia o la hace crecer.'
   };
+  const swap='Se puede cambiar después: devuelve pasivas con el Encapuchado y pulsa la mejora en el centro del árbol.';
   for(const p of [...list,...after])Object.assign(p,{key:key(p.id),needs:(p.needs||[]).map(key),verified:p.verified!==false,patch,why:p.why||why[p.type],
-    options:(p.options||[]).map(([name,gain])=>({name,gain})),swap:p.swap||'',claim:p.claim||null,
+    options:(p.options||[]).map(([name,gain])=>({name,gain})),swap:p.options?swap:'',claim:p.claim||null,
     effort:{boss:!!p.boss,side:!!p.side},link:'https://poe2db.tw/sp/'+p.page});
   const closed=['done','skip','na'];
   const byAct=act=>list.filter(p=>p.act===act);

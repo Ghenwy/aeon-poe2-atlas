@@ -60,7 +60,7 @@ Abre **Atlas I–VI** en la cabecera, también en compacto. Elige un acto y una 
 
 ## Las mejoras permanentes de los seis actos
 
-**Ver todas las mejoras**, en el panel lateral, abre las 31 de la campaña y las 7 que vienen después. Dice qué da cada una, dónde está, cómo se consigue y dónde se cobra. Marca las que ya tengas y sabrás cuánto espíritu y cuántas pasivas te faltan. [De dónde sale cada dato y qué no se ha podido confirmar](docs/mejoras.md).
+**Ver todas las mejoras**, en el panel lateral, abre las 30 de la campaña y las 7 que vienen después. Dice qué da cada una, dónde está, cómo se consigue y dónde se cobra. Marca las que ya tengas y sabrás cuánto espíritu y cuántas pasivas te faltan. [De dónde sale cada dato y qué no se ha podido confirmar](docs/mejoras.md).
 
 ## Antes de dejar el acto I
 
