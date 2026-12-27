@@ -330,11 +330,12 @@ void main(){
     }
     const chispas = Array.from({ length: 80 }, (_, i) => ({ s: (i * 0.618) % 1, x: (i * 0.37) % 1, v: 0.5 + ((i * 0.77) % 1), a: (i * 0.53) % 1 }));
 
-    /* Una figura a su tamaño final, con el velo de la distancia ya puesto. Se guarda por modelo y fila. */
-    let hechas = new Map();
+    /* Una figura a su tamaño final, con el velo de la distancia ya puesto. Se guarda por modelo y fila.
+       Al cambiar de ejército, las que siguen en pie se quedan: rehacerlas todas cada vez llegaba a tumbar WebKit. */
+    let hechas = new Map(), previas = hechas;
     function lamina(modelo, talla, velo) {
-      const clave = modelo + "|" + Math.round(talla) + "|" + velo;
-      if (hechas.has(clave)) return hechas.get(clave);
+      const clave = [modelo, Math.round(talla), velo, img[modelo + "_f"].width].join("|"), ya = hechas.get(clave) ?? previas.get(clave);
+      if (ya) { hechas.set(clave, ya); return ya; }
       const m = D[modelo], h = Math.ceil(talla * m.alto), w = Math.ceil((h * m.w) / m.h);
       const pasar = (toma, fuerza) => {
         const l = Object.assign(document.createElement("canvas"), { width: w, height: h }), g = l.getContext("2d");
@@ -356,6 +357,7 @@ void main(){
     function crear() {
       const antes = new Map(figuras.map((f) => [f.id, f.t])), ancho = Math.max(W, U * 0.95);
       const modelos = Object.fromEntries(Object.entries(MODELOS).map(([k, v]) => [k, v.filter(hay)]));
+      previas = hechas;
       hechas = new Map();
       figuras = [];
       const poner = (tipo, i, fila, dx, modelo, k = 1) => {
@@ -383,6 +385,7 @@ void main(){
         const talla = (U * 0.375) / 1.72;
         lider = { x: W * foco, y: arriba + U * (FILAS[2].y + 0.022), s: lamina(quien, Math.round(talla), 0), talla };
       }
+      previas = hechas; // las que ya nadie usa, fuera
     }
 
     // El suelo de la primera fila se apoya en el borde superior del panel de mando. En el móvil el texto va debajo: con una entrada larga, el título taparía las caras.
