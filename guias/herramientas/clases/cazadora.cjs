@@ -10,8 +10,6 @@ const SOP = {
 };
 // Hasta el acto 3 ya hacen falta 74 de Destreza y 74 de Inteligencia para tallar, y la Fuerza sale de donde no hay: estas dos tropas se quedan sin asistencias rojas, y el ejército pierde un 4 %
 const SUBE = { enjambre: ['Overabundance I', 'Chaos Attunement', 'Rapid Attacks I'], hormiga: ['Feeding Frenzy I', 'Chaos Attunement', 'Rapid Attacks I'] };
-// Con el gorila casi nadie cobra los empalamientos: lo hace el oso
-const OSO_QUE_COBRA = ['Feeding Frenzy II', 'Rage III', 'Brutality II', 'Excision', 'Heft'];
 const ETAPAS = ['campana', 'mapas', 'final'], etapa = f => Object.fromEntries(ETAPAS.map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
 /* Equipo de cada etapa. efigie: el zoo entero, con la Efigie de Sylvan, que admite un ídolo, y, desde nivel 70, el Guardián olvidado; hasta entonces, Amanecer envolvente. Sin ella, un Cetro de augurio raro y excepcional, con dos, y dos clases de compañero por Relación de confianza.
    maza: Marohi Erqi, 752 de daño medio con calidad, de la que el Equilibrio de Mórrigan presta un 60 % a tus compañeros. Sin esa pasiva da más el Timbre.
@@ -45,7 +43,7 @@ const g = (e, t, mods, x = {}, sop = SOP[t]) => ({ t, ...x, ...(mods ? { mods } 
 const PLAN = {
   campana: (e, cam) => [...(cam ? [g(e, 'oso'), g(e, 'punoplateado')] : [g(e, 'carronero')]), g(e, 'lobos'), g(e, 'enjambre'), g(e, 'hormiga', null, { n: 'resto' })],
   zoo: (e, cam, ofrenda) => { const f = e === 'final'; return [...(cam ? [g(e, 'oso')] : []), g(e, 'lobazmeri'), ...(f ? [{ t: 'recipiente', sop: SOP.recipiente }] : []), ...(cam ? [g(e, 'sargento', f ? ['criticos'] : null)] : []), g(e, 'lobos'), g(e, 'enjambre'), ...(ofrenda ? [{ t: 'clerigo', n: 1 }] : []), g(e, 'hormigaDomada', ['celeridad']), ...(cam && !f ? [] : [g(e, 'carronero', ['fisica'])]), ...(cam ? [] : [g(e, 'jabali')])]; },
-  gorila: (e, cam, ofrenda) => [...(cam ? [g(e, 'oso', null, {}, OSO_QUE_COBRA), g(e, 'sargento', e === 'final' ? ['criticos'] : null)] : [g(e, 'jabali')]), g(e, 'carronero', ['celeridad']), g(e, 'enjambre'), ...(ofrenda ? [{ t: 'clerigo', n: 1 }] : []), g(e, 'picadora', null, { n: 'resto' })]
+  gorila: (e, cam, ofrenda) => [...(cam ? [g(e, 'oso'), g(e, 'sargento', e === 'final' ? ['criticos'] : null)] : [g(e, 'jabali')]), g(e, 'carronero', ['celeridad']), g(e, 'enjambre'), ...(ofrenda ? [{ t: 'clerigo', n: 1 }] : []), g(e, 'picadora', null, { n: 'resto' })]
 };
 // Un solo árbol para los dos ejércitos: se pasa de uno a otro sin tocar una pasiva. Empieza por Relación de confianza. Las joyas llevan daño crítico de esbirros en lugar de resistencias
 const build = o => { const cam = o.asc === 'caminante'; return { clase: 'Huntress', cambio: { luego: { gemas: ['Spectre: {0}'], nivel: 34, puntos: 45 } }, o, con: x => build({ ...o, ...x }), wDef1: .2, perfil: { comp: 1, wVida: .3, joyaCrit: 20 }, obliga: [41861], arbol: o.arbol, sube: SUBE, equipo: etapa(e => ({ ...[CONFIANZA, ASC[o.asc](e, o.plan === 'zoo' ? 6 : 7), enemigo(e, e === 'campana' || (o.plan !== 'zoo' && !o.temporal), cam)].reduce(mezcla, base(e, { efigie: o.plan === 'zoo', maza: cam, ofrenda: o.ofrenda, callada: o.callada, temporal: o.temporal })), plan: PLAN[e === 'campana' ? 'campana' : o.plan](e, cam, o.ofrenda).map(x => o.pelado ? { ...x, mods: [] } : x) })) }; };
