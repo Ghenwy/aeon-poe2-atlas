@@ -112,7 +112,7 @@ def comprobar_ejercitos(t, reducido):
     assert t.locator('.tema[open]').count() == 0
     # El índice: al lado en el PC; en lo demás, detrás de un botón que dice en qué parte estás. Abre el tema al que lleva
     if estrecha:
-        assert not boton.is_visible()  # no tapa la entrada
+        boton.wait_for(state='hidden')  # no tapa la entrada, en cuanto la página ha subido
         t.evaluate("document.getElementById('tema-aguante').scrollIntoView()")
         boton.click()
         assert espina.is_visible()
@@ -184,7 +184,7 @@ def comprobar_portada(t, reducido):
         if momento != 'empiezo':
             t.locator(f'[data-momento={momento}]').click()
         assert t.locator('[data-ruta]:visible').count() == 1 and t.locator(f'[data-ruta={momento}]').is_visible()
-        t.wait_for_function(f"document.querySelector('[data-ruta={momento}] .hecho').getAttribute('d').split('L').length === 4")
+        t.wait_for_function(f"document.querySelector('[data-ruta={momento}] .hecho')?.getAttribute('d').split('L').length === 4")
     assert t.locator('.plantel li').count() == 9 and 'ejércitos' in t.locator('[data-cuantos=bruja]').inner_text()
     # El ejército se levanta solo al poco de abrir. Después, la flecha los enseña todos y vuelve al primero.
     t.wait_for_function("document.querySelector('#espiritu').value !== '0'")
