@@ -1015,11 +1015,11 @@ Plegar no bastaba: abierto, el tema de las gemas de Legión vaal medía nueve pa
 
 **Lo que pidió Ghenwy.** Antes de pasar a otra clase, buscar por nuestra cuenta dos o tres builds de esbirros que nadie esté contando: una para jefes, una para mapas y farmear, y una mixta. Con una versión de inicio, de 30 exaltados por la build entera, y otra cara, de 20 divinos, 60 orbes de caos y 100 exaltados. Y mirar a fondo los cuatro ejércitos que perdían en todo.
 
-**La pieza.** La Mano de lágrimas negras levanta zombis sin Espíritu, sin cadáver y sin fecha de caducidad, pero es un cetro sin Espíritu ni niveles. Hasta ahora la guía peleaba con ella puesta y pagaba ese precio siempre. En el segundo juego de armas solo se paga mientras levantas.
+**La pieza.** La Mano de lágrimas negras levanta zombis sin Espíritu, sin cadáver y sin fecha de caducidad, pero es un cetro sin Espíritu ni niveles. Hasta ahora la guía peleaba con ella puesta y pagaba ese precio siempre. En el segundo set de armas solo se paga mientras levantas.
 
-- **¿Siguen vivos al volver al primero?** Ninguna guía lo cuenta. Lo dicen los personajes: el 27-12-2026 había en poe.ninja 86 de nivel 80 o más con la Mano, 46 la llevaban en el segundo juego y 40 de ellos tenían otro cetro delante. De los 46, 37 llevan Levantar zombi, con un nivel de gema mediano de 28 y 347 de Espíritu; quienes pelean con ella se quedan en 124.
+- **¿Siguen vivos al volver al primero?** Ninguna guía lo cuenta. Lo dicen los personajes: el 27-12-2026 había en poe.ninja 86 de nivel 80 o más con la Mano, 46 la llevaban en el segundo set y 40 de ellos tenían otro cetro delante. De los 46, 37 llevan Levantar zombi, con un nivel de gema mediano de 28 y 347 de Espíritu; quienes pelean con ella se quedan en 124.
 - **Lo que no sabemos, en contra.** Si los zombis suben de nivel al volver al cetro bueno: contamos que no, y se quedan sin los cuatro que da (`baja`, en el plan). Pegan ocho de cada diez segundos. Con las dos cosas, y aunque pegaran uno de cada cinco, Los que no mueren sigue por delante de Legión vaal contra un jefe.
-- El mazo se puede fijar en los dos juegos, así que sus niveles sí cuentan. Lo explica Maxroll para el cetro.
+- El mazo se puede fijar en los dos sets, así que sus niveles sí cuentan. Lo explica Maxroll para el cetro.
 
 **Qué ha salido.** Dos builds y media, no tres. Las tres llevan los zombis, y la mixta gana también en mapas.
 
@@ -1054,6 +1054,6 @@ Plegar no bastaba: abierto, el tema de las gemas de Legión vaal medía nueve pa
 - **Legión infernal III**: su quemadura no se acumula de un esbirro a otro, y una sola no compensa el hueco.
 - **Ruptura del alma**, para que los monstruos estallen al morir: a un grupo le quita entre nada y un 9 % del tiempo.
 
-**Sin comprobar.** Nada de esto se ha jugado. En el juego hay que mirar si los zombis siguen al cambiar de zona, si suben de nivel al volver al cetro bueno y si las tropas del primer juego vuelven solas al cambiar.
+**Sin comprobar.** Nada de esto se ha jugado. En el juego hay que mirar si los zombis siguen al cambiar de zona, si suben de nivel al volver al cetro bueno y si las tropas del primer set vuelven solas al cambiar.
 
 **Para las clases que quedan.** El Cronomante lleva 21 de los 46 personajes que hacen el cambio de arma, y al Legionario gemita la calidad de Levantar zombi le da más zombis. Son las dos primeras pistas.

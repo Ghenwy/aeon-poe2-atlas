@@ -3,7 +3,8 @@ const { PRECIOS, unico, engarce, precio } = require('./objetos.cjs'), { BOLSA, e
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = n => String(n < 10 ? Math.round(n * 10) / 10 : Math.round(n)).replace('.', ','), pc = n => `${Math.round(n)}\u00a0%`, seg = n => `${n.toFixed(1).replace('.', ',')}\u00a0s`, y = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + (/^h?[ií]/i.test(l.at(-1)) ? ' e ' : ' y ') + l.at(-1);
 const es = en => { try { return unico(en).es; } catch { return engarce(en).es; } }, tabla = (cabeza, filas) => `<table class="cuentas defensas"><thead><tr><td></td>${cabeza.map(t => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${filas.map(([n, d, ...v]) => `<tr><th scope="row">${n}${d ? `<span>${h(d)}</span>` : ''}</th>${v.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const RARA = 'sin precio';
+// En la tabla no caben «orbes»
+const RARA = 'sin precio', corto = x => enDivinos(x).texto.replace(/orbes? (?:de )?/, '');
 
 function dinero(b) {
   const { inicio: i, farmeo: f, cara: c } = b.dinero, ultimo = f.at(-1), penultimo = f.at(-2), fuera = b.ev.exigencia && b.ev.mejoras.find(x => x.en === "Pale Sovereign's Demand"), cara = i.piezas.find(x => x.ex > i.ex / 2);
@@ -13,11 +14,11 @@ ${tabla(['Exaltados', 'Sin ella pierdes'], i.piezas.map(x => [h(es(x.en)), x.t ?
 <p>Así, recién llegado a mapas y sin ungir el amuleto, un grupo de doce monstruos te dura ${seg(i.cae)}. El ejército hace un ${pc(i.parte * 100)} de lo que hará con el equipo de «Mapas» de esta guía, que es lo siguiente que hay que comprar.</p>${b.ev.variantes.zombis ? `
 <p class="nota">Lo que más sube por lo que cuesta no está en la tabla, porque cambia el ejército: diez zombis de la Mano de lágrimas negras, por ${precio('Hand of Weeping Black').texto}. <a href="#nucleo">Cómo se llevan</a>.</p>` : ''}
 <h3>Para farmear: cuánta rareza cabe</h3><p>Con el ejército terminado. Cada fila suma a la de arriba. Los guantes Aurseize costaban ${precio('Aurseize').texto}; lo demás son raras, con la tirada media de los mejores modificadores.</p>
-${tabla(['Rareza', 'Daño que te queda', 'Un grupo cae en'], f.map(x => [h(x.t), '', pc(x.rareza), pc(x.queda * 100), seg(x.cae)]))}
+${tabla(['Rareza', 'Daño que te queda', 'Un grupo cae en'], f.map(x => [h(x.t), x.d, pc(x.rareza), pc(x.queda * 100), seg(x.cae)]))}
 <p>Hasta el ${pc(penultimo.rareza)}, cada grupo te dura casi lo mismo: ${seg(Math.max(.1, penultimo.cae - f[0].cae))} más, como mucho. Las botas, según a qué vayas. Ese último paso te quita otro ${pc((penultimo.queda - ultimo.queda) / penultimo.queda * 100)} del daño, y a cambio corres: unas raras dan hasta un 35\u00a0% de velocidad de movimiento, y los Huesos de Ullr, de un 5 a un 15.</p>
 <p class="nota">¿Vas todavía con el equipo de ${BOLSA.inicio} exaltados? Fusión de huesos ya trae de un 12 a un 20\u00a0% de rareza, y los guantes Aurseize suman de un 40 a un 50 sin quitarte daño.</p>
 <h3>La cara: 20 divinos, 60 de caos y 100 exaltados</h3><p>Parte del ejército final de la guía. ${y(c.partida.map(x => h(x.n > 1 ? `${x.n} ${x.es.replace(/^Ídolo/, 'Ídolos')}` : x.es)))} sumaban ${enDivinos(c.de0).texto}. Encima va esto, y cada fila cuenta lo que gana sobre la anterior:</p>
-${tabla(['Costaba', 'Ganas'], c.pasos.map(x => [h(x.es), '', x.ex ? enDivinos(x.ex).texto : RARA, x.corre ? `corres un ${pc(x.corre)} más` : pc(x.gana)]))}
+${tabla(['Costaba', 'Ganas'], c.pasos.map(x => [h(x.es), x.d, x.ex ? corto(x.ex) : RARA, x.gana ? pc(x.gana) : '·']))}
 <p>Todo junto, un ${pc((c.veces - 1) * 100)} más que el ejército final de la guía, y un grupo cae en ${seg(c.cae)}. Lo que tiene precio sumaba ${enDivinos(c.ex).texto}: el resto de la bolsa, ${enDivinos(c.bolsa - c.ex).texto}, es para las raras.${fuera ? ` Fuera de ella queda la Exigencia del Soberano pálido, que es lo siguiente: un ${pc(fuera.v)} más por ${precio(fuera.en).texto}.` : ''}</p></section>`;
 }
 exports.dinero = dinero;

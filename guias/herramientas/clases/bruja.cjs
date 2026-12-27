@@ -39,7 +39,7 @@ const HIELO_Y_RAYO = {
 const NUCLEO = ['clerigo', 'tormenta', 'bruto', 'osamenta'], CORTEJO = ['clerigo', ['tormenta', 2], 'osamenta', 'eterno'];
 const HUECOS = 9; // de gemas de habilidad. No gastan hueco los guerreros del cetro ni lo que da la ascendencia
 const DE_BALDE = new Set(['guerrero', 'sabueso']);
-/* Los zombis se levantan con la Mano de lágrimas negras, que va en el segundo juego de armas con otro Timbre. Luego se vuelve al primero, con el cetro bueno.
+/* Los zombis se levantan con la Mano de lágrimas negras, que va en el segundo set de armas con otro Timbre. Luego se vuelve al primero, con el cetro bueno.
    No sabemos si entonces suben de nivel. Contamos que no: se quedan sin los que da el cetro. Que siguen vivos al cambiar lo dice quien lo juega: ver la bitácora, 27-12-2026 */
 const SIN_CETRO = e => E.muertos[e].nivel.find(x => x.de === 'cetro').n;
 /* Lo que da cada ascendencia al ejército. infernal: Magus, un sabueso, Carne alterada y Voluntad de Beidat. Es la que más daño da.

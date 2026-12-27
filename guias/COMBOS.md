@@ -35,16 +35,16 @@ El tope es de 10 calaveras de 5 segundos, así que basta un hechizo de dos por s
 
 **Conviene cogerlo en la primera ascendencia.** Es lo que hace Maxroll. Legión de fuego lo deja para después de los tres sabuesos.
 
-### 2. Zombis de balde, en el segundo juego de armas
+### 2. Zombis de balde, en el segundo set de armas
 
-Un cetro malo que solo sirve para levantarlos. El 27-12-2026 había en poe.ninja 86 personajes de nivel 80 o más con él, y 46 lo llevaban en el segundo juego de armas.
+Un cetro malo que solo sirve para levantarlos. El 27-12-2026 había en poe.ninja 86 personajes de nivel 80 o más con él, y 46 lo llevaban en el segundo set de armas.
 
 | | |
 |---|---|
 | Mano de lágrimas negras | Cetro, nivel 26. Levantar zombi no gasta cadáver ni carga, los zombis salen siempre potenciados y duran para siempre. No tiene Espíritu ni da niveles. [Dato] |
-| El truco | Va en el segundo juego de armas. Asigna Levantar zombi a ese juego: al usarla, el juego cambia solo. Levantas los que caben y vuelves a tu cetro. Que siguen en pie lo dicen 40 personajes que tienen otro cetro delante |
-| El mazo | Fíjalo en los dos juegos, con clic derecho sobre el «I» que lleva encima en el inventario, y los zombis saldrán con sus niveles. Es lo que explica Maxroll para el cetro |
-| Las demás tropas | Solo en el juego I, que es donde está el Espíritu del cetro. Al cambiar se van, y vuelven contigo. [Jugando] |
+| El truco | Va en el segundo set de armas. Asigna Levantar zombi a ese set: al usarla, cambias de arma sin tocar nada. Levantas los que caben y vuelves a tu cetro. Que siguen en pie lo dicen 40 personajes que tienen otro cetro delante |
+| El mazo | Fíjalo en los dos sets, con clic derecho sobre el «I» que lleva encima en el inventario, y los zombis saldrán con sus niveles. Es lo que explica Maxroll para el cetro |
+| Las demás tropas | Solo en el set I, que es donde está el Espíritu del cetro. Al cambiar se van, y vuelven contigo. [Jugando] |
 | Umbilicus Immortalis | Cinturón, nivel 24. Tus esbirros no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte. [Dato] Para subir y para los primeros mapas; luego gana un cinturón del Génesis con +2 |
 | Precio | 1,9 y 0,3 orbes exaltados en poe.ninja el 27-12-2026 |
 | Cuántos | 10 zombis, 12 con Ejército prescindible, 13 o 14 con Sacrosanto, desde nivel 67. Sin gastar Espíritu. [Dato] |
@@ -228,7 +228,7 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 ## Qué mirar en el juego
 
 1. Con el Magus y los Espíritus encolerizados activados, anda sin lanzar nada. ¿Salen calaveras?
-2. Levanta zombis con la Mano en el segundo juego de armas y vuelve al primero. ¿Siguen en pie? ¿Les sube el nivel? Y al cambiar de zona, ¿siguen contigo?
+2. Levanta zombis con la Mano en el segundo set de armas y vuelve al primero. ¿Siguen en pie? ¿Les sube el nivel? Y al cambiar de zona, ¿siguen contigo?
 3. Con el Umbilicus puesto, ¿un zombi a punto de morir aguanta? ¿Cuánto tarda en volver a pegar bien?
 4. Con Furia III, ¿el enjambre muestra Furia?
 5. Con el Chamán, ata dos animales distintos y ponles Congregación. ¿Sube el daño en la ficha al sacar el segundo?

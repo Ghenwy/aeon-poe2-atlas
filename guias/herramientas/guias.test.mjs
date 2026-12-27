@@ -430,7 +430,7 @@ test('la Lealtad dice en qué compañero va, en lugar de qué y cuánto cuesta',
 test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son las que faltan', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const [{deEsbirros}, C] = (await Promise.all(['./lista-equipo.cjs', './contenido.cjs'].map(f => import(f)))).map(m => m.default); let n = 0;
   for (const [id, b] of Object.entries(C.builds)) {
-    const joya = b.equipo.find(o => /Exigencia/.test(o.t || '')); if (!joya) continue; const piezas = b.equipo.filter(o => o.inv && o.inv !== 'Offhand2'); n++; // Lo del segundo juego de armas no cuenta: no lo llevas puesto
+    const joya = b.equipo.find(o => /Exigencia/.test(o.t || '')); if (!joya) continue; const piezas = b.equipo.filter(o => o.inv && o.inv !== 'Offhand2'); n++; // Lo del segundo set de armas no cuenta: no lo llevas puesto
     assert.match(joya.t, /Afinidad de liderazgo superior[\s\S]*pide siete piezas con mejoras de esbirros, y con esta lista llevas seis/, id); assert.equal(piezas.filter(deEsbirros).length, 6, id);
     if (/\{septima\}/.test(joya.t)) assert.ok(piezas.some(o => o.u === 'Evergrasping Ring'), id); else assert.match(id, /^cazadora/);
   }
@@ -636,7 +636,7 @@ test('cada ejército de la Bruja dice qué comprar con 30 exaltados, con rareza 
     // Quien levanta zombis lleva las dos piezas que los hacen posibles, y nadie más
     const zombis = ventana.ATLAS.builds[id].ejercito.final.filas.some(f => f.t === 'eterno' && f.uds); for (const n of ['Mano de lágrimas negras', 'Umbilicus Immortalis']) assert.equal(barata.some(f => f[0].startsWith(n)), zombis, `${id}: ${n}`);
     const pc = rareza.map(f => f.slice(1, 3).map(parseFloat)); assert.equal(pc.length, 5, id); pc.reduce((a, b) => { assert.ok(b[0] > a[0] && b[1] <= a[1], `${id}: ${a} y ${b}`); return b; }); assert.deepEqual(pc[0], [0, 100], id);
-    const [, div] = s.match(/Lo que tiene precio sumaba (\d+(?:,\d)?) orbes divinos/); assert.ok(cifra(div) > 5 && cifra(div) < 23, `${id}: ${div}`); assert.ok(cara.some(f => /Mirada de Amanamu/.test(f[0]) && /corres un/.test(f[2])), id); assert.ok(cara.some(f => f[1] === 'sin precio'), id);
+    const [, div] = s.match(/Lo que tiene precio sumaba (\d+(?:,\d)?) orbes divinos/); assert.ok(cifra(div) > 5 && cifra(div) < 23, `${id}: ${div}`); assert.ok(cara.some(f => /Mirada de Amanamu[\s\S]*corres un \d+\s% más/.test(f[0])), id); assert.ok(cara.some(f => f[1] === 'sin precio'), id);
   }
 });
 test('«Cuál elegir según tu dinero» nombra a quien gana en sus propias tablas', () => {

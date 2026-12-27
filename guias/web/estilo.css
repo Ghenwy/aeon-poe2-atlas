@@ -178,7 +178,7 @@ details.tramos{margin-top:14px}
   .apila tr{display:grid;grid-template-columns:1fr auto;gap:3px 18px;padding:12px 0;border-bottom:1px solid #26312e}.apila :is(td,th){padding:0;border:0;grid-column:1/-1}
   .apila .t{grid-area:1/1;font-weight:600}.apila :is(.n,.lado):not([data-t]){grid-area:1/2;max-width:44vw;text-align:right}.apila .n[data-t]{text-align:left}.apila [data-t]::before{content:attr(data-t) ": ";color:var(--ceniza)}.apila [data-l]::after{content:" " attr(data-l);color:var(--ceniza);font-size:16px}
   /* Lo que explica cada fila pasa por debajo de sus cifras, a todo el ancho: al lado se quedaba en una columna de tres palabras */
-  .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal));margin-right:-100vw}.tema .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal) - 36px)}.cuentas.defensas{font-size:15.5px}.cuentas.defensas :is(th,td){padding-left:8px}.cuentas.pares th .en{display:block}
+  .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal));margin-right:-100vw}.tema .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal) - 36px)}.cuentas.defensas{font-size:15.5px}.cuentas.defensas :is(th[scope=col],td){padding-left:8px}.cuentas.pares th .en{display:block}
   #cambiar>.pestanas{display:flex;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
   .pestanas>:has(.retrato){flex:0 0 158px;grid-template-columns:1fr;gap:0;padding:8px 10px 11px;scroll-snap-align:center}
   .pestanas .retrato{grid-row:auto;width:100%;margin-bottom:7px}.pestanas::-webkit-scrollbar{display:none}

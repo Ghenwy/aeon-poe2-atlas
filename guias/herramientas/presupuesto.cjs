@@ -18,7 +18,7 @@ const BARATAS = [
   [['Engarce del cetro', 'Snake Idol', { vel: { n: 10, solo: 'ataque' } }], ['Engarce del cetro', 'Owl Idol', { vel: { n: 10, solo: 'hechizo' } }], ['Engarce del cetro', 'Cat Idol', { crit: 14 }], ['Engarce del cetro', 'Wolf Idol', { danoCrit: 20 }]]
 ], SE_NOTA = .02;
 // Quien levanta zombis lleva siempre las dos piezas que los hacen posibles
-const DE_ZOMBIS = [['Segundo juego de armas', 'Hand of Weeping Black', 'Con ella levantas los zombis'], ['Cinturón', 'Umbilicus Immortalis', 'Con él, los zombis no pueden morir']];
+const DE_ZOMBIS = [['Segundo set de armas', 'Hand of Weeping Black', 'Con ella levantas los zombis'], ['Cinturón', 'Umbilicus Immortalis', 'Con él, los zombis no pueden morir']];
 const combina = l => l.reduce((r, hueco) => r.flatMap(x => [x, ...hueco.map(p => [...x, p])]), [[]]);
 const loPropio = q => Object.fromEntries(Object.entries(q).map(([k, l]) => [k, Array.isArray(l) && k !== 'plan' ? l.filter(x => NO_ES_OBJETO.test(x.de)) : l]));
 const CETRO = Object.fromEntries(Object.entries(E.muertos.campana).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.filter(x => x.de === 'cetro')]));
@@ -35,28 +35,28 @@ function inicio(b, p) {
    La rareza media de lo mejor que puede traer una pieza desde nivel de objeto 47: un 17,5 % de prefijo, solo en casco, amuleto y anillos, y un 16,5 % de sufijo. Aurseize trae de 40 a 50. En casco y amuleto caben los dos sin quitar los niveles de esbirros.
    Cada paso suma al anterior y dice qué pieza del ejército final deja en casa */
 const PREFIJO = 17.5, SUFIJO = 16.5, PASOS = [
-  ['Nada de rareza', 0], ['Guantes Aurseize, y casco y amuleto con los dos modificadores', 45 + 2 * (PREFIJO + SUFIJO)], ['Más un anillo, en el sitio del raro del Génesis', PREFIJO + SUFIJO, 'anillo'],
-  ['Más otro anillo, en el sitio del Agarre eterno', PREFIJO + SUFIJO, 'Evergrasping Ring'], ['Más unas botas rápidas, en el sitio de los Huesos de Ullr', SUFIJO, 'Huesos de Ullr']
+  ['Nada de rareza', '', 0], ['Guantes, casco y amuleto', 'Los guantes, Aurseize. En los otros dos, los dos modificadores de rareza.', 45 + 2 * (PREFIJO + SUFIJO)], ['Y un anillo', 'En el sitio del raro del Génesis.', PREFIJO + SUFIJO, 'anillo'],
+  ['Y el otro anillo', 'En el sitio del Agarre eterno.', PREFIJO + SUFIJO, 'Evergrasping Ring'], ['Y las botas', 'Unas rápidas, en el sitio de los Huesos de Ullr.', SUFIJO, 'Huesos de Ullr']
 ];
 function farmeo(b, p) {
   let rareza = 0, q = p.equipo.final; const S = b.ev.etapa.final, ref = nota(daño(q, p, S));
-  return PASOS.map(([t, n, sin]) => { rareza += n; q = quita(q, [sin]); return { t, rareza: Math.round(rareza), queda: nota(daño(q, p, S)) / ref, ...grupo(b, p, 'final', q) }; });
+  return PASOS.map(([t, d, n, sin]) => { rareza += n; q = quita(q, [sin]); return { t, d, rareza: Math.round(rareza), queda: nota(daño(q, p, S)) / ref, ...grupo(b, p, 'final', q) }; });
 }
 
 /* ---------- La cara ----------
-   Lo que se le suma al ejército final de la guía. en: lo que se compra hecho; sin él, es una rara o algo que se hace, y no hay precio publicado. si: a qué ejército le vale. corre: no da daño, da paso.
+   Lo que se le suma al ejército final de la guía. d: dónde va y para qué. en: lo que se compra hecho; sin él, es una rara o algo que se hace, y no hay precio publicado. si: a qué ejército le vale. corre: no da daño, da paso.
    Los lujos de la guía entran aquí, a competir con lo demás. De lo que tiene precio se queda lo que más sube por cada orbe, mientras quepa */
 const crudo = (q, de) => ({ ...q, vel: (q.vel || []).filter(x => x.de !== de) }), hyrri = q => ({ ...q, plan: q.plan.map(g => g.t === 'guardia' && g.n === 'resto' ? { ...g, sop: g.sop.map(x => x === 'Multishot II' ? "Hyrri's Draw" : x) } : g) });
 const CABEN = 170; // de Inteligencia, en un equipo con las mejores tiradas: ver conChober, en equipo.cjs
 const CARAS = [
-  { es: 'Cetro de augurio raro con crítico y daño crítico, en lugar del traqueteante', si: (b, p) => (p.o.variantes || {}).augurio, pon: q => mezcla(crudo({ ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, critico: MALICIA.final } }, plan: q.plan.filter(g => g.t !== 'guerrero') }, 'cetro'), { crit: [{ de: 'cetro', n: 36 }], danoCrit: [{ de: 'cetro', n: 37 }] }) },
-  { es: 'Anillo del Génesis con crítico, daño crítico y recarga de esbirros, en lugar del de velocidad', pon: q => mezcla(quita(q, ['anillo']), { inc: [{ de: 'anillo', n: 30 }], crit: [{ de: 'anillo', n: 48 }], danoCrit: [{ de: 'anillo', n: 33 }], recarga: [{ de: 'anillo', n: 25 }] }) },
-  { es: 'Levantar zombi a nivel 21, corrompiendo la gema', si: (b, p) => p.equipo.final.plan.some(g => g.t === 'eterno'), pon: q => ({ ...q, plan: q.plan.map(g => g.t === 'eterno' ? { ...g, baja: (g.baja || 0) - 1 } : g) }) },
-  { es: 'Chober Chaber a una mano con Dedos de árbol, en lugar del Timbre de trinchera', en: ['Chober Chaber', 'Treefingers'], si: b => b.conChober && b.conChober <= CABEN, pon: conChober },
-  { es: 'Runa protectora de guardaespaldas en el sitio de un Ídolo del primate: Fervor para tu tropa', en: ['Warding Rune of Bodyguards'], si: b => b.ev.fervor >= 1, pon: q => suma(q, 'Fervor', { vel: 20, inc: -40 }) },
-  { es: 'Tensión de Hyrri en tus Guardias vaal, en lugar de Disparo múltiple II', en: ["Hyrri's Draw"], si: b => b.ev.hyrri >= 1, pon: hyrri },
-  { es: 'Ídolo de Ralakesh en el casco', en: ['Idol of Ralakesh'], pon: q => suma(q, 'Ídolo de Ralakesh', { efi: 8 }) }
-], CORRE = { es: 'Mirada de Amanamu en las botas', en: ["Amanamu's Gaze"], corre: 1 };
+  { es: 'Cetro de augurio raro', d: 'Con crítico y daño crítico, en lugar del traqueteante.', si: (b, p) => (p.o.variantes || {}).augurio, pon: q => mezcla(crudo({ ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, critico: MALICIA.final } }, plan: q.plan.filter(g => g.t !== 'guerrero') }, 'cetro'), { crit: [{ de: 'cetro', n: 36 }], danoCrit: [{ de: 'cetro', n: 37 }] }) },
+  { es: 'Otro anillo del Génesis', d: 'Con crítico, daño crítico y recarga de esbirros, en lugar del de velocidad.', pon: q => mezcla(quita(q, ['anillo']), { inc: [{ de: 'anillo', n: 30 }], crit: [{ de: 'anillo', n: 48 }], danoCrit: [{ de: 'anillo', n: 33 }], recarga: [{ de: 'anillo', n: 25 }] }) },
+  { es: 'Levantar zombi, a nivel 21', d: 'Se consigue corrompiendo la gema.', si: (b, p) => p.equipo.final.plan.some(g => g.t === 'eterno'), pon: q => ({ ...q, plan: q.plan.map(g => g.t === 'eterno' ? { ...g, baja: (g.baja || 0) - 1 } : g) }) },
+  { es: 'Chober Chaber y Dedos de árbol', d: 'A una mano, en lugar del Timbre de trinchera.', en: ['Chober Chaber', 'Treefingers'], si: b => b.conChober && b.conChober <= CABEN, pon: conChober },
+  { es: 'Runa protectora de guardaespaldas', d: 'En el sitio de un Ídolo del primate. Da Fervor a tu tropa.', en: ['Warding Rune of Bodyguards'], si: b => b.ev.fervor >= 1, pon: q => suma(q, 'Fervor', { vel: 20, inc: -40 }) },
+  { es: 'Tensión de Hyrri', d: 'En tus Guardias vaal, en lugar de Disparo múltiple II.', en: ["Hyrri's Draw"], si: b => b.ev.hyrri >= 1, pon: hyrri },
+  { es: 'Ídolo de Ralakesh', d: 'En el casco.', en: ['Idol of Ralakesh'], pon: q => suma(q, 'Ídolo de Ralakesh', { efi: 8 }) }
+], CORRE = { es: 'Mirada de Amanamu', en: ["Amanamu's Gaze"], corre: 1 };
 function cara(b, p) {
   const S = b.ev.etapa.final, mide = q => daño(q, p, S), base = quita(p.equipo.final, ['Ídolo de Ralakesh']), ref = mide(p.equipo.final), partida = b.lista.final.filas.filter(f => f.precio && !CARAS.some(x => x.en && x.en.includes(f.en)) && f.en !== CORRE.en[0]), de0 = partida.reduce((s, f) => s + ex(f.en) * (f.n || 1), 0);
   const valen = [...CARAS, CORRE].filter(x => !x.si || x.si(b, p)).map(x => ({ ...x, ex: x.en ? junta(x.en) : 0 })), sube = (q, x) => nota(mide(x.pon(q))) / nota(mide(q));
@@ -64,7 +64,7 @@ function cara(b, p) {
   let q = valen.filter(x => !x.en).reduce((q, x) => x.pon(q), base), queda = BOLSA.cara - de0 - valen.find(x => x.corre).ex, faltan = valen.filter(x => x.en && !x.corre); const van = valen.filter(x => !x.en || x.corre);
   while (faltan.length) { const [x] = faltan.map(x => [x, Math.log(sube(q, x)) / x.ex]).sort((a, z) => z[1] - a[1])[0]; faltan = faltan.filter(y => y !== x); if (x.ex <= queda && sube(q, x) > 1.005) { van.push(x); q = x.pon(q); queda -= x.ex; } }
   // En la tabla, de lo más barato a lo más caro, y lo que no tiene precio al final: lo que gana cada una sobre la anterior
-  let r = base; const pasos = van.sort((a, z) => !a.en - !z.en || a.ex - z.ex).map(x => { if (x.corre) return { es: x.es, ex: x.ex, corre: Math.min(40, Math.floor(calcula(r, S, p.perfil).espiritu / 15)) }; const gana = (sube(r, x) - 1) * 100; r = x.pon(r); return { es: x.es, ex: x.ex, gana }; });
+  let r = base; const pasos = van.sort((a, z) => !a.en - !z.en || a.ex - z.ex).map(x => { if (x.corre) return { es: x.es, d: `En las botas. No da daño: corres un ${Math.min(40, Math.floor(calcula(r, S, p.perfil).espiritu / 15))} % más.`, ex: x.ex }; const gana = (sube(r, x) - 1) * 100; r = x.pon(r); return { es: x.es, d: x.d, ex: x.ex, gana }; });
   const f = mide(r); return { bolsa: BOLSA.cara, partida: partida.map(f => ({ es: f.es, n: f.n || 1 })), de0, ex: de0 + pasos.reduce((s, x) => s + x.ex, 0), pasos, andando: f.andando, jefe: f.jefe, veces: nota(f) / nota(ref), ...grupo(b, p, 'final', r) };
 }
 module.exports = { BOLSA, enDivinos: x => O.enMoneda(x * D1 / E1), presupuesto: (b, p) => ({ inicio: inicio(b, p), farmeo: farmeo(b, p), cara: cara(b, p) }) };
