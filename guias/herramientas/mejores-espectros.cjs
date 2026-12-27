@@ -53,7 +53,7 @@ const LISTA = [
 const NO = [
   { es: 'Excavador fervoroso', en: 'Zealous Excavator', nota: 'Las cuentas lo ponen arriba, pero se inmola. Mientras revive, no pega nadie.' },
   { es: 'Emboscador del risco', en: 'Crag Leaper', nota: 'Según los datos sería el segundo. En partida pasa más tiempo saltando que pegando. Úsalo de apaño en el acto 2 si tu guía te lo pide, y nada más.' },
-  { es: 'Arbalestero levantado', en: 'Risen Arbalest', nota: 'Las cuentas lo ponen alto, pero va a menos de la cuarta parte de tu paso: lo dejas atrás.' },
+  { es: 'Arbalestero levantado', en: 'Risen Arbalest', nota: 'Las cuentas lo ponen alto, pero va a menos de la cuarta parte de tu paso: lo dejas atrás. Al Mercenario le sirve de apaño hasta sus Guardias, y nada más.' },
   { es: 'Corriente, Escupefuego, Degolladora krell y Demoledor corteza negra', en: 'Riptide, Firebreather, Krell Throatgnasher, Blackbark Demolisher', nota: 'En otras listas salen los primeros, con entre siete y diez veces el daño de una Guardia. Es un fallo: en los datos del juego falta cada cuánto atacan, y Path of Building los pone a pegar treinta veces por segundo.' },
   { es: 'Avispa robasangre', en: 'Bloodthief Wasp', nota: 'La llevan 879 personajes, y casi ninguno en un ejército: la sacrifican para lanzar sus hechizos. Apenas hace daño.' }
 ];

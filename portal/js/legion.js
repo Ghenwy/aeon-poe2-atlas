@@ -385,8 +385,8 @@ void main(){
       }
     }
 
-    // El suelo de la primera fila se apoya en el borde superior del panel de mando.
-    const suelo = (r) => cfg.mando ? cfg.mando.getBoundingClientRect().top - r.top + 6 : r.height * cfg.suelo;
+    // El suelo de la primera fila se apoya en el borde superior del panel de mando. En el móvil el texto va debajo: con una entrada larga, el título taparía las caras.
+    const suelo = (r) => cfg.mando ? cfg.mando.getBoundingClientRect().top - r.top + 6 : Math.min(r.height * cfg.suelo, cfg.titulo && r.width < 760 ? cfg.titulo.getBoundingClientRect().top - r.top + 235 : Infinity);
     // En el móvil la escena se encoge para dejar el texto encima, sobre fondo oscuro.
     const altura = (r, f) => Math.max((suelo(r) / FILAS[3].y) * (r.width < 760 && !cfg.sinTexto ? 0.74 : 1), (r.width * Math.max(f, 1 - f) * 2) / PROPORCION);
     // En un móvil y en una pantalla normal las figuras miden menos de la mitad que su render: basta la mediana, que pesa la mitad
@@ -681,7 +681,7 @@ void main(){
   /* La entrada de una clase: su figura delante de la nave y su tropa detrás, ya en pie. */
   for (const u of document.querySelectorAll(".umbral[data-lider]")) {
     const grupo = GRUPOS[u.dataset.lider], tropa = grupo ? Object.entries(grupo).map(([k, s]) => [k, s.length]) : (u.dataset.tropa ?? "").split(",").filter(Boolean).map((x) => x.split(":")).map(([k, n]) => [k, +n]);
-    const escena = montar(u.querySelector(".escena-fondo"), { foco: grupo ? 0.73 : 0.7, libre: -0.2, suelo: 0.94, sinTexto: true, lider: D[u.dataset.lider] ? u.dataset.lider : null, ...(grupo ? { sitios: grupo } : { plan: tropa }) });
+    const escena = montar(u.querySelector(".escena-fondo"), { foco: grupo ? 0.73 : 0.7, libre: -0.2, suelo: 0.94, titulo: u.querySelector("h1"), sinTexto: true, lider: D[u.dataset.lider] ? u.dataset.lider : null, ...(grupo ? { sitios: grupo } : { plan: tropa }) });
     setTimeout(() => escena.poner(Object.fromEntries(tropa)), 350);
   }
 })();

@@ -2,6 +2,16 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Si pasaste el acto 3 sin capturar a tu tropa
+
+### Guías
+
+- **¿Vas por el acto 4 y no tienes tus Guardias vaal? «A tu nivel» te dice con quién seguir.** Cuántas Hormigas picadoras te caben a cada nivel y qué va en su gema, hasta mapas. Antes daba solo las cuentas de las Guardias, y sus asistencias son para lanzar granadas: a una hormiga no le valen. Está en las siete guías cuya tropa vive al otro lado del portal del tiempo, cada una con la suya.
+
+### Portal · 0.17.6
+
+- En el móvil, el título del bestiario tapa menos a las criaturas.
+
 ## 27-12-2026 · Dónde ponerte para que tu ejército pegue todo lo que puede
 
 ### Guías
