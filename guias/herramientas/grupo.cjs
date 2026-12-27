@@ -9,7 +9,7 @@ const misc = fs.readFileSync(path.join(__dirname, 'datos/pob/Misc.lua'), 'utf8')
 const RAREZA = { n: [1, 1], m: [2.48, 1.26], r: [8, 2.25] }, GRUPO = 'nnnnnnnnnmmr', RADIO = 3, MAS = 1.3, SALTO = 3.5, HIELO = { escala: 2.1, dura: 4, luego: 14, sube: 6 };
 /* Cómo reparte cada tropa sus golpes. id: sus datos, para quien lanza hechizos; fijo: golpes por segundo de quien espera a su recarga. r: radio en metros de lo que estalla; bomba: con Disparo múltiple tira tres, y contamos que dos dan en el mismo.
    paso: velocidad de quien va a golpear; el jugador, sin botas, tiene 37. Sus golpes son sueltos, y con daño colateral alcanzan también a los de al lado.
-   salta: a cuántos más alcanza después del primero; tras: lo que le queda al saltar. estalla y parte: radio de la explosión de cada impacto y qué parte del golpe hace. congela: cuánto más acumula. tarda: segundos hasta el primer golpe */
+   otro: probabilidad de lanzar un proyectil más, que da a otro enemigo. salta: a cuántos más alcanza después del primero; tras: lo que le queda al saltar. estalla y parte: radio de la explosión de cada impacto y qué parte del golpe hace. congela: cuánto más acumula. tarda: segundos hasta el primer golpe */
 const esquirla = (([golpe, explota]) => explota.hit / golpe.hit)(D.partes(D.M.RaisedSkeletonFrostMage, 60, 'FrostBoltSkeletonMageMinion')), LLEGA = .6;
 const golpea = (paso, x) => ({ golpea: 1, tarda: LLEGA * 37 / paso, ...x }), COLATERAL = 1.5, FORMA = {
   guardia: { fijo: .5, r: 1.8, bomba: 1, tarda: 1.5 }, piromano: { id: 'RaisedSkeletonArsonist', r: 1.6, bomba: 1, tarda: LLEGA }, tirador: { id: 'RaisedSkeletonSniper' },
@@ -29,26 +29,30 @@ function atacantes(ejercito, equipo, S = {}) {
     const gema = f.sop.find(x => /^Minion Splash/.test(x)), area = Math.sqrt(1 + ((S.A || 0) + (u.comp ? S.Ka || 0 : 0) + (gema === 'Minion Splash II' ? 20 : 0)) / 100), colateral = s.golpea && (gema || equipo.colateral);
     const a = asistencias(f.sop, u, { e: ejercito.enemigo.andando, clases: ejercito.clases }), rc = recibe('andando', ejercito.enemigo.andando, a.propio), t = u.tipos || { fis: 1 }, lleva = n => f.sop.includes(n);
     const gana = {}; for (const x of equipo.extra || []) if (!x.solo) gana[x.como || 'cao'] = (gana[x.como || 'cao'] || 0) + x.n / 100 * (x.base ? t[x.base] || 0 : 1);
-    const parte = x => ((t[x] || 0) + (gana[x] || 0) + (a.gana[x] || 0)) * a.por[x] * rc[x], p = u.dps(ejercito.nivelEsbirro), ritmo = s.fijo || (s.id ? D.dano(D.M[s.id], ejercito.nivelEsbirro).libre.rate : p.ritmo) * (1 + f.velAndando / 100) * a.velMas + (s.id ? 0 : p.ritmoCd), n = Math.round(f.uds * (u.uso || 1)), tres = s.bomba && f.sop.some(x => /^Multishot/.test(x));
-    return { t: f.t, n, cada: 1 / ritmo, golpe: f.andando / (n * ritmo * (tres ? 2 : 1)), hielo: parte('fri') / TIPOS.reduce((q, x) => q + parte(x), 0), congela: s.congela || 1, tarda: s.tarda || 0, r: s.r && s.r * area, tiros: tres ? 3 : 1, estalla: colateral ? COLATERAL * area : s.estalla && s.estalla * area, parte: colateral ? 1 : s.parte,
+    const parte = x => ((t[x] || 0) + (gana[x] || 0) + (a.gana[x] || 0)) * a.por[x] * rc[x], p = u.dps(ejercito.nivelEsbirro), ritmo = s.fijo * f.vuelve || (s.id ? D.dano(D.M[s.id], ejercito.nivelEsbirro).libre.rate : p.ritmo) * (1 + f.velAndando / 100) * a.velMas + (s.id ? 0 : p.ritmoCd), n = Math.round(f.uds * (u.uso || 1)), tres = s.bomba && f.sop.some(x => /^(Multishot|Hyrri)/.test(x)), proy = u.proyectil ? (equipo.proyectiles || []).reduce((q, x) => q + x.n, 0) / 100 : 0, dan = (tres ? 2 : 1) * (s.bomba ? 1 + proy / (tres ? 3 : 1.5) : 1);
+    return { t: f.t, n, cada: 1 / ritmo, golpe: f.andando / (n * ritmo * dan), hielo: parte('fri') / TIPOS.reduce((q, x) => q + parte(x), 0), congela: s.congela || 1, tarda: s.tarda || 0, r: s.r && s.r * area, tiros: tres ? 3 : 1, otro: proy, estalla: colateral ? COLATERAL * area : s.estalla && s.estalla * area, parte: colateral ? 1 : s.parte,
       salta: s.salta === undefined ? undefined : s.salta + (lleva('Chain III') || lleva('Pierce III') ? 2 : 0), tras: lleva('Chain III') ? .6 : lleva('Pierce III') ? .8 : 1, circulo: lleva('Wildshards II') ? .25 : 0 };
   });
 }
 /* Devuelve la media de muchos grupos: cae, segundos hasta que muere el último; libres, la suma de los segundos en que cada monstruo está vivo y puede moverse; quietos, qué parte de su vida pasan congelados; congela, a cuántos antes de que mueran; raro, en cuántos grupos se congela el raro.
    Con la misma semilla sale siempre lo mismo */
-function contra(tropas, nivel, { grupo = GRUPO, radio = RADIO, mas = MAS, veces = 200 } = {}) {
+// estalla: { p, parte, r }, la probabilidad de que un monstruo estalle al morir, qué parte de su vida reparte y a cuántos metros llega
+function contra(tropas, nivel, { grupo = GRUPO, radio = RADIO, mas = MAS, veces = 200, estalla } = {}) {
   let semilla = 12345; const azar = () => (semilla = semilla * 16807 % 2147483647) / 2147483647, lejos = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), R = { cae: 0, libres: 0, quietos: 0, congela: 0, raro: 0 };
   for (let v = 0; v < veces; v++) {
-    const M = [...grupo].map(k => { const g = 2 * Math.PI * azar(), d = radio * Math.sqrt(azar()); return { k, x: d * Math.cos(g), y: d * Math.sin(g), vida: VIDA[nivel - 1] * RAREZA[k][0] * mas, umbral: UMBRAL[nivel - 1] * RAREZA[k][1], lleva: 0, hasta: 0, inmune: 0 }; }), cola = tropas.flatMap(q => Array.from({ length: q.n }, () => ({ q, t: azar() * q.cada + q.tarda })));
+    const M = [...grupo].map(k => { const g = 2 * Math.PI * azar(), d = radio * Math.sqrt(azar()); return { k, x: d * Math.cos(g), y: d * Math.sin(g), vida: VIDA[nivel - 1] * RAREZA[k][0] * mas, toda: VIDA[nivel - 1] * RAREZA[k][0] * mas, umbral: UMBRAL[nivel - 1] * RAREZA[k][1], lleva: 0, hasta: 0, inmune: 0 }; }), cola = tropas.flatMap(q => Array.from({ length: q.n }, () => ({ q, t: azar() * q.cada + q.tarda })));
     let vivos = M, t = 0;
     const da = (m, q, parte) => { if (m.vida <= 0) return; const golpe = q.golpe * parte; m.vida -= golpe; if (t < m.hasta) return; m.lleva += golpe * q.hielo * q.congela * HIELO.escala / (m.umbral * (t < m.inmune ? HIELO.sube : 1)); if (m.lleva >= 1) { m.lleva = 0; m.hasta = t + HIELO.dura; m.inmune = m.hasta + HIELO.luego; if (m.vida > 0) { R.congela++; if (m.k === 'r' && !m.ya) { m.ya = 1; R.raro++; } } } };
     while (vivos.length) {
       const e = cola.reduce((a, b) => b.t < a.t ? b : a), { q } = e, pasa = e.t - t; for (const m of vivos) { const quieto = Math.max(0, Math.min(e.t, m.hasta) - t); R.quietos += quieto; R.libres += pasa - quieto; } t = e.t; e.t += q.cada;
       const o = vivos[Math.floor(azar() * vivos.length)], impacta = (m, parte) => { da(m, q, parte); if (q.estalla) for (const w of vivos) if (w !== m && lejos(w, m) <= q.estalla) da(w, q, parte * q.parte); };
-      if (q.r) for (let i = 0; i < q.tiros; i++) { const g = 2 * Math.PI * azar(), c = i ? { x: o.x + 1.6 * Math.cos(g), y: o.y + 1.6 * Math.sin(g) } : o; for (const m of vivos) if (lejos(m, c) <= q.r) da(m, q, 1); }
+      if (q.r) for (let i = 0, tiros = q.tiros + (q.otro && azar() < q.otro ? 1 : 0); i < tiros; i++) { const g = 2 * Math.PI * azar(), c = i ? { x: o.x + 1.6 * Math.cos(g), y: o.y + 1.6 * Math.sin(g) } : o; for (const m of vivos) if (lejos(m, c) <= q.r) da(m, q, 1); }
       else { const ya = new Set([o]); let u = o; impacta(o, 1); for (let i = 0; i < (q.salta || 0); i++) { const s = vivos.filter(m => !ya.has(m) && lejos(m, u) <= SALTO).sort((a, b) => lejos(a, u) - lejos(b, u))[0]; if (!s) break; ya.add(s); u = s; impacta(s, q.tras); }
+        if (q.otro && vivos.length > 1 && azar() < q.otro) { const s = vivos.filter(m => m !== o); impacta(s[Math.floor(azar() * s.length)], 1); }
         // Ocho proyectiles más, uno de cada cuatro lanzamientos: contamos que da la mitad
         if (q.circulo && azar() < q.circulo) for (let i = 0; i < 4; i++) impacta(vivos[Math.floor(azar() * vivos.length)], 1); }
+      // El que muere puede estallar, y si con eso cae otro, también
+      if (estalla) for (let cae = vivos.filter(m => m.vida <= 0 && !m.fuera); cae.length; cae = vivos.filter(m => m.vida <= 0 && !m.fuera)) for (const m of cae) { m.fuera = 1; if (azar() < estalla.p) for (const w of vivos) if (w.vida > 0 && lejos(w, m) <= estalla.r) w.vida -= m.toda * estalla.parte; }
       vivos = vivos.filter(m => m.vida > 0);
     }
     R.cae += t;

@@ -1,29 +1,64 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AEON PoE2 · Atlas. Ejércitos de invocaciones para Path of Exile 2</title>
-<meta name="description" content="Elige ejército, reparte tus puntos, busca los objetos y no te dejes mejoras en la campaña. Todo lo que necesita un invocador de Path of Exile 2, en español y sin cuenta.">
+<title>AEON PoE2 · Tu compañero para Path of Exile 2</title>
+<meta name="description" content="Qué ejército llevar, dónde gastar cada punto, qué recoger del suelo y hacia dónde seguir. En la web y encima del juego, en español y sin cuenta.">
 <link rel="stylesheet" href="css/aeon.css">
-<link rel="stylesheet" href="css/portal.css"></head>
+<link rel="stylesheet" href="css/portal.css">
+<noscript><style>.herramienta[hidden]{display:grid!important}</style></noscript></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="../optimizador/index.html">Optimizador</a><a href="filtros.html">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="bestiario.html">Bestiario</a></nav></header>
 <main id="contenido" data-espina>
-<section class="portada">
-<div class="escena" id="escena"></div>
-<div class="lema"><h1>Que peleen ellos</h1>
-<p>Ejércitos de invocaciones para Path of Exile&nbsp;2: cuál llevar, dónde gastar los puntos, qué objetos buscar y por dónde ir.</p>
-<div class="acciones"><a class="boton" id="empezar" href="../guias/index.html">Elegir ejército</a><a class="boton hueco" href="#empieza">Por dónde empiezo</a></div></div>
-<div class="mando marco" id="mando">
- <div class="orbe" id="orbe"><canvas width="220" height="220" aria-hidden="true"></canvas><output id="espiritu-v" for="espiritu">0</output></div>
- <div class="canal">
-  <div class="elige"><button class="redondo" type="button" data-paso="-1" aria-label="Ejército anterior">‹</button><p aria-live="polite"><a id="ejercito" href="../guias/clases/bruja.html"></a><span id="total"></span></p><button class="redondo" type="button" data-paso="1" aria-label="Ejército siguiente">›</button></div>
-  <label for="espiritu">Espíritu para gastar</label>
-  <input type="range" id="espiritu" min="0" max="650" value="0">
-  <div class="etapas" id="etapas" role="group" aria-label="Con el equipo de"></div></div>
- <div class="tropas" role="group" aria-label="Tropas en pie"></div>
- <div class="parte"><p class="menor" id="mando-nota"></p><div id="medidas"></div></div></div>
+<section class="umbral frontis" data-escena="portada" data-luz="brasa"><div class="escena-fondo" aria-hidden="true"></div>
+<div class="lema"><h1>No juegues a&nbsp;ciegas</h1>
+<p class="entrada">Tu compañero para Path of Exile&nbsp;2. Te dice qué ejército llevar, dónde gastar cada punto, qué recoger del suelo y hacia dónde seguir.</p>
+<div class="acciones"><a class="boton" id="empezar" href="#empieza">Por dónde empiezo</a></div></div>
+<nav class="puertas" aria-label="Lo que hay en AEON">
+<div><h2>Antes de jugar</h2><ul>
+<li><a href="#guias"><img src="img/puertas/guias.webp" width="520" height="440" alt=""><b>Guías</b><span>Qué ejército llevar</span></a></li>
+<li><a href="#optimizador"><img src="img/puertas/optimizador.webp" width="520" height="440" alt=""><b>Optimizador</b><span>Dónde va tu próximo punto</span></a></li>
+<li><a href="#filtros"><span class="etiquetas" aria-hidden="true"><i class="botin unico">Cetro traqueteante</i><i class="botin runa">Ídolo del primate</i></span><b>Filtros</b><span>Qué recoger del suelo</span></a></li>
+</ul></div>
+<div><h2>Mientras juegas</h2><ul>
+<li><a href="#pathfinder"><img src="img/puertas/pathfinder.webp" width="520" height="440" alt=""><b>PathFinder</b><span>Qué te queda en la campaña</span></a></li>
+<li><a href="#companion"><img src="img/puertas/companion.webp" width="520" height="440" alt=""><b>Companion</b><span>Te acompaña encima del juego</span></a></li>
+<li><a href="#brujula"><img src="img/puertas/brujula.webp" width="520" height="440" alt=""><b>Brújula</b><span>Hacia dónde seguir</span><small class="sello">En pruebas</small></a></li>
+</ul></div>
+</nav>
 </section>
-<div class="remate" aria-hidden="true"></div>
+<section class="seccion" id="herramientas"><div class="dentro"><h2 class="oculto">Cómo se usa</h2>
+<div class="herramientas">
+<article class="herramienta" id="guias" hidden>
+<div class="ventana"><img src="img/ventanas/guias.webp" width="1200" height="720" alt="La página de la Bruja: sus ejércitos, ordenados por nota" loading="lazy"></div>
+<h3>Guías</h3><p>Los ejércitos de nueve clases: cuánto mata cada uno y cómo se lleva.</p>
+<ol class="como"><li>Elige tu clase. Sus ejércitos salen ordenados por nota.</li><li>Abre uno y verás solo el suyo: gemas, equipo, árbol y cómo se juega.</li><li>Descarga su archivo y el árbol del juego te marcará cada pasiva.</li></ol>
+<div class="acciones"><a class="boton chico" href="../guias/index.html">Abrir las guías</a></div></article>
+<article class="herramienta" id="optimizador" hidden>
+<div class="ventana"><img src="img/ventanas/optimizador.webp" width="1200" height="720" alt="El optimizador con una Bruja de 45 puntos: en oro lo gastado y en verde el siguiente" loading="lazy"></div>
+<h3>Optimizador del árbol</h3><p>Dónde va tu próximo punto, y por qué.</p>
+<ol class="como"><li>Elige <b>Client.txt</b>, el registro que escribe el juego, o di cuántos puntos llevas.</li><li>En el árbol, lo tuyo sale en oro y lo que toca, en verde.</li><li>Debajo tienes lo que viene después, qué atributo elegir y si te compensa devolver algo.</li></ol>
+<div class="acciones"><a class="boton chico" href="../optimizador/index.html">Abrir el optimizador</a></div></article>
+<article class="herramienta" id="filtros" hidden>
+<div class="ventana"><ul class="suelo"><li><b class="botin unico">Cetro traqueteante</b><span>El único que pide tu guía</span></li><li><b class="botin nivel">Cetro traqueteante</b><span>Con niveles de esbirros</span></li><li><b class="botin duda">Cetro traqueteante</b><span>Sin identificar, puede traerlos</span></li><li><b class="botin runa">Ídolo del primate</b><span>Runas, ídolos y joyas que usas</span></li></ul></div>
+<h3>Filtros de objetos</h3><p>Lo que piden las guías de tu clase, marcado en el suelo.</p>
+<ol class="como"><li>Descarga el de tu clase.</li><li>Cópialo en la carpeta del juego.</li><li>Elígelo en Opciones, Juego, Filtro de objetos.</li></ol>
+<div class="acciones"><a class="boton chico" href="filtros.html">Elegir mi filtro</a></div></article>
+<article class="herramienta" id="pathfinder" hidden>
+<div class="ventana"><img src="img/ventanas/pathfinder.webp" width="1200" height="720" alt="PathFinder en Terrenos de caza: el desvío a Villafrey y la lista de lo que te dejas" loading="lazy"></div>
+<h3>PathFinder</h3><p>Las mejoras permanentes de la campaña: cuáles te faltan, dónde están y cómo llegar.</p>
+<ol class="como"><li>Ábrelo en la web. No hay que instalar nada.</li><li>Elige tu <b>Client.txt</b> y se marca solo lo que ya tienes.</li><li>Sigue la lista: primero lo que tienes a mano y después lo que más te da.</li></ol>
+<div class="acciones"><a class="boton chico" href="../pathfinder/index.html">Abrir PathFinder</a></div></article>
+<article class="herramienta" id="companion">
+<div class="ventana"><img src="img/ventanas/companion.webp" width="1200" height="720" alt="La ventana compacta de PathFinder encima de una escena de ejemplo" loading="lazy"></div>
+<h3>Companion</h3><p>PathFinder en pequeño, encima del juego. Te acompaña mientras juegas.</p>
+<ol class="como"><li>Descarga PathFinder para Windows y elige tu <b>Client.txt</b> una vez.</li><li>Pon el juego en ventana sin bordes, pulsa <b>Compactar</b> y déjalo a un lado.</li><li>Juega. Marca lo que el juego deja apuntado, avisa de lo que dejas atrás y, si quieres, te dice la siguiente pasiva.</li></ol>
+<div class="acciones"><a class="boton chico" href="../pathfinder/index.html#programa">Descargar para Windows</a></div></article>
+<article class="herramienta" id="brujula" hidden>
+<div class="ventana"><img src="img/ventanas/brujula.webp" width="1200" height="720" alt="Una brújula de bronce encima de un mapa viejo" loading="lazy"></div>
+<h3>Brújula</h3><p>Mira tu mapa y te señala por dónde seguir. <small class="sello">En pruebas</small></p>
+<ol class="como"><li>Abre el mapa del juego, como siempre, con <kbd>TAB</kbd>.</li><li>Si le has dado permiso, el Companion lo mira y busca la salida.</li><li>Una flecha te dice hacia dónde ir, encima del juego.</li></ol>
+<p class="menor">Todavía se equivoca, así que no viene en la descarga. Llegará al Companion cuando acierte jugando.</p></article>
+</div><p class="menor de-paso">Nada pide cuenta, y lo que se lee de tu juego no sale de tu equipo.</p></div></section>
 <section class="seccion" id="empieza"><div class="dentro"><h2>¿Por dónde vas?</h2>
 <p>Elige tu momento de la partida y sigue el camino.</p>
 <div class="etapas" id="momentos" role="group" aria-label="Momento de la partida" hidden><button type="button" data-momento="empiezo">Empiezo</button><button type="button" data-momento="campana">En campaña</button><button type="button" data-momento="mapas">En mapas</button></div>
@@ -32,7 +67,7 @@
 <li><a href="../guias/manual.html#build"><span class="medalla" data-emblema="arbol"></span><b>Cárgalo en el juego</b><span>Un archivo, y el árbol del juego te marca cada pasiva.</span><small>Guías, Cómo se hace</small></a></li>
 <li><a href="filtros.html"><span class="medalla" data-emblema="botin"></span><b>Pon el filtro de tu clase</b><span>Lo que te sirve brilla en el suelo.</span><small>Filtros</small></a></li>
 <li><a href="../pathfinder/index.html"><span class="medalla" data-emblema="jugar"></span><b>Juega con PathFinder al lado</b><span>Te dice qué mejoras no puedes dejarte atrás.</span><small>PathFinder</small></a></li>
-</ol></section>
+</ol><p class="aviso" id="primero" hidden></p><p class="menor de-paso">¿Primera partida? Aquí tienes <a href="../guias/manual.html#palabras">las palabras que vas a leer</a>, en una línea cada una.</p></section>
 <section class="tramo-ruta" data-ruta="campana"><h3>Estoy en la campaña</h3><ol class="ruta-pasos">
 <li id="a-tu-nivel"><a href="../guias/index.html"><span class="medalla" data-emblema="jugar"></span><b>Mira qué toca a tu nivel</b><span>Pon tu nivel en tu guía: tropa, gemas y objetos de hoy.</span><small>Guías</small></a></li>
 <li><a href="../optimizador/index.html"><span class="medalla" data-emblema="arbol"></span><b>Gasta bien tu siguiente punto</b><span>Lee tu personaje y te dice cuál es, y por qué.</span><small>Optimizador</small></a></li>
@@ -46,6 +81,22 @@
 <li><a href="../guias/index.html#ranking"><span class="medalla" data-emblema="aguante"></span><b>Que los grupos no te toquen</b><span>Qué ejércitos los paran antes, y cómo aguanta cada clase.</span><small>Guías</small></a></li>
 </ol></section>
 </div></section>
+<div class="remate" aria-hidden="true"></div>
+<section class="portada" id="hueste">
+<div class="escena" id="escena"></div>
+<div class="lema"><h2>Que peleen ellos</h2>
+<p>Elige un ejército, gasta su Espíritu y mira quién va contigo y cuánto mata.</p>
+<div class="acciones"><a class="boton" href="../guias/index.html">Ver todas las guías</a></div></div>
+<div class="mando marco" id="mando">
+ <div class="orbe" id="orbe"><canvas width="220" height="220" aria-hidden="true"></canvas><output id="espiritu-v" for="espiritu">0</output></div>
+ <div class="canal">
+  <div class="elige"><button class="redondo" type="button" data-paso="-1" aria-label="Ejército anterior">‹</button><p aria-live="polite"><a id="ejercito" href="../guias/clases/bruja.html"></a><span id="total"></span></p><button class="redondo" type="button" data-paso="1" aria-label="Ejército siguiente">›</button></div>
+  <label for="espiritu">Espíritu para gastar</label>
+  <input type="range" id="espiritu" min="0" max="650" value="0">
+  <div class="etapas" id="etapas" role="group" aria-label="Con el equipo de"></div></div>
+ <div class="tropas" role="group" aria-label="Tropas en pie"></div>
+ <div class="parte"><p class="menor" id="mando-nota"></p><div id="medidas"></div></div></div>
+</section>
 <section class="seccion" id="clases"><div class="dentro"><h2>Elige tu clase</h2>
 <ul class="plantel">
 <li><a href="../guias/clases/bruja.html"><img src="img/legion/lamina-invocadora.webp" width="480" height="640" alt="" loading="lazy"><b>Bruja</b><span data-cuantos="bruja"></span></a></li>
@@ -59,35 +110,6 @@
 <li><a href="../guias/clases/duelista.html"><img src="img/legion/lamina-estandarte.webp" width="480" height="640" alt="" loading="lazy"><b>Duelista</b><span data-cuantos="duelista"></span></a></li>
 </ul>
 <p class="menor">La Sombra no está: su camino no lleva ejército.</p></div></section>
-<section class="seccion" id="herramientas"><div class="dentro"><h2>Cómo funciona cada herramienta</h2>
-<p>Ninguna pide cuenta, y nada de lo que leen sale de tu equipo.</p>
-<div class="herramientas">
-<article class="herramienta" id="optimizador">
-<div class="ventana"><img src="img/ventanas/optimizador.webp" width="1200" height="720" alt="El optimizador con una Bruja de 45 puntos: en oro lo gastado y en verde el siguiente" loading="lazy"></div>
-<h3>Optimizador del árbol</h3><p>Dónde va tu próximo punto, y por qué.</p>
-<ol class="como"><li>Elige <b>Client.txt</b>, el registro que escribe el juego, o di cuántos puntos llevas.</li><li>En el árbol, lo tuyo sale en oro y lo que toca, en verde.</li><li>Debajo tienes lo que viene después, qué atributo elegir y si te compensa devolver algo.</li></ol>
-<div class="acciones"><a class="boton chico" href="../optimizador/index.html">Abrir el optimizador</a></div></article>
-<article class="herramienta" id="pathfinder">
-<div class="ventana"><img src="img/ventanas/pathfinder.webp" width="1200" height="720" alt="PathFinder en Terrenos de caza: el desvío a Villafrey y la lista de lo que te dejas" loading="lazy"></div>
-<h3>PathFinder</h3><p>Las mejoras permanentes de la campaña: cuáles te faltan, dónde están y cómo llegar.</p>
-<ol class="como"><li>Ábrelo en la web. No hay que instalar nada.</li><li>Elige tu <b>Client.txt</b> y se marca solo lo que ya tienes.</li><li>Sigue la lista: primero lo que tienes a mano y después lo que más te da.</li></ol>
-<div class="acciones"><a class="boton chico" href="../pathfinder/index.html">Abrir PathFinder</a></div></article>
-<article class="herramienta" id="companion">
-<div class="ventana"><img src="img/ventanas/companion.webp" width="1200" height="720" alt="La ventana compacta de PathFinder encima de una escena de ejemplo" loading="lazy"></div>
-<h3>Companion</h3><p>PathFinder en pequeño, encima del juego. Te acompaña mientras juegas.</p>
-<ol class="como"><li>Descarga PathFinder para Windows y elige tu <b>Client.txt</b> una vez.</li><li>Pon el juego en ventana sin bordes, pulsa <b>Compactar</b> y déjalo a un lado.</li><li>Juega. Marca lo que el juego deja apuntado, avisa de lo que dejas atrás y, si quieres, te dice la siguiente pasiva.</li></ol>
-<div class="acciones"><a class="boton chico" href="../pathfinder/index.html#programa">Descargar para Windows</a></div></article>
-<article class="herramienta" id="filtros">
-<div class="ventana"><ul class="suelo"><li><b class="botin unico">Cetro traqueteante</b><span>El único que pide tu guía</span></li><li><b class="botin nivel">Cetro traqueteante</b><span>Con niveles de esbirros</span></li><li><b class="botin duda">Cetro traqueteante</b><span>Sin identificar, puede traerlos</span></li><li><b class="botin runa">Ídolo del primate</b><span>Runas, ídolos y joyas que usas</span></li></ul></div>
-<h3>Filtros de objetos</h3><p>Lo que piden las guías de tu clase, marcado en el suelo.</p>
-<ol class="como"><li>Descarga el de tu clase.</li><li>Cópialo en la carpeta del juego.</li><li>Elígelo en Opciones, Juego, Filtro de objetos.</li></ol>
-<div class="acciones"><a class="boton chico" href="filtros.html">Elegir mi filtro</a></div></article>
-</div></div></section>
-<section class="seccion" id="ranking"><div class="dentro"><h2>Los que más matan</h2>
-<p>La nota es la media de cuatro medidas, y en cada una 100 es el mejor de todas las clases.</p>
-<ol class="candidatos" id="mejores"></ol>
-<p class="acciones"><a class="boton hueco" href="../guias/index.html#ranking">Ver todos, por orden</a></p>
-<p class="menor">Son cálculos, no pruebas en partida. <a href="../guias/metodo.html">Cómo se hacen</a>.</p></div></section>
 <section class="puerta friso-puerta" id="bestiario"><div class="friso" aria-hidden="true">
 <img src="img/legion/lamina-guardia.webp" width="480" height="640" alt="" loading="lazy">
 <img src="img/legion/lamina-cosechador.webp" width="480" height="640" alt="" loading="lazy">

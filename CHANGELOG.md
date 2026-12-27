@@ -2,6 +2,38 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Todo lo que hace AEON, de un vistazo
+
+### Portal · 0.23.0
+
+- **La [portada](https://ghenwy.github.io/aeon-poe2-atlas/) ya no se abre con un ejército, sino con todo lo que hay.** Seis puertas iguales. Para antes de jugar, guías, optimizador y filtros. Para mientras juegas, PathFinder, el Companion y la brújula. Toca una y verás su foto, cómo se usa en tres pasos y el botón para abrirla.
+- **La brújula ya tiene su sitio**, y dice que está en pruebas y que todavía no viene en la descarga.
+- La entrada es el camino de PathFinder, con nuestra tropa junto a la hoguera. La aguja de la brújula sigue a tu puntero.
+- El ejército que se levanta está más abajo, en «[Que peleen ellos](https://ghenwy.github.io/aeon-poe2-atlas/#hueste)», con todos sus mandos. Se descarga cuando te acercas, así que la portada se abre antes.
+- «Los que más matan» queda en el [índice de guías](https://ghenwy.github.io/aeon-poe2-atlas/guias/index.html#ranking), donde ya estaba la lista entera. La portada ocupa un tercio menos en el móvil.
+
+## 27-12-2026 · Diez zombis que no cuestan Espíritu, y cuánto dinero pide cada ejército
+
+### Guías
+
+- **Zombis en el segundo set de armas.** La Mano de lágrimas negras, un cetro de unos dos orbes exaltados, levanta diez zombis que no gastan Espíritu ni caducan. No hace falta pelear con ella: los levantas y vuelves a tu cetro. Casi cualquier ejército de la Bruja puede añadirlos, y su guía dice cuánto gana.
+- **[Hueste impía](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-liche), rehecha con ellos**, es ahora el ejército de más nota de todas las clases. **[Los que no mueren](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis)** hace casi lo mismo con el Magus maldiciendo por ti, y es por donde empezaríamos, porque no obliga a capturar nada.
+- **[Cortejo fúnebre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-cortejo), nuevo.** Magos de escarcha, zombis y Guardias vaal: un solo personaje para mapas y para jefes.
+- **«Con cuánto dinero»**, en los once ejércitos de la Bruja: qué comprar con 30 exaltados para la build entera, cuánta rareza cabe para farmear y qué daño te cuesta, y en qué orden gastar 20 divinos. Eliges tu bolsa una vez y cada guía se abre por ella.
+- **«Cuál elegir según tu dinero»**, en la página de la Bruja: los once, con la misma bolsa.
+- El aquelarre lleva dos Guardias vaal en lugar del Bruto y mejora en tres de las cuatro medidas. Los demás ejércitos de esqueletos llevan una desde los primeros mapas, y su guía te avisa de capturarla al pasar por el acto 3.
+- El 100 de cada medida es ahora de los ejércitos nuevos, así que bajan las cifras de los demás. No es que peguen menos.
+- Todo está calculado y sin probar en partida. Que los zombis siguen en pie al cambiar de arma se ve en los personajes que ya lo hacen.
+
+## 27-12-2026 · Para tu primera partida
+
+### Guías
+
+- **[Palabras que vas a leer](https://ghenwy.github.io/aeon-poe2-atlas/guias/manual.html#palabras)**: Espíritu, presencia, linaje, unción y doce más, en una línea cada una y con enlace a donde se explican. La portada las enlaza en el camino de quien empieza.
+- El [índice de guías](https://ghenwy.github.io/aeon-poe2-atlas/guias/) abre ya en «Elige tu clase», con las primeras a la vista. Antes repetía la entrada de la portada y había que bajar.
+- **¿No sabes cuál? Se te dice uno**, y por qué: [Los que no mueren](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis), de Bruja. Sale en la portada, en el índice y en su clase, donde lleva el sello «Para empezar».
+- El ejército que no entra entre los diez de su clase se nombra debajo de la lista. Antes solo se llegaba a él desde otro.
+
 ## 27-12-2026 · Cada cosa en su tema
 
 ### Guías

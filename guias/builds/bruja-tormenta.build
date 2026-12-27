@@ -657,7 +657,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad: no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad: no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 15 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
@@ -837,7 +837,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Qué criatura va en ella a cada nivel: del 34 al 42, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 43, Guardia vaal (Utzaal).\nEspectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Disparo múltiple les da dos granadas más. Si el juego no te deja ponerles Deliberación, usa Adaptación al caos: los datos dicen que la admiten, pero no hemos visto a nadie que la lleve. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 21 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 6,7 orbes divinos el 27-12-2026. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 10 % del daño.",
+   "additional_text": "Qué criatura va en ella a cada nivel: del 34 al 42, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 43, Guardia vaal (Utzaal).\nEspectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Disparo múltiple les da dos granadas más. Si el juego no te deja ponerles Deliberación, usa Adaptación al caos: los datos dicen que la admiten, pero no hemos visto a nadie que la lleve. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 22 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 8,2 orbes divinos el 27-12-2026. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 11 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
@@ -1362,7 +1362,7 @@
     100
    ],
    "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 17 % más de daño, y contra jefes, un 12 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 18 % más de daño, y contra jefes, un 13 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
   },
   {
    "inventory_id": "Offhand1",

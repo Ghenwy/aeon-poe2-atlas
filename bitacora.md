@@ -1010,3 +1010,70 @@ Plegar no bastaba: abierto, el tema de las gemas de Legión vaal medía nueve pa
 **Medido.** La web publicada, en un móvil modesto con 4G: todas las páginas se ven en alrededor de un segundo. PathFinder daba un salto de 0,28 al cargar, y su hilo ya lo ha corregido.
 
 **Sin comprobar.** Un teléfono de verdad. El dedo está probado con los gestos táctiles de Chromium: en horizontal gira y en vertical desplaza la página.
+
+## 27-12-2026 · Cerrar la Bruja: la pieza que faltaba
+
+**Lo que pidió Ghenwy.** Antes de pasar a otra clase, buscar por nuestra cuenta dos o tres builds de esbirros que nadie esté contando: una para jefes, una para mapas y farmear, y una mixta. Con una versión de inicio, de 30 exaltados por la build entera, y otra cara, de 20 divinos, 60 orbes de caos y 100 exaltados. Y mirar a fondo los cuatro ejércitos que perdían en todo.
+
+**La pieza.** La Mano de lágrimas negras levanta zombis sin Espíritu, sin cadáver y sin fecha de caducidad, pero es un cetro sin Espíritu ni niveles. Hasta ahora la guía peleaba con ella puesta y pagaba ese precio siempre. En el segundo set de armas solo se paga mientras levantas.
+
+- **¿Siguen vivos al volver al primero?** Ninguna guía lo cuenta. Lo hacen pensar los personajes: el 27-12-2026 había en poe.ninja 86 de nivel 80 o más con la Mano, 46 la llevaban en el segundo set y 40 de ellos tenían otro cetro delante. De los 46, 37 llevan Levantar zombi, con un nivel de gema mediano de 28 y 347 de Espíritu; quienes pelean con ella se quedan en 124.
+- **En qué set va la gema.** En los dos. La guía llegó a decir que solo en el segundo, y era un mal consejo: con los lobos de Acometida, varios hilos del foro oficial, de antes de la 1.0, cuentan que se van al cambiar si su gema está en uno solo ([uno](https://www.pathofexile.com/forum/view-thread/3895719), [otro](https://www.pathofexile.com/forum/view-thread/3897951)). Con zombis no lo cuenta nadie, y la guía lo dice. No cambia ninguna cuenta: ocupa el mismo hueco, pide los mismos atributos y sigue sin gastar Espíritu.
+- **Lo que no sabemos, en contra.** Si los zombis suben de nivel al volver al cetro bueno: contamos que no, y se quedan sin los que da el cetro que lleves. El plan solo dice qué pieza no les llega (`sin`), y el motor hace la resta: escrita a mano falló cuatro veces, en la bolsa de inicio, en el prisma, en la subida y al medir cuánto vale el cetro, que en los tres ejércitos de zombis parecía dar entre 5 y 15 puntos más. Pegan ocho de cada diez segundos. Con las dos cosas, y aunque pegaran uno de cada cinco, Los que no mueren sigue por delante de Legión vaal contra un jefe.
+- El mazo se puede fijar en los dos sets, así que sus niveles sí cuentan. Lo explica Maxroll para el cetro.
+
+**Qué ha salido.** Dos builds y media, no tres. Las tres llevan los zombis, y la mixta gana también en mapas.
+
+| Ejército | Campaña | Andando | Grupos | Jefes | Nota |
+|---|---:|---:|---:|---:|---:|
+| Hueste impía, rehecha (Liche) | 100 | 100 | 29 | 100 | 82 |
+| Cortejo fúnebre, nueva | 91 | 68 | 86 | 67 | 78 |
+| Los que no mueren, rehecha | 91 | 98 | 35 | 89 | 78 |
+| Legión vaal, la mejor hasta hoy | 67 | 69 | 36 | 68 | 60 |
+
+- Cortejo fúnebre junta los magos de Frost Thunder, los zombis y unas pocas Guardias. En poe.ninja nadie manda un ejército de Magos de escarcha con la Mano; cuatro la juntan con Guardias vaal.
+- Se probó a cambiar cada acompañante por otro, uno a uno: ninguno da más. El árbol común de la Infernalista vale para las dos.
+- El 100 de las medidas ha cambiado de dueño, así que bajan las cifras de todas las clases. El orden entre ellas, no.
+
+**Los cuatro que perdían en todo.**
+
+- **Hueste impía** pasa de última a primera.
+- **El aquelarre** sube un 14 % andando con dos Guardias en el hueco del Bruto, y deja a los grupos un 19 % menos de tiempo.
+- **Furia de huesos y Legión de fuego** no tienen arreglo siendo ellas mismas. De unas 10.000 combinaciones, la mejor siempre acaba quitándoles la tropa y convirtiéndose en Cortejo fúnebre. Con la mitad del Espíritu en lo suyo ganan alrededor de un 10 %. Lo que las salva son los zombis: un 48 y un 74 % más. Sale como la primera de sus mejoras.
+- Una Guardia suelta también en mapas da entre un 13 y un 19 % andando a los ejércitos de esqueletos. Las guías avisan de capturarla al pasar por Utzaal.
+
+**Presupuestos.** `presupuesto.cjs` prueba todas las combinaciones de piezas baratas que caben en 30 exaltados, y para la cara compra por lo que sube cada orbe. Las raras no tienen precio publicado y van aparte. Con 20 divinos, para mapas gana Cortejo fúnebre y para jefes, Hueste impía. Con 30 exaltados mandan Los que no mueren y Hueste impía, empatados andando y contra grupos; contra jefes gana Hueste impía por 11 puntos. La primera cuenta decía otra cosa: Codex vio, al revisar la propuesta, que esa bolsa llevaba puesta la Voluntad de Beidat, que es de la cuarta ascendencia y pide nivel 75, y que a los zombis les quitaba los tres niveles del cetro de mapas en lugar de los dos del de campaña. Sin la Voluntad, los ejércitos de Infernalista pierden unos 72 de Espíritu ese día, y el Liche se queda igual. En la segunda vuelta encontró otra: el Prisma de creencia daba a los zombis seis niveles en lugar de dos, porque les devolvía los del cetro. Prometía entre un 39 y un 56 % más, y da entre un 10 y un 12. De la rareza salió algo útil: hasta un 181 % cuesta un 15 % del daño, y cada grupo dura una décima más.
+
+**Los espectros, contra un grupo.** Los datos no traen el área de sus ataques, así que se calculó al revés: a cuántos de los doce monstruos tendría que alcanzar cada golpe para igualar a la Guardia vaal con el mismo Espíritu. De 549 criaturas, 516 pedirían más de doce. De las demás, solo tres piden menos de ocho, y son de golpe suelto.
+
+**Descartado, con su cifra.**
+
+- **Pacto de K'Tash**, en lugar de la Voluntad de Beidat: un 8 % más de daño para todos, que es más o menos lo que dan los 80 de Espíritu.
+- **El cinturón que da Arconte de los no muertos**: entre un 8 y un 12 % contra jefes de media, a cambio de lanzar ofrendas sin parar.
+- **Sacrificio con Ritual profano**: tus propios esqueletos sirven de cadáver y salen tres zombis cada dos segundos. Un 29 % contra jefes, con las manos ocupadas. La Mano da más y no pide nada.
+- **Exhumar lanzado por otra gema**, al esquivar o con un tótem: gasta 100 de Espíritu y sale lo mismo que a mano.
+- **Legión infernal III**: su quemadura no se acumula de un esbirro a otro, y una sola no compensa el hueco.
+- **Ruptura del alma**, para que los monstruos estallen al morir: a un grupo le quita entre nada y un 9 % del tiempo.
+
+**Sin comprobar.** Nada de esto se ha jugado. En el juego hay que mirar si los zombis siguen al cambiar de zona, si suben de nivel al volver al cetro bueno y si las tropas del primer set vuelven solas al cambiar.
+
+**Para las clases que quedan.** El Cronomante lleva 21 de los 46 personajes que hacen el cambio de arma, y al Legionario gemita la calidad de Levantar zombi le da más zombis. Son las dos primeras pistas.
+
+## 27-12-2026 · Una portada que no parece solo de builds (portal 0.23.0)
+
+**Lo que pidió Ghenwy.** Le gusta cómo se ve, pero la portada se abría con el ejército que se levanta y daba la impresión de que todo esto es una guía de builds. «Es MUCHO más», con el Companion y la brújula.
+
+**Qué ha cambiado.**
+
+- Lo primero son seis puertas del mismo tamaño, en dos grupos: antes de jugar y mientras juegas. Al tocar una sale debajo su foto, sus tres pasos y su botón. Sustituye a la sección de herramientas, que estaba a cinco pantallas de móvil de la entrada.
+- El ejército baja a la mitad de la página, con sus mandos intactos. Su escena no se descarga hasta que te acercas.
+- «Los que más matan» sale de la portada. Estaba también en el índice de guías.
+- En el móvil, la página pasa de 9,2 pantallas a 6.
+
+**La ilustración.** La nave con la tropa decía «ejércitos», pusiera lo que pusiera el título. La del camino de PathFinder ya tenía la brújula y el mapa, y le faltaba el ejército: `portada.py` coloca nueve de nuestros renders junto a la hoguera, los apaga y les pone la luz del fuego en el lado que mira hacia ella. La escena con profundidad es la misma, así que la aguja sigue al puntero.
+
+**Decidido.** La brújula tiene puerta, con el sello «En pruebas», sin botón y diciendo que no viene en la descarga. Su foto es la de la ilustración, porque todavía no hay una de verdad que enseñar.
+
+**Descartado.** Un menú con el Companion en lugar del Bestiario: el Companion no tiene página propia, y su sitio es la de PathFinder. Y abrir cada herramienta con un solo toque: quien llega nuevo no sabe todavía qué es, y quien ya la conoce la tiene en el menú.
+
+**Sin comprobar.** Un teléfono de verdad, y si a alguien que llega nuevo le quita la impresión.

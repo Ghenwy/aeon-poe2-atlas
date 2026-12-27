@@ -1,7 +1,25 @@
 (() => {
   const $ = (id) => document.getElementById(id), guia = (id) => `../guias/clases/${ATLAS.builds[id].clase}.html#${id}`;
 
-  /* Escena y panel, con los ejércitos que ya tienen las cuatro medidas. Se empieza por el que diga ?e=, por el tuyo o por el de fuego, y se pasa revista con las flechas. */
+  /* Las seis puertas de la entrada. Debajo se ve cómo se usa la que toques, una cada vez, y un enlace a una de ellas también la abre */
+  const puertas = [...document.querySelectorAll(".puertas a")], fichas = [...document.querySelectorAll(".herramienta")];
+  function abrir(id) {
+    for (const f of fichas) f.hidden = f.id !== id;
+    for (const p of puertas) p.hash === `#${id}` ? p.setAttribute("aria-current", "true") : p.removeAttribute("aria-current");
+  }
+  function delEnlace() {
+    const ficha = fichas.find((f) => `#${f.id}` === location.hash);
+    if (!ficha) return;
+    abrir(ficha.id);
+    ficha.scrollIntoView();
+  }
+  for (const p of puertas) p.onclick = () => abrir(p.hash.slice(1));  // antes de que el navegador vaya hacia ella
+  addEventListener("hashchange", delEnlace);
+  document.querySelector(".herramientas").classList.add("una");
+  abrir("companion");
+  delEnlace();
+
+  /* El ejército que se levanta, con los que ya tienen las cuatro medidas. Se empieza por el que diga ?e=, por el tuyo o por el de fuego, y se pasa revista con las flechas. */
   const ids = ATLAS.clases.flatMap((c) => c.builds).filter((id) => Ejercito.MEDIDAS.every(([k]) => ATLAS.builds[id][k] !== null));
   const lee = (clave) => { try { return JSON.parse(localStorage.getItem(clave)) || {}; } catch { return {}; } };
   /* Por dónde ibas: el nivel que pusiste en una guía o el de tu personaje en el optimizador, lo último de los dos */
@@ -17,13 +35,16 @@
     parada.href = aTuNivel;
     parada.querySelector("span:not(.medalla)").textContent = `${ATLAS.builds[tuyo.guia].n}, nivel ${tuyo.nivel}: tropa, gemas y objetos de hoy.`;
   }
-  const escena = Legion.montar($("escena"), { foco: 0.655, libre: -0.34, mando: $("mando"), lider: Ejercito.manda(ATLAS.builds[inicial]), plan: Ejercito.plan(ATLAS.builds[inicial]) });
-  const mando = Mando.montar(escena, {
-    ids, inicial,
-    alCambiar(ej, id) { $("ejercito").textContent = ej.n; $("ejercito").href = guia(id); },
+  /* Está a media página: se prepara cuando te acercas y se levanta, una sola vez, cuando ya lo tienes delante */
+  const cuando = (margen, hacer) => new IntersectionObserver(([e], yo) => { if (e.isIntersecting) { yo.disconnect(); hacer(); } }, { rootMargin: margen }).observe($("hueste"));
+  cuando("700px", () => {
+    const escena = Legion.montar($("escena"), { foco: 0.655, libre: -0.34, mando: $("mando"), lider: Ejercito.manda(ATLAS.builds[inicial]), plan: Ejercito.plan(ATLAS.builds[inicial]) });
+    const mando = Mando.montar(escena, {
+      ids, inicial,
+      alCambiar(ej, id) { $("ejercito").textContent = ej.n; $("ejercito").href = guia(id); },
+    });
+    cuando("-45% 0px", () => setTimeout(mando.llenar, 300));
   });
-  // El ejército se levanta una sola vez, cuando ya se ha leído el título.
-  setTimeout(mando.llenar, 700);
 
   /* Por dónde vas. Cada momento tiene su camino, y se empieza por el tuyo si sabemos tu nivel. La línea une las medallas, estén en fila o una debajo de otra */
   const rutas = [...document.querySelectorAll("[data-ruta]")], momentos = [...document.querySelectorAll("[data-momento]")];
@@ -48,20 +69,19 @@
   }
   ver(!tuyo ? "empiezo" : tuyo.nivel < 65 ? "campana" : "mapas");
 
+  /* A quien no sabe cuál coger se le dice uno, y por qué. La frase es la de las guías */
+  const primero = ids.find((id) => ATLAS.builds[id].empieza);
+  if (primero) {
+    const b = ATLAS.builds[primero];
+    $("primero").innerHTML = `<span>¿No sabes cuál? Empieza por <a href="${guia(primero)}">${b.n}</a>, de ${Ejercito.clase(b)}. ${b.empieza}</span>`;
+    $("primero").hidden = false;
+  }
+
   /* Cuántos ejércitos tiene cada clase */
   for (const e of document.querySelectorAll("[data-cuantos]")) {
     const { length } = ATLAS.clases.find((c) => c.id === e.dataset.cuantos).builds;
     e.textContent = length > 1 ? `${length} ejércitos` : "Un ejército";
   }
-
-  /* Los de mejor nota y, detrás, quien no llega pero es el mejor en algo */
-  const CORTA = { campana: ["Campaña", "c", "en campaña"], andando: ["Andando", "", "andando"], grupo: ["Grupos", "d", "contra grupos"], jefe: ["Jefes", "b", "contra jefes"] }, MEDIDAS = Object.entries(CORTA);
-  const porNota = [...ids].sort((a, b) => ATLAS.builds[b].nota - ATLAS.builds[a].nota), primeros = porNota.slice(0, 5), mejorEn = (id) => MEDIDAS.filter(([k]) => ATLAS.builds[id][k] === 100);
-  $("mejores").innerHTML = [...primeros, ...porNota.slice(5).filter((id) => mejorEn(id).length)].map((id, i) => {
-    const b = ATLAS.builds[id], [t] = Ejercito.orden(b).propias;
-    return `<li><a href="${guia(id)}"><span class="puesto">${i < 5 ? i + 1 : ""}</span><span class="retrato" style="--f:var(--${Ejercito.TROPAS[t].luz})"><img src="img/legion/retrato-${Ejercito.enRetrato(t)}.webp" width="300" height="170" alt="" loading="lazy"></span><span class="nombre"><b>${b.n}</b><span>${Ejercito.clase(b)} · ${b.tropa}</span>${mejorEn(id).map(([, [, , n]]) => `<span class="sello propia">La mejor ${n}</span>`).join(" ")}</span><span class="para">${b.para}</span>` +
-      `<span class="cuatro">${MEDIDAS.map(([k, [n, s]]) => `<span><small>${n}</small> <b>${b[k]}</b><span class="barra ${s}" style="--v:${b[k]}%"></span></span>`).join("")}</span><span class="media"><small>Nota</small> <b>${b.nota}</b></span></a></li>`;
-  }).join("");
 
   /* Lo que llevas en PathFinder. Está en la misma web, así que su progreso se lee aquí sin cuentas ni servidores. Sus guiones solo bajan si hay algo guardado.
      Las reglas son las de su panel: solo cuenta lo que la campaña ya ha dejado atrás. Un perfil sin registro solo sabe su zona */

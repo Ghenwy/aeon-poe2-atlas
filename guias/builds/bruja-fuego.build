@@ -299,7 +299,7 @@
   },
   {
    "id": "attributes83",
-   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Señor de los horrores\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Señor de los horrores\nElige Destreza"
   },
   {
    "id": "intelligence51",
@@ -577,7 +577,7 @@
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
    "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Guardia vaal. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "level_interval": [
-    87,
+    65,
     100
    ],
    "support_skills": [
@@ -642,10 +642,10 @@
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
    "level_interval": [
-    87,
+    65,
     100
    ],
-   "additional_text": "Desde el nivel 87.\nEspectro: Guardia vaal. Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma.",
+   "additional_text": "Desde el nivel 65.\nEspectro: Guardia vaal. Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma. Con cuatro en lugar de una, a cambio de alguno de los tuyos, haces un 28 % más andando y un 16 % más contra jefes: la gema es la misma.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",
@@ -707,7 +707,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad: no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad: no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 15 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",

@@ -2,7 +2,7 @@
 
 Ejércitos de esbirros para Path of Exile 2, estudiados clase a clase. Se abre con doble clic en `index.html`: no necesita servidor ni instalación.
 
-Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**, con diez; el **Druida**, con cuatro de animales; la **Cazadora**, con dos de bestias domadas; la **Exploradora**, con uno de hormigas y lobos; la **Hechicera**, con dos que acompañan a un genio de arena; el **Mercenario**, con dos de granaderos, uno por ascendencia; el **Guerrero**, con dos de soldados de terracota, también uno por ascendencia, y el **Monje**, con uno que arde con las llamas que él deja. El **Duelista** tiene una guía. Si queda una clase por estudiar, se apunta en `estudio`, dentro de `herramientas/contenido.cjs`, y sale en el índice.
+Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**, con once; el **Druida**, con cuatro de animales; la **Cazadora**, con dos de bestias domadas; la **Exploradora**, con uno de hormigas y lobos; la **Hechicera**, con dos que acompañan a un genio de arena; el **Mercenario**, con dos de granaderos, uno por ascendencia; el **Guerrero**, con dos de soldados de terracota, también uno por ascendencia, y el **Monje**, con uno que arde con las llamas que él deja. El **Duelista** tiene una guía. Si queda una clase por estudiar, se apunta en `estudio`, dentro de `herramientas/contenido.cjs`, y sale en el índice.
 
 ## Criterio
 
@@ -37,6 +37,7 @@ Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**,
 | Las demás builds | `plan-calculo.cjs` para el cálculo y `contenido.cjs` para los textos |
 | El equipo de referencia, y qué asistencias se llevan mientras subes | `equipo.cjs`. `TRAMOS` dice en qué nivel cae cada gema sin tallar y cuántos engarces hay |
 | Qué objetos se recomiendan | Las piezas de `equipo` en `textos/` y `contenido.cjs`. El orden, los modificadores, los precios y el filtro salen solos: `lista-equipo.cjs` junta esas piezas con el equipo de referencia, y falla si no llevan lo mismo |
+| Qué se compra con cada bolsa | Las piezas y las dos bolsas, en `presupuesto.cjs`. El reparto y los precios salen solos. Por ahora, solo en la Bruja |
 | Los precios | Ninguno se escribe a mano. `precios.cjs` los baja de poe.ninja. En un texto, `{cuesta:Trenchtimbre}` y `{hoy}` |
 | Cómo se reparten los atributos | `atributos.cjs` |
 | Qué ejército cabe a cada nivel hasta mapas: desde cuándo pelea cada tropa, cuál hace su papel hasta entonces y cuándo da su Espíritu cada jefe. Y hasta qué nivel no cuenta la cuarta ascendencia, en `CUARTA`. De ahí salen «¿Vas bien?» y «A tu nivel» | `subida.cjs` |

@@ -88,7 +88,7 @@ function evalua(id) {
   const joyas = base ? perdidas(G, seq, etapa.final, s => nota(mide(final, s))) : [];
   if (joyas.length) mejoras.push({ n: `Zafiro perdido en el tiempo en el punto ${joyas[0].punto}, en lugar de uno raro`, v: ((100 + joyas[0].v) / (100 + joyas[0].rara) - 1) * 100 });
   // Prisma de creencia: de 1 a 3 niveles a una sola habilidad. Contamos 2, en la tropa que más los agradece, y que ocupa el hueco de un zafiro raro
-  const prisma = base && etapa.final.J ? final.plan.filter(g => CON_PRISMA(TROPAS[g.t])).map(g => ({ t: g.t, v: sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, nivel: (x.nivel || ejercito.final.nivel) + 2 } : x) }, { ...etapa.final, J: etapa.final.J - 1 }) })).sort((a, c) => c.v - a.v)[0] : null;
+  const prisma = base && etapa.final.J ? final.plan.filter(g => CON_PRISMA(TROPAS[g.t])).map(g => ({ t: g.t, v: sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, sube: (x.sube || 0) + 2 } : x) }, { ...etapa.final, J: etapa.final.J - 1 }) })).sort((a, c) => c.v - a.v)[0] : null;
   // El de los espectros vale para cualquiera que hayas capturado, y el de las bestias, para cualquiera que hayas domado
   if (prisma) { const u = TROPAS[prisma.t]; prisma.a = /^Espectro: /.test(u.es) ? 'los espectros' : u.pct ? 'las bestias domadas' : nom(u.en) || u.es; if (prisma.v >= 3) mejoras.push({ n: `Prisma de creencia con +2 a ${prisma.a}, en lugar de un zafiro`, v: prisma.v }); }
   // La gema de linaje que más cambia la cuenta: las tres granadas de Disparo múltiple, sin que pierdan fuerza. Solo donde las Guardias son la tropa gruesa
@@ -118,6 +118,8 @@ function evalua(id) {
   // deja: a qué tropas quita el hueco de gema quien los tiene todos llenos
   if (base && !final.plan.some(g => g.t === 'estandarte')) variantes.estandarte = compara(conEstandarte(final, b.deja));
   if (final.nivel.some(x => x.de === 'Trenchtimbre')) variantes.chober = compara(conChober(final));
+  // Los zombis de la Mano: no gastan Espíritu y van en el hueco del comodín
+  if (variantes.zombis) mejoras.push({ n: 'Diez zombis levantados con la Mano de lágrimas negras, en el segundo set de armas', en: 'Hand of Weeping Black', v: (Math.sqrt((1 + variantes.zombis.andando / 100) * (1 + variantes.zombis.jefe / 100)) - 1) * 100 });
   // Qué vale cada modificador al domar, en la bestia única y en otra cualquiera, partiendo de bestias que no traen ninguno
   const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
   // Cuánto baja el ejército si te separas de él, y si además el enjambre no alcanza a nadie. La presencia llega a 4 metros, más lo que la agrande el árbol

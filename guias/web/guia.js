@@ -1,13 +1,13 @@
 // Lo que el 27-12-2026 se mudó al manual. Quien llegue con un enlace de antes acaba en su sitio nuevo
 (() => { const id = location.hash.slice(1); if (['comprar', 'gemas', 'genesis', 'uncion', 'espiritu', 'build', 'filtro'].includes(id) && !document.getElementById(id)) location.replace((location.pathname.includes('/clases/') ? '../' : '') + 'manual.html#' + id); })();
-// La lista de objetos enseña una etapa cada vez y se acuerda de la tuya en todas las guías. Sin JavaScript se ven las tres seguidas.
-(() => {
-  const CLAVE = 'aeon-etapa', listas = [...document.querySelectorAll('[data-equipo]')], etapas = ['campana', 'mapas', 'final'];
+// La lista de objetos enseña una etapa cada vez, y lo que comprar con tu dinero, una bolsa. Se acuerdan de la tuya en todas las guías. Sin JavaScript se ve todo seguido.
+for (const [caja, CLAVE, etapas] of [['equipo', 'aeon-etapa', ['campana', 'mapas', 'final']], ['dinero', 'aeon-bolsa', ['inicio', 'rareza', 'cara']]]) {
+  const listas = [...document.querySelectorAll(`[data-${caja}]`)];
   const lee = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } }, guarda = e => { try { localStorage.setItem(CLAVE, e); } catch {} };
   const muestra = e => { for (const l of listas) { for (const b of l.querySelectorAll('[data-etapa]')) b.setAttribute('aria-pressed', b.dataset.etapa === e); for (const p of l.querySelectorAll('[data-panel]')) p.hidden = p.dataset.panel !== e; } };
   for (const l of listas) { const barra = l.querySelector('.etapas'); barra.hidden = false; barra.addEventListener('click', ev => { const b = ev.target.closest('[data-etapa]'); if (b) { guarda(b.dataset.etapa); muestra(b.dataset.etapa); } }); }
   if (listas.length) muestra(etapas.includes(lee()) ? lee() : etapas[0]);
-})();
+}
 // Las gemas, las de tu tramo. Se empieza por el de tu nivel, si lo has puesto en alguna guía de la clase, y se acuerda de lo que elijas. Sin JavaScript salen los dos
 (() => {
   const CLAVE = 'aeon-tramo', listas = [...document.querySelectorAll('[data-gemas]')]; if (!listas.length) return;

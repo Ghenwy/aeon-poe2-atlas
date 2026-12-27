@@ -52,8 +52,8 @@ function subida(id, seq, niveles = NIVELES, sinCruzar = false) {
   return niveles.map(n => {
     const antes = n < dia, tramo = TRAMOS.findLast(t => t.desde <= n && (t.n < 4 || n >= CUARTO)), G = grafoFijo(b.clase, { ...b.op, ...(n < SEGUNDA ? { titan: 0 } : {}) }), S = antes ? {} : seq.slice(0, puntos(n)).reduce((s, i) => suma(s, G.st[G.ix[String(i)]]), {});
     let q = b.equipo.campana;
-    // La Mano de lágrimas negras llega con los zombis, y la armadura normal del Herrero, con la segunda ascendencia: hasta entonces, el equipo de todos
-    if ((id === 'bruja-zombis' && n < llega('eterno')) || (id === 'guerrero-herrero' && n < SEGUNDA)) q = { ...q, nivel: todos.nivel, espiritu: todos.espiritu, pctEspiritu: [] };
+    // La armadura normal del Herrero llega con la segunda ascendencia: hasta entonces, el equipo de todos
+    if (id === 'guerrero-herrero' && n < SEGUNDA) q = { ...q, nivel: todos.nivel, espiritu: todos.espiritu, pctEspiritu: [] };
     // La Cazadora del zoo cambia el cetro por la Efigie de Sylvan en cuanto puede: trae su lobo
     const efigie = b.equipo.mapas.espiritu.find(x => x.de === 'Efigie de Sylvan' && pide(x.de) <= n); if (efigie) q = { ...q, espiritu: q.espiritu.map(x => x.de === 'cetro' ? efigie : x) };
     // La Runa de la floración solo da eficiencia con Sabiduría de los maji, la segunda ascendencia del Chamán. Su Espíritu, desde el primer día

@@ -8,7 +8,7 @@
      fondo.medir({ x, y, ancho, alto }); fondo.pintar(segundos, vida); fondo.camara -> { x, y, z } en metros
 
    La que se monta sola queda en la entrada, para cambiarle la luz: entrada.escena.teñir(Aeon.color(entrada, "--luz")).
-   Escenas: "nave", la catedral del portal, y "camino", la ilustración de PathFinder. La profundidad no se guarda
+   Escenas: "nave", la catedral del portal; "camino", la ilustración de PathFinder, y "portada", la misma con nuestra tropa. La profundidad no se guarda
    en una imagen: la nave se calcula con las mismas medidas de herramientas/3d/nave.py y el camino, con siluetas.
    Sin WebGL2, o con las luces apagadas, se queda la imagen fija que pone aeon.css. */
 (() => {
@@ -127,7 +127,8 @@ vec3 pinta(vec2 p,vec2 q,float s){
 
   const ESCENAS = {
     nave: { fotos: ["img/legion/nave_f.webp", "img/legion/nave_h.webp"], w: 2.5, y: 0.45, luz: NAVE, camara: [0.34, 0.09, 1.9], ascuas: [0.5, 0.98] },
-    camino: { fotos: ["img/pathfinder.jpg"], w: 3, y: 0.55, luz: CAMINO, camara: [1, 0.5, 1], ascuas: [0.406, 0.84] },
+    camino: { fotos: ["img/pathfinder.jpg"], w: 3, x: [0.72, 0.6], y: 0.55, luz: CAMINO, camara: [1, 0.5, 1], ascuas: [0.406, 0.84] },
+    portada: { fotos: ["img/portada.webp"], w: 3, x: [0.38, 0.64], y: 0.55, luz: CAMINO, camara: [1, 0.5, 1], ascuas: [0.406, 0.84] },
   };
 
   // Pavesas que suben, con su sitio en la escena: las cercanas son grandes y van deprisa.
@@ -236,7 +237,7 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
       if (r) { rect = r; return; }
       // Como «cover», pero con el punto de interés donde diga foco. Sobra algo por los lados para el paralaje.
       const f = W < 760 ? 0.5 : foco, alto = Math.max(H * 1.06, escena === "nave" ? (W * Math.max(f, 1 - f) * 2.08) / D.w : (W * 1.05) / D.w), ancho = alto * D.w;
-      rect = { ancho, alto, x: escena === "nave" ? W * f - ancho / 2 : (W - ancho) * (W < 760 ? 0.72 : 0.6), y: (H - alto) * D.y };
+      rect = { ancho, alto, x: escena === "nave" ? W * f - ancho / 2 : (W - ancho) * D.x[+(W >= 760)], y: (H - alto) * D.y };
     }
     /* La familia que manda. Con brasa la nave arde como en el render; con otra, toma su color. */
     function teñir(rgb, directo) {

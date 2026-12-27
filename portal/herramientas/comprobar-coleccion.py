@@ -131,6 +131,12 @@ def comprobar_ejercitos(t, reducido):
     espanol = gema.inner_text()
     t.locator('#bruja-liche [data-nombres]').click()
     assert gema.inner_text() == gema.get_attribute('data-en') != espanol
+    # Con cuánto dinero: una bolsa cada vez, y sigue siendo la tuya al pasar a otro ejército
+    t.evaluate("location.hash = 'bruja-liche-dinero'")
+    t.locator('#bruja-liche-dinero [data-etapa=cara]').click()
+    t.evaluate("location.hash = 'bruja-cortejo-dinero'")
+    t.locator('#bruja-cortejo-dinero').wait_for()
+    assert t.locator('#bruja-cortejo-dinero [data-panel]:visible').count() == 1 and t.locator('#bruja-cortejo-dinero [data-panel=cara]').is_visible()
     # Y se vuelve a la lista
     t.locator('.volver a').click()
     t.locator('.candidatos').wait_for()
@@ -173,12 +179,24 @@ def comprobar_nivel(t, reducido):
 
 
 def comprobar_portada(t, reducido):
+    # Lo primero son las seis puertas. La tropa, que pesa, no baja hasta que te acercas a ella
+    assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/legion\\/\\w+_[fh]\\.webp/.test(r.name))"), 'La entrada baja la tropa antes de tiempo'
+    puertas = t.locator('.puertas a')
+    assert puertas.count() == 6 and t.locator('.herramienta:visible').count() == 1
+    # Cada una enseña debajo cómo se usa lo suyo, y se ve una cada vez
+    for puerta in puertas.all():
+        cual = puerta.get_attribute('href')
+        puerta.click()
+        assert t.locator('.herramienta:visible').count() == 1 and t.locator(cual).is_visible() and puerta.get_attribute('aria-current') == 'true', cual
+        t.wait_for_function('cual => { const { top } = document.querySelector(cual).getBoundingClientRect(); return top > -4 && top < innerHeight * .6; }', arg=cual)  # y lleva hasta ella
+    # Un enlace de fuera también la abre
+    t.evaluate("location.hash = 'optimizador'")
+    t.locator('#optimizador').wait_for()
+    t.locator('#hueste').scroll_into_view_if_needed()
     t.locator('.escena.lista').wait_for()
-    assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/(escarcha|lobo|avispa)\\d_/.test(r.name))"), 'La portada carga modelos que no usa'
     ejercitos = t.evaluate("""Object.values(ATLAS.builds).filter(b => ['campana', 'andando', 'grupo', 'jefe'].every(k => b[k] !== null))
         .map(b => [b.n, b.ejercito.final.filas.reduce((s, f) => s + (f.t === 'osamenta' ? 0 : f.uds), 0)])""")
-    # Los cinco de mejor nota y, detrás, quien no llega pero es el mejor en algo: entre todos están los cuatro mejores
-    assert t.locator('#mejores li').count() >= 5 and t.locator('#mejores .sello').count() == 4
+    assert t.locator('#primero a').is_visible()  # quien no sabe cuál elegir ve uno recomendado
     # Quien llega nuevo empieza por el primer camino. Se ve uno cada vez, y su línea pasa por las cuatro medallas
     for momento in ('empiezo', 'campana', 'mapas'):
         if momento != 'empiezo':
@@ -186,7 +204,7 @@ def comprobar_portada(t, reducido):
         assert t.locator('[data-ruta]:visible').count() == 1 and t.locator(f'[data-ruta={momento}]').is_visible()
         t.wait_for_function(f"document.querySelector('[data-ruta={momento}] .hecho')?.getAttribute('d').split('L').length === 4")
     assert t.locator('.plantel li').count() == 9 and 'ejércitos' in t.locator('[data-cuantos=bruja]').inner_text()
-    # El ejército se levanta solo al poco de abrir. Después, la flecha los enseña todos y vuelve al primero.
+    # El ejército se levanta solo cuando lo tienes delante. Después, la flecha los enseña todos y vuelve al primero.
     t.wait_for_function("document.querySelector('#espiritu').value !== '0'")
     vistos = {}
     for _ in ejercitos:
@@ -209,7 +227,8 @@ def comprobar_portada(t, reducido):
     # Quien vuelve se encuentra su ejército y un botón a lo que le toca. Manda lo último: aquí, lo que puso a mano
     recargar_con(t, """localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, ejercito: 'bruja-liche', leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Witch', nivel: 30 }] }));
         localStorage.setItem('aeon-nivel', JSON.stringify({ Druid: { nivel: 42, guia: 'druida-jauria', cuando: +new Date('2026/12/27') } }))""")
-    assert t.locator('#ejercito').get_attribute('href').endswith('druida.html#druida-jauria')
+    t.locator('#hueste').scroll_into_view_if_needed()
+    t.wait_for_function("document.querySelector('#ejercito').getAttribute('href').endsWith('druida.html#druida-jauria')")
     assert t.locator('#empezar').inner_text() == 'Seguir a nivel 42'
     assert t.locator('[data-ruta=campana]').is_visible() and 'nivel 42' in t.locator('#a-tu-nivel').inner_text()
     t.locator('#empezar').click()
@@ -223,6 +242,7 @@ def comprobar_portada(t, reducido):
 
 # Con todo abierto, qué se sale por la derecha de su tema. La página lo recorta, así que mirar solo su ancho no lo encuentra
 SE_SALE = """() => { for (const d of document.querySelectorAll('.tema, .tema details')) d.open = true;
+    for (const p of document.querySelectorAll('.tema :is([data-panel], [data-tramo])')) p.hidden = false;
     return [...document.querySelectorAll('.tema>div :is(p,span,td,th,li,h3,h4,h5,b,dd,dt,img)')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && !e.closest('.oculto,.visor') && r.right > e.closest('.tema>div').getBoundingClientRect().right + 1; }).slice(0, 3).map((e) => e.closest('.tema').id + ': ' + e.textContent.trim().slice(0, 40)); }"""
 
 PAGINAS = {

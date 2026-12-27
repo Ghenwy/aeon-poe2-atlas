@@ -127,6 +127,20 @@ test('la portada y los filtros enseñan todas las clases, en el orden de las gu�
   assert.equal(ATLAS.clases.length, 9); assert.ok(portada.includes('Nueve clases.')); assert.ok(portada.includes('La Sombra no está: su camino no lleva ejército.'));
 });
 
+// AEON es bastante más que builds, y la entrada tiene que decirlo. Lo pidió Ghenwy el 27-12-2026
+test('la portada abre con seis puertas iguales, y cada una explica lo suyo en tres pasos', () => {
+  const grupos = [...portada.matchAll(/<div><h2>([^<]+)<\/h2><ul>([\s\S]*?)<\/ul>/g)].map(([, n, l]) => [n, [...l.matchAll(/<a href="#(\w+)">/g)].map(([, id]) => id)]);
+  assert.deepEqual(grupos, [['Antes de jugar', ['guias', 'optimizador', 'filtros']], ['Mientras juegas', ['pathfinder', 'companion', 'brujula']]]);
+  assert.ok(portada.indexOf('class="puertas"') < portada.indexOf('id="hueste"'), 'el ejército va después');
+  const fichas = [...portada.matchAll(/<article class="herramienta" id="(\w+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(fichas.map(([, id]) => id), grupos.flatMap(([, ids]) => ids));
+  for (const [, id, f] of fichas) assert.equal(f.match(/<ol class="como">([\s\S]*?)<\/ol>/)[1].match(/<li>/g).length, 3, id);
+  // La brújula no se puede descargar todavía, y no puede parecer que sí
+  for (const [, id, f] of fichas) id === 'brujula' ? assert.match(f, /En pruebas[\s\S]*no viene en la descarga/) : assert.match(f, /<a class="boton chico" href="[^"]+"/, id);
+  assert.doesNotMatch(fichas.find(([, id]) => id === 'brujula')[2], /class="boton/);
+  for (const [, foto] of portada.matchAll(/<img src="(img\/(?:puertas|ventanas)\/[^"]+)"/g)) assert.ok(existsSync(join(RAIZ, 'portal', foto)), foto);
+});
+
 test('los tres caminos de la portada tienen cuatro paradas, cada una con su emblema y su sitio', () => {
   const css = lee('portal/css/aeon.css'), rutas = [...portada.matchAll(/data-ruta="(\w+)"[\s\S]*?<\/section>/g)];
   assert.deepEqual(rutas.map(([, r]) => r), [...portada.matchAll(/data-momento="(\w+)"/g)].map(([, m]) => m));

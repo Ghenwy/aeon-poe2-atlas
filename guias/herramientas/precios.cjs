@@ -22,4 +22,6 @@ async function baja() {
   return { fuente: 'poe.ninja', liga, fecha: `${dos(hoy.getDate())}-${dos(hoy.getMonth() + 1)}-${hoy.getFullYear()}`, objetos: Object.fromEntries(Object.entries(objetos).sort(([a], [b]) => a < b ? -1 : 1)) };
 }
 module.exports = { cuesta, ARCHIVO };
-if (require.main === module) baja().then(p => { fs.writeFileSync(ARCHIVO, JSON.stringify(p, null, 1) + '\n'); console.log(`${Object.keys(p.objetos).length} precios de ${p.liga}, ${p.fecha}`); });
+// poe.ninja deja de enseñar a ratos lo que casi no se vende. Lo que ya se leyó ese mismo día se queda
+const conLoDeHoy = p => { const a = fs.existsSync(ARCHIVO) ? JSON.parse(fs.readFileSync(ARCHIVO, 'utf8')) : {}; return a.fecha === p.fecha && a.liga === p.liga ? { ...p, objetos: Object.fromEntries(Object.entries({ ...a.objetos, ...p.objetos }).sort(([a], [b]) => a < b ? -1 : 1)) } : p; };
+if (require.main === module) baja().then(conLoDeHoy).then(p => { fs.writeFileSync(ARCHIVO, JSON.stringify(p, null, 1) + '\n'); console.log(`${Object.keys(p.objetos).length} precios de ${p.liga}, ${p.fecha}`); });
