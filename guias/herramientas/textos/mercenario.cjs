@@ -1,6 +1,6 @@
 // Textos del Mercenario. Las tropas, sus asistencias y cuántas caben salen de clases/mercenario.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, video, JOYAS, META, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, PICA, ninja, video, JOYAS, META, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir, DELIBERA, HYRRI } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
 
 const NOTA = {
@@ -49,7 +49,7 @@ const campana = pasos => porNivel({
   43: 'Al cruzar el portal del tiempo, al final del acto 3, estás en Utzaal. Captura allí, con Vincular espectro, una Guardia vaal de las que tiran granadas. Hazlo al pasar: cuando derrotes a Doryani, el portal se apaga. Hasta que llegues, un Arbalestero levantado de El pasaje de la traidora, en el acto 2, hace el apaño.', ...pasos
 });
 const OFICIO = ' Hoy cambias de oficio: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1.';
-const MECHA = 'Las granadas botan y estallan al segundo y medio. Si vas corriendo, la explosión se queda atrás: párate un momento a la entrada de cada grupo y deja que vengan.', CERCA = 'No te separes mucho: lo que da tu cetro solo llega a unos 4 metros de ti.';
+const MECHA = 'Las granadas botan y estallan al segundo y medio. Si vas corriendo, la explosión se queda atrás: párate un momento a la entrada de cada grupo y deja que vengan.';
 const QUIETO = 'Contra un jefe que se queda quieto, cambia Peso por Área concentrada: la explosión es más corta y pega más.', TRUCO = 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.';
 const SIN_PROBAR = 'Sin probar en partida. El daño base de los espectros sí coincide con medidas del juego: ver el método.', INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tu inicio está lejos de las pasivas de esbirros, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.', BRUJA = 'La Bruja lleva la misma tropa en Legión vaal, y contra jefes hace bastante más: su Magus maldice por ella y un mago electrocuta.', TARDE = 'Hasta el nivel 38 no hay ejército: subes con la ballesta y luego pagas por devolver los puntos.';
 
@@ -63,7 +63,7 @@ module.exports = {
     nucleo: {
       intro: 'Un Mercenario vive de sus granadas. Este las manda lanzar. En el acto 3 hay unas Guardias vaal que llevan dos de tus gemas, Granada explosiva y Granada de aceite, y las usan solas mientras andas. De todos los soldados que se pueden capturar son los que más pegan por lo que cuestan: casi el doble que el siguiente.',
       piezas: [
-        { t: 'enjambre', papel: 'El que abre brecha', d: 'No es un soldado, pero nadie puede apuntarle y rompe la armadura: con ella rota, el enemigo recibe un 25 % más de daño físico de cada granada. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
+        { t: 'enjambre', papel: 'El que abre brecha', d: 'No es un soldado, pero nadie puede apuntarle y rompe la armadura: con ella rota, el enemigo recibe un 25 % más de daño físico de cada granada.' + PICA + ' Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
         { es: 'Taumaturgia avanzada', en: 'Advanced Thaumaturgy', n: 'Solo La cohorte', papel: 'Más hombres', d: 'La calidad de cada gema tiene un segundo efecto que solo saca el Legionario gemita. En un espectro es un 1 % de eficiencia de reserva por cada 1 % de calidad. Súbele la calidad a esa gema lo primero.' },
         { t: 'artilleria', papel: 'Solo La compañía: la artillería', d: 'La única tropa que trae el propio Mercenario. Señalas y caen seis salvas. No gasta Espíritu, así que se suma entera.' },
         { t: 'estandarte', papel: 'Solo La compañía: el estandarte', d: 'Un 25 % más de daño de ataques para quien esté al lado. Se carga solo, y con una pieza barata no se cae nunca: en mapas, la Runa de renombre; al final, Pasión de Daresso. Solo lo contamos contra jefes, porque lo plantas tú. La cohorte también puede llevarlo, pero tendría que cargarlo a golpes: Explosión fundida desde lejos, con la gema a nivel 5, un acierto cada tres segundos. Haría {vj:estandarte} de daño contra jefes y {va:estandarte} andando.' },
@@ -119,7 +119,7 @@ module.exports = {
       contado: CONTADO, ascendencia: GEMITA, extras: [MALICIA, BARRERA, DESESPERACION], notas: { guardia: CAPTURA + ' Contigo, la calidad de la gema da daño y además ahorra Espíritu.' },
       equipo: equipo(''),
       campana: campana({ 22: 'Nivel 22, primera ascendencia: Esencia de virtud. La coraza te sirve desde hoy.', 38: 'Nivel 38, segunda ascendencia: Gemas implantadas, con Implantes neurológicos.' + OFICIO, 66: 'Tercera ascendencia: Taumaturgia avanzada. Ese día te caben tres granaderos más.', 75: 'Cuarta ascendencia, hacia el nivel 75: Adornado con gemas.' }),
-      mapas: ['Anda. El enjambre va por delante y los granaderos tiran desde donde estés.', MECHA, CERCA],
+      mapas: ['Anda hacia los grupos: el enjambre sale de ti, y los granaderos tiran por encima.', MECHA],
       jefes: ['Desesperación, y quédate cerca de los tuyos.', QUIETO, TRUCO],
       debil: [SIN_PROBAR, TARDE, INTELIGENCIA, BRUJA, 'Contra un jefe que no para quieto fallan más granadas de las que contamos: suponemos que dan dos de cada tres.']
     },
@@ -131,7 +131,7 @@ module.exports = {
       contado: CONTADO, ascendencia: ESTRATEGA, extras: [MALICIA, DESESPERACION], notas: { guardia: CAPTURA },
       equipo: equipo(' Tus granaderos suman además un cuarto de su daño.', ' Engarza la Runa de renombre: un 50 % más de gloria para tu estandarte.'),
       campana: campana({ 22: 'Nivel 22, primera ascendencia: ¡Desata el infierno! La artillería ya sirve con la ballesta en la mano, y crece con tu Fuerza.', 38: 'Nivel 38, segunda ascendencia: Un buen plan. El enjambre pasa a costar la mitad.' + OFICIO, 66: 'Tercera ascendencia: Quien pague mejor. Talla el Estandarte de guerra.', 75: 'Cuarta ascendencia, hacia el nivel 75: Mira cómo lo hago.' }),
-      mapas: ['Anda. El enjambre va por delante y los granaderos tiran desde donde estés.', MECHA, 'Cuando salga un raro, planta el estandarte y manda la artillería.'],
+      mapas: ['Anda hacia los grupos: el enjambre sale de ti, y los granaderos tiran por encima.', MECHA, 'Cuando salga un raro, planta el estandarte y manda la artillería.'],
       jefes: ['Desesperación, estandarte entre los tuyos y artillería sobre el jefe. Repite en cuanto vuelvan.', QUIETO, TRUCO],
       debil: [SIN_PROBAR, TARDE, INTELIGENCIA, 'Andando hace una cuarta parte menos que La cohorte. Lo suyo son los jefes: ahí hacen lo mismo.', 'El estandarte llega a unos cinco metros y medio con Área magnificada. Si el jefe os separa, se pierde.', 'Contamos que la Runa de renombre acelera también la gloria que el estandarte gana solo. Si no fuera así, en mapas estaría plantado dos de cada tres segundos. Al final no cambia nada: basta con Pasión de Daresso.']
     }

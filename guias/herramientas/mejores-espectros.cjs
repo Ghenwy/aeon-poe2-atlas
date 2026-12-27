@@ -14,9 +14,9 @@ const GRUPOS = {
 // gente: personajes que llevan esa criatura, no su gemela, en la clasificación de poe.ninja el día de GENTE
 const GENTE = { fecha: '26-12-2026', de: 124032 };
 const LISTA = [
-  { grupo: 'mejor', id: 'guardia-vaal', lejos: 1, gente: 576, quienes: [{ es: 'Guardia vaal', en: 'Vaal Guard', de: 'VaalGuardMortarLiving', t: ['guardia'], zonas: ['Utzaal'] }],
-    nota: 'Cada dos segundos lanza una granada que pega 4,4 veces su daño y alcanza a todo el grupo. Hay varias con el mismo nombre: la tuya es la que tira granadas, no la del arco ni la de la lanza. Es lenta, y la granada tarda segundo y medio en estallar.' },
-  { grupo: 'muy-buenos', id: 'hormiga-del-acto-6', gente: 41, quienes: [{ es: 'Hormiga picadora, la pálida', en: 'Serrated Vermin', de: 'Serrated Vermin', t: ['picadora'], zonas: ['Nexus of Nightmare'] }],
+  { grupo: 'mejor', id: 'guardia-vaal', lejos: 1, gente: 576, quienes: [{ es: 'Guardia vaal', en: 'Vaal Guard', de: 'VaalGuardMortarLiving', marcha: 236, t: ['guardia'], zonas: ['Utzaal'] }],
+    nota: 'Cada dos segundos lanza una granada que pega 4,4 veces su daño y alcanza a todo el grupo. Hay varias con el mismo nombre: la tuya es la que tira granadas, no la del arco ni la de la lanza. Tiene dos marchas, y no sabemos cuál usa cuando te sigue. La granada tarda segundo y medio en estallar.' },
+  { grupo: 'muy-buenos', id: 'hormiga-del-acto-6', gente: 41, quienes: [{ es: 'Hormiga picadora, la pálida', en: 'Serrated Vermin', de: 'Serrated Vermin', paso: 39, t: ['picadora'], zonas: ['Nexus of Nightmare'] }],
     nota: 'Muerde cada 0,69 segundos: ningún otro animal ataca más deprisa. Sale al final de la campaña.' },
   { grupo: 'muy-buenos', id: 'hormiga-del-acto-3', gente: 22, quienes: [{ es: 'Hormiga picadora, la rojiza', en: 'Nettle Ant', de: 'NettleAntSummoned', t: ['hormiga', 'hormigaDomada'], zonas: ['Jungle Ruins', 'Infested Barrens'] }],
     nota: 'La hermana pequeña, treinta niveles antes. Muerde igual de deprisa y con menos fuerza. Cámbiala por la pálida cuando llegues al acto 6.' },
@@ -34,15 +34,15 @@ const LISTA = [
     nota: 'De los más baratos. Vuela: llega a todas partes y no ocupa sitio alrededor de un jefe.' },
   { grupo: 'a-mano', id: 'enjambre-de-plaga', gente: 10, quienes: [{ es: 'Enjambre de plaga', en: 'Plague Swarm', de: 'PlagueSwarm', t: ['plaga'], zonas: ['Mawdun Quarry', 'Dreadnought'] }],
     nota: 'Lo mismo que la Avispa abrumadora, dos actos antes: vuela, cuesta poco y pega igual.' },
-  { grupo: 'ayudan', id: 'rompecostillas', quienes: [{ es: 'Rompecostillas', en: 'Ribrattle', coste: 27, zonas: ['Freythorn'] }],
-    nota: 'Maldice a todo lo que se le acerca. En cada zona le toca una maldición, al azar: el enemigo pega un 60 % menos, va un 30 % más lento o pierde un 30 % de resistencia al caos. Dos o tres juntos pueden sumar maldiciones distintas. A un jefe le hacen menos efecto. Tiene que ser el de Villafrey, porque el de otras zonas no maldice. Anda muy despacio. Para que no caiga, la wiki de espectros le pone {Last Gasp}, {Elemental Army} y {Meat Shield II}.' },
-  { grupo: 'ayudan', id: 'entusiasta-portaestandarte', gente: 95, quienes: [{ es: 'Entusiasta portaestandarte', en: 'Bannerbearing Zealot', de: 'VaalZealotDaggersBannerPatrolSpectre', zonas: ['Aggorat'] }],
+  { grupo: 'ayudan', id: 'rompecostillas', quienes: [{ es: 'Rompecostillas', en: 'Ribrattle', coste: 27, paso: 19, zonas: ['Freythorn'] }],
+    nota: 'Maldice a todo lo que se le acerca. En cada zona le toca una maldición, al azar: el enemigo pega un 60 % menos, va un 30 % más lento o pierde un 30 % de resistencia al caos. Dos o tres juntos pueden sumar maldiciones distintas. A un jefe le hacen menos efecto. Tiene que ser el de Villafrey, porque el de otras zonas no maldice. Para que no caiga, la wiki de espectros le pone {Last Gasp}, {Elemental Army} y {Meat Shield II}.' },
+  { grupo: 'ayudan', id: 'entusiasta-portaestandarte', gente: 95, quienes: [{ es: 'Entusiasta portaestandarte', en: 'Bannerbearing Zealot', de: 'VaalZealotDaggersBannerPatrolSpectre', marcha: -75, zonas: ['Aggorat'] }],
     nota: 'Planta un estandarte que cura un 5 % de la vida por segundo a los aliados que estén al lado. Dura poco, y para que lo plante otra vez hay que volver a invocarlo: quien lo usa cambia de juego de armas. La wiki de espectros le pone {Magnified Area II} y {Prolonged Duration II}, para que llegue más lejos y dure más. El Portador embalsamado vaal, de La cámara fundida, en el mismo acto, cura solo un 1 %, pero sin que hagas nada.' },
   { grupo: 'sin-medir', id: 'cosechador-de-plaga', gente: 1455, quienes: [{ es: 'Cosechador de plaga', en: 'Plague Harvester', de: 'PlagueBringer', t: ['recolector'], zonas: ['Dreadnought', 'Mawdun Quarry'] }, { es: 'Avispa gigante', en: 'Gargantuan Wasp', de: 'TwilightOrderPlagueBringer', zonas: ['Arastas'] }],
     nota: 'El que más llevan los ejércitos de la clasificación. Corre, tiene el doble de vida que una Guardia y se cura al pegar. Por lo que sabemos no gana por daño: aunque cada ataque suyo fueran tres golpes, haría menos de la mitad que una Guardia por el mismo Espíritu. Es para el final del todo: Maxroll cambia la Guardia por él desde el nivel 92, con un cinturón del Árbol del Génesis que hace que los golpes de tus esbirros alcancen a los de al lado.' },
   { grupo: 'sin-medir', id: 'fanatico-de-la-chispa', lejos: 1, gente: 404, quienes: [{ es: 'Fanático de caos', en: 'Chaos Zealot', de: 'VaalFlayedSpearLightningUltimatium_', figura: 'fanatico', zonas: ['The Temple of Chaos'] }, { es: 'Fanático potenciado', en: 'Powered Zealot', de: 'VaalZealotSpearLightning', zonas: [], donde: 'mapas con grupos de vaal' }],
     nota: 'Lanza Chispa. Casi todos le ponen {Wildshards II} y {Pierce III}, para que atraviese grupos enteros. Hay varios con el mismo nombre, que van con dagas, bastón o lanza: el bueno suelta chispas y, de vez en cuando, una bola grande de rayo azul.' },
-  { grupo: 'sin-medir', id: 'subordinado', gente: 119, quienes: [{ es: 'Subordinado', en: 'Subservant', coste: 32, zonas: ['Den of Pleasure'] }],
+  { grupo: 'sin-medir', id: 'subordinado', gente: 119, quienes: [{ es: 'Subordinado', en: 'Subservant', coste: 32, paso: 11, marcha: 350, zonas: ['Den of Pleasure'] }],
     nota: 'Nuevo en la 1.0. Salta encima del enemigo una y otra vez, y ese salto no está en los datos. La wiki de espectros lo tiene entre sus diez mejores.' },
   { grupo: 'sin-medir', id: 'arquera-cultista', lejos: 1, gente: 7, quienes: [{ es: 'Arquera cultista', en: 'Cultist Archer', de: 'PictFemaleBow', figura: 'cultista', zonas: ['Freythorn'] }],
     nota: 'Hace daño de caos desde lejos y deja caer flechas tóxicas sobre todo el grupo. También está entre los diez de la wiki. Vive en el acto 1, así que tocará volver a por ella.' },
@@ -53,17 +53,20 @@ const LISTA = [
 const NO = [
   { es: 'Excavador fervoroso', en: 'Zealous Excavator', nota: 'Las cuentas lo ponen arriba, pero se inmola. Mientras revive, no pega nadie.' },
   { es: 'Emboscador del risco', en: 'Crag Leaper', nota: 'Según los datos sería el segundo. En partida pasa más tiempo saltando que pegando. Úsalo de apaño en el acto 2 si tu guía te lo pide, y nada más.' },
-  { es: 'Arbalestero levantado', en: 'Risen Arbalest', nota: 'Las cuentas lo ponen alto, y es de los que más despacio andan: lo dejas atrás.' },
+  { es: 'Arbalestero levantado', en: 'Risen Arbalest', nota: 'Las cuentas lo ponen alto, pero va a menos de la cuarta parte de tu paso: lo dejas atrás.' },
+  { es: 'Corriente, Escupefuego, Degolladora krell y Demoledor corteza negra', en: 'Riptide, Firebreather, Krell Throatgnasher, Blackbark Demolisher', nota: 'En otras listas salen los primeros, con entre siete y diez veces el daño de una Guardia. Es un fallo: en los datos del juego falta cada cuánto atacan, y Path of Building los pone a pegar treinta veces por segundo.' },
   { es: 'Avispa robasangre', en: 'Bloodthief Wasp', nota: 'La llevan 879 personajes, y casi ninguno en un ejército: la sacrifican para lanzar sus hechizos. Apenas hace daño.' }
 ];
 const DESDE = 22; // Vincular espectro no se talla antes
 const norma = f => f.d.total / S.T * (1 + (f.m.critChance || 5) / 100) / 1.05 / S.coste(f.m.spectreReservation), fila = de => { const f = S.filas.find(f => f.id === de || f.id.endsWith('/' + de)); if (!f) throw Error('Criatura sin datos: ' + de); return f; };
+// Lo deprisa que va cada una, sobre 100, que es un personaje sin botas. paso: las que no trae Path of Building, de su ficha en la wiki de espectros. marcha: cuánto cambia en su otra postura, de su ficha en poe2db
+const TU_PASO = 37, pasos = q => { const v = q.paso || fila(q.de).m.baseMovementSpeed; return [...new Set([v, v * (1 + (q.marcha || 0) / 100)].map(n => Math.round(n / TU_PASO * 100)))].sort((a, b) => a - b); };
 const TOPE = norma(fila('VaalGuardMortarLiving')), indice = f => norma(f) / TOPE * 100;
 let puesto = 0;
 for (const x of LISTA) {
   const [q] = x.quienes; for (const c of x.quienes) { c.sitios = c.zonas.map(zona); c.nivel = Math.min(...c.sitios.map(z => z.nivel)); }
   x.coste = q.coste || S.coste(fila(q.de).m.spectreReservation); x.daño = ['ayudan', 'sin-medir'].includes(x.grupo) ? null : Math.round(indice(fila(q.de)));
-  x.desde = Math.max(DESDE, Math.min(...x.quienes.map(c => c.nivel))); x.puesto = x.daño ? ++puesto : null;
+  x.desde = Math.max(DESDE, Math.min(...x.quienes.map(c => c.nivel))); x.puesto = x.daño ? ++puesto : null; x.pasos = pasos(q);
 }
 const enumera = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l.at(-1);
 // «Ruinas de la jungla y Yermo infestado, acto 3». Dos zonas de actos distintos dicen cada una el suyo, y las del otro lado del portal del tiempo, que son el pasado

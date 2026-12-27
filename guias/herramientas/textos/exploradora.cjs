@@ -1,6 +1,6 @@
 // Textos de la Exploradora. Las tropas, sus asistencias y cuántas caben salen de clases/exploradora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, PICA, ninja, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel, subir } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 
 const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro.' };
@@ -35,7 +35,7 @@ module.exports = {
       intro: 'Una Exploradora que quiere un ejército cuelga el arco. Lo hemos intentado con él, y más abajo está cuánto se pierde. Con cetro y mazo pelean por ella los bichos del bosque, y ella hace lo que mejor sabe: no pararse.',
       piezas: [
         { es: 'Buscador de caminos', en: 'Path Seeker', n: 'La primera ascendencia', papel: 'El segundo comienzo', d: 'Empiezas el árbol por tu sitio y también por el de la Hechicera. Llegas antes a las pasivas de esbirros y tienes seis puntos de más. Lo lleva el 56 % de las Rastreadoras, casi ninguna para esto.' },
-        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo. Con la armadura rota, el enemigo recibe un 25 % más de daño físico de cada golpe, y tus animales pegan físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
+        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo.' + PICA + ' Con la armadura rota, el enemigo recibe un 25 % más de daño físico de cada golpe, y tus animales pegan físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
         { t: 'lobos', papel: 'La manada', d: 'Van delante, se llevan golpes que no te llevas tú y vuelven solos cuando caen. Además empalan, y cada mordisco de hormiga cobra parte de ese daño. Sin ellos pierdes {sin:lobos}.' },
         { es: 'Runa de liderazgo mayor', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tus animales ganan un 10 % de su daño físico como rayo. Con tantos golpes electrocutan solos: según nuestras cuentas, algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Mientras dura, todo el ejército hace un 20 % más.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus animales pasan del 5 al 15 %.' },
@@ -95,7 +95,7 @@ module.exports = {
         26: 'Nivel 26: Manada de lobos.', 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 38: 'Segunda ascendencia: Sabiduría del trotamundos. De camino hay otro punto de pasivas.',
         64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.', 66: 'Tercera ascendencia: Persecución implacable.', 75: 'Cuarta ascendencia, hacia el nivel 75: Asalto a la carrera.'
       }),
-      mapas: ['Anda. Ellas van solas: según la wiki de espectros corren bastante y se cuelan un poco entre los enemigos.', 'No las dejes muy atrás: lo que da tu cetro solo llega a unos 4 metros de ti.', 'Si los grupos grandes tardan en caer, cambia Peso por Daño colateral de esbirros II. Contra un solo enemigo pierdes {quita:picadora:Heft} del daño, y a cambio cada mordisco alcanza a los de al lado.'],
+      mapas: ['Anda. Ellas van solas: según la wiki de espectros corren bastante y se cuelan un poco entre los enemigos.', 'Si los grupos grandes tardan en caer, cambia Peso por Daño colateral de esbirros II. Contra un solo enemigo pierdes {quita:picadora:Heft} del daño, y a cambio cada mordisco alcanza a los de al lado.'],
       jefes: ['Desesperación y quédate cerca.', 'Es su punto flojo. Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.'],
       debil: ['Sin probar en partida. El daño base de los animales sí coincide con medidas del juego: ver el método.', 'Contra jefes hace menos de la mitad que los mejores.', 'Hasta la primera ascendencia no hay ruta: subes con el arco y luego pagas por devolver los puntos.', 'Son muchas y pequeñas. Un golpe grande de un jefe se lleva a varias, y tardan unos segundos en volver.']
     }

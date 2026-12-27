@@ -53,6 +53,8 @@ const PAVOR = 'Otra gema tuya, desde nivel 58. Sale de una de espíritu, y está
 const PRISMA = 'Un escudo único, desde nivel 65, en lugar del mazo. Da {prismaD} de escudo de energía, un 25 % de bloqueo y de 10 a 20 % a las tres resistencias. Costaba {cuesta:Prism Guardian} el {hoy}, y el ejército pierde {prisma}.';
 const CON_ESCUDO = 'Amanecer envolvente casi no protege. Con una armadura rara tienes {raraD} más de escudo a nivel 45, y el ejército pierde {rara}.';
 
+// El Enjambre voraz sale de tu cuerpo y solo ataca a enemigos a 4 metros de ti. Lo dice la ficha de la gema, y su calidad suma un metro
+const PICA = ' Sale de ti y solo pica lo que tengas a 4 metros.';
 // Lo que vale para todos los ejércitos de Guardias vaal. {hyrri}: cuánto sube el daño, según evalua.cjs. El 27-12-2026, 101 de los 561 personajes que las mandan llevaban esa gema, y tres de cada cuatro, Disparo múltiple II
 const HYRRI = ' Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un {hyrri} % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba {cuesta:Hyrri\'s Draw} el {hoy}.';
 const DELIBERA = otra => ` Si el juego no te deja ponerles Deliberación, usa ${otra}: los datos dicen que la admiten, pero no hemos visto a nadie que la lleve.`;
@@ -86,4 +88,4 @@ const FUENTES = [
 const porNivel = pasos => Object.entries(pasos).map(([n, t]) => ({ n: +n, t }));
 /* El cinturón que piden, para el final, las cinco guías de ejércitos de Maxroll. Solo sirve a quien pega cuerpo a cuerpo */
 const COLATERAL = ' Más adelante hay uno mejor: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Con él, cada golpe alcanza también a los de al lado. Ocupa el sitio de la eficiencia, y Maxroll lo pide para el final en sus cinco guías de ejércitos.';
-module.exports = { META, HYRRI, DELIBERA, REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, NACIENTE, ATRAVIESAN, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };
+module.exports = { META, PICA, HYRRI, DELIBERA, REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, NACIENTE, ATRAVIESAN, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };

@@ -1,11 +1,11 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, PICA, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
 const NOTA = {
-  enjambre: 'Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba {cuesta:Uruk\'s Smelting} el {hoy}. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.',
+  enjambre: 'Tu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad: no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba {cuesta:Uruk\'s Smelting} el {hoy}. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.',
   espiritus: 'Calaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.',
   sabueso: 'Quema todo lo que tiene a 2,5 metros. Por eso Inmolar funciona en las demás gemas. Su orden lo hace estallar sobre un objetivo.',
   tormenta: 'Con uno basta. Electrocuta, y con Amplificación excesiva el enemigo recibe un 30 % más de daño mientras dura. Electrocución dobla la probabilidad: según nuestras cuentas, lo tiene así tres de cada cuatro segundos en mapas y nueve de cada diez al final.',
@@ -66,7 +66,7 @@ module.exports = {
     nucleo: {
       intro: 'Por debajo, una Bruja invocadora es siempre la misma. Estas piezas van en casi todos los ejércitos. Encima pones tu tropa, que se lleva el Espíritu que sobre, y un comodín. El juego te deja nueve huecos de gemas, y así se llenan.',
       piezas: [
-        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo. Con la armadura rota, el enemigo recibe un 25 % más de daño físico de cada golpe. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
+        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo.' + PICA + ' Con la armadura rota, el enemigo recibe un 25 % más de daño físico de cada golpe. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
         { t: 'espiritus', papel: 'Las calaveras', d: 'El Magus las saca por ti, unas siete a la vez. El Liche no tiene Magus: tendría que lanzar fuego sin parar, así que no las lleva. Sin ellas pierdes {sin:espiritus}.' },
         { g: 'Demon Magus', papel: 'Tus manos', d: 'Saca calaveras, maldice y expone mientras tú andas. Es lo que te deja las manos libres.' },
         { t: 'sabueso', papel: 'La antorcha', d: 'No gasta Espíritu ni hueco. Con el enemigo ardiendo, Inmolar da un 30 % del daño como fuego. Sin él pierdes {sin:sabueso}.' },
@@ -121,9 +121,9 @@ module.exports = {
         Cinturón: { u: 'Umbilicus Immortalis', es: 'Umbilicus Immortalis', clave: 'Sin él, los zombis mueren.', t: 'Desde nivel 24. Tus no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte, así que úsalo.' }
       }),
       campana: campana({ 1: 'Niveles 1 a 25: Tiradores esqueleto y Exhumar.', 22: 'Primera ascendencia: Vasallo de K\'Tash. El Magus maldice y expone por ti. Talla Espíritus encolerizados cuando te quepan: el enjambre va antes.', 26: 'Nivel 26: ponte la Mano de lágrimas negras y el Umbilicus Immortalis. Levanta los zombis de uno en uno, con el frasco de vida a mano.', 43: UTZAAL + ', para el Espíritu que sobre.' + AL_PASAR, 52: 'Nivel 52: Clérigo. El Bruto te cabe en el 58, con el Espíritu del Corazón de la plaga.' }),
-      mapas: ['Anda. Los zombis van delante y nadie puede quitártelos. Cuando los veas con poca vida, bebe.', 'No tengas prisa por cambiar. Con un cetro raro de +4 a esbirros y el resto del equipo al día, los espectros hacen casi el doble y casi todos los esqueletos lo pasan.'],
+      mapas: ['Anda despacio y deja que los zombis te alcancen. Nadie puede quitártelos. Cuando los veas con poca vida, bebe.', 'No tengas prisa por cambiar. Con un cetro raro de +4 a esbirros y el resto del equipo al día, los espectros hacen casi el doble y casi todos los esqueletos lo pasan.'],
       jefes: ['No pueden morir, así que sirven de muro en cualquier pelea. Ofrenda de dolor y orden del Bruto.', 'No llevas Exhumar: si nadie tuyo cae, contra un jefe solo no saca nada.'],
-      debil: ['Sin probar en partida. No sabemos si los zombis te siguen al cambiar de zona o hay que volver a levantarlos.', 'Contamos que pegan un 20 % menos por ir heridos. Si fuera la mitad, en campaña aún matarían algo más que los esqueletos.', 'Levantar los {uds:eterno} cuesta casi dos veces y media tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'El cetro no da Espíritu: te quedas con el de las misiones y el resto del equipo.', VIDA]
+      debil: ['Los zombis van a dos tercios de tu paso. Si cruzas el mapa corriendo, llegas solo.', 'Sin probar en partida. No sabemos si los zombis te siguen al cambiar de zona o hay que volver a levantarlos.', 'Contamos que pegan un 20 % menos por ir heridos. Si fuera la mitad, en campaña aún matarían algo más que los esqueletos.', 'Levantar los {uds:eterno} cuesta casi dos veces y media tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'El cetro no da Espíritu: te quedas con el de las misiones y el resto del equipo.', VIDA]
     },
     'bruja-tormenta': {
       nombre: 'Legión vaal', asc: 'Witch1', tipo: 'espectros', prueba: 'publicada', tropa: 'Guardias vaal', para: 'Quieres el que más mata andando de la clase y no te importa ir a capturarlo.',
@@ -133,7 +133,7 @@ module.exports = {
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador', 'hormiga'], antes: DE_ESPERA, notas: { guardia: GUARDIA + ' Disparo múltiple les da dos granadas más.' + DELIBERA('Adaptación al caos') + HYRRI },
       equipo: equipo(),
       campana: campana({ 1: 'Niveles 1 a 10: Exhumar y Tirador esqueleto. Mata algo, saca constructos y sigue andando.', 34: HORMIGA34, 43: DE_HORMIGA + AL_PASAR, 52: 'Nivel 52: Clérigo. El Bruto te cabe mejor en mapas: aquí te quitaría dos Guardias de cinco.', 65: 'Nivel 65, ya en mapas: Bruto. Con su orden intimida a los jefes.' }),
-      mapas: ['Anda a su paso. Las Guardias son lentas y sus granadas tardan un segundo y medio en estallar. El Magus, el enjambre y las calaveras limpian lo que se mueve.', 'Cuando te quepan cuatro Cosechadores de plaga, pruébalos: 84 de Espíritu cada uno, y se capturan en El Acorazado, en el acto 2. Es lo que hacen GhazzyTV y Lollash con buen equipo. Vuelan y atacan sin parar. Nosotros no podemos medirlos: falta un dato de su ataque.'],
+      mapas: ['Anda sin correr: las granadas de las Guardias tardan un segundo y medio en estallar. El Magus, el enjambre y las calaveras limpian lo que se mueve.', 'Cuando te quepan cuatro Cosechadores de plaga, pruébalos: 84 de Espíritu cada uno, y se capturan en El Acorazado, en el acto 2. Es lo que hacen GhazzyTV y Lollash con buen equipo. Vuelan y atacan sin parar. Nosotros no podemos medirlos: falta un dato de su ataque.'],
       jefes: ['Ofrenda de dolor, orden del Bruto y Exhumar sobre lo que vaya cayendo.', 'Con 3.000 de escudo de energía, cambia el Desgarrador suelto por Convalecencia: el escudo se recarga aunque te peguen.', 'Las granadas quieren un jefe quieto. Es el mejor ejército para los que se plantan en medio.'],
       debil: ['Las granadas fallan contra enemigos que corren.', 'El Clérigo cura a las Guardias, pero no las levanta: solo revive esqueletos.', VIDA]
     },
@@ -146,7 +146,7 @@ module.exports = {
       extras: [DOLOR, DESESPERACION], subida: ['tirador', 'hormiga'], antes: DE_ESPERA, notas: { guardia: GUARDIA + HYRRI },
       equipo: equipo({ Armadura: { es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu e Inteligencia. No uses Vis Mortis: ya tienes Poder profano y no se suma.' } }),
       campana: porNivel({ 1: 'Niveles 1 a 10: Exhumar y Tirador esqueleto.', 2: AMANECER1, 10: ENJAMBRE10, 16: TIMBRE16, 22: 'Primera ascendencia: Conducto nigromántico. Hasta la segunda, Forma sin alma, lleva siempre un frasco de maná.', 38: 'Segunda ascendencia: Forma sin alma. Tapa la pérdida de maná del Conducto.', 41: MAGO41, 34: HORMIGA34, 43: DE_HORMIGA + AL_PASAR, 52: 'Nivel 52: Clérigo y Bruto.', 66: 'Tercera ascendencia, ya en mapas: Corazón ennegrecido.', 75: 'Cuarta ascendencia, hacia el nivel 75: Filacteria cristalina, un hueco para una joya rara.' }),
-      mapas: ['Ofrenda de dolor en los grupos duros y seguir. El Poder profano funciona mientras no estés con poco maná.', 'Quédate a menos de 4 metros de tus esbirros: el efecto solo llega a tu presencia.'],
+      mapas: ['Ofrenda de dolor en los grupos duros y seguir. El Poder profano funciona mientras no estés con poco maná.'],
       jefes: ['Desesperación, ofrenda, orden del Bruto y Exhumar.', 'Si el maná se hunde, para de lanzar un segundo.'],
       debil: ['Con poco maná se apaga el Poder profano, y con él un {pierde:Poder profano} % del daño.', 'Sin Magus maldices tú.', 'Tiene su propio árbol: no puedes saltar de aquí a los otros siete cambiando gemas.', 'Necesita maná en anillos, amuleto y árbol, además de lo de siempre.']
     },
@@ -218,7 +218,7 @@ module.exports = {
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { tirador: 'Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre. No necesitas su orden, Flecha de gas.' },
       equipo: equipo(),
       campana: campana({ 1: 'Nivel 1: Tiradores esqueleto y Exhumar. Es tu tropa desde el principio.' }),
-      mapas: ['Quédate detrás del sabueso y deja que disparen. Si corres, dejan de atacar para seguirte.'],
+      mapas: ['Quédate justo detrás del sabueso y deja que disparen. Si corres, dejan de atacar para seguirte.'],
       jefes: ['Su terreno. Los arqueros no ocupan sitio, así que llena el frente con Exhumar.', 'Ofrenda de dolor y orden del Bruto.'],
       debil: ['Cada flecha da a un enemigo. Andando limpia menos que los demás.', 'Delante solo tienes al sabueso y a dos Guerreros. Si se te echan encima, pásate a Marea de huesos: es la misma tropa con una fila delante.', VIDA]
     }

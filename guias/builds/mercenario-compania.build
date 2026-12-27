@@ -481,7 +481,11 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemWarBanner",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Espada o Ballesta.\nQuien pague mejor le da 5 de gloria por segundo: se carga solo, sin pegar a nadie. Pide 100. En mapas, con la Runa de renombre en los guantes, los junta en algo más de 13 segundos; al final, Pasión de Daresso pide la mitad y la runa ya no hace falta. Dura 10 segundos, y 13 y medio con Duración prolongada: el siguiente está listo antes de que se acabe. A quien tenga cerca le da un 25 % más de daño de ataques. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza. Plántalo entre tus granaderos, no encima del jefe.",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Espada o Ballesta.\nDesde el nivel 65.\nQuien pague mejor le da 5 de gloria por segundo: se carga solo, sin pegar a nadie. Pide 100. En mapas, con la Runa de renombre en los guantes, los junta en algo más de 13 segundos; al final, Pasión de Daresso pide la mitad y la runa ya no hace falta. Dura 10 segundos, y 13 y medio con Duración prolongada: el siguiente está listo antes de que se acabe. A quien tenga cerca le da un 25 % más de daño de ataques. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza. Plántalo entre tus granaderos, no encima del jefe.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemPersistence",
@@ -527,7 +531,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad: no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
@@ -753,7 +757,11 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemDespair",
-   "additional_text": "Gema de habilidad sin tallar de nivel 9, pestaña Ocultismo.\nEl Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro.",
+   "level_interval": [
+    38,
+    100
+   ],
+   "additional_text": "Gema de habilidad sin tallar de nivel 9, pestaña Ocultismo.\nDesde el nivel 38.\nEl Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",

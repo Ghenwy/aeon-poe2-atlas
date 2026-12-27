@@ -1,6 +1,6 @@
 // Textos de la Cazadora. Las tropas, sus asistencias y cuántas caben salen de clases/cazadora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO, ATRAVIESAN, COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, PICA, ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO, ATRAVIESAN, COLATERAL, porNivel, subir } = require('./comun.cjs');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Caminante espiritual (HelmBreaker)', u: 'https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide' }, CAMINANTES = ninja('class=Spirit+Walker', 'Caminantes espirituales'), DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u });
 const NOTAS_1_0 = { t: 'Notas oficiales de la 1.0', u: 'https://pathofexile2.com/news/683' };
 
@@ -45,7 +45,7 @@ const campana = pasos => porNivel({
   34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla y pásale el Espíritu de los Emboscadores.', 38: 'Segunda ascendencia, también en el acto 3: El orden natural. Vuelve a las Ruinas de la jungla y doma a Puñoplateado poderoso, el gorila de la campaña.',
   65: 'Tercera ascendencia, ya en mapas: Equilibrio de Mórrigan. Ese día ponte Marohi Erqi y Dedos de árbol.', 75: 'Cuarta ascendencia, hacia el nivel 75: Idolatría. Desde ese día, engarza ídolos en todo menos en la maza.', ...pasos
 });
-const CERCA = 'Señala al jefe, esquiva y quédate cerca. Las auras de tus bestias llegan a cinco metros de ellas, y lo que da tu cetro, a unos cuatro de ti.', VUELVEN = 'Un compañero que cae vuelve a los 15 segundos.';
+const CERCA = 'Señala al jefe, esquiva y quédate cerca. Las auras de tus bestias llegan a cinco metros de ellas.', VUELVEN = 'Un compañero que cae vuelve a los 15 segundos.';
 const SIN_MODS = 'Las cifras cuentan con bestias bien domadas. Con las mismas y sin ningún modificador, andando haces {va:pelado} de daño. Mira arriba «Qué buscar al domar».', FRAGIL = 'Tú aguantas poco: que las bestias vayan delante, y mira arriba «Cómo aguantas tú».';
 
 module.exports = {
@@ -59,7 +59,7 @@ module.exports = {
         { es: 'Un gorila domado', en: 'Quadrilla Sergeant', n: 'Un 42 % del Espíritu, antes de eficiencia', papel: 'El peso pesado', d: 'Puñoplateado poderoso, Zekoa y el Sargento cuadrila son el mismo animal. Hemos probado en su sitio todas las bestias que se pueden domar y ninguna pega más. Acierta un 15 % de críticos, el triple que las demás, así que lo que suba el crítico de los esbirros va casi todo para él. Sin él pierdes {sin:sargento} del daño.' },
         { es: 'Equilibrio de Mórrigan y Marohi Erqi', en: 'The Mórrigan\'s Balance', n: 'Ascendencia y mano principal', papel: 'La maza que pegan todos', d: 'Cada golpe de cada compañero suma un 60 % del daño de tu arma. Desde la 1.0, las bestias que más pegan multiplican además ese añadido por su propio daño. Sin ella pierdes {pierde:Equilibrio de Mórrigan} del daño. El 74 % lleva El martillo de la fe, que según nuestras cuentas presta menos.' },
         { t: 'oso', papel: 'El que no cuenta', d: 'No gasta Espíritu ni ocupa sitio de compañero. A lo que intimida le hace más daño todo el ejército: un 10 %. Sin él pierdes {sin:oso}.' },
-        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo. Rompe la armadura, y entonces el enemigo recibe un 25 % más de daño físico de cada golpe. Tus bestias pegan casi todo físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre}.' },
+        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo.' + PICA + ' Rompe la armadura, y entonces el enemigo recibe un 25 % más de daño físico de cada golpe. Tus bestias pegan casi todo físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre}.' },
         { es: 'Una bestia con Aura de celeridad', en: 'Haste Aura', n: 'La que quieras', papel: 'El tambor', d: 'Un 20 % de velocidad de ataque para todos los que tenga a cinco metros. Lo da el modificador, no el animal: en el zoo lo lleva la hormiga y en el gorila, el saqueador.' },
         { es: 'Dos Runas de liderazgo mayores', en: 'Greater Rune of Leadership', n: 'En la maza', papel: 'La chispa', d: 'Tu ejército gana un 20 % de su daño físico como rayo. Como daño es poco, pero basta para electrocutar casi todo el tiempo, y a un enemigo electrocutado todos le hacen un 20 % más. No necesitas ningún mago.' },
         { es: 'Relación de confianza', en: 'Trusted Kinship', n: 'Lo primero del árbol', papel: 'La correa', d: 'Dos clases de compañero en lugar de una, y un 30 % más de eficiencia de reserva para todos ellos. A cambio, lo demás reserva más caro.' },
