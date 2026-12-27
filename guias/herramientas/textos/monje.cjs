@@ -1,6 +1,6 @@
 // Textos del Monje. Las tropas, sus asistencias y cuántas caben salen de clases/monje.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ROMIRA, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, PICA, ROMIRA, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, porNivel, DELIBERA, HYRRI, SEÑAL_JEFES } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Acólito de Chayula', u: 'https://maxroll.gg/poe2/build-guides/minion-army-acolyte-of-chayula-build-guide' }, SUBIR = { t: 'PoE Vault, subir de Acólito con esbirros', u: 'https://www.poe-vault.com/poe2/monk/acolyte-of-chayula/chaos-minion-leveling-build' };
 const ACOLITOS = ninja('class=Acolyte+of+Chayula&allskills=Selfless+Remnants&spiritgems=Ravenous+Swarm', 'Acólitos que reparten sus llamas', '27-12-2026');
@@ -52,7 +52,8 @@ module.exports = {
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus granaderos pasan del 5 al 15 %.' },
         { g: 'Despair', papel: 'Tu mano contra jefes', d: 'Lo único que lanzas tú. Con tanto daño de caos, es la maldición que toca.' },
         { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Aquí no lo contamos, porque nuestro Monje va sin esqueletos. Tú decides.' },
-        ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran.')
+        ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran.'),
+        SEÑAL_JEFES('Gasta un hueco de gema de los que te sobran.')
       ]
     },
     ascendencias: {

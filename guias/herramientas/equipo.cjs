@@ -82,6 +82,9 @@ const conEstandarte = (q, deja = []) => {
   const p = q.plan.filter(g => !deja.includes(g.t)), resto = g => g.n === 'resto';
   return { ...q, estandarte: { mas: 25, vel: 25, dura: 10, larga: 1.35, gloria: 4, pide: 50 }, plan: [...p.filter(g => !resto(g)), { t: 'estandarte', sop: ['Prolonged Duration II', "Daresso's Passion", 'Magnified Area II'] }, ...p.filter(resto)] };
 };
+/* Otro truco para jefes, desde un talismán en el segundo set de armas: Acometida señala a un enemigo durante 8 segundos, 10,8 con Duración prolongada. Recibe un 3 % más de daño por cada uno de los tuyos que tenga a menos de seis metros, hasta un 45 %.
+   SEÑAL: lo que contamos. Cada salto son uno o dos segundos sin el mazo ni el cetro, con menos niveles y con parte de la tropa fuera. Gasta un hueco de gema: quien los tiene llenos deja la primera tropa de su lista */
+const SEÑAL = 36, conSeñal = (q, [deja] = []) => ({ ...q, plan: q.plan.filter(g => g.t !== deja), enemigo: { ...q.enemigo, jefe: { ...(q.enemigo || {}).jefe, señal: SEÑAL } } });
 /* La última mejora: Chober Chaber a una mano, con Dedos de árbol, en lugar del Timbre. Los mismos niveles, 50 de Espíritu y hueco para otra Runa de liderazgo, con la que se electrocuta casi siempre.
    A una mano pide el triple de sus 100 de Inteligencia y gasta el sitio de unos guantes raros. En el equipo caben unos 170 con las mejores tiradas, y a casi todas las clases les harían falta más de 210.
    Por eso solo es la referencia del Mercenario, que cruza muchos nodos de atributo. Los Dedos de árbol perdonan la Fuerza y dan de 15 a 20 */
@@ -89,4 +92,4 @@ const conChober = q => {
   const { siempre = {}, ...resto } = q.enemigo || {}, x = mezcla(quita(q, ['Trenchtimbre']), { nivel: [{ de: 'Chober Chaber', n: 2 }], espiritu: [{ de: 'Chober Chaber', n: 50 }], extra: [{ ...LIDERAZGO, n: 10 }] });
   return { ...x, pide: { I: 300 }, da: { F: 17 }, ...(siempre.choque ? { enemigo: { ...resto, siempre: { ...siempre, choque: 19 } } } : {}) };
 };
-module.exports = { conEstandarte, conChober, E, ETAPAS, TRAMOS, MALICIA, mezcla, quita, porEtapa, etapas, engarces, elige, sube };
+module.exports = { conEstandarte, conChober, conSeñal, SEÑAL, E, ETAPAS, TRAMOS, MALICIA, mezcla, quita, porEtapa, etapas, engarces, elige, sube };

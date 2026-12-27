@@ -51,7 +51,7 @@ function rellena(x, ruta, ev) {
 }
 /* Las gemas de una build que lleva ejército salen del plan de cálculo, con lo que cuesta cada tropa y sus asistencias.
    grupo: la tropa que da nombre a la build, el núcleo que comparten todas, el comodín, o lo que lanzas tú. Con bestias domadas, la tropa son ellas y el texto dice cuáles */
-const NUCLEO = ['enjambre', 'lobos', 'espiritus', 'sabueso', 'tormenta', 'clerigo', 'bruto', 'guerrero', 'protector'], COMPANEROS = ['oso', 'lobazmeri', 'recipiente', 'lobos', 'enjambre'], AMANO = ['osamenta', 'kelari', 'artilleria', 'estandarte'], DE_ASCENDENCIA = { sabueso: 'Summon Infernal Hound' };
+const NUCLEO = ['enjambre', 'lobos', 'acometida', 'espiritus', 'sabueso', 'tormenta', 'clerigo', 'bruto', 'guerrero', 'protector'], COMPANEROS = ['oso', 'lobazmeri', 'recipiente', 'lobos', 'enjambre'], AMANO = ['osamenta', 'kelari', 'artilleria', 'estandarte'], DE_ASCENDENCIA = { sabueso: 'Summon Infernal Hound' };
 const REGALO = { sabueso: 'Lo da la ascendencia, sin Espíritu', oso: 'Lo da la ascendencia, sin Espíritu', lobazmeri: 'Lo da la Efigie de Sylvan, sin Espíritu', recipiente: 'Lo da el Guardián olvidado, sin Espíritu', protector: 'Lo da la ascendencia, sin Espíritu', kelari: 'Lo da la ascendencia, sin Espíritu', artilleria: 'Lo da la ascendencia, sin Espíritu', arma: 'Lo da la ascendencia, sin Espíritu' };
 function delPlan(t, ev) {
   const f = ev.ejercito.final.filas, grueso = t.domadas ? null : f[f.length - 1].t, pct = x => TROPAS[x.t].pct, nucleo = t.domadas ? COMPANEROS : NUCLEO;
@@ -146,8 +146,8 @@ const todas = {}; for (const cl in C.clases) for (const id of C.clases[cl].build
 const tope = k => Math.max(...Object.values(todas).map(b => b.ev[k] || 0)); for (const b of Object.values(todas)) { b.hay = !!b.ev.base; b.andando = b.hay ? Math.round(b.ev.andando / tope('andando') * 100) : null; b.jefe = b.hay ? Math.round(b.ev.jefe / tope('jefe') * 100) : null; }
 const enCampana = b => b.ev.ejercito.campana.andando;
 for (const b of Object.values(todas)) b.lista = EQ.lista(b);
-// Con cuánto dinero: por ahora, solo la Bruja
-for (const i of C.clases.bruja.builds) todas[i].dinero = presupuesto(todas[i], plan[i]);
+// Con cuánto dinero: por ahora, la Bruja y el Druida
+for (const i of ['bruja', 'druida'].flatMap(k => C.clases[k].builds)) todas[i].dinero = presupuesto(todas[i], plan[i]);
 // Lo que comparten las builds de una clase: el núcleo, con lo que pierde el ejército sin cada pieza, y el mismo ejército con cada ascendencia
 const aFondo = Object.values(C.clases).filter(k => k.nucleo).flatMap(k => k.builds).map(i => todas[i]), mayor = Math.max(...aFondo.map(enCampana)), menos = Math.min(...aFondo.map(b => b.ev.grupos.libres));
 for (const [cl, k] of Object.entries(C.clases)) { if (!k.nucleo) continue; k.builds.sort((a, b) => todas[b].ev.andando - todas[a].ev.andando); const bs = k.builds.map(i => todas[i]);

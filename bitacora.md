@@ -1052,7 +1052,7 @@ Plegar no bastaba: abierto, el tema de las gemas de Legión vaal medía nueve pa
 - **El cinturón que da Arconte de los no muertos**: entre un 8 y un 12 % contra jefes de media, a cambio de lanzar ofrendas sin parar.
 - **Sacrificio con Ritual profano**: tus propios esqueletos sirven de cadáver y salen tres zombis cada dos segundos. Un 29 % contra jefes, con las manos ocupadas. La Mano da más y no pide nada.
 - **Exhumar lanzado por otra gema**, al esquivar o con un tótem: gasta 100 de Espíritu y sale lo mismo que a mano.
-- **Legión infernal III**: su quemadura no se acumula de un esbirro a otro, y una sola no compensa el hueco.
+- **Legión infernal III**: no se consigue. No la lleva ninguno de los 248.395 personajes de poe.ninja, y tampoco Sobreabundancia III. Aquí decía que su quemadura no compensa el hueco, y no era ese el motivo.
 - **Ruptura del alma**, para que los monstruos estallen al morir: a un grupo le quita entre nada y un 9 % del tiempo.
 
 **Sin comprobar.** Nada de esto se ha jugado. En el juego hay que mirar si los zombis siguen al cambiar de zona, si suben de nivel al volver al cetro bueno y si las tropas del primer set vuelven solas al cambiar.
@@ -1077,3 +1077,55 @@ Plegar no bastaba: abierto, el tema de las gemas de Legión vaal medía nueve pa
 **Descartado.** Un menú con el Companion en lugar del Bestiario: el Companion no tiene página propia, y su sitio es la de PathFinder. Y abrir cada herramienta con un solo toque: quien llega nuevo no sabe todavía qué es, y quien ya la conoce la tiene en el menú.
 
 **Sin comprobar.** Un teléfono de verdad, y si a alguien que llega nuevo le quita la impresión.
+
+## 27-12-2026 · Cerrar el Druida: una señal desde el segundo set de armas
+
+**Lo que pidió Ghenwy.** El mismo ejercicio que con la Bruja, clase a clase: una joya para jefes, otra para mapas y una mixta, con su versión de 30 exaltados y su versión cara. Y cada clase por su camino: aquí, animales, plantas, piedra, lobos y tormentas.
+
+**La pieza.** Acometida, una gema de talismán. Señala al enemigo más raro que golpee, y durante 8 segundos recibe un 3 % más de daño por cada uno de los tuyos que tenga a menos de seis metros, hasta un 45 %. Lo que muere señalado deja un lobo que no gasta Espíritu ni caduca. La llevan 7.598 personajes de poe.ninja, casi todos por la señal. Con un Enjambre voraz al lado, 218, y con asistencias para los lobos, 37.
+
+- **Cómo se lleva.** Pide un talismán, que es de dos manos, así que va en el segundo set. Mientras lo llevas te faltan el Espíritu y los niveles del cetro y del mazo. Por eso contamos un 36 de los 45, y a los lobos, los niveles con los que salen: ni los del cetro ni los del mazo, y sí los de cuerpo a cuerpo del talismán y los guantes.
+- **Lo que no sabemos.** Que los lobos se quedan al volver, si la gema está activada en los dos sets, lo cuentan varios hilos del foro oficial, de antes de la 1.0. Que la tropa que no cabe se va y vuelve al instante, también. Nadie lo ha contado en la 1.0.1.
+- **Si falla.** Sin lobos ni señal, El hormiguero hace un 12 % menos andando y un 17 % menos contra jefes, y no queda peor que el que había. Con la señal a la mitad pierde un 10 % contra jefes; con los lobos cinco niveles por debajo, un 5 o un 6 %.
+
+**Qué ha salido.** Una joya, no tres. Entre paréntesis, lo que había.
+
+| Ejército | Campaña | Andando | Grupos | Jefes | Nota |
+|---|---:|---:|---:|---:|---:|
+| El hormiguero | 64 (55) | 74 (62) | 51 (49) | 54 (43) | 61 (52) |
+| La nube | 50 (43) | 57 (46) | 58 (56) | 49 (32) | 54 (44) |
+| La jauría del sol | 47 (42) | 59 (47) | 43 (39) | 50 (33) | 50 (40) |
+| La estampida | 44 (39) | 55 (43) | 42 (39) | 44 (30) | 46 (38) |
+
+El hormiguero es el de jefes y el mixto. Para mapas no ha salido uno propio: La nube solo le gana contra grupos. El motivo es de todas las tropas que muerden: tardan en llegar, y por mucho que peguen no bajan de ahí. Solo se libran las que disparan o congelan, y entre los animales, las plantas y las criaturas de piedra que se pueden capturar no hay ninguna que lo haga bien. El Cangrejo tropical, que dispara, se queda en una cuarta parte de las hormigas.
+
+**Lo demás que ha subido.**
+
+- Hasta el del Génesis, el cinturón no da nada más, así que se elige con tres huecos de vial en lugar de dos: hasta un 10 % más, y nada si a ese Espíritu no le llega para otro animal. Algunos únicos que daban huecos de más ya no los dan en la 1.0.
+- Área concentrada en el Enjambre voraz, en lugar de Escisión o de Sobreabundancia: entre un 1 y un 3,5 %. No se separa de su presa, así que un área más corta no le hace fallar.
+- El árbol, buscado otra vez: once búsquedas llegan al mismo. Entra Ejército prescindible.
+
+**Los 30 exaltados.** Lo que más se nota no se compra: el cinturón de tres huecos y un talismán cualquiera, un 20 % cada uno. Después, Amanecer envolvente. La Runa de liberación, a 15 exaltados, le deja el sitio a los Huesos de Ullr, que costaban lo mismo. La cuenta va sin la furia, que llega con la cuarta ascendencia; sin la Runa de liderazgo, y por tanto sin electrocutar, y con cuatro huecos de vial.
+
+**Para las demás clases.** La señal no depende del nivel de la gema ni de la clase. Está en «Lo que llevan todos» de las otras siete como truco opcional, sin contarla en sus números. Con la Mano de lágrimas negras no cabe, porque ocupa el mismo set.
+
+**Descartado, con el Hormiguero delante.**
+
+- **Aullido ártico**: solo suma con el enemigo congelado, y aun así entre un 10 y un 25 %.
+- **Bendición lunar**: da frío a los lobos y gasta toda tu furia. Queda en un 3 o un 4 %.
+- **Barbarie**: un 6 %, y te cuesta un 4,3 % de vida por segundo.
+- **Fugacidad**: un 8 % de velocidad, en el hueco de algo mejor.
+- **Señor de la naturaleza**: deja llevar talismán y cetro a la vez, y te quita la mitad del Espíritu.
+- **Venganza de Tecrod**, Garra de Hysseg y Aullido del alfa: ya estaban medidos, y siguen por detrás.
+- **Mezclar hormigas y avispas**: entre un 5 y un 6 % contra jefes, a cambio de llevar dos gemas de espectro.
+- **Más sitio para lobos**: un Manto de corvus en la armadura o el efecto chamánico del Ídolo del fariseo cuestan más Espíritu del que valen uno o dos lobos.
+- **Venado olvidado, Avispa gigante y Buitre vil**: no pasan de 4,9 veces el daño de un monstruo de su nivel por cada 100 de Espíritu. Las hormigas dan 5,7.
+
+**Sin comprobar.** Nada de esto se ha jugado. Lo primero que hay que mirar está en el final de [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego): si los lobos siguen al volver al primer set, si la tropa vuelve entera y cuánto más deprisa baja la vida de un jefe señalado.
+
+**Para después.**
+
+- **La estampida pierde en todo frente a La jauría.** Retirarla o dejarla como variante lo decide Ghenwy.
+- **La Cazadora ya marca al jefe con Marca de congelación.** La señal haría lo mismo y sumaría un 23 %. Es lo primero que mirar al cerrarla.
+- **Señor de la guerra berserker**, ungido, repartiría 5 de furia por segundo a las tropas que disparan, si la Bruja tuviera de dónde sacar furia cada ocho segundos.
+- Área concentrada en el enjambre de las demás clases: entre nada y un 6 %.

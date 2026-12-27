@@ -43,13 +43,15 @@ const pesa = (m, donde) => { const i = Object.keys(m.weightKey || {}).find(i => 
 const cifras = m => { const [, a, b] = m[1].match(/\(?(\d+)(?:-(\d+)\))?/); return [+a, +(b || a)]; };
 // Escalones de un modificador en un tipo de pieza: [{ o: nivel de objeto desde el que sale, a, b: entre qué cifras cae, afijo }]
 const escalones = (donde, grupo) => MODS.filter(m => m.group === grupo && (pesa(m, donde) || donde === m.id)).map(m => { const [a, b] = cifras(m); return { o: m.level, a, b, afijo: m.affix, tipo: m.type === 'Prefix' ? 'prefijo' : 'sufijo' }; }).sort((x, y) => x.o - y.o);
-const NIVEL = 'GlobalIncreaseMinionSpellSkillGemLevel', EFICIENCIA = 'GenesisTreeBeltMinionReservationEfficiencyCrafted', cada = f => r => f(r.a === r.b ? r.a : `${r.a} a ${r.b}`), nivelDe = cada(n => `+${n} a esbirros`);
+const NIVEL = 'GlobalIncreaseMinionSpellSkillGemLevel', MELEE = 'GlobalIncreaseMeleeSkillGemLevel', EFICIENCIA = 'GenesisTreeBeltMinionReservationEfficiencyCrafted', cada = f => r => f(r.a === r.b ? r.a : `${r.a} a ${r.b}`), nivelDe = cada(n => `+${n} a esbirros`);
 /* Qué se busca en cada pieza rara: la clave es la del equipo de referencia de equipo.cjs. Un cetro ya trae 100 de Espíritu, así que lo que pasa de ahí es el tanto por ciento */
 const BUSCA = {
   Offhand1: { nivel: [escalones('sceptre', NIVEL + 'Weapon'), nivelDe], espiritu: [escalones('sceptre', 'LocalIncreasedSpiritPercent'), cada(n => `${n} % de Espíritu`), n => n - 100], inc: [escalones('sceptre', 'AlliesInPresenceAllDamage'), cada(n => `${n} % de daño de aliados`)], vel: [escalones('sceptre', 'AlliesInPresenceIncreasedAttackSpeed'), cada(n => `${n} % de velocidad de ataque de aliados`)] },
   Helm1: { nivel: [escalones('helmet', NIVEL), nivelDe] },
   Amulet1: { nivel: [escalones('amulet', NIVEL), nivelDe], espiritu: [escalones('amulet', 'BaseSpirit'), cada(n => `${n} de Espíritu`)] },
   BodyArmour1: { espiritu: [escalones('body_armour', 'BaseSpirit'), cada(n => `${n} de Espíritu`)] },
+  // Solo para la gema que lleva las etiquetas de esbirro y de cuerpo a cuerpo. No son huecos del inventario: quien los busca lo dice en su ficha, con mods
+  Talismán: { cuerpo: [escalones('two_hand_weapon', MELEE + 'Weapon'), cada(n => `+${n} a cuerpo a cuerpo`)] }, Guantes: { cuerpo: [escalones('gloves', MELEE), cada(n => `+${n} a cuerpo a cuerpo`)] },
   Belt1: { nivel: [escalones(CINTURON, NIVEL), nivelDe], efi: [escalones(EFICIENCIA, 'MinionReservationEfficiency'), cada(n => `${n} % de eficiencia de reserva`)] },
   Ring: { inc: [escalones(ANILLO, 'MinionDamage'), cada(n => `${n} % de daño de esbirros`)], vel: [escalones(ANILLO, 'MinionAttackSpeedAndCastSpeed'), cada(n => `${n} % de velocidad de esbirros`)], crit: [escalones(ANILLO, 'MinionCriticalStrikeChanceIncrease'), cada(n => `${n} % de probabilidad de crítico`)], danoCrit: [escalones(ANILLO, 'MinionCriticalStrikeMultiplier'), cada(n => `${n} % de daño crítico`)] }
 };

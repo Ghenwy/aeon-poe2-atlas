@@ -31,7 +31,7 @@ const engarces = (gemas, id) => `<div class="ancho"><h4>Tus gemas</h4><ul class=
 function aTuNivel(b) {
   if (!b.nivel) return ''; const { clase, dia, cifras, defensas, ejercito, sinCruzar, gemas, pasos, objetos } = b.nivel, primera = ejercito.find(f => f.filas.length);
   const filas = distintas(ejercito, sinCruzar);
-  const fila = f => f.filas.length ? `${cara(f)}<p>${tropa(f)}</p>${donde(f, sinCruzar[f.nivel])}<p class="menor"><b>${f.espiritu}</b> de Espíritu: ${deDonde(f)}. Desde el nivel ${f.nivel}.</p>` : `<p>Hasta el nivel ${primera.nivel} peleas tú. Entonces llega ${h(primera.filas[0].es)}.</p>`;
+  const fila = f => f.filas.length ? `${cara(f)}<p>${tropa(f)}</p>${donde(f, sinCruzar[f.nivel])}<p class="menor">${f.espiritu ? `<b>${f.espiritu}</b> de Espíritu: ${deDonde(f)}` : 'No gastan Espíritu'}. Desde el nivel ${f.nivel}.</p>` : `<p>Hasta el nivel ${primera.nivel} peleas tú. Entonces ${/^\S+s /.test(primera.filas[0].es) ? 'llegan los' : 'llega'} ${h(primera.filas[0].es)}.</p>`;
   return `<section class="bloque a-tu-nivel" id="${b.id}-nivel" data-clase="${clase}" data-dia="${dia}" data-puntos="${b.ruta.length}" data-defensas="${h(defensas.join('|'))}" data-cifras="${h(JSON.stringify(cifras))}" hidden><h3>A tu nivel</h3>
 <div class="losa"><div class="paso"><button type="button" class="redondo" data-p="-1" aria-label="Un nivel menos">‹</button><label>Nivel <output>1</output><input type="range" min="1" max="${cifras.length}" value="1"></label><button type="button" class="redondo" data-p="1" aria-label="Un nivel más">›</button></div>
 <p class="menor origen"></p>
