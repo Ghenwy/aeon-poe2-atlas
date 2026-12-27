@@ -368,7 +368,7 @@ test('los espectros van de más a menos daño, y cada zona es la del juego: nomb
   // El Rompecostillas que maldice es solo el de Villafrey. Los que ayudan no salen como «el mejor que puedes capturar», que se elige por data-sitio
   assert.deepEqual(['rompecostillas', 'entusiasta-portaestandarte'].map(id => l.find(x => x.id === id).zonas.map(z => z.en)), [['Freythorn'], ['Aggorat']]); assert.equal((lee('espectros.html').match(/data-sitio=/g) || []).length, medidos.length);
   for (const x of l) { assert.ok(x.zonas.length, x.id); assert.ok(x.desde >= 22 && x.desde <= Math.max(22, ...x.zonas.map(z => z.nivel)), `${x.id}: desde el ${x.desde}`);
-    for (const z of x.zonas) { const acto = zonas.findIndex(a => a.some(([, , en]) => en === z.en)), [id, es] = zonas[acto]?.find(([, , en]) => en === z.en) || []; if (!id) { assert.equal(z.en, 'Library of Kamasa'); continue; } assert.deepEqual([z.es, z.acto, z.nivel], [es, acto + 1, niveles.level(id)], x.id); vistas++; } }
+    for (const z of x.zonas) { const acto = zonas.findIndex(a => a.some(([, , en]) => en === z.en)), [id, es] = zonas[acto]?.find(([, , en]) => en === z.en) || []; assert.ok(id, `${x.id}: PathFinder no conoce ${z.en}`); assert.deepEqual([z.es, z.acto, z.nivel], [es, acto + 1, niveles.level(id)], x.id); vistas++; } }
   assert.ok(vistas >= 18, String(vistas));
 });
 // Dónde capturar la tropa solo salía en una frase, a mitad de la guía, y no se encontraba
@@ -385,12 +385,30 @@ test('cada ejército de criaturas dice en la cabecera y en «A tu nivel» dónde
 });
 // Decía «Desde nivel 22» en todas, que es lo que pide la gema: la Guardia vaal no aparece hasta el 43
 test('la ficha de una criatura dice desde qué nivel se captura, y no desde cuál se talla su gema', async () => {
-  const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), nivel = en => en === 'Library of Kamasa' ? 43 : niveles.level(zonas.flat().find(z => z[2] === en)[0]); let vistas = 0;
+  const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), nivel = en => niveles.level(zonas.flat().find(z => z[2] === en)[0]); let vistas = 0;
   for (const [id, l] of Object.entries(ventana.CAPTURAS)) {
     const fichas = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-gemas"`)[1].split('</section>')[0].split('<div class="gema">');
     for (const c of l) for (const x of fichas.filter(x => new RegExp(`(Spectre|Companion): ${c.en}<`).test(x))) { assert.equal(+x.match(/Desde nivel (\d+)/)[1], Math.max(22, c.zonas.length ? Math.min(...c.zonas.map(nivel)) : 65), `${id}: ${c.en}`); vistas++; }
   }
   assert.ok(vistas >= 20, String(vistas));
+});
+// La lista decía «Utzaal, acto 3» y nada más, y mandaba a una Biblioteca de Kamasa que no se puede pisar. Quien fue a buscarla no la encontró
+test('cada criatura de la campaña dice cómo se llega a su zona, por una puerta que existe', async () => {
+  const [{CAMINO, PASADO, ZONAS}, areas, zonas] = (await Promise.all(['./lugares.cjs', '../../pathfinder/src/areas.js', '../../pathfinder/src/itineraries.js'].map(f => import(f)))).map(m => m.default), es = Object.fromEntries(zonas.flat().map(([id, es]) => [id, es]));
+  // La caravana y el zigurat se nombran sin su apellido
+  const corto = n => ({'La caravana de los ardura': 'la caravana'})[n] || n;
+  for (const [en, texto] of Object.entries(CAMINO)) { const {id, acto} = ZONAS[en], puertas = areas.near(id).map(x => corto(es[x])); assert.ok(/primera zona del acto/.test(texto) ? zonas[acto - 1][0][0] === id : puertas.some(p => texto.includes(p)), `${en}: «${texto}» no nombra ninguna de sus puertas: ${puertas}`); }
+  const fichas = lee('espectros.html').split('<li class="criatura"').slice(1); for (const f of fichas) assert.match(f, /<p class="camino">/, f.match(/id="([^"]+)"/)[1]);
+  // Al otro lado del portal del tiempo no se vuelve como a las demás
+  for (const f of fichas) assert.equal(PASADO.zonas.some(z => f.split('</p>')[0].includes(`<b>${ZONAS[z].es}</b>`)), f.includes(PASADO.vuelta), f.match(/id="([^"]+)"/)[1]);
+  for (const f of [...paginas, ...readdirSync(join(RAIZ, 'builds')).map(f => 'builds/' + f)]) assert.ok(!/Biblioteca de Kamasa|Library of Kamasa/.test(lee(f)), f);
+});
+test('«A tu nivel» dice cómo se cruza al pasado y con qué tropa seguir hasta entonces', () => {
+  let vistas = 0;
+  for (const [id, l] of Object.entries(ventana.CAPTURAS)) { const pasado = l.find(c => !c.doma && ['Utzaal', 'Aggorat'].includes(c.zonas[0])); if (!pasado) continue;
+    const filas = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0].split('<div class="tropa-de"').filter(x => x.includes(', en el pasado del acto 3')); if (!filas.length) continue; vistas++;
+    assert.match(filas[0], /Hasta que cruces, sigue con tus [A-Z]/, id); assert.match(filas[0], /y cómo volver<\/a>/, id); assert.ok(!/Hasta que cruces/.test(filas.at(-1)), id); }
+  assert.ok(vistas >= 6, String(vistas));
 });
 // La fila de una criatura de paso lleva la clave de la que sustituye: a nivel 22, el Druida buscaba su Emboscador en el sitio de la hormiga
 test('«A tu nivel» manda a cada criatura a su sitio, también a las de paso', () => {
@@ -404,7 +422,7 @@ test('«A tu nivel» manda a cada criatura a su sitio, también a las de paso', 
 });
 // PathFinder avisa con esto al entrar en la zona de tu criatura: los nombres tienen que ser los de su tabla
 test('las capturas de cada ejército nombran zonas de PathFinder y cubren los niveles en que se llevan', async () => {
-  const zonas = new Set((await import('../../pathfinder/src/itineraries.js')).default.flatMap(a => a.map(([, , en]) => en))).add('Library of Kamasa'), {CAPTURAS} = ventana;
+  const zonas = new Set((await import('../../pathfinder/src/itineraries.js')).default.flatMap(a => a.map(([, , en]) => en))), {CAPTURAS} = ventana;
   assert.deepEqual(Object.keys(CAPTURAS).filter(id => !conFicha.includes(id)), []); assert.ok(Object.keys(CAPTURAS).length >= 13);
   for (const [id, l] of Object.entries(CAPTURAS)) for (const c of l) { assert.ok(c.es && c.en && /^\d+-\d+( \d+-\d+)*$/.test(c.va), `${id}: ${JSON.stringify(c)}`); for (const z of c.zonas) assert.ok(zonas.has(z), `${id}: ${z}`); assert.ok(c.zonas.length || c.en === 'Quadrilla Sergeant', `${id}: ${c.en} sin zona`); }
   const guardia = CAPTURAS['bruja-tormenta'].find(c => c.en === 'Vaal Guard'); assert.deepEqual([guardia.zonas[0], guardia.va], ['Utzaal', '43-90']);

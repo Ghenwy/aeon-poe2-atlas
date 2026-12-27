@@ -817,7 +817,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Guardia vaal. Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 22 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 6,5 orbes divinos el 27-12-2026. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 11 % del daño.",
+   "additional_text": "Espectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 22 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 6,5 orbes divinos el 27-12-2026. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 11 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",

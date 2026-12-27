@@ -2,6 +2,15 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Cómo se llega hasta cada criatura
+
+### Guías
+
+- **La [lista de espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) dice cómo se llega a cada zona**: por dónde se entra y qué hay que haber hecho antes. La Guardia vaal está en Utzaal, que es el pasado de La ciudad sumergida: se cruza por el portal del tiempo, después del Templo de Kopec. Antes ponía «Utzaal, acto 3», y nada más.
+- **Y cómo se vuelve si ya terminaste el acto 3.** Al derrotar a Doryani, el portal se apaga y Utzaal desaparece del mapa. Se vuelve desde el punto de ruta del acto 4.
+- **Las guías mandaban a la Biblioteca de Kamasa, y ahí no se puede entrar.** Está en los datos del juego y no en el juego. Lo hemos quitado de todas.
+- El paso de cada guía avisa de capturar la Guardia al pasar por Utzaal. «A tu nivel» te dice con qué tropa seguir mientras no hayas cruzado.
+
 ## 27-12-2026 · El Monje, y una gema de linaje para las Guardias vaal
 
 ### Guías
