@@ -52,7 +52,7 @@ const RUNAS = {
   ] }
 };
 /* Exigencia del Soberano pálido con Afinidad de liderazgo superior, en lugar de un zafiro. Lo que da depende de cuántas piezas lleven una mejora de esbirros, y el equipo de referencia lleva seis.
-   La séptima los hace gigantes: sobra Seguimiento gigantesco, con su 25 % menos de eficiencia. Sale de cambiar el Anillo del agarre eterno por otro raro del Génesis, o de una armadura con base Manto de corvus: lo que trae de serie, 1 o 2 al límite de esbirros temporales, lleva la etiqueta de esbirros, y Path of Building cuenta también lo que viene de serie */
+   La séptima los hace gigantes: sobra Seguimiento gigantesco, con su 25 % menos de eficiencia. Quien ya lleva dos raros del Génesis la tiene (ya). A los demás les sale de cambiar el Anillo del agarre eterno por otro raro del Génesis, o de una armadura con base Manto de corvus: lo que trae de serie, 1 o 2 al límite de esbirros temporales, lleva la etiqueta de esbirros, y Path of Building cuenta también lo que viene de serie */
 const EXIGENCIA = { inc: 18 - 10, vel: -3, efi: 6, vida: 16 }, AGARRE = 'Evergrasping Ring', OTRO_ANILLO = { inc: 30, vel: 9 }, CORVUS = { limite: 1.5 };
 // Nota de un ejército: media geométrica de lo que hace andando y contra un jefe
 const nota = r => Math.sqrt(r.andando * r.jefe);
@@ -81,9 +81,9 @@ function evalua(id) {
   const ejercito = Object.fromEntries(Object.entries(b.equipo).map(([e, q]) => [e, calcula(q, etapa[e], p)]));
   const ref = hay ? mide(final, etapa.final) : { andando: 0, jefe: 0 }, base = nota(ref), sube = (q, s = etapa.final) => base ? (nota(mide(q, s)) / base - 1) * 100 : 0;
   const mejoras = base ? [...MEJORAS, ...(final.viales === undefined ? [] : [MARCA_VIAL])].map(([n, x]) => ({ n, v: sube(mezcla(final, lista(x, 'm'))) })) : [], tipo = p.comp ? 'companeros' : 'muertos';
-  const conSeis = mezcla(final, lista(EXIGENCIA, 'm')), conSiete = q => sube({ ...q, gigante: 1 }, { ...etapa.final, G: 0, Em: etapa.final.Em - 25 }), exigencia = base && tipo === 'muertos' && etapa.final.G ? { seis: sube(conSeis), anillo: conSiete(mezcla(quita(conSeis, [AGARRE]), lista(OTRO_ANILLO, 'm'))), corvus: conSiete(mezcla(conSeis, lista(CORVUS, 'm'))) } : null;
+  const agarre = (final.extra || []).some(x => x.de === AGARRE), conSeis = mezcla(final, lista(EXIGENCIA, 'm')), conSiete = q => sube({ ...q, gigante: 1 }, { ...etapa.final, G: 0, Em: etapa.final.Em - 25 }), exigencia = base && tipo === 'muertos' && etapa.final.G ? { seis: sube(conSeis), anillo: conSiete(agarre ? mezcla(quita(conSeis, [AGARRE]), lista(OTRO_ANILLO, 'm')) : conSeis), ya: !agarre, corvus: conSiete(mezcla(conSeis, lista(CORVUS, 'm'))) } : null;
   // La armadura protege menos que una túnica: solo se recomienda si se nota
-  if (exigencia) { exigencia.armadura = exigencia.corvus > exigencia.anillo + 1; exigencia.siete = exigencia.armadura ? exigencia.corvus : exigencia.anillo; }
+  if (exigencia) { exigencia.armadura = agarre && exigencia.corvus > exigencia.anillo + 1; exigencia.siete = exigencia.armadura ? exigencia.corvus : exigencia.anillo; }
   if (exigencia) mejoras.push({ n: 'Exigencia del Soberano pálido con Liderazgo superior y siete piezas de esbirros', en: "Pale Sovereign's Demand", desde: 1, v: exigencia.siete });
   const joyas = base ? perdidas(G, seq, etapa.final, s => nota(mide(final, s))) : [];
   if (joyas.length) mejoras.push({ n: `Zafiro perdido en el tiempo en el punto ${joyas[0].punto}, en lugar de uno raro`, v: ((100 + joyas[0].v) / (100 + joyas[0].rara) - 1) * 100 });

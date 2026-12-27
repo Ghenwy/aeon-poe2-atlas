@@ -1218,3 +1218,50 @@ Lo pidió Ghenwy: la web no dice que una build esté probada, así que avisar de
 **La norma, desde hoy.** En lo que lee un jugador no se dice que algo está sin probar, y tampoco que esté probado. Las cifras son «nuestras cuentas», con un enlace a cómo se hacen. Lo que falta por mirar en partida se apunta aquí y en [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego). Se quedan el aviso «En desarrollo» y lo que hace falta para decidir: que la brújula no viene en la descarga y que el programa no va firmado.
 
 **Una figura que a veces no salía.** La revisión de esta versión falló una vez en Firefox, en el bestiario. Con el equipo ocupado, el navegador junta en un solo aviso que la figura ha salido de la pantalla y que ha vuelto. Leíamos el primero de los dos y creíamos que seguía fuera, así que no se dibujaba hasta el siguiente movimiento. Forzando el caso, 16 de 16 veces en Firefox y 15 de 16 en Chromium; leyendo el último, ninguna. Estaba en siete sitios: el bestiario, el árbol, las escenas, el panel, la portada y el mapa del optimizador.
+
+## 28-12-2026 · Cerrar la Exploradora: el mismo hormiguero, con presa y sin maldición
+
+**Lo que pidió Ghenwy.** El cuarto ejercicio: buscar lo que nadie cuenta, con su versión de 30 exaltados y la cara, y tratar de tumbarlo.
+
+**Qué ha salido.** No hay una segunda joya. La marabunta mejora en todo, y gana una opción para mapas.
+
+| La marabunta | Campaña | Andando | Grupos | Jefes | Nota |
+|---|---:|---:|---:|---:|---:|
+| Antes | 39 | 39 | 45 | 27 | 38 |
+| Ahora | 48 | 52 | 46 | 43 | 47 |
+
+**De dónde sale cada parte.**
+
+- **Acometida**, desde un talismán en el segundo set, con Área concentrada en el enjambre: un 22 % más andando y un 51 % más contra jefes. Es lo mismo que ya lleva el Druida.
+- **Dos anillos raros del Génesis**, uno con probabilidad de crítico y otro con daño crítico, los dos con velocidad, en lugar del Anillo del agarre eterno y uno sin crítico: un 10 % más andando y un 9 % más contra jefes. Con Malicia los animales pasan del 5 al 15 % de crítico, y ahí el daño crítico rinde. De paso los enemigos dejan de ganar daño y las siete piezas de la Exigencia del Soberano pálido salen solas. Vale para casi todas las clases.
+- **Fuera Desesperación.** Sin el anillo único apenas queda daño de caos: daba un 1 %. Una gema y un lanzamiento menos.
+- **El árbol**, buscado diez veces: menos de un 0,3 % entre la mejor y la peor. Los seis puntos de Buscador de caminos cuentan ahora desde que se tienen, cinco en la primera prueba y uno en la segunda. La tabla por niveles los olvidaba.
+
+**Las arqueras.** Probadas las 586 criaturas como grueso, con la misma vara. Contra uno solo, nadie pasa a las hormigas. En grupos ganan las que disparan, porque no tienen que llegar. La Arquera cultista es la que encaja: humana, de bosque, del acto 1, y una de las diez de la wiki. A nuestra cuenta le faltaban su disparo que atraviesa y las vainas de su lluvia, que Path of Building no trae. Va como opción y no como otro ejército porque de media hace menos: 42 contra 47.
+
+**Intento de tumbarla.** Sobre 100, andando y contra jefes:
+
+| Si falla | |
+|---|---:|
+| Nada | 52 y 43 |
+| Los lobos de Acometida | 42 y 35 |
+| La mitad de la señal | 52 y 39 |
+| La mitad de la electrocución | 49 y 41 |
+| La mitad de Malicia | 47 y 40 |
+| El crítico de los anillos | 48 y 41 |
+| Los empalamientos | 47 y 40 |
+| Todo a la vez | 31 y 24 |
+
+**El dinero.** Con 30 exaltados salen 28, la mitad en los Huesos de Ullr. Con el ejército terminado cabe un 113 % de rareza en guantes, casco y amuleto por un 3 % del daño.
+
+**Descartado.**
+
+- **Lanceros azak y Cazadores orok**, los mejores de la cuenta en grupos: 76 y 75. Los datos los tienen por cuerpo a cuerpo, y de los lanceros la wiki dice que su lanzamiento hace poco daño.
+- **Arponeros y Tiradores de Searot**: 74 en grupos, pero son marineros ahogados que van a un tercio de tu paso. No es el camino de esta clase. Apuntados para la Bruja: los Tiradores congelan.
+- **Una bestia domada con aura** en lugar de hormigas: entre un 3 y un 8 % más al final y nada en mapas, a cambio de una gema más y de cazar el modificador bueno.
+- **La Efigie de Sylvan**: el lobo azmeriano no paga los cuatro niveles del cetro.
+- **Heraldos con Atadura solemne**, para que los grupos estallen en cadena: piden que mates tú. Están en [COMBOS](guias/COMBOS.md#descartados).
+
+**Para después.** En el Mercenario, el Cazador de brujas sí hace estallar lo que matan sus esbirros si lleva esos guantes. Está en [COMBOS](guias/COMBOS.md#semillas-para-las-demás-clases).
+
+**Sin comprobar.** El cambio de set con Acometida, como en el Druida, y a qué distancia tiran las arqueras: [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).

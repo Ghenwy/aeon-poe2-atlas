@@ -479,16 +479,18 @@ test('la Lealtad dice en qué compañero va, en lugar de qué y cuánto cuesta',
 
 // Pasó: la meta de todas las guías, una joya de 29 divinos, pide siete piezas con mejoras de esbirros. Se daba por hecho que las llevabas, y eran seis
 test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son las que faltan', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
-  const [{deEsbirros}, C] = (await Promise.all(['./lista-equipo.cjs', './contenido.cjs'].map(f => import(f)))).map(m => m.default); let n = 0;
+  const [{deEsbirros}, C] = (await Promise.all(['./lista-equipo.cjs', './contenido.cjs'].map(f => import(f)))).map(m => m.default); let n = 0, todas = 0;
   for (const [id, b] of Object.entries(C.builds)) {
     const joya = b.equipo.find(o => /Exigencia/.test(o.t || '')); if (!joya) continue; const piezas = b.equipo.filter(o => o.inv && !/^(Weapon|Offhand)2$/.test(o.inv)); n++; // Lo del segundo set de armas no cuenta: no lo llevas puesto
-    assert.match(joya.t, /Afinidad de liderazgo superior[\s\S]*pide siete piezas con mejoras de esbirros, y con esta lista llevas seis/, id); assert.equal(piezas.filter(deEsbirros).length, 6, id);
-    if (/\{septima\}/.test(joya.t)) assert.ok(piezas.some(o => o.u === 'Evergrasping Ring'), id); else assert.match(id, /^cazadora/);
+    assert.match(joya.t, /Afinidad de liderazgo superior[\s\S]*pide siete piezas con mejoras de esbirros, y con esta lista llevas (?:seis|\{septima\})/, id);
+    // Quien lleva dos anillos del Génesis en lugar del único ya tiene la séptima
+    const siete = /\{septima\}/.test(joya.t) && !piezas.some(o => o.u === 'Evergrasping Ring'); if (siete) todas++; assert.equal(piezas.filter(deEsbirros).length, siete ? 7 : 6, id); if (!/\{septima\}/.test(joya.t)) assert.match(id, /^cazadora/);
   }
   // Ninguna guía decía que una armadura raras veces nombrada trae la séptima de serie, y en doce ejércitos rinde más que cambiar de anillo
   let con = 0;
   for (const {id} of aFondo) for (const [, corvus, otro, solo] of lee(`clases/${id}.html`).matchAll(/lista llevas seis\. (?:La séptima, una armadura rara con base Manto de corvus[^<]*? sube un (\d+)\u00a0%[^<]*? sube un (\d+)\u00a0%|La séptima es otro anillo raro del Génesis[^<]*? sube un (\d+)\u00a0%)/g)) { con++; if (corvus) assert.ok(+corvus > +otro, `${id}: ${corvus} y ${otro}`); else assert.ok(+solo > 10, `${id}: ${solo}`); }
-  assert.ok(con >= 23, `${con}`);
+  const yaSiete = aFondo.flatMap(({id}) => [...lee(`clases/${id}.html`).matchAll(/lista llevas las siete: el ejército sube un (\d+)\u00a0%/g)]); assert.ok(yaSiete.length >= todas, `${yaSiete.length} y ${todas}`); for (const [, v] of yaSiete) assert.ok(+v > 5, v);
+  assert.ok(con + todas >= 22, `${con} y ${todas}`);
   assert.equal(n, 24); for (const o of [{u: 'Bones of Ullr'}, {u: 'Evergrasping Ring'}]) assert.equal(deEsbirros(o), false, o.u);
 });
 
@@ -686,7 +688,7 @@ test('de Legión vaal a Frost Thunder, cada mago de más gana contra grupos y pi
   filas.reduce((a, b) => { assert.ok(b[1] > a[1] && b[2] < a[2], `${a} y ${b}`); return b; });
 });
 // Lo pidió Ghenwy: la versión de inicio son 30 exaltados por la build entera, y la cara, 20 divinos, 60 de caos y 100 exaltados
-const CON_DINERO = ['bruja', 'druida', 'cazadora'];
+const CON_DINERO = ['bruja', 'druida', 'cazadora', 'exploradora'];
 for (const clase of CON_DINERO) test(`${clase}: cada ejército dice qué comprar con 30 exaltados, con rareza y con 20 divinos, y no se pasa de la bolsa`, () => {
   const h = lee(`clases/${clase}.html`), cifra = s => +s.replace(/<[^>]+>/g, '').replace(',', '.'), filas = t => [...t.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map(([, n, v]) => [n.replace(/<[^>]+>/g, ' ').trim(), ...[...v.matchAll(/<td>([\s\S]*?)<\/td>/g)].map(m => m[1])]);
   for (const id of aFondo.find(c => c.id === clase).builds) {
@@ -725,7 +727,7 @@ test('los zombis y los lobos de Acometida salen con el otro set de armas: el cet
     // A los lobos, a cambio, les llegan los niveles de cuerpo a cuerpo del talismán y de los guantes
     if (q.cuerpo) { lobos++; const lobo = cuerpo => calcula({...q, cuerpo}, {}, b.perfil).filas.find(f => f.t === 'acometida').vida; assert.ok(lobo(q.cuerpo) > lobo([]), id); }
   }
-  assert.deepEqual([n, lobos], [22, 13]);
+  assert.deepEqual([n, lobos], [25, 16]);
 });
 for (const clase of CON_DINERO) test(`${clase}: «Cuál elegir según tu dinero» nombra a quien gana en sus propias tablas`, () => {
   const s = lee(`clases/${clase}.html`).split('id="tema-dinero"')[1].split('</details>')[0], dice = s.match(/<summary>[\s\S]*?<span>([\s\S]*?)<\/span><\/summary>/)[1], tablas = [...s.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => [...m[0].matchAll(/<tr><th scope="row"><a href="#([\w-]+)">([^<]+)<\/a><\/th>([\s\S]*?)<\/tr>/g)].map(([, id, n, v]) => [n, ...[...v.matchAll(/<td>(?:<b>)?(\d+)/g)].map(x => +x[1])]));

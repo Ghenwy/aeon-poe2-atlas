@@ -2,7 +2,7 @@
    Fórmulas del juego, según Path of Building. Vida: 16, 12 por nivel y 2 por punto de Fuerza. Maná: 30, 4 por nivel y 2 por punto de Inteligencia.
    De un golpe físico, la armadura quita A / (A + 10 veces el golpe). La evasión libra de 0,95 E / (E + 4 veces la precisión) de los golpes. El caos quita el doble de escudo de energía.
    La barrera rúnica se lleva lo que falte cuando un golpe te dejaría sin vida: cuenta como vida. No la suben ni los modificadores de la pieza ni el árbol. La calidad, sí, según Path of Building */
-const fs = require('fs'), path = require('path'), L = require('./lua.cjs'), { MD } = require('./dps.cjs'), O = require('./objetos.cjs'), { DATOS, suma, grafoFijo } = require('./arbol.cjs'), { toca } = require('./lista-equipo.cjs'), { puntos } = require('./subida.cjs'), { TROPAS } = require('./tropas.cjs'), { ASISTENCIAS } = require('./asistencias.cjs'), { ZONAS } = require('./lugares.cjs'), nom = require('./nombres.cjs');
+const fs = require('fs'), path = require('path'), L = require('./lua.cjs'), { MD } = require('./dps.cjs'), O = require('./objetos.cjs'), { DATOS, suma, grafoFijo } = require('./arbol.cjs'), { toca } = require('./lista-equipo.cjs'), { puntosDe } = require('./subida.cjs'), { TROPAS } = require('./tropas.cjs'), { ASISTENCIAS } = require('./asistencias.cjs'), { ZONAS } = require('./lugares.cjs'), nom = require('./nombres.cjs');
 const misc = fs.readFileSync(path.join(__dirname, 'datos/pob/Misc.lua'), 'utf8'), PRECISION = L(misc, misc.indexOf('data.monsterAccuracyTable = ') + 28).v;
 // Los seis tipos de ropa: su clase en los datos, la etiqueta de sus modificadores y los dos que la refuerzan, el fijo y el de porcentaje
 const TIPOS = {
@@ -30,7 +30,7 @@ const HECHAS = new Map(), opciones = (inv, o, ...r) => { const k = [inv, o.u, !!
 /* Lo que pone la ascendencia cuando la tienes entera: vida, cuánta más; plana, armadura; deEscudo, qué parte del escudo de energía cuenta también como armadura */
 const ASCENDENCIA = { Warrior1: { vida: 1.15 }, Warrior3: { vida: 1.15, plana: 600 }, Sorceress3: { deEscudo: .6 }, };
 /* b: una build ya montada. Vida, maná, armadura, evasión y escudo de energía a un nivel, con ropa de ese tipo. Con compañeros, cuenta lo que dan las pasivas que piden tenerlos cerca */
-const LLENO = 87, pasivas = (b, nivel) => b.ev.seq.slice(0, nivel >= LLENO ? undefined : puntos(nivel) + (nivel >= 45 ? b.ev.N1 - 60 : 0));
+const LLENO = 87, pasivas = (b, nivel) => b.ev.seq.slice(0, nivel >= LLENO ? undefined : puntosDe(b.ev, nivel));
 function defensas(b, nivel, tipo, buena, forja = 1) {
   const { clase, op } = b.ev, G = grafoFijo(clase, { ...op, ...(nivel < 38 ? { titan: 0 } : {}) }), ids = pasivas(b, nivel), S = ids.reduce((s, i) => suma(s, G.st[G.ix[String(i)]]), {}), c = DATOS.classes.find(x => x.name === clase), nodos = k => 5 * ids.filter(i => b.elegir[i] === k).length, a = nivel >= LLENO && ASCENDENCIA[b.t.asc] || {};
   const sube = { A: S.Ha, V: S.Hv, E: S.He }, por = Object.fromEntries(K.map(k => [k, k === 'B' ? 1 : 1 + ((sube[k] || 0) + (b.ev.tipo === 'companeros' ? S.Hk || 0 : 0)) / 100])), tuyo = { A: a.plana || 0, V: 7, E: 0, B: 0 };
