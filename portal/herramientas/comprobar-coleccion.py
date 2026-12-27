@@ -50,14 +50,15 @@ def comprobar_coleccion(t, reducido):
             t.locator('#pose').click()
             t.locator('#figura').scroll_into_view_if_needed()
             t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+modelo+"'")
-    # Si la hoja no baja, el botón lo dice y al pulsarlo otra vez la vuelve a pedir
-    t.route('**/gira/*.webp', lambda r: r.abort('aborted'))
-    t.reload(wait_until='load')  # con la página ya abierta como archivo, no corta nada
-    t.locator('#girar').click()
-    t.locator('#girar', has_text='No ha cargado').wait_for()
-    t.unroute('**/gira/*.webp')
-    t.locator('#girar').click()
-    t.wait_for_function("document.querySelector('#figura').dataset.lado !== '0'")
+    # Si la hoja no baja, el botón lo dice y al pulsarlo otra vez la vuelve a pedir. Solo Chromium deja cortar la descarga de un archivo
+    if t.context.browser.browser_type.name == 'chromium':
+        t.route('**/gira/*.webp', lambda r: r.abort('aborted'))
+        t.reload(wait_until='load')  # con la página ya abierta, no corta nada
+        t.locator('#girar').click()
+        t.locator('#girar', has_text='No ha cargado').wait_for()
+        t.unroute('**/gira/*.webp')
+        t.locator('#girar').click()
+        t.wait_for_function("document.querySelector('#figura').dataset.lado !== '0'")
     retratos.first.click()
     # Las flechas pasan a la ficha de al lado, y de la primera a la última
     for paso, ficha in (('-1', retratos.last), ('1', retratos.first)):
