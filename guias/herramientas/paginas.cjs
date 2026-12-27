@@ -79,7 +79,7 @@ const ETAPAS = Object.keys(ETAPA), porEtapas = (filas, pie = '') => `<table clas
 function espiritu(b, C) {
   const cuanto = (e, k) => b.fuentes[e].filter(x => x.de === k).reduce((s, x) => s + x.n, 0), f = b.ev.ejercito.final.filas, ultima = f[f.length - 1], tropa = h(ultima.es.replace(/^Espectro: /, ''));
   const filas = [...new Set(ETAPAS.flatMap(e => b.fuentes[e].map(x => x.de)))].map(k => { const t = C.ESPIRITU[k]; if (!t) throw Error('Falta explicar de dónde sale el Espíritu de ' + k); return [h(t[0]), t[1], ETAPAS.map(e => cuanto(e, k) || '·')]; });
-  return `<h4>De dónde sale ese Espíritu</h4>
+  return `<h4>De dónde sale el Espíritu</h4>
 ${porEtapas(filas, `<tfoot><tr><th scope="row">Total</th>${ETAPAS.map(e => `<td>${num(b.ev.ejercito[e].espiritu)}</td>`).join('')}</tr></tfoot>`)}
 <p class="nota">${b.resto ? `Si te falta, lleva menos unidades de ${tropa}: las demás tropas se pagan antes.` : `Si te falta, deja para el final la última de la lista, ${tropa}.`} Y si el juego no te deja activar una gema aunque te sobre Espíritu, mira el cetro. Tiene que estar en los dos juegos de armas: en el inventario, haz clic derecho sobre el «I» que lleva encima.</p>`;
 }
