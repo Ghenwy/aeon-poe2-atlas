@@ -230,7 +230,7 @@ function Mapa(caja, { dibujo, alTocar, sobre, margen }) {
   caja.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => { const z = +b.dataset.zoom; z ? acerca(z > 0 ? 1.6 : 1 / 1.6) : ver(); }));
 
   new ResizeObserver(mide).observe(caja);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) repinta(true); }).observe(caja);
+  new IntersectionObserver((avisos) => { visible = avisos.at(-1).isIntersecting; if (visible) repinta(true); }).observe(caja);
   addEventListener("focus", () => repinta());
   document.fonts?.ready.then(() => repinta());
   mide();

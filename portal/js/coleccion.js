@@ -561,7 +561,7 @@
   };
   quieto.addEventListener("change",controles);
   new ResizeObserver(medir).observe(lienzo.parentElement);
-  new IntersectionObserver(([e])=>{ visible=e.isIntersecting; antes=0; programar(); }).observe(lienzo.parentElement);
+  new IntersectionObserver(avisos=>{ visible=avisos.at(-1).isIntersecting; antes=0; programar(); }).observe(lienzo.parentElement);
   document.addEventListener("visibilitychange",()=>{ antes=0; programar(); });
   let escena;
   buscar("conjunto").ontoggle=()=>{

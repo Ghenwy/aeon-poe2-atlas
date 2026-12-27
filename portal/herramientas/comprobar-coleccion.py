@@ -50,6 +50,13 @@ def comprobar_coleccion(t, reducido):
             t.locator('#pose').click()
             t.locator('#figura').scroll_into_view_if_needed()
             t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+modelo+"'")
+    # Con el equipo ocupado, la figura sale de la pantalla y vuelve antes de que nadie lo mire. Tiene que dibujarse igual
+    retratos.first.click()
+    t.evaluate('''() => new Promise(hecho => { const y = scrollY, ocupa = () => { const t = performance.now(); while (performance.now() - t < 50); };
+        requestAnimationFrame(() => { scrollTo({ top: y + 4000, behavior: 'instant' }); ocupa();
+            requestAnimationFrame(() => { scrollTo({ top: y, behavior: 'instant' }); ocupa(); setTimeout(hecho, 200); }); }); })''')
+    t.evaluate("document.querySelector('#pose').click()")  # y no con el ratón, que podría mover la página
+    t.wait_for_function("document.querySelector('#figura').dataset.modelo === 'escarcha1'", timeout=5000)
     # Si la hoja no baja, el botón lo dice y al pulsarlo otra vez la vuelve a pedir. Solo Chromium deja cortar la descarga de un archivo
     if t.context.browser.browser_type.name == 'chromium':
         t.route('**/gira/*.webp', lambda r: r.abort('aborted'))

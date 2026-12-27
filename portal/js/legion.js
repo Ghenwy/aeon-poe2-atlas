@@ -650,7 +650,7 @@ void main(){
     new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(() => { medir(); pedir(); }, 120); }).observe(caja);
     let enPantalla = true;
     const ver = () => { visible = enPantalla && !document.hidden; if (visible) { previo = performance.now(); pedir(); } };
-    new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; ver(); }).observe(caja);
+    new IntersectionObserver((avisos) => { enPantalla = avisos.at(-1).isIntersecting; ver(); }).observe(caja);
     document.addEventListener("visibilitychange", ver);
     quieto.addEventListener("change",ver);
 

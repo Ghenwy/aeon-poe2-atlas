@@ -36,6 +36,13 @@ test('ninguna página carga dos veces el mismo guion', () => {
   }
 });
 
+// Con el equipo ocupado, salir de la pantalla y volver llega junto. Quien lee solo lo primero cree que la pieza sigue fuera, y no la dibuja
+test('lo que se dibuja al estar a la vista hace caso al último aviso, y no al primero', () => {
+  const guiones = ['portal/js', 'optimizador/js'].flatMap(d => readdirSync(join(RAIZ, d)).map(f => `${d}/${f}`)).filter(f => lee(f).includes('new IntersectionObserver('));
+  assert.ok(guiones.length > 5);
+  for (const f of guiones) assert.doesNotMatch(lee(f), /new IntersectionObserver\(\(?\[/, f);
+});
+
 test('cada tropa de un ejército con medidas tiene nombre, luz y retrato en el portal', () => {
   const css = lee('portal/css/aeon.css');
   for (const {donde, filas} of conMedidas.flatMap(etapas)) for (const {t} of filas) {

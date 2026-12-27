@@ -36,7 +36,7 @@
     parada.querySelector("span:not(.medalla)").textContent = `${ATLAS.builds[tuyo.guia].n}, nivel ${tuyo.nivel}: tropa, gemas y objetos de hoy.`;
   }
   /* Está a media página: se prepara cuando te acercas y se levanta, una sola vez, cuando ya lo tienes delante */
-  const cuando = (margen, hacer) => new IntersectionObserver(([e], yo) => { if (e.isIntersecting) { yo.disconnect(); hacer(); } }, { rootMargin: margen }).observe($("hueste"));
+  const cuando = (margen, hacer) => new IntersectionObserver((avisos, yo) => { if (avisos.at(-1).isIntersecting) { yo.disconnect(); hacer(); } }, { rootMargin: margen }).observe($("hueste"));
   cuando("700px", () => {
     const escena = Legion.montar($("escena"), { foco: 0.655, libre: -0.34, mando: $("mando"), lider: Ejercito.manda(ATLAS.builds[inicial]), plan: Ejercito.plan(ATLAS.builds[inicial]) });
     const mando = Mando.montar(escena, {
