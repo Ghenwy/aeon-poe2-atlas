@@ -2,6 +2,13 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · La brújula, vista de cerca
+
+### Portal · 0.24.2
+
+- La [brújula](https://ghenwy.github.io/aeon-poe2-atlas/#brujula) de la portada ya no es un dibujo: es su visor de verdad, contestando a un mapa inventado. Sigue en pruebas y todavía no viene en la descarga.
+- PathFinder dice con exactitud qué se marca solo al leer tu registro: lo que el juego deja apuntado. Lo demás lo confirmas tú.
+
 ## 27-12-2026 · Quién saca a cada tropa
 
 ### Guías
