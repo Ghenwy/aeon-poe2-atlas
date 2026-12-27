@@ -376,15 +376,17 @@ test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son la
 
 // Varias guías decían que el enjambre iba por delante, y sale de ti: quien juega de lejos pierde hasta la mitad del daño
 test('cada guía dice a qué distancia pica el enjambre y cuánto pierdes desde más lejos', () => {
-  let n = 0;
+  let n = 0, juntos = 0;
   for (const {id} of aFondo) {
-    const h = lee(`clases/${id}.html`), nucleo = h.match(/<section class="bloque" id="nucleo">[\s\S]*?<\/section>/)[0].match(/<h3><b>Enjambre voraz<\/b>[\s\S]*?<\/li>/)[0], dicen = [...h.matchAll(/<b>Dónde ponerte\.<\/b> A 4 metros o menos[^<]*pierde un (\d+)\u00a0%/g)].map(m => +m[1]);
+    const h = lee(`clases/${id}.html`), nucleo = h.match(/<section class="bloque" id="nucleo">[\s\S]*?<\/section>/)[0].match(/<h3><b>Enjambre voraz<\/b>[\s\S]*?<\/li>/)[0], dicen = [...h.matchAll(/<b>Dónde ponerte\.<\/b> (?:Entre los tuyos y a|A) 4 metros o menos[^<]*?sin él pierdes un (\d+)\u00a0%/g)].map(m => +m[1]);
     assert.match(nucleo, /a 4 metros/, id); assert.equal(dicen.length, (h.match(/id="[\w-]+-jugar"/g) || []).length, id); n += dicen.length;
     // La ficha de la clase redondea un punto si sus ejércitos casi empatan
     const rango = nucleo.match(/Sin él pierdes ([^.]*?)\u00a0%/)[1].match(/\d+/g).map(Number); assert.ok(Math.abs(Math.max(...dicen) - Math.max(...rango)) <= 1 && Math.abs(Math.min(...dicen) - Math.min(...rango)) <= 1, `${id}: ${dicen} y ${rango}`);
+    // Solo el zoo no lleva nada que dependa de tener cerca a los suyos. Las dos pérdidas se multiplican: juntas son menos que la suma
+    for (const [, e, v, j] of h.matchAll(/sin él pierdes un (\d+)[^<]*? si los dejas solos, pierden un (\d+)[^<]*? juntas son el (\d+)\u00a0%/g)) { juntos++; assert.ok(+j > Math.max(+e, +v) && +j < +e + +v, `${id}: ${e}, ${v} y ${j}`); }
     assert.doesNotMatch(h, /enjambre (?:va por delante|llega primero|y las hormigas van solos)/i, id);
   }
-  assert.equal(n, 23);
+  assert.deepEqual([n, juntos], [23, 22]);
 });
 // La Guardia vaal salía como «lenta»: es su paso de andar, y tiene otro con el que corre como tú
 test('cada criatura de la lista dice a qué paso va, y la Guardia vaal, sus dos marchas', () => {

@@ -66,6 +66,8 @@ function perdidas(G, seq, s, vale) {
     for (const n of p) suma(x, lee(n), queda - 1); return { punto: seq.indexOf(j) + 1, grande: queda < 1, v: pct(x), rara };
   }).sort((a, b) => b.v - a.v)[0]).filter(x => x.v > rara + MEJOR).sort((a, b) => b.v - a.v);
 }
+// Lo que solo reciben los aliados que tienes en tu presencia, aparte de las pasivas que lo dicen
+const EN_PRESENCIA = { inc: { cetro: 'tu cetro' }, vel: { cetro: 'tu cetro' }, extra: { 'Evergrasping Ring': 'tu Anillo del agarre eterno', 'Poder profano': 'Conducto nigromántico' }, arma: { 'Mira cómo lo hago': 'Mira cómo lo hago' } };
 function evalua(id) {
   const b = builds[id], r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', (b.arbol || id) + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}), p = b.perfil, seq = r.seq.map(String), N1 = b.N1 || 60, fin = seq.length, hay = b.equipo.final.plan.length > 0;
   const S = k => { const s = {}; seq.slice(0, k).forEach(i => suma(s, G.st[G.ix[i]])); return s; }, con = (k, i) => suma(S(k), lee(G.N[i]));
@@ -107,9 +109,12 @@ function evalua(id) {
   if (final.nivel.some(x => x.de === 'Trenchtimbre')) variantes.chober = compara(conChober(final));
   // Qué vale cada modificador al domar, en la bestia única y en otra cualquiera, partiendo de bestias que no traen ninguno
   const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
+  // Cuánto baja el ejército si te separas de él, y si además el enjambre no alcanza a nadie. La presencia llega a 4 metros, más lo que la agrande el árbol
+  const grita = [...seq, u.id].flatMap(i => G.N[i].txt.flatMap(s => s.split('\n'))).reduce((t, l) => t + +((l.match(/^Allies in your Presence deal (\d+)% increased Damage$/) || [])[1] || 0), 0), solos = { ...final, ...Object.fromEntries(Object.entries(EN_PRESENCIA).map(([k, de]) => [k, (final[k] || []).filter(x => !de[x.de])])), llamas: null }, sinGritos = { ...etapa.final, D: etapa.final.D - grita };
+  const lejos = base ? { radio: 4 * Math.sqrt(1 + (etapa.final.P || 0) / 100), da: [...new Set(Object.entries(EN_PRESENCIA).flatMap(([k, de]) => (final[k] || []).map(x => de[x.de]).filter(Boolean))), ...(final.llamas ? ['tus llamas'] : []), ...(grita ? ['alguna pasiva'] : [])], presencia: -sube(solos, sinGritos), todo: -sube({ ...solos, plan: solos.plan.filter(g => g.t !== 'enjambre') }, sinGritos) } : null;
   // Nota del ejército en una etapa con otro equipo: con ella se ordena la lista de la compra
   const notaEn = (e, q) => nota(mide(q, etapa[e]));
-  return { id, alDomar, joyas, prisma, exigencia, hyrri, lujuria, calidad, etapa, notaEn, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
+  return { id, alDomar, joyas, prisma, exigencia, hyrri, lujuria, calidad, etapa, notaEn, sin, lejos, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
 // El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {

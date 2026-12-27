@@ -49,7 +49,7 @@ const campana = pasos => porNivel({
   43: 'Al cruzar el portal del tiempo, al final del acto 3, estás en Utzaal. Captura allí, con Vincular espectro, una Guardia vaal de las que tiran granadas. Hazlo al pasar: cuando derrotes a Doryani, el portal se apaga. Hasta que llegues, un Arbalestero levantado de El pasaje de la traidora, en el acto 2, hace el apaño.', ...pasos
 });
 const OFICIO = ' Hoy cambias de oficio: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1.';
-const MECHA = 'Las granadas botan y estallan al segundo y medio. Si vas corriendo, la explosión se queda atrás: párate un momento a la entrada de cada grupo y deja que vengan.', CERCA = 'No te separes mucho: lo que da tu cetro solo llega a unos 4 metros de ti.';
+const MECHA = 'Las granadas botan y estallan al segundo y medio. Si vas corriendo, la explosión se queda atrás: párate un momento a la entrada de cada grupo y deja que vengan.';
 const QUIETO = 'Contra un jefe que se queda quieto, cambia Peso por Área concentrada: la explosión es más corta y pega más.', TRUCO = 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.';
 const SIN_PROBAR = 'Sin probar en partida. El daño base de los espectros sí coincide con medidas del juego: ver el método.', INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tu inicio está lejos de las pasivas de esbirros, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.', BRUJA = 'La Bruja lleva la misma tropa en Legión vaal, y contra jefes hace bastante más: su Magus maldice por ella y un mago electrocuta.', TARDE = 'Hasta el nivel 38 no hay ejército: subes con la ballesta y luego pagas por devolver los puntos.';
 
@@ -119,7 +119,7 @@ module.exports = {
       contado: CONTADO, ascendencia: GEMITA, extras: [MALICIA, BARRERA, DESESPERACION], notas: { guardia: CAPTURA + ' Contigo, la calidad de la gema da daño y además ahorra Espíritu.' },
       equipo: equipo(''),
       campana: campana({ 22: 'Nivel 22, primera ascendencia: Esencia de virtud. La coraza te sirve desde hoy.', 38: 'Nivel 38, segunda ascendencia: Gemas implantadas, con Implantes neurológicos.' + OFICIO, 66: 'Tercera ascendencia: Taumaturgia avanzada. Ese día te caben tres granaderos más.', 75: 'Cuarta ascendencia, hacia el nivel 75: Adornado con gemas.' }),
-      mapas: ['Anda hacia los grupos: el enjambre sale de ti, y los granaderos tiran por encima.', MECHA, CERCA],
+      mapas: ['Anda hacia los grupos: el enjambre sale de ti, y los granaderos tiran por encima.', MECHA],
       jefes: ['Desesperación, y quédate cerca de los tuyos.', QUIETO, TRUCO],
       debil: [SIN_PROBAR, TARDE, INTELIGENCIA, BRUJA, 'Contra un jefe que no para quieto fallan más granadas de las que contamos: suponemos que dan dos de cada tres.']
     },
