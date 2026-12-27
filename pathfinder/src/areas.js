@@ -131,10 +131,15 @@ const Areas=(()=>{
   };
   const byCode=new Map(Object.entries(zones).flatMap(([id,[,,codes]])=>codes.split(' ').map(code=>[code,id])));
   const near=id=>zones[id][3].split(' ').filter(Boolean);
+  // The log writes these in the quiet version of an island, from before the
+  // story gets there. It only opens to the ship.
+  const early=['G4_8a','G4_11_1a'];
   return {
     ids:Object.keys(zones),
     zone:code=>byCode.get(code)||null,
     codes:id=>zones[id][2].split(' '),
+    early:code=>early.includes(code),
+    twice:id=>early.some(code=>byCode.get(code)===id),
     level:id=>zones[id][0],
     waypoint:id=>zones[id][1]>0,
     town:id=>zones[id][1]===2,

@@ -206,7 +206,7 @@ function prepara(b, perfil = {}) {
       const orden = f.golpeOrden || f.dpsOrden ? (f.golpeOrden + f.dpsOrden * Math.min(1 + (f.cd + (S.Cd || 0)) / 100, f.topeCd) * uds) * mult(f.jefe, f.inc + inc + pega + 10 * ti + base.incOrden + (S.Dc || 0) + (perfil.tipos || 0) * (S.Dt || 0)) * f.masOrden * (alza ? 1 + alza.mas * band.k / 100 * band.parte : 1) : 0;
       if (!f.manos) apunta('andando', f, quieto, (f.ritmo * (1 + (f.velQ + vel) / 100) + f.ritmoCd) * uds); apunta('jefe', f, todo, (f.ritmo * (1 + (f.vel + vel + 3 * ti) / 100) + f.ritmoCd) * uds);
       andando += quieto; jefe += todo + orden; if (u.bulto) { bulto += u.bulto * uds * f.uso; suelo += todo; }
-      if (detalle) filasD.push({ t: g.t, manos: f.manos, es: u.es, en: u.en, sop: g.sop || [], uds: Math.round(uds), coste, gasto, andando: quieto, jefe: todo, orden, suelo: !!u.bulto, guarda: [f.manos ? 0 : quieto * fisico(f.andando) * f.empala.andando, todo * fisico(f.jefe) * f.empala.jefe], vida: Math.round(f.p.vida * (1 + (f.vida + (S.L || 0) + k * (S.Kl || 0)) / 100) * gig), inc: Math.round(f.inc + inc), vel: Math.round(f.vel + vel), efi: Math.round((efi - 1) * 100) }); }
+      if (detalle) filasD.push({ t: g.t, manos: f.manos, es: u.es, en: u.en, sop: g.sop || [], uds: Math.round(uds), coste, gasto, andando: quieto, jefe: todo, orden, suelo: !!u.bulto, guarda: [f.manos ? 0 : quieto * fisico(f.andando) * f.empala.andando, todo * fisico(f.jefe) * f.empala.jefe], vida: Math.round(f.p.vida * (1 + (f.vida + (S.L || 0) + k * (S.Kl || 0)) / 100) * gig), inc: Math.round(f.inc + inc), vel: Math.round(f.vel + vel), velAndando: Math.round(f.velQ + vel), efi: Math.round((efi - 1) * 100) }); }
     // Alrededor de un jefe no cabe un número cualquiera de esqueletos cuerpo a cuerpo
     const cA = cobra(E.andando), cJ = cobra(E.jefe), cabe = Math.min(1, CORRO / Math.max(1e-9, bulto)); andando += E.andando[0] * cA; jefe += E.jefe[0] * cJ - suelo * (1 - cabe);
     if (detalle) for (const x of filasD) { const [a, j] = x.guarda; x.andando = Math.round(x.andando + a * cA); x.jefe = Math.round(x.jefe * (x.suelo ? cabe : 1) + j * cJ + x.orden); x.orden = Math.round(x.orden); delete x.guarda; delete x.suelo; }
@@ -227,14 +227,14 @@ const TIPOS = ['fis', 'fue', 'fri', 'ray', 'cao'], ELEM = ['fue', 'fri', 'ray'];
 /* andando: un monstruo raro de mapa, sin que toques nada. jefe: un jefe final, con todo lo que puedas usar.
    maldicion y exposicion: qué parte de su efecto aguantan, porque a raros y a jefes les afecta menos. remata: vida a la que muere con golpe de gracia */
 const ESCENAS = { andando: { res: 0, maldicion: .7, uruk: 5, remata: 10 }, jefe: { res: 50, maldicion: .5, uruk: 20, remata: 5 } };
-/* e: estado que mantiene el ejército. choque: % de daño recibido; intimida: 10 %, o la parte del tiempo que lo esté; roto: armadura rota, 25 % de daño físico de golpes; uruk: daño físico permanente por romperla;
+/* e: estado que mantiene el ejército. choque: % de daño recibido; intimida: 10 %, o la parte del tiempo que lo esté; roto: armadura rota, 25 % de daño físico de golpes; uruk: daño físico permanente por romperla; quebradiza: esa armadura rota cuenta también para el hielo;
    expuesto: -30 % a resistencias elementales; debilidad y desesperacion: % que quita la maldición. critico: acumulaciones de debilidad crítica, un 1 % de crítico para todo el que le pega; se cuenta en ejercito.cjs.
    t: lo propio de la tropa. penetra no baja de 0; invierte le da la vuelta a la resistencia elemental */
 function recibe(escena, e = {}, t = {}) {
   const k = ESCENAS[escena], comun = (e.choque || 0) + 10 * (e.intimida || 0);
   let res = k.res - k.maldicion * ((e.debilidad || 0) + (e.expuesto ? 30 : 0)); res = t.invierte ? -res : res > 0 ? Math.max(0, res - (t.penetra || 0)) : res;
   const ele = (1 + comun / 100) * (1 - res / 100);
-  return { fis: 1 + (comun + (e.roto ? 25 : 0) + (e.uruk ? k.uruk : 0)) / 100, fue: ele, fri: ele, ray: ele, cao: (1 + comun / 100) * (1 + k.maldicion * (e.desesperacion || 0) / 100) };
+  return { fis: 1 + (comun + (e.roto ? 25 : 0) + (e.uruk ? k.uruk : 0)) / 100, fue: ele, fri: e.roto && e.quebradiza ? ele * (1 + (comun + 25) / 100) / (1 + comun / 100) : ele, ray: ele, cao: (1 + comun / 100) * (1 + k.maldicion * (e.desesperacion || 0) / 100) };
 }
 // Vida que el ejército no tiene que quitar: la que remata el golpe de gracia y la que deja reservada Susurros de la carne
 const remate = (escena, e) => 1 / (1 - (e.remata ? ESCENAS[escena].remata : 0) / 100 - (e.reservada || 0) / 100);
@@ -258,13 +258,15 @@ const ASISTENCIAS = {
   'Impale': { fam: 'Impale', empala: 1, si: u => u.ataque }, 'Excision': { fam: 'Impale', extrae: 2, si: u => u.ataque }, 'Brutality II': { gana: { fis: 30 }, por: { fue: .5, fri: .5, ray: .5 }, si: hiere }, 'Brutality I': { gana: { fis: 25 }, por: { fue: .5, fri: .5, ray: .5 }, si: hiere },
   'Fire Attunement': { gana: { fue: 25 }, por: { fri: .5, ray: .5 }, si: hiere }, 'Cold Attunement': { gana: { fri: 25 }, por: { fue: .5, ray: .5 }, si: hiere }, 'Lightning Attunement': { gana: { ray: 25 }, por: { fue: .5, fri: .5 }, si: hiere }, 'Chaos Attunement': { gana: { cao: 20 }, si: hiere },
   "Uul-Netol's Embrace": { fam: 'Breach', ganaDe: { fis: 40 }, linaje: 1, si: hiere }, "Xoph's Pyre": { fam: 'Breach', ganaDe: { fue: 40 }, linaje: 1, si: hiere }, "Tul's Stillness": { fam: 'Breach', ganaDe: { fri: 40 }, linaje: 1, si: hiere }, "Esh's Radiance": { fam: 'Breach', ganaDe: { ray: 40 }, linaje: 1, si: hiere },
-  'Elemental Armament II': { fam: 'Armament', por: { fue: 1.25, fri: 1.25, ray: 1.25 }, si: u => u.ataque }, 'Elemental Armament I': { fam: 'Armament', por: { fue: 1.2, fri: 1.2, ray: 1.2 }, si: u => u.ataque }, 'Elemental Focus': { por: { fue: 1.25, fri: 1.25, ray: 1.25 }, si: u => hiere(u) && !u.electrocuta },
-  'Elemental Penetration': { penetra: 30, si: hiere }, "Rakiata's Flow": { invierte: 1, linaje: 1, si: hiere }, 'Fire Exposure': { pone: 'expuesto', sin: 'Immolate', si: u => (u.tipos || {}).fue },
+  'Elemental Armament II': { fam: 'Armament', por: { fue: 1.25, fri: 1.25, ray: 1.25 }, si: u => u.ataque }, 'Elemental Armament I': { fam: 'Armament', por: { fue: 1.2, fri: 1.2, ray: 1.2 }, si: u => u.ataque }, 'Elemental Focus': { por: { fue: 1.25, fri: 1.25, ray: 1.25 }, si: u => hiere(u) && !u.electrocuta && !u.congela },
+  'Elemental Penetration': { penetra: 30, si: hiere }, "Rakiata's Flow": { invierte: 1, linaje: 1, si: hiere }, 'Fire Exposure': { pone: 'expuesto', sin: 'Immolate', si: u => (u.tipos || {}).fue }, 'Lightning Exposure': { pone: 'expuesto', si: u => u.electrocuta }, 'Brittle Armour': { pone: 'quebradiza', si: u => u.rompe },
   'Concentrated Area': { mas: 1.3, si: u => u.area }, 'Controlled Destruction': { mas: 1.3, nunca: 1, si: u => u.hechizo && !u.apoyo }, 'Deliberation': { mas: 1.2, si: u => u.movil }, 'Heavy Projectiles II': { mas: 1.15, si: u => u.proyectil }, 'Heavy Projectiles I': { mas: 1.1, si: u => u.proyectil },
+  // Contra uno solo no suman: alcanzan a más enemigos. Ver grupo.cjs
+  'Chain III': { si: u => u.proyectil || u.electrocuta }, 'Wildshards II': { fam: 'Multi', si: u => u.hechizo && u.proyectil }, 'Pierce III': { si: u => u.proyectil },
   'Overabundance I': { limite: 1, si: u => u.cupo },
   // Tres proyectiles que explotan: contamos que dos de los tres dan en el mismo enemigo
   'Multishot II': { fam: 'Multi', mas: .75, disparos: 2, velMas: .8, si: u => u.explota }, 'Multishot I': { fam: 'Multi', mas: .65, disparos: 2, velMas: .8, si: u => u.explota }, "Hyrri's Draw": { fam: 'Multi', disparos: 2, velMas: .8, linaje: 1, si: u => u.explota && u.ataque },
-  'Rapid Attacks II': { vel: 20, si: u => u.ataque && !u.soloCd }, 'Rapid Attacks I': { vel: 15, si: u => u.ataque && !u.soloCd }, 'Rapid Casting II': { vel: 20, si: u => u.hechizo || u.cura }, 'Rapid Casting I': { vel: 15, si: u => u.hechizo || u.cura }, 'Minion Mastery': { nivel: 1 }, 'Hulking Minions': { gigante: 1, reserva: 1.3, si: u => u.revive || u.comp }, "Tangmazu's Thurible": { gigante: 1, linaje: 1, si: u => u.comp },
+  'Rapid Attacks II': { vel: 20, si: u => u.ataque && !u.soloCd }, 'Rapid Attacks I': { vel: 15, si: u => u.ataque && !u.soloCd }, 'Rapid Casting II': { vel: 20, si: u => u.hechizo || u.cura }, 'Rapid Casting I': { vel: 15, si: u => u.hechizo || u.cura }, 'Minion Mastery': { nivel: 1 }, 'Lightning Mastery': { fam: 'Mastery', nivel: 1, si: u => u.electrocuta }, 'Hulking Minions': { gigante: 1, reserva: 1.3, si: u => u.revive || u.comp }, "Tangmazu's Thurible": { gigante: 1, linaje: 1, si: u => u.comp },
   // Electrocución dobla la probabilidad de electrocutar: ver estado()
   'Overamplification': { pone: 'sobrecarga', si: u => u.electrocuta }, 'Shock': { pone: 'chispa', si: u => u.electrocuta }, 'Culling Strike II': { pone: 'remata', si: u => u.ataque }, 'Culling Strike I': { pone: 'remata', si: u => u.ataque }, "Uruk's Smelting": { pone: 'uruk', linaje: 1, si: u => u.rompe },
   // Solo rinden en quien ya acierta muchos críticos, como un gorila domado con Críticos adicionales
@@ -336,7 +338,7 @@ const NIVEL_GEMA = [1, 1, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64],
    comprobado el 26-12-2026 con las 291 que poe2db reparte entre las dos. La pestaña sale de esas mismas páginas, y solo están las que usan las guías */
 const DE_ESPIRITU = [4, 8, 14], PESTAÑA = {
   Ocultismo: ['Spectre: {0}', 'Skeletal Sniper', 'Skeletal Arsonist', 'Skeletal Frost Mage', 'Skeletal Reaver', 'Skeletal Storm Mage', 'Skeletal Cleric', 'Skeletal Brute', 'Raise Zombie', 'Unearth', 'Pain Offering', 'Bone Offering', 'Despair', 'Ravenous Swarm', 'Raging Spirits', 'Blasphemy'],
-  Primalismo: ['Wolf Pack', 'Oil Barrage', 'Devour'], Lanza: ['Tame Beast'], Elemental: ['Living Bomb', 'Flame Wall', 'Elemental Weakness', 'Frost Bomb'], Maza: ['Earthshatter'], Bastón: ['Falling Thunder', 'Storm Wave'], Espada: ['Intimidate'], 'Arco o Bastón': ['Freezing Mark'], 'Espada o Ballesta': ['War Banner', 'Defiance Banner']
+  Primalismo: ['Wolf Pack', 'Oil Barrage', 'Devour'], Lanza: ['Tame Beast'], Elemental: ['Living Bomb', 'Flame Wall', 'Elemental Weakness', 'Frost Bomb', 'Comet', 'Orb of Storms'], Maza: ['Earthshatter'], Bastón: ['Falling Thunder', 'Storm Wave'], Espada: ['Intimidate'], 'Arco o Bastón': ['Freezing Mark'], 'Espada o Ballesta': ['War Banner', 'Defiance Banner']
 };
 const sinTallar = en => { const nivel = nivelGema(desde(en)), pestaña = Object.keys(PESTAÑA).find(p => PESTAÑA[p].includes(en)); if (!pestaña) throw Error(en + ': falta en qué pestaña se talla'); return { de: DE_ESPIRITU.includes(nivel) ? 'espíritu' : 'habilidad', nivel, pestaña }; };
 // El atributo de una asistencia. Cada una que engarzas pide 5, y las de todas tus habilidades se suman

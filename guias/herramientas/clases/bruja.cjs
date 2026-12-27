@@ -10,7 +10,7 @@ const SOP = {
   bruto: ['Muster', 'Feeding Frenzy II', 'Minion Mastery', 'Chaos Attunement', 'Cold Attunement'],
   tirador: ['Muster', 'Feeding Frenzy II', 'Impale', 'Brutality II', 'Heft'],
   piromano: ['Muster', 'Feeding Frenzy II', 'Elemental Focus', 'Fire Attunement', 'Multishot II'],
-  escarcha: ['Muster', 'Feeding Frenzy II', 'Controlled Destruction', 'Elemental Focus', 'Cold Attunement'],
+  escarcha: ['Muster', 'Feeding Frenzy II', 'Cold Attunement', 'Heavy Projectiles II', 'Controlled Destruction'],
   guardia: ['Multishot II', 'Muster', 'Feeding Frenzy II', 'Chaos Attunement', 'Minion Mastery'],
   osamenta: ['Muster', 'Feeding Frenzy II', 'Rage III', 'Impale', 'Minion Mastery'],
   sabueso: ['Feeding Frenzy II', 'Minion Mastery', 'Chaos Attunement', 'Last Gasp', 'Elemental Army'],
@@ -29,6 +29,12 @@ const ARDE = {
 };
 const FILA = ['Muster', 'Feeding Frenzy II', 'Rage III', 'Impale', 'Minion Mastery']; // guerreros que sí pelean
 const CALAVERAS = ['Muster', 'Feeding Frenzy II', 'Rage III', 'Immolate', 'Elemental Focus'];
+// Frost Thunder: todo hielo y rayo, y contra grupos. Encadenamiento III hace que cada esquirla de hielo salte a dos más, y con Armadura frágil la armadura que rompe el enjambre cuenta también para el hielo
+const HIELO_Y_RAYO = {
+  escarcha: ['Muster', 'Feeding Frenzy II', 'Cold Attunement', 'Chain III', 'Heavy Projectiles II'], tormenta: ['Muster', 'Feeding Frenzy II', 'Overamplification', 'Shock', 'Lightning Attunement'],
+  enjambre: ['Culling Strike II', 'Brittle Armour', 'Rage III', 'Overabundance I', "Uruk's Smelting"], sabueso: ['Feeding Frenzy II', 'Lightning Attunement', 'Minion Mastery', 'Last Gasp', 'Elemental Army'],
+  bruto: ['Muster', 'Feeding Frenzy II', 'Cold Attunement', 'Minion Mastery', 'Chaos Attunement'], fanatico: ['Muster', 'Feeding Frenzy II', 'Wildshards II', 'Pierce III', 'Lightning Attunement']
+};
 // Los que acompañan a casi todos: el clérigo cura y revive, el mago electrocuta, el bruto intimida y Exhumar saca constructos de los caídos
 const NUCLEO = ['clerigo', 'tormenta', 'bruto', 'osamenta'];
 const HUECOS = 9; // de gemas de habilidad. No gastan hueco los guerreros del cetro ni lo que da la ascendencia
@@ -48,11 +54,12 @@ const ASC = {
 const SABUESOS = { infernal: () => 1, jauria: porEtapa(1, 3, 3) }, conMagus = asc => asc !== 'liche' && asc !== 'sangre';
 /* asc: ascendencia. grueso: la tropa que se lleva el Espíritu que sobra. con: acompañantes; mapas: los que caben en mapas. En campaña, antes: la tropa que hace de grueso hasta que llega la buena.
    augurio: la variante que al final cambia el Cetro traqueteante por el de augurio, que da Malicia, y se queda sin los dos guerreros. No es para quien los lleva de tropa ni para la Mano de lágrimas negras
-   Cada acompañante es una tropa, o [tropa, cuántas, asistencias] */
-const ejercito = ({ asc, grueso, con, mapas = con, antes = grueso, campana = ['tormenta', 'osamenta'], mano, augurio }) => e => {
-  const sopDe = t => (t === grueso && GRUESO[t]) || (SABUESOS[asc] && ARDE[t]) || SOP[t], lista = e === 'campana' ? campana : e === 'mapas' ? mapas : con;
+   Cada acompañante es una tropa, o [tropa, cuántas, asistencias]
+   propias: las asistencias que esta build cambia. calaveras: si el Magus lanza fuego para sacarlas. electrocutado: qué parte del tiempo, cuando hay más de un Mago de tormentas */
+const ejercito = ({ asc, grueso, con, mapas = con, antes = grueso, campana = ['tormenta', 'osamenta'], mano, augurio, propias = {}, calaveras = true }) => e => {
+  const sopDe = t => propias[t] || (t === grueso && GRUESO[t]) || (SABUESOS[asc] && ARDE[t]) || SOP[t], lista = e === 'campana' ? campana : e === 'mapas' ? mapas : con;
   const tropa = x => { const [t, n = 1, s] = [].concat(x); return t.startsWith('blasfemia:') ? { t: 'blasfemia', maldice: t.split(':')[1] } : { t, ...(t === 'osamenta' ? {} : { n }), sop: engarces(e, s || sopDe(t), t) }; };
-  const ultimo = e === 'campana' ? antes : grueso, plan = [{ t: 'enjambre', sop: engarces(e, sopDe('enjambre'), 'enjambre') }, ...(conMagus(asc) ? [{ t: 'espiritus', sop: engarces(e, SABUESOS[asc] ? CALAVERAS : CALAVERAS.with(3, 'Fire Attunement'), 'espiritus') }] : []), ...(SABUESOS[asc] ? [{ t: 'sabueso', uds: SABUESOS[asc](e), sop: engarces(e, SOP.sabueso, 'sabueso') }] : []), ...(ultimo === 'guerrero' || (augurio && e === 'final') || lista.some(x => [].concat(x)[0] === 'guerrero') ? [] : [{ t: 'guerrero', n: 2, sop: [] }]), ...lista.map(tropa), { t: ultimo, n: 'resto', sop: engarces(e, ultimo === 'guerrero' ? FILA : sopDe(ultimo), ultimo) }];
+  const ultimo = e === 'campana' ? antes : grueso, plan = [{ t: 'enjambre', sop: engarces(e, sopDe('enjambre'), 'enjambre') }, ...(conMagus(asc) && calaveras ? [{ t: 'espiritus', sop: engarces(e, SABUESOS[asc] ? CALAVERAS : CALAVERAS.with(3, 'Fire Attunement'), 'espiritus') }] : []), ...(SABUESOS[asc] ? [{ t: 'sabueso', uds: SABUESOS[asc](e), sop: engarces(e, sopDe('sabueso'), 'sabueso') }] : []), ...(ultimo === 'guerrero' || (augurio && e === 'final') || lista.some(x => [].concat(x)[0] === 'guerrero') ? [] : [{ t: 'guerrero', n: 2, sop: [] }]), ...lista.map(tropa), { t: ultimo, n: 'resto', sop: engarces(e, ultimo === 'guerrero' ? FILA : sopDe(ultimo), ultimo) }];
   const gemas = plan.filter(g => !DE_BALDE.has(g.t)).length + 1 + (mano && e !== 'campana' ? 1 : 0); if (gemas > HUECOS) throw Error(`${grueso}: ${gemas} gemas y solo hay ${HUECOS} huecos`);
   return plan;
 };
@@ -62,7 +69,7 @@ const MALDICION = { desesperacion: 49, debilidad: 59 };
 // cambia: { sin: piezas del equipo de referencia que esta build no lleva, con: lo que da lo que lleva en su lugar }
 const AUGURIO = { variantes: { augurio: { augurio: 1 } } };
 const conEquipo = (eq, x) => x ? Object.fromEntries(Object.entries(eq).map(([e, q]) => [e, mezcla(quita(q, x.sin), x.con)])) : eq;
-const build = o => ({ clase: 'Witch', o, con: x => build({ ...o, ...x }), arbol: conMagus(o.asc) ? 'bruja-arbol-infernalista' : 'bruja-arbol-liche', deja: ['clerigo', o.grueso === 'bruto' ? 'segador' : 'bruto'], perfil: {}, equipo: conEquipo(etapas('muertos', e => { const a = ASC[o.asc](e), n = a.enemigo || {}, critico = o.augurio && e === 'final' ? { critico: MALICIA.final } : {}; return { ...a, enemigo: { ...n, siempre: { ...n.siempre, ...critico }, ...(o.mano && e !== 'campana' ? { jefe: { [o.mano]: MALDICION[o.mano] } } : {}) } }; }, ejercito(o)), o.cambia) });
+const build = o => ({ clase: 'Witch', o, con: x => build({ ...o, ...x }), arbol: conMagus(o.asc) ? 'bruja-arbol-infernalista' : 'bruja-arbol-liche', deja: ['clerigo', o.grueso === 'bruto' ? 'segador' : 'bruto'], perfil: {}, equipo: conEquipo(etapas('muertos', e => { const a = ASC[o.asc](e), n = a.enemigo || {}, critico = o.augurio && e === 'final' ? { critico: MALICIA.final } : {}; return { ...a, ...(o.electrocutado ? { electrocutado: o.electrocutado(e) } : {}), enemigo: { ...n, siempre: { ...n.siempre, ...critico }, ...(o.mano && e !== 'campana' ? { jefe: { [o.mano]: MALDICION[o.mano] } } : {}) } }; }, ejercito(o)), o.cambia) });
 // El mismo ejército con otra ascendencia. Sin el Magus, el hueco de las calaveras pasa a una maldición: lanzada a mano o como aura de Blasfemia. Devuelve las opciones, y se queda la mejor
 const conOtra = (id, asc) => { const { mano, ...o } = module.exports.builds[id].o; return conMagus(asc) ? [build({ ...o, asc })] : ['desesperacion', 'debilidad'].flatMap(m => [build({ ...o, asc, mano: m }), build({ ...o, asc, con: ['blasfemia:' + m, ...o.con] })]); };
 module.exports = {
@@ -74,6 +81,8 @@ module.exports = {
     'bruja-guerreros': build({ asc: 'infernal', grueso: 'tirador', con: [...NUCLEO, 'guardia', ['guerrero', 12, FILA]], mapas: [...NUCLEO, ['guerrero', 9, FILA]], antes: 'guerrero', variantes: { solos: { grueso: 'guerrero', con: [...NUCLEO, 'segador', 'guardia'] } } }),
     // Magos de fuego y de hielo detrás de una fila de Guerreros. Sin ella, los mismos magos rinden menos
     'bruja-magos': build({ asc: 'infernal', grueso: 'piromano', con: [...NUCLEO, ['escarcha', 3], ['guerrero', 10, FILA]], mapas: [...NUCLEO, ['escarcha', 2], ['guerrero', 7, FILA]], variantes: { solos: { con: [...NUCLEO, ['escarcha', 4]] } } }),
+    // La que pidió Ghenwy: magos de hielo y de tormenta, el Magus con Cometa y un sabueso. Contra uno solo pega menos que las demás; contra un grupo, es la que menos deja que te peguen
+    'bruja-frost-thunder': build({ asc: 'infernal', grueso: 'escarcha', propias: HIELO_Y_RAYO, calaveras: false, electrocutado: porEtapa(.8, .75, .91), campana: [['tormenta', 2], 'osamenta'], con: ['clerigo', 'bruto', 'osamenta', 'fanatico', ['tormenta', 2]], mapas: ['clerigo', 'osamenta', 'fanatico', ['tormenta', 2]], variantes: { calaveras: { calaveras: true } } }),
     'bruja-brutos': build({ ...AUGURIO, asc: 'infernal', grueso: 'bruto', con: ['clerigo', 'tormenta', 'osamenta', 'segador', 'guardia'], mapas: ['clerigo', 'tormenta', 'osamenta', 'guardia'], antes: 'segador' }),
     'bruja-desgarradores': build({ ...AUGURIO, asc: 'infernal', grueso: 'segador', con: [...NUCLEO, 'guardia'], mapas: NUCLEO }),
     'bruja-tiradores': build({ ...AUGURIO, asc: 'infernal', grueso: 'tirador', con: [...NUCLEO, 'guardia'], mapas: NUCLEO }),

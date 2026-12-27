@@ -22,7 +22,7 @@
   /* Rareza: el código que todo jugador ya conoce */
   --normal:#c8c8c8; --magico:#8f8fff; --raro:#ffff77; --unico:#d9793a; --gema:#1ba29b;
   /* Medidas de daño: las mismas tres series en todas partes */
-  --campana:#8b9c94; --andando:#d08a35; --jefe:#2fa892;
+  --campana:#8b9c94; --andando:#d08a35; --grupo:#9a86e8; --jefe:#2fa892;
 
   --titulo:"Grenze Gotisch",Grenze,Georgia,serif;
   --texto:Grenze,Georgia,serif;
@@ -236,7 +236,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px 3px;border:1px solid #46
 .globo b{display:block;color:var(--oro);font-size:18px}.globo p{white-space:pre-line;margin-top:4px}.globo .menor{font-size:15px}
 
 /* ---------- Datos ---------- */
-.campana{--s:var(--campana)}.andando{--s:var(--andando)}.jefe{--s:var(--jefe)}
+.campana{--s:var(--campana)}.andando{--s:var(--andando)}.grupo{--s:var(--grupo)}.jefe{--s:var(--jefe)}
 .medidas{display:grid;gap:3px}
 .medidas div{display:grid;grid-template-columns:96px 1fr 32px;gap:10px;align-items:center;font-size:17px;line-height:1.25}
 .medidas dt{color:var(--ceniza)}.medidas dd{grid-area:1/3;text-align:right;font-weight:600;font-variant-numeric:lining-nums tabular-nums}

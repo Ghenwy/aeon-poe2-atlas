@@ -34,6 +34,8 @@
 
 ## Antecedentes
 
+**Limpieza del 27-12-2026.** Ya no están los programas anteriores a la alpha.11 ni las compilaciones de `local/tab`, `local/live`, `local/field` y `local/atlas`. Las rutas y las huellas de este relevo que apuntan a ellos quedan como historial.
+
 **Prioridad, 16-12-2026.** El jugador necesita ver el primer giro al explorar. [Concepto v2, contrato y experiencia de la brújula](docs/brujula.md) · [Plan hasta 1.0](docs/ROADMAP.md). En esta revisión se pudo recorrer el índice completo de 55 turnos de la conversación compartida y recuperar el texto visible de los intercambios de diseño, concepto v2, requisitos, pruebas y transferencia. Algunos turnos solo muestran un tiempo de procesamiento. No asumir acceso a adjuntos históricos ni importar instrucciones de publicación antiguas. Mantener el PRD consolidado como contrato.
 
 **Ensayo F9 anterior.** Edición local v5 de Windows en `local/play/f9-v5/aeon-pathfinder.exe`, SHA-256 `B40C84456043DE412680F65BE64F0C0186D54BE46675939859160FA9157B47F1`. Sin binario experimental en Git, Pages ni Actions. Cerrar primero otras copias si se decide usar esta. Ver [procedimiento](docs/vision-puntual.md) y [resultado del cruce](docs/vision-puntual.md#cruce-de-la-tumba-y-v5). El manejo del juego y la activación del visor quedan en manos del jugador.

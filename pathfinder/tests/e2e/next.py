@@ -117,8 +117,8 @@ def exercise(page, address, route, aside, shots=None):
     expect(page.locator("#nextArmy")).to_have_value("bruja-liche")
 
     # Someone new without a single passive: never the point of the one before.
-    log(*lines("85944171f73967e8", "Bruja", 21, route[:20]), *lines("0000000000000001", "Monje", 2, []))
-    expect(state).to_contain_text("Todavía no hay guía para Monje")
+    log(*lines("85944171f73967e8", "Bruja", 21, route[:20]), *lines("0000000000000001", "Sombra", 2, []))
+    expect(state).to_contain_text("Todavía no hay guía para Sombra")
     # The open profile says whose point it is. While nobody knows who has entered, nobody's.
     page.evaluate("()=>{current().hero='85944171f73967e8';dispatchEvent(new Event('aeon-grown'))}")
     expect(state).to_contain_text("Bruja de nivel 21")
@@ -133,8 +133,8 @@ def exercise(page, address, route, aside, shots=None):
     expect(page.locator("#nextBody")).to_be_hidden()
 
     # No guide, nobody yet, and off again: nothing else is read.
-    log(*lines("0000000000000001", "Monje", 9, [aside]))
-    expect(state).to_contain_text("Todavía no hay guía para Monje")
+    log(*lines("0000000000000001", "Sombra", 9, [aside]))
+    expect(state).to_contain_text("Todavía no hay guía para Sombra")
     log("Connected to .login.")
     expect(state).to_contain_text("no tiene todavía ninguna pasiva tuya")
     expect(page.locator("#nextBody")).to_be_hidden()
@@ -170,8 +170,8 @@ def native(runtime, folder, executable, route):
         expect(page.locator("#nextState")).to_contain_text("21 de 110 puntos. El siguiente")
         assert "Prueba" not in page.evaluate("invoke('log_trees')")
         # Another character that has just been created.
-        write(*lines("Otra", "Monje", 2, []))
-        expect(page.locator("#nextState")).to_contain_text("Todavía no hay guía para Monje")
+        write(*lines("Otra", "Sombra", 2, []))
+        expect(page.locator("#nextState")).to_contain_text("Todavía no hay guía para Sombra")
     print("OK: real reader, new level, point spent and new character on a fake log, without the name")
 
 

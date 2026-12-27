@@ -24,6 +24,7 @@ Aquí están todos los desarrollos de Path of Exile 2 de Ghenwy. Este archivo es
 5. El juego lee los filtros de `Documentos/My Games/Path of Exile 2/`. Un cambio hecho aquí no se nota hasta copiarlo allí, comparar su SHA-256 y recargarlo en Opciones → Juego.
 6. Una guía nueva va en `guias/`. Una versión nueva de NeverSink va en `filtros/<versión>/`.
 7. El aviso **EN DESARROLLO** y el de no afiliación a Grinding Gear Games se quedan en el README y en todas las páginas de la web.
+8. De PathFinder se guardan la versión en uso y la anterior. Al sacar otra, las más viejas van a la Papelera. Cada hilo borra su compilación y su worktree cuando su trabajo está integrado. Para borrar ramas, haz antes la lista: una recién creada por otro hilo también consta como ya unida a `main`.
 
 ## Estado
 

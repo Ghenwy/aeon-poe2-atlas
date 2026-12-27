@@ -25,9 +25,12 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 | Enemigo, bestia y espectro de la misma especie | `avispa.py` | Una anatomía con tres posturas y materiales |
 | Algo líquido, de arena o translúcido | `elemental.py`, `genio.py` o `recipiente.py` | El material, los goterones, los granos y la parte que se deshace |
 | Persona de carne con oro y plumas | `vaal.py` | Penachos pluma a pluma, collar y faldar de placas que se ajustan al cuerpo, paño con cenefa y flecos |
-| Guerrero pintado o desollado | `orok.py` o `fanatico.py` | `atleta()`, de `carne.py`, pone el cuerpo. `piel_pintada()` cuartea el barro donde diga `pinta()`, y `fibras()` peina el músculo a lo largo de cada haz |
+| Guerrero pintado o desollado | `orok.py` o `fanatico.py`, que también es el portaestandarte | `atleta()`, de `carne.py`, pone el cuerpo. `piel_pintada()` cuartea el barro donde diga `pinta()`, y `fibras()` peina el músculo a lo largo de cada haz |
 | Alguien con máscara y arco | `cultista.py` | Un cráneo de ciervo con su cornamenta, manto de plumas sobre los hombros, polainas de pelo y las vainas del suelo |
 | Insecto grande o cangrejo | `cosechador.py` o `cangrejo.py` | Caparazón con manchas y surcos, ojos de celdillas, alas con nervios, hojas curvas con dientes y púas por miles |
+| Insecto con alas que vuela | `avispon.py` | Cola en anillos con la luz entre uno y otro, pelusa y cuatro alas con `ala()`, de `bestia.py`, que también valen rotas |
+| Alguien consumido, con saco y harapos | `subordinado.py` | Un saco cosido por cabeza, vendas, calzón de arpillera y garras |
+| Espantajo de huesos atados | `rompecostillas.py` | Huesos sueltos del esqueleto unidos con soga: un yugo de fémures, brazos colgando y un sonajero |
 | Una estatua o algo de barro | `terracota.py` | Barro agrietado con la luz dentro, láminas cosidas, casco, escudo y hoz |
 | Varios iguales en formación | `artilleria.py` | Un soldado vestido una vez y copiado, con su fuego |
 | Un arma suelta | `viviente.py` | Hierro al rojo, cadenas y chispas. Flota por encima de la tropa |
@@ -35,7 +38,7 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 | Grupo de insectos | `enjambre.py` | Dos formaciones y un ciclo de aleteo de 12 fotogramas |
 | Gema, joya o cetro | `relicario.py` | Facetas, engastes y metales |
 | Algo que flota | `crane.py` | Pieza suelta con luz propia |
-| Personaje de una clase | `cazadora.py`, `mercenario.py` o `titan.py`, que es el Guerrero | Figura grande que preside la escena. `carne.py` funde los músculos sobre el esqueleto, hace la cara y siembra el pelo y las pieles |
+| Personaje de una clase | `cazadora.py`, `mercenario.py`, `monje.py` o `titan.py`, que es el Guerrero | Figura grande que preside la escena. `carne.py` funde los músculos sobre el esqueleto, hace la cara y siembra el pelo y las pieles |
 
 **3. Itera en borrador.** Con `TALLER` y el esqueleto preparados, prueba una pose al 50 % y suma las luces. El borrador sustituye los PNG de esa pose en el taller. Vuelve a renderizar en calidad final antes de empaquetar.
 
@@ -56,7 +59,7 @@ python -B "$d/vista.py" "$env:TALLER/out/s" "$env:TALLER/vista.jpg" escarcha0
 **6. Conéctala a la escena.**
 
 - Añade la ficha a `js/coleccion.js` con su nombre, descripción alternativa, uso, luz y poses. Reutiliza la clave de la tropa en las guías siempre que exista. Enlázala con `bestiario.html?ficha=escarcha#coleccion`, cambiando la clave.
-- Para una tropa, registra `MODELOS` y `FAMILIA` en `js/legion.js` y, si los necesita, `PUESTOS` y `TALLA`. Si pelea delante va también en `CERCA`; si es un animal, en `ANIMALES`, y si es ancha, en `ANCHOS`. Inclúyela también en `FAMILIAS` de `js/guia.js` para comparar siluetas.
+- Para una tropa, registra `MODELOS` y `FAMILIA` en `js/legion.js` y, si los necesita, `PUESTOS` y `TALLA`. Si pelea delante va también en `CERCA`; si es un animal, en `ANIMALES`; si es ancha, en `ANCHOS`, y si vuela, en `ALADAS`: baja del aire y cada una se queda a su altura. Inclúyela también en `FAMILIAS` de `js/guia.js` para comparar siluetas.
 - En `js/ejercito.js`, ponle `lamina: true` y, si su clave en la escena es otra, `escena`. Si comparte escena con otra pero no aspecto, `cara` dice cuál es su retrato. Desde ese momento sale con su figura y su retrato en vez de la llama, también en las guías.
 - Si está en la lista de espectros y ninguna guía la lleva, pon su clave en `figura`, en `guias/herramientas/mejores-espectros.cjs`.
 - Los costes y las unidades no se tocan aquí. Vienen de las guías.

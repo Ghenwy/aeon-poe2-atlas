@@ -1,6 +1,6 @@
 // Textos de la Cazadora. Las tropas, sus asistencias y cuántas caben salen de clases/cazadora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO, ATRAVIESAN, COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, PICA, LEALTAD, ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO, ATRAVIESAN, COLATERAL, porNivel, subir } = require('./comun.cjs');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Caminante espiritual (HelmBreaker)', u: 'https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide' }, CAMINANTES = ninja('class=Spirit+Walker', 'Caminantes espirituales'), DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u });
 const NOTAS_1_0 = { t: 'Notas oficiales de la 1.0', u: 'https://pathofexile2.com/news/683' };
 
@@ -18,7 +18,7 @@ const SAQUEADOR = 'De las bestias que no son jefes, la que más pega por lo que 
 const PUNO = 'El gorila de la campaña: el mismo animal que el Sargento, algo más caro. Se doma en las Ruinas de la jungla, en el acto 3, después de El orden natural.';
 const PIEZAS = {
   'Mano principal': { inv: 'Weapon1', u: 'Marohi Erqi', es: 'Marohi Erqi', desde: 60, antes: { u: 'Trenchtimbre', es: 'Timbre de trinchera', t: TIMBRE }, t: 'Tú no la usas: la pegan tus bestias. Con una tirada media y calidad al 20 % son 752 de daño por golpe, más que ninguna otra maza única de las que hemos comparado. Que sea lenta da igual. Póntela cuando tengas Equilibrio de Mórrigan: sin él no da nada, y el Timbre sí. Engarza dos Runas de liderazgo mayores.' },
-  'Mano secundaria': { inv: 'Offhand1', es: 'Cetro de augurio raro', base: ['Omen Sceptre'], t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. ' + AUGURIO + ' Engarza Ídolos del primate: 40 % de daño de aliados cada uno.' },
+  'Mano secundaria': { inv: 'Offhand1', es: 'Cetro de augurio raro', base: ['Omen Sceptre'], t: 'Nivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. ' + AUGURIO + ' Engarza Ídolos del primate: 40 % de daño de aliados cada uno.' },
   Casco: { inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias, evasión y escudo de energía. Engarza un Ídolo de Ralakesh. Es caro: déjalo para el final.' },
   Armadura: { inv: 'BodyArmour1', es: 'Rara con Espíritu, evasión y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu, y la pieza que más te protege. Cuando tengas Idolatría, engarza dos ídolos.' },
   Guantes: { inv: 'Gloves1', u: 'Treefingers', es: 'Dedos de árbol', desde: 60, con: 'Weapon1', antes: { es: 'Raros', t: 'Resistencias, y los atributos que te falten.' }, t: 'Te dejan llevar la maza a una mano y quitan su requisito de Fuerza. Al final, engarza la Majestad grabada: tus compañeros ganan Fervor, un 20 % de velocidad, cuando golpean a lo que has señalado.' },
@@ -96,9 +96,10 @@ module.exports = {
         ['Resistencias', RESISTENCIAS + ' Idolatría te quita un 4 % por cada engarce que no sea un ídolo: con las dos runas de la maza, reúne 143.'],
         ['Vial de deshielo', DESHIELO + 'Lo que tardan en congelarte sale de tu vida, y tú tienes poca.'],
         ATRAVIESAN,
+        ['Lealtad', LEALTAD],
         ['Baile de fantasmas', 'Una gema tuya, desde nivel 10. Sale de una de espíritu, pestaña Bastón. Reserva 30 de Espíritu, que con Relación de confianza acaban en 34. Cada once segundos ganas un velo, hasta tres. Cuando te golpean gastas uno, y en cuatro segundos recuperas {velo} de escudo. {gema} La lleva el 45 % de los Caminantes con Enjambre voraz.'],
         ['Bailarín del viento', 'Otra gema de espíritu, que cuesta lo mismo y está en tu pestaña, Lanza. Cada segundo y medio suma un 10 % más de evasión, hasta un 30 %, y la pierdes entera cuando te golpean. Pide un arma marcial, y tu maza lo es. En El zoo te caben las dos al empezar mapas; con el ejército completo, una. La lleva el 40 %.'],
-        ['Una armadura rara en campaña', 'Amanecer envolvente casi no protege. Con una rara de evasión y escudo tienes {raraD} más de evasión a nivel 45, y el ejército solo pierde {rara}.']
+        ['Una armadura rara en campaña', 'Sin forjar, Amanecer envolvente casi no protege. Con una rara de evasión y escudo tienes {raraD} más de evasión a nivel 45, y el ejército solo pierde {rara}.']
       ],
       no: 'También hemos buscado un árbol con escudo de energía, como el de las demás clases. Con la ruta entera da un 5 % más de ejército y aguantas más, pero para llegar cruzas unas veinte pasivas de atributos y entras en mapas con un 20 % menos.'
     },

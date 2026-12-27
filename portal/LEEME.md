@@ -7,7 +7,7 @@ HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para a
 | Página | Qué enseña |
 |---|---|
 | `index.html` | Siete preguntas del jugador, un ejército para levantar, todos ordenados por daño, el árbol por clases, los filtros y PathFinder |
-| `bestiario.html` | Treinta y cinco fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
+| `bestiario.html` | Cuarenta fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
 | `guia-visual.html` | Todas las piezas dibujadas, con la clase que lleva cada una. Color, luz, letra, superficies, datos, lo que va encima del juego y reglas de arte |
 | `404.html` | La que sirve GitHub cuando una dirección no existe |
 
@@ -37,7 +37,7 @@ El portal no guarda cifras propias. Si cambia la fuente, cambia la portada.
 | Lo que ya has recogido, tu ejército y tu nivel | El navegador del jugador, donde lo guardan PathFinder, el optimizador y las guías. No sale de ahí |
 | Colores del botín | Los filtros de `filtros/1.0.3a/invocador/` |
 
-Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruja». Si dejan de ser verdad, falla `npm test` y dice cuál.
+Unas pocas cuentas van escritas en `index.html`, como «Diez ejércitos de Bruja». Si dejan de ser verdad, falla `npm test` y dice cuál.
 
 ## Archivos
 

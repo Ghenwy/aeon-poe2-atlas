@@ -35,19 +35,21 @@ const andanada = al => ({ ...nada(), ordenDps: golpeDe('TacticianMinion', 'Death
 // Las botas Picada de escarabajo sacan un escarabajo cada 2 segundos y dos más por cadáver. Aquí solo van los primeros. Cada uno pega un 60 % de lo que pega uno de la Maldición de Kelari: sale de sus fichas en poe2db
 const picada = al => ({ ...nada(), autoCd: golpeDe('BeetleMinion', 'CorpseBeetleExplode', al) * .6 / 2 });
 // Espíritu que reserva cada esqueleto: baja con el nivel de la gema
+/* El Fanático de caos que lanza chispas. Contamos una chispa que acierta una vez cada 1,4 segundos y, cada 10,5, la bola de rayo azul y una de sus cinco chispas. No contamos las que atraviesan a varios ni su golpe de lanza: contra un grupo hace bastante más */
+const chispas = al => { const m = espectro('VaalFlayedSpearLightningUltimatium_'), golpe = k => D.partes(m, al, k)[0].hit * D.OCULTO; return { ...nada(), auto: golpe('VaalZealotLightningSpark') / 1.4, autoCd: (golpe('GSVaalZealotLightningBlast') + golpe('VaalZealotLightningSparkNova')) / 10.5, vida: D.at(D.AL, al) * m.life }; };
 const reserva = k => n => D.S[k].levels[Math.max(1, Math.min(40, n))].spiritReservationFlat;
 const FUEGO70 = { fis: .3, fue: .7 }, MUERTO = { muerto: 1, revive: 1 }, CUERPO = { ataque: 1, cuerpo: 1 }, DOMADA = { unico: 1, comp: 1, revive: 1, ...CUERPO, disp: .2, efi: 10 };
 /* calidad: lo que suma la gema al 20 %, sin el efecto que poe2db marca como «Advanced Thaumaturgy»: ese solo lo tiene el Legionario gemita, y son suyos el segundo y tercer proyectil del Pirómano y los cuatro zombis de más. rabia: con furia, los desgarradores ganan un 1 % de daño y un 3 % de velocidad por punto, hasta 30, y la calidad lo sube un 20 %. La furia les llega con Furia III o con su orden.
    intocable: el enemigo no puede dañarlo. cupo: tiene un límite y no caduca, así que Sobreabundancia da una unidad más sin pagar nada. gratis: unidades sin coste. fue y dex: aumento por punto de Fuerza y de Destreza del jugador. disp: dispersión del daño, 30 % si no se dice.
-   Lo que le hacen al enemigo sin órdenes: rompe su armadura, envenena, electrocuta o lo quema. intimida: solo con su orden.
+   Lo que le hacen al enemigo sin órdenes: rompe su armadura, envenena, electrocuta, congela o lo quema. intimida: solo con su orden.
    bulto: sitio que ocupa en el suelo quien pelea cuerpo a cuerpo. Los insectos y las calaveras no estorban.
    critico: probabilidad base, si no es el 5 % de todos. critDano: daño crítico propio. ruge: parte del tiempo que tiene intimidado al enemigo. anima: daño físico adicional que da a todos, repartido en el tiempo. vel: velocidad propia. efi: eficiencia de reserva que da la gema al 20 % de calidad */
 const TROPAS = {
   guerrero: { es: 'Guerrero esqueleto', en: 'Skeletal Warrior', coste: reserva('SummonSkeletalWarriorsPlayer'), gratis: 2, ...MUERTO, ...CUERPO, bulto: 1, dps: deEsbirro('RaisedSkeletonWarriors') },
   tirador: { es: 'Tirador esqueleto', en: 'Skeletal Sniper', coste: reserva('SummonSkeletalSnipersPlayer'), ...MUERTO, ataque: 1, proyectil: 1, manda: 1, calidad: 1.2, dps: deEsbirro('RaisedSkeletonSniper') },
   piromano: { es: 'Pirómano esqueleto', en: 'Skeletal Arsonist', coste: reserva('SummonSkeletalArsonistsPlayer'), ...MUERTO, ataque: 1, area: 1, proyectil: 1, explota: 1, manda: 1, tipos: FUEGO70, dps: deEsbirro('RaisedSkeletonArsonist') },
-  escarcha: { es: 'Mago de escarcha esqueleto', en: 'Skeletal Frost Mage', coste: reserva('SummonSkeletalFrostMagesPlayer'), ...MUERTO, hechizo: 1, proyectil: 1, manda: 1, tipos: { fri: 1 }, calidad: 1.2, dps: deEsbirro('RaisedSkeletonFrostMage') },
-  tormenta: { es: 'Mago de tormentas esqueleto', en: 'Skeletal Storm Mage', coste: reserva('SummonSkeletalStormMagesPlayer'), ...MUERTO, hechizo: 1, movil: 1, electrocuta: 1, manda: 1, tipos: { ray: 1 }, dps: deEsbirro('RaisedSkeletonStormMage') },
+  escarcha: { es: 'Mago de escarcha esqueleto', en: 'Skeletal Frost Mage', coste: reserva('SummonSkeletalFrostMagesPlayer'), ...MUERTO, hechizo: 1, proyectil: 1, manda: 1, congela: 1, critico: 11, tipos: { fri: 1 }, calidad: 1.2, dps: deEsbirro('RaisedSkeletonFrostMage') },
+  tormenta: { es: 'Mago de tormentas esqueleto', en: 'Skeletal Storm Mage', coste: reserva('SummonSkeletalStormMagesPlayer'), ...MUERTO, hechizo: 1, movil: 1, electrocuta: 1, manda: 1, critico: 9, tipos: { ray: 1 }, dps: deEsbirro('RaisedSkeletonStormMage') },
   segador: { es: 'Desgarrador esqueleto', en: 'Skeletal Reaver', coste: reserva('SummonSkeletalReaversPlayer'), ...MUERTO, ...CUERPO, rabia: 1.2, bulto: 1, manda: 1, dps: deEsbirro('RaisedSkeletonReaver') },
   bruto: { es: 'Bruto esqueleto', en: 'Skeletal Brute', coste: reserva('SummonSkeletalBrutesPlayer'), ...MUERTO, ...CUERPO, intimida: 1, bulto: 1.5, manda: 1, dps: deEsbirro('RaisedSkeletonBrute') },
   clerigo: { es: 'Clérigo esqueleto', en: 'Skeletal Cleric', coste: reserva('SummonSkeletalClericsPlayer'), ...MUERTO, apoyo: 1, cura: 1, dps: nada },
@@ -55,6 +57,7 @@ const TROPAS = {
   // No pega: maldice. Solo cuenta lo que ocupa
   rompecostillas: { es: 'Espectro: Rompecostillas', en: 'Spectre: Ribrattle', coste: 27, ...MUERTO, unico: 1, dps: nada },
   guardia: { es: 'Espectro: Guardia vaal', en: 'Spectre: Vaal Guard', coste: 32, ...MUERTO, ataque: 1, area: 1, proyectil: 1, explota: 1, movil: 1, soloCd: 1, disp: .2, tipos: { fis: .8, fue: .2 }, calidad: 1.2, dps: deEsbirro('VaalGuardMortarLiving', { espectro: 1, soloCd: 1 }) },
+  fanatico: { es: 'Espectro: Fanático de caos', en: 'Spectre: Chaos Zealot', coste: 39, ...MUERTO, hechizo: 1, proyectil: 1, critico: 7, calidad: 1.2, tipos: { ray: 1 }, dps: chispas },
   recolector: { es: 'Espectro: Cosechador de plaga', en: 'Spectre: Plague Harvester', coste: 84, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, dps: deEsbirro('PlagueBringer', { espectro: 1 }) },
   /* Los animales también se atan como espectros, y como espectros cuentan como no muertos. Costes medidos en la 1.0 por la wiki de espectros de Truditoru, o los de un monstruo con la misma vida.
      La picadora no está en Path of Building: sus cifras son las de su ficha. */

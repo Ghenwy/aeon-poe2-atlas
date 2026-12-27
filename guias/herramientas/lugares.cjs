@@ -24,12 +24,13 @@ const CAMINO = {
   'The Temple of Chaos': 'Se entra desde los Humedales de las quimerinas. La prueba pide un ultimátum, y el primero lo suelta la Quimera.',
   Utzaal: 'No es La ciudad sumergida, sino la misma ciudad en el pasado. Se cruza por el portal del tiempo del Campamento del zigurat, que se abre al vencer a Ketzuli en el Templo de Kopec.',
   Aggorat: 'Está en el pasado: se entra desde Utzaal, después de vencer a Napuatzi la Víbora.',
+  'The Black Chambers': 'Está en el pasado: se entra desde Aggorat, y al fondo espera Doryani.',
   Arastas: 'Es una isla: se navega desde Marca del rey, con Makoru.',
   'Whakapanu Island': 'Se navega desde Marca del rey, con Makoru.',
   'Den of Pleasure': 'Es un desvío de Las haciendas derruidas.',
   'Nexus of Nightmare': 'Es la última zona de la campaña. Se entra desde el Dominio de la bestia.'
 };
-const PASADO = { zonas: ['Utzaal', 'Aggorat'], vuelta: 'Cuando derrotas a Doryani, el portal se apaga y el mapa deja de enseñar el pasado. Para volver, sigue la historia hasta Marca del rey, en el acto 4, y abre allí el punto de ruta: en el mapa del acto 3 vuelven a salir Utzaal y Aggorat.' };
+const PASADO = { zonas: ['Utzaal', 'Aggorat', 'The Black Chambers'], vuelta: 'Cuando derrotas a Doryani, el portal se apaga y el mapa deja de enseñar el pasado. Para volver, sigue la historia hasta Marca del rey, en el acto 4, y abre allí el punto de ruta: en el mapa del acto 3 vuelven a salir Utzaal y Aggorat.' };
 // Los datos del juego traen los sitios como «Utzaal (Act 3)» o «Vaal City (Map)». Los nombres de los mapas, de poe2db
 const MAPAS = { 'The Viridian Wildwood': 'El bosque viridino', 'Vaal City': 'Ciudad vaal', Rupture: 'Grieta', Riverside: 'Ribera' };
 const zona = en => { const z = ZONAS[en]; if (!z) throw Error('Zona que no está en PathFinder: ' + en); return z; };

@@ -24,6 +24,10 @@ Al avanzar a un tramo nuevo de la campaña, un aviso dice lo que se queda en el 
 | `FRAct1Complete` a `FRAct6Complete` | El final de cada acto |
 | `FRAscend1` y siguientes | La Prueba de las sekhemas o la de Caos, según dónde se escribió |
 
+**Arastas y Ngakanu tienen dos versiones.** Ir en barco a la tranquila antes de tiempo no demuestra nada, ni deja atrás lo del acto IV.
+
+**Si una versión anterior se equivocó, se corrige sola.** Con el registro del personaje desde la primera zona, AEON quita al leerlo las marcas que salieron de él y ya no demuestra. Las tuyas se quedan.
+
 **Los logros salen una vez en la vida de la cuenta.** Con el primer personaje el espíritu se marca solo. Con el segundo hay que confirmarlo. Los dos primeros cráneos se han visto en un registro propio. El tercero lo documenta [otro rastreador](https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/pull/97) con un registro 1.0.
 
 **Resistencias, vida, maná y elecciones no dejan rastro.** Salen como «Sin confirmar» y con un clic se quedan como recogidas. Los libros sí dejan rastro siempre. Si el registro sigue al personaje desde la primera zona y falta el aviso de uno, el panel lo da por pendiente.

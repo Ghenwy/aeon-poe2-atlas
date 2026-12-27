@@ -21,8 +21,8 @@
     picadora: { uno: "hormiga del acto 6", varios: "hormigas del acto 6", luz: "espectro", fem: true, escena: "hormigas", lamina: true },
     hormiga: { uno: "hormiga del acto 3", varios: "hormigas del acto 3", luz: "espectro", fem: true, escena: "hormigas", cara: "hormigaRoja", lamina: true },
     saqueador: { uno: "hiena centauro", varios: "hienas centauro", luz: "espectro", fem: true, lamina: true },
-    avispon: { uno: "avispa abrumadora", varios: "avispas abrumadoras", luz: "espectro", fem: true, escena: "avispa", lamina: true },
-    plaga: { uno: "enjambre de plaga", varios: "enjambres de plaga", luz: "espectro", escena: "avispa", lamina: true },
+    avispon: { uno: "avispa abrumadora", varios: "avispas abrumadoras", luz: "espectro", fem: true, lamina: true },
+    plaga: { uno: "enjambre de plaga", varios: "enjambres de plaga", luz: "espectro", escena: "avispon", cara: "plaga", lamina: true },
     colmillo: { uno: "jabalí", varios: "jabalíes", luz: "espectro", lamina: true },
     oso: { uno: "oso", varios: "osos", luz: "bestia", lamina: true },
     lobazmeri: { uno: "lobo azmeriano", varios: "lobos azmerianos", luz: "bestia", escena: "lobos", lamina: true },
@@ -38,14 +38,17 @@
     orok: { uno: "asesino orok", varios: "asesinos orok", luz: "espectro", lamina: true },
     cultista: { uno: "arquera cultista", varios: "arqueras cultistas", luz: "espectro", fem: true, lamina: true },
     cangrejo: { uno: "cangrejo tropical", varios: "cangrejos tropicales", luz: "espectro", lamina: true },
-    protector: { uno: "Protector de la Llama", varios: "Protectores de la Llama", luz: "espectro" },
+    protector: { uno: "Protector de la Llama", varios: "Protectores de la Llama", luz: "espectro", lamina: true },
+    subordinado: { uno: "subordinado", varios: "subordinados", luz: "espectro", lamina: true },
+    rompecostillas: { uno: "rompecostillas", varios: "rompecostillas", luz: "espectro", lamina: true },
+    portaestandarte: { uno: "portaestandarte", varios: "portaestandartes", luz: "espectro", lamina: true },
     arma: { uno: "maza viviente", varios: "mazas vivientes", luz: "brasa", fem: true, lamina: true },
     kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa", lamina: true },
     artilleria: { uno: "escuadra de artillería", varios: "escuadras de artillería", luz: "brasa", fem: true, lamina: true },
     estandarte: { uno: "estandarte de guerra", varios: "estandartes de guerra", luz: "brasa", lamina: true },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
-  const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
+  const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "protector", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
   const enEscena = (t) => TROPAS[t].escena ?? t;
   const enRetrato = (t) => TROPAS[t].cara ?? enEscena(t);
   const nombre = (t, n) => TROPAS[t][n === 1 ? "uno" : "varios"];
@@ -96,9 +99,9 @@
   // Quién manda en la escena: el personaje de esa clase, si ya tiene figura, o la Bruja.
   const manda = (ej) => window.LEGION?.[ej.clase] ? ej.clase : "bruja";
 
-  /* Las tres medidas de las guías. 100 es el ejército más fuerte en cada una. */
-  const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["jefe", "Contra jefes"]];
-  const medidas = (ej) => `<dl class="medidas">${MEDIDAS.filter(([k]) => ej[k] !== null).map(([k, n]) => `<div class="${k}" style="--v:${ej[k]}%"><dt>${n}</dt><dd>${ej[k]}</dd></div>`).join("")}</dl>`;
+  /* Las tres medidas de las guías. 100 es el ejército más fuerte en cada una. La cuarta, contra grupos, solo la llevan los de las clases donde está medida. */
+  const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["jefe", "Contra jefes"]], CON_GRUPO = [MEDIDAS[0], MEDIDAS[1], ["grupo", "Contra grupos"], MEDIDAS[2]];
+  const medidas = (ej) => `<dl class="medidas">${CON_GRUPO.filter(([k]) => ej[k] != null).map(([k, n]) => `<div class="${k}" style="--v:${ej[k]}%"><dt>${n}</dt><dd>${ej[k]}</dd></div>`).join("")}</dl>`;
 
   window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, enRetrato, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, manda, medidas };
 })();

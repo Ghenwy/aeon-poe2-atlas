@@ -2,6 +2,61 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Frost Thunder, para que los grupos no te toquen
+
+### Guías
+
+- **Frost Thunder, el décimo ejército de la Bruja: diez Magos de escarcha, dos de tormentas, el Magus con Cometa y un sabueso.** La idea es de Ghenwy, para mapas. Es el que menos tiempo le deja a un grupo para pegarte, alrededor de un tercio del que le deja Legión vaal, y el raro se congela casi siempre. No es para jefes: ahí hace la mitad de daño que ella. Comparte árbol y equipo con los demás del Infernalista, así que se prueba cambiando gemas. [La guía](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-frost-thunder).
+- **Una medida nueva, «Contra grupos», en la página de la Bruja.** Las otras miden a un enemigo suelto, y en mapas vienen de doce en doce. Simulamos cada pelea golpe a golpe y contamos cuánto tiempo tienen para pegarte antes de morir o de congelarse. [Cómo se hace](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html#medidas).
+- **El aquelarre ya congela de verdad.** Sus Magos de escarcha llevaban Concentración elemental, que no les deja congelar. En su sitio van Proyectiles pesados II.
+
+### Portal · 0.19.0
+
+- La portada cuenta ya veinticuatro ejércitos, diez de ellos de Bruja.
+- **Al elegir un ejército de la Bruja, la portada enseña también cómo se defiende contra grupos.** Las otras tres barras miden a un enemigo suelto, y con ellas solas Frost Thunder parecía la peor.
+
+### PathFinder
+
+- Ir en barco a Ngakanu antes de tiempo ya no da por hecha La excavación ni por perdidas las mejoras del acto IV. Si te había pasado, se corrige sola la próxima vez que lea tu registro. Funciona ya en la web; al programa llega con su próxima versión.
+- En el móvil, la página no da un salto al terminar de cargar.
+
+## 27-12-2026 · La armadura que completa la mejora más cara
+
+### Guías
+
+- **La séptima pieza de la Exigencia del Soberano pálido puede ser la armadura.** Esa joya hace gigantes a tus esbirros con siete piezas que los mejoren, y nuestras listas dejan seis. La base Manto de corvus trae la suya de serie, así que no tienes que renunciar al Anillo del agarre eterno. Rinde más que cambiar de anillo en los nueve ejércitos de la Bruja, los dos del Mercenario y el del Monje: a Legión vaal le da un 24 % en lugar de un 17. A cambio aguantas alrededor de un 10 % menos de golpes. Cada guía dice cuál le conviene.
+- **Cómo saber si una pieza cuenta**, sin salir del juego: con Alt, encima del nivel del modificador. Está en [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#exigencia).
+- «Qué mejora sube más» incluye **otra joya, engarzada en los guantes** con Epifanía de Cadigan: entre un 1,7 y un 3,5 % más de daño por 12 orbes de caos.
+- Si te sobra una resistencia y te falta otra, los flujos la cambian. Y mientras no tengas la Mirada de Amanamu, la Runa de la persecución de Farrul da un 5 % de velocidad de movimiento desde el nivel 50.
+
+## 27-12-2026 · Una misión del acto 4 que te hace aguantar una cuarta parte más
+
+### Guías
+
+- **Forja tu ropa al final del acto 4: aguantas alrededor de una cuarta parte más de golpes, y sale casi gratis.** La misión se llama El buscador de runas, es opcional y abre el Yunque de verisium, que añade barrera rúnica a la ropa. Cuando un golpe te dejaría sin vida, la barrera se lleva lo que falte. Ninguna de nuestras guías lo contaba. «Cómo aguantas tú» dice ahora, en las ocho clases, qué forjar, qué ganas, cuánto cuesta y cómo se abre. «A tu nivel» te lo recuerda en el 53.
+- **Amanecer envolvente, forjada, casi cuadruplica su escudo de energía.** El verisium te lo da la propia misión, y el emblema que falta costaba menos de un orbe exaltado. Cada guía dice también qué ganas y qué pierdes si te la quedas en los primeros mapas en lugar de cambiarla por una rara.
+- **El Magus demonio puede acelerar a toda tu tropa.** Con la Runa protectora de guardaespaldas en el cetro y Cascada trisqueliana en el Magus, siete ejércitos de la Bruja hacen entre un 4 y un 6 % más de daño. La runa costaba 2 orbes exaltados. Está en «Qué mejora sube más», con cómo se mantiene. A Legión vaal y a Hueste impía no les suma.
+- En la lista de espectros entra el **Especialista filocortante**, de Las cámaras negras. Maxroll lo pone al final desde hoy, en el sitio del Cosechador de plaga.
+
+### Portal · 0.18.1
+
+- Solo cambian las guías.
+
+## 27-12-2026 · El Monje y cinco criaturas más ya tienen cuerpo
+
+### Guías
+
+- **Lealtad: tus lobos se quedan con un 10 % de cada golpe que te den.** Es una asistencia para compañeros, y no la nombrábamos en el Druida, la Exploradora ni la Cazadora. «Cómo aguantas tú» dice ahora en quién ponerla, en lugar de qué, y lo que cuesta: entre menos de un 1 y un 3 % del daño. Con uno basta: desde la 1.0, si la llevan varios se reparten ese 10 %.
+- **Compensación de Romira hace lo mismo y además te devuelve vida.** Es de linaje, pide nivel 65 y costaba 4 orbes exaltados. Vale también para el Magus del Infernalista y el Protector del Monje, que ya llevaban Lealtad.
+- Leídas otra vez como las lee quien juega: el cetro ya no promete +4 a quien va por el acto 2, la Mirada de Amanamu avisa de que es para el final, y el cinturón del Génesis dice lo que vale.
+
+### Portal · 0.18.0
+
+- **El Monje tiene su figura, y su Protector también.** Lleva la Máscara hueca, se aguanta sobre un pie y sostiene la llama morada en la palma. Encabeza su ejército en la portada y en su guía, y sale con los otros siete personajes en la entrada de las guías.
+- **La Avispa abrumadora vuela.** Hasta ahora salía con una avispa sin alas. El Enjambre de plaga, su versión del acto 2, es la oscura.
+- **El Subordinado, el Rompecostillas y el Entusiasta portaestandarte** eran los últimos de la lista de espectros que salían con una llama. El [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html) llega a cuarenta fichas.
+- **La portada abre haciendo un tercio de los dibujos y se ve igual.** Cambiar de ejército da menos trabajo al móvil. En las pruebas con el motor de Safari, además, pasar muchos ejércitos seguidos tumbaba la página una de cada cuarenta veces, y ahora, una de cada doscientas setenta.
+
 ## 27-12-2026 · Si pasaste el acto 3 sin capturar a tu tropa
 
 ### Guías

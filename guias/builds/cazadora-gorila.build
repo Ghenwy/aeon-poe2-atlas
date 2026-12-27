@@ -969,7 +969,7 @@
     1,
     15
    ],
-   "additional_text": "<gold>{Cetro raro}\nBusca: +1 a esbirros (2), 27 a 32 % de Espíritu (8), 35 a 44 % de daño de aliados (8), 5 a 7 % de velocidad de ataque de aliados (5). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
+   "additional_text": "<gold>{Cetro raro}\nBusca: +1 a esbirros (2), 27 a 32 % de Espíritu (8), 35 a 44 % de daño de aliados (8), 5 a 7 % de velocidad de ataque de aliados (5). Entre paréntesis, desde qué nivel de objeto sale.\nNivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
   },
   {
    "inventory_id": "Offhand1",
@@ -977,7 +977,7 @@
     16,
     24
    ],
-   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +1 a esbirros (2), 33 a 38 % de Espíritu (16), 45 a 54 % de daño de aliados (16), 8 a 10 % de velocidad de ataque de aliados (20). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +1 a esbirros (2), 33 a 38 % de Espíritu (16), 45 a 54 % de daño de aliados (16), 8 a 10 % de velocidad de ataque de aliados (20). Entre paréntesis, desde qué nivel de objeto sale.\nNivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
   },
   {
    "inventory_id": "Offhand1",
@@ -985,7 +985,7 @@
     25,
     32
    ],
-   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +2 a esbirros (25), 33 a 38 % de Espíritu (16), 45 a 54 % de daño de aliados (16), 8 a 10 % de velocidad de ataque de aliados (20). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +2 a esbirros (25), 33 a 38 % de Espíritu (16), 45 a 54 % de daño de aliados (16), 8 a 10 % de velocidad de ataque de aliados (20). Entre paréntesis, desde qué nivel de objeto sale.\nNivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
   },
   {
    "inventory_id": "Offhand1",
@@ -993,7 +993,7 @@
     33,
     44
    ],
-   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +2 a esbirros (25), 39 a 44 % de Espíritu (33), 55 a 64 % de daño de aliados (33), 11 a 13 % de velocidad de ataque de aliados (35). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +2 a esbirros (25), 39 a 44 % de Espíritu (33), 55 a 64 % de daño de aliados (33), 11 a 13 % de velocidad de ataque de aliados (35). Entre paréntesis, desde qué nivel de objeto sale.\nNivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
   },
   {
    "inventory_id": "Offhand1",
@@ -1001,7 +1001,7 @@
     45,
     54
    ],
-   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +2 a esbirros (25), 45 a 50 % de Espíritu (46), 65 a 74 % de daño de aliados (46), 11 a 13 % de velocidad de ataque de aliados (35). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +2 a esbirros (25), 45 a 50 % de Espíritu (46), 65 a 74 % de daño de aliados (46), 11 a 13 % de velocidad de ataque de aliados (35). Entre paréntesis, desde qué nivel de objeto sale.\nNivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
   },
   {
    "inventory_id": "Offhand1",
@@ -1009,7 +1009,7 @@
     55,
     64
    ],
-   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +3 a esbirros (55), 51 a 55 % de Espíritu (60), 75 a 89 % de daño de aliados (60), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +3 a esbirros (55), 51 a 55 % de Espíritu (60), 75 a 89 % de daño de aliados (60), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\nNivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
   },
   {
    "inventory_id": "Offhand1",
@@ -1017,7 +1017,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +3 a esbirros (55), 56 a 60 % de Espíritu (75), 90 a 104 % de daño de aliados (70), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +3 a esbirros (55), 56 a 60 % de Espíritu (75), 90 a 104 % de daño de aliados (70), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\nNivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
   },
   {
    "inventory_id": "Offhand1",
@@ -1025,7 +1025,7 @@
     78,
     81
    ],
-   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +4 a esbirros (78), 56 a 60 % de Espíritu (75), 90 a 104 % de daño de aliados (70), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +4 a esbirros (78), 56 a 60 % de Espíritu (75), 90 a 104 % de daño de aliados (70), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\nNivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
   },
   {
    "inventory_id": "Offhand1",
@@ -1033,7 +1033,7 @@
     82,
     100
    ],
-   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +4 a esbirros (78), 61 a 65 % de Espíritu (82), 105 a 119 % de daño de aliados (82), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\n+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
+   "additional_text": "<gold>{Cetro de augurio raro}\nBusca: +4 a esbirros (78), 61 a 65 % de Espíritu (82), 105 a 119 % de daño de aliados (82), 14 a 16 % de velocidad de ataque de aliados (55). Entre paréntesis, desde qué nivel de objeto sale.\nNivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Mira la base: tiene que ser un Cetro de augurio, que ya sale desde el nivel 16. Da Malicia, un aura que no gasta Espíritu y con la que todo tu ejército acierta más críticos. Engarza Ídolos del primate: 40 % de daño de aliados cada uno."
   },
   {
    "inventory_id": "Helm1",
@@ -1058,7 +1058,7 @@
     59
    ],
    "unique_name": "Enfolding Dawn",
-   "additional_text": "<gold>{Amanecer envolvente}\nDa 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos."
+   "additional_text": "<gold>{Amanecer envolvente}\nDa 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos. Al final del acto 4, fórjala: casi cuadruplica su escudo de energía y suma barrera rúnica."
   },
   {
    "inventory_id": "BodyArmour1",

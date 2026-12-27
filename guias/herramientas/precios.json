@@ -63,6 +63,11 @@
    "nivel": 78,
    "enVenta": 5798
   },
+  "Blazing Flux": {
+   "div": 0.0666,
+   "caos": 1.57,
+   "ex": 23.6
+  },
   "Bonemeld": {
    "div": 0.00274,
    "caos": 0.068,
@@ -86,6 +91,11 @@
    "base": "Morning Star",
    "nivel": 46,
    "enVenta": 4875
+  },
+  "Cadigan's Epiphany": {
+   "div": 0.505,
+   "caos": 11.9,
+   "ex": 179
   },
   "Carrion Call": {
    "div": 0.00276,
@@ -121,6 +131,14 @@
    "caos": 0.379,
    "ex": 5.7
   },
+  "Death's Hand": {
+   "div": 0.00254,
+   "caos": 0.0637,
+   "ex": 0.958,
+   "base": "Clasped Sceptre",
+   "nivel": 36,
+   "enVenta": 8140
+  },
   "Enfolding Dawn": {
    "div": 0.00273,
    "caos": 0.068,
@@ -141,6 +159,11 @@
    "base": "Pearl Ring",
    "nivel": 32,
    "enVenta": 8662
+  },
+  "Farrul's Rune of the Chase": {
+   "div": 0.194,
+   "caos": 4.59,
+   "ex": 68.8
   },
   "Fixation of Yix": {
    "div": 0.00568,
@@ -225,6 +248,11 @@
    "nivel": 60,
    "enVenta": 2456
   },
+  "Medved's Crest of the Circle": {
+   "div": 0.000491,
+   "caos": 0.0116,
+   "ex": 0.174
+  },
   "Nascent Hope": {
    "div": 0.122,
    "caos": 3,
@@ -263,6 +291,11 @@
    "div": 22.1,
    "caos": 553,
    "ex": 8330
+  },
+  "Romira's Requital": {
+   "div": 0.0112,
+   "caos": 0.281,
+   "ex": 4.21
   },
   "Rune of Liberation": {
    "div": 0.045,
@@ -423,6 +456,11 @@
    "caos": 4230,
    "ex": 63700
   },
+  "Verisium": {
+   "div": 0.0000694,
+   "caos": 0.00164,
+   "ex": 0.0246
+  },
   "Vis Mortis": {
    "div": 0.00273,
    "caos": 0.068,
@@ -430,6 +468,16 @@
    "base": "Scholar's Raiment",
    "nivel": 58,
    "enVenta": 1230
+  },
+  "Vorana's Crest of the Scythe": {
+   "div": 0.00119,
+   "caos": 0.0281,
+   "ex": 0.422
+  },
+  "Warding Rune of Bodyguards": {
+   "div": 0.00483,
+   "caos": 0.114,
+   "ex": 1.71
   },
   "Xoph's Pyre": {
    "div": 30.4,

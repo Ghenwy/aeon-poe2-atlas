@@ -10,6 +10,15 @@
 - Si AEON ya está abierto, al abrirlo otra vez vuelve esa ventana. Antes se abría otra, y lo que marcabas en una de las dos no se guardaba.
 - Sigue sin ir firmado: Windows avisa al abrir el instalador. [Por qué](../docs/publicar.md#publicar-el-programa-de-windows).
 
+### 27-12-2026 · La página no salta al abrirse
+
+- En el móvil, lo que hay debajo del nombre de la zona bajaba de golpe al terminar de cargar. Ahora su hueco está reservado desde el principio.
+
+### 27-12-2026 · Ngakanu antes de tiempo no da la excavación por hecha
+
+- Ir en barco a Ngakanu antes de tiempo marcaba La excavación como hecha y daba por dejadas atrás las mejoras del acto IV. Ahora AEON distingue esa versión de la isla, y también la de Arastas.
+- Si ya te había pasado, se corrige solo la próxima vez que lea tu registro. Lo que marcas tú no se toca. [Cuándo](docs/companion.md#qué-demuestra-el-registro).
+
 ### 27-12-2026 · Lo que te dejas atrás, primero lo de tu acto
 
 - Lo primero de la lista es siempre del acto en el que estás. En el acto III salía delante una mejora del I. Lo de otros actos queda plegado en **En otros actos** y no sale en la ventana compacta.

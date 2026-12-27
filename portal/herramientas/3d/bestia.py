@@ -160,6 +160,46 @@ class Bestia:
         """Colmillo o cuerno por una curva, con anillos si hacen falta."""
         return tubo([s.G@Vector(p) for p in puntos], lambda t: r*(1-t)**potencia*(1+.05*anillos*math.sin(t*70))+.0006, m, n=n, seg=seg, rug=rug, sem=r*99)
 
+    def ala(s, base, d, largo, ancho, normal, dobla, x, sem, membrana, nervio, atras, delante, nervios):
+        """Un ala con su contorno, delante y detrás del eje, y los nervios en relieve. x: a qué lado va. Deja el atributo «borde» para comerle el canto."""
+        def sigue(tabla, u):
+            for (a, p), (b, q) in zip(tabla, tabla[1:]):
+                if u <= b: return p+(q-p)*(u-a)/(b-a)
+            return tabla[-1][1]
+        base, d, n = Vector(base), Vector(d).normalized(), Vector(normal).normalized()
+        w = d.cross(n).normalized()*x     # hacia el borde de atrás
+        n = w.cross(d).normalized()
+        nu, nv = 74, 16
+        centro = lambda u: base+d*(largo*u)+w*(-dobla*largo*u*u*.30+.11*largo*max(0,u-.84)**2*28)+n*(.10*largo*math.sin(u*2.4))
+        onda = lambda u, v: .012*math.sin(u*19+sem)*v+.020*noise.noise(Vector((u*7,v*3,sem)))
+        lado = lambda u, v: -sigue(delante,u)*ancho*(1-v)+sigue(atras,u)*ancho*v
+        vs, fs, uv, borde = [], [], [], []
+        for a in range(nu+1):
+            u = a/nu
+            for b in range(nv+1):
+                v = b/nv
+                q = lado(u, v)
+                vs.append(s.G@(centro(u)+w*q+n*(onda(u, v)-.35*q*q)))
+                uv.append((u*largo*15+sem, q*15))
+                borde.append(max(0,(v-.45)/.55)*min(1,u*3))
+        for a in range(nu):
+            for b in range(nv):
+                i = a*(nv+1)+b
+                fs.append((i,i+1,i+nv+2,i+nv+1))
+        o = objeto('ala', vs, fs, membrana)
+        ul = o.data.uv_layers.new(name='UVMap')
+        for p in o.data.polygons:
+            for li in p.loop_indices: ul.data[li].uv = uv[o.data.loops[li].vertex_index]
+        o.data.attributes.new('borde','FLOAT','POINT').data.foreach_set('value', borde)
+        for v0, v1, r, hasta in nervios:
+            q = []
+            for k in range(26):
+                u = hasta*k/25
+                v = v0+(v1-v0)*u
+                e = lado(u, v)
+                q.append(s.G@(centro(u)+w*e+n*(onda(u, v)-.35*e*e)))
+            tubo(q, lambda f, r=r: r*(1-f)**.55+.0016, nervio, n=60, seg=8)
+
     def ojo(s, p, r, color, fuerza=30):
         q = s.G@Vector(p)
         remache(q, r, luminoso(f'ojo{len(bpy.data.materials)}', color, fuerza))
@@ -242,3 +282,54 @@ def pelaje(nombre, *tonos, brasa=None, fuerza=5.5):
 
 def marfil(nombre='marfil', claro=(.56, .47, .33), oscuro=(.10, .045, .022)):
     return mat.hueso(nombre, claro=claro, oscuro=oscuro)
+
+
+def quitina(nombre, oscuro, medio, claro, brillo=(.24,.58), grano=30, surco=.55, reflejo=.42):
+    """Caparazón: tres tonos en manchas, motas negras, brillo desigual y surcos finos."""
+    m = bpy.data.materials.new(nombre)
+    t, l = mat.nodos(m)
+    b, N = t['Principled BSDF'], mat.N
+    tc = N(t, 'ShaderNodeTexCoord')
+    gr = N(t, 'ShaderNodeTexNoise', inp={'Scale': 6.5, 'Detail': 9, 'Roughness': .66, 'Distortion': .6})
+    mo = N(t, 'ShaderNodeTexNoise', inp={'Scale': grano*2.1, 'Detail': 3, 'Roughness': .6})
+    su = N(t, 'ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE', inp={'Scale': grano, 'Randomness': 1})
+    fi = N(t, 'ShaderNodeTexNoise', inp={'Scale': grano*4, 'Detail': 5, 'Roughness': .7})
+    for k in (gr, mo, su, fi): l.new(tc.outputs['Object'], k.inputs['Vector'])
+    c = mat.rampa(t, (.30, oscuro), (.50, medio), (.72, claro)); l.new(gr.outputs['Fac'], c.inputs[0])
+    pi = mat.rampa(t, (.30, (.16,.15,.14)), (.44, (1,1,1))); l.new(mo.outputs['Fac'], pi.inputs[0])
+    ao = N(t, 'ShaderNodeAmbientOcclusion', samples=8, inp={'Distance': .07})
+    ho = mat.rampa(t, (.25, (.10,.085,.075)), (.88, (1,1,1))); l.new(ao.outputs['AO'], ho.inputs[0])
+    x = c.outputs[0]
+    for k in (pi, ho):
+        mu = N(t, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mu.inputs[0].default_value = 1
+        l.new(x, mu.inputs[6]); l.new(k.outputs[0], mu.inputs[7]); x = mu.outputs[2]
+    l.new(x, b.inputs['Base Color'])
+    ro = N(t, 'ShaderNodeMapRange', inp={'From Min': .34, 'From Max': .66, 'To Min': brillo[0], 'To Max': brillo[1]})
+    l.new(fi.outputs['Fac'], ro.inputs['Value']); l.new(ro.outputs[0], b.inputs['Roughness'])
+    b.inputs['Specular IOR Level'].default_value = reflejo
+    b1 = N(t, 'ShaderNodeBump', inp={'Strength': surco, 'Distance': .006}); l.new(su.outputs['Distance'], b1.inputs['Height'])
+    b2 = N(t, 'ShaderNodeBump', inp={'Strength': .5, 'Distance': .003}); l.new(fi.outputs['Fac'], b2.inputs['Height'])
+    l.new(b1.outputs[0], b2.inputs['Normal']); l.new(b2.outputs[0], b.inputs['Normal'])
+    return m
+
+
+def faceta(nombre, fondo, color, fuerza, celdas=150):
+    """Ojo de insecto: vidrio oscuro en celdillas, encendido por dentro. Brilla el centro y se apaga hacia el borde."""
+    m = bpy.data.materials.new(nombre)
+    t, l = mat.nodos(m)
+    b, N = t['Principled BSDF'], mat.N
+    tc = N(t, 'ShaderNodeTexCoord')
+    ce = N(t, 'ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE', inp={'Scale': celdas, 'Randomness': .25}); l.new(tc.outputs['Object'], ce.inputs['Vector'])
+    re = mat.rampa(t, (.02, (0,0,0)), (.16, (1,1,1))); l.new(ce.outputs['Distance'], re.inputs[0])
+    ca = N(t, 'ShaderNodeLayerWeight', inp={'Blend': .5})
+    ap = mat.rampa(t, (.0, (1,1,1)), (.055, (.55,.55,.55)), (.17, (.10,.10,.10)), (.45, (.020,.020,.020)), (.8, (0,0,0))); l.new(ca.outputs['Facing'], ap.inputs[0])
+    mu = N(t, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mu.inputs[0].default_value = 1
+    l.new(re.outputs[0], mu.inputs[6]); l.new(ap.outputs[0], mu.inputs[7])
+    fu = N(t, 'ShaderNodeMath', operation='MULTIPLY'); fu.inputs[1].default_value = fuerza; l.new(mu.outputs[2], fu.inputs[0])
+    l.new(fu.outputs[0], b.inputs['Emission Strength'])
+    b.inputs['Emission Color'].default_value = (*color, 1)
+    b.inputs['Base Color'].default_value = (*fondo, 1)
+    b.inputs['Roughness'].default_value = .24
+    bp = N(t, 'ShaderNodeBump', inp={'Strength': .35, 'Distance': .0015}); l.new(re.outputs[0], bp.inputs['Height']); l.new(bp.outputs[0], b.inputs['Normal'])
+    m['emite'] = 1
+    return m
