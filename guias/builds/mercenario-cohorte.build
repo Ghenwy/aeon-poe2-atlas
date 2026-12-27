@@ -870,7 +870,7 @@
     59
    ],
    "unique_name": "Enfolding Dawn",
-   "additional_text": "<gold>{Amanecer envolvente}\nDa 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos."
+   "additional_text": "<gold>{Amanecer envolvente}\nDa 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos. Al final del acto 4, fórjala: casi cuadruplica su escudo de energía y suma barrera rúnica."
   },
   {
    "inventory_id": "BodyArmour1",

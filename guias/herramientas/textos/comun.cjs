@@ -8,7 +8,7 @@ const JOYAS_COMP = { h: 'Joyas', es: 'Esmeraldas o zafiros raros', base: ['Emera
 const META = ' Tu meta es la Exigencia del Soberano pálido con Afinidad de liderazgo superior. Antes de comprarla, cuenta: pide siete piezas con mejoras de esbirros, y con esta lista llevas seis. La séptima es otro anillo raro del Génesis, en lugar del Anillo del agarre eterno.';
 const LIDERAZGO = ' Engarza dos Runas de liderazgo mayores.', RUNA = ' Desde mapas, engarza una Runa de liderazgo mayor.';
 // Armadura y mazo para subir, que valen para cualquier clase de esbirros
-const AMANECER = 'Da 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos.';
+const AMANECER = 'Da 100 de Espíritu y no pide nivel. Lo malo: la Inteligencia deja de darte maná, así que lleva un buen frasco. Hazle un hueco con un Orbe de artífice y, desde nivel 15, engarza la Runa de la floración: +50 de Espíritu, menos uno por cada dos niveles tuyos. Al final del acto 4, fórjala: casi cuadruplica su escudo de energía y suma barrera rúnica.';
 const TIMBRE = 'Desde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo.';
 const CHOBER = '+2 o +3 al nivel de todas las habilidades de esbirros y +50 de Espíritu. A una mano pide 300 de Inteligencia, así que es lo último que te pones. Con el Timbre pierdes un {timbre} % de daño.';
 // De dónde sale la primera gema de espíritu, para el paso en que hace falta
@@ -51,8 +51,30 @@ const CONVALECENCIA = 'Una gema tuya, desde nivel 10. Sale de una de espíritu, 
 const AGARRE = 'El Anillo del agarre eterno también da caos a los enemigos que tienes cerca, de un 6 a un 12 % de su daño, y el caos le quita el doble al escudo. Cámbialo por otro raro del Árbol del Génesis, con daño y velocidad de esbirros: ';
 const PAVOR = 'Otra gema tuya, desde nivel 58. Sale de una de espíritu, y está en la pestaña de tu clase. Se carga con gloria, como el de guerra, y sube 4 puntos el tope de las tres resistencias, a ti y a tu ejército: de cada golpe elemental te entra casi una sexta parte menos. ';
 const PRISMA = 'Un escudo único, desde nivel 65, en lugar del mazo. Da {prismaD} de escudo de energía, un 25 % de bloqueo y de 10 a 20 % a las tres resistencias. Costaba {cuesta:Prism Guardian} el {hoy}, y el ejército pierde {prisma}.';
-const CON_ESCUDO = 'Amanecer envolvente casi no protege. Con una armadura rara tienes {raraD} más de escudo a nivel 45, y el ejército pierde {rara}.';
+const CON_ESCUDO = 'Sin forjar, Amanecer envolvente casi no protege. Con una armadura rara tienes {raraD} más de escudo a nivel 45, y el ejército pierde {rara}.';
 
+/* La forja de runas, igual en todas las clases. Las cifras las pone defensa.cjs. Los pasos salen de la ficha de la misión en poe2db y de la guía de Game8, revisada para la 1.0 el 16-12-2026.
+   que: [qué, texto, y si no es para todas, el único que hay que llevar, o no llevar si empieza por «!». 'normal' es la armadura del Herrero] */
+const FORJA = {
+  gana: 'El Yunque de verisium añade barrera rúnica a la ropa. Cuando un golpe te dejaría sin vida, la barrera se lleva lo que falte, y se recarga sola, un 5 % por segundo. A nivel 53, con Amanecer envolvente, el casco y los guantes forjados, aguantas {masForja} más de golpes corrientes.',
+  que: [
+    ['Amanecer envolvente, lo primero', 'Pasa de {solo} a {forjada} de escudo de energía, gana mucha armadura y suma {barrera:Enfolding Dawn} de barrera. Pide 230 de verisium, que te da la propia misión, y un Emblema del círculo de Medved, que costaba {cuesta:Medved\'s Crest of the Circle} el {hoy}. Forjada pide 35 de Fuerza y 35 de Inteligencia.{fuerza}'],
+    ['El casco y los guantes', 'Unos 300 de verisium entre los dos: {verisium:300}. Hasta la ropa de nivel 53, forjar no quita nada: solo suma barrera.', '!The Hollow Mask'],
+    ['La Máscara hueca y los guantes', 'La máscara pide 330 de verisium y un Emblema de la guadaña de Vorana, {forjar:The Hollow Mask}, y suma {barrera:The Hollow Mask} de barrera. Los guantes, unos 100 de verisium. Hasta la ropa de nivel 53, forjar no quita nada.', 'The Hollow Mask'],
+    ['La armadura normal del Herrero', 'También se forja, y hasta el nivel 53 no pierde nada. No hemos visto si después sigue contando como normal, que es lo que pide Tributo a Utula: pruébalo antes con una barata.', 'normal'],
+    ['Huesos de Ullr, ya en mapas', 'Suman un 5 % de velocidad de movimiento y {barrera:Bones of Ullr} de barrera, pero piden 1.690 de verisium y un Emblema de la guadaña de Vorana: {forjar:Bones of Ullr}.', 'Bones of Ullr'],
+    ['La ropa de nivel 54 en adelante', '{alta}']
+  ],
+  espera: 'A nivel 60 la guía cambia Amanecer envolvente por una armadura rara. Forjada puedes esperar un poco, si no te matan: en los primeros mapas el ejército hace {ejercito} más que con la rara, y tú aguantas {menos} menos.',
+  abre: [
+    ['Habla con Farrow', 'Está en Marca del rey, en el acto 4. Su misión se llama El buscador de runas y es opcional.'],
+    ['Reúne el mapa del tesoro', 'Son cuatro trozos, uno por isla: Bahía de las anclas, Isla Whakapanu, Isla del clan e Isla de los alcaudones. Están en cofres y cadáveres que se pueden abrir. Dáselos a Dannig, en Marca del rey.'],
+    ['Navega a Punta del botín', 'Te lleva Makoru. Llama a Dannig, coloca los explosivos y supera la Expedición. Luego cruza el Puesto abandonado y llama a Farrow al final.'],
+    ['Vuelve a hablar con Farrow', 'Te da 300 de verisium, y el yunque se queda abierto en Marca del rey.']
+  ]
+};
+// El paso de «Campaña» y de «A tu nivel». Una prueba comprueba que es verdad en las ocho clases
+const FORJA53 = 'Nivel 53, al final del acto 4: haz El buscador de runas, la misión de Farrow, y forja tu ropa en su yunque.', MAS_GOLPES = ' Aguantas alrededor de una cuarta parte más de golpes.';
 // Desde la 1.0 la Lealtad de varios compañeros no suma: se reparten el mismo 10 %. Lo dicen las notas del parche, y hay guías que aún cuentan lo de antes
 const ROMIRA = ' Desde nivel 65, Compensación de Romira hace lo mismo y además te devuelve en vida el doble de lo que se lleva. Es de linaje y costaba {cuesta:Romira\'s Requital} el {hoy}.', LEALTAD = 'Una asistencia de nivel 2, para compañeros: el que la lleva se queda con un 10 % de cada golpe que te den, y a cambio tiene un 30 % menos de vida. {lealtad} Con uno basta: si la llevan varios, se reparten ese 10 %.' + ROMIRA;
 // El Enjambre voraz sale de tu cuerpo y solo ataca a enemigos a 4 metros de ti. Lo dice la ficha de la gema, y su calidad suma un metro
@@ -90,4 +112,4 @@ const FUENTES = [
 const porNivel = pasos => Object.entries(pasos).map(([n, t]) => ({ n: +n, t }));
 /* El cinturón que piden, para el final, las cinco guías de ejércitos de Maxroll. Solo sirve a quien pega cuerpo a cuerpo */
 const COLATERAL = ' Más adelante hay uno mejor: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Con él, cada golpe alcanza también a los de al lado. Ocupa el sitio de la eficiencia, y Maxroll lo pide para el final en sus cinco guías de ejércitos.';
-module.exports = { META, PICA, LEALTAD, ROMIRA, HYRRI, DELIBERA, REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, NACIENTE, ATRAVIESAN, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };
+module.exports = { META, PICA, FORJA, FORJA53, MAS_GOLPES, LEALTAD, ROMIRA, HYRRI, DELIBERA, REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, NACIENTE, ATRAVIESAN, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };

@@ -95,6 +95,12 @@ function evalua(id) {
   // Lujuria de Arakaali, en la gema y el hueco donde más cambia la cuenta. Pide que alguien envenene: siempre es el enjambre
   const LUJURIA = "Arakaali's Lust", lujuria = base && final.plan.some(g => TROPAS[g.t].envenena) ? final.plan.filter(g => ASISTENCIAS[LUJURIA].si(TROPAS[g.t])).flatMap(g => (g.sop || []).map((n, i) => ({ en: TROPAS[g.t].es.replace('Espectro: ', ''), quita: nom(n), v: sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, sop: x.sop.map((y, j) => j === i ? LUJURIA : y) } : x) }) }))).sort((a, c) => c.v - a.v)[0] : null;
   if (lujuria) mejoras.push({ n: `Lujuria de Arakaali en la gema de ${lujuria.en}, si el enemigo junta cinco venenos`, en: LUJURIA, v: lujuria.v });
+  // Fervor para toda la tropa. La runa lo da mientras tu barrera rúnica está baja, y solo el Magus, que es quien saca los espíritus, puede gastarla por ti. Ocupa el sitio de un Ídolo del primate
+  const fervor = base && final.plan.some(g => g.t === 'espiritus') ? sube(mezcla(final, lista({ vel: 20, inc: -40 }, 'Fervor'))) : 0;
+  if (fervor >= 1) mejoras.push({ n: 'Fervor para toda tu tropa: Runa protectora de guardaespaldas, en lugar de un Ídolo del primate', en: 'Warding Rune of Bodyguards', v: fervor });
+  // Forjar la maza solo le sirve a quien reparte su daño entre la tropa: Chober Chaber pasa de 176 a 272 de media, con calidad, y Mira cómo lo hago da la cuarta parte
+  const maza = base && (final.arma || []).some(x => x.de === 'Mira cómo lo hago') ? sube({ ...final, arma: final.arma.map(x => ({ ...x, n: x.n * 272 / 176 })) }) : 0;
+  if (maza) mejoras.push({ n: 'Forjar Chober Chaber: 485 de verisium y un Emblema del círculo de Medved', v: maza });
   // La calidad de cada gema: cuánto baja el ejército si la de esa tropa no tiene ninguna. Solo las que ganan daño con ella y se notan
   const calidad = base ? final.plan.filter(g => TROPAS[g.t].calidad).map(g => ({ t: g.t, v: -sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, factor: (x.factor || 1) / TROPAS[g.t].calidad } : x) }) })).filter(x => x.v >= 5) : [];
   const conChoque = (q, choque) => choque === undefined ? q : { ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, choque } } }, propio = ((final.enemigo || {}).siempre || {}).choque;
@@ -114,7 +120,7 @@ function evalua(id) {
   const lejos = base ? { radio: 4 * Math.sqrt(1 + (etapa.final.P || 0) / 100), da: [...new Set(Object.entries(EN_PRESENCIA).flatMap(([k, de]) => (final[k] || []).map(x => de[x.de]).filter(Boolean))), ...(final.llamas ? ['tus llamas'] : []), ...(grita ? ['alguna pasiva'] : [])], enjambre: -sube(atras(final)), presencia: -sube(solos, sinGritos), todo: -sube(atras(solos), sinGritos) } : null;
   // Nota del ejército en una etapa con otro equipo: con ella se ordena la lista de la compra
   const notaEn = (e, q) => nota(mide(q, etapa[e]));
-  return { id, alDomar, joyas, prisma, exigencia, hyrri, lujuria, calidad, etapa, notaEn, sin, lejos, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
+  return { id, alDomar, joyas, prisma, exigencia, hyrri, lujuria, fervor, calidad, etapa, notaEn, sin, lejos, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
 // El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {

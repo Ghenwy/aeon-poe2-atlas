@@ -350,13 +350,30 @@ test('antes de la segunda ascendencia, la Runa de la floración no abarata los a
 });
 // La sección «Cómo aguantas tú» de las clases estudiadas a fondo. Los guantes con los que acaba el Mercenario no llevan escudo: por eso la defensa puede bajar hasta un 10 % en el último tramo
 const aFondo = ventana.ATLAS.clases.filter(c => ventana.ATLAS.ascendencias[c.id]), cifra = s => +s.replace(/\./g, '');
-test('cada clase dice cómo aguantas tú, y a más nivel, más defensa', () => {
+test('cada clase dice cómo aguantas tú, y a más nivel, más defensa. La barrera rúnica llega con el yunque', () => {
   for (const {id} of aFondo) {
     const s = lee(`clases/${id}.html`).match(/<section class="bloque" id="aguante">[\s\S]*?<\/section>/)?.[0]; assert.ok(s, id); assert.doesNotMatch(s, /\{\w/, id);
-    const filas = [...s.matchAll(/Nivel (\d+)<\/th><td>([\d.]+)<\/td>((?:<td>[\d.]+ a [\d.]+<\/td>)+)/g)].map(([, n, vida, v]) => [+n, cifra(vida), ...[...v.matchAll(/([\d.]+) a ([\d.]+)/g)].flatMap(m => [cifra(m[1]), cifra(m[2])])]);
-    assert.equal(filas.length, 5, id); filas.forEach((f, i) => { assert.ok(f.slice(2).every((x, j) => j % 2 === 0 || x >= f[j + 1]), `${id}, nivel ${f[0]}: ${f}`); if (i) assert.ok(f.every((x, j) => x >= (j < 2 ? 1 : .9) * filas[i - 1][j]), `${id}, nivel ${f[0]}: ${f}`); });
+    // Con ropa mixta, Amanecer envolvente da escudo y la rara que la sustituye reparte: se mira la suma
+    const filas = [...s.matchAll(/Nivel (\d+)<\/th><td>([\d.]+)<\/td>((?:<td>[\d.]+ a [\d.]+<\/td>)+)<td>(—|[\d.]+)<\/td>/g)].map(([, n, vida, v, barrera]) => { const p = [...v.matchAll(/([\d.]+) a ([\d.]+)/g)].map(m => [cifra(m[1]), cifra(m[2])]); for (const [a, z] of p) assert.ok(z >= a, `${id}, nivel ${n}: ${a} a ${z}`); return {n: +n, vida: cifra(vida), peor: p.reduce((s, x) => s + x[0], 0), mejor: p.reduce((s, x) => s + x[1], 0), barrera: barrera === '—' ? 0 : cifra(barrera)}; });
+    assert.equal(filas.length, 6, id); filas.forEach((f, i) => { if (i) { const de = filas[i - 1]; assert.ok(f.n > de.n && f.vida >= de.vida && f.peor >= .9 * de.peor && f.mejor >= .9 * de.mejor, `${id}, nivel ${f.n}`); } if (f.n < 53) assert.equal(f.barrera, 0, id); else if (f.n < 87) assert.ok(f.barrera > 0, `${id}, nivel ${f.n}`); });
     assert.ok(s.match(/<li>/g).length >= 4, id);
   }
+});
+// Pasó: la 1.0 deja añadir barrera a la ropa y mejorar los únicos de nivel bajo, y ninguna guía lo contaba
+test('cada clase dice qué forjar, qué gana, cuánto cuesta y cómo se abre el yunque', () => {
+  for (const {id} of aFondo) {
+    const h = lee(`clases/${id}.html`), s = h.match(/<h3 id="forja">[\s\S]*?(?=<h3>Si te matan)/)?.[0]; assert.ok(s, id); assert.doesNotMatch(s, /\{\w|Infinity|NaN|undefined/, id);
+    // «Alrededor de una cuarta parte» es lo que promete el paso del nivel 53
+    const [, mas] = s.match(/aguantas (.*?)\u00a0% más de golpes corrientes/); for (const n of mas.match(/\d+/g)) assert.ok(+n >= 20 && +n <= 33, `${id}: ${mas}`);
+    const [, a, z] = s.match(/Pasa de ([\d.]+) a ([\d.]+) de escudo de energía/); assert.ok(cifra(z) / cifra(a) > 3.5 && cifra(z) / cifra(a) < 4, id);
+    for (const re of [/Emblema del círculo de Medved, que costaba /, /Farrow[\s\S]*Marca del rey[\s\S]*Bahía de las anclas[\s\S]*Dannig[\s\S]*Punta del botín[\s\S]*Puesto abandonado[\s\S]*300 de verisium/]) assert.match(s, re, id);
+    for (const f of h.split('<article class="build"').slice(1)) { const p = f.match(/<li data-n="53">[^<]*forja tu ropa[^<]*<a href="#forja">/); assert.ok(p, f.slice(0, 60)); assert.equal(/cuarta parte más de golpes/.test(p[0]), !/id="guerrero-herrero"/.test(f)); }
+  }
+});
+test('hasta la ropa de nivel 53, forjar no quita defensa, y desde la de 55, casi siempre', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {BASES, forja} = (await import('./objetos.cjs')).default, defiende = ({A, V, E}) => A + V + E, gratis = []; let n = 0;
+  for (const [en, x] of Object.entries(BASES)) { const y = /^(Body Armour|Helmet|Gloves|Boots)$/.test(x.tipo) && BASES['Runeforged ' + en]; if (!y || x.deUnico) continue; n++; assert.ok(y.protege.B > 0, en); const igual = defiende(y.protege) === defiende(x.protege); if (x.nivel < 54) assert.ok(igual, `${en}, nivel ${x.nivel}`); else if (x.nivel > 54 && igual) gratis.push(en); }
+  assert.deepEqual(gratis.sort(), ['Conqueror Plate', 'Grand Regalia']); assert.ok(n > 200, String(n)); for (const u of ['Enfolding Dawn', 'The Hollow Mask', 'Bones of Ullr']) assert.ok(forja(u).protege.B > 0 && forja(u).precio.div > 0, u);
 });
 // El sangrado y el veneno se saltan el escudo de energía, que es de lo que viven casi todas las clases. El Chamán no puede llevar viales: a él se le avisa
 test('cada clase dice qué hacer con lo que atraviesa el escudo', () => {
@@ -408,6 +425,14 @@ test('Lujuria de Arakaali sale con su condición donde alguien envenena', () => 
   assert.equal(n, 23);
 });
 
+// La runa sola no hace nada: hay que decir quién gasta la barrera. A los granaderos no les suma, porque sus granadas esperan a su recarga
+test('Fervor para toda la tropa sale en los siete ejércitos del Magus que ganan con él, y dice cómo se mantiene', () => {
+  const con = (lee('clases/bruja.html').match(/<section class="bloque" id="[\w-]+-mejoras">[\s\S]*?<\/section>/g) || []).filter(s => s.includes('Runa protectora de guardaespaldas'));
+  for (const s of con) { assert.match(s, /al 35\u00a0% o menos[\s\S]*Cascada trisqueliana en lugar de Lealtad[\s\S]*href="#forja"[\s\S]*menos del 70\u00a0%/); assert.match(s, /Runa protectora de guardaespaldas[^<]*<small>Costaba /); }
+  assert.deepEqual(con.map(s => s.match(/id="([\w-]+)-mejoras"/)[1]).sort(), ['brutos', 'desgarradores', 'fuego', 'guerreros', 'magos', 'tiradores', 'zombis'].map(x => 'bruja-' + x));
+  for (const f of readdirSync(join(RAIZ, 'clases'))) { if (f !== 'bruja.html') assert.doesNotMatch(lee('clases/' + f), /Runa protectora de guardaespaldas/, f); assert.equal((lee('clases/' + f).match(/Forjar Chober Chaber/g) || []).length > 0, f === 'mercenario.html', f); }
+});
+
 // El Guerrero recomendaba armadura y su árbol casi no la subía: con escudo de energía aguanta el doble
 test('la ropa que recomienda cada clase es la que más aguanta con su árbol, y la cuenta se parece a lo que lleva la gente', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const [D, C, {builds}] = (await Promise.all(['./defensa.cjs', './contenido.cjs', './plan-calculo.cjs'].map(f => import(f)))).map(m => m.default);
@@ -423,7 +448,7 @@ test('la ropa que recomienda cada clase es la que más aguanta con su árbol, y 
 const criaturas = () => lee('espectros.html').split('<li class="criatura"').slice(1).map(x => { const n = r => x.match(r)?.[1]; return {id: n(/id="([^"]+)"/), desde: +n(/data-n="(\d+)"/), puesto: +n(/class="puesto">(\d+)</) || null, daño: +n(/Daño <b>(\d+)</) || null, zonas: [...x.matchAll(/<b>(?:<span data-en="([^"]+)">)?([^<]+)(?:<\/span>)?<\/b>, acto (\d), nivel (\d+)/g)].map(([, en, es, acto, nivel]) => ({en: en || es, es, acto: +acto, nivel: +nivel}))}; });
 test('los espectros van de más a menos daño, y cada zona es la del juego: nombre, acto y nivel', async () => {
   const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), l = criaturas(), medidos = l.filter(x => x.puesto); let vistas = 0;
-  assert.equal(l.length, 17); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
+  assert.equal(l.length, 18); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
   assert.ok(l.filter(x => !x.puesto).every(x => !x.daño), 'un espectro sin medir lleva número');
   // El Rompecostillas que maldice es solo el de Villafrey. Los que ayudan no salen como «el mejor que puedes capturar», que se elige por data-sitio
   assert.deepEqual(['rompecostillas', 'entusiasta-portaestandarte'].map(id => l.find(x => x.id === id).zonas.map(z => z.en)), [['Freythorn'], ['Aggorat']]); assert.equal((lee('espectros.html').match(/data-sitio=/g) || []).length, medidos.length);
@@ -479,7 +504,7 @@ test('cada criatura de la campaña dice cómo se llega a su zona, por una puerta
   for (const [en, texto] of Object.entries(CAMINO)) { const {id, acto} = ZONAS[en], puertas = areas.near(id).map(x => corto(es[x])); assert.ok(/primera zona del acto/.test(texto) ? zonas[acto - 1][0][0] === id : puertas.some(p => texto.includes(p)), `${en}: «${texto}» no nombra ninguna de sus puertas: ${puertas}`); }
   const fichas = lee('espectros.html').split('<li class="criatura"').slice(1); for (const f of fichas) assert.match(f, /<p class="camino">/, f.match(/id="([^"]+)"/)[1]);
   // Al otro lado del portal del tiempo no se vuelve como a las demás
-  for (const f of fichas) assert.equal(PASADO.zonas.some(z => f.split('</p>')[0].includes(`<b>${ZONAS[z].es}</b>`)), f.includes(PASADO.vuelta), f.match(/id="([^"]+)"/)[1]);
+  for (const f of fichas) assert.equal(PASADO.zonas.some(z => f.split('</p>')[0].includes(`>${ZONAS[z].es}</`)), f.includes(PASADO.vuelta), f.match(/id="([^"]+)"/)[1]);
   for (const f of [...paginas, ...readdirSync(join(RAIZ, 'builds')).map(f => 'builds/' + f)]) assert.ok(!/Biblioteca de Kamasa|Library of Kamasa/.test(lee(f)), f);
 });
 // La hormiga que hace de Guardia vaal llevaba las asistencias de lanzar granadas. Lo que no está en asistencias.cjs no suma daño, y lo que no es una tropa no está en tropas.cjs: esos no se miran

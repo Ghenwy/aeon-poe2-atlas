@@ -851,3 +851,21 @@ Con esto, todos los personajes, toda la tropa y las quince criaturas de la lista
 **Safari.** La comprobación de la portada en WebKit fallaba de vez en cuando, y subir la espera de 9 a 30 segundos no lo arregló. Repitiendo el paseo por los 23 ejércitos en GitHub se vio que el proceso del navegador se caía solo, siempre en el mismo sitio de su propio código, con memoria de sobra. Sin la escena no se cayó en 100 paseos; con ella, 10 de 401. En cada cambio rehacíamos todas las figuras, también las que seguían en pie. Ahora se quedan: 119 lienzos al abrir en lugar de 323, los mismos píxeles, y una caída en 270 paseos.
 
 **Sin comprobar.** Ninguna de las seis se ha comparado con la criatura en partida. Las caídas se han visto en el WebKit de pruebas para Linux, no en un iPhone.
+
+## 27-12-2026 · La forja de runas, y qué hacer con la barrera
+
+La guía de ejércitos de Maxroll cambió hoy, y al leerla entera salieron cuatro cosas que no teníamos.
+
+**La forja.** Desde la 0.5 se puede añadir barrera rúnica a la ropa y mejorar los únicos de nivel bajo. Lo sabíamos desde que los precios salían torcidos: `precios.cjs` aparta las copias forjadas. Y no lo contábamos en ninguna guía. Amanecer envolvente pasa de 25 de armadura y 16 de escudo de base a 202 y 60, con 55 de barrera.
+
+- Qué gana cada base sale de Path of Building y coincide con poe2db. Hasta el nivel 53, ninguna pierde defensa. En el 54, la mitad pierde un poco. Desde el 55, todas menos dos, y algunas la cambian casi entera por barrera: una Túnica vil pasa de 171 de escudo a 66, y suma 387.
+- La barrera se cuenta como vida, sin lo que se recarga. No la suben ni el árbol ni los modificadores de la pieza; la calidad, sí.
+- Con el yunque abierto, `defensas()` ya no coge la base de más defensa, sino la que más golpes corrientes aguanta con lo demás puesto. Por debajo del 53 no ha cambiado ninguna cifra.
+- Para comparar un tipo de ropa con otro van los dos forjados donde les compensa. El escudo de energía sigue ganando en las siete clases que lo llevan, con menos ventaja que antes.
+- El yunque se abre en el acto 4, no en el 1: lo cambió la 0.5.5. Lo dicen las notas del parche, la ficha de la misión en poe2db y las guías de Game8, Odealo y DadsOfExile.
+
+**La Runa protectora de guardaespaldas.** Fervor para los esbirros mientras tu barrera esté al 35 % o menos. A quien pega con golpes o hechizos le suma entre un 9 y un 13 %, y entre un 4 y un 7 si le quita el sitio a un Ídolo del primate. A los granaderos no, porque sus granadas esperan a su recarga. Solo el Infernalista tiene quien le gaste la barrera sin tocar nada: el Magus, con Cascada trisqueliana, que lanza a mitad de precio. De ahí el 70 %: la mitad del coste no puede pasar del 35 % de la barrera. En las demás clases habría que lanzar algo cada siete segundos, y no va.
+
+**Descartado.** El fragmento que deja ungir también el casco costaba 177 orbes divinos. El Vial de sangre de Komaki en el cetro da furia a las tropas, pero pide que tú la ganes cada poco, bebiendo un frasco. Forjar las mazas: a los compañeros les da igual, porque Marohi Erqi no se forja y Chober Chaber forjado solo la empata; al Estratega le suma un 3 %.
+
+**Sin comprobar.** Que una armadura normal siga contando como normal después de forjarla, que es lo que necesita el Herrero. Si no tener barrera cuenta como tenerla baja: entonces la runa valdría para cualquiera. Cada cuánto lanza el Magus la Cascada.
