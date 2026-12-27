@@ -1,26 +1,29 @@
 // La página de espectros y bestias: los mejores en orden, dónde está cada uno y cómo se captura. La lista es de mejores-espectros.cjs; aquí solo se pinta. Tu nivel lo pone web/guia.js
-const S = require('./espectros.cjs'), M = require('./mejores-espectros.cjs'), { ZONAS, MAPAS } = require('./lugares.cjs'), { enBestiario } = require('./retratos.cjs'), nom = require('./nombres.cjs');
+const S = require('./espectros.cjs'), M = require('./mejores-espectros.cjs'), { ZONAS, MAPAS, PASADO, camino } = require('./lugares.cjs'), { enBestiario } = require('./retratos.cjs'), nom = require('./nombres.cjs');
 const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), num = n => n.toLocaleString('es-ES', { useGrouping: 'always' }), una = n => n.toFixed(1).replace('.', ',');
 const enIngles = ({ es, en }) => es === en ? h(es) : `<span data-en="${h(en)}">${h(es)}</span>`;
 // Las zonas de una criatura, una por línea, con su acto y su nivel
 const donde = c => c.donde ? h(c.donde[0].toUpperCase() + c.donde.slice(1)) : c.sitios.map(z => `<b>${enIngles(z)}</b>, acto ${z.acto}, nivel ${z.nivel}`).join('<br>');
+// Por dónde se entra en la primera. Si está en el pasado, también cómo se vuelve cuando el portal ya se ha apagado
+const llegar = c => { const k = camino(c.zonas); return !k ? '' : `<p class="camino"><b>${c.zonas.length > 1 ? h(c.sitios[0].es) : 'Cómo se llega'}.</b> ${h(k.es)}</p>${k.vuelta ? `<p class="camino"><b>¿Ya terminaste el acto?</b> ${h(k.vuelta)}</p>` : ''}`; };
 function ficha(x, B) {
   const [q, igual] = x.quienes, t = x.quienes.flatMap(c => c.t || []), con = Object.values(B).filter(b => b.nivel?.ejercito.some(e => e.filas.some(f => f.grueso && t.includes(f.t)))), cara = (q.figura || q.t) && enBestiario(q.figura || q.t[0], '', h(q.es));
   const datos = [x.daño ? `Daño <b>${x.daño}</b>` : '', `<b>${x.coste}</b> de Espíritu`, x.grupo === 'ayudan' ? 'ayuda, no pega' : x.lejos ? 'pega de lejos' : 'cuerpo a cuerpo', x.gente ? `lo llevan ${num(x.gente)} personajes` : ''].filter(Boolean).join(' · ');
-  return `<li class="criatura" id="${x.id}" data-n="${x.desde}"${x.daño ? ` data-sitio="${h(M.sitio(q))}"` : ''}>${cara || '<span class="retrato llama" style="--f:var(--espectro)"></span>'}
+  return `<li class="criatura" id="${x.id}" data-n="${x.desde}"${x.daño ? ` data-sitio="${h(M.sitio(q))}"` : ''}${q.zonas.some(z => PASADO.zonas.includes(z)) ? ' data-pasado' : ''}>${cara || '<span class="retrato llama" style="--f:var(--espectro)"></span>'}
 <div><h3>${x.puesto ? `<span class="puesto">${x.puesto}</span> ` : ''}${enIngles(q)}</h3><p class="sitio" data-n="${x.desde}">${donde(q)}</p></div>
-<div class="resto">${x.daño ? `<span class="barra" style="--v:${x.daño}%"></span>` : ''}<p class="menor">${datos}</p><p>${h(x.nota).replace(/\{([^}]+)\}/g, (_, g) => enIngles({ es: nom(g), en: g }))}</p>${igual ? `<p>Con los mismos números: <b>${enIngles(igual)}</b>, en ${h(M.sitio(igual))}.</p>` : ''}${con.length ? `<p class="menor">En nuestras guías: ${M.enumera(con.map(b => `<a href="clases/${b.cl}.html#${b.id}">${h(b.t.nombre)}</a>`))}.</p>` : ''}</div></li>`;
+<div class="resto">${llegar(q)}${x.daño ? `<span class="barra" style="--v:${x.daño}%"></span>` : ''}<p class="menor">${datos}</p><p>${h(x.nota).replace(/\{([^}]+)\}/g, (_, g) => enIngles({ es: nom(g), en: g }))}</p>${igual ? `<p>Con los mismos números: <b>${enIngles(igual)}</b>, en ${h(M.sitio(igual))}.</p>` : ''}${con.length ? `<p class="menor">En nuestras guías: ${M.enumera(con.map(b => `<a href="clases/${b.cl}.html#${b.id}">${h(b.t.nombre)}</a>`))}.</p>` : ''}</div></li>`;
 }
 const GEMA = [
   ['Talla la gema', 'Vincular espectro pide nivel 22, 41 de Inteligencia y una gema de habilidad sin tallar de nivel 7. La de espíritu no sirve, aunque el espectro gaste Espíritu.'],
   ['Mátalo y acércate', 'Lanza la gema sobre su cadáver, desde cerca. Mientras tanto no uses Exhumar: deshace los cadáveres.'],
   ['Actívalo', 'La gema pasa a llamarse como tu criatura. Actívala en el panel de habilidades y engárzale entonces las asistencias: vacía casi no admite ninguna.'],
-  ['No hace falta volver', 'El espectro sube con su gema. Si quieres otra criatura, desencántala en un vendedor: vuelve a ser Vincular espectro, con su nivel y sus engarces.']
+  ['Si ya pasaste de largo', 'Con un punto de ruta vuelves a cualquier zona en la que hayas estado: ábrelo y elige el acto en el mapa. Las del pasado del acto 3 tienen su truco, y está en su ficha.'],
+  ['Con una basta', 'El espectro sube con su gema: no hay que volver a por otro. Si quieres otra criatura, desencántala en un vendedor: vuelve a ser Vincular espectro, con su nivel y sus engarces.']
 ];
 /* Las tablas enteras, para quien quiera mirar más allá de la lista */
 const nombres = (() => { try { return Object.fromEntries(require('fs').readFileSync(__dirname + '/datos/es/monstruos.tsv', 'utf8').split('\n').filter(Boolean).map(l => l.split('\t'))); } catch { return {}; } })();
-// Antes una zona de la campaña que un mapa: a la campaña puedes volver cuando quieras
-const lugar = m => { const l = Object.values(m.spawnLocation || {}).map(s => s.replace(/ \((Act \d+|Map|Floor \d)\)$/, '')), z = l.map(x => ZONAS[x]).filter(Boolean), mapas = l.map(x => MAPAS[x]).filter(Boolean); return z.length ? M.sitio({ sitios: z.slice(0, 2) }) : mapas.length ? `${mapas.length > 1 ? 'mapas' : 'mapa'} ${M.enumera(mapas.slice(0, 2))}` : l.length ? 'mapas' : ''; };
+// Antes una zona de la campaña que un mapa: a la campaña puedes volver cuando quieras. Una zona de un acto que no está en PathFinder no se puede pisar
+const lugar = m => { const l = Object.values(m.spawnLocation || {}).filter(s => !/ \(Act \d+\)$/.test(s) || ZONAS[s.replace(/ \(Act \d+\)$/, '')]).map(s => s.replace(/ \((Act \d+|Map|Floor \d)\)$/, '')), z = l.map(x => ZONAS[x]).filter(Boolean), mapas = l.map(x => MAPAS[x]).filter(Boolean); return z.length ? M.sitio({ sitios: z.slice(0, 2) }) : mapas.length ? `${mapas.length > 1 ? 'mapas' : 'mapa'} ${M.enumera(mapas.slice(0, 2))}` : l.length ? 'mapas' : ''; };
 // El daño lleva dentro su probabilidad de crítico: casi todos tienen un 5 %, que es lo que vale un ataque normal
 const FILAS = S.filas.map(f => ({ en: f.m.name, x: f.d.total / S.T * (1 + (f.m.critChance || 5) / 100) / 1.05, e: S.coste(f.m.spectreReservation), c: f.m.companionReservation, bestia: f.m.monsterCategory === 'Beast', jefe: f.m.spectreReservation === 99 || !!f.m.jefe, lugar: lugar(f.m), dudoso: f.d.libre && f.d.libre.spell && f.d.libre.rate === 1 && (f.d.libre.hit / f.d.total) > .5 }));
 const uno = (l, k) => { const v = new Set(); return l.filter(f => { const q = f.en + f.x.toFixed(2); if (v.has(q)) return false; v.add(q); return true; }).sort((a, b) => b.x / b[k] - a.x / a[k]); };

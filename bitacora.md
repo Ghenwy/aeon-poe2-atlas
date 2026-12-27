@@ -801,3 +801,13 @@ Cinco búsquedas del árbol, desde puntos distintos, llegan a la misma ruta. Las
 
 - El árbol de pasivas pesa 116 KB comprimido en la portada y 177 en cada guía. Se pensó en pedirlo solo al llegar a él. Medido en la web publicada con un móvil simulado, 4G y el procesador cuatro veces más lento, la primera figura se pide igual de pronto con él que sin él: 905 y 899 milisegundos en la portada. Se queda como está. En local salía medio segundo de diferencia porque el servidor de pruebas no comprime.
 - La tira de la llama estaba a calidad 82. A 60, con 70 en la transparencia, se aparta un nivel de 255 de media y pesa casi la mitad.
+
+## 27-12-2026 · Dónde está de verdad la Guardia vaal
+
+Fuimos a buscarla en partida, con la lista delante, y no hubo manera de encontrarla. Tres fallos nuestros:
+
+- **El sitio no era un camino.** «Utzaal, acto 3, nivel 43» no dice que Utzaal es el pasado de La ciudad sumergida, ni que se entra por el portal del tiempo que se abre tras el Templo de Kopec. Ahora cada zona lleva el suyo, en `CAMINO`, de `lugares.cjs`. Una prueba comprueba que nombra una puerta que PathFinder conoce.
+- **La Biblioteca de Kamasa no se puede pisar.** Tiene monstruos en los datos del juego, y de ahí la sacamos. No está entre las zonas del acto 3 en poe2db, ni en las guías de campaña de Maxroll y de Overgear, ni en la tabla de PathFinder. Esa tabla decide ahora: una zona de la campaña que no esté en ella no se recomienda. La Bóveda Cuachic, que la wiki de espectros da como segundo sitio, era de los interludios, y la 1.0 los quitó.
+- **El pasado se cierra.** Al derrotar a Doryani, el portal del campamento se apaga y el mapa solo enseña el presente. Se ha visto en partida. Epic Carry y PoE2 Atlas cuentan que el acceso vuelve al entrar en el acto 4, y Maxroll manda volver a Utzaal desde el acto 5.
+
+**Sin comprobar.** Que el punto de ruta del acto 4 enseñe otra vez Utzaal, en la 1.0.1. En qué mapas sale la Guardia: los datos solo dicen que sale en mapas.

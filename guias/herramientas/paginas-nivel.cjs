@@ -13,8 +13,9 @@ const tropa = f => {
 };
 // La cara de la tropa principal. La que solo hace el papel de otra no tiene: saldría con la de la buena
 const cara = f => { const x = f.filas.find(x => x.grueso && !x.provisional); return x ? retrato(x.t, '../') : ''; };
-// Dónde está la criatura que toca. Las que se tallan o las da la ascendencia no salen aquí
-const donde = f => f.antes ? '' : f.filas.filter(x => x.grueso).map(x => captura(x.provisional ? x.en : x.t)).filter(Boolean).map((c, i, l) => `<p class="menor">Dónde se ${c.doma ? 'doma' : 'captura'}${l.length > 1 ? ` ${h(c.es)}` : ''}: <b>${h(c.sitio)}</b>. ${c.ficha ? `<a href="../espectros.html#${c.ficha}">Cuál es</a>` : 'Solo hasta que llegues a la tuya.'}</p>`).join('');
+/* Dónde está la criatura que toca y cómo se llega. Las que se tallan o las da la ascendencia no salen aquí
+   ya: la tropa que llevabas. A la del pasado se llega por la historia y no por nivel, así que mientras suben se les dice con cuál seguir */
+const grueso = f => f.filas.filter(x => x.grueso).map(x => x.es), donde = (f, ya) => f.antes ? '' : f.filas.filter(x => x.grueso).map(x => captura(x.provisional ? x.en : x.t)).filter(Boolean).map((c, i, l) => `<p class="menor">Dónde se ${c.doma ? 'doma' : 'captura'}${l.length > 1 ? ` ${h(c.es)}` : ''}: <b>${h(c.sitio)}</b>. ${c.camino ? h(c.camino.es) + ' ' : ''}${c.camino?.vuelta && ya && f.nivel < 65 ? `Hasta que cruces, sigue con tus ${h(ya)}. ` : ''}${c.ficha ? `<a href="../espectros.html#${c.ficha}">Cuál es${c.camino?.vuelta ? ' y cómo volver' : ''}</a>` : 'Solo hasta que llegues a la tuya.'}</p>`).join('');
 function niveles(b) {
   const filas = distintas(b.subida), gigante = b.ruta.findIndex(p => p.en === 'Gigantic Following') + 1;
   return `<h4>¿Vas bien? Tu ejército, nivel a nivel</h4>
@@ -29,12 +30,13 @@ const engarces = (gemas, id) => `<div class="ancho"><h4>Tus gemas</h4><ul class=
 /* Sale solo con JavaScript: sin él, está todo en la tabla de arriba y en «Cómo se juega» */
 function aTuNivel(b) {
   if (!b.nivel) return ''; const { clase, dia, cifras, defensas, ejercito, gemas, pasos, objetos } = b.nivel, primera = ejercito.find(f => f.filas.length);
-  const fila = f => f.filas.length ? `${cara(f)}<p>${tropa(f)}</p>${donde(f)}<p class="menor"><b>${f.espiritu}</b> de Espíritu: ${deDonde(f)}. Desde el nivel ${f.nivel}.</p>` : `<p>Hasta el nivel ${primera.nivel} peleas tú. Entonces llega ${h(primera.filas[0].es)}.</p>`;
+  const filas = distintas(ejercito), anterior = f => { const [mia] = grueso(f), g = filas.slice(0, filas.indexOf(f)).findLast(x => !x.antes && grueso(x).length && grueso(x)[0] !== mia); return g && grueso(g)[0]; };
+  const fila = f => f.filas.length ? `${cara(f)}<p>${tropa(f)}</p>${donde(f, anterior(f))}<p class="menor"><b>${f.espiritu}</b> de Espíritu: ${deDonde(f)}. Desde el nivel ${f.nivel}.</p>` : `<p>Hasta el nivel ${primera.nivel} peleas tú. Entonces llega ${h(primera.filas[0].es)}.</p>`;
   return `<section class="bloque a-tu-nivel" id="${b.id}-nivel" data-clase="${clase}" data-dia="${dia}" data-puntos="${b.ruta.length}" data-defensas="${h(defensas.join('|'))}" data-cifras="${h(JSON.stringify(cifras))}" hidden><h3>A tu nivel</h3>
 <div class="losa"><div class="paso"><button type="button" class="redondo" data-p="-1" aria-label="Un nivel menos">‹</button><label>Nivel <output>1</output><input type="range" min="1" max="${cifras.length}" value="1"></label><button type="button" class="redondo" data-p="1" aria-label="Un nivel más">›</button></div>
 <p class="menor origen"></p>
 <div class="ahora-mismo"><div><h4>Qué toca</h4><ol class="toca">${pasos.map(x => `<li data-n="${x.n}">${h(x.t)}${/(primera|segunda|tercera|cuarta) ascendencia/i.test(x.t) ? ` <a href="#${b.id}-ascendencia">Dónde se hace la prueba</a>` : /\bcompra /i.test(x.t) ? ' <a href="../objetos.html#comprar">Dónde se compra</a>' : ''}</li>`).join('')}</ol></div>
-<div><h4>Tu ejército</h4>${distintas(ejercito).map(f => `<div class="tropa-de" data-n="${f.nivel}">${fila(f)}</div>`).join('')}</div>
+<div><h4>Tu ejército</h4>${filas.map(f => `<div class="tropa-de" data-n="${f.nivel}">${fila(f)}</div>`).join('')}</div>
 <div><h4>Tú</h4><p class="tu"></p><button type="button" class="enlace" data-ver>Verlo en el árbol</button></div>
 <div><h4>Qué llevar</h4>${Object.entries(objetos).map(([e, l]) => `<ul class="llevar" data-etapa="${e}">${l.map(o => `<li data-n="${o.n}">${h(o.es)} <small>−${o.pierde}&nbsp;%</small></li>`).join('')}</ul>`).join('')}<p class="menor">Lo que pierde tu ejército sin cada pieza. <a href="#${b.id}-objetos">Todos los objetos</a></p></div>
 ${engarces(gemas, b.id)}</div></div></section>`;

@@ -50,8 +50,9 @@
   const pinta = n => {
     caja.querySelector('output').textContent = rango.value = n; rango.style.setProperty('--p', (n - 1) / (rango.max - 1) * 100 + '%');
     for (const f of fichas) f.classList.toggle('luego', +f.dataset.n > n);
-    const mejor = fichas.find(f => f.dataset.sitio && +f.dataset.n <= n);
-    caja.querySelector('.veredicto').innerHTML = mejor ? `El mejor que puedes capturar ya: <a href="#${mejor.id}">${mejor.querySelector('h3 [data-en]').textContent}</a>, en ${mejor.dataset.sitio}.` : `Todavía ninguno: Vincular espectro pide nivel ${fichas[0].closest('main').querySelector('[data-desde]').dataset.desde}.`;
+    // Al pasado del acto 3 se llega por la historia, no por nivel: mientras puedas no haber cruzado, sale también el siguiente
+    const valen = fichas.filter(f => f.dataset.sitio && +f.dataset.n <= n), [mejor] = valen, aqui = n < 60 && mejor && 'pasado' in mejor.dataset && valen.find(f => !('pasado' in f.dataset)), di = f => `<a href="#${f.id}">${f.querySelector('h3 [data-en]').textContent}</a>, en ${f.dataset.sitio}`;
+    caja.querySelector('.veredicto').innerHTML = mejor ? `El mejor que puedes capturar ya: ${di(mejor)}.${aqui ? ` ¿Aún no has cruzado el portal del tiempo? ${di(aqui)}.` : ''}` : `Todavía ninguno: Vincular espectro pide nivel ${fichas[0].closest('main').querySelector('[data-desde]').dataset.desde}.`;
   };
   const pon = n => pinta(Math.max(1, Math.min(+rango.max, n)));
   rango.addEventListener('input', () => pon(+rango.value)); for (const b of caja.querySelectorAll('[data-p]')) b.onclick = () => pon(+rango.value + +b.dataset.p);
