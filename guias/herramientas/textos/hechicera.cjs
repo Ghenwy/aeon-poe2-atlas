@@ -1,6 +1,6 @@
 // Textos de la Hechicera. Las tropas, sus asistencias y cuántas caben salen de clases/hechicera.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ninja, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel } = require('./comun.cjs');
+const { REY, PICA, ninja, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const DE_KELARI = ninja('class=Disciple+of+Varashta&skills=Kelari%27s+Brutality', 'Discípulas que mandan a Kelari', '26-12-2026'), MAXROLL = { t: 'Maxroll, esbirros con Discípula de Varashta', u: 'https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide' };
 
@@ -90,6 +90,7 @@ module.exports = {
         ['Resistencias', RESISTENCIAS],
         ['Esperanza naciente', 'Un Vial de deshielo único. ' + DESHIELO + 'Y el mismo golpe que te congela arranca la recarga del escudo. ' + SALE_DE_VIDA + ' La lleva el 65 %.'],
         ATRAVIESAN,
+        [AL_CAOS[0], AL_CAOS[1] + ' Con Inoculación al caos, que está un poco más abajo, no te hace falta.'],
         ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Convalecencia', CONVALECENCIA + '{gema} La lleva el 75 % de las Discípulas con enjambre.'],
         ['Una armadura rara en campaña', CON_ESCUDO],

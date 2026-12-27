@@ -1,6 +1,6 @@
 // Textos del Mercenario. Las tropas, sus asistencias y cuántas caben salen de clases/mercenario.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ninja, video, JOYAS, META, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, PICA, ninja, video, JOYAS, META, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir, DELIBERA, HYRRI } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
 
 const NOTA = {
@@ -92,6 +92,7 @@ module.exports = {
         ['Resistencias', RESISTENCIAS],
         ['Vial de deshielo', DESHIELO + SALE_DE_VIDA + NACIENTE],
         ATRAVIESAN,
+        AL_CAOS,
         ['Convalecencia', CONVALECENCIA + 'A nivel 4 solo pide 21 de Inteligencia. Al Estratega le cuesta la mitad de Espíritu. {gema}'],
         ['Estandarte de pavor', 'Solo La compañía. ' + PAVOR + 'Con Un buen plan reserva 15, y se carga solo. Lo llevan tres de cada cuatro Estrategas.'],
         ['Fuera el anillo', AGARRE + '{anillo}'],

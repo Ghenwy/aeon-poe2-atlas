@@ -567,3 +567,7 @@ test('ningún Mago de escarcha lleva Concentración elemental, que no deja conge
   for (const [id, b] of Object.entries(builds)) for (const [e, q] of Object.entries(b.equipo)) for (const g of q.plan) if (g.t === 'escarcha') { n++; assert.ok(!(g.sop || []).includes('Elemental Focus'), `${id}, ${e}`); }
   assert.ok(n >= 5, `${n}`);
 });
+// Un escudo de energía se va dos veces más deprisa con el caos, y solo el Monje lo contaba
+test('cada clase a fondo dice qué hacer con la resistencia al caos', () => {
+  for (const {id} of aFondo) assert.match(lee(`clases/${id}.html`).split('id="aguante"')[1].split('</section>')[0], /Resistencia al caos/, id);
+});
