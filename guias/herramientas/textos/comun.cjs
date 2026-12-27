@@ -53,6 +53,8 @@ const PAVOR = 'Otra gema tuya, desde nivel 58. Sale de una de espíritu, y está
 const PRISMA = 'Un escudo único, desde nivel 65, en lugar del mazo. Da {prismaD} de escudo de energía, un 25 % de bloqueo y de 10 a 20 % a las tres resistencias. Costaba {cuesta:Prism Guardian} el {hoy}, y el ejército pierde {prisma}.';
 const CON_ESCUDO = 'Amanecer envolvente casi no protege. Con una armadura rara tienes {raraD} más de escudo a nivel 45, y el ejército pierde {rara}.';
 
+// Desde la 1.0 la Lealtad de varios compañeros no suma: se reparten el mismo 10 %. Lo dicen las notas del parche, y hay guías que aún cuentan lo de antes
+const ROMIRA = ' Desde nivel 65, Compensación de Romira hace lo mismo y además te devuelve en vida el doble de lo que se lleva. Es de linaje y costaba {cuesta:Romira\'s Requital} el {hoy}.', LEALTAD = 'Una asistencia de nivel 2, para compañeros: el que la lleva se queda con un 10 % de cada golpe que te den, y a cambio tiene un 30 % menos de vida. {lealtad} Con uno basta: si la llevan varios, se reparten ese 10 %.' + ROMIRA;
 // El Enjambre voraz sale de tu cuerpo y solo ataca a enemigos a 4 metros de ti. Lo dice la ficha de la gema, y su calidad suma un metro
 const PICA = ' Sale de ti y solo pica lo que tengas a 4 metros.';
 // Lo que vale para todos los ejércitos de Guardias vaal. {hyrri}: cuánto sube el daño, según evalua.cjs. El 27-12-2026, 101 de los 561 personajes que las mandan llevaban esa gema, y tres de cada cuatro, Disparo múltiple II
@@ -88,4 +90,4 @@ const FUENTES = [
 const porNivel = pasos => Object.entries(pasos).map(([n, t]) => ({ n: +n, t }));
 /* El cinturón que piden, para el final, las cinco guías de ejércitos de Maxroll. Solo sirve a quien pega cuerpo a cuerpo */
 const COLATERAL = ' Más adelante hay uno mejor: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Con él, cada golpe alcanza también a los de al lado. Ocupa el sitio de la eficiencia, y Maxroll lo pide para el final en sus cinco guías de ejércitos.';
-module.exports = { META, PICA, HYRRI, DELIBERA, REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, NACIENTE, ATRAVIESAN, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };
+module.exports = { META, PICA, LEALTAD, ROMIRA, HYRRI, DELIBERA, REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, NACIENTE, ATRAVIESAN, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, AUGURIO, PROPIAS };

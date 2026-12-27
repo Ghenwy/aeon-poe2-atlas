@@ -1,6 +1,6 @@
 // Textos del Monje. Las tropas, sus asistencias y cuántas caben salen de clases/monje.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, PICA, ROMIRA, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Acólito de Chayula', u: 'https://maxroll.gg/poe2/build-guides/minion-army-acolyte-of-chayula-build-guide' }, SUBIR = { t: 'PoE Vault, subir de Acólito con esbirros', u: 'https://www.poe-vault.com/poe2/monk/acolyte-of-chayula/chaos-minion-leveling-build' };
 const ACOLITOS = ninja('class=Acolyte+of+Chayula&allskills=Selfless+Remnants&spiritgems=Ravenous+Swarm', 'Acólitos que reparten sus llamas', '27-12-2026');
@@ -74,7 +74,7 @@ module.exports = {
         ['Resistencia al caos', 'Aquí te sale a mitad de precio. Con Regalo de Chayula cuenta doble y su tope es 85: con un 43 % en la ropa ya estás. Y como un 20 % de cada golpe físico te llega como caos, al tope esos golpes te quitan un 14 % menos.'],
         ['Vial de deshielo', DESHIELO + SALE_DE_VIDA + NACIENTE + ' Con la máscara puesta, las flores que recoges lo recargan.'],
         ATRAVIESAN,
-        ['Lealtad en tu Protector', 'Se queda con un 10 % de cada golpe que te den. Si cae, vuelve solo a los pocos segundos.'],
+        ['Lealtad en tu Protector', 'Se queda con un 10 % de cada golpe que te den. Si cae, vuelve solo a los pocos segundos.' + ROMIRA],
         ['Convalecencia', CONVALECENCIA + 'A nivel 4 solo pide 21 de Inteligencia. {gema}'],
         ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Una armadura rara en campaña', CON_ESCUDO],

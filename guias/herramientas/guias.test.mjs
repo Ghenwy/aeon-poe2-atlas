@@ -363,6 +363,13 @@ test('cada clase dice qué hacer con lo que atraviesa el escudo', () => {
   for (const f of readdirSync(join(RAIZ, 'clases'))) { const h = lee('clases/' + f); if (h.includes('id="aguante"')) assert.match(h, f === 'druida.html' ? /los dos últimos atraviesan el escudo/ : /Dos viales más[\s\S]{0,60}atraviesan el escudo de energía/, f); }
 });
 
+// Los lobos y las bestias pueden llevarse parte de tus golpes, y tres clases no lo decían. En el Magus y en el Protector ya venía puesta
+test('la Lealtad dice en qué compañero va, en lugar de qué y cuánto cuesta', () => {
+  const s = c => lee(`clases/${c}.html`).split('id="aguante"')[1].split('</section>')[0];
+  for (const c of ['druida', 'exploradora', 'cazadora']) assert.match(s(c), /onla en [A-ZÁ][^:]+, en lugar de [A-ZÁ][^:]+: el ejército pierde (?:un|entre un|menos de un) \d/, c);
+  for (const c of ['druida', 'exploradora', 'cazadora', 'bruja', 'monje']) assert.match(s(c), /Lealtad[\s\S]*Compensación de Romira[^<]*costaba/, c);
+});
+
 // Pasó: la meta de todas las guías, una joya de 29 divinos, pide siete piezas con mejoras de esbirros. Se daba por hecho que las llevabas, y eran seis
 test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son las que faltan', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const [{deEsbirros}, C] = (await Promise.all(['./lista-equipo.cjs', './contenido.cjs'].map(f => import(f)))).map(m => m.default); let n = 0;

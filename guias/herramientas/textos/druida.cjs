@@ -1,6 +1,6 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, PICA, LEALTAD, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel, subir } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
 
@@ -76,6 +76,7 @@ module.exports = {
       bastante: 'De los 52 Chamanes con Enjambre voraz de la clasificación, casi todos por encima del nivel 94, la mitad pasa de 5.300 de escudo y de 1.500 de vida.',
       orden: [
         ['Resistencias', RESISTENCIAS + ' Empieza por el hielo: dejas vacíos los huecos de vial, así que nada te descongela.'],
+        ['Lealtad', LEALTAD],
         ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Convalecencia', CONVALECENCIA + '{gema} La lleva el 42 % de los Chamanes con enjambre.'],
         ['Mente sobre materia', 'Una pasiva a {lejos:45918} punto de la ruta. Lo que pasa del escudo se lo lleva el maná antes que la vida: {mana} a nivel 87, sin contar el que te dé el equipo. A cambio recuperas maná a la mitad de velocidad. La lleva el 31 %.'],
