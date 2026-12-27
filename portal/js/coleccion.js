@@ -170,6 +170,41 @@
       nota: "Dispara ráfagas de púas que congelan. Hay dos tamaños y el que quieres es el grande: tiene más vida y pega más.",
       rasgos: [["Dónde", "Isla Whakapanu, en el acto 4."], ["En combate", "Pega de lejos. Pon delante a alguien que aguante."]]
     },
+    avispon: {
+      nombre: "Avispa abrumadora", corto: "Avispa", tipo: "Espectro · Insecto",
+      luz: "espectro", modelos: ["avispon0","avispon1"],
+      alt: "Avispa enorme en pleno vuelo, de anillos ámbar y negros entre los que asoma luz violeta, con el aguijón hacia delante.",
+      nota: "Vuela: llega a todas partes y no ocupa sitio alrededor de un jefe. La oscura, de cola hinchada, es el Enjambre de plaga, que hace lo mismo dos actos antes.",
+      rasgos: [["La ámbar", "En Arastas, acto 4."], ["La oscura", "En Cantera Mawdun y en El Acorazado, acto 2."]]
+    },
+    subordinado: {
+      nombre: "Subordinado", corto: "Subordinado", tipo: "Espectro · Siervo",
+      luz: "espectro", modelos: ["subordinado0","subordinado1"],
+      alt: "Siervo consumido con un saco cosido por cabeza, vendas, un calzón de arpillera y garras. Salta con los brazos por delante.",
+      nota: "Es nuevo en la 1.0. Salta encima del enemigo una y otra vez, y ese salto no está en los datos del juego.",
+      rasgos: [["Dónde", "Casa de placer, en el acto 5."], ["Quién lo defiende", "La wiki de espectros lo tiene entre sus diez mejores."]]
+    },
+    rompecostillas: {
+      nombre: "Rompecostillas", corto: "Costillas", tipo: "Espectro · Ayuda",
+      luz: "espectro", modelos: ["rompecostillas0"],
+      alt: "Espantajo de huesos atados que se tiene en una sola pierna, con un yugo de fémures, cuatro brazos colgando y un sonajero de costillas y cráneos.",
+      nota: "No pega. Maldice a todo lo que se le acerca, y en cada zona le toca una maldición distinta. Va a la mitad de tu paso.",
+      rasgos: [["Dónde", "Villafrey, en el acto 1. El de otras zonas no maldice."], ["En tu guía", "Es una de las salidas de la Bruja cuando la matan."]]
+    },
+    portaestandarte: {
+      nombre: "Entusiasta portaestandarte", corto: "Entusiasta", tipo: "Espectro · Ayuda",
+      luz: "espectro", modelos: ["portaestandarte0"],
+      alt: "Vaal desollado con chaleco verde y cresta de plumas, que planta un estandarte rematado con un disco de oro encendido.",
+      nota: "Planta un estandarte que cura a quien esté al lado. Dura poco, y para que lo plante otra vez hay que volver a invocarlo.",
+      rasgos: [["Dónde", "Aggorat, en el acto 3."], ["Cómo se usa", "Quien lo lleva cambia de juego de armas para que vuelva a salir."]]
+    },
+    protector: {
+      nombre: "Protector de la Llama", corto: "Protector", tipo: "Compañero · Ascendencia",
+      luz: "espectro", modelos: ["protector0","protector1"],
+      alt: "Maestro encapuchado de barba larga y piel de ceniza, con grietas moradas, junto a un bastón rematado en un aro con una llama.",
+      nota: "Lo único que invoca el propio Monje. Pelea con las habilidades de bastón que le engarces, y cada una distinta le sube el daño.",
+      rasgos: [["Ascendencia", "La orden de los protectores, del Acólito de Chayula."], ["En tu ejército", "No gasta Espíritu. Con Lealtad se queda con parte de los golpes que te den."]]
+    },
     lobos: {
       nombre: "Manada de lobos", corto: "Lobos", tipo: "Bestia · Compañero",
       luz: "bestia", modelos: ["lobo1", "lobo0"],

@@ -838,3 +838,16 @@ Tensión de Hyrri se nos había pasado porque buscábamos la palabra «esbirro»
 **Cuatro monstruos que otras listas ponen primeros.** Corriente, Escupefuego, Degolladora krell y Demoledor corteza negra tienen un tiempo de ataque de 0 en los datos del juego, y Path of Building los sube a su tope de 30 ataques por segundo. Nosotros les suponemos uno.
 
 **Sin comprobar.** Con qué marcha te siguen las Guardias vaal. Cuántos venenos junta un enemigo con el Enjambre voraz encima: lo dice el número del icono. La Fundición de Uruk cuenta sus cuatro roturas desde el principio contra un jefe, y en la pelea tardan unos 45 segundos.
+
+## 27-12-2026 · Seis figuras más, y por qué se caía Safari
+
+Con esto, todos los personajes, toda la tropa y las quince criaturas de la lista de espectros tienen figura propia: el Monje, su Protector de la Llama, la Avispa abrumadora con el Enjambre de plaga, el Subordinado, el Rompecostillas y el Entusiasta portaestandarte.
+
+- El fuego del Monje son tres capas translúcidas, una dentro de otra. Con mucha fuerza salía lila casi blanco: el revelado quita color a lo que brilla. Para que sea morado hace falta poca luz y el color muy saturado.
+- Las chispas que pasan por delante del cuerpo parecen ruido de la imagen. Solo van por detrás y por los lados.
+- El ala del Cosechador y el caparazón han pasado a `bestia.py`, para la avispa. El Cosechador sale igual, píxel a píxel.
+- El Protector y la cara del Monje bajo la máscara son interpretación nuestra: no hemos encontrado imagen del Protector.
+
+**Safari.** La comprobación de la portada en WebKit fallaba de vez en cuando, y subir la espera de 9 a 30 segundos no lo arregló. Repitiendo el paseo por los 23 ejércitos en GitHub se vio que el proceso del navegador se caía solo, siempre en el mismo sitio de su propio código, con memoria de sobra. Sin la escena no se cayó en 100 paseos; con ella, 10 de 401. En cada cambio rehacíamos todas las figuras, también las que seguían en pie. Ahora se quedan: 119 lienzos al abrir en lugar de 323, los mismos píxeles, y una caída en 270 paseos.
+
+**Sin comprobar.** Ninguna de las seis se ha comparado con la criatura en partida. Las caídas se han visto en el WebKit de pruebas para Linux, no en un iPhone.

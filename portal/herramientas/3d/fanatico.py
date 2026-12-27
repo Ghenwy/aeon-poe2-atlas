@@ -1,5 +1,5 @@
-"""Fanático de caos, el de la Chispa: un vaal desollado, con corona de cuchillas y una lanza de obsidiana.
-0: suelta la bola de rayo. 1: apunta con la lanza."""
+"""Vaales desollados. 0 y 1: el Fanático de caos, el de la Chispa, con corona de cuchillas y una lanza de obsidiana. Suelta la bola de rayo o apunta con la lanza.
+2: el Entusiasta portaestandarte, con chaleco verde y el estandarte que cura."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from carne import *
@@ -22,6 +22,15 @@ if i == 0:
     t.agarra('right', mango, eje, V((-1,.45,-.35)), 72)
     n_ = ofrece(t, 'left', V((.545,-.440,1.335)), V((.40,.25,-1)), V((.42,-.42,.80)), V((.55,-.80,-.10)), 20)
     abajo, arriba = 1.20, .58
+elif i == 2:
+    E.J['raiz'].location.z -= .034
+    posar(E, {'raiz': (0,0,-10), 'pelvis': (0,0,0), 'lum1': (-2,2,2), 'lum3': (-2,2,2), 'torax': (-3,3,5), 'cer1': (-2,0,-2), 'craneo': (-4,-3,4), 'mandibula': (12,0,0)})
+    t.pisa('left', .235, -.150, 28)
+    t.pisa('right', -.200, .100, -32)
+    mango, eje = V((-.480,-.170,1.340)), V((-.03,.02,1)).normalized()
+    t.agarra('right', mango, eje, V((-1,.40,-.55)), 72)
+    n_ = ofrece(t, 'left', V((.480,-.330,1.215)), V((.45,.30,-1)), V((.62,-.62,.30)), V((.02,-.22,1)), 16)
+    abajo, arriba = 1.335, 1.18
 else:
     E.J['raiz'].location.z -= .100
     posar(E, {'raiz': (0,0,30), 'pelvis': (2,0,0), 'lum1': (5,0,3), 'lum3': (5,0,3), 'torax': (6,-2,4), 'cer1': (-5,2,-12), 'craneo': (-6,3,-26), 'mandibula': (13,0,0)})
@@ -147,7 +156,7 @@ fuera_ = lambda p, alza: saca(B, p, alza)
 corona = lambda g, r, y=.012: K(r*math.sin(g), y, 1.585+r*.99*math.cos(g))
 vuelta = [K(.083*math.sin(a), -.012-.098*math.cos(a), 1.592+.016*math.cos(a)) for a in [math.tau*j/28 for j in range(29)]]
 for dz, r, m in ((0,.0105,oro),(.017,.0058,viejo),(-.016,.0058,viejo)): tubo([p+Rc@V((0,0,dz)) for p in vuelta], r, m, n=150, seg=9)
-for k in range(15):
+for k in range(15 if i < 2 else 0):
     g = (k-7)*.215
     d = Rc@V((math.sin(g)*1.04,.20,math.cos(g)))
     largo = (.235-.030*abs(g)**1.5)*(1 if k%2 else .62)
@@ -186,6 +195,26 @@ o.data.materials.append(luminoso('corazón', LUZ, 1.4))
 
 # ---------- brazaletes, correas y tobilleras
 plumas = Plumas()
+if i == 2:
+    verdes = pelaje('pluma verde', (0,(.004,.016,.012)), (.40,(.010,.090,.062)), (.75,(.030,.260,.170)), (1,(.520,.400,.110)))
+    cresta = Plumas()
+    for k in range(11):     # en vez de cuchillas, una cresta de plumas cortas
+        g = (k-5)*.17
+        cresta.pon(corona(g,.072,.030), Rc@V((math.sin(g)*1.1,.42,math.cos(g))), Rc@V((u_(-.2,.2),-1,.2)), (.215-.030*abs(g))*u_(.92,1.08), .0250, .20, 44, lambda f: .16+.42*f+(.36 if f > .88 else 0))
+    cresta.cierra(verdes, caña)
+    chaleco = tela('chaleco', (.022,.120,.088), (.007,.038,.030), 0)
+    c = Carne()
+    for s in (-1,1):
+        c.tramo(P(s*.112,.030,1.402), P(s*.118,.006,1.075), .058, .066)
+        c.tramo(P(s*.126,-.052,1.352), P(s*.112,-.082,1.075), .050, .044)
+        c.tramo(P(s*.070,.050,1.418), P(s*.128,-.030,1.372), .040, .046)
+    c.tramo(P(0,.074,1.395), P(0,.066,1.075), .072, .070, 0, (1.55,.75,1), Rt)
+    ropa = c.funde('chaleco', chaleco, .0046, 6, 0, None, ((.028,.007),(.009,.0018)))
+    B2 = malla(ropa)
+    for s in (-1,1):        # los cantos, con su cordón de oro
+        q = [B2.ray_cast(P(s*x,-.40,z), Rt@V((0,1,0))) for x, z in ((.088,1.375),(.082,1.310),(.074,1.240),(.072,1.170),(.076,1.095))]
+        tubo([h[0]+h[1]*.004 for h in q if h[0] is not None], .0062, oro, n=60, seg=8)
+        for h in q[1:4]: remache(h[0]+h[1]*.006+Rt@V((s*.022,0,0)), .0085, vidrio)
 for lado, s in LADO.items():
     ho, co, mu = w('brazo.'+lado), w('codo.'+lado), w('muneca.'+lado)
     d, L = (mu-co).normalized(), (mu-co).length
@@ -254,26 +283,79 @@ cola = mango-eje*abajo
 tubo([cola, cola.lerp(punta,.33)+V((0,0,.004)), cola.lerp(punta,.66)-V((0,0,.004)), punta], lambda f: .0150-.0025*f, madera, n=90, seg=12, rug=.10)
 for a, b in ((-.16,.16),(arriba-.30,arriba-.06)): venda(mango+eje*a, mango+eje*b, .0165, .0155, cuero, 11, .0088, a)
 venda(cola+eje*.06, cola+eje*.16, .0175, .0170, soga, 7, .0068, 2)
-filo([(-.012,.0),(-.020,-.05),(0,-.16),(.020,-.05),(.012,.0)], .014, viejo, T(cola)@base(eje,V((0,-1,0))).to_4x4(), .4)
-M = T(punta-eje*.045)@base(eje, V((0,-1,.02))).to_4x4()
-pieza(M, [(.016,-.035),(.030,-.022),(.027,.012),(.034,.026),(.030,.052),(.016,.060)], oro, 36, .001)
-hoja = [(0,.560),(.026,.470),(.050,.360),(.060,.250),(.054,.150),(.036,.080),(.020,.030)]
-filo(hoja+[(-x,z) for x, z in hoja[::-1][:-1]], .016, vidrio, M, .46)
-for g in (-1,1):
-    for (x0,z0), (x1,z1) in zip(hoja[1:-1], hoja[2:]):
-        for f in (.25,.75):
-            x, z = x0+(x1-x0)*f, z0+(z1-z0)*f
-            filo([(0,-.014),(g*.026,-.004),(g*.010,.012),(0,.014)], .005, oro, M@T((g*x*.96,0,z)), .4)
-    filo([(0,.030),(g*.060,.020),(g*.110,.062),(g*.118,.110),(g*.086,.076),(g*.040,.062),(0,.066)], .010, oro, M, .42)
-for k in range(16):
-    g = k*math.tau/16
-    n = M.to_3x3()@V((math.sin(g),math.cos(g),0))
-    plumas.pon(M@V((.020*math.sin(g),.020*math.cos(g),-.030)), -eje*.92+n*.42, n, .150*u_(.85,1.12), .0175, .12, 26, (lambda f: .20+.45*f) if k%2 else (lambda f: .45+.45*f))
+if i < 2:
+    filo([(-.012,.0),(-.020,-.05),(0,-.16),(.020,-.05),(.012,.0)], .014, viejo, T(cola)@base(eje,V((0,-1,0))).to_4x4(), .4)
+    M = T(punta-eje*.045)@base(eje, V((0,-1,.02))).to_4x4()
+    pieza(M, [(.016,-.035),(.030,-.022),(.027,.012),(.034,.026),(.030,.052),(.016,.060)], oro, 36, .001)
+    hoja = [(0,.560),(.026,.470),(.050,.360),(.060,.250),(.054,.150),(.036,.080),(.020,.030)]
+    filo(hoja+[(-x,z) for x, z in hoja[::-1][:-1]], .016, vidrio, M, .46)
+    for g in (-1,1):
+        for (x0,z0), (x1,z1) in zip(hoja[1:-1], hoja[2:]):
+            for f in (.25,.75):
+                x, z = x0+(x1-x0)*f, z0+(z1-z0)*f
+                filo([(0,-.014),(g*.026,-.004),(g*.010,.012),(0,.014)], .005, oro, M@T((g*x*.96,0,z)), .4)
+        filo([(0,.030),(g*.060,.020),(g*.110,.062),(g*.118,.110),(g*.086,.076),(g*.040,.062),(0,.066)], .010, oro, M, .42)
+    for k in range(16):
+        g = k*math.tau/16
+        n = M.to_3x3()@V((math.sin(g),math.cos(g),0))
+        plumas.pon(M@V((.020*math.sin(g),.020*math.cos(g),-.030)), -eje*.92+n*.42, n, .150*u_(.85,1.12), .0175, .12, 26, (lambda f: .20+.45*f) if k%2 else (lambda f: .45+.45*f))
+else:
+    # ---------- estandarte: travesaño, paño con cenefas, disco solar y flecos
+    x_ = Rz@V((1,0,0))
+    y_ = Rz@V((0,1,0))
+    alto_ = punta-eje*.150
+    pieza(T(cola)@base(eje,V((0,-1,0))).to_4x4(), [(.001,-.030),(.012,.0),(.022,.060),(.020,.110),(.016,.120)], viejo, 22, .001)
+    tubo([alto_+x_*k*.41+V((0,0,.008*math.sin(k*5))) for k in (-1,-.5,0,.5,1)], .0145, madera, n=60, seg=11, rug=.12)
+    venda(alto_-eje*.030, alto_+eje*.030, .0235, .0235, soga, 5, .0085, 3)
+    for s in (-1,1):
+        pieza(T(alto_+x_*s*.41)@base(x_*s,V((0,-1,0))).to_4x4(), [(.017,-.030),(.022,.0),(.020,.030),(.010,.044),(.022,.064),(.001,.112)], oro, 22, .001)
+        for k in range(5): plumas.pon(alto_+x_*s*(.39-.012*k)-V((0,0,.012)), V((s*.10*k-.1*s,-.06,-1)), y_*-1, .200*u_(.85,1.12), .0200, .10, 30, (lambda f: .20+.45*f) if k%2 else (lambda f: .45+.45*f))
+    pendon = tela('pendón', (.030,.150,.112), (.010,.050,.040), .40)
+    cenefa(pendon, [(.0,.050,SANGRE,False), (.055,.070,ORO_,False), (.080,.150,ORO_,True), (.160,.175,ORO_,False), (.660,.675,ORO_,False), (.690,.770,SANGRE,True), (.785,.800,ORO_,False), (.815,.895,ORO_,True), (.910,.925,ORO_,False)], 7)
+    ancho, largo, nu, nv = .66, .90, 90, 120
+    vs, fs, uv = [], [], []
+    for j in range(nv+1):
+        v = j/nv
+        for k in range(nu+1):
+            u = k/nu
+            p = alto_+x_*((u-.5)*ancho*(1-.07*v+.02*math.sin(v*5)))-y_*(.032+(.008+.055*v)*(1+math.sin(u*7.4+v*2.4))+.014*v*(1+math.sin(u*15+v*4))+.04*v*v)  # siempre por delante del asta
+            vs.append(p-V((0,0,.012+v*largo*(1+.10*abs(2*u-1))+.010*math.sin(u*math.pi*8)*(1-v)**3)))
+            uv.append((u, v))
+    for j in range(nv):
+        for k in range(nu): q = j*(nu+1)+k; fs.append((q, q+1, q+nu+2, q+nu+1))
+    o = objeto('pendón', vs, fs, pendon)
+    l = o.data.uv_layers.new(name='UVMap')
+    for p in o.data.polygons:
+        for li in p.loop_indices: l.data[li].uv = uv[o.data.loops[li].vertex_index]
+    o.modifiers.new('g', 'SOLIDIFY').thickness = .005
+    for k in range(9): tubo([alto_+x_*(-.30+.075*k)+y_*(.021*math.cos(a))+V((0,0,.021*math.sin(a))) for a in [math.tau*j/10 for j in range(11)]], .0085, soga, n=22, seg=6, plano=.5)
+    centro_ = vs[57*(nu+1)+nu//2]-y_*.016
+    M = T(centro_)@base(-y_+V((0,0,.10)), V((0,0,1))).to_4x4()@Matrix.Scale(1.9,4)
+    pieza(M, [(.001,.010),(.022,.009),(.026,.004),(.040,.004),(.046,.009),(.054,.006),(.056,-.003),(.001,-.006)], oro, 44, .001)
+    for k in range(16): filo([(-.0085,.052),(0,.090 if k%2 == 0 else .072),(.0085,.052)], .004, oro if k%2 == 0 else viejo, M@rot(90,0,0)@rot(0,22.5*k,0), .4)
+    o = bola((0,0,0), 1); o.matrix_world = M@T((0,0,.008))@Matrix.Diagonal((.0165,.0165,.0085,1)); o.data.materials.append(luminoso('sol', LUZ, 2.2))
+    # El remate de la punta: otro disco, que es de donde sale la luz que cura.
+    M = T(punta+eje*.060)@base(-y_, eje).to_4x4()@Matrix.Scale(1.35,4)
+    pieza(T(punta-eje*.020)@base(eje,V((0,-1,0))).to_4x4(), [(.013,-.020),(.022,.0),(.014,.016),(.018,.030),(.001,.040)], oro, 22, .001)
+    pieza(M, [(.001,.014),(.024,.013),(.029,.006),(.041,.006),(.047,.012),(.054,.008),(.056,-.008),(.047,-.012),(.001,-.014)], oro, 44, .001)
+    for k in range(12): filo([(-.0100,.050),(-.0125,.074),(0,.118 if k%2 == 0 else .092),(.0125,.074),(.0100,.050)], .009, oro if k%2 == 0 else vidrio, M@rot(90,0,0)@rot(0,30*k,0), .42)
+    sol = M@V((0,0,.012))
+    o = bola((0,0,0), 1); o.matrix_world = M@T((0,0,.010))@Matrix.Diagonal((.0230,.0230,.0130,1)); o.data.materials.append(luminoso('remate', LUZ, 3))
 plumas.cierra(pluma, caña)
 
 # ---------- rayos
 filo_ = M@V((0,0,.560))
-if i == 0:
+if i == 2:
+    from arena import granos
+    foco, cura = sol, luminoso('cura', LUZ, 1.6)
+    palma_ = t.palma('left')+n_*.055
+    for k in range(3):      # hilos de luz que suben de la palma
+        q = [palma_+V(((.012+.050*f)*math.cos(k*2.1+f*5.5),(.012+.050*f)*math.sin(k*2.1+f*5.5),.30*f)) for f in [j/13 for j in range(14)]]
+        tubo(q, lambda f: .0034*math.sin(math.pi*min(1,f*.9+.1))**.8*(1-.55*f)+.0003, cura, n=70, seg=6, rug=.4, sem=k)
+    granos([palma_+V((random.gauss(0,.045),random.gauss(0,.045),abs(random.gauss(0,.16)))) for _ in range(150)], cura, (.0012,.0040))
+    granos([cola+V(((.16+.10*u_(0,1))*math.cos(a),(.16+.10*u_(0,1))*math.sin(a),u_(0,1)**2*1.5)) for a in [u_(0,math.tau) for _ in range(420)]], cura, (.0012,.0044))
+    luz('POINT', palma_+V((0,-.04,.10)), 1.6, LUZ, .05, grupo='f')
+elif i == 0:
     bolaR = t.palma('left')+n_*.120+V((0,0,.020))
     remache(bolaR, .030, nucleo)
     for k in range(34):
@@ -295,7 +377,7 @@ else:
     foco = filo_
 ojos = mira(t, RAYO, 6)
 
-plato(alto=2.76, centro=1.24, res=(int((1080,1540)[i]*esc),int(1280*esc)), cam_z=1.18, dist=5.4)
+plato(alto=(2.76,2.76,2.92)[i], centro=(1.24,1.24,1.38)[i], res=(int((1080,1540,1120)[i]*esc),int(1280*esc)), cam_z=1.18, dist=5.4)
 luz('AREA', (-1.1,-2.1,1.9), 150, (1,.88,.72), 1.0, (0,0,1.1))
 luz('AREA', (1.0,-2.2,.8), 24, (1,.84,.70), 1.0, (0,0,.8))
 luz('POINT', foco+V((0,-.16,.02)), 2.6, RAYO, .06, grupo='f')
@@ -303,4 +385,4 @@ luz('POINT', K(.02,-.28,1.50), .35, RAYO, .06, grupo='f')
 luz('POINT', corazon+V((0,-.12,0)), .5, LUZ, .05, grupo='f')
 luz('AREA', (1.3,-.4,1.5), 14, RAYO, .8, (0,0,1.1), grupo='f')
 luz('AREA', (-1.2,.7,1.8), 30, LUZ, .8, (0,0,1.2), grupo='f')
-tomas(f'fanatico{i}', spp, {'ojos': ojos, 'fuego': [foco], 'pie': [(0,0,0)]})
+tomas(('fanatico0','fanatico1','portaestandarte0')[i], spp, {'ojos': ojos, 'fuego': [foco], 'pie': [(0,0,0)]})

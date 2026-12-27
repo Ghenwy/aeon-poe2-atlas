@@ -21,8 +21,8 @@
     picadora: { uno: "hormiga del acto 6", varios: "hormigas del acto 6", luz: "espectro", fem: true, escena: "hormigas", lamina: true },
     hormiga: { uno: "hormiga del acto 3", varios: "hormigas del acto 3", luz: "espectro", fem: true, escena: "hormigas", cara: "hormigaRoja", lamina: true },
     saqueador: { uno: "hiena centauro", varios: "hienas centauro", luz: "espectro", fem: true, lamina: true },
-    avispon: { uno: "avispa abrumadora", varios: "avispas abrumadoras", luz: "espectro", fem: true, escena: "avispa", lamina: true },
-    plaga: { uno: "enjambre de plaga", varios: "enjambres de plaga", luz: "espectro", escena: "avispa", lamina: true },
+    avispon: { uno: "avispa abrumadora", varios: "avispas abrumadoras", luz: "espectro", fem: true, lamina: true },
+    plaga: { uno: "enjambre de plaga", varios: "enjambres de plaga", luz: "espectro", escena: "avispon", cara: "plaga", lamina: true },
     colmillo: { uno: "jabalí", varios: "jabalíes", luz: "espectro", lamina: true },
     oso: { uno: "oso", varios: "osos", luz: "bestia", lamina: true },
     lobazmeri: { uno: "lobo azmeriano", varios: "lobos azmerianos", luz: "bestia", escena: "lobos", lamina: true },
@@ -38,14 +38,17 @@
     orok: { uno: "asesino orok", varios: "asesinos orok", luz: "espectro", lamina: true },
     cultista: { uno: "arquera cultista", varios: "arqueras cultistas", luz: "espectro", fem: true, lamina: true },
     cangrejo: { uno: "cangrejo tropical", varios: "cangrejos tropicales", luz: "espectro", lamina: true },
-    protector: { uno: "Protector de la Llama", varios: "Protectores de la Llama", luz: "espectro" },
+    protector: { uno: "Protector de la Llama", varios: "Protectores de la Llama", luz: "espectro", lamina: true },
+    subordinado: { uno: "subordinado", varios: "subordinados", luz: "espectro", lamina: true },
+    rompecostillas: { uno: "rompecostillas", varios: "rompecostillas", luz: "espectro", lamina: true },
+    portaestandarte: { uno: "portaestandarte", varios: "portaestandartes", luz: "espectro", lamina: true },
     arma: { uno: "maza viviente", varios: "mazas vivientes", luz: "brasa", fem: true, lamina: true },
     kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa", lamina: true },
     artilleria: { uno: "escuadra de artillería", varios: "escuadras de artillería", luz: "brasa", fem: true, lamina: true },
     estandarte: { uno: "estandarte de guerra", varios: "estandartes de guerra", luz: "brasa", lamina: true },
   };
   const ETAPAS = [["campana", "Campaña"], ["mapas", "Mapas"], ["final", "Final"]];
-  const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
+  const DE_CERCA = ["guerrero", "bruto", "segador", "eterno"], TARJETAS = ["lobos", "protector", "espiritus", "osamenta", "sabueso", "enjambre", "guerrero"];
   const enEscena = (t) => TROPAS[t].escena ?? t;
   const enRetrato = (t) => TROPAS[t].cara ?? enEscena(t);
   const nombre = (t, n) => TROPAS[t][n === 1 ? "uno" : "varios"];

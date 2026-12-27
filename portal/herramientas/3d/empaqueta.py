@@ -10,7 +10,7 @@ ALTO=dict(piro=2.15,arana=1.56,sabueso=1.52,crane=.34,bruja=2.75,
           guerrero=2.2,guardia=2.66,enjambre=2.12,
           bruto=2.3,clerigo=2.15,tormenta=2.52,desgarrador=2.3,tirador=2.6,zombi=2.05,
           hormiga=1.62,saqueador=2.42,colmillo=1.62,gorila=2.05,oso=1.72,druida=2.42,
-          genio=2.72,elemental=1.78,recipiente=2.36,estandarte=2.74,mercenario=2.12,hechicera=2.38,cazadora=2.24,exploradora=2.40,terracota=2.44,cosechador=3.06,fanatico=2.76,orok=2.36,cultista=2.74,cangrejo=2.10,viviente=1.96,artillero=2.56)
+          genio=2.72,elemental=1.78,recipiente=2.36,estandarte=2.74,mercenario=2.12,hechicera=2.38,cazadora=2.24,exploradora=2.40,terracota=2.44,cosechador=3.06,fanatico=2.76,orok=2.36,cultista=2.74,cangrejo=2.10,avispon=2.14,subordinado=2.10,rompecostillas=2.24,portaestandarte=2.92,monje=2.58,protector0=2.52,protector1=2.44,viviente=1.96,artillero=2.56)
 # Todo vetas o granos sueltos: con la calidad de los demás pesarían varias veces más. Calidad del color y de la transparencia
 LIGERAS=dict(recipiente=(60,45),hechicera=(68,55),genio=(74,65))
 # Modelo, fondo de lámina, brillo de ojos, encuadre de retrato. Quien manda el ejército no lleva retrato.
@@ -49,6 +49,10 @@ FICHAS={
     'orok': ('orok0',(56,40,66),(193,152,255),(.56,.38,.40)),
     'cultista': ('cultista0',(58,32,84),(193,130,255),(.52,.36,.40)),
     'cangrejo': ('cangrejo0',(34,44,84),(150,165,255),(.42,.46,.46)),
+    'avispon': ('avispon0',(62,45,21),(193,152,255),(.46,.42,.44)),
+    'subordinado': ('subordinado0',(50,36,66),(193,152,255),(.54,.42,.31)),
+    'rompecostillas': ('rompecostillas0',(50,40,64),(180,130,255),(.50,.245,.40)),
+    'portaestandarte': ('portaestandarte0',(30,60,44),(150,240,186),(.50,.40,.40)),
     'arma': ('viviente0',(74,32,12),(255,150,60),(.59,.30,.46)),
     'artilleria': ('artillero0',(74,32,12),(255,176,84),(.47,.35,.42)),
     'druida': ('druida',(45,57,25),(190,250,130),None),
@@ -57,11 +61,14 @@ FICHAS={
     'cazadora': ('cazadora',(26,62,46),(150,255,150),None),
     'exploradora': ('exploradora',(46,40,74),(196,174,255),None),
     'titan': ('guerrero',(74,32,12),(255,150,60),None),
+    'monje': ('monje',(58,28,92),(196,120,255),None),
+    'protector': ('protector0',(52,30,84),(196,120,255),(.46,.43,.31)),
 }
 # Una segunda pose que además es otra criatura, con su lámina y su retrato: ficha de la que sale, modelo, fondo, ojos y encuadre
-TAMBIEN={'hormigaRoja':('hormigas','hormiga1',(55,36,81),(193,152,255),(.58,.46,.56))}
+TAMBIEN={'hormigaRoja':('hormigas','hormiga1',(55,36,81),(193,152,255),(.58,.46,.56)),
+         'plaga':('avispon','avispon1',(49,54,23),(193,152,255),(.46,.42,.44))}
 variantes={'escarcha':'escarcha1','sangre':'elemental1','lobos':'lobo0','guerrero':('guerrero1','guerrero2'),'guardia':('guardia1','guardia2'),'enjambre':'enjambre1','segador':'desgarrador1','hormigas':'hormiga1',
-           **{k:k+'1' for k in ('bruto','clerigo','tormenta','tirador','zombi','saqueador','colmillo','terracota','cosechador','fanatico','orok','cultista','cangrejo')}}
+           **{k:k+'1' for k in ('bruto','clerigo','tormenta','tirador','zombi','saqueador','colmillo','terracota','cosechador','fanatico','orok','cultista','cangrejo','avispon','subordinado','protector')}}
 coleccion='--coleccion' in sys.argv
 elegidas=sys.argv[sys.argv.index('--coleccion')+1:] if coleccion else []
 seleccion={k:FICHAS[k] for k in elegidas} if elegidas else FICHAS

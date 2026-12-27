@@ -229,9 +229,9 @@ void main(){
   };
   const FONDO = Array.from({ length: 17 }, (_, i) => -0.56 + i * 0.07);
   // Sitios de una tropa numerosa según pelee de cerca o de lejos, y los que quedan libres para las demás.
-  const CERCA = ["guerrero", "bruto", "segador", "zombi", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "sangre", "terracota", "arma", "cosechador", "orok"], VUELAN = ["espiritus", "enjambre"];
+  const CERCA = ["guerrero", "bruto", "segador", "zombi", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "sangre", "terracota", "arma", "cosechador", "orok", "avispon", "subordinado", "protector"], VUELAN = ["espiritus", "enjambre"], ALADAS = ["avispon"];
   // Los animales miran hacia fuera de la escena y no al azar, y el bruto también, o su maza taparía a quien manda. La segunda pose de los últimos viene ya girada.
-  const ANIMALES = ["sabuesos", "lobos", "avispa", "avispaB", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "bruto", "recipiente", "kelari", "cosechador", "cangrejo"], CON_GIRADA = ["hormigas", "saqueador", "colmillo", "cosechador", "cangrejo"];
+  const ANIMALES = ["sabuesos", "lobos", "avispa", "avispaB", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "bruto", "recipiente", "kelari", "cosechador", "cangrejo", "avispon"], CON_GIRADA = ["hormigas", "saqueador", "colmillo", "cosechador", "cangrejo", "avispon"];
   const ANCHOS = ["constructos", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "recipiente", "terracota", "cosechador", "cangrejo"];
   const FRENTE = [[3, .14], [3, -.15], [3, .275], [3, -.3], [2, .075], [2, -.075], [2, .205], [2, -.22], [3, .41], [3, -.44], [2, .34], [2, -.35], [1, .02], [1, .15], [1, -.12], [1, .27], [1, -.25]];
   const DETRAS = [...PUESTOS.piromanos, [2, -.06], [2, .07], [1, .29]];
@@ -274,18 +274,19 @@ void main(){
     kelari: ["genio0"], sangre: ["elemental0", "elemental1"], recipiente: ["recipiente0"], estandarte: ["estandarte0"],
     terracota: ["terracota0", "terracota1"], arma: ["viviente0"], artilleria: ["artillero0"],
     cosechador: ["cosechador0", "cosechador1"], fanatico: ["fanatico0", "fanatico1"], orok: ["orok0", "orok1"], cultista: ["cultista0", "cultista1"], cangrejo: ["cangrejo0", "cangrejo1"],
+    avispon: ["avispon0", "avispon1"], subordinado: ["subordinado0", "subordinado1"], rompecostillas: ["rompecostillas0"], portaestandarte: ["portaestandarte0"], protector: ["protector0", "protector1"],
   };
-  const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2, hormigas: .66, hormigasB: .66, colmillo: .85, arma: 1.1, artilleria: 1.15, cosechador: .92, cangrejo: .66 }; // las demás, 1
+  const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2, hormigas: .66, hormigasB: .66, colmillo: .85, arma: 1.1, artilleria: 1.15, cosechador: .92, cangrejo: .66, avispon: .74 }; // las demás, 1
   const FAMILIA = { escarcha: "escarcha", lobos: "bestia", avispa: "espectro", avispaB: "bestia",
     guerrero: "alma", guardia: "espectro", enjambre: "bestia",
     bruto: "alma", clerigo: "alma", tormenta: "escarcha", segador: "alma", tirador: "alma", zombi: "alma",
     hormigas: "espectro", hormigasB: "bestia", saqueador: "espectro", saqueadorB: "bestia", colmillo: "espectro", gorila: "bestia", oso: "bestia",
     kelari: "brasa", sangre: "espectro", recipiente: "espectro", estandarte: "brasa", terracota: "espectro", arma: "brasa", artilleria: "brasa",
-    cosechador: "espectro", fanatico: "espectro", orok: "espectro", cultista: "espectro", cangrejo: "espectro" };
+    cosechador: "espectro", fanatico: "espectro", orok: "espectro", cultista: "espectro", cangrejo: "espectro", avispon: "espectro", subordinado: "espectro", rompecostillas: "espectro", portaestandarte: "espectro", protector: "espectro" };
   // La luz que lleva quien manda el ejército. Quien no esté aquí lleva la del alma.
-  const LIDERES = { druida: "bestia", cazadora: "bestia", exploradora: "espectro", hechicera: "brasa", mercenario: "brasa", guerrero: "brasa" };
-  // Los siete personajes juntos, para la página donde se elige clase. El Guerrero va como «titan»: «guerrero» es la tropa.
-  const JUNTOS = { hechicera: [3, -.135], bruja: [3, .001], titan: [3, .14], cazadora: [2, -.2], mercenario: [2, -.07], druida: [2, .073], exploradora: [2, .19] };
+  const LIDERES = { druida: "bestia", cazadora: "bestia", exploradora: "espectro", hechicera: "brasa", mercenario: "brasa", guerrero: "brasa", monje: "espectro" };
+  // Los ocho personajes juntos, para la página donde se elige clase. El Guerrero va como «titan»: «guerrero» es la tropa.
+  const JUNTOS = { hechicera: [3, -.19], bruja: [3, -.055], titan: [3, .075], cazadora: [2, -.25], mercenario: [2, -.125], druida: [2, .01], exploradora: [2, .125], monje: [2, .205] };
   for (const k in JUNTOS) { const quien = k === "titan" ? "guerrero" : k; PUESTOS[k] = [JUNTOS[k]]; MODELOS[k] = [quien]; FAMILIA[k] = LIDERES[quien] ?? "alma"; }
   // Las entradas sin nadie al mando: todos los personajes, o la tropa más vistosa, para el bestiario.
   const GRUPOS = {
@@ -377,6 +378,7 @@ void main(){
         if (tipo === "bruto" && sitios.bruto.length < 3 && Math.abs(dx) > .2) f.voltea = !f.voltea; // si va solo y lejos del centro, la maza hacia dentro: hacia fuera se saldría de la pantalla
         if (tipo === "sabuesos") f.y -= U * 0.022; // que el panel de mando no les tape las zarpas
         if (tipo === "enjambre") f.y -= U * .20;
+        if (ALADAS.includes(tipo)) f.alza = f.talla * (0.04 + ((i * 0.618) % 1) * 0.5); // cada una a su altura
         if (tipo === "espiritus") f.vuelo = U * (0.15 + ((i * 0.618) % 1) * (W < 760 * dpr ? 0.16 : 0.24));
       });
       figuras.sort((a, b) => a.fila - b.fila || (a.tipo === "espiritus") - (b.tipo === "espiritus") || a.y - b.y);
@@ -523,7 +525,8 @@ void main(){
         return;
       }
       const alto = Math.max(s.h, f.talla * (f.tipo === "constructos" ? 1.5 : f.tipo === "sabuesos" ? 1.3 : 1.75));
-      const hunde = (1 - e) * alto * 1.1, tiembla = f.t < 1 ? Math.sin(t * 46 + f.fase) * f.talla * 0.012 : 0, propio = f.tipo !== "fondo";
+      // Los demás salen de la losa. Las que vuelan bajan del aire y se quedan meciéndose.
+      const hunde = f.alza ? (e - 1) * alto * 0.8 - f.alza - Math.sin(t * 1.9 + f.fase) * f.talla * 0.035 : (1 - e) * alto * 1.1, tiembla = f.t < 1 && !f.alza ? Math.sin(t * 46 + f.fase) * f.talla * 0.012 : 0, propio = f.tipo !== "fondo";
       const color = colores[f.tipo];
       const calor = color ? .83+.14*Math.sin(t*2+f.fase) : propio ? fuego : 0.35 * vida * fuego;
       apoyo(f, e * e, calor);
@@ -541,7 +544,7 @@ void main(){
           llama(lx, ly + f.talla * 0.03, f.talla * [0.42, 0.5, 0.4, 0.26][k], t * (1 + k * 0.07), f.fase + k * 0.31, [0.75, 0.9, 0.8, 0.7][k] * e);
         });
       }
-      cuerpo(s, 1, calor);
+      cuerpo(s, f.alza ? e : 1, calor);
       if (color) {
         const [x,y] = punto(s, [0,0]);
         iluminar(c, s.modelo, color, t+f.fase, x, y, s.w, s.h, e);
