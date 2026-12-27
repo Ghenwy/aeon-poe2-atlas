@@ -131,6 +131,14 @@
    "caos": 0.379,
    "ex": 5.7
   },
+  "Death's Hand": {
+   "div": 0.00254,
+   "caos": 0.0637,
+   "ex": 0.958,
+   "base": "Clasped Sceptre",
+   "nivel": 36,
+   "enVenta": 8140
+  },
   "Enfolding Dawn": {
    "div": 0.00273,
    "caos": 0.068,

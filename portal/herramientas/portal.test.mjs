@@ -103,7 +103,7 @@ test('el bestiario tiene la ficha de cada figura que enlazan las guías, y dice 
 });
 
 test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {
-  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiún', 'veintidós', 'veintitrés'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
+  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiún', 'veintidós', 'veintitrés', 'veinticuatro'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
   const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora, exploradora, hechicera, mercenario, guerrero, monje] = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera', 'mercenario', 'guerrero', 'monje'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
   // El juego tiene diez clases y la Sombra se queda fuera, porque su camino no lleva ejército.
   for (const frase of [

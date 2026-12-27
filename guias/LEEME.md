@@ -2,7 +2,7 @@
 
 Ejércitos de esbirros para Path of Exile 2, estudiados clase a clase. Se abre con doble clic en `index.html`: no necesita servidor ni instalación.
 
-Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**, con nueve; el **Druida**, con cuatro de animales; la **Cazadora**, con dos de bestias domadas; la **Exploradora**, con uno de hormigas y lobos; la **Hechicera**, con dos que acompañan a un genio de arena; el **Mercenario**, con dos de granaderos, uno por ascendencia; el **Guerrero**, con dos de soldados de terracota, también uno por ascendencia, y el **Monje**, con uno que arde con las llamas que él deja. El **Duelista** tiene una guía. Si queda una clase por estudiar, se apunta en `estudio`, dentro de `herramientas/contenido.cjs`, y sale en el índice.
+Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**, con diez; el **Druida**, con cuatro de animales; la **Cazadora**, con dos de bestias domadas; la **Exploradora**, con uno de hormigas y lobos; la **Hechicera**, con dos que acompañan a un genio de arena; el **Mercenario**, con dos de granaderos, uno por ascendencia; el **Guerrero**, con dos de soldados de terracota, también uno por ascendencia, y el **Monje**, con uno que arde con las llamas que él deja. El **Duelista** tiene una guía. Si queda una clase por estudiar, se apunta en `estudio`, dentro de `herramientas/contenido.cjs`, y sale en el índice.
 
 ## Criterio
 
@@ -45,6 +45,7 @@ Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**,
 | Qué espectros se recomiendan, dónde está cada uno y cuáles no son lo que parecen | `mejores-espectros.cjs`. El orden sale solo de `espectros.cjs`, y el nombre, el acto y el nivel de cada zona, de PathFinder, por `lugares.cjs`. La página es `paginas-espectros.cjs` |
 | Qué criatura y en qué zona avisa PathFinder | Nada: `capturas()`, en `a-tu-nivel.cjs`, escribe `datos/capturas.js` con las tropas de cada guía |
 | Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
+| La medida «Contra grupos» | `grupo.cjs`: el área y el ritmo de cada tropa, y los supuestos. Sale en la clase que lleve `grupos: 1` en `textos/`, si están todas las suyas en `FORMA`. `node grupo.cjs` enseña qué pasa si cambian los supuestos |
 | El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css`, que solo coloca lo propio de una guía. Colores, letra y piezas son los de [`portal/css/aeon.css`](../portal/LEEME.md#un-solo-estilo-para-todo). La figura y la luz de cada tropa las pone `retratos.cjs` |
 
 Para una clase nueva, haz como con esas tres: un archivo en `clases/` con el cálculo y otro en `textos/`. El primero exporta `builds` y `conOtra(id, ascendencia)`; el segundo, `clase`, con su `nucleo`, sus `ascendencias` y lo que se queda `fuera`, y `builds`. Añádelos a `plan-calculo.cjs` y a `contenido.cjs`. Después, [lo que queda por hacer en la portada](../portal/AMPLIAR.md#una-clase-nueva).
