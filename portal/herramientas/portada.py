@@ -1,7 +1,7 @@
 """La entrada de la portada: nuestra tropa junto a la hoguera de la ilustración del camino, y las fotos de sus seis puertas.
    Todo sale de renders y dibujos que ya están en img/. Solo necesita Pillow:
    python portal/herramientas/portada.py
-   Escribe img/portada.webp, img/puertas/*.webp e img/ventanas/brujula.webp. Después, node portal/herramientas/datos-escenas.mjs"""
+   Escribe img/portada.webp e img/puertas/*.webp. Después, node portal/herramientas/datos-escenas.mjs"""
 from pathlib import Path
 from PIL import Image, ImageChops as C, ImageDraw, ImageFilter
 
@@ -82,5 +82,3 @@ if __name__ == '__main__':
     guarda(portada(), IMG / 'portada.webp', 84)
     for nombre, (de, corte) in PUERTAS.items():
         guarda(Image.open(IMG / de).convert('RGB').crop(corte).resize((520, 440), Image.LANCZOS), IMG / 'puertas' / f'{nombre}.webp', 80)
-    # La brújula está en pruebas: mientras no se pueda fotografiar la de verdad, sale la de la ilustración
-    guarda(CAMINO.crop((1272, 184, 2172, 724)).resize((1200, 720), Image.LANCZOS), IMG / 'ventanas' / 'brujula.webp', 80)
