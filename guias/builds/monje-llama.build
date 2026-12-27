@@ -562,41 +562,9 @@
    "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Guardia vaal. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
-     "level_interval": [
-      22,
-      33
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
-    },
-    {
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
       22,
-      33
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
-     "level_interval": [
-      33,
-      33
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
-     "level_interval": [
-      34,
-      42
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-     "level_interval": [
-      34,
       42
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
@@ -604,10 +572,26 @@
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
      "level_interval": [
-      34,
+      22,
       42
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+     "level_interval": [
+      25,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      42
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
@@ -680,41 +664,9 @@
    "additional_text": "Espectro: Guardia vaal. Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Captúrala antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Sube con su gema: no hace falta volver a por ella. Aquí no lleva Peso ni Empalar: solo suben el daño físico, y las llamas dan caos. Si el juego no te deja ponerles Deliberación, usa Brutalidad II: los datos dicen que la admiten, pero no hemos visto a nadie que la lleve. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 29 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 6,5 orbes divinos el 27-12-2026. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 14 % del daño.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
-     "level_interval": [
-      22,
-      33
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
-    },
-    {
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
       22,
-      33
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
-     "level_interval": [
-      33,
-      33
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
-     "level_interval": [
-      34,
-      42
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-     "level_interval": [
-      34,
       42
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
@@ -722,10 +674,26 @@
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
      "level_interval": [
-      34,
+      22,
       42
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+     "level_interval": [
+      25,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      42
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemScattershotTwo",

@@ -241,6 +241,11 @@ test('«Tus gemas» enseña las dos habilidades que van dentro del Recipiente y 
     assert.match(fichas, new RegExp(`class="en">${en}</span></h5><p class="coste">[^<]*<br>Lo que le engarzas: gemas de habilidad, pestaña ${pestaña}<`), id);
   }
 });
+// Hasta el 42 lleva animales que muerden, y «A tu nivel» les daba las gemas de la Guardia vaal
+test('los animales de paso del Monje no llevan las asistencias de lanzar granadas', () => {
+  const [guardia, paso] = gemasDe('monje-llama').filter(g => g.en === 'Bind Spectre'); assert.deepEqual([guardia.va, paso.va], ['43-90', '22-42']);
+  assert.ok(guardia.sop.some(x => x.en === 'Multishot II')); assert.ok(paso.sop.length && !paso.sop.some(x => /Multishot|Projectile/.test(x.en)), JSON.stringify(paso.sop));
+});
 // Las llamas solo llegan al ejército por la Máscara hueca o por Remanentes altruistas, que no se talla hasta el 55
 test('el Monje reparte sus llamas todos los días: hasta el 54, con la máscara, y desde el 55, con la asistencia', () => {
   const llamas = gemasDe('monje-llama').find(g => g.en === 'Into the Breach'), lleva = n => llamas.sop.filter(x => va(x, n)).some(x => x.en === 'Selfless Remnants'); assert.equal(llamas.va, '22-90'); assert.deepEqual([54, 55, 90].map(lleva), [false, true, true]);
