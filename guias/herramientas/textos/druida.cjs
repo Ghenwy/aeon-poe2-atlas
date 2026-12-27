@@ -141,7 +141,7 @@ module.exports = {
       fuentes: [WIKI('diretusk-boar-details', 'Jabalí colmillo siniestro'), ninja('class=Shaman', 'Chamanes'), SUBIDA, SUBIR],
       ascendencia: CHAMAN, extras: [MALICIA, DESESPERACION], notas: { colmillo: 'Sale en el Yermo infestado y en los Humedales de las quimerinas, en el acto 3. ' + SUBE },
       equipo: EQUIPO,
-      campana: campana({ 22: TALLA + ' Captura un Emboscador del risco en los Alrededores del Vastiri mientras esperas.', 36: 'Acto 3: captura un Jabalí colmillo siniestro y pásale todo el Espíritu.' }),
+      campana: campana({ 22: TALLA + ' Captura un Emboscador del risco en los Alrededores del Vastiri mientras esperas.', 35: 'Acto 3: captura un Jabalí colmillo siniestro y pásale todo el Espíritu.' }),
       mapas: ['Anda. Embisten y muerden solos, sin que les des ninguna orden.', PASEO],
       jefes: [CERCA, 'Empalan, y el enjambre cobra dos empalamientos con cada golpe. No le quites Escisión.', TRUCO],
       debil: [SIN_PROBAR, 'Es el que menos pega de los cuatro, aunque la diferencia con la jauría y la nube es de empate.', 'La wiki dice que hacen sangrar. No lo contamos: no hemos encontrado cuánto.', SIN_VIALES]

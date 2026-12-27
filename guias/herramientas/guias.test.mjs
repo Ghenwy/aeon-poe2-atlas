@@ -179,7 +179,7 @@ const ficha = id => {
 const conFicha = Object.keys(ventana.ATLAS.builds).filter(id => ventana.ATLAS.builds[id].ejercito.campana.filas.length);
 // Pasó: del 1 al 11 salía la fila del 12, con un Enjambre voraz que aún no se puede tener. Y del 46 al 64, la del 45: al lado, el paso decía «Nivel 52: Clérigo, y cambia todo el Espíritu a Brutos»
 test('«Tu ejército» no enseña ninguna tropa antes de que la puedas tener, y cambia el mismo día que el paso que lo dice', () => {
-  const DESDE = [[/Pirómano/, 6], [/Enjambre voraz|Estandarte de guerra/, 10], [/Espíritus encolerizados|Emboscador|Soldados? de terracota|Protector salvaje|Kelari/, 22], [/Serpiente/, 24], [/Manada de lobos|Zombis/, 26], [/Desgarrador/, 31], [/Hormigas? picadora/, 34], [/Jabalí/, 36], [/Sabueso infernal|Puñoplateado/, 38], [/Mago de tormentas/, 41], [/Guardias? vaal/, 43], [/Elemental/, 44], [/Clérigo|Bruto|Avispa/, 52], [/Lobo azmeriano/, 62], [/del acto 6/, 64]];
+  const DESDE = [[/Pirómano/, 6], [/Enjambre voraz|Estandarte de guerra/, 10], [/Espíritus encolerizados|Emboscador|Soldados? de terracota|Protector salvaje|Kelari/, 22], [/Serpiente/, 24], [/Manada de lobos|Zombis/, 26], [/Desgarrador/, 31], [/Hormigas? picadora/, 34], [/Jabalí/, 35], [/Sabueso infernal|Puñoplateado/, 38], [/Mago de tormentas/, 41], [/Guardias? vaal/, 43], [/Elemental/, 44], [/Clérigo|Bruto|Avispa/, 52], [/Lobo azmeriano/, 62], [/del acto 6/, 64]];
   const PASOS = [[/Pirómanos/, /Pirómanos/], [/^Nivel 10: Enjambre voraz/, /Enjambre voraz/], [/, Estandarte de guerra|vuelve a poner el estandarte/, /Estandarte de guerra/], [/Espíritus encolerizados/, /Espíritus encolerizados/], [/captura (un )?Emboscador/i, /Emboscadores/], [/Soldado de terracota/, /Soldados de terracota/], [/Arma viviente/, /Arma viviente/], [/por una Serpiente/, /Serpientes/], [/zombis/, /Zombis/], [/Manada de lobos/, /Manada de lobos/], [/Desgarradores/, /Desgarrador/], [/captura una Hormiga/, /Hormigas picadoras/], [/captura un Jabalí/, /Jabalíes/], [/sabueso/, /Sabueso infernal/], [/Puñoplateado/, /Puñoplateado/], [/Mago de tormentas/, /Mago de tormentas/], [/una Guardia vaal/, /Guardias? vaal/], [/Elemental de sangre/, /Elementales/], [/Clérigo/, /Clérigo/], [/Brutos?\b(?! te cabe)/, /Bruto/], [/Avispa abrumadora/, /Avispas/], [/Efigie de Sylvan/, /Lobo azmeriano/], [/Nexo de pesadilla/, /del acto 6/]];
   let vistas = 0;
   for (const id of conFicha) {
@@ -441,9 +441,28 @@ test('la ficha de una criatura dice desde qué nivel se captura, y no desde cuá
   const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), nivel = en => niveles.level(zonas.flat().find(z => z[2] === en)[0]); let vistas = 0;
   for (const [id, l] of Object.entries(ventana.CAPTURAS)) {
     const fichas = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-gemas"`)[1].split('</section>')[0].split('<div class="gema">');
-    for (const c of l) for (const x of fichas.filter(x => new RegExp(`(Spectre|Companion): ${c.en}<`).test(x))) { assert.equal(+x.match(/Desde nivel (\d+)/)[1], Math.max(22, c.zonas.length ? Math.min(...c.zonas.map(nivel)) : 65), `${id}: ${c.en}`); vistas++; }
+    for (const c of l) for (const x of fichas.filter(x => x.includes(`${c.doma ? 'Companion' : 'Spectre'}: ${c.en}<`))) { assert.equal(+x.match(/Desde nivel (\d+)/)[1], Math.max(22, parseInt(c.va), c.zonas.length ? Math.min(...c.zonas.map(nivel)) : 65), `${id}: ${c.en}`); vistas++; }
   }
   assert.ok(vistas >= 20, String(vistas));
+});
+// El Bruto ponía «Desde nivel 52», que es lo que pide su gema, y en Legión vaal quita dos Guardias hasta el 65. El juego lo recomendaba en cuanto se podía tallar
+test('la ficha de cada gema y el archivo del juego dicen el día en que entra en el plan', () => {
+  let fichas = 0, archivos = 0; const letras = s => s.replace(/&#39;|[^a-z]/gi, '');
+  for (const id of Object.keys(B)) {
+    const h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), nivel = h.split(`id="${id}-nivel"`)[1]?.split('</section>')[0], plan = {}; if (!nivel) continue;
+    for (const [, va, en] of nivel.matchAll(/<li data-va="([^"]*)"><b data-en="([^":]*)/g)) { const k = letras(en), [a, z] = plan[k] || [100, 0]; plan[k] = [Math.min(a, parseInt(va)), Math.max(z, +va.match(/\d+$/)[0])]; }
+    const dia = Math.min(...Object.values(plan).map(v => v[0]));
+    for (const [, en, coste] of h.split(`id="${id}-gemas"`)[1].split('</section>')[0].matchAll(/<div class="gema"><h5><b>[^<]*<\/b> <span class="en">([^<:]*)<\/span><\/h5><p class="coste">([\s\S]*?)<\/p>/g)) {
+      const [entra] = plan[letras(en)] || [0]; if (entra <= dia) continue;
+      assert.match(coste, new RegExp(`Desde nivel ${entra}\\b`), `${id}: ${en}`); fichas++;
+    }
+    for (const s of JSON.parse(lee(`builds/${id}.build`)).skills) {
+      const [a, z] = plan[s.id.split('SkillGem')[1].replace('Summon', s.id.endsWith('Spectre') ? 'Bind' : 'Summon')] || []; if (!s.level_interval || !a) continue;
+      assert.deepEqual(s.level_interval, [a, z === 90 ? 100 : z], `${id}: ${s.id}`); archivos++;
+    }
+  }
+  assert.ok(fichas > 60 && archivos > 25, `${fichas} fichas y ${archivos} gemas del archivo`);
+  const bruto = JSON.parse(lee('builds/bruja-tormenta.build')).skills.find(s => /SkeletalBrute$/.test(s.id)); assert.deepEqual(bruto.level_interval, [65, 100]); assert.match(bruto.additional_text, /Desde el nivel 65\./);
 });
 // La lista decía «Utzaal, acto 3» y nada más, y mandaba a una Biblioteca de Kamasa que no se puede pisar. Quien fue a buscarla no la encontró
 test('cada criatura de la campaña dice cómo se llega a su zona, por una puerta que existe', async () => {

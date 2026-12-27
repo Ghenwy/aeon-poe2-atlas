@@ -747,7 +747,11 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalFrostMage",
-   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nCongelan. Su orden, Armadura de hielo, da a tus esbirros un 40 % menos de daño de golpes durante 4 segundos. Con Voluntad del maestro la tienes siempre.",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 65.\nCongelan. Su orden, Armadura de hielo, da a tus esbirros un 40 % menos de daño de golpes durante 4 segundos. Con Voluntad del maestro la tienes siempre.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
@@ -809,7 +813,11 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nCalaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nDesde el nivel 22.\nCalaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemRage",

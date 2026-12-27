@@ -575,7 +575,11 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalReaver",
-   "additional_text": "Gema de habilidad sin tallar de nivel 9, pestaña Ocultismo.\nUno, para que Congregación cuente un tipo más.",
+   "level_interval": [
+    87,
+    100
+   ],
+   "additional_text": "Gema de habilidad sin tallar de nivel 9, pestaña Ocultismo.\nDesde el nivel 87.\nUno, para que Congregación cuente un tipo más.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemRage",

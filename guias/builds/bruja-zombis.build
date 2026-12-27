@@ -481,7 +481,11 @@
  "skills": [
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalReaver",
-   "additional_text": "Gema de habilidad sin tallar de nivel 9, pestaña Ocultismo.\nUno, para que Congregación cuente un tipo más.",
+   "level_interval": [
+    87,
+    100
+   ],
+   "additional_text": "Gema de habilidad sin tallar de nivel 9, pestaña Ocultismo.\nDesde el nivel 87.\nUno, para que Congregación cuente un tipo más.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
@@ -559,7 +563,11 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemRaiseZombie",
-   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nCon el cetro no caducan, no piden cadáver y salen siempre potenciados. Cada uno que levantas te quita un 20 % de tu vida y tu escudo: de uno en uno y con el frasco a mano. La calidad de la gema sube lo que ganan por ir potenciados.",
+   "level_interval": [
+    26,
+    100
+   ],
+   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 26.\nCon el cetro no caducan, no piden cadáver y salen siempre potenciados. Cada uno que levantas te quita un 20 % de tu vida y tu escudo: de uno en uno y con el frasco a mano. La calidad de la gema sube lo que ganan por ir potenciados.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -953,7 +961,11 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nCalaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nDesde el nivel 22.\nCalaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
@@ -1171,7 +1183,11 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalBrute",
-   "additional_text": "Gema de habilidad sin tallar de nivel 13, pestaña Ocultismo.\nUno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.",
+   "level_interval": [
+    58,
+    100
+   ],
+   "additional_text": "Gema de habilidad sin tallar de nivel 13, pestaña Ocultismo.\nDesde el nivel 58.\nUno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemColdInfusion",

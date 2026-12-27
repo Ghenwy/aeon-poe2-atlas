@@ -707,7 +707,11 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemDespair",
-   "additional_text": "Gema de habilidad sin tallar de nivel 9, pestaña Ocultismo.\nEl Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro.",
+   "level_interval": [
+    38,
+    100
+   ],
+   "additional_text": "Gema de habilidad sin tallar de nivel 9, pestaña Ocultismo.\nDesde el nivel 38.\nEl Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
