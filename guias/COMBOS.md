@@ -1,6 +1,6 @@
 # Combos entre invocaciones
 
-Invocaciones que sacan, alimentan o potencian a otras. Parche 1.0.1, 24-12-2026.
+Invocaciones que sacan, alimentan o potencian a otras. Parche 1.0.1, revisado el 27-12-2026.
 
 Las marcas dicen de dónde sale cada cosa:
 
@@ -35,24 +35,26 @@ El tope es de 10 calaveras de 5 segundos, así que basta un hechizo de dos por s
 
 **Conviene cogerlo en la primera ascendencia.** Es lo que hace Maxroll. Legión de fuego lo deja para después de los tres sabuesos.
 
-### 2. Zombis que no caducan ni mueren
+### 2. Zombis de balde, en el segundo juego de armas
 
-Dos únicos baratos que, por lo que hemos visto, nadie junta: en poe.ninja, 38 personajes llevan el cetro, 14 el cinturón y ninguno los dos.
+Un cetro malo que solo sirve para levantarlos. El 27-12-2026 había en poe.ninja 86 personajes de nivel 80 o más con él, y 46 lo llevaban en el segundo juego de armas.
 
 | | |
 |---|---|
-| Mano de lágrimas negras | Cetro, nivel 26. Levantar zombi no gasta cadáver ni carga, los zombis salen siempre potenciados y duran para siempre. [Dato] |
-| Umbilicus Immortalis | Cinturón, nivel 24. Tus esbirros no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte. [Dato] |
-| Precio | 0,2 y 0,08 orbes de caos en poe.ninja el 24-12-2026 |
+| Mano de lágrimas negras | Cetro, nivel 26. Levantar zombi no gasta cadáver ni carga, los zombis salen siempre potenciados y duran para siempre. No tiene Espíritu ni da niveles. [Dato] |
+| El truco | Va en el segundo juego de armas. Asigna Levantar zombi a ese juego: al usarla, el juego cambia solo. Levantas los que caben y vuelves a tu cetro. Que siguen en pie lo dicen 40 personajes que tienen otro cetro delante |
+| El mazo | Fíjalo en los dos juegos, con clic derecho sobre el «I» que lleva encima en el inventario, y los zombis saldrán con sus niveles. Es lo que explica Maxroll para el cetro |
+| Las demás tropas | Solo en el juego I, que es donde está el Espíritu del cetro. Al cambiar se van, y vuelven contigo. [Jugando] |
+| Umbilicus Immortalis | Cinturón, nivel 24. Tus esbirros no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte. [Dato] Para subir y para los primeros mapas; luego gana un cinturón del Génesis con +2 |
+| Precio | 1,9 y 0,3 orbes exaltados en poe.ninja el 27-12-2026 |
 | Cuántos | 10 zombis, 12 con Ejército prescindible, 13 o 14 con Sacrosanto, desde nivel 67. Sin gastar Espíritu. [Dato] |
-| Cuánto pegan | Un zombi potenciado pega un 189 % más a nivel 14 y un 253 % más a nivel 20. [Dato] |
-| Qué ganas | En campaña mata andando entre un 42 y un 109 % más que los esqueletos, un 14 % menos que los espectros con Infernalista y un 30 % menos que con Liche. En mapas se queda un 28 % por detrás de los espectros con Infernalista. [Cálculo] |
-| Qué pagas | Cada zombi que levantas te hace daño físico: el 20 % de tu vida máxima más tu escudo de energía. El cetro no da Espíritu. [Dato] |
-| Hasta cuándo | Con el equipo final hace la mitad que los espectros y se queda algo por detrás de los esqueletos. [Cálculo] Es la guía [Los que no mueren](clases/bruja.html#bruja-zombis) |
+| Cuánto pegan | Un zombi potenciado pega un 189 % más a nivel 14 y un 253 % más a nivel 20, y la calidad de la gema sube ese efecto hasta un 25 %. [Dato] |
+| Qué ganas | Legión vaal, un 42 % andando y un 32 % contra jefes. Los ejércitos de esqueletos, entre un 39 y un 74 % de media, y Frost Thunder, más del doble. Contamos que no cogen los niveles del cetro bueno y que pegan ocho de cada diez segundos. [Cálculo] |
+| Qué pagas | Cada zombi que levantas te hace daño físico: el 20 % de tu vida máxima más tu escudo de energía. [Dato] Y un hueco de gema |
 
 Se levantan de uno en uno y con el frasco a mano. Si te siguen al cambiar de zona no lo dice ningún texto. [Jugando] Reparación vil, en el árbol, les devuelve un 3 % de vida por segundo. [Dato]
 
-**Juntos.** Las calaveras gastan 30 de Espíritu, el enjambre 30 y los zombis nada. Con los 60 de las misiones de campaña caben los tres, más los dos guerreros gratis del cetro: entre 26 y 30 esbirros que pelean solos.
+Lo llevan de serie [Los que no mueren](clases/bruja.html#bruja-zombis), [Hueste impía](clases/bruja.html#bruja-liche) y [Cortejo fúnebre](clases/bruja.html#bruja-cortejo).
 
 ### 3. Muro de fuego en el Magus: tres efectos con una gema
 
@@ -216,6 +218,8 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 | El liche nonato con Su severa orden | Un no muerto raro que pega un 5 % más por cada no muerto que lleves. Mismo problema: la mitad menos. [Cálculo] |
 | Una especie de cada con Congregación | La gema da un 7 % más de daño por cada tipo distinto de no muerto que resucita. Con seis animales sería el mejor ejército de Druida, pero todos los espectros cuentan como un solo tipo: lo dicen dos hilos del foro oficial ([1](https://www.pathofexile.com/forum/view-thread/3750535), [2](https://www.pathofexile.com/forum/view-thread/3895113)) y así lo cuenta Path of Building |
 | Venganza de Tecrod con Legión infernal III | Tus esbirros se queman hasta caer en cinco segundos y luego siguen veinte más, un 40 % más rápidos y comiéndose almas. Se dispara solo y es barato, pero gasta dos asistencias y después toca esperar a que revivan. Probado en la tropa principal de los 22 ejércitos: no gana ninguno. La Guardia vaal pierde alrededor de un 30 %, porque su granada no depende de la velocidad de ataque. [Cálculo] |
+| Sacrificio con Ritual profano | Con Sacrificio, tus propios esqueletos sirven de cadáver, y Ritual profano convierte uno en una carga de poder cada dos segundos: de cada carga salen tres zombis. Funciona, y da un 29 % más contra jefes, pero te ocupa las manos todo el rato. La Mano de lágrimas negras da más y no pide nada. [Cálculo] |
+| Exhumar lanzado por otra gema | Se puede: Lanzar al esquivar, las invocaciones y el tótem de hechizos lo admiten. Gasta 100 de Espíritu y salen los mismos constructos que a mano. Lanzar al morir un esbirro y el Magus no admiten habilidades que crean esbirros. [Cálculo] |
 | Joyas | Ninguna enlaza unas invocaciones con otras, ni las únicas ni las normales. Dan daño, velocidad, vida o duración de ofrendas: suben números, no cambian cómo se juega. [Dato] |
 | Espíritus de Solerai en una build de esbirros | El Magus los saca, pero pegan con tus aumentos de hechizo, no con los de tus esbirros: unos 490 de daño por segundo entre los nueve a nivel 20, sin aumentos. [Cálculo] |
 | Viva imagen para sacar calaveras | 100 de Espíritu y un 80 % menos de velocidad de movimiento: se queda atrás. GGG solo ha confirmado el Magus |
@@ -224,7 +228,7 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 ## Qué mirar en el juego
 
 1. Con el Magus y los Espíritus encolerizados activados, anda sin lanzar nada. ¿Salen calaveras?
-2. Levanta zombis y cambia de zona. ¿Siguen contigo?
+2. Levanta zombis con la Mano en el segundo juego de armas y vuelve al primero. ¿Siguen en pie? ¿Les sube el nivel? Y al cambiar de zona, ¿siguen contigo?
 3. Con el Umbilicus puesto, ¿un zombi a punto de morir aguanta? ¿Cuánto tarda en volver a pegar bien?
 4. Con Furia III, ¿el enjambre muestra Furia?
 5. Con el Chamán, ata dos animales distintos y ponles Congregación. ¿Sube el daño en la ficha al sacar el segundo?

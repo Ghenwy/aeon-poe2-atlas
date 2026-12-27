@@ -2,6 +2,19 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Diez zombis que no cuestan Espíritu, y cuánto dinero pide cada ejército
+
+### Guías
+
+- **Zombis en el segundo juego de armas.** La Mano de lágrimas negras, un cetro de unos dos orbes exaltados, levanta diez zombis que no gastan Espíritu ni caducan. No hace falta pelear con ella: los levantas, vuelves a tu cetro y ahí se quedan. Casi cualquier ejército de la Bruja puede añadirlos, y su guía dice cuánto gana.
+- **[Hueste impía](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-liche), rehecha con ellos**, es ahora el ejército de más nota de todas las clases. **[Los que no mueren](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis)** hace casi lo mismo con el Magus maldiciendo por ti, y es por donde empezaríamos, porque no obliga a capturar nada.
+- **[Cortejo fúnebre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-cortejo), nuevo.** Magos de escarcha, zombis y Guardias vaal: un solo personaje para mapas y para jefes.
+- **«Con cuánto dinero»**, en los once ejércitos de la Bruja: qué comprar con 30 exaltados para la build entera, cuánta rareza cabe para farmear y qué daño te cuesta, y en qué orden gastar 20 divinos.
+- **«Cuál elegir según tu dinero»**, en la página de la Bruja: los once, con la misma bolsa.
+- El aquelarre lleva dos Guardias vaal en lugar del Bruto y mejora en tres de las cuatro medidas. Los demás ejércitos de esqueletos llevan una desde los primeros mapas, y su guía te avisa de capturarla al pasar por el acto 3.
+- El 100 de cada medida es ahora de los ejércitos nuevos, así que bajan las cifras de los demás. No es que peguen menos.
+- Todo está calculado y sin probar en partida. Que los zombis siguen en pie al cambiar de arma se ve en los personajes que ya lo hacen.
+
 ## 27-12-2026 · Cada cosa en su tema
 
 ### Guías
