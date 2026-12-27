@@ -1057,3 +1057,22 @@ Plegar no bastaba: abierto, el tema de las gemas de Legión vaal medía nueve pa
 **Sin comprobar.** Nada de esto se ha jugado. En el juego hay que mirar si los zombis siguen al cambiar de zona, si suben de nivel al volver al cetro bueno y si las tropas del primer set vuelven solas al cambiar.
 
 **Para las clases que quedan.** El Cronomante lleva 21 de los 46 personajes que hacen el cambio de arma, y al Legionario gemita la calidad de Levantar zombi le da más zombis. Son las dos primeras pistas.
+
+## 27-12-2026 · Una portada que no parece solo de builds (portal 0.23.0)
+
+**Lo que pidió Ghenwy.** Le gusta cómo se ve, pero la portada se abría con el ejército que se levanta y daba la impresión de que todo esto es una guía de builds. «Es MUCHO más», con el Companion y la brújula.
+
+**Qué ha cambiado.**
+
+- Lo primero son seis puertas del mismo tamaño, en dos grupos: antes de jugar y mientras juegas. Al tocar una sale debajo su foto, sus tres pasos y su botón. Sustituye a la sección de herramientas, que estaba a cinco pantallas de móvil de la entrada.
+- El ejército baja a la mitad de la página, con sus mandos intactos. Su escena no se descarga hasta que te acercas.
+- «Los que más matan» sale de la portada. Estaba también en el índice de guías.
+- En el móvil, la página pasa de 9,2 pantallas a 6.
+
+**La ilustración.** La nave con la tropa decía «ejércitos», pusiera lo que pusiera el título. La del camino de PathFinder ya tenía la brújula y el mapa, y le faltaba el ejército: `portada.py` coloca nueve de nuestros renders junto a la hoguera, los apaga y les pone la luz del fuego en el lado que mira hacia ella. La escena con profundidad es la misma, así que la aguja sigue al puntero.
+
+**Decidido.** La brújula tiene puerta, con el sello «En pruebas», sin botón y diciendo que no viene en la descarga. Su foto es la de la ilustración, porque todavía no hay una de verdad que enseñar.
+
+**Descartado.** Un menú con el Companion en lugar del Bestiario: el Companion no tiene página propia, y su sitio es la de PathFinder. Y abrir cada herramienta con un solo toque: quien llega nuevo no sabe todavía qué es, y quien ya la conoce la tiene en el menú.
+
+**Sin comprobar.** Un teléfono de verdad, y si a alguien que llega nuevo le quita la impresión.
