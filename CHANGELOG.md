@@ -13,6 +13,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **La avispa ninfa se ha rehecho de arriba abajo**: patas de hueso con las puntas manchadas, dos hoces con sierra y el aguijón doblado sobre el lomo. En ámbar si es salvaje, en verde si la has domado y en violeta si es un espectro.
 - **«¿Quién pega más?» tiene una cuarta lista, «Contra grupos»**, con los veinticuatro ejércitos. En el móvil sale la que elijas.
 - Al compartir la lista de espectros, el enlace los enseña a ellos.
+- **Fuera las dos primeras guías de Bruja**, la de nivel 50 y la Legión de fuego vieja. Eran de una partida concreta y confundían. Lo que valía está en la [Legión de fuego](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-fuego) de ahora.
 
 ## 27-12-2026 · Que cada golpe dé también a los de al lado
 

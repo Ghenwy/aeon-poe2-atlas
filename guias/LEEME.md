@@ -22,7 +22,7 @@ Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**,
 | `web/` | Estilo, visor del árbol y letras |
 | `herramientas/` | Con qué se calcula y se genera todo lo anterior |
 | `COMBOS.md` | Invocaciones que sacan, alimentan o potencian a otras |
-| `PoE 2 - *.html` | Las tres guías anteriores, sueltas e independientes |
+| `PoE 2 - *.html` | Las tres primeras guías, sueltas. Se escribieron para una partida concreta y no salen en la web |
 
 `index.html`, `objetos.html`, `espectros.html`, `metodo.html`, `clases/`, `builds/` y `datos/` son **generados**. No se editan a mano: se cambia la herramienta y se vuelven a generar.
 

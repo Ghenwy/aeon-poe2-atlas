@@ -43,7 +43,7 @@ PathFinder tiene que poder ir solo, porque es una aplicación. Al empaquetarlo, 
 | Dirección | Sale de |
 |---|---|
 | `/` | `portal/`: la portada, el bestiario y la guía visual |
-| `/guias/` | `guias/`, menos sus herramientas y la guía del Duelista de sangrado, que no es de invocaciones |
+| `/guias/` | `guias/`, menos sus herramientas y las tres primeras guías, que eran de una partida concreta |
 | `/optimizador/` | `optimizador/`, menos sus herramientas |
 | `/pathfinder/` | La demo y el laboratorio que empaqueta `pathfinder/tools/prepare.mjs` |
 | `/filtros/` | Los filtros de invocador de `filtros/<versión>/invocador/` |

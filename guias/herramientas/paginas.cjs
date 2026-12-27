@@ -179,13 +179,11 @@ ${laForja(a.forja)}
 <h3>Si te matan, por este orden</h3><ol class="pasos">${a.orden.map(([t, x, u]) => `<li><h4>${u ? `<a href="${u}">${h(t)}</a>` : h(t)}</h4><p>${h(x)}</p></li>`).join('')}</ol>${a.no ? `<p class="nota">${h(a.no)}</p>` : ''}</section>`;
 exports.clase = (cl, C, B) => {
   const k = C.clases[cl], bs = k.builds.map(i => B[i]), orden = Object.keys(C.clases);
-  const extra = cl === 'bruja' ? `<aside class="aparte"><h2>Legión de fuego, hasta el nivel 50</h2><p>Nuestra primera guía de Bruja: Pirómanos, calaveras y sabuesos, con calculadora de ejército. Sirve para subir, y desde ahí se sigue con <a href="#bruja-fuego">la Legión de fuego de esta página</a>. También puedes <a href="../builds/legion-de-fuego.build" download>descargarla para el juego</a>.</p><p><a href="../PoE%202%20-%20Bruja%20invocadora%20-%20Legion%20de%20fuego.html">Abrir Legión de fuego</a> · <a href="../PoE%202%20-%20Bruja%20invocadora%20-%20Nivel%2050.html">Versión hasta nivel 50</a></p></aside>` : '';
   return doc(`${k.n}: ${bs.length > 1 ? 'ejércitos' : 'build'} de invocaciones · Path of Exile 2 ${C.parche}`, `${k.lema} Árbol punto a punto, gemas, objetos y archivo para el juego.`, '../', `${cab('../')}
 <main id="contenido" class="guia" data-espina>${umbral(h(k.n), h(k.lema), entrada(cl, bs[0].id), '<p class="ruta"><a href="../index.html">Clases</a></p>')}
 ${k.nucleo ? elegir(bs) + '\n' + nucleo(k) + '\n' + (k.domar ? domar(k, bs) + '\n' : '') + matriz(k, B) + (k.aguante ? '\n' + aguantas(k.aguante) : '') : ''}
 ${bs.length > 1 ? `<nav class="pestanas" id="guias" aria-label="Guías de ${h(k.n)}">${bs.map(b => `<a href="#${b.id}" style="--f:var(--${luz(b.id)})">${retrato(suyas(b.id)[0], '../')}<b>${h(b.t.nombre)}</b><span>${h(b.t.tropa || b.asc)}</span></a>`).join('')}</nav>` : ''}
 ${bs.map(b => build(b, C)).join('\n')}${bs.length > 1 ? '\n' + SOLO_UNO : ''}
-${extra}
 ${k.fuera ? fuera(k.fuera) + '\n' : ''}<nav class="otras" aria-label="Otras clases">${orden.map(o => o === cl ? '' : `<a href="${o}.html">${h(C.clases[o].n)}</a>`).join('')}</nav></main>
 ${pie(C)}`, `<script src="../datos/arbol.js"></script>\n${bs.map(b => `<script src="../datos/${b.id}.js"></script>`).join('\n')}\n${LEGION('../')}\n<script src="../web/arbol.js"></script>\n<script src="../web/guia.js"></script>`);
 };
@@ -225,9 +223,7 @@ ${C.estudio.length ? `
 <li><b>Un nivel de gema vale lo mismo que un ${Math.round(nivel / aumento * 5) * 10} % de daño aumentado.</b> Con el equipo final, +1 a esbirros sube el daño un ${Math.round(nivel)} %. Un 50 % de daño aumentado, un ${Math.round(aumento)} %.</li>
 <li><b>Frenesí voraz no sirve al Enjambre voraz.</b> La gema pide esbirros que puedan recibir daño, y a los insectos nadie los toca. Funcionaba por un fallo que arregló el 1.0.1. El 76 % de los Infernalistas con enjambre la lleva todavía.</li></ul></section>
 
-<section class="bloque"><h2>O elige qué quieres invocar</h2><dl class="tipos">${Object.entries(C.tipos).map(([k, t]) => { const l = Object.values(B).filter(b => b.t.tipo === k); return l.length ? `<div><dt>${h(t.n)}</dt><dd><p>${h(t.d)}</p><p>${l.map(b => `<a href="clases/${b.cl}.html#${b.id}">${h(b.t.nombre)}</a> <span class="menor">${h(b.claseES)}</span>`).join('<span class="sep"> · </span>')}</p></dd></div>` : ''; }).join('')}</dl></section>
-
-<section class="bloque"><h2>Otras guías</h2><p><a href="PoE%202%20-%20Bruja%20invocadora%20-%20Legion%20de%20fuego.html">Bruja, Legión de fuego</a>, con calculadora de ejército, y su <a href="PoE%202%20-%20Bruja%20invocadora%20-%20Nivel%2050.html">versión hasta nivel 50</a>.</p></section></main>
+<section class="bloque"><h2>O elige qué quieres invocar</h2><dl class="tipos">${Object.entries(C.tipos).map(([k, t]) => { const l = Object.values(B).filter(b => b.t.tipo === k); return l.length ? `<div><dt>${h(t.n)}</dt><dd><p>${h(t.d)}</p><p>${l.map(b => `<a href="clases/${b.cl}.html#${b.id}">${h(b.t.nombre)}</a> <span class="menor">${h(b.claseES)}</span>`).join('<span class="sep"> · </span>')}</p></dd></div>` : ''; }).join('')}</dl></section></main>
 ${pie(C)}`, LEGION('') + '\n<script src="web/guia.js"></script>');
 };
 
