@@ -12,6 +12,10 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Con cuánto dinero**: El gorila se monta con 15 exaltados y El zoo, con 29. Con el ejército terminado cabe un 85 % de rareza sin perder daño.
 - El zoo lleva una bestia más en mapas, que cabía y no estaba. Los anillos, los dos de crítico.
 
+### Portal · 0.26.0
+
+- El jabalí domado sale en la [escena del ejército](https://ghenwy.github.io/aeon-poe2-atlas/?e=cazadora-zoo#hueste): es el último que entra en El zoo.
+
 ## 27-12-2026 · Cuál es tu ascendencia
 
 ### Guías
