@@ -879,3 +879,16 @@ La guía de ejércitos de Maxroll cambió hoy, y al leerla entera salieron cuatr
 **Descartado.** El fragmento que deja ungir también el casco costaba 177 orbes divinos. El Vial de sangre de Komaki en el cetro da furia a las tropas, pero pide que tú la ganes cada poco, bebiendo un frasco. Forjar las mazas: a los compañeros les da igual, porque Marohi Erqi no se forja y Chober Chaber forjado solo la empata; al Estratega le suma un 3 %.
 
 **Sin comprobar.** Que el yunque forje únicos en cuanto se abre. Lo dice la guía de únicos de CFNBoost, puesta al día para la 1.0 el 26-12-2026; otras, escritas para la 0.5, lo ponen en el Refugio de los místicos, en el acto 3. Que una armadura normal siga contando como normal después de forjarla, que es lo que necesita el Herrero. Si no tener barrera cuenta como tenerla baja: entonces la runa valdría para cualquiera. Cada cuánto lanza el Magus la Cascada.
+
+### 27-12-2026 · Lo que otras guías nombran y las nuestras no
+
+Leídas enteras las cinco guías de invocador de Maxroll y sacados los nombres que no salían en ninguna de las nuestras. Cada uno se ha medido con nuestro cálculo antes de entrar.
+
+**Manto de corvus.** Su modificador de serie, 1 o 2 al límite de esbirros temporales, lleva la etiqueta de esbirros, y Path of Building cuenta también los de serie para las afinidades. Es la séptima pieza sin soltar el Anillo del agarre eterno. `evalua.cjs` calcula las dos opciones, `exigencia.anillo` y `exigencia.corvus`, y recomienda la armadura si gana por más de un punto. Donde gana el anillo (Druida, Exploradora, Hechicera y Guerrero) es por poco: entre 2 y 4 puntos.
+
+- Lo que se aguanta de menos: un 11 % la Bruja, un 9 el Mercenario y un 10 el Monje, con la ropa sin forjar.
+- Sacrosanto, el único de esa base, también cuenta, pero no puede llevar ni Espíritu ni vida.
+
+**Epifanía de Cadigan.** Cambia todos los engarces de los guantes por uno de joya. Suma entre un 1,7 y un 3,5 %. A la Cazadora no, que ya lleva ocho joyas, el tope del cálculo; ni a quien acaba con unos guantes únicos o necesita ahí una runa.
+
+**Descartado.** Esquirla tocada por el cuervo, que deja ungir también el casco: 177 orbes divinos. Vulnerabilidad: el enjambre ya rompe la armadura. Ídolo de Egrin: un 2,5 % y solo con maldiciones.

@@ -393,8 +393,12 @@ test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son la
   for (const [id, b] of Object.entries(C.builds)) {
     const joya = b.equipo.find(o => /Exigencia/.test(o.t || '')); if (!joya) continue; const piezas = b.equipo.filter(o => o.inv); n++;
     assert.match(joya.t, /Afinidad de liderazgo superior[\s\S]*pide siete piezas con mejoras de esbirros, y con esta lista llevas seis/, id); assert.equal(piezas.filter(deEsbirros).length, 6, id);
-    if (/La séptima es otro anillo raro del Génesis/.test(joya.t)) assert.ok(piezas.some(o => o.u === 'Evergrasping Ring'), id);
+    if (/\{septima\}/.test(joya.t)) assert.ok(piezas.some(o => o.u === 'Evergrasping Ring'), id); else assert.match(id, /^cazadora/);
   }
+  // Ninguna guía decía que una armadura raras veces nombrada trae la séptima de serie, y en doce ejércitos rinde más que cambiar de anillo
+  let con = 0;
+  for (const {id} of aFondo) for (const [, corvus, otro, solo] of lee(`clases/${id}.html`).matchAll(/lista llevas seis\. (?:La séptima, una armadura rara con base Manto de corvus[^<]*? sube un (\d+)\u00a0%[^<]*? sube un (\d+)\u00a0%|La séptima es otro anillo raro del Génesis[^<]*? sube un (\d+)\u00a0%)/g)) { con++; if (corvus) assert.ok(+corvus > +otro, `${id}: ${corvus} y ${otro}`); else assert.ok(+solo > 10, `${id}: ${solo}`); }
+  assert.ok(con >= 23, `${con}`);
   assert.equal(n, 23); for (const o of [{u: 'Bones of Ullr'}, {u: 'Evergrasping Ring'}]) assert.equal(deEsbirros(o), false, o.u);
 });
 
