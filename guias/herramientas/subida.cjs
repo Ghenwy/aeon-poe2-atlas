@@ -17,7 +17,9 @@ const haciaMapas = (id, b, n) => {
   return [...ya.filter(g => !sobra(g)), ...llegan.filter(g => !sobra(g)), ...(nueva.length ? nueva : ya.filter(sobra))];
 };
 // La que hace su papel hasta entonces: otra tropa de las cuentas o un animal que no está en ellas, con lo que reserva y su nombre en inglés, que dice dónde se captura en mejores-espectros.cjs. desde y antes: si esa tampoco se tiene desde el primer día. Con t, además, lleva las asistencias de esa otra: un animal que muerde no admite las de lanzar granadas
-const LEAPER = { es: 'Emboscadores del risco', en: 'Crag Leaper', reserva: 22 }, PROVISIONAL = {
+const LEAPER = { es: 'Emboscadores del risco', en: 'Crag Leaper', reserva: 22 }, HORMIGAS = { t: 'hormiga', desde: 34, antes: { t: 'tirador' } }, PROVISIONAL = {
+  // Las dos legiones de espectros esperan a la Guardia con hormigas: matan entre un 46 y un 93 % más que los Tiradores, y se capturan sin cruzar el portal
+  'bruja-tormenta': { guardia: HORMIGAS }, 'bruja-liche': { guardia: HORMIGAS },
   Witch: { guardia: { t: 'tirador' }, segador: { t: 'tirador' }, piromano: { t: 'guerrero' } }, Huntress: { punoplateado: { t: 'carronero' }, hormiga: LEAPER }, Mercenary: { guardia: { es: 'Arbalesteros levantados', en: 'Risen Arbalest', reserva: 50 } }, Monk: { guardia: { t: 'hormiga', desde: 34, antes: { ...LEAPER, t: 'hormiga' } } },
   Druid: { hormiga: LEAPER, colmillo: LEAPER }, Ranger: { hormiga: LEAPER }, Sorceress: { hormiga: LEAPER, sangre: { es: 'Serpientes del clan', en: 'Serpent Clan', reserva: 58, desde: 24, antes: LEAPER } }
 };
@@ -43,7 +45,7 @@ const deMapas = (id, ev, nivel) => {
   return sin.espiritu.length === q.espiritu.length ? [deEtapa(id, ev, 'mapas', nivel)] : [deEtapa(id, ev, 'mapas', nivel, sin, calcula(sin, ev.etapa.mapas, builds[id].perfil)), deEtapa(id, ev, 'mapas', CUARTA.nivel)];
 };
 function subida(id, seq, niveles = NIVELES) {
-  const b = builds[id], dia = b.clase === 'Witch' ? 1 : (b.cambio || {}).nivel || PRIMERA, otra = PROVISIONAL[b.clase] || {}, todos = E.muertos.campana;
+  const b = builds[id], dia = b.clase === 'Witch' ? 1 : (b.cambio || {}).nivel || PRIMERA, otra = { ...PROVISIONAL[b.clase], ...PROVISIONAL[id] }, todos = E.muertos.campana;
   return niveles.map(n => {
     const antes = n < dia, tramo = TRAMOS.findLast(t => t.desde <= n && (t.n < 4 || n >= CUARTO)), G = grafoFijo(b.clase, { ...b.op, ...(n < SEGUNDA ? { titan: 0 } : {}) }), S = antes ? {} : seq.slice(0, puntos(n)).reduce((s, i) => suma(s, G.st[G.ix[String(i)]]), {});
     let q = b.equipo.campana;
