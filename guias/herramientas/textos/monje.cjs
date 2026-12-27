@@ -12,7 +12,7 @@ const NOTA = {
 const LLAMAS = { g: 'Into the Breach', grupo: 'nucleo', n: 'La da la ascendencia, sin Espíritu', aux: ['Selfless Remnants', 'Harmonic Remnants II', 'Abundant Remnants II', 'Remnant Resonance'], baja: ['Harmonic Remnants II', 'Remnant Potency', 'Abundant Remnants I'], alta: ['Selfless Remnants', 'Harmonic Remnants II', 'Abundant Remnants II', 'Remnant Resonance', 'Remnant Potency'],
   nota: 'Enciéndela y no la apagues. Cada segundo y pico sale una llama a tu alrededor, a menos de 9 metros, y espera 25 segundos en el suelo. La que recoges da un 7 % del daño como caos durante 8 segundos, y caben diez a la vez. Con todo lo que las sube aquí, cada una da un {llama} %. Contamos que recoges tres de cada cuatro y que mantienes unas {llamas}. Resonancia retrasa su efecto 5 segundos: mientras no pares de recoger, ni lo notas. Hasta el nivel 55, en lugar de Remanentes altruistas, la Máscara hueca.' };
 const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'Más de la mitad del daño de tu ejército es de caos, y esta maldición quita un 49 % de resistencia a nivel 20. En ninguna otra guía rinde tanto. Úsala contra lo duro.' };
-const CAPTURA = 'Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Captúrala antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Sube con su gema: no hace falta volver a por ella. Aquí no lleva Peso ni Empalar: solo suben el daño físico, y las llamas dan caos.' + DELIBERA('Brutalidad II') + HYRRI;
+const CAPTURA = 'Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Captúrala antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Sube con su gema: no hace falta volver a por ella. Aquí no lleva Peso ni Empalar: solo suben el daño físico, y las llamas dan caos.' + DELIBERA('Brutalidad II') + HYRRI;
 
 // Los campos están explicados en textos/bruja.cjs. contado: de cuándo son sus porcentajes de uso, si no son los del resto de guías
 const CONTADO = { fecha: '27-12-2026', poblacion: 124034 };
@@ -109,7 +109,7 @@ module.exports = {
         23: 'Ese día deja el bastón por Timbre de trinchera y un Cetro de augurio, y ponte la máscara. {dia} Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.',
         34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.',
         38: 'Segunda ascendencia: Sueños lúcidos, con Elección de poder. Todas las llamas pasan a ser moradas.',
-        43: 'Al final del acto 3, en la Biblioteca de Kamasa, captura una Guardia vaal de las que tiran granadas. Desde hoy, todo el Espíritu para ellas.',
+        43: 'Al cruzar el portal del tiempo, al final del acto 3, estás en Utzaal. Captura allí una Guardia vaal de las que tiran granadas: desde hoy, todo el Espíritu para ellas. Hazlo al pasar: cuando derrotes a Doryani, el portal se apaga.',
         55: 'Acto 5: con la primera gema de asistencia sin tallar de nivel 5, talla Remanentes altruistas. Engárzala en Hacia la fisura y cambia la máscara por un casco con niveles de esbirros.',
         66: 'Tercera ascendencia: La orden de los protectores. Engárzale a tu Protector dos habilidades de bastón.', 75: 'Cuarta ascendencia, hacia el nivel 75: Regalo de Chayula.'
       }),

@@ -3,7 +3,7 @@
    Cada sitio está en los datos del juego y en la hoja de la wiki de espectros, que lo ha comprobado en partida. La nota resume lo que cuentan sus probadores y lo que dicen los datos.
    En «ayudan» están los que no van por lo que pegan: tampoco llevan número.
    quienes: la criatura y, si la hay, otra con los mismos números. t: sus claves en tropas.cjs. figura: la de portal/js/ejercito.js, si no es tropa de ninguna guía. zonas: por su nombre en inglés, como en lugares.cjs. donde: si no sale en la campaña */
-const S = require('./espectros.cjs'), { zona } = require('./lugares.cjs'), { TROPAS } = require('./tropas.cjs');
+const S = require('./espectros.cjs'), { zona, camino, PASADO } = require('./lugares.cjs'), { TROPAS } = require('./tropas.cjs');
 const GRUPOS = {
   mejor: ['El mejor', ''],
   'muy-buenos': ['Muy buenos', 'La mitad de daño que una Guardia por el mismo Espíritu, y aun así por delante de todos los demás.'],
@@ -14,7 +14,7 @@ const GRUPOS = {
 // gente: personajes que llevan esa criatura, no su gemela, en la clasificación de poe.ninja el día de GENTE
 const GENTE = { fecha: '26-12-2026', de: 124032 };
 const LISTA = [
-  { grupo: 'mejor', id: 'guardia-vaal', lejos: 1, gente: 576, quienes: [{ es: 'Guardia vaal', en: 'Vaal Guard', de: 'VaalGuardMortarLiving', t: ['guardia'], zonas: ['Utzaal', 'Library of Kamasa'] }],
+  { grupo: 'mejor', id: 'guardia-vaal', lejos: 1, gente: 576, quienes: [{ es: 'Guardia vaal', en: 'Vaal Guard', de: 'VaalGuardMortarLiving', t: ['guardia'], zonas: ['Utzaal'] }],
     nota: 'Cada dos segundos lanza una granada que pega 4,4 veces su daño y alcanza a todo el grupo. Hay varias con el mismo nombre: la tuya es la que tira granadas, no la del arco ni la de la lanza. Es lenta, y la granada tarda segundo y medio en estallar.' },
   { grupo: 'muy-buenos', id: 'hormiga-del-acto-6', gente: 41, quienes: [{ es: 'Hormiga picadora, la pálida', en: 'Serrated Vermin', de: 'Serrated Vermin', t: ['picadora'], zonas: ['Nexus of Nightmare'] }],
     nota: 'Muerde cada 0,69 segundos: ningún otro animal ataca más deprisa. Sale al final de la campaña.' },
@@ -66,8 +66,8 @@ for (const x of LISTA) {
   x.desde = Math.max(DESDE, Math.min(...x.quienes.map(c => c.nivel))); x.puesto = x.daño ? ++puesto : null;
 }
 const enumera = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l.at(-1);
-// «Utzaal y Biblioteca de Kamasa, acto 3». Dos zonas de actos distintos dicen cada una el suyo
-const sitio = c => { if (c.donde) return c.donde; const actos = new Set(c.sitios.map(z => z.acto)); return actos.size === 1 ? `${enumera(c.sitios.map(z => z.es))}, acto ${c.sitios[0].acto}` : enumera(c.sitios.map(z => `${z.es}, acto ${z.acto}`)); };
+// «Ruinas de la jungla y Yermo infestado, acto 3». Dos zonas de actos distintos dicen cada una el suyo, y las del otro lado del portal del tiempo, que son el pasado
+const sitio = c => { if (c.donde) return c.donde; const actos = new Set(c.sitios.map(z => z.acto)); return actos.size === 1 ? `${enumera(c.sitios.map(z => z.es))}, ${c.sitios.every(z => PASADO.zonas.includes(z.en)) ? 'en el pasado del ' : ''}acto ${c.sitios[0].acto}` : enumera(c.sitios.map(z => `${z.es}, acto ${z.acto}`)); };
 // Las que hacen el papel de otra hasta que llega la buena, en subida.cjs. No tienen ficha, porque son de paso
 const DE_PASO = { 'Crag Leaper': { es: 'Emboscador del risco', zonas: ['Vastiri Outskirts'] }, 'Serpent Clan': { es: 'Serpiente del clan', zonas: ['Keth', 'The Lost City'] }, 'Risen Arbalest': { es: 'Arbalestero levantado', zonas: ["Traitor's Passage", 'Buried Shrines'] } };
 for (const c of Object.values(DE_PASO)) c.sitios = c.zonas.map(zona);
@@ -75,6 +75,6 @@ for (const c of Object.values(DE_PASO)) c.sitios = c.zonas.map(zona);
 const DOMADAS = { sargento: { donde: 'el mapa Ciudad vaal' }, punoplateado: { sitios: [zona('Jungle Ruins')] } }, CAPTURAS = Object.fromEntries(LISTA.flatMap(x => x.quienes.flatMap(c => (c.t || []).map(t => [t, { ...c, ficha: x.id }]))));
 const captura = t => {
   const c = DE_PASO[t] || DOMADAS[t] || CAPTURAS[t], tropa = TROPAS[t]; if (!c) return null;
-  return { es: DE_PASO[t] ? c.es : tropa.es.replace('Espectro: ', ''), en: DE_PASO[t] ? t : tropa.en.replace('Spectre: ', ''), doma: !!tropa?.pct, sitio: sitio(c), zonas: (c.sitios || []).map(z => z.en), nivel: Math.min(...(c.sitios || [{ nivel: 65 }]).map(z => z.nivel)), ficha: DE_PASO[t] ? null : c.ficha || 'domar' };
+  return { es: DE_PASO[t] ? c.es : tropa.es.replace('Espectro: ', ''), en: DE_PASO[t] ? t : tropa.en.replace('Spectre: ', ''), doma: !!tropa?.pct, sitio: sitio(c), zonas: (c.sitios || []).map(z => z.en), nivel: Math.min(...(c.sitios || [{ nivel: 65 }]).map(z => z.nivel)), camino: camino((c.sitios || []).map(z => z.en)), ficha: DE_PASO[t] ? null : c.ficha || 'domar' };
 };
 module.exports = { GRUPOS, LISTA, NO, GENTE, DESDE, captura, sitio, enumera };
