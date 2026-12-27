@@ -7,6 +7,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 ### Guías
 
 - **¿Vas por el acto 4 y no tienes tus Guardias vaal? «A tu nivel» te dice con quién seguir.** Cuántas Hormigas picadoras te caben a cada nivel y qué va en su gema, hasta mapas. Antes daba solo las cuentas de las Guardias, y sus asistencias son para lanzar granadas: a una hormiga no le valen. Está en las siete guías cuya tropa vive al otro lado del portal del tiempo, cada una con la suya.
+- Leídas otra vez como las lee quien juega: el cetro ya no promete +4 a quien va por el acto 2, la Mirada de Amanamu avisa de que es para el final, y el cinturón del Génesis dice lo que vale.
 
 ### Portal · 0.17.6
 

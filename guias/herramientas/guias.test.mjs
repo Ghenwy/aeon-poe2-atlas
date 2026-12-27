@@ -475,6 +475,17 @@ test('cada criatura de la campaña dice cómo se llega a su zona, por una puerta
   for (const f of fichas) assert.equal(PASADO.zonas.some(z => f.split('</p>')[0].includes(`<b>${ZONAS[z].es}</b>`)), f.includes(PASADO.vuelta), f.match(/id="([^"]+)"/)[1]);
   for (const f of [...paginas, ...readdirSync(join(RAIZ, 'builds')).map(f => 'builds/' + f)]) assert.ok(!/Biblioteca de Kamasa|Library of Kamasa/.test(lee(f)), f);
 });
+// La hormiga que hace de Guardia vaal llevaba las asistencias de lanzar granadas. Lo que no está en asistencias.cjs no suma daño, y lo que no es una tropa no está en tropas.cjs: esos no se miran
+test('«Tus gemas» no engarza a ninguna tropa una asistencia que no le vale, a ningún nivel', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{TROPAS}, {ASISTENCIAS}] = (await Promise.all(['./tropas.cjs', './asistencias.cjs'].map(f => import(f)))).map(m => m.default), limpia = s => s.replace(/&#39;/g, "'"), en = (va, n) => va.split(' ').some(r => { const [a, z] = r.split('-'); return +a <= n && n <= +z; }); let vistas = 0;
+  // Las de paso no son una tropa de las cuentas. El Arbalestero dispara virotes, y la wiki de espectros le pone Disparo múltiple
+  const porEn = {...Object.fromEntries(Object.values(TROPAS).map(u => [u.en.replace('Spectre: ', ''), u])), 'Crag Leaper': TROPAS.hormiga, 'Serpent Clan': TROPAS.sangre, 'Risen Arbalest': TROPAS.guardia};
+  for (const id of conFicha) for (const li of lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].match(/<ul class="engarces">[\s\S]*?<\/ul>/)[0].split('<li ').slice(1)) {
+    const gema = limpia(li.match(/<b data-en="([^"]+)"/)[1]), sop = [...li.matchAll(/<span data-va="([^"]+)" data-en="([^"]+)"/g)].map(m => [m[1], ASISTENCIAS[limpia(m[2])], limpia(m[2])]).filter(([, a]) => a?.si);
+    for (let n = 1; n <= 90; n++) { const u = porEn[gema === 'Bind Spectre' ? ventana.CAPTURAS[id]?.find(c => !c.doma && en(c.va, n))?.en : gema.replace('Tame Beast: ', '')]; if (!u || !en(li.match(/data-va="([^"]+)"/)[1], n)) continue; vistas++; for (const [va, a, q] of sop) assert.ok(!en(va, n) || a.si(u), `${id}, nivel ${n}: ${q} en ${u.es}`); }
+  }
+  assert.ok(vistas > 3000, String(vistas));
+});
 // Quien pasa de nivel sin haber capturado la suya leía «6 Guardias vaal» y las asistencias de lanzar granadas, que a una hormiga no le valen
 test('«A tu nivel» dice cómo se cruza al pasado, y con quién seguir, cuántas y con qué en su gema hasta entonces', () => {
   let vistas = 0;
