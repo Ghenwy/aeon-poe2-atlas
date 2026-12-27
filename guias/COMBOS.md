@@ -75,15 +75,32 @@ Es la base de sus [cuatro ejércitos de animales](clases/druida.html). Cada piez
 
 | Pieza | Qué pasa | Cuánto vale |
 |---|---|---|
-| Huecos de vial vacíos | Flujo sagrado da 40 de Espíritu por cada uno, hasta seis. [Dato] Contamos cuatro: el medallón del Valle de los titanes, dos del cinturón y uno más, que da la Runa de liberación en el arma mientras subes y el Ídolo de Maxarius en la armadura desde mapas | Sin ellos, entre un 22 y un 27 % menos. [Cálculo] |
+| Huecos de vial vacíos | Flujo sagrado da 40 de Espíritu por cada uno, hasta seis. [Dato] Contamos cinco: el medallón del Valle de los titanes, un cinturón de tres y uno más, que da la Runa de liberación en el arma mientras subes y el Ídolo de Maxarius en la armadura desde mapas. Al final, cuatro, porque el cinturón del Génesis trae dos de media | Sin ellos, entre un 15 y un 19 % menos. [Cálculo] |
 | Furia que se reparte | Manantial furioso la deja al máximo, en 43, y Furia dominante, ungida, da a los esbirros un 1 % de daño por punto y un 2 % de velocidad de ataque por cada cinco. [Dato] | Sin las dos, un 15 % menos. [Cálculo] |
 | Rayo de las runas | Cada Runa de liderazgo mayor da un 10 % del daño físico como rayo. [Dato] La probabilidad de electrocutar depende del rayo total, no de cada golpe. El Hormiguero da unos 50 por segundo | El enemigo recibe un 20 % más algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Hace innecesario al Mago de tormentas. [Cálculo] |
 | Efecto chamánico | Con Sabiduría de los maji, el Ídolo del adulador da además un 20 % del daño como caos a todos los aliados, no solo a los compañeros. [Dato] | |
-| Malicia | La da el Cetro de augurio, desde nivel 16. Cada medio segundo aplica debilidad crítica a todo lo que tienes cerca, y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico total de quien le pegue. En sus datos no aparece ninguna reserva de Espíritu. [Dato] | Con un Cetro temporal en su lugar, que da hasta un 8 % de velocidad, un 10 % menos. [Cálculo] |
+| Malicia | La da el Cetro de augurio, desde nivel 16. Cada medio segundo aplica debilidad crítica a todo lo que tienes cerca, y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico total de quien le pegue. En sus datos no aparece ninguna reserva de Espíritu. [Dato] | Con un Cetro temporal en su lugar, que da hasta un 8 % de velocidad, un 11 % menos. [Cálculo] |
 
-**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Guerreros esqueleto tallados, que juntos cuestan menos de 30 de Espíritu, los cuatro ejércitos hacen entre un 42 y un 43 % más de daño contra jefes y un 2 o un 3 % menos andando. [Cálculo]
+**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Guerreros esqueleto tallados, que juntos cuestan menos de 30 de Espíritu, los cuatro ejércitos hacen entre un 37 y un 43 % más de daño contra jefes y un 2 o un 3 % menos andando. [Cálculo]
 
 **Hambre primigenia no.** Duplica la furia máxima, pero anula todos sus efectos, también lo que Furia dominante da a los esbirros. Así lo entiende Path of Building. [Dato]
+
+### La señal del depredador, y lobos de balde
+
+Una gema que casi todos usan para otra cosa. Va en el segundo set de armas, como la Mano de la Bruja, y vale para cualquier ejército.
+
+| | |
+|---|---|
+| Acometida | Gema desde nivel 6. Pide un talismán, y vale cualquiera. Un salto de hombre lobo que pone la Señal del depredador al enemigo más raro que golpee. [Dato] |
+| La señal | Dura 8 segundos. El señalado recibe un 3 % más de daño por cada enemigo suyo a menos de seis metros, hasta un 45 %. No mejora con el nivel de la gema. [Dato] Contamos que se suma con lo que recibe de más por estar electrocutado |
+| Los lobos | Si muere señalado, sale un lobo que te sigue hasta que lo maten: ni caduca ni revive. Caben 4, 5 desde nivel de gema 7, 6 desde 14, 7 desde 22 y 8 desde 31. Dos más con Ejército prescindible. No gastan Espíritu ni cuentan como compañeros. [Dato] |
+| Sus niveles | La gema es de esbirro y de cuerpo a cuerpo, así que le llegan los niveles de las dos. Un talismán da hasta +5 y unos guantes, hasta +2. [Dato] |
+| Marca y maldición | Caben las dos a la vez, así que no estorba a Desesperación. Sí sustituye a otra marca. Así lo cuenta Path of Building |
+| Qué gana el Druida | Con lobos y señal, entre un 14 y un 30 % más andando y entre un 20 y un 55 % más contra jefes. Contamos un 36 de los 45, por lo que se tarda en cambiar de set, y que tienes ocho lobos de cada diez. [Cálculo] |
+| Qué ganan los demás, solo con la señal | Contra un jefe: la Bruja, entre un 17 y un 19 % más, porque deja el Clérigo para hacerle hueco; Guerrero, un 22; Cazadora y Exploradora, un 23; Hechicera y Mercenario, un 24, y el Monje, un 28. [Cálculo] |
+| Quién la lleva | 7.598 personajes de poe.ninja el 27-12-2026. 218 van también con un Enjambre voraz, y 37 le ponen asistencias para los lobos |
+
+En qué set va activada la gema, y qué pasa con la tropa al cambiar, solo se sabe jugando. Varios hilos del foro oficial, de antes de la 1.0, cuentan que los lobos se van si está en uno solo y se quedan si está en los dos. [Jugando]
 
 ### La manada del alfa
 
@@ -173,7 +190,7 @@ Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los soldados 
 
 | Ejército | Contra jefes | Andando |
 |---|---|---|
-| Druida | De un 37 a un 38 % más | De un 4 a un 5 % menos |
+| Druida | De un 39 a un 42 % más | De un 3 a un 4 % menos |
 | Cazadora | De un 38 a un 40 % más | Igual en El zoo, un 1 % menos en El gorila |
 | Exploradora | Un 36 % más | Un 7 % menos |
 | Hechicera | De un 25 a un 26 % más | Un 7 % menos |
@@ -224,7 +241,7 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 | Joyas | Ninguna enlaza unas invocaciones con otras, ni las únicas ni las normales. Dan daño, velocidad, vida o duración de ofrendas: suben números, no cambian cómo se juega. [Dato] |
 | Espíritus de Solerai en una build de esbirros | El Magus los saca, pero pegan con tus aumentos de hechizo, no con los de tus esbirros: unos 490 de daño por segundo entre los nueve a nivel 20, sin aumentos. [Cálculo] |
 | Viva imagen para sacar calaveras | 100 de Espíritu y un 80 % menos de velocidad de movimiento: se queda atrás. GGG solo ha confirmado el Magus |
-| Sobreabundancia III en los zombis | Doblaría el límite, pero no está entre las gemas del 1.0.1 y no hemos encontrado dónde sale |
+| Sobreabundancia III en los zombis | Doblaría el límite, pero no se consigue: no la lleva ninguno de los 248.395 personajes de poe.ninja |
 
 ## Qué mirar en el juego
 
@@ -233,7 +250,8 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 3. Con el Umbilicus puesto, ¿un zombi a punto de morir aguanta? ¿Cuánto tarda en volver a pegar bien?
 4. Con Furia III, ¿el enjambre muestra Furia?
 5. Con el Chamán, ata dos animales distintos y ponles Congregación. ¿Sube el daño en la ficha al sacar el segundo?
-6. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
+6. Con Acometida en el segundo set y activada en los dos: ¿siguen los lobos al volver al primero? ¿Vuelve entera la tropa que se va al perder el cetro, y dónde aparece? ¿Cuánto baja la vida de un jefe mientras dura la señal, y cuánto sin ella?
+7. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
 
 ## Para quien mantiene las guías
 

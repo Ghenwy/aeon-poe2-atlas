@@ -18,6 +18,7 @@
     clerigo: { uno: "clérigo", varios: "clérigos", luz: "alma", lamina: true },
     tormenta: { uno: "mago de tormentas", varios: "magos de tormentas", luz: "escarcha", lamina: true },
     lobos: { uno: "lobo", varios: "lobos", luz: "bestia", lamina: true },
+    acometida: { uno: "lobo de Acometida", varios: "lobos de Acometida", luz: "bestia", escena: "lobos", lamina: true },
     picadora: { uno: "hormiga del acto 6", varios: "hormigas del acto 6", luz: "espectro", fem: true, escena: "hormigas", lamina: true },
     hormiga: { uno: "hormiga del acto 3", varios: "hormigas del acto 3", luz: "espectro", fem: true, escena: "hormigas", cara: "hormigaRoja", lamina: true },
     saqueador: { uno: "hiena centauro", varios: "hienas centauro", luz: "espectro", fem: true, lamina: true },

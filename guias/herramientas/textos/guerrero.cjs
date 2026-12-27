@@ -1,6 +1,6 @@
 // Textos del Guerrero. Las tropas, sus asistencias y cuántas caben salen de clases/guerrero.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, cc, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, ninja, cc, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , COLATERAL, porNivel, subir, SEÑAL_JEFES } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = { t: 'Wiki de espectros de Truditoru, Soldado de terracota', u: 'https://poe2spectrewiki.com/terracotta-soldier-details/' };
 
 const NOTA = {
@@ -72,7 +72,8 @@ module.exports = {
         { es: 'Golpea, grita y salen rocas', en: 'Skittering Stone', n: 'Sin Espíritu', papel: 'El combo', d: 'Foco sísmico deja pilares de tierra. Intimidación los revienta, y con Roca escurridiza II cada uno suelta una roca que pelea sola 20 segundos. Siete golpes, un grito y otra vez: en dos vueltas tienes las doce que caben. Con ellas haces {vj:rocas} contra jefes. No las contamos en la tabla.' },
         { t: 'enjambre', papel: 'El que abre brecha', d: 'Los soldados tardan en llegar. Él sale de ti en cuanto tienes a alguien a 4 metros. Nadie puede apuntarle y rompe la armadura: con ella rota, el enemigo recibe un 25 % más de daño físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
         { es: 'Runa de liderazgo mayor', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tu ejército gana un 10 % de su daño físico como rayo y electrocuta solo: según nuestras cuentas, algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Mientras dura, todos hacen un 20 % más.' },
-        { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus soldados pasan del 5 al 15 %.' }
+        { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus soldados pasan del 5 al 15 %.' },
+        SEÑAL_JEFES('Gasta un hueco de gema de los que te sobran.')
       ]
     },
     ascendencias: {

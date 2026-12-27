@@ -1,5 +1,5 @@
 // Convierte una ruta resuelta en cifras: ejército por etapa, valor de cada mejora y comparación de objetos por hueco.
-const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita, conEstandarte, conChober } = require('./equipo.cjs'), { TROPAS, JOYA, prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs'), { ASISTENCIAS } = require('./asistencias.cjs'), nom = require('./nombres.cjs');
+const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita, conEstandarte, conChober, conSeñal } = require('./equipo.cjs'), { TROPAS, JOYA, prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs'), { ASISTENCIAS } = require('./asistencias.cjs'), nom = require('./nombres.cjs');
 // solo, mano y choque no son cifras de una lista: a quién llega, si depende de lo que señales tú y qué electrocución permite esa pieza
 const lista = (x, de) => Object.fromEntries(Object.entries(x).filter(([k]) => !['solo', 'mano', 'choque'].includes(k)).map(([k, n]) => [k, [{ de, ...(typeof n === 'object' ? n : { n }), ...(x.solo ? { solo: x.solo } : {}), ...(x.mano ? { mano: 1 } : {}) }]]));
 // A quién puede dar niveles un Prisma de creencia, según poe2db: a lo que se talla. Los Guerreros del cetro y lo que da una ascendencia no están
@@ -117,6 +117,8 @@ function evalua(id) {
   const compara = q => { const r = mide(q, etapa.final); return { andando: (r.andando / ref.andando - 1) * 100, jefe: (r.jefe / ref.jefe - 1) * 100 }; }, variantes = Object.fromEntries(Object.entries((b.o || {}).variantes || {}).map(([k, x]) => [k, compara(b.con(x).equipo.final)]));
   // deja: a qué tropas quita el hueco de gema quien los tiene todos llenos
   if (base && !final.plan.some(g => g.t === 'estandarte')) variantes.estandarte = compara(conEstandarte(final, b.deja));
+  // Quien levanta algo con el segundo set ya lo tiene ocupado
+  if (base && !final.plan.some(g => g.sin)) variantes.senal = compara(conSeñal(final, b.deja));
   if (final.nivel.some(x => x.de === 'Trenchtimbre')) variantes.chober = compara(conChober(final));
   // Los zombis de la Mano: no gastan Espíritu y van en el hueco del comodín
   if (variantes.zombis) mejoras.push({ n: 'Diez zombis levantados con la Mano de lágrimas negras, en el segundo set de armas', en: 'Hand of Weeping Black', v: (Math.sqrt((1 + variantes.zombis.andando / 100) * (1 + variantes.zombis.jefe / 100)) - 1) * 100 });

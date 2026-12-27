@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ROMIRA, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, COLATERAL, porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, PICA, ROMIRA, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, COLATERAL, porNivel, DELIBERA, HYRRI, SEÑAL_JEFES } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -86,7 +86,8 @@ module.exports = {
         { g: 'Pain Offering', papel: 'El tambor', d: 'La clavas en un guerrero cada 6 segundos en las peleas largas.' },
         { es: 'Cetro de augurio', en: 'Malice', n: 'Opcional, y solo al final', papel: 'Lo que queda por mejorar', d: 'Con todo lo demás hecho, ponlo en lugar del Cetro traqueteante. Da Malicia, un aura sin Espíritu: tu ejército pasa del 5 al 15 % de críticos. A cambio pierdes los dos guerreros, y la ofrenda se clava en otro de tus esqueletos. Haces {va:augurio} andando y {vj:augurio} contra jefes. Quédate con el tuyo si los guerreros son tu tropa.' },
         { es: 'Zombis de la Mano', en: 'Hand of Weeping Black', n: 'Opcional, sin Espíritu', papel: 'Lo más barato que puedes añadir', d: 'Un cetro único que costaba {cuesta:Hand of Weeping Black} el {hoy}. Va en el segundo set de armas y solo sirve para levantar diez zombis que no caducan; luego vuelves a tu cetro. Ocupan el hueco del comodín. Haces {va:zombis} andando y {vj:zombis} contra jefes. Los que no mueren, Hueste impía y Cortejo fúnebre ya los llevan.' },
-        { ...ESTANDARTE_JEFES('Para hacerles sitio, deja el Clérigo y el Bruto. En Muro de brutos, el Clérigo y el Desgarrador; en El aquelarre, el Clérigo y las Guardias; en Cortejo fúnebre, el Clérigo y las calaveras.'), n: 'Opcional, 30 de Espíritu y dos huecos' }
+        { ...ESTANDARTE_JEFES('Para hacerles sitio, deja el Clérigo y el Bruto. En Muro de brutos, el Clérigo y el Desgarrador; en El aquelarre, el Clérigo y las Guardias; en Cortejo fúnebre, el Clérigo y las calaveras.'), n: 'Opcional, 30 de Espíritu y dos huecos' },
+        SEÑAL_JEFES('Para hacerle sitio, deja el Clérigo. No cabe con la Mano de lágrimas negras, que ocupa ese set.')
       ]
     },
     ascendencias: {

@@ -6,7 +6,7 @@ const { TRAMOS, mezcla, quita } = require('./equipo.cjs'), O = require('./objeto
 const ETAPA = { campana: { nivel: 45, a: 64, suelto: 30 }, mapas: { nivel: 65, a: 84, suelto: 65 }, final: { nivel: 90, a: 100, suelto: 82 } }, ETAPAS = Object.keys(ETAPA);
 
 /* De qué objeto sale cada cosa del equipo de referencia. Un nombre nuevo en equipo.cjs o en clases/ tiene que entrar aquí o en NO_ES_OBJETO */
-const RARO = { cetro: 'Offhand1', 'Cetro temporal': 'Offhand1', casco: 'Helm1', cuerpo: 'BodyArmour1', amuleto: 'Amulet1', cinturón: 'Belt1', anillo: 'Ring2', 'anillo de crítico': 'Ring1', 'Tributo a Utula': 'BodyArmour1' };
+const RARO = { cetro: 'Offhand1', 'Cetro temporal': 'Offhand1', casco: 'Helm1', cuerpo: 'BodyArmour1', amuleto: 'Amulet1', cinturón: 'Belt1', anillo: 'Ring2', 'anillo de crítico': 'Ring1', 'Tributo a Utula': 'BodyArmour1', talismán: 'Weapon2', guantes: 'Gloves1' };
 const UNICO = { Trenchtimbre: 'Trenchtimbre', 'Chober Chaber': 'Chober Chaber', 'Equilibrio de Mórrigan': 'Marohi Erqi', 'Mira cómo lo hago': 'Chober Chaber', 'Amanecer envolvente': 'Enfolding Dawn', 'Huesos de Ullr': 'Bones of Ullr', 'Evergrasping Ring': 'Evergrasping Ring', 'Efigie de Sylvan': "Sylvan's Effigy", 'Efigie de Sylvan, al señalado': "Sylvan's Effigy", 'Mano de lágrimas negras': 'Hand of Weeping Black', 'Umbilicus Immortalis': 'Umbilicus Immortalis' };
 const ENGARCE = { 'Runa de la floración': 'Rune of the Blossom', 'Runa de liderazgo': 'Greater Rune of Leadership', 'Runas de liderazgo': 'Greater Rune of Leadership', ídolo: 'Primate Idol', ídolos: 'Primate Idol', 'Ídolo del primate': 'Primate Idol', 'Ídolo de Ralakesh': 'Idol of Ralakesh', 'Ídolo del adulador': 'Idol of the Sycophant', 'Ídolo del adulador, compañeros': 'Idol of the Sycophant', 'Majestad grabada, al señalado': 'Carved Majesty', 'Runa de renombre': 'Rune of Renown' };
 const NO_ES_OBJETO = /^(gema a nivel|misiones|Ofrenda de|ascendencia|Voluntad de|Poder profano|Filacteria|Manantial|Flujo sagrado|nodos? del|Relación de|Idolatría|Sintonía|tercer anillo|Gemas implantadas|Taumaturgia avanzada)/;
@@ -18,7 +18,7 @@ const EFECTO = { 'Rune of Renown': 'un 50 % más de gloria: tu estandarte se car
 const CON_MALICIA = 'Omen Sceptre';
 // Los guerreros esqueleto que da la base de un Cetro traqueteante: los dos que regala, o la tropa entera de quien los lleva. No salen de una gema
 const DEL_CETRO = g => g.t === 'guerrero' && !g.pagados;
-// La tropa que regala un objeto: sin él, tampoco está
+// La tropa que regala un objeto: sin él, tampoco está. Una pieza rara lo dice en su ficha, con da
 const REGALA = { 'Hand of Weeping Black': 'eterno', "Sylvan's Effigy": 'lobazmeri', 'Forgotten Warden': 'recipiente' };
 // El que reparte las llamas del Monje mientras no hay Remanentes altruistas: sin él, se las queda todas
 const REPARTE = 'The Hollow Mask';
@@ -34,7 +34,7 @@ const deEsbirros = o => o.u ? O.unico(o.u).esbirros : /^(Helm1|Amulet1)$/.test(o
 // La pieza que toca a un nivel. Antes de que caiga la base de un cetro sirve cualquier otro
 const toca = (o, nivel) => nivel >= pide(o) ? o : o.antes ? (nivel >= pide(o.antes) ? o.antes : null) : esCetro(o) ? { ...o, es: 'Cetro raro', base: undefined } : null;
 // Un nombre que valga para todas las etapas: «Raro con +2 a esbirros» es un casco raro, y los niveles los dice su etapa
-const nombra = (o, h) => o.u ? o.es : /^Rar/.test(o.es) ? `${h} ${o.es[0].toLowerCase()}${o.es.slice(1)}`.replace(/ con \+\d a esbirros( y Espíritu)?$/, '') : o.es.replace(/^Cualquiera/, h);
+const nombra = (o, h) => o.u ? o.es : /^Rar/.test(o.es) ? `${h} ${o.es[0].toLowerCase()}${o.es.slice(1)}`.replace(/ con \+\d a (esbirros( y Espíritu)?|cuerpo a cuerpo)$/, '') : o.es.replace(/^Cualquiera/, h);
 // De qué tipo de pieza son sus modificadores. mods: el Caballero lleva el cetro en la mano principal. Un escudo no trae ninguno de esbirros, y un anillo o un cinturón, solo si son del Génesis
 const deQue = (o, inv) => o.mods || ((inv === 'Offhand1' && !esCetro(o)) || (/^(Ring|Belt)/.test(inv) && !esGenesis(o)) ? null : inv), claves = q => q ? O.claves(q) : [];
 const conVial = (q, n) => ({ ...q, viales: q.viales - n, espiritu: q.espiritu.map(x => x.de === 'Flujo sagrado' ? { ...x, n: x.n - POR_VIAL * n } : x) });
@@ -52,14 +52,14 @@ function lista(b) {
     for (const x of aporta) { if (NO_ES_OBJETO.test(x.de) || ENGARCE[x.de]) continue; const u = UNICO[x.de], p = u ? puestas.find(p => p.o.u === u) : puestas.find(p => p.inv === RARO[x.de] && !p.o.u); if (!u && !RARO[x.de]) throw Error(`${b.id}: no sé qué objeto es «${x.de}»`); if (!p) throw Error(`${b.id}, ${e}: el cálculo lleva «${x.de}» y la guía no lo recomienda en esa etapa`); }
     for (const o of piezas) if (!en(o.inv) && !luego.some(x => x.inv === o.inv)) resto.push(o.h);
     for (const { o, h, inv } of puestas) {
-      const q0 = deQue(o, inv), suyas = o.u ? de(UNICO, o.u) : Object.keys(RARO).filter(k => RARO[k] === inv), mias = aporta.filter(x => suyas.includes(x.de)), alFinal = hay ? usa.filter(x => suyas.includes(x.de)) : [], regala = o.u && REGALA[o.u];
+      const q0 = deQue(o, inv), suyas = o.u ? de(UNICO, o.u) : Object.keys(RARO).filter(k => RARO[k] === inv), mias = aporta.filter(x => suyas.includes(x.de)), alFinal = hay ? usa.filter(x => suyas.includes(x.de)) : [], regala = o.u ? REGALA[o.u] : o.da;
       const fila = { h, inv, clase: o.u ? 'unico' : o.normal ? 'normal' : 'raro', es: nombra(o, h), t: o.t, clave: o.clave };
       if (o.u) { const { en, base, baseEs, nivel, nivelVenta, precio } = O.unico(o.u); Object.assign(fila, { en, base: { en: base, es: baseEs }, nivel, nivelVenta, precio }); } else if (o.base) fila.bases = o.base.map(en => ({ en, es: O.nombre(en) }));
       // Lo que el equipo de referencia no cuenta todavía en esta etapa: de un único, lo que trae siempre; de una rara, lo que ya puede traer de lo que buscarás al final
       const sueltas = mias.length ? [] : o.u ? alFinal : claves(q0).filter(k => !hay || alFinal.some(x => x.k === k)).map(k => O.mejor(q0, k, suelto)).filter(Boolean), suma = {}; for (const x of sueltas) (suma[x.k] ||= []).push(o.u ? x : { de: 'suelta', n: x.a });
       fila.busca = o.u ? [] : mias.length ? claves(q0).map(k => { const x = mias.find(x => x.k === k); return x ? O.pideCifra(q0, k, x.n) : null; }).filter(Boolean) : sueltas;
       if (mias.length || sueltas.length || regala || o.viales || o.u === REPARTE) {
-        let sin = quita(q, mias.map(x => x.de)); if (inv === 'Offhand1') sin = { ...mezcla(sin, { espiritu: [{ de: 'cetro sin mejoras', n: 100 }] }), plan: sin.plan.filter(g => !DEL_CETRO(g)) }; if (o.base && o.base.includes(CON_MALICIA)) sin = { ...sin, enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, critico: 0 } } }; if (regala) sin = { ...sin, plan: sin.plan.filter(g => g.t !== regala) }; if (o.viales) sin = conVial(sin, o.viales); if (o.u === REPARTE) sin = { ...sin, llamas: null };
+        let sin = quita(q, mias.map(x => x.de)); if (inv === 'Offhand1') sin = { ...mezcla(sin, { espiritu: [{ de: 'cetro sin mejoras', n: 100 }] }), plan: sin.plan.filter(g => !DEL_CETRO(g)) }; if (o.base && o.base.includes(CON_MALICIA)) sin = { ...sin, enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, critico: 0 } } }; if (regala) sin = { ...sin, plan: sin.plan.filter(g => g.t !== regala) }; if (regala === 'acometida') sin = { ...sin, enemigo: { ...sin.enemigo, jefe: { ...sin.enemigo.jefe, señal: 0 } } }; if (o.viales) sin = conVial(sin, o.viales); if (o.u === REPARTE) sin = { ...sin, llamas: null };
         fila.pierde = pierde(e, sin, sueltas.length && hay ? ev.notaEn(e, mezcla(q, suma)) : nota[e]);
         if (o.viales) fila.clave = `Cada hueco de vial que dejas vacío te da ${POR_VIAL} de Espíritu.`; else if (fila.pierde === 0) fila.clave = 'En esta etapa te sobra Espíritu: sin ella llevas el mismo ejército.';
       }
@@ -122,4 +122,4 @@ function paraFiltro(listas) {
   };
 }
 const niveles = Object.fromEntries(Object.entries(NIVELES).map(([clase, inv]) => [clase, O.tramos(inv, 'nivel').map(({ o, a, afijo }) => ({ o, n: a, afijo }))]));
-module.exports = { UNICO, ENGARCE, NO_ES_OBJETO, ETAPA, ETAPAS, toca, deEsbirros, lista, inventario, paraFiltro, niveles };
+module.exports = { UNICO, ENGARCE, NO_ES_OBJETO, ETAPA, ETAPAS, conVial, toca, deEsbirros, lista, inventario, paraFiltro, niveles };

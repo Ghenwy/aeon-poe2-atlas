@@ -5,7 +5,7 @@ const NIVELES = [12, 16, 22, 26, 34, 38, 45], PRIMERA = 22, SEGUNDA = 38, CUARTO
 // Puntos de pasivas a cada nivel: uno por nivel y los que han dado las misiones hasta ahí. Las 24 de la campaña están hacia el 87; entre medias, repartidas
 const puntos = n => n - 1 + (n < 6 ? 0 : n < 14 ? 2 : n < 24 ? 5 : n < 33 ? 8 : n < 40 ? 12 : n < 45 ? 16 : n < 65 ? 16 + Math.floor((n - 45) / 4) : Math.min(24, 21 + Math.floor((n - 65) * 3 / 22)));
 /* Desde qué nivel pelea cada tropa: el de su gema o, si es mayor, el de la zona donde vive su animal. Las que no salen, desde PRIMERA. Zonas, según poe2db: Ruinas de la jungla, 34; Yermo infestado, 35; Utzaal, 43; Aggorat, 44 */
-const DESDE = { enjambre: 10, estandarte: 10, guerrero: 1, osamenta: 1, tirador: 1, piromano: 6, escarcha: 14, lobos: 26, eterno: 26, segador: 31, hormiga: 34, colmillo: 35, tormenta: 41, guardia: 43, sangre: 44, sabueso: SEGUNDA, punoplateado: SEGUNDA }, llega = t => DESDE[t] || PRIMERA;
+const DESDE = { acometida: 6, enjambre: 10, estandarte: 10, guerrero: 1, osamenta: 1, tirador: 1, piromano: 6, escarcha: 14, lobos: 26, eterno: 26, segador: 31, hormiga: 34, colmillo: 35, tormenta: 41, guardia: 43, sangre: 44, sabueso: SEGUNDA, punoplateado: SEGUNDA }, llega = t => DESDE[t] || PRIMERA;
 /* Lo que se suma del ejército de mapas antes de llegar a mapas, y desde qué nivel: las gemas del 52, los animales de Arastas y del Nexo de pesadilla, la Efigie de Sylvan y, para el Guerrero, el estandarte, que vuelve con el Espíritu del corazón de la plaga */
 const LUEGO = { Witch: { clerigo: 52, bruto: 52 }, Druid: { avispon: 52, picadora: 64 }, Ranger: { picadora: 64 }, Sorceress: { picadora: 64 }, Huntress: { lobazmeri: 62 }, Warrior: { estandarte: 58 },
   // Legión vaal espera a mapas para el Bruto: con sus Guardias, que cuestan mucho, a nivel 52 la dejaría en tres en lugar de cinco, y mataría una quinta parte menos andando
@@ -36,8 +36,8 @@ const enIngles = de => UNICO[de] || ENGARCE[de], pide = de => UNICO[de] ? O.unic
 // De dónde sale un total de Espíritu: cada pieza, lo que suma un porcentaje sobre ellas y, si falta algo, el árbol
 const deDonde = ({ espiritu, pctEspiritu = [] }, total) => { const plano = espiritu.filter(x => x.n), suma = l => l.reduce((s, x) => s + x.n, 0), l = [...plano, ...pctEspiritu.map(x => ({ de: x.de, n: Math.round(suma(plano) * x.n / 100) }))], resto = total - suma(l); return resto > 0 ? [...l, { de: 'arbol', n: resto }] : l; };
 /* La tropa de un cálculo, lista para contarla. grueso: la que se lleva el Espíritu que sobra, y los Guerreros si hay más que los dos del cetro. uno: no se cuenta de uno en uno. varios: acompaña, y hay más de uno.
-   El arma viviente se llama en el juego como su habilidad */
-const nombre = ({ t, uds, es }) => t === 'arma' ? 'Arma viviente' : (uds > 1 && VARIOS[t]) || es.replace('Espectro: ', '');
+   El arma viviente y los lobos de Acometida se llaman en el juego como su habilidad */
+const SALE = { arma: 'Arma viviente', acometida: 'Lobos de Acometida' }, nombre = ({ t, uds, es }) => SALE[t] || (uds > 1 && VARIOS[t]) || es.replace('Espectro: ', '');
 const tropas = (r, plan, antes = false) => r.filas.map((f, i) => { const { pct, unico } = TROPAS[f.t]; return { t: f.t, uds: f.uds, coste: f.coste, grueso: antes || plan[i].n === 'resto' || !!pct || f.t === 'eterno' || (f.t === 'guerrero' && f.uds > 2), uno: antes || !!pct, varios: !unico && f.uds > 1, provisional: !!plan[i].es, es: plan[i].es || nombre(f), en: plan[i].en }; }).filter(f => f.uds);
 // Lo mismo que una fila de subida(), con el ejército ya calculado de mapas o del final
 const deEtapa = (id, ev, etapa, nivel, q = builds[id].equipo[etapa], r = ev.ejercito[etapa]) => ({ nivel, antes: false, espiritu: r.espiritu, fuentes: deDonde(q, r.espiritu), filas: tropas(r, q.plan) });
@@ -64,7 +64,8 @@ function subida(id, seq, niveles = NIVELES, sinCruzar = false) {
     if (antes) q = { ...q, espiritu: q.espiritu.filter(x => x.de === 'misiones' || (b.clase === 'Huntress' && x.de === 'Amanecer envolvente')), pctEspiritu: [], efi: [], ...(b.clase === 'Huntress' ? {} : { masEfi: [] }) };
     // Si la que hace el papel de otra ya iba en el plan, se cuenta una vez: en los primeros niveles, los Guerreros del cetro hacen de Pirómanos
     const papel = q.plan.map(g => falta(g.t, n) && (otra[g.t] || {}).t);
-    const plan = antes ? [{ t: b.clase === 'Warrior' ? 'estandarte' : 'enjambre', sop: [] }].filter(g => n >= llega(g.t)) : (n < CUARTO ? q.plan : haciaMapas(id, b, n)).flatMap(g => {
+    // El Druida sube con un talismán, así que lleva desde el principio los lobos de Acometida, que no gastan Espíritu
+    const plan = antes ? [...(b.clase === 'Druid' ? [{ t: 'acometida', sop: [] }] : []), { t: b.clase === 'Warrior' ? 'estandarte' : 'enjambre', sop: [] }].filter(g => n >= llega(g.t)) : (n < CUARTO ? q.plan : haciaMapas(id, b, n)).flatMap(g => {
       const de = otra[g.t], p = falta(g.t, n) && (de && n < de.desde ? de.antes : de), t = (p && p.t) || g.t; if (n < (p && p.es ? PRIMERA : llega(t)) || papel.includes(g.t)) return [];
       return [{ ...g, t, ...(p && p.es ? { es: p.es, en: p.en, reserva: p.reserva / TROPAS[t].coste } : {}), sop: g.sop.length ? elige(n < CUARTO ? (b.sube || {})[t] || sube(t) : (p && p.sop) || g.sop, tramo) : [] }];
     });

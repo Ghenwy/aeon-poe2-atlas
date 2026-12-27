@@ -94,7 +94,9 @@ const TROPAS = {
   hormigaDomada: { es: 'Hormiga picadora del acto 3', en: 'Nettle Ant', pct: 24.9, ...DOMADA, bulto: .8, dps: deEsbirro('NettleAntSummoned', { espectro: 1, domada: 1 }) },
   hienas: { es: 'Compañeros hiénidos', en: 'Cackling Companions', coste: 0, unidades: porNivel('HyenaCacklePlayer', 'skill_hyena_cackle_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, bulto: .8, dps: deEsbirro('HyenaMinion') },
   licantropos: { es: 'Manada de hombres lobo', en: 'Werewolf Pack', coste: 0, unidades: porNivel('WerewolfPackPlayer', 'skill_werewolf_pack_size'), unico: 1, comp: 1, revive: 1, ...CUERPO, bulto: 1, dps: deFicha({ golpe: 1.05, cada: 1.17, vida: 1.05 }) },
-  acometida: { es: 'Lobos de Acometida', en: 'Pounce', coste: 0, unidades: 6, unico: 1, ...CUERPO, manos: 1, uso: .5, bulto: .8, dps: deEsbirro('WolfMinion') },
+  /* Salen de Acometida: uno por cada enemigo que muere con la señal puesta. No gastan Espíritu, no caducan ni cuentan como compañeros, pero tampoco reviven: son esbirros temporales. Contamos que tienes ocho de cada diez.
+     gemaCuerpo: la gema lleva las etiquetas de esbirro y de cuerpo a cuerpo, así que le llegan los niveles de las dos */
+  acometida: { es: 'Acometida', en: 'Pounce', coste: 0, unidades: porNivel('WolfPounceSummonWolfPlayer', 'number_of_wolves_allowed'), unico: 1, temporal: 1, gemaCuerpo: 1, ...CUERPO, uso: .8, bulto: .8, dps: deEsbirro('WolfMinion') },
   rhoa: { es: 'Montura de rhoa', en: 'Rhoa Mount', coste: 100, unico: 1, comp: 1, revive: 1, ...CUERPO, dps: deEsbirro('SummonedRhoa') },
   azmeri: { es: 'Enjambres azmerianos', en: 'Azmerian Swarms', coste: 0, unidades: 8, unico: 1, ...CUERPO, intocable: 1, dex: 1 / 5, manos: 1, tipos: { fue: 1 }, porDolencia: porNivel('AzmerianSwarmPlayer', 'minion_damage_+%_final_per_different_elemental_ailment_on_target'), dps: deEsbirro('AzmerianSwarm') },
   ancestros: { es: 'Espíritus ancestrales', en: 'Ancestral Spirits', coste: 0, unico: 1, ...CUERPO, fue: 1, dex: 1 / 3, manos: 1, dps: deFicha({ golpe: 1.4 }) },

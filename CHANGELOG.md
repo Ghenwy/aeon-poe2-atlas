@@ -2,6 +2,16 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · El Druida señala a su presa
+
+### Guías
+
+- **[Los cuatro ejércitos del Druida](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html) llevan una segunda manada de lobos que no gasta Espíritu**, y una señal con la que lo más duro recibe más daño de toda la tropa. Las dos cosas salen de Acometida, una gema de talismán que va en el segundo set de armas: saltas, señalas y vuelves a tu cetro. Matan entre un 14 y un 30 % más andando y entre un 20 y un 55 % más contra jefes que sin ella. Falta verlo en partida, y la guía dice qué hacer si no te gusta.
+- **El hormiguero** es el mejor Druida para casi todo: sube de 52 a 61 de nota. **La nube** le gana solo contra grupos.
+- **«Con cuánto dinero»** llega al Druida: qué comprar con 30 exaltados, cuánta rareza cabe y en qué orden gastar 20 divinos. Lo que más se nota al empezar no cuesta nada: un cinturón con tres huecos de vial y un talismán cualquiera.
+- **La señal, para cualquier jefe.** Las demás clases la tienen como truco opcional en «Lo que llevan todos»: un hueco de gema y un talismán, y tu ejército le hace entre un 17 y un 28 % más de daño.
+- El árbol del Druida cambia en ocho puntos: entra Ejército prescindible, que da sitio a dos lobos más.
+
 ## 27-12-2026 · Todo lo que hace AEON, de un vistazo
 
 ### Portal · 0.23.0
