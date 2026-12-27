@@ -1,6 +1,6 @@
 # AEON POE2 PathFinder · Punto de reanudación
 
-**26-12-2026 · 0.1.0-alpha.8 · LISTO_PARA_REVISION local.** La aplicación marca sola [lo que demuestra el registro](companion.md), dice la [siguiente pasiva](siguiente-pasiva.md) y abre con las luces encendidas. La brújula con F9 sigue en ensayo local y no entra en esta versión. [Qué mirar](prueba-windows.md#próxima-partida--alpha8). Falta la prueba en partida.
+**27-12-2026 · 0.1.0-alpha.14 · LISTO_PARA_REVISION.** Se descarga con instalador, abre una sola ventana y enlaza el repositorio. La aplicación marca sola [lo que demuestra el registro](companion.md), dice la [siguiente pasiva](siguiente-pasiva.md) y abre con las luces encendidas. La brújula con F9 sigue en ensayo local y no entra en esta versión. [Qué mirar](prueba-windows.md#próxima-partida--alpha14). Falta la prueba en partida.
 
 **24-12-2026 · 0.1.0-alpha.5 · LISTO_PARA_REVISION local.** F9 responde siempre que ve al personaje y va al borde que más mapa abre o al destino si ya se ve. No retrocede por los huecos de la línea azul. [Medición](motor-v64.md#motor-nuevo-en-alpha4). El [ejecutable de ensayo](../HANDOFF.md) pasa las pruebas aisladas. Falta la prueba en partida.
 

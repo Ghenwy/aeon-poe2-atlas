@@ -2,7 +2,7 @@
 
 ## La descarga de Windows
 
-`node --test tests/package.test.js` comprueba qué se queda fuera, qué licencias entran y que los textos dicen lo mismo. `node tools/package.mjs` monta el ZIP y se para si encuentra algo que no se reparte o rutas del PC.
+`node --test tests/package.test.js` comprueba qué se queda fuera, qué licencias entran y que los textos dicen lo mismo. `node tools/package.mjs` monta el instalador y el ZIP, y se para si encuentra algo que no se reparte o rutas del PC.
 
 La compilación definitiva no conoce `--test-hidden` y guarda sus datos donde el programa de verdad. En un PC donde ya se use AEON, dale antes otro identificador:
 
@@ -10,7 +10,13 @@ La compilación definitiva no conoce `--test-hidden` y guarda sus datos donde el
 $env:TAURI_CONFIG = '{"identifier":"dev.ghenwy.aeonpathfinder.ensayo"}'
 node tools/package.mjs
 python tests/desktop_smoke.py "desktop/target/descarga/zip/AEON PathFinder.exe"
+python tests/single_instance.py "desktop/target/descarga/zip/AEON PathFinder.exe"
+python tests/installer.py desktop/target/descarga/AEON-PathFinder-Instalador.exe
 ```
+
+`single_instance.py` abre el programa dos veces y comprueba que vuelve la primera ventana. `installer.py` lo instala sin preguntar, lo abre y lo desinstala. Mira los accesos directos, los enlaces al repositorio y que el progreso se conserva. Los dos se niegan a usar el perfil de quien juega en ese PC. GitHub los pasa con cada etiqueta.
+
+El enlace a GitHub del programa se prueba con `python tests/e2e/repo.py`, con `site/` y con `dist/` preparado con `--native`.
 
 ## Siguiente pasiva
 

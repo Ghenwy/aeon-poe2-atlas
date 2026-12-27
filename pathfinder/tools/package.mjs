@@ -1,5 +1,5 @@
-// Builds the Windows download: the program, how to open it and the licences of what it carries.
-//   node tools/package.mjs        leaves desktop/target/descarga/AEON-PathFinder-Windows.zip and notas.md, the text of the release
+// Builds the Windows download: an installer and a ZIP with the same program and the licences of what it carries.
+//   node tools/package.mjs        leaves both in desktop/target/descarga/, with notas.md, the text of the release
 // The same on GitHub (.github/workflows/programa.yml) and on any PC. No screen reader, reference maps or prices: see docs/escritorio.md.
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -11,6 +11,7 @@ import {fileURLToPath} from 'node:url';
 const APP=fileURLToPath(new URL('../',import.meta.url)),ROOT=join(APP,'..');
 const MANIFEST=join(APP,'desktop/Cargo.toml'),OUT=join(APP,'desktop/target/descarga');
 const ZIP='AEON-PathFinder-Windows.zip',EXE='AEON PathFinder.exe';
+const SETUP='AEON-PathFinder-Instalador.exe',TAURI='@tauri-apps/cli@2.13.1';
 
 // Local trials that nobody may download yet. prepare.mjs only adds them when asked.
 export const leftOut=names=>names.filter(name=>/(?:^|\/)(?:sheets\/|sheets-|price|item\.js|tab-|f9\.|quests\.js|exits\.js)/.test(name));
@@ -80,9 +81,21 @@ function main(){
 
   // The tar of Windows writes ZIP files. The one of Git, which can come first in the path, does not.
   run(join(process.env.SystemRoot,'System32/tar.exe'),['-a','-c','-f',join(OUT,ZIP),'-C',join(OUT,'zip'),EXE,'LEEME.txt','LICENCIAS.txt']);
-  const sha=createHash('sha256').update(readFileSync(join(OUT,ZIP))).digest('hex');
-  writeFileSync(join(OUT,'notas.md'),fill('version.md',{version,sha,tag,zip:ZIP}));
-  console.log('PathFinder '+version+' · '+(statSync(join(OUT,ZIP)).size/1048576).toFixed(1)+' MB · SHA-256 '+sha+'\n'+join('pathfinder/desktop/target/descarga',ZIP));
+
+  // The program that has just been compiled, untouched, inside an installer. Tauri fetches NSIS and checks its hash.
+  // Cargo reads TAURI_CONFIG by itself. The installer has to be told, so that a trial never deletes the player's folder.
+  const built=join(APP,'desktop/target/release/bundle/nsis'),configs=['instalador.json'];
+  if(process.env.TAURI_CONFIG){
+    writeFileSync(join(OUT,'ensayo.json'),process.env.TAURI_CONFIG);
+    configs.push('target/descarga/ensayo.json');
+  }
+  rmSync(built,{recursive:true,force:true});
+  run('cmd',['/c','npx','--yes',TAURI,'bundle','--ci','--no-sign','--no-binary-patching',...configs.flatMap(file=>['--config',file])],{cwd:join(APP,'desktop')});
+  copyFileSync(join(built,readdirSync(built).find(name=>name.endsWith('-setup.exe'))),join(OUT,SETUP));
+
+  const sha=name=>createHash('sha256').update(readFileSync(join(OUT,name))).digest('hex');
+  writeFileSync(join(OUT,'notas.md'),fill('version.md',{version,tag,zip:ZIP,shaZip:sha(ZIP),setup:SETUP,shaSetup:sha(SETUP)}));
+  for(const name of [SETUP,ZIP])console.log('PathFinder '+version+' · '+(statSync(join(OUT,name)).size/1048576).toFixed(1)+' MB · SHA-256 '+sha(name)+'\n'+join('pathfinder/desktop/target/descarga',name));
 }
 
 if(process.argv[1]&&realpathSync(process.argv[1])===fileURLToPath(import.meta.url))main();
