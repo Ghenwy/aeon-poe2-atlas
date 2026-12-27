@@ -393,3 +393,13 @@ LISTO_PARA_REVISION local en `local/play/f9-v6.2.1/aeon-pathfinder.exe` · SHA-2
 - **Siguiente pasiva.** Contestaba por el personaje anterior si el nuevo no tenía ninguna puesta. Ahora sigue al perfil abierto, y calla si no se sabe quién ha entrado.
 - **Resumen común.** Guarda también la primera zona de cada entrada. Sin ella, la web no podía saber quién entraba.
 - **Evidencia.** 329 pruebas del proyecto, ocho del lector en Rust y los recorridos, también con el programa. Las pruebas nuevas fallan con el código anterior.
+
+## 27-12-2026 · Instalador para Windows
+
+- **Encargo del jugador.** Un instalador en la próxima versión pública, con referencias al repositorio de GitHub.
+- **Decisión.** El de Tauri con NSIS, en español y solo para la cuenta de quien lo abre, así que Windows no pide administrador. El ZIP se queda, con el mismo programa. Va sin firmar: un certificado no quita el aviso el primer día y enseñaría el nombre de su dueño.
+- **Descartado por ahora.** Que se actualice solo, porque el programa tendría que conectarse a internet. La Microsoft Store, porque Tauri no genera su formato y cada versión se revisa. El `.msi`, porque no admite versiones `alpha`.
+- **Una sola ventana.** Abrirlo dos veces dejaba dos copias con el mismo progreso, y la que guardaba más tarde perdía lo suyo. La marca es el identificador: vale también entre la versión pública y una de ensayo, cuando las dos lo lleven.
+- **Dónde está el repositorio.** En la primera y en la última página del instalador, al pie de las demás, en la lista de aplicaciones de Windows y en el menú del programa. AEON no sale de su página: lo abre el navegador del jugador.
+- **Evidencia.** Instalado, abierto, actualizado con el programa en marcha y desinstalado con un identificador de ensayo. El progreso se conserva y no quedan restos.
+- **Sin comprobar.** Windows 10, un PC sin WebView2 y el Control inteligente de aplicaciones encendido.
