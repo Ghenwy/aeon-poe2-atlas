@@ -2,6 +2,17 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Qué llevar mientras no tengas Guardias vaal
+
+### Guías
+
+- **¿Todavía sin Guardias vaal? Captura hormigas.** Legión vaal y Hueste impía te tenían con Tiradores hasta cruzar a Utzaal. Desde el acto 3 llevan Hormigas picadoras, que están en las Ruinas de la jungla y en el Yermo infestado, en el presente: Legión vaal mata andando casi la mitad más que con Tiradores, y Hueste impía, cerca del doble. Sirve también si ya terminaste el acto 3 y el portal se te ha cerrado.
+- **El archivo que se carga en el juego dice qué criatura va en la gema del espectro a cada nivel**, y en qué zona está. Solo nombraba la última. Son trece guías: vuelve a descargarlo si llevas una de ellas.
+
+### Portal · 0.17.4
+
+- Solo cambian las guías.
+
 ## 27-12-2026 · Una joya de 29 divinos que no daba lo que decíamos
 
 ### Guías

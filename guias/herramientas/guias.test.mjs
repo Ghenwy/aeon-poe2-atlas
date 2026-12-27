@@ -82,6 +82,16 @@ test('cada habilidad que se talla dice de qué gema sale, y el archivo del juego
   for (const id of Object.keys(B)) for (const s of JSON.parse(lee(`builds/${id}.build`)).skills) assert.equal(/^Gema de (?:habilidad|espíritu) sin tallar de nivel \d+, pestaña /.test(s.additional_text), !/SummonSpectre$/.test(s.id), `${id}: ${s.id}`);
 });
 
+// Hasta que capturas la tuya, la gema del espectro la lleva otra criatura. El archivo del juego pedía sus asistencias sin decir de quién eran
+test('el archivo del juego dice qué criatura va en la gema del espectro a cada nivel', () => {
+  const w = {}; new Function('window', lee('datos/capturas.js'))(w); let vistas = 0;
+  for (const [id, l] of Object.entries(w.CAPTURAS)) {
+    const espectros = l.filter(c => !c.doma); if (espectros.length < 2) continue;
+    for (const s of JSON.parse(lee(`builds/${id}.build`)).skills.filter(s => /(?:Bind|Summon)Spectre$/.test(s.id))) for (const {es, va} of espectros) { assert.match(s.additional_text, new RegExp(`(?:del|desde el) ${va.split('-')[0]}(?: al \\d+)?, ${es}`), `${id}: ${es}`); vistas++; }
+  }
+  assert.ok(vistas > 30, String(vistas));
+});
+
 // Las cuentas dan por hecho un 20 % de calidad, y ninguna guía mandaba subirla: en la gema de un espectro son más de la décima parte del daño
 test('la calidad de la gema de la tropa sale en su ficha, y en Objetos con las mismas cifras', () => {
   const v = []; for (const p of paginas) for (const [, es, t] of lee(p).matchAll(/<div class="gema"><h5><b>([^<]*)<\/b>([\s\S]*?)<\/div>/g)) { const m = t.match(/Prismas del tallador de gemas: sin ella, tu ejército pierde un (\d+)\s% del daño/); if (m) v.push([es, +m[1]]); }

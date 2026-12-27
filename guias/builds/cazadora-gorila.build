@@ -559,7 +559,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Hormiga picadora del acto 6. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nQué criatura va en ella a cada nivel: del 22 al 33, Emboscador del risco (Alrededores del Vastiri); del 34 al 64, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 65, Hormiga picadora del acto 6 (Nexo de pesadilla).\nEspectro: Hormiga picadora del acto 6. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -669,7 +669,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Hormiga picadora del acto 6. Atadas como espectros. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes un 5 %. Hay dos que en español se llaman igual. La buena, Serrated Vermin, sale en el Nexo de pesadilla, en el acto 6.",
+   "additional_text": "Qué criatura va en ella a cada nivel: del 22 al 33, Emboscador del risco (Alrededores del Vastiri); del 34 al 64, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 65, Hormiga picadora del acto 6 (Nexo de pesadilla).\nEspectro: Hormiga picadora del acto 6. Atadas como espectros. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes un 5 %. Hay dos que en español se llaman igual. La buena, Serrated Vermin, sale en el Nexo de pesadilla, en el acto 6.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
