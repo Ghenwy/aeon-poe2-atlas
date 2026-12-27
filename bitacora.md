@@ -868,4 +868,4 @@ La guía de ejércitos de Maxroll cambió hoy, y al leerla entera salieron cuatr
 
 **Descartado.** El fragmento que deja ungir también el casco costaba 177 orbes divinos. El Vial de sangre de Komaki en el cetro da furia a las tropas, pero pide que tú la ganes cada poco, bebiendo un frasco. Forjar las mazas: a los compañeros les da igual, porque Marohi Erqi no se forja y Chober Chaber forjado solo la empata; al Estratega le suma un 3 %.
 
-**Sin comprobar.** Que una armadura normal siga contando como normal después de forjarla, que es lo que necesita el Herrero. Si no tener barrera cuenta como tenerla baja: entonces la runa valdría para cualquiera. Cada cuánto lanza el Magus la Cascada.
+**Sin comprobar.** Que el yunque forje únicos en cuanto se abre. Lo dice la guía de únicos de CFNBoost, puesta al día para la 1.0 el 26-12-2026; otras, escritas para la 0.5, lo ponen en el Refugio de los místicos, en el acto 3. Que una armadura normal siga contando como normal después de forjarla, que es lo que necesita el Herrero. Si no tener barrera cuenta como tenerla baja: entonces la runa valdría para cualquiera. Cada cuánto lanza el Magus la Cascada.
