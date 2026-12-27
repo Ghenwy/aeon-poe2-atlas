@@ -137,6 +137,8 @@ def comprobar_ejercitos(t, reducido):
     t.evaluate("location.hash = 'bruja-cortejo-dinero'")
     t.locator('#bruja-cortejo-dinero').wait_for()
     assert t.locator('#bruja-cortejo-dinero [data-panel]:visible').count() == 1 and t.locator('#bruja-cortejo-dinero [data-panel=cara]').is_visible()
+    # El título de su tema se queda arriba y no tapa lo que has venido a ver
+    t.wait_for_function("(e => e.getBoundingClientRect().top >= e.closest('.tema').querySelector('summary').getBoundingClientRect().bottom)(document.getElementById('bruja-cortejo-dinero'))")
     # Y se vuelve a la lista
     t.locator('.volver a').click()
     t.locator('.candidatos').wait_for()

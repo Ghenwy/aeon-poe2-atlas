@@ -12,6 +12,11 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **La señal, para cualquier jefe.** Las demás clases la tienen como truco opcional en «Lo que llevan todos»: un hueco de gema y un talismán, y tu ejército le hace entre un 17 y un 28 % más de daño.
 - El árbol del Druida cambia en ocho puntos: entra Ejército prescindible, que da sitio a dos lobos más.
 
+### Portal · 0.24.0
+
+- Los enlaces a algo que está dentro de un tema te dejan delante de ello. Antes, el título del tema tapaba las primeras líneas.
+- Los cuatro ejércitos del Druida se levantan en la portada con su segunda manada.
+
 ## 27-12-2026 · Todo lo que hace AEON, de un vistazo
 
 ### Portal · 0.23.0

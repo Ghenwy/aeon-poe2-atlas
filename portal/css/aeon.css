@@ -238,6 +238,8 @@ a.tema{text-decoration:none}a.tema::after{rotate:-45deg;translate:-3px 0}
 .tema[open]{border-color:var(--bronce)}
 .tema[open]>summary{position:sticky;top:62px;z-index:6;background:linear-gradient(#181e18fb,#0f1513fb);box-shadow:0 1px 0 var(--bronce),0 14px 18px -14px #000}
 .tema[open]>summary::before{background:var(--e) 50%/contain no-repeat;box-shadow:none}
+/* Un enlace a algo de dentro no lo deja debajo de ese título */
+.tema>div [id]{scroll-margin-top:76px}
 .tema[open]>summary::after{rotate:225deg;translate:0 3px}
 .tema>div{padding:20px clamp(16px,2.2vw,30px) 30px}
 .tema:not([data-emblema])[open]{--e:url(../img/ui/nodo_on.webp)}
@@ -382,7 +384,7 @@ ul.candidatos a{grid-template-columns:120px minmax(210px,1fr) minmax(190px,1.1fr
   body{font-size:18px}
   html{scroll-padding-top:16px}
   .tema>summary,a.tema{grid-template-columns:48px 1fr 14px;gap:1px 14px;min-height:80px;padding:10px 16px 13px 12px}:is(.tema>summary,a.tema)::before{width:48px;height:48px}:is(.tema>summary,a.tema)>span{font-size:16.5px}
-  .tema[open]>summary{top:0}
+  .tema[open]>summary{top:0}.tema>div [id]{scroll-margin-top:112px}
   /* En pantalla pequeña la cabecera se queda arriba: son dos filas y taparían lo que estás leyendo */
   .cabecera,.viva .cabecera{position:absolute;flex-wrap:wrap;gap:0 12px;padding:10px var(--canal) 4px}
   .viva .cabecera::before{content:none}
