@@ -2,10 +2,13 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## 27-12-2026 · Quién saca a cada tropa
+## 27-12-2026 · Qué ascendencia, y quién saca a cada tropa
 
 ### Guías
 
+- **Cada ejército dice arriba qué ascendencia coger**, sin desplegar nada: si es la mejor para esa tropa, sus pasos en orden y cuánto cambia el daño con cada una de las demás, andando y contra jefes. Por ejemplo, [Cortejo fúnebre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-cortejo) es de Infernalista: con Liche haría un 10 % menos andando y un 3 % más contra jefes.
+- En «Qué ascendencia elegir», 100 es ahora la mejor para cada tropa, y no la mejor de toda la tabla. Así se lee de un vistazo cuánto se pierde.
+- **La estampida ya no está entre los ejércitos del Druida.** Perdía frente a La jauría del sol en las cuatro medidas. El porqué se queda en «Lo que probamos y no entra».
 - **Cada ejército dice cómo sale cada uno de los suyos**, en «A tu nivel» y en «Tu ejército»: los que te siguen siempre, los que salen solos, los que te da la ascendencia o un objeto y los que levantas tú. Un lector preguntó quién invoca a los Espíritus encolerizados de [Cortejo fúnebre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-cortejo): los saca el Magus demonio de la Infernalista, y la lista no lo decía.
 
 ## 27-12-2026 · El Druida señala a su presa

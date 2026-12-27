@@ -71,7 +71,7 @@ La cuenta supone que la Furia de un esbirro funciona como la tuya: un 1 % más d
 
 ## Druida: el Chamán convierte lo que no usa en ejército
 
-Es la base de sus [cuatro ejércitos de animales](clases/druida.html). Cada pieza se enciende sola: no hay que lanzar nada.
+Es la base de sus [tres ejércitos de animales](clases/druida.html). Cada pieza se enciende sola: no hay que lanzar nada.
 
 | Pieza | Qué pasa | Cuánto vale |
 |---|---|---|
@@ -81,7 +81,7 @@ Es la base de sus [cuatro ejércitos de animales](clases/druida.html). Cada piez
 | Efecto chamánico | Con Sabiduría de los maji, el Ídolo del adulador da además un 20 % del daño como caos a todos los aliados, no solo a los compañeros. [Dato] | |
 | Malicia | La da el Cetro de augurio, desde nivel 16. Cada medio segundo aplica debilidad crítica a todo lo que tienes cerca, y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico total de quien le pegue. En sus datos no aparece ninguna reserva de Espíritu. [Dato] | Con un Cetro temporal en su lugar, que da hasta un 8 % de velocidad, un 11 % menos. [Cálculo] |
 
-**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Guerreros esqueleto tallados, que juntos cuestan menos de 30 de Espíritu, los cuatro ejércitos hacen entre un 37 y un 43 % más de daño contra jefes y un 2 o un 3 % menos andando. [Cálculo]
+**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Guerreros esqueleto tallados, que juntos cuestan menos de 30 de Espíritu, los tres ejércitos hacen entre un 37 y un 43 % más de daño contra jefes y un 2 o un 3 % menos andando. [Cálculo]
 
 **Hambre primigenia no.** Duplica la furia máxima, pero anula todos sus efectos, también lo que Furia dominante da a los esbirros. Así lo entiende Path of Building. [Dato]
 

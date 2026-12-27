@@ -91,10 +91,10 @@ module.exports = {
       ]
     },
     ascendencias: {
-      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de todos. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
+      intro: 'El mismo ejército con cada ascendencia. En cada fila, 100 es la mejor para esa tropa, y 90 quiere decir un 10 % menos. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
       columnas: [['infernal', 'Un sabueso y pacto'], ['jauria', 'Tres sabuesos'], ['pactos', 'Dos pactos'], ['liche', 'Liche'], ['sangre', 'Maga de sangre']],
       textos: [
-        ['Infernalista, un sabueso y un pacto', 'La de nuestras guías: Magus, un sabueso, Carne alterada y Voluntad de Beidat. Es la mejor Infernalista con todos los ejércitos, y la que menos te pide: el Magus maldice por ti. Hay 926 personajes con sabueso, y el 76 % lleva también la Voluntad.'],
+        ['Infernalista, un sabueso y un pacto', 'La de nuestras guías: Magus, un sabueso, Carne alterada y Voluntad de Beidat. Es la mejor Infernalista, o empata, con todos los ejércitos, y la que menos te pide: el Magus maldice por ti. Hay 926 personajes con sabueso, y el 76 % lleva también la Voluntad.'],
         ['Infernalista, tres sabuesos', 'Cambia la Voluntad por dos sabuesos más. Pierdes el Espíritu del pacto y conservas la vida entera. Con esqueletos apenas se nota; con espectros, sí. Empieza por aquí si te matan mucho.'],
         ['Infernalista, dos pactos', 'Cambia el sabueso por la Mano de Beidat, que reserva otro tercio de tu vida y lo convierte en escudo de energía. Tú aguantas más, pero nadie quema y el ejército pega menos.'],
         ['Liche', 'Poder profano para todos: el ejército gana del 30 al 48 % del daño como caos. No tiene Magus, así que pierde las calaveras y maldices tú. Con espectros y con zombis empata con la Infernalista. Con esqueletos va un poco por detrás; con fuego y magos, bastante más.'],
@@ -124,7 +124,7 @@ module.exports = {
   },
   builds: {
     'bruja-zombis': {
-      nombre: 'Los que no mueren', asc: 'Witch1', tipo: 'zombis', prueba: 'propia', tropa: 'Zombis y Guardias vaal', para: 'Vas a por jefes, o acabas de empezar y quieres subir con lo que más pega.', empieza: 'Diez zombis que no gastan Espíritu ni caducan desde el nivel 26, sin capturar nada, con un cetro que costaba {cuesta:Hand of Weeping Black}.',
+      nombre: 'Los que no mueren', asc: 'Witch1', aCambio: 'Aquí, a cambio, maldice el Magus y tú solo andas.', tipo: 'zombis', prueba: 'propia', tropa: 'Zombis y Guardias vaal', para: 'Vas a por jefes, o acabas de empezar y quieres subir con lo que más pega.', empieza: 'Diez zombis que no gastan Espíritu ni caducan desde el nivel 26, sin capturar nada, con un cetro que costaba {cuesta:Hand of Weeping Black}.',
       resumen: '{uds:eterno} zombis que no gastan Espíritu, y {uds:guardia} Guardias vaal con todo el que sobra. Los zombis salen de un cetro único que costaba {cuesta:Hand of Weeping Black} el {hoy}. El truco es no pelear con él: va en el segundo set de armas, levantas el ejército y vuelves a tu cetro y a tu mazo.',
       uso: 'El 27-12-2026, 86 personajes de nivel 80 o más llevaban la Mano de lágrimas negras. 46 la tienen en el segundo set de armas, y 40 de ellos, con otro cetro delante. Por eso creemos que los zombis siguen en pie al cambiar. Solo 4 los juntan con Guardias vaal. El reparto y las cuentas son nuestros.',
       fuentes: [ninja('items=Hand+of+Weeping+Black', 'quién lleva la Mano,', '27-12-2026'), { t: 'poe2db, Mano de lágrimas negras', u: 'https://poe2db.tw/sp/Hand_of_Weeping_Black' }, { t: 'poe2db, Levantar zombi', u: 'https://poe2db.tw/sp/Raise_Zombie' }, { t: 'poe2db, Umbilicus Immortalis', u: 'https://poe2db.tw/sp/Umbilicus_Immortalis' }],

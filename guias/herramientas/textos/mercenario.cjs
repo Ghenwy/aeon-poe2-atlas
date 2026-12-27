@@ -75,7 +75,7 @@ module.exports = {
       ]
     },
     ascendencias: {
-      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
+      intro: 'El mismo ejército con cada ascendencia. En cada fila, 100 es la mejor para esa tropa, y 90 quiere decir un 10 % menos. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
       // Los dos ejércitos llevan la misma tropa: basta una fila
       de: ['mercenario-cohorte'], columnas: [['gemita', 'Legionario gemita'], ['estratega', 'Estratega'], ['cazador', 'Cazador de brujas']],
       textos: [
@@ -126,7 +126,7 @@ module.exports = {
       debil: [SIN_PROBAR, TARDE, INTELIGENCIA, BRUJA, 'Contra un jefe que no para quieto fallan más granadas de las que contamos: suponemos que dan dos de cada tres.']
     },
     'mercenario-compania': {
-      nombre: 'La compañía', asc: 'Mercenary1', tipo: 'espectros', prueba: 'propia', tropa: 'Granaderos y artillería', para: 'Te gusta dar órdenes, plantar un estandarte y ver caer todo donde señalas.',
+      nombre: 'La compañía', asc: 'Mercenary1', aCambio: 'Aquí, a cambio, mandas artillería propia y tus auras cuestan la mitad.', tipo: 'espectros', prueba: 'propia', tropa: 'Granaderos y artillería', para: 'Te gusta dar órdenes, plantar un estandarte y ver caer todo donde señalas.',
       resumen: '{uds:guardia} granaderos, un enjambre a mitad de precio, una escuadra de arqueros detrás y un estandarte en medio.',
       uso: 'En la clasificación hay 1.640 Estrategas. Unos 90 llevan Fuego de apoyo, y casi la mitad de ellos suma el Enjambre voraz. El 62 % de los que llevan enjambre planta también el Estandarte de guerra. Los granaderos son cosa nuestra.',
       fuentes: [ninja('class=Tactician&skills=Supporting+Fire', 'Estrategas con artillería', '26-12-2026'), DB('Supporting_Fire', 'Fuego de apoyo'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), GRANADERO, LUGO, SUBIR],

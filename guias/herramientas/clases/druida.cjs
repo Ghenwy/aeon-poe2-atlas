@@ -5,7 +5,7 @@ const { E, MALICIA, SEÑAL, mezcla, quita, porEtapa, engarces } = require('../eq
 const GARRA = ['Feeding Frenzy II', 'Rage III', 'Impale', 'Brutality II', 'Heavy Swing'], HORDA = ['Feeding Frenzy II', 'Rage III', 'Brutality II', 'Heavy Swing', 'Heft'];
 const SOP = {
   enjambre: ['Culling Strike II', "Uruk's Smelting", 'Rage III', 'Concentrated Area', 'Overabundance I'], empala: ['Culling Strike II', "Uruk's Smelting", 'Rage III', 'Impale', 'Concentrated Area'], lobos: GARRA,
-  picadora: HORDA, hormiga: HORDA, avispon: HORDA, plaga: HORDA, saqueador: GARRA, colmillo: GARRA, acometida: HORDA
+  picadora: HORDA, hormiga: HORDA, avispon: HORDA, plaga: HORDA, saqueador: GARRA, acometida: HORDA
 };
 const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
 /* El equipo de referencia sin los engarces, que cada ascendencia pone a su manera. El Cetro de augurio, desde nivel 16, da Malicia.
@@ -35,14 +35,14 @@ const enemigo = (e, { asc, temporal, solos }) => ({ enemigo: { siempre: { ...(te
 const VETA = [52, 39935, 61942, 14793, 18684, 33369, 33404, 45918, 49547, 51749, 55048, 56349, 56605, 57513];
 // Sin la Furia del Manantial, Furia dominante no da nada: se unge Señor de la guerra líder
 const ARBOL = { chaman: { arbol: 'druida-arbol-chaman' }, resistente: { arbol: 'druida-arbol-chaman', uncion: 14761 }, oraculo: { arbol: 'druida-arbol-oraculo', op: { oraculo: 1, entrelaza: 1, veta: VETA }, N2: 112 } };
-/* Los cuatro ejércitos llevan el enjambre, la manada de lobos y un animal, que se queda con el Espíritu que sobra. En campaña, antes: el animal que hace de grueso hasta que llega el bueno */
+/* Los tres ejércitos llevan el enjambre, la manada de lobos y un animal, que se queda con el Espíritu que sobra. En campaña, antes: el animal que hace de grueso hasta que llega el bueno */
 const ejercito = ({ grueso, antes = grueso, ofrenda, solos }) => e => {
   const t = e === 'campana' ? antes : grueso;
   return [{ t: 'enjambre', sop: engarces(e, SOP[t] === HORDA ? SOP.empala : SOP.enjambre, 'enjambre') }, { t: 'lobos', sop: engarces(e, SOP.lobos, 'lobos') }, ...(solos ? [] : [{ t: 'acometida', sin: ['Trenchtimbre', 'cetro'], sop: engarces(e, SOP.acometida, 'acometida') }]), ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []), { t, n: 'resto', sop: engarces(e, SOP[t], t) }];
 };
 const build = o => ({ clase: 'Druid', o, con: x => build({ ...o, ...x }), perfil: {}, ...ARBOL[o.asc], equipo: etapa(e => ({ ...[ASC[o.asc](e), enemigo(e, o), ...(o.solos ? [] : [talisman(e)])].reduce(mezcla, base(e, o)), plan: ejercito(o)(e) })) });
 // Las dos hormigas se llaman igual en español. La del acto 6 (Serrated Vermin) es la hermana mayor de la del acto 3 (Nettle Ant). El Enjambre de plaga del acto 2 pega como la Avispa abrumadora del 4
-const EJERCITOS = { 'druida-hormiguero': { grueso: 'picadora', antes: 'hormiga' }, 'druida-jauria': { grueso: 'saqueador' }, 'druida-nube': { grueso: 'avispon', antes: 'plaga' }, 'druida-estampida': { grueso: 'colmillo' } };
+const EJERCITOS = { 'druida-hormiguero': { grueso: 'picadora', antes: 'hormiga' }, 'druida-jauria': { grueso: 'saqueador' }, 'druida-nube': { grueso: 'avispon', antes: 'plaga' } };
 const con = asc => Object.fromEntries(Object.entries(EJERCITOS).map(([id, x]) => [id, build({ asc, variantes: { ofrenda: { ofrenda: 1 }, temporal: { temporal: 1 }, solos: { solos: 1 } }, ...x })]));
 module.exports = {
   SOP, build, builds: con('chaman'),

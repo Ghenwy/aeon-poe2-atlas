@@ -74,7 +74,7 @@ module.exports = {
       ]
     },
     ascendencias: {
-      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
+      intro: 'El mismo ejército con cada ascendencia. En cada fila, 100 es la mejor para esa tropa, y 90 quiere decir un 10 % menos. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
       columnas: [['discipula', 'Discípula de Varashta'], ['tejetormentas', 'Tejetormentas'], ['cronomante', 'Cronomante']],
       textos: [
         ['Discípula de Varashta', 'La de esta guía, y la única de la clase que trae invocaciones propias. Kelari no ocupa sitio ni Espíritu, así que su daño se suma entero al de cualquier ejército. Y lo demás que da es para el escudo de energía, que es de lo que vives.'],

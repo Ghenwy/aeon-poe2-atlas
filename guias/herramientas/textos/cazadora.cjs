@@ -80,7 +80,7 @@ module.exports = {
       ]
     },
     ascendencias: {
-      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe. Sin el Caminante no hay oso ni jefes domados, y su sitio lo ocupa un jabalí.',
+      intro: 'El mismo ejército con cada ascendencia. En cada fila, 100 es la mejor para esa tropa, y 90 quiere decir un 10 % menos. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe. Sin el Caminante no hay oso ni jefes domados, y su sitio lo ocupa un jabalí.',
       columnas: [['caminante', 'Caminante espiritual'], ['ritualista', 'Ritualista'], ['amazona', 'Amazona']],
       textos: [
         ['Caminante espiritual', 'La de nuestras guías. Hace casi el triple que la Ritualista y más del triple que la Amazona, porque sus cuatro notables son para tus compañeros. Hay 2.238 en la clasificación. Todos llevan el Protector salvaje, el 99 % El orden natural, el 98 % el Equilibrio de Mórrigan y el 83 % Idolatría.'],
