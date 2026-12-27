@@ -1,6 +1,6 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, PICA, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel, subir } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
 
@@ -49,7 +49,7 @@ module.exports = {
     nucleo: {
       intro: 'Por debajo, un Druida invocador es siempre el mismo. Deja vacíos sus huecos de vial, reparte su furia y camina con lobos. Encima pones tu animal, que se lleva el Espíritu que sobre.',
       piezas: [
-        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo. Con la armadura rota, el enemigo recibe un 25 % más de daño físico de cada golpe, y tus animales pegan físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
+        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo.' + PICA + ' Con la armadura rota, el enemigo recibe un 25 % más de daño físico de cada golpe, y tus animales pegan físico. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
         { t: 'lobos', papel: 'La manada', d: 'Pelean contigo desde el nivel 26, se llevan golpes que no te llevas tú y vuelven solos cuando caen. Sin ellos pierdes {sin:lobos}. Cuanto más pega tu animal, menos se notan.' },
         { es: 'Cinco huecos de vial vacíos', en: 'Sacred Flow', n: '200 de Espíritu', papel: 'La despensa', d: 'Flujo sagrado da 40 de Espíritu por cada hueco de vial que dejes vacío. Uno lo da el medallón del Valle de los titanes. Dos, el cinturón. Otro, la Runa de liberación. Y el último, el Ídolo de Maxarius. En mapas son cuatro, porque al Timbre solo le cabe una runa. El {hoy}, la runa costaba {cuesta:Rune of Liberation} y el ídolo, {cuesta:Idol of Maxarius}. Sin los cinco pierdes {pierde:Flujo sagrado} del daño.' },
         { es: 'Furia dominante', en: 'Commanding Rage', n: 'Unción del amuleto', papel: 'El tambor', d: 'Manantial furioso te mantiene la furia al máximo y esta unción la reparte: por cada punto, un 1 % de daño de esbirros, y por cada cinco, un 2 % de velocidad de ataque. Juntas valen {pierde:Manantial furioso} del daño.' },

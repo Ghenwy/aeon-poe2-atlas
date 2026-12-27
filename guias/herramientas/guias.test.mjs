@@ -374,6 +374,25 @@ test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son la
   assert.equal(n, 23); for (const o of [{u: 'Bones of Ullr'}, {u: 'Evergrasping Ring'}]) assert.equal(deEsbirros(o), false, o.u);
 });
 
+// Varias guías decían que el enjambre iba por delante, y sale de ti: quien juega de lejos pierde hasta la mitad del daño
+test('cada guía dice a qué distancia pica el enjambre y cuánto pierdes desde más lejos', () => {
+  let n = 0;
+  for (const {id} of aFondo) {
+    const h = lee(`clases/${id}.html`), nucleo = h.match(/<section class="bloque" id="nucleo">[\s\S]*?<\/section>/)[0].match(/<h3><b>Enjambre voraz<\/b>[\s\S]*?<\/li>/)[0], dicen = [...h.matchAll(/<b>Dónde ponerte\.<\/b> A 4 metros o menos[^<]*pierde un (\d+)\u00a0%/g)].map(m => +m[1]);
+    assert.match(nucleo, /a 4 metros/, id); assert.equal(dicen.length, (h.match(/id="[\w-]+-jugar"/g) || []).length, id); n += dicen.length;
+    // La ficha de la clase redondea un punto si sus ejércitos casi empatan
+    const rango = nucleo.match(/Sin él pierdes ([^.]*?)\u00a0%/)[1].match(/\d+/g).map(Number); assert.ok(Math.abs(Math.max(...dicen) - Math.max(...rango)) <= 1 && Math.abs(Math.min(...dicen) - Math.min(...rango)) <= 1, `${id}: ${dicen} y ${rango}`);
+    assert.doesNotMatch(h, /enjambre (?:va por delante|llega primero|y las hormigas van solos)/i, id);
+  }
+  assert.equal(n, 23);
+});
+// La Guardia vaal salía como «lenta»: es su paso de andar, y tiene otro con el que corre como tú
+test('cada criatura de la lista dice a qué paso va, y la Guardia vaal, sus dos marchas', () => {
+  const fichas = lee('espectros.html').split('<li class="criatura"').slice(1), paso = id => fichas.find(f => f.includes(` id="${id}"`)).match(/(?:va|anda) al [^·<]*/)?.[0].replace(/\u00a0/g, ' ').trim();
+  for (const f of fichas) assert.match(f, /(?:va|anda) al \d+\u00a0% de tu paso/, f.match(/id="([^"]+)"/)[1]);
+  assert.equal(paso('guardia-vaal'), 'anda al 30 % de tu paso y corre al 100 %'); assert.equal(paso('hormiga-del-acto-3'), 'va al 105 % de tu paso'); assert.equal(paso('soldado-de-terracota'), 'va al 43 % de tu paso');
+});
+
 // Con qué cuenta la cifra de Lujuria de Arakaali, y cómo se comprueba en partida
 test('Lujuria de Arakaali sale con su condición donde alguien envenena', () => {
   let n = 0; for (const f of readdirSync(join(RAIZ, 'clases'))) for (const s of lee('clases/' + f).match(/<section class="bloque" id="[\w-]+-mejoras">[\s\S]*?<\/section>/g) || []) if (s.includes('Lujuria de Arakaali')) { n++; assert.match(s, /si el enemigo junta cinco venenos/, f); assert.match(s, /Va en el hueco de [A-ZÁ]/, f); assert.match(s, /no lo hemos visto en partida/, f); }
