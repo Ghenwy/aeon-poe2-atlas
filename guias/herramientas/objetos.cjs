@@ -7,9 +7,9 @@ const TITULOS = Object.fromEntries(fs.readFileSync(path.join(__dirname, 'datos/e
 const titulo = en => TITULOS[en.replace(/['’,]/g, '').replace(/ /g, '_')] || nom(en), may = s => s[0].toUpperCase() + s.slice(1);
 const nombre = en => { const t = titulo(en); if (!t) throw Error(`Falta el nombre en español de ${en}: añade su página con titulos.sh`); return may(t); };
 
-// Armadura, evasión y escudo de energía de una pieza. deUnico: una base que solo existe para un único
-const PROTEGE = (A = 0, V = 0, E = 0) => ({ A, V, E });
-const BASES = {}; for (const f of archivos('bases')) for (const b of Object.values(L.all(lee(f), 'itemBases'))) BASES[b.name] ||= { tipo: b.type, clase: b.subType, nivel: (b.req || {}).level || 1, protege: PROTEGE((b.armour || {}).Armour, (b.armour || {}).Evasion, (b.armour || {}).EnergyShield), ...(b.hidden ? { deUnico: 1 } : {}) };
+// Armadura, evasión, escudo de energía y barrera rúnica de una pieza. deUnico: una base que solo existe para un único
+const PROTEGE = (A = 0, V = 0, E = 0, B = 0) => ({ A, V, E, B });
+const BASES = {}; for (const f of archivos('bases')) for (const b of Object.values(L.all(lee(f), 'itemBases'))) BASES[b.name] ||= { tipo: b.type, clase: b.subType, nivel: (b.req || {}).level || 1, fuerza: (b.req || {}).str || 0, protege: PROTEGE((b.armour || {}).Armour, (b.armour || {}).Evasion, (b.armour || {}).EnergyShield, (b.armour || {}).Ward), ...(b.hidden ? { deUnico: 1 } : {}) };
 /* Un único: nombre, base, una línea por versión y sus modificadores. Las líneas que solo valen para una versión llevan su número delante, y manda la última.
    Restricción de hierro cambió de base en la 1.0: un filtro escrito a mano seguía buscando la antigua */
 const UNICOS = {}, media = x => x ? x.match(/\d+/g).slice(0, 2).reduce((s, n) => s + n / 2, 0) : 0; // refuerza: cuánto sube el propio único lo que protege su base, a media tirada
@@ -26,6 +26,11 @@ function unico(en) {
   const es = t.endsWith(' ' + baseEs) ? t.slice(0, -baseEs.length - 1) : t.startsWith(en) ? en : t.replace(/ [A-ZÁÉÍÓÚ][^A-ZÁÉÍÓÚ]*$/, '');
   return { ...u, es, baseEs, ...(p && p.nivel >= u.nivel + 5 ? { nivelVenta: p.nivel } : {}), precio: precio(en) };
 }
+
+/* La forja de runas: en qué base se convierte un único, cuánto verisium pide y con qué emblema. Las recetas, de poe2db.tw/us/Runeforging, leídas el 27-12-2026. Solo están los que lleva alguna guía y salen a cuenta.
+   desde: el nivel en que la guía lo cuenta forjado. El yunque se abre al final del acto 4, y los Huesos de Ullr esperan a mapas porque piden siete veces más verisium */
+const FORJA = { 'Enfolding Dawn': ['Runemastered Pilgrim Vestments', 230, "Medved's Crest of the Circle", 53], 'The Hollow Mask': ['Runemastered Hewn Mask', 330, "Vorana's Crest of the Scythe", 53], 'Bones of Ullr': ['Runemastered Lattice Sandals', 1690, "Vorana's Crest of the Scythe", 65] };
+const forja = en => { if (!FORJA[en]) return null; const [base, verisium, emblema, desde] = FORJA[en], p = PRECIOS.objetos; return { desde, protege: BASES[base].protege, fuerza: BASES[base].fuerza, verisium, emblema: nombre(emblema), precio: enMoneda(p.Verisium.div * verisium + p[emblema].div) }; };
 
 const RUNAS = tabla('ModRunes.lua');
 // Runa, ídolo o núcleo. nivel: el que pide para engarzarlo. limite: solo cabe uno en todo el equipo
@@ -62,5 +67,5 @@ const TABLA = [
   ['Cinturón del Génesis', 'Niveles de esbirros', 'Belt1', 'nivel'], ['Cinturón del Génesis', 'Eficiencia de reserva, fabricada en el Árbol', 'Belt1', 'efi', ' %'], ['Cinturón del Génesis', 'Daño con órdenes', escalones(CINTURON, 'MinionCommandSkillDamage'), 0, ' %'],
   ['Anillo del Génesis', 'Daño de esbirros', 'Ring', 'inc', ' %'], ['Anillo del Génesis', 'Velocidad de esbirros', 'Ring', 'vel', ' %'], ['Anillo del Génesis', 'Probabilidad de crítico', 'Ring', 'crit', ' %'], ['Anillo del Génesis', 'Daño crítico', 'Ring', 'danoCrit', ' %']
 ].map(([pieza, que, de, k, unidad]) => { const l = typeof de === 'string' ? BUSCA[de][k][0] : de; return [pieza, que, l[0].tipo, l.map(e => [unidad === undefined ? '+' + e.a : (e.a === e.b ? e.a : e.a + ' a ' + e.b) + unidad, e.o])]; });
-module.exports = { PRECIOS, BASES, MODS, pesa, TABLA, nombre, precio, enMoneda, unico, engarce, pideCifra, mejor, claves, tramos: (inv, k) => deHueco(inv)[k][0].map(e => ficha(k, deHueco(inv)[k], e)) };
+module.exports = { PRECIOS, BASES, MODS, pesa, TABLA, nombre, precio, enMoneda, unico, forja, engarce, pideCifra, mejor, claves, tramos: (inv, k) => deHueco(inv)[k][0].map(e => ficha(k, deHueco(inv)[k], e)) };
 if (require.main === module) for (const n of process.argv.slice(2)) console.log(UNICOS[n] ? unico(n) : engarce(n));

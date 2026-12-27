@@ -2,6 +2,19 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Una misión del acto 4 que te hace aguantar una cuarta parte más
+
+### Guías
+
+- **Forja tu ropa al final del acto 4: aguantas alrededor de una cuarta parte más de golpes, y sale casi gratis.** La misión se llama El buscador de runas, es opcional y abre el Yunque de verisium, que añade barrera rúnica a la ropa. Cuando un golpe te dejaría sin vida, la barrera se lleva lo que falte. Ninguna de nuestras guías lo contaba. «Cómo aguantas tú» dice ahora, en las ocho clases, qué forjar, qué ganas, cuánto cuesta y cómo se abre. «A tu nivel» te lo recuerda en el 53.
+- **Amanecer envolvente, forjada, casi cuadruplica su escudo de energía.** El verisium te lo da la propia misión, y el emblema que falta costaba menos de un orbe exaltado. Cada guía dice también qué ganas y qué pierdes si te la quedas en los primeros mapas en lugar de cambiarla por una rara.
+- **El Magus demonio puede acelerar a toda tu tropa.** Con la Runa protectora de guardaespaldas en el cetro y Cascada trisqueliana en el Magus, siete ejércitos de la Bruja hacen entre un 4 y un 6 % más de daño. La runa costaba 2 orbes exaltados. Está en «Qué mejora sube más», con cómo se mantiene. A Legión vaal y a Hueste impía no les suma.
+- En la lista de espectros entra el **Especialista filocortante**, de Las cámaras negras. Maxroll lo pone al final desde hoy, en el sitio del Cosechador de plaga.
+
+### Portal · 0.18.1
+
+- Solo cambian las guías.
+
 ## 27-12-2026 · El Monje y cinco criaturas más ya tienen cuerpo
 
 ### Guías
