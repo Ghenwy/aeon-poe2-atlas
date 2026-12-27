@@ -178,7 +178,9 @@ def comprobar_portada(t, reducido):
     ejercitos = t.evaluate("""Object.values(ATLAS.builds).filter(b => ['campana', 'andando', 'grupo', 'jefe'].every(k => b[k] !== null))
         .map(b => [b.n, b.ejercito.final.filas.reduce((s, f) => s + (f.t === 'osamenta' ? 0 : f.uds), 0)])""")
     # Los cinco de mejor nota y, detrás, quien no llega pero es el mejor en algo: entre todos están los cuatro mejores
-    assert t.locator('#mejores li').count() >= 5 and t.locator('#mejores .sello').count() == 4
+    assert t.locator('#mejores li').count() >= 5 and t.locator('#mejores .sello', has_text='La mejor').count() == 4
+    # Quien no sabe cuál elegir ve uno recomendado, y es el mismo que lleva el sello en la lista
+    assert t.locator('#primero a').is_visible() and t.locator('#mejores li', has_text='Para empezar').locator('.nombre>b').inner_text() == t.locator('#primero a').inner_text()
     # Quien llega nuevo empieza por el primer camino. Se ve uno cada vez, y su línea pasa por las cuatro medallas
     for momento in ('empiezo', 'campana', 'mapas'):
         if momento != 'empiezo':
