@@ -190,7 +190,10 @@ def comprobar_portada(t, reducido):
         cual = puerta.get_attribute('href')
         puerta.click()
         assert t.locator('.herramienta:visible').count() == 1 and t.locator(cual).is_visible() and puerta.get_attribute('aria-current') == 'true', cual
-        t.wait_for_function('cual => { const { top } = document.querySelector(cual).getBoundingClientRect(); return top > -4 && top < innerHeight * .6; }', arg=cual)  # y lleva hasta ella
+        # Y lleva hasta ella, deslizándose. Se espera a que llegue y se pare: con la página en marcha, Playwright reintenta el clic siguiente moviéndola él
+        t.wait_for_function('''cual => { const e = document.querySelector(cual), px = (que, donde) => parseFloat(getComputedStyle(donde)[que]) || 0;
+            const parada = window.antes === scrollY; window.antes = scrollY;
+            return parada && Math.abs(e.getBoundingClientRect().top - px('scrollMarginTop', e) - px('scrollPaddingTop', document.documentElement)) < 3; }''', arg=cual, polling=200)
     # Un enlace de fuera también la abre
     t.evaluate("location.hash = 'optimizador'")
     t.locator('#optimizador').wait_for()

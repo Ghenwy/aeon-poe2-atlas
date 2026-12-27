@@ -48,8 +48,8 @@ const SIN_VIALES = 'No llevas viales: el hielo, el sangrado y el veneno te duran
 module.exports = {
   NOTA, ANTES,
   clase: {
-    n: 'Druida', en: 'Druid', lema: 'Cuatro ejércitos de animales y dos manadas de lobos. Comparten árbol y ascendencia, así que cambias de animal cambiando una gema.',
-    builds: ['druida-hormiguero', 'druida-jauria', 'druida-nube', 'druida-estampida'],
+    n: 'Druida', en: 'Druid', lema: 'Tres ejércitos de animales y dos manadas de lobos. Comparten árbol y ascendencia, así que cambias de animal cambiando una gema.',
+    builds: ['druida-hormiguero', 'druida-jauria', 'druida-nube'],
     nucleo: {
       intro: 'Por debajo, un Druida invocador es siempre el mismo. Deja vacíos sus huecos de vial, reparte su furia y camina con dos manadas de lobos. Encima pones tu animal, que se lleva el Espíritu que sobre.',
       piezas: [
@@ -66,12 +66,12 @@ module.exports = {
       ]
     },
     ascendencias: {
-      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
+      intro: 'El mismo ejército con cada ascendencia. En cada fila, 100 es la mejor para esa tropa, y 90 quiere decir un 10 % menos. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
       columnas: [['chaman', 'Chamán con furia'], ['resistente', 'Chamán resistente'], ['oraculo', 'Oráculo']],
       textos: [
-        ['Chamán con furia', 'La de nuestras guías: Flujo sagrado, Sabiduría de los maji y Manantial furioso. Es la que más pega con los cuatro ejércitos. Hay 2.110 Chamanes en la clasificación. El 76 % lleva Flujo sagrado, pero solo un 3 % lleva la Manada de lobos: casi nadie usa ese Espíritu para un ejército.'],
+        ['Chamán con furia', 'La de nuestras guías: Flujo sagrado, Sabiduría de los maji y Manantial furioso. Es la que más pega con los tres ejércitos. Hay 2.110 Chamanes en la clasificación. El 76 % lleva Flujo sagrado, pero solo un 3 % lleva la Manada de lobos: casi nadie usa ese Espíritu para un ejército.'],
         ['Chamán resistente', 'Cambia los cuatro puntos del Manantial por Crecimiento reactivo y Avatar de la evolución. Recibes bastante menos daño elemental y tu ejército pega alrededor de un 10 % menos. Unge entonces Señor de la guerra líder. Empieza por aquí si te matan.'],
-        ['Oráculo', 'Compra pasivas que nadie más ve y se salta caminos. No le basta: sin los viales vacíos ni la furia se queda entre un 10 y un 15 % por detrás, y en campaña, más. El 1.0.1 amplió el radio de Realidades entrelazadas de mediano a muy grande, y ya lo contamos. El texto del juego en español todavía dice mediano.']
+        ['Oráculo', 'Compra pasivas que nadie más ve y se salta caminos. No le basta: sin los viales vacíos ni la furia se queda entre un 9 y un 12 % por detrás, y en campaña, más. El 1.0.1 amplió el radio de Realidades entrelazadas de mediano a muy grande, y ya lo contamos. El texto del juego en español todavía dice mediano.']
       ]
     },
     // Los campos están explicados en defensa.cjs
@@ -98,6 +98,7 @@ module.exports = {
         ['Bestias domadas', 'Con la Efigie de Sylvan caben cuantas quieras, pero un Druida no puede domar jefes, que son las que pegan. Se queda en una cuarta parte. Ese camino es de la Caminante espiritual.'],
         ['El oso y sus rocas', 'Con un Vial de sangre de Komaki en el talismán, tus golpes contra el suelo sacan rocas que atacan solas. Alrededor de un cuarto del daño andando y algo más de un 40 % contra jefes, y tienes que pegar tú.'],
         ['Los cuervos', 'La bandada del cuervo pone solo un 5 % del daño de su propio ejército. Alrededor de un tercio en total.'],
+        ['Los jabalíes', 'Tuvieron su guía, La estampida: Jabalíes colmillo siniestro en el sitio de los Saqueadores del clan del sol. Perdía frente a La jauría en las cuatro medidas, entre 1 y 6 puntos, sin nada a cambio.'],
         ['El Emboscador del risco', 'En los datos es el animal que más pega por Espíritu. En el juego pasa demasiado tiempo esquivando, según la wiki de espectros. Sirve en el acto 2, hasta que llegues a las hormigas.'],
         ['Una especie de cada', 'Congregación da un 7 % más de daño por cada tipo de no muerto. Con seis animales distintos ganaría a todos, pero el juego cuenta todos los espectros como un solo tipo. Lo dicen dos hilos del <a href="https://www.pathofexile.com/forum/view-thread/3750535">foro oficial</a>, el último de agosto de 2026.'],
         ['Guardias vaal', 'Las guías publicadas de Chamán las usan, y pegan parecido a las hormigas. Son la tropa de <a href="bruja.html#bruja-tormenta">la Bruja</a>, que les saca más.']
@@ -140,18 +141,6 @@ module.exports = {
       mapas: ['Anda sin mirar atrás. Se mueven muy rápido.', PASEO, 'Con buen equipo, prueba la Avispa gigante: 84 de Espíritu, el doble de vida, y se cura con lo que pega. Es la que usan GhazzyTV y Lollash. No podemos medirla: a sus datos les falta un ataque.'],
       jefes: [CERCA, 'Contamos que caben todas a la vez, porque vuelan. Aquí sí conviene llevar cuantas más, mejor.', TRUCO],
       debil: ['Cada avispa pega poco y aguanta poco. Las áreas grandes las barren.', SALTO, SIN_VIALES]
-    },
-    'druida-estampida': {
-      nombre: 'La estampida', asc: 'Druid2', tipo: 'animales', prueba: 'propia', tropa: 'Jabalíes colmillo siniestro', para: 'Quieres bichos grandes que embisten.',
-      resumen: '{uds:colmillo} jabalíes, dos manadas de lobos y el enjambre. Cada cuatro segundos y medio embisten, y ese golpe pega un 43 % más. Atacan rápido para lo grandes que son.',
-      uso: 'Un 0,9 % de los personajes lleva este jabalí domado, y casi ninguno como espectro. Domado cabe uno; de espectro, todos los que pagues.',
-      fuentes: [WIKI('diretusk-boar-details', 'Jabalí colmillo siniestro'), ninja('class=Shaman', 'Chamanes'), ...ACOMETIDA, SUBIDA, SUBIR],
-      ascendencia: CHAMAN, extras: [MALICIA, DESESPERACION], notas: { colmillo: 'Sale en el Yermo infestado y en los Humedales de las quimerinas, en el acto 3. ' + SUBE },
-      equipo: EQUIPO,
-      campana: campana({ 22: TALLA + ' Captura un Emboscador del risco en los Alrededores del Vastiri mientras esperas.', 35: 'Acto 3: captura un Jabalí colmillo siniestro y pásale todo el Espíritu.' }),
-      mapas: ['Anda. Embisten y muerden solos, sin que les des ninguna orden.', PASEO],
-      jefes: [CERCA, 'Tu animal y los lobos empalan, y cada golpe del enjambre cobra un empalamiento.', TRUCO],
-      debil: [SIN_PROBAR, 'Es el que menos pega de los cuatro: alrededor de un 10 % menos que la jauría.', 'La wiki dice que hacen sangrar. No lo contamos: no hemos encontrado cuánto.', SALTO, SIN_VIALES]
     }
   }
 };

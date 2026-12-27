@@ -57,7 +57,7 @@ module.exports = {
       ]
     },
     ascendencias: {
-      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
+      intro: 'El mismo ejército con cada ascendencia. En cada fila, 100 es la mejor para esa tropa, y 90 quiere decir un 10 % menos. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
       columnas: [['acolito', 'Acólito de Chayula'], ['invocador', 'Invocador'], ['marcial', 'Artista marcial']],
       textos: [
         ['Acólito de Chayula', 'La de esta guía. No habla de esbirros, pero sus llamas doblan el daño de quien las recibe, y trae a su Protector.'],

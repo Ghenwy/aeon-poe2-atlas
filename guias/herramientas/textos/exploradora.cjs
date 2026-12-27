@@ -46,7 +46,7 @@ module.exports = {
       ]
     },
     ascendencias: {
-      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
+      intro: 'El mismo ejército con cada ascendencia. En cada fila, 100 es la mejor para esa tropa, y 90 quiere decir un 10 % menos. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
       columnas: [['rastreadora', 'Rastreadora'], ['tiradora', 'Tiradora']],
       textos: [
         ['Rastreadora', 'La de esta guía. Buscador de caminos es lo único de toda la clase que hace más fuerte a un ejército. No habla de esbirros: te acerca a ellos en el árbol y te da seis puntos. El Camino del guerrero, la otra opción, da los mismos puntos y el mismo ejército, pero te deja con un tercio menos de escudo de energía.'],

@@ -77,7 +77,7 @@ module.exports = {
       ]
     },
     ascendencias: {
-      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
+      intro: 'El mismo ejército con cada ascendencia. En cada fila, 100 es la mejor para esa tropa, y 90 quiere decir un 10 % menos. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
       columnas: [['titan', 'Titán'], ['herrero', 'Herrero de Kitava'], ['adalid', 'Adalid de guerra']],
       textos: [
         ['Titán', 'No habla de esbirros, habla de pasivas pequeñas. Y un árbol de esbirros está hecho de ellas. Los otros cuatro puntos son para ti: un 15 % más de vida y un golpe que a veces se repite.'],
@@ -126,7 +126,7 @@ module.exports = {
       debil: [SIN_PROBAR, PRECIO, 'Andando es de los ejércitos más flojos de la web. Lo suyo es estar delante y aguantar.', CON_ESTANDARTE, PEGAR, DESPACIO, INTELIGENCIA]
     },
     'guerrero-herrero': {
-      nombre: 'La forja de terracota', asc: 'Warrior3', tipo: 'espectros', prueba: 'propia', tropa: 'Soldados de terracota', para: 'Quieres más soldados, y que la ascendencia te resuelva la armadura y buena parte de las resistencias.',
+      nombre: 'La forja de terracota', asc: 'Warrior3', aCambio: 'Aquí, a cambio, un arma pelea a tu lado sin gastar Espíritu y tienes casi resueltas las resistencias.', tipo: 'espectros', prueba: 'propia', tropa: 'Soldados de terracota', para: 'Quieres más soldados, y que la ascendencia te resuelva la armadura y buena parte de las resistencias.',
       resumen: '{uds:terracota} soldados de barro, uno más que el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias.',
       uso: 'En la clasificación hay 1.314 Herreros de Kitava. El 72 % lleva Obra maestra del herrero y 133 usan el arma viviente, pero solo cuatro llevan el Enjambre voraz. Tampoco hemos encontrado ninguna guía de este ejército: es cuenta nuestra.',
       fuentes: [ninja('class=Smith+of+Kitava', 'Herreros de Kitava', '26-12-2026'), DB('Tribute_to_Utula', 'Tributo a Utula'), DB('Living_Weapon', 'Arma viviente'), DB('Coal_Stoker', 'Carbonero'), DB('Earthshatter', 'Foco sísmico'), DB('War_Banner', 'Estandarte de guerra'), DB('Daressos_Passion', 'Pasión de Daresso'), DB('Rune_of_Renown', 'Runa de renombre'), WIKI, cc('warrior'), SUBIR],
