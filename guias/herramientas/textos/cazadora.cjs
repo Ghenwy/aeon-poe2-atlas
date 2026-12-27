@@ -27,7 +27,7 @@ const PIEZAS = {
   'Primer anillo': { inv: 'Ring1', es: 'Raro del Génesis con crítico', base: ['Signet Wombgift'], t: 'Daño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases.' },
   'Segundo anillo': { inv: 'Ring2', es: 'Raro del Génesis con velocidad', base: ['Signet Wombgift'], t: 'Daño y velocidad de esbirros, y resistencias.' },
   Cinturón: { inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva.' + COLATERAL },
-  Joyas: { es: 'Zafiros raros', base: ['Sapphire'], t: 'Huecos en la ruta final: {joyas}. Busca daño, velocidad y daño crítico de esbirros. Son muchos: si aún no tienes con qué llenarlos, deja para el final los últimos tramos del árbol. La Exigencia del Soberano pálido con Afinidad de liderazgo mayor es para más adelante: pide siete piezas con mejoras de esbirros, y entonces puedes ungir Señor de la guerra líder.' }
+  Joyas: { es: 'Zafiros raros', base: ['Sapphire'], t: 'Huecos en la ruta final: {joyas}. Busca daño, velocidad y daño crítico de esbirros. Son muchos: si aún no tienes con qué llenarlos, deja para el final los últimos tramos del árbol. La Exigencia del Soberano pálido con Afinidad de liderazgo superior es para más adelante: pide siete piezas con mejoras de esbirros, y con esta lista llevas seis. Con las siete puedes ungir Señor de la guerra líder.' }
 };
 const equipo = (cambios = {}) => Object.entries({ ...PIEZAS, ...cambios }).map(([k, o]) => ({ h: k.replace(/^(Primer|Segundo) a/, 'A'), ...o }));
 
