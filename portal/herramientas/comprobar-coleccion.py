@@ -131,7 +131,8 @@ def comprobar_portada(t, reducido):
     assert t.locator('#tablas ol:visible').count() == (1 if una else 3)
     if una:
         t.locator('#medida button', has_text='Contra jefes').click()
-        assert t.locator('#tablas .jefe').is_visible() and t.locator('#tablas ol:visible').count() == 1
+        t.locator('#tablas .jefe').wait_for()
+        assert t.locator('#tablas ol:visible').count() == 1
     # El ejército se levanta solo al poco de abrir. Después, la flecha los enseña todos y vuelve al primero.
     t.wait_for_function("document.querySelector('#espiritu').value !== '0'")
     vistos = {}
@@ -180,7 +181,7 @@ with sync_playwright() as p:
         for modo in modos:
             for pagina, usar in PAGINAS.items():
                 t = browser.new_page(viewport={'width':ancho,'height':940}, reduced_motion=modo)
-                t.set_default_timeout(9000)
+                t.set_default_timeout(30000)  # la máquina de GitHub se queda a veces diez segundos parada
                 if 'MOTOR' in os.environ:  # aquí se prueba el uso, y sin gráfica las luces solo hacen esperar
                     t.add_init_script("localStorage.setItem('aeon-luces', 'apagadas')")
                 fallos = []
