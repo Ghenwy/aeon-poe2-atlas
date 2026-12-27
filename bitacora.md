@@ -851,3 +851,13 @@ Con esto, todos los personajes, toda la tropa y las quince criaturas de la lista
 **Safari.** La comprobación de la portada en WebKit fallaba de vez en cuando, y subir la espera de 9 a 30 segundos no lo arregló. Repitiendo el paseo por los 23 ejércitos en GitHub se vio que el proceso del navegador se caía solo, siempre en el mismo sitio de su propio código, con memoria de sobra. Sin la escena no se cayó en 100 paseos; con ella, 10 de 401. En cada cambio rehacíamos todas las figuras, también las que seguían en pie. Ahora se quedan: 119 lienzos al abrir en lugar de 323, los mismos píxeles, y una caída en 270 paseos.
 
 **Sin comprobar.** Ninguna de las seis se ha comparado con la criatura en partida. Las caídas se han visto en el WebKit de pruebas para Linux, no en un iPhone.
+
+## 27-12-2026 · Fuera las versiones viejas
+
+**Decisión.** Quedarse solo con lo actual. De PathFinder se guardan la versión en uso y la anterior, y cada hilo borra su compilación y su worktree cuando su trabajo está integrado. La norma está en [AGENTS.md](AGENTS.md).
+
+**Hecho.** La carpeta de trabajo ha pasado de 24 GB a 9. Casi todo eran restos de compilar. También han salido 21 programas de ensayo, dos copias antiguas del proyecto, cinco worktrees y 49 ramas locales ya publicadas o superadas.
+
+**Comprobado.** Las 15 ramas que no estaban enteras en GitHub se guardaron antes en un archivo local y se recuperaron todas en un repositorio vacío.
+
+**Se queda.** El código de la v6.2.1 y la v6.3 que no llegó a Git, y los filtros 1.0.1a y 1.0.3, que usan las pruebas.
