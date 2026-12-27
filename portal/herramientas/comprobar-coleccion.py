@@ -90,30 +90,55 @@ def comprobar_coleccion(t, reducido):
     t.locator('#conjunto summary').click()
 
 
-def comprobar_indice(t, reducido):
-    # Al lado en el PC. En lo demás, detrás de un botón que dice en qué parte estás
-    boton, lista = t.locator('.aqui'), t.locator('.espina')
+def comprobar_ejercitos(t, reducido):
+    # Al llegar, la lista para elegir y ninguna guía
+    boton, espina = t.locator('.aqui'), t.locator('.espina')
     estrecha = t.viewport_size['width'] < 1380
-    aqui = "document.querySelector('.espina [aria-current]')?.textContent === '%s'"
-    assert lista.locator('a', has_text='Gemas').count() == 1  # solo cuenta la guía que se ve
-    assert lista.is_visible() != estrecha
+    assert t.locator('.candidatos li:visible').count() == 10 and t.locator('.build:visible').count() == 0
+    assert espina.is_visible() != estrecha
+    # Eliges uno y sale el suyo solo, con lo largo plegado
+    t.locator('.candidatos a[href="#bruja-tormenta"]').first.click()
+    t.locator('#bruja-tormenta').wait_for()
+    assert t.locator('.build:visible').count() == 1 and not t.locator('.candidatos').is_visible()
+    assert t.locator('.tema[open]').count() == 0
+    # El índice: al lado en el PC; en lo demás, detrás de un botón que dice en qué parte estás. Abre el tema al que lleva
     if estrecha:
         assert not boton.is_visible()  # no tapa la entrada
-        t.evaluate("document.getElementById('nucleo').scrollIntoView()")
+        t.evaluate("document.getElementById('tema-aguante').scrollIntoView()")
         boton.click()
-        assert lista.is_visible()
-    lista.locator('a', has_text='Gemas').click()
-    t.wait_for_function(aqui % 'Gemas')
-    assert t.url.endswith('#bruja-tormenta-gemas')
+        assert espina.is_visible()
+    gemas = espina.locator('a:visible', has_text='Gemas')
+    assert gemas.count() == 1  # solo cuenta la guía que se ve
+    gemas.click()
+    t.locator('#bruja-tormenta-gemas').wait_for()
+    t.wait_for_function("document.querySelector('.espina [aria-current]')?.textContent === 'Gemas'")
     if estrecha:
-        assert boton.inner_text() == 'Gemas' and not lista.is_visible()
-    t.evaluate("location.hash = 'bruja-liche-objetos'")  # un enlace a una parte de otra guía
-    t.wait_for_function(aqui % 'Qué objetos necesitas')
-    assert t.locator('#bruja-liche').is_visible() and not t.locator('#bruja-tormenta').is_visible()
+        assert boton.inner_text() == 'Gemas' and not espina.is_visible()
+    # Un enlace a una parte de otra guía abre su tema, y sigue abierto el que mirabas, para comparar
+    t.evaluate("location.hash = 'bruja-liche-objetos'")
+    t.locator('#bruja-liche-objetos').wait_for()
+    assert not t.locator('#bruja-tormenta').is_visible() and t.locator('#bruja-liche-gemas').is_visible()
     gema = t.locator('#bruja-liche-gemas [data-en]').first
     espanol = gema.inner_text()
     t.locator('#bruja-liche [data-nombres]').click()
     assert gema.inner_text() == gema.get_attribute('data-en') != espanol
+    # Y se vuelve a la lista
+    t.locator('.volver a').click()
+    t.locator('.candidatos').wait_for()
+    assert t.locator('.build:visible').count() == 0
+
+
+def comprobar_manual(t, reducido):
+    # Cerrado del todo al llegar. Un enlace de antes, de cuando esto estaba en Objetos, acaba aquí y con su tema abierto
+    assert t.locator('.tema[open]').count() == 0
+    t.goto(t.url.replace('manual.html', 'objetos.html') + '#comprar', wait_until='load')
+    t.wait_for_url('**/guias/manual.html#comprar')
+    t.locator('#comprar').wait_for()
+    assert t.locator('.tema[open]').count() == 1
+    todo = t.locator('[data-temas]', has=t.locator('#tema-comprar')).locator('[data-abre-todo]')
+    todo.click()
+    t.locator('[data-abre-todo]', has_text='Cerrar todo').wait_for()
+    assert t.locator('#yunque').is_visible()
 
 
 def recargar_con(t, guardado):
@@ -125,6 +150,7 @@ def recargar_con(t, guardado):
 def comprobar_nivel(t, reducido):
     # La ficha «A tu nivel»: el nivel sale de lo que guardó el optimizador y se puede cambiar
     recargar_con(t, """localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Druid', nivel: 41, cuando: '2026/12/26 19:00:00' }] }))""")
+    t.locator('.candidatos a[href="#druida-hormiguero"]').first.click()
     ficha = t.locator('#druida-hormiguero-nivel')
     nivel, origen = ficha.locator('output').inner_text(), ficha.locator('.origen').inner_text()
     assert nivel == '41' and 'tu personaje' in origen, (nivel, origen)
@@ -188,7 +214,7 @@ def comprobar_portada(t, reducido):
 
 PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None,
-    'guias/index.html': None, 'guias/clases/bruja.html': comprobar_indice, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
+    'guias/index.html': None, 'guias/clases/bruja.html': comprobar_ejercitos, 'guias/manual.html': comprobar_manual, 'guias/espectros.html': None, 'guias/metodo.html': None, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
     'pathfinder/lab.html': None,
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])

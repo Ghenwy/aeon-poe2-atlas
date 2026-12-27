@@ -1,5 +1,5 @@
 // Lo que el 27-12-2026 se mudó al manual. Quien llegue con un enlace de antes acaba en su sitio nuevo
-(() => { const id = location.hash.slice(1); if (['comprar', 'gemas', 'genesis', 'uncion', 'espiritu', 'build', 'filtro'].includes(id) && !document.getElementById(id)) location.replace('manual.html#' + id); })();
+(() => { const id = location.hash.slice(1); if (['comprar', 'gemas', 'genesis', 'uncion', 'espiritu', 'build', 'filtro'].includes(id) && !document.getElementById(id)) location.replace((location.pathname.includes('/clases/') ? '../' : '') + 'manual.html#' + id); })();
 // La lista de objetos enseña una etapa cada vez y se acuerda de la tuya en todas las guías. Sin JavaScript se ven las tres seguidas.
 (() => {
   const CLAVE = 'aeon-etapa', listas = [...document.querySelectorAll('[data-equipo]')], etapas = ['campana', 'mapas', 'final'];
@@ -40,7 +40,8 @@
   const pon = (n, guia) => { nivel = Math.max(1, Math.min(tope, n)); delJuego = false; try { localStorage.setItem(CLAVE, JSON.stringify({ ...lee(CLAVE), [clase]: { nivel, guia, cuando: Date.now() } })); } catch {} pinta(); };
   for (const { e, cifras } of fichas) {
     const { id } = e.closest('.build'); e.querySelector('input').addEventListener('input', ev => pon(+ev.target.value, id)); for (const b of e.querySelectorAll('[data-p]')) b.onclick = () => pon(nivel + +b.dataset.p, id);
-    e.querySelector('[data-ver]').onclick = () => { const arbol = document.getElementById(e.id.replace(/nivel$/, 'arbol')), r = arbol.querySelector('input[type=range]'); r.value = cifras[nivel - 1][0]; r.dispatchEvent(new Event('input')); arbol.scrollIntoView(); };
+    // El árbol va plegado, y sin tamaño no se dibuja: primero se abre
+    e.querySelector('[data-ver]').onclick = () => { const arbol = document.getElementById(e.id.replace(/nivel$/, 'arbol')), r = arbol.querySelector('input[type=range]'); arbol.closest('details').open = true; window.montarVisores(); r.value = cifras[nivel - 1][0]; r.dispatchEvent(new Event('input')); arbol.scrollIntoView(); };
   }
   pinta();
 })();

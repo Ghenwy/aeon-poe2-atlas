@@ -138,7 +138,8 @@
         i === aqui ? li.firstChild.setAttribute("aria-current", "true") : li.firstChild.removeAttribute("aria-current");
       });
       boton.textContent = hitos[aqui]?.textContent ?? "En esta página";
-      nav.classList.toggle("a-mano", aqui >= 0);
+      // Arriba del todo taparía lo primero que se lee
+      nav.classList.toggle("a-mano", aqui >= 0 && scrollY > innerHeight * 0.35);
     };
     const abrir = (si) => {
       nav.classList.toggle("abierta", si);
