@@ -1,7 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id), guia = (id) => `../guias/clases/${ATLAS.builds[id].clase}.html#${id}`;
 
-  /* Escena y panel, con los ejércitos que ya tienen las tres medidas. Se empieza por el que diga ?e=, por el tuyo o por el de fuego, y se pasa revista con las flechas. */
+  /* Escena y panel, con los ejércitos que ya tienen las cuatro medidas. Se empieza por el que diga ?e=, por el tuyo o por el de fuego, y se pasa revista con las flechas. */
   const ids = ATLAS.clases.flatMap((c) => c.builds).filter((id) => Ejercito.MEDIDAS.every(([k]) => ATLAS.builds[id][k] !== null));
   const lee = (clave) => { try { return JSON.parse(localStorage.getItem(clave)) || {}; } catch { return {}; } };
   /* Por dónde ibas: el nivel que pusiste en una guía o el de tu personaje en el optimizador, lo último de los dos */
@@ -20,14 +20,14 @@
   // El ejército se levanta una sola vez, cuando ya se ha leído el título.
   setTimeout(mando.llenar, 700);
 
-  /* Todos en cada medida, ordenados. El que señalas se enciende en las tres columnas. */
-  const QUE = { campana: "Lo que mata andando hacia el nivel 45.", andando: "Con el ejército terminado. Tú solo caminas.", jefe: "Con ofrenda, órdenes y todo lo que lanzas." };
+  /* Todos en cada medida, ordenados. El que señalas se enciende en las cuatro columnas. */
+  const QUE = { campana: "Lo que mata andando hacia el nivel 45.", andando: "Con el ejército terminado. Tú solo caminas.", grupo: "En mapas, cuánto evita que te peguen.", jefe: "Con ofrenda, órdenes y todo lo que lanzas." };
   $("tablas").innerHTML = Ejercito.MEDIDAS.map(([k, n]) => `<div class="${k}"><h3>${n}</h3><p>${QUE[k]}</p><ol>${[...ids].sort((a, b) => ATLAS.builds[b][k] - ATLAS.builds[a][k]).map((id) => `<li><a href="${guia(id)}" data-id="${id}" style="--v:${ATLAS.builds[id][k]}%"><span>${ATLAS.builds[id].n} <small>${Ejercito.clase(ATLAS.builds[id])}</small></span><b>${ATLAS.builds[id][k]}</b></a></li>`).join("")}</ol></div>`).join("");
   const filas = [...$("tablas").querySelectorAll("a")], señalar = (id) => filas.forEach((a) => a.classList.toggle("vista", a.dataset.id === id));
   for (const a of filas) for (const suceso of ["pointerenter", "focus"]) a.addEventListener(suceso, () => señalar(a.dataset.id));
   $("tablas").addEventListener("pointerleave", () => señalar(null));
-  // Donde no caben a la vez, tres listas de veintidós son cuatro pantallas de móvil: sale una, la que elijas.
-  const columnas = [...$("tablas").children], botones = Ejercito.MEDIDAS.map(([k, n]) => Object.assign(document.createElement("button"), { type: "button", textContent: n, onclick: () => ver(k) }));
+  // Donde no caben a la vez, cuatro listas de veinticuatro son seis pantallas de móvil: sale una, la que elijas.
+  const columnas = [...$("tablas").children], botones = Ejercito.MEDIDAS.map(([k, n]) => Object.assign(document.createElement("button"), { type: "button", textContent: n.replace("Contra g", "G").replace("Contra j", "J"), onclick: () => ver(k) }));
   function ver(k) {
     columnas.forEach((c) => c.classList.toggle("fuera", !c.classList.contains(k)));
     botones.forEach((b, i) => b.setAttribute("aria-pressed", Ejercito.MEDIDAS[i][0] === k));

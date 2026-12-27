@@ -38,14 +38,14 @@
 .parte .menor{max-width:none}
 
 /* Todos los ejércitos en cada medida */
-.ranking{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,58px);margin-bottom:26px}
+.ranking{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.2vw,32px);margin-bottom:26px}
 .medida{display:none;margin-bottom:18px}
 .ranking h3+p{margin-top:4px;color:var(--ceniza);font-size:17px}
 .ranking ol{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--veta)}
 .ranking a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:7px 12px 9px;color:var(--hueso);text-decoration:none;border-bottom:1px solid #26312e;
   background:linear-gradient(90deg,color-mix(in srgb,var(--s) 20%,transparent),color-mix(in srgb,var(--s) 46%,transparent)) 0/var(--v) 100% no-repeat;transition:background-color .2s}
 .ranking b{font-variant-numeric:lining-nums tabular-nums}.ranking small{margin-left:.3em}
-.ranking li:first-child a{padding-block:12px 14px;font:600 27px/1.1 var(--texto)}.ranking li:first-child b{font:560 40px/.8 var(--titulo)}
+.ranking li:first-child a{padding-block:12px 14px;font:600 24px/1.1 var(--texto)}.ranking li:first-child b{font:560 36px/.8 var(--titulo)}
 .ranking a:is(:hover,.vista){background-color:#e2bf8424;color:var(--oro)}
 
 /* Índice de clases sobre el árbol */
@@ -91,10 +91,13 @@
 .puerta{position:relative;min-height:min(640px,86vh);display:grid;align-items:center;background:linear-gradient(90deg,#060b0be0,#060b0b66 45%,transparent 70%),var(--vista) 70% 50%/cover #060b0b}
 .puerta .dentro{padding:80px 0}.puerta p{margin:18px 0 26px;max-width:38ch;text-shadow:0 1px 10px #000}.puerta p+p{margin-top:-12px}
 
+/* Cuatro listas de veinticuatro no caben por debajo de aquí: sale la que elijas */
+@media (max-width:1200px){
+  .ranking{grid-template-columns:1fr}.medida{display:flex}.ranking>.fuera,.con-raton{display:none}
+}
 @media (max-width:1000px){
   .mando{grid-template-columns:112px 1fr}.mando .tropas{grid-column:1/-1;margin-top:6px}.tropas{grid-auto-rows:104px}
-  .parte,.ranking{grid-template-columns:1fr}.mando .parte{grid-column:1/-1}
-  .medida{display:flex}.ranking>.fuera,.con-raton{display:none}
+  .parte{grid-template-columns:1fr}.mando .parte{grid-column:1/-1}
   .eleccion .dentro{grid-template-columns:1fr}.suelo{grid-template-columns:1fr 1fr}.camino li{grid-template-columns:1fr}
   .eleccion .lienzo{order:-1;top:0;height:54svh;margin:0 calc(-1*var(--canal));z-index:1;background:radial-gradient(#13201f,var(--noche) 78%)}
 }

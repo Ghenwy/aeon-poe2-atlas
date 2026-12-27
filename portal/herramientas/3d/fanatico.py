@@ -66,42 +66,6 @@ ORO_, SANGRE = (.30,.170,.048), (.110,.010,.012)
 cenefa(faldon, [(.60,.615,ORO_,False), (.63,.72,SANGRE,True), (.735,.75,ORO_,False), (.765,.855,ORO_,True), (.875,.89,SANGRE,False)], 6)
 pellejo = tela('pellejo', (.150,.080,.042), (.045,.020,.012), .74)
 
-def carne_viva():
-    """Músculo sin piel: la fibra sigue a cada haz y blanquea en los tendones. Brilla, que está húmedo."""
-    m = bpy.data.materials.new('músculo')
-    t_, l = mat.nodos(m)
-    b, N = t_['Principled BSDF'], mat.N
-    fi, te, tc = N(t_, 'ShaderNodeAttribute', attribute_name='fibra'), N(t_, 'ShaderNodeAttribute', attribute_name='tendon'), N(t_, 'ShaderNodeTexCoord')
-    h = N(t_, 'ShaderNodeTexNoise', inp={'Scale': 1, 'Detail': 4, 'Roughness': .55})
-    l.new(fi.outputs['Vector'], h.inputs['Vector'])
-    g = N(t_, 'ShaderNodeTexNoise', inp={'Scale': 9, 'Detail': 5, 'Roughness': .6})
-    l.new(tc.outputs['Object'], g.inputs['Vector'])
-    c = mat.rampa(t_, (.28,(.050,.003,.003)), (.46,(.185,.010,.007)), (.60,(.330,.030,.018)), (.76,(.500,.150,.100)))
-    l.new(h.outputs['Fac'], c.inputs[0])
-    q = N(t_, 'ShaderNodeMath', operation='MULTIPLY_ADD')
-    l.new(te.outputs['Fac'], q.inputs[0]); q.inputs[1].default_value = .42; l.new(h.outputs['Fac'], q.inputs[2])
-    f = mat.rampa(t_, (.80,(0,0,0)), (1.0,(.85,.85,.85)))
-    l.new(q.outputs[0], f.inputs[0])
-    mx = N(t_, 'ShaderNodeMix', data_type='RGBA')
-    l.new(f.outputs[0], mx.inputs[0]); l.new(c.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (.400,.215,.140,1)
-    ma = mat.rampa(t_, (.30,(.45,.40,.40)), (.62,(1,1,1)))
-    l.new(g.outputs['Fac'], ma.inputs[0])
-    ao = N(t_, 'ShaderNodeAmbientOcclusion', samples=8, inp={'Distance': .035})
-    ho = mat.rampa(t_, (.25,(.16,.05,.05)), (.85,(1,1,1)))
-    l.new(ao.outputs['AO'], ho.inputs[0])
-    x = mx.outputs[2]
-    for k in (ma, ho):
-        mu = N(t_, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mu.inputs[0].default_value = 1
-        l.new(x, mu.inputs[6]); l.new(k.outputs[0], mu.inputs[7]); x = mu.outputs[2]
-    l.new(x, b.inputs['Base Color'])
-    r = N(t_, 'ShaderNodeMapRange', inp={'From Min': .3, 'From Max': .7, 'To Min': .24, 'To Max': .50})
-    l.new(g.outputs['Fac'], r.inputs['Value']); l.new(r.outputs[0], b.inputs['Roughness'])
-    b.inputs['Coat Weight'].default_value, b.inputs['Coat Roughness'].default_value = .25, .16
-    b.inputs['Subsurface Weight'].default_value, b.inputs['Subsurface Scale'].default_value = .08, .4
-    b.inputs['Subsurface Radius'].default_value = (.015,.004,.003)
-    bp = N(t_, 'ShaderNodeBump', inp={'Strength': .75, 'Distance': .0035})
-    l.new(h.outputs['Fac'], bp.inputs['Height']); l.new(bp.outputs[0], b.inputs['Normal'])
-    return m
 musculo = carne_viva()
 
 # ---------- cuerpo: el del guerrero, con cada músculo por separado encima
@@ -329,7 +293,7 @@ else:
         for li in p.loop_indices: l.data[li].uv = uv[o.data.loops[li].vertex_index]
     o.modifiers.new('g', 'SOLIDIFY').thickness = .005
     for k in range(9): tubo([alto_+x_*(-.30+.075*k)+y_*(.021*math.cos(a))+V((0,0,.021*math.sin(a))) for a in [math.tau*j/10 for j in range(11)]], .0085, soga, n=22, seg=6, plano=.5)
-    centro_ = vs[57*(nu+1)+nu//2]-y_*.016
+    centro_ = vs[57*(nu+1)+nu//2]-y_*.046
     M = T(centro_)@base(-y_+V((0,0,.10)), V((0,0,1))).to_4x4()@Matrix.Scale(1.9,4)
     pieza(M, [(.001,.010),(.022,.009),(.026,.004),(.040,.004),(.046,.009),(.054,.006),(.056,-.003),(.001,-.006)], oro, 44, .001)
     for k in range(16): filo([(-.0085,.052),(0,.090 if k%2 == 0 else .072),(.0085,.052)], .004, oro if k%2 == 0 else viejo, M@rot(90,0,0)@rot(0,22.5*k,0), .4)

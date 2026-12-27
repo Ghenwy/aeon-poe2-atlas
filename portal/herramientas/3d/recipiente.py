@@ -2,6 +2,8 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bestia import *
+import lib
+lib.HOLGURA = 1.36  # de espaldas, la cola se acerca a la cámara
 
 i, spp, esc = [f(x) for f, x in zip((int, int, float), argumentos())]
 s = Bestia(-40, i+61)

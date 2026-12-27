@@ -2,6 +2,27 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Guías que no abruman, y criaturas que giran
+
+### Guías
+
+- **Cada página de clase enseña solo el ejército que eliges.** Primero, la lista de los suyos; al tocar uno, su guía y nada más. La de [Bruja](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html) medía 49 pantallas de móvil y ahora mide cinco.
+- **Lo largo va plegado por temas**: cómo se juega, gemas, equipo, árbol y ejército. Cerrado, cada tema dice en una línea qué hay dentro. Al cambiar de ejército siguen abiertos los mismos, para que compares.
+- **Diez ejércitos por clase como mucho, ordenados por su nota media.** Si uno no entra pero es el mejor en algo, sale aparte, entre los especialistas, y dice en qué.
+- **Nueva página, [Cómo se hace](https://ghenwy.github.io/aeon-poe2-atlas/guias/manual.html).** Cargar una guía en el juego, poner el filtro, tallar gemas, juntar Espíritu, abrir la ascendencia, comprar, forjar, el Árbol del Génesis y ungir. Es lo que vale para cualquier ejército, contado una sola vez. Antes se repetía en cada guía.
+- [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html), [Espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html), [Método](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html) y el índice de guías van plegados igual. Los enlaces antiguos siguen llevando a su sitio.
+
+### Portal · 0.20.0
+
+- **Arrastra una criatura del [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html#coleccion) y la verás por todos lados.** Con el dedo o con el ratón, y al soltarla sigue un poco. «Girar» le da una vuelta entera. Los ojos y el fuego siguen brillando mientras se mueve, y la peana señala hacia dónde mira.
+- Cada vuelta pesa menos de 1 MB y solo se descarga cuando la pides.
+- Con las dos flechas de arriba pasas de una criatura a otra sin bajar hasta los retratos.
+- **El Especialista filocortante ya tiene figura y [ficha](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html?ficha=filocortante#coleccion)**: capucha de oro en punta, penacho y cuatro hojas de acero donde tuvo los brazos y las piernas. Con él, todos los de la [lista de espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) tienen cuerpo.
+- **La avispa ninfa se ha rehecho de arriba abajo**: patas de hueso con las puntas manchadas, dos hoces con sierra y el aguijón doblado sobre el lomo. En ámbar si es salvaje, en verde si la has domado y en violeta si es un espectro.
+- **«¿Quién pega más?» tiene una cuarta lista, «Contra grupos»**, con los veinticuatro ejércitos. En el móvil sale la que elijas.
+- Al compartir la lista de espectros, el enlace los enseña a ellos.
+- **Fuera las dos primeras guías de Bruja**, la de nivel 50 y la Legión de fuego vieja. Eran de una partida concreta y confundían. Lo que valía está en la [Legión de fuego](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-fuego) de ahora.
+
 ## 27-12-2026 · Que cada golpe dé también a los de al lado
 
 ### Guías
@@ -12,6 +33,14 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Legión vaal y Hueste impía, para mapas:** si los grupos te llegan antes de que estallen las granadas, cambia el Desgarrador suelto y una Guardia por dos Magos de escarcha. Les queda alrededor de una cuarta parte menos de tiempo para pegarte. La guía de Frost Thunder trae los pasos siguientes: cuántos magos y cuántas Guardias en cada uno, y cómo queda contra grupos y contra jefes. También dice ya dónde se captura su Fanático de caos.
 - **«Cómo aguantas tú» cuenta la resistencia al caos.** Los actos no te la bajan, y al escudo de energía el caos le quita el doble. Solo lo decía el Monje.
 
+## 27-12-2026 · PathFinder para Windows ya se instala
+
+### PathFinder · 0.1.0-alpha.14
+
+- **Descargas un instalador en español.** No pide permisos de administrador, deja AEON en el menú Inicio y se quita desde la lista de aplicaciones de Windows. Tu progreso se conserva si vienes del ZIP, que sigue disponible.
+- **Si lo abres dos veces, vuelve la ventana que ya tenías.** Antes quedaban dos y una no guardaba lo que marcabas.
+- El programa y el instalador enlazan el código en GitHub. Sigue sin ir firmado, así que Windows avisa al abrirlo. [Todos los cambios](pathfinder/CHANGELOG.md).
+
 ## 27-12-2026 · Frost Thunder, para que los grupos no te toquen
 
 ### Guías
@@ -20,9 +49,15 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Una medida nueva, «Contra grupos», en la página de la Bruja.** Las otras miden a un enemigo suelto, y en mapas vienen de doce en doce. Simulamos cada pelea golpe a golpe y contamos cuánto tiempo tienen para pegarte antes de morir o de congelarse. [Cómo se hace](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html#medidas).
 - **El aquelarre ya congela de verdad.** Sus Magos de escarcha llevaban Concentración elemental, que no les deja congelar. En su sitio van Proyectiles pesados II.
 
-### Portal
+### Portal · 0.19.0
 
 - La portada cuenta ya veinticuatro ejércitos, diez de ellos de Bruja.
+- **Al elegir un ejército de la Bruja, la portada enseña también cómo se defiende contra grupos.** Las otras tres barras miden a un enemigo suelto, y con ellas solas Frost Thunder parecía la peor.
+
+### PathFinder
+
+- Ir en barco a Ngakanu antes de tiempo ya no da por hecha La excavación ni por perdidas las mejoras del acto IV. Si te había pasado, se corrige sola la próxima vez que lea tu registro. Funciona ya en la web; al programa llega con su próxima versión.
+- En el móvil, la página no da un salto al terminar de cargar.
 
 ## 27-12-2026 · La armadura que completa la mejora más cara
 
@@ -32,10 +67,6 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Cómo saber si una pieza cuenta**, sin salir del juego: con Alt, encima del nivel del modificador. Está en [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#exigencia).
 - «Qué mejora sube más» incluye **otra joya, engarzada en los guantes** con Epifanía de Cadigan: entre un 1,7 y un 3,5 % más de daño por 12 orbes de caos.
 - Si te sobra una resistencia y te falta otra, los flujos la cambian. Y mientras no tengas la Mirada de Amanamu, la Runa de la persecución de Farrul da un 5 % de velocidad de movimiento desde el nivel 50.
-
-### Portal · 0.18.2
-
-- Solo cambian las guías.
 
 ## 27-12-2026 · Una misión del acto 4 que te hace aguantar una cuarta parte más
 

@@ -170,3 +170,14 @@ test('Every permanent reward has a place in the order and turns up in time',()=>
   const {total,ahead}=Left.review({visited:[],status:{}},null);
   assert.deepEqual([total,ahead],[Permanents.list.length,Permanents.list.length]);
 });
+
+test('An island before its time is not a step forward',()=>{
+  const profile={status:{},visited:['bank','town','kingsmarch'],hero:7,whole:true},catalog=Permanents.list;
+  const behind=here=>zones(Left.review(Left.standing(profile,here),here,catalog).behind);
+  assert.deepEqual(behind('ngakanu'),[]);
+  assert.deepEqual(behind('excavation'),['journey','halls','eye','whakapanu','prison']);
+  // Once the story has been there, or with the zone chosen by hand, it counts.
+  for(const more of [{visited:[...profile.visited,'ngakanu']},{hero:undefined}])
+    assert.ok(Left.standing({...profile,...more},'ngakanu').visited.includes('ngakanu'));
+  assert.deepEqual(profile.visited,['bank','town','kingsmarch']);
+});

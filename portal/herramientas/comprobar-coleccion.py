@@ -25,7 +25,7 @@ for nombre, m in modelos.items():
 POSES = {
     **{k: [k + '0', k + '1'] for k in ('escarcha', 'guerrero', 'guardia', 'enjambre', 'bruto', 'clerigo', 'tormenta', 'tirador', 'zombi', 'saqueador', 'colmillo', 'cosechador', 'fanatico', 'orok', 'cultista', 'cangrejo', 'avispon', 'subordinado', 'protector')},
     'piromanos': [f'piro{i}' for i in range(6)], 'segador': ['desgarrador0', 'desgarrador1'], 'hormigas': ['hormiga0', 'hormiga1'], 'lobos': ['lobo1', 'lobo0'],
-    'rompecostillas': ['rompecostillas0'], 'portaestandarte': ['portaestandarte0'], 'gorila': ['gorila0'], 'oso': ['oso0'], 'kelari': ['genio0'], 'sangre': ['elemental0', 'elemental1'], 'recipiente': ['recipiente0'], 'estandarte': ['estandarte0'], 'terracota': ['terracota0', 'terracota1'], 'arma': ['viviente0'], 'artilleria': ['artillero0'], 'ninfa': ['avispa0'], 'avispaB': ['avispa1'], 'avispa': ['avispa2'],
+    'rompecostillas': ['rompecostillas0'], 'filocortante': ['filocortante0'], 'portaestandarte': ['portaestandarte0'], 'gorila': ['gorila0'], 'oso': ['oso0'], 'kelari': ['genio0'], 'sangre': ['elemental0', 'elemental1'], 'recipiente': ['recipiente0'], 'estandarte': ['estandarte0'], 'terracota': ['terracota0', 'terracota1'], 'arma': ['viviente0'], 'artilleria': ['artillero0'], 'ninfa': ['avispa0'], 'avispaB': ['avispa1'], 'avispa': ['avispa2'],
     'gema': ['gema'], 'zafiro': ['zafiro'], 'cetro': ['cetro'],
 }
 
@@ -45,11 +45,16 @@ def comprobar_coleccion(t, reducido):
         t.locator('#figura').scroll_into_view_if_needed()
         t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+POSES[clave][0]+"'")
         assert t.locator('#pausa').is_visible() == (not reducido and clave != 'ninfa')
+        assert t.locator('#girar').is_visible(), clave
         for modelo in POSES[clave][1:]:
             t.locator('#pose').click()
             t.locator('#figura').scroll_into_view_if_needed()
             t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+modelo+"'")
     retratos.first.click()
+    # Las flechas pasan a la ficha de al lado, y de la primera a la última
+    for paso, ficha in (('-1', retratos.last), ('1', retratos.first)):
+        t.locator(f'[data-paso="{paso}"]').click()
+        assert ficha.get_attribute('aria-pressed') == 'true', paso
     t.locator('#figura').scroll_into_view_if_needed()
     t.wait_for_function("document.querySelector('#figura').dataset.modelo === 'escarcha0'")
     t.wait_for_timeout(180)
@@ -66,6 +71,18 @@ def comprobar_coleccion(t, reducido):
         t.wait_for_timeout(140)
         assert not cambia(), 'Pausa'
         t.locator('#pausa').click()
+    # El botón da una vuelta entera y acaba de frente. Con menos movimiento, un octavo. Arrastrándola se queda de lado
+    lado = "document.querySelector('#figura').dataset.lado"
+    t.locator('#girar').click()
+    t.wait_for_function(lado + " !== '0'")
+    if not reducido:
+        t.wait_for_function("document.querySelector('#girar').textContent === 'Girar' && " + lado + " === '0'")
+    antes, c = t.evaluate(lado), t.locator('#figura').bounding_box()
+    t.mouse.move(c['x'] + c['width'] / 2, c['y'] + c['height'] / 2)
+    t.mouse.down()
+    t.mouse.move(c['x'] + c['width'] / 4, c['y'] + c['height'] / 2, steps=5)
+    t.wait_for_function(lado + " !== '" + antes + "'")
+    t.mouse.up()
     t.locator('#conjunto summary').click()
     t.locator('#companeros.lista').wait_for()
     t.locator('#companeros').scroll_into_view_if_needed()
@@ -73,30 +90,55 @@ def comprobar_coleccion(t, reducido):
     t.locator('#conjunto summary').click()
 
 
-def comprobar_indice(t, reducido):
-    # Al lado en el PC. En lo demás, detrás de un botón que dice en qué parte estás
-    boton, lista = t.locator('.aqui'), t.locator('.espina')
+def comprobar_ejercitos(t, reducido):
+    # Al llegar, la lista para elegir y ninguna guía
+    boton, espina = t.locator('.aqui'), t.locator('.espina')
     estrecha = t.viewport_size['width'] < 1380
-    aqui = "document.querySelector('.espina [aria-current]')?.textContent === '%s'"
-    assert lista.locator('a', has_text='Gemas').count() == 1  # solo cuenta la guía que se ve
-    assert lista.is_visible() != estrecha
+    assert t.locator('.candidatos li:visible').count() == 10 and t.locator('.build:visible').count() == 0
+    assert espina.is_visible() != estrecha
+    # Eliges uno y sale el suyo solo, con lo largo plegado
+    t.locator('.candidatos a[href="#bruja-tormenta"]').first.click()
+    t.locator('#bruja-tormenta').wait_for()
+    assert t.locator('.build:visible').count() == 1 and not t.locator('.candidatos').is_visible()
+    assert t.locator('.tema[open]').count() == 0
+    # El índice: al lado en el PC; en lo demás, detrás de un botón que dice en qué parte estás. Abre el tema al que lleva
     if estrecha:
         assert not boton.is_visible()  # no tapa la entrada
-        t.evaluate("document.getElementById('nucleo').scrollIntoView()")
+        t.evaluate("document.getElementById('tema-aguante').scrollIntoView()")
         boton.click()
-        assert lista.is_visible()
-    lista.locator('a', has_text='Gemas').click()
-    t.wait_for_function(aqui % 'Gemas')
-    assert t.url.endswith('#bruja-tormenta-gemas')
+        assert espina.is_visible()
+    gemas = espina.locator('a:visible', has_text='Gemas')
+    assert gemas.count() == 1  # solo cuenta la guía que se ve
+    gemas.click()
+    t.locator('#bruja-tormenta-gemas').wait_for()
+    t.wait_for_function("document.querySelector('.espina [aria-current]')?.textContent === 'Gemas'")
     if estrecha:
-        assert boton.inner_text() == 'Gemas' and not lista.is_visible()
-    t.evaluate("location.hash = 'bruja-liche-objetos'")  # un enlace a una parte de otra guía
-    t.wait_for_function(aqui % 'Qué objetos necesitas')
-    assert t.locator('#bruja-liche').is_visible() and not t.locator('#bruja-tormenta').is_visible()
+        assert boton.inner_text() == 'Gemas' and not espina.is_visible()
+    # Un enlace a una parte de otra guía abre su tema, y sigue abierto el que mirabas, para comparar
+    t.evaluate("location.hash = 'bruja-liche-objetos'")
+    t.locator('#bruja-liche-objetos').wait_for()
+    assert not t.locator('#bruja-tormenta').is_visible() and t.locator('#bruja-liche-gemas').is_visible()
     gema = t.locator('#bruja-liche-gemas [data-en]').first
     espanol = gema.inner_text()
     t.locator('#bruja-liche [data-nombres]').click()
     assert gema.inner_text() == gema.get_attribute('data-en') != espanol
+    # Y se vuelve a la lista
+    t.locator('.volver a').click()
+    t.locator('.candidatos').wait_for()
+    assert t.locator('.build:visible').count() == 0
+
+
+def comprobar_manual(t, reducido):
+    # Cerrado del todo al llegar. Un enlace de antes, de cuando esto estaba en Objetos, acaba aquí y con su tema abierto
+    assert t.locator('.tema[open]').count() == 0
+    t.goto(t.url.replace('manual.html', 'objetos.html') + '#comprar', wait_until='load')
+    t.wait_for_url('**/guias/manual.html#comprar')
+    t.locator('#comprar').wait_for()
+    assert t.locator('.tema[open]').count() == 1
+    todo = t.locator('[data-temas]', has=t.locator('#tema-comprar')).locator('[data-abre-todo]')
+    todo.click()
+    t.locator('[data-abre-todo]', has_text='Cerrar todo').wait_for()
+    assert t.locator('#yunque').is_visible()
 
 
 def recargar_con(t, guardado):
@@ -108,6 +150,7 @@ def recargar_con(t, guardado):
 def comprobar_nivel(t, reducido):
     # La ficha «A tu nivel»: el nivel sale de lo que guardó el optimizador y se puede cambiar
     recargar_con(t, """localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Druid', nivel: 41, cuando: '2026/12/26 19:00:00' }] }))""")
+    t.locator('.candidatos a[href="#druida-hormiguero"]').first.click()
     ficha = t.locator('#druida-hormiguero-nivel')
     nivel, origen = ficha.locator('output').inner_text(), ficha.locator('.origen').inner_text()
     assert nivel == '41' and 'tu personaje' in origen, (nivel, origen)
@@ -123,14 +166,14 @@ def comprobar_nivel(t, reducido):
 def comprobar_portada(t, reducido):
     t.locator('.escena.lista').wait_for()
     assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/(escarcha|lobo|avispa)\\d_/.test(r.name))"), 'La portada carga modelos que no usa'
-    ejercitos = t.evaluate("""Object.values(ATLAS.builds).filter(b => b.campana !== null && b.andando !== null && b.jefe !== null)
+    ejercitos = t.evaluate("""Object.values(ATLAS.builds).filter(b => ['campana', 'andando', 'grupo', 'jefe'].every(k => b[k] !== null))
         .map(b => [b.n, b.ejercito.final.filas.reduce((s, f) => s + (f.t === 'osamenta' ? 0 : f.uds), 0)])""")
-    assert t.locator('#tablas li').count() == 3 * len(ejercitos)
-    # Donde no caben las tres listas, sale una y se elige cuál
-    una = t.viewport_size['width'] <= 1000
-    assert t.locator('#tablas ol:visible').count() == (1 if una else 3)
+    assert t.locator('#tablas li').count() == 4 * len(ejercitos)
+    # Donde no caben las cuatro listas, sale una y se elige cuál
+    una = t.viewport_size['width'] <= 1200
+    assert t.locator('#tablas ol:visible').count() == (1 if una else 4)
     if una:
-        t.locator('#medida button', has_text='Contra jefes').click()
+        t.locator('#medida button', has_text='Jefes').click()
         t.locator('#tablas .jefe').wait_for()
         assert t.locator('#tablas ol:visible').count() == 1
     # El ejército se levanta solo al poco de abrir. Después, la flecha los enseña todos y vuelve al primero.
@@ -171,7 +214,7 @@ def comprobar_portada(t, reducido):
 
 PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None,
-    'guias/index.html': None, 'guias/clases/bruja.html': comprobar_indice, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
+    'guias/index.html': None, 'guias/clases/bruja.html': comprobar_ejercitos, 'guias/manual.html': comprobar_manual, 'guias/espectros.html': None, 'guias/metodo.html': None, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
     'pathfinder/lab.html': None,
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])

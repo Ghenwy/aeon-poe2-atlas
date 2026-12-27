@@ -41,6 +41,7 @@
     protector: { uno: "Protector de la Llama", varios: "Protectores de la Llama", luz: "espectro", lamina: true },
     subordinado: { uno: "subordinado", varios: "subordinados", luz: "espectro", lamina: true },
     rompecostillas: { uno: "rompecostillas", varios: "rompecostillas", luz: "espectro", lamina: true },
+    filocortante: { uno: "especialista filocortante", varios: "especialistas filocortantes", luz: "espectro", lamina: true },
     portaestandarte: { uno: "portaestandarte", varios: "portaestandartes", luz: "espectro", lamina: true },
     arma: { uno: "maza viviente", varios: "mazas vivientes", luz: "brasa", fem: true, lamina: true },
     kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa", lamina: true },
@@ -99,8 +100,8 @@
   // Quién manda en la escena: el personaje de esa clase, si ya tiene figura, o la Bruja.
   const manda = (ej) => window.LEGION?.[ej.clase] ? ej.clase : "bruja";
 
-  /* Las tres medidas de las guías. 100 es el ejército más fuerte en cada una. */
-  const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["jefe", "Contra jefes"]];
+  /* Las cuatro medidas de las guías. 100 es el mejor ejército en cada una. */
+  const MEDIDAS = [["campana", "Campaña"], ["andando", "Andando"], ["grupo", "Contra grupos"], ["jefe", "Contra jefes"]];
   const medidas = (ej) => `<dl class="medidas">${MEDIDAS.filter(([k]) => ej[k] !== null).map(([k, n]) => `<div class="${k}" style="--v:${ej[k]}%"><dt>${n}</dt><dd>${ej[k]}</dd></div>`).join("")}</dl>`;
 
   window.Ejercito = { TROPAS, ETAPAS, MEDIDAS, enEscena, enRetrato, nombre, clase, lista, repartir, filasDe, orden, plan, enPie, manda, medidas };

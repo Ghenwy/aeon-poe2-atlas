@@ -1,7 +1,7 @@
 // Comprueba el portal sin navegador: lo que dicen sus páginas es lo que hay en las guías, los filtros y PathFinder.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -98,8 +98,24 @@ test('el bestiario tiene la ficha de cada figura que enlazan las guías, y dice 
   assert.ok(piden.length > 10);
   for (const clave of piden) assert.ok(fichas.includes(clave), clave);
   for (const clave of fichas) for (const tipo of ['lamina', 'retrato']) assert.ok(existsSync(join(RAIZ, `portal/img/legion/${tipo}-${clave}.webp`)), `${clave}: falta ${tipo}`);
-  const CUANTAS = {40: 'Cuarenta'};
+  const CUANTAS = {41: 'Cuarenta y una'};
   for (const f of ['portal/bestiario.html', 'portal/LEEME.md']) assert.ok(lee(f).includes(`${CUANTAS[fichas.length]} fichas`), `${f} no dice que son ${fichas.length}`);
+});
+
+// La hoja se descarga al girarla, a menudo con los datos del móvil. Y si alguien rehace la figura de frente y no la vuelta, los ojos dejan de coincidir
+test('cada criatura del bestiario se puede ver por todos lados', () => {
+  for (const f of ['datos-renders', 'datos-gira']) new Function('window', lee(`portal/js/${f}.js`))(ventana);
+  const primeras = [...lee('portal/js/coleccion.js').matchAll(/modelos: \["(\w+)"/g)].map(([, modelo]) => modelo);
+  assert.deepEqual(Object.keys(ventana.GIRA).sort(), [...primeras].sort());
+  for (const modelo of primeras) {
+    const vuelta = ventana.GIRA[modelo], pesa = statSync(join(RAIZ, `portal/img/legion/gira/${modelo}.webp`)).size;
+    assert.ok(pesa < 1e6, `${modelo} pesa ${Math.round(pesa / 1024)} KB`);
+    for (const cual of ['ojos', 'fuego']) for (const [i, p] of ventana.LEGION[modelo][cual].entries()) {
+      const lados = vuelta[cual][i];
+      assert.equal(lados.length, 3 * vuelta.n, modelo);
+      if (lados[2]) for (const k of [0, 1]) assert.ok(Math.abs(lados[k] / 1000 - p[k]) < .006, `${modelo}: ${cual} en ${lados[k] / 1000} y de frente en ${p[k]}`);
+    }
+  }
 });
 
 test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {

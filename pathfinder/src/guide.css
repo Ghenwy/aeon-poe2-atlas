@@ -10,6 +10,8 @@ h2{font-size:clamp(34px,3.4vw,50px)}h3{font-size:23px}
 small,#source,.missionHint{font-size:16px;line-height:1.35;color:var(--ceniza)}
 main p{max-width:74ch}
 #source{color:var(--alma)}
+/* Hueco de lo que escribe el guion, para que lo de debajo no salte al cargar */
+#zoneInfo:empty::before,#title:empty::before{content:'\200b'}#panelInstrument:empty{min-height:92px}
 
 /* Entrada: la ilustración, con profundidad, y la mesa de ruta apoyada en su borde */
 .hero{margin:0 calc(-1*var(--margen));min-height:clamp(420px,60svh,600px);padding-bottom:128px}
@@ -177,7 +179,7 @@ main #panelF9[aria-pressed=true]{color:var(--alma);border-color:var(--alma)}
 }
 
 /* Compacto: lo justo, al lado del juego */
-.compact .hero,.compact aside,.compact footer,.compact .secciones>a,.compact .marca,.compact .cabecera>nav,.compact .luces,.compact #clue,.compact #journal{display:none}
+.compact .hero,.compact aside,.compact footer,.compact .secciones>a,.compact #repo,.compact .marca,.compact .cabecera>nav,.compact .luces,.compact #clue,.compact #journal{display:none}
 .compact .cabecera{position:absolute;inset:7px max(2%,50% - 270px) auto auto;z-index:3;width:auto;padding:0}.compact .cabecera::before{content:none}
 .compact .fase{margin:0}
 .compact .secciones{position:static;width:min(540px,96%);margin:auto;padding:7px 0 9px;gap:0 18px;font-size:16px}

@@ -34,6 +34,7 @@
     ["Cangrejo tropical", "Espectro. Púas que congelan.", "var(--espectro)", "cangrejo"],
     ["Avispa abrumadora", "Espectro. Vuela y llega a todas partes.", "var(--espectro)", "avispon"],
     ["Subordinado", "Espectro. Salta encima una y otra vez.", "var(--espectro)", "subordinado"],
+    ["Especialista filocortante", "Espectro. Cuatro cuchillas y ningún miedo.", "var(--espectro)", "filocortante"],
     ["Rompecostillas", "Espectro. No pega: maldice.", "var(--espectro)", "rompecostillas"],
     ["Entusiasta portaestandarte", "Espectro. No pega: cura.", "var(--espectro)", "portaestandarte"],
     ["Hormiga picadora", "Espectro. Muerde sin parar.", "var(--espectro)", "hormigas"],

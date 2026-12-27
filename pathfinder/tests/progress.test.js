@@ -87,7 +87,10 @@ test('The main quest is followed through all six acts',()=>{
   assert.deepEqual(at('G3_2_2'),['mission.zicoatl','mission.core']);
   assert.deepEqual(at('G3_8'),['mission.matlan']);
   assert.deepEqual(at('G4_town'),['mission.black']);
-  assert.deepEqual(at('G4_11_1a','G4_11_1b'),['mission.excavation']);
+  // 27-12-2026, in play: sailing to a quiet Ngakanu proves nothing. The other
+  // version only exists after the Excavation.
+  assert.deepEqual(at('G4_8a','G4_11_1a'),[]);
+  assert.deepEqual(at('G4_11_1b'),['mission.excavation']);
   assert.deepEqual(at('G5_13'),[]);
   assert.deepEqual(at('G5_16'),['mission.terraces']);
   assert.deepEqual(at('G6_5'),['mission.asala','mission.doryani','mission.tavakai']);
@@ -108,4 +111,16 @@ test('A stored achievement proves its step, and a trial only where it happened',
   assert.deepEqual(from('FRAscend1@G3_10','FRAscend2@G3_10'),['mission.chaos']);
   assert.deepEqual(from('FRFiftyRareChests@G2_5_1','FRAscend3@G9_9','FRMillionGold@G1_town'),[]);
   assert.deepEqual(Progress.proven([],[],{spirit:'skip'},['FRGemSkull1@G1_12']),[]);
+});
+
+test('What the whole log does not prove is taken back, and only that',()=>{
+  // Until 0.1.0-alpha.12 a quiet Ngakanu proved the Excavation.
+  const log='el registro',run={areas:['G1_1','G1_11','G4_town','G4_11_1a','G4_10'],points:['G1_11','G4_town'],feats:['FRGemSkull1@G1_12']};
+  const status={asinia:'done',crow:'done',spirit:'done','mission.tome':'done','mission.black':'done','mission.excavation':'done','mission.eye':'done',gate:'skip'};
+  const proof={asinia:log,crow:log,spirit:log,'mission.tome':log,'mission.black':log,'mission.excavation':log};
+  assert.deepEqual(Progress.undue(run,{status,proof}),['mission.excavation']);
+  // The player, the tree and the list of missions have their own reasons.
+  for(const other of [undefined,'el árbol de pasivas','la lista de misiones'])
+    assert.deepEqual(Progress.undue(run,{status,proof:{...proof,'mission.excavation':other}}),[],other);
+  assert.deepEqual(Progress.undue({...run,areas:[...run.areas,'G4_11_1b']},{status,proof}),[]);
 });

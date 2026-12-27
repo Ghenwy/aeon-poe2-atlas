@@ -1,6 +1,25 @@
 # CHANGELOG · AEON POE2 PathFinder
 
-## Sin publicar
+## 0.1.0-alpha.14 · 27-12-2026
+
+De la alpha.9 a la alpha.13 fueron ensayos locales, con la brújula. Esta sale sin ella.
+
+### 27-12-2026 · Instalador para Windows
+
+- La descarga pasa a ser un instalador en español. No pide permisos de administrador, deja AEON en el menú Inicio y, si quieres, en el escritorio. Se quita desde la lista de aplicaciones de Windows. El ZIP sigue, para quien prefiera no instalar nada.
+- Tu progreso se conserva al pasar del ZIP al instalador, al cambiar de versión y al desinstalar. Solo se borra si lo marcas al desinstalar.
+- **Código en GitHub**, en el menú del programa, abre el repositorio en tu navegador. El instalador y la lista de aplicaciones de Windows también lo enlazan.
+- Si AEON ya está abierto, al abrirlo otra vez vuelve esa ventana. Antes se abría otra, y lo que marcabas en una de las dos no se guardaba.
+- Sigue sin ir firmado: Windows avisa al abrir el instalador. [Por qué](../docs/publicar.md#publicar-el-programa-de-windows).
+
+### 27-12-2026 · La página no salta al abrirse
+
+- En el móvil, lo que hay debajo del nombre de la zona bajaba de golpe al terminar de cargar. Ahora su hueco está reservado desde el principio.
+
+### 27-12-2026 · Ngakanu antes de tiempo no da la excavación por hecha
+
+- Ir en barco a Ngakanu antes de tiempo marcaba La excavación como hecha y daba por dejadas atrás las mejoras del acto IV. Ahora AEON distingue esa versión de la isla, y también la de Arastas.
+- Si ya te había pasado, se corrige solo la próxima vez que lea tu registro. Lo que marcas tú no se toca. [Cuándo](docs/companion.md#qué-demuestra-el-registro).
 
 ### 27-12-2026 · Lo que te dejas atrás, primero lo de tu acto
 

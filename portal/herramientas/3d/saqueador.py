@@ -42,7 +42,7 @@ par((.03,-.31,1.555), (.150,-.31,1.480), .048, .050, 5)
 par((.135,-.29,1.37), (.098,-.29,1.13), .074, .056, 7)
 for x in (-1,1):
     s.bola((x*.228,-.32,1.445), .084)
-    s.bola((x*.082,-.430,1.372), .080, (1.12,.55,.80))
+    s.bola((x*.078,-.404,1.400), .096, (1.12,.50,.98))
     for k, z in enumerate((1.262,1.188,1.112)): s.bola((x*.038,-.428+.010*k,z), .038, (1,.52,.82))
 s.tramo((0,-.335,1.48), (0,-.395,1.625), .076, .072, 6)
 # Cabeza de hiena.
@@ -154,7 +154,7 @@ def jabalina(p, d, atras, largo, m=hueso):
 a, b = jabalina(uso(puño), s.G.to_3x3()@lanza, .52, 1.22)
 venda(uso(puño)-(b-a).normalized()*.075, uso(puño)+(b-a).normalized()*.075, .0185, .0185, soga, 9, .0085, 1)
 # Carcaj con cinco jabalinas, correa, sogas y taparrabos.
-fondo, boca = Vector((.115,-.135,1.135)), Vector((.235,-.105,1.62))
+fondo, boca = Vector((.115,-.170,1.135)), Vector((.235,-.180,1.62))
 eje_c = (boca-fondo).normalized()
 M = s.G@T(fondo)@base(eje_c, Vector((0,1,0))).to_4x4()
 L = (boca-fondo).length

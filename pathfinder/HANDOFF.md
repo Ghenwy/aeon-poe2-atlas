@@ -1,6 +1,8 @@
 # AEON POE2 PathFinder · Relevo de desarrollo
 
-**26-12-2026 · 0.1.0-alpha.8 · LISTO_PARA_REVISION local.** Se prepara con `node tools/prepare.mjs --native` y se compila sin características opcionales: ni lectura de pantalla ni conexión a internet. Marca sola lo que demuestra el registro, dice la siguiente pasiva y abre con las luces encendidas. [Qué mirar](docs/prueba-windows.md#próxima-partida--alpha8). **INCONCLUSO en partida.**
+**27-12-2026 · 0.1.0-alpha.14, con instalador · LISTO_PARA_REVISION.** `node tools/package.mjs` monta un instalador y el ZIP con el mismo programa. Sigue sin brújula ni precios. [Cómo se publica](../docs/publicar.md#publicar-el-programa-de-windows) y [cómo se prueba](tests/README.md#la-descarga-de-windows). El programa abre una sola ventana por perfil y enlaza el repositorio desde su menú, los dos en [main.rs](desktop/src/main.rs). El botón de la web y [escritorio.md](docs/escritorio.md#descargar) siguen hablando del ZIP: se cambian después de publicar la versión, porque la web se niega a salir si el archivo no existe.
+
+**26-12-2026 · 0.1.0-alpha.8 · LISTO_PARA_REVISION local.** Se prepara con `node tools/prepare.mjs --native` y se compila sin características opcionales: ni lectura de pantalla ni conexión a internet. Marca sola lo que demuestra el registro, dice la siguiente pasiva y abre con las luces encendidas. [Qué mirar](docs/prueba-windows.md#próxima-partida--alpha14). **INCONCLUSO en partida.**
 
 **26-12-2026 · Siguiente pasiva · LISTO_PARA_REVISION local.** Opcional y apagada de fábrica. [Cómo decide y qué lee](docs/siguiente-pasiva.md). La lógica está en [next.js](src/next.js) y corre en [un hilo aparte](src/next-worker.js) con los archivos del optimizador. Falta verla jugando.
 

@@ -211,13 +211,13 @@ module.exports = {
       debil: ['Contra jefes es de los que menos daño hacen: no caben todos alrededor.', 'Pelean de cerca. Mueren más que los que disparan, y con áreas enormes se nota.', 'Sin nada que golpear no hay furia. Entre grupo y grupo vuelven a empezar.', VIDA]
     },
     'bruja-fuego': {
-      nombre: 'Legión de fuego', asc: 'Witch1', tipo: 'fuego', prueba: 'publicada', tropa: 'Pirómanos y calaveras', para: 'Te gustan las explosiones, o vienes de nuestra guía Legión de fuego.',
+      nombre: 'Legión de fuego', asc: 'Witch1', tipo: 'fuego', prueba: 'publicada', tropa: 'Pirómanos y calaveras', para: 'Te gustan las explosiones y pelear desde lejos.',
       resumen: '{uds:piromano} Pirómanos que tiran tres bombas cada uno, calaveras en llamas y un sabueso infernal. El sabueso mantiene a todo ardiendo, y con Inmolar los demás ganan un 30 % del daño como fuego.',
       uso: '1.212 personajes llevan Espíritus encolerizados, y el 98 % son Infernalistas. 289 llevan Pirómanos.',
       fuentes: [ninja('skills=Raging+Spirits'), video('1awF_ieNx-s', 'FIDISTI, Fábrica de bombas'), video('2xLQLTvN7mo', 'KadachiPOE2, horda infernal con Inmolar'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { piromano: PIROMANO },
       equipo: equipo(),
-      campana: campana({ 1: 'Niveles 1 a 5: Guerreros del cetro, con todo el Espíritu.', 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.', 60: 'Si vienes de nuestra guía Legión de fuego hasta el nivel 50, sigue por aquí: es la misma idea, terminada.' }),
+      campana: campana({ 1: 'Niveles 1 a 5: Guerreros del cetro, con todo el Espíritu.', 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.' }),
       mapas: ['Anda y no te pares. El sabueso prende al grupo y las bombas caen encima.', 'El Magus gasta tu maná. Si te quedas sin él, quítale Bomba de escarcha.'],
       jefes: ['Ofrenda de dolor y Exhumar. El Magus maldice y expone: eso es lo que baja la resistencia al fuego.', 'Contra un jefe quieto, cambia Disparo múltiple II de los Pirómanos por Área concentrada: una bomba en lugar de tres, pero más fuerte.'],
       debil: ['Los jefes finales resisten un 50 % del daño elemental, y aquí hay mucho fuego.', 'Si muere el sabueso, el enemigo se apaga e Inmolar deja de sumar hasta que resucite.', VIDA]

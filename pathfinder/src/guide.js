@@ -104,10 +104,17 @@ function credit(ids,proof='el registro'){
 // The log of one character, in the open profile. From then on it is recognised
 // by its number.
 function adopt(run){
-  const profile=current(),ids=Progress.proven(run.areas,run.points,profile.status,run.feats);
+  const profile=current(),whole=run.areas.includes('G1_1');
+  // The whole story of the character is here, so it also settles what an
+  // earlier version of AEON took from it by mistake.
+  if(whole){
+    for(const id of Progress.undue(run,profile)){delete profile.status[id];delete profile.proof[id];}
+    profile.visited=[];
+  }
+  const ids=Progress.proven(run.areas,run.points,profile.status,run.feats);
   for(const id of ids){profile.status[id]='done';profile.proof[id]='el registro';}
-  for(const code of run.areas)enter(Areas.zone(code));
-  Object.assign(profile,{hero:run.id,level:run.level,whole:run.areas.includes('G1_1'),refused:undefined});
+  for(const code of run.areas)if(!Areas.early(code))enter(Areas.zone(code));
+  Object.assign(profile,{hero:run.id,level:run.level,whole,refused:undefined});
   stranger=false;
   digestAnswered();
   left.settle();save();render();
@@ -657,7 +664,7 @@ async function poll(token){
       if(token!==epoch)return;
     }else{
       credit(Progress.proven(areas,points,current().status,feats));
-      for(const id of areas.map(Areas.zone).filter(Boolean)){
+      for(const id of areas.filter(code=>!Areas.early(code)).map(Areas.zone).filter(Boolean)){
         left.moved(Left.leaving(current(),id));
         enter(id);
       }
@@ -707,6 +714,9 @@ if(invoke){
     if(globalKey)invoke('hotkey',{enabled:false}).catch(()=>{});
   });
   document.querySelectorAll('.web').forEach(el=>el.hidden=true);
+  // The application never leaves its own page: the player's browser opens the repository.
+  $('repo').hidden=false;
+  $('repo').onclick=()=>invoke('open_repo').catch(()=>message('No se pudo abrir el navegador. El código está en github.com/Ghenwy/aeon-poe2-atlas'));
   window.addEventListener('aeon-menu',options);
   $('playControls').hidden=false;
   if(typeof setupPlayHud==='function')setupPlayHud();

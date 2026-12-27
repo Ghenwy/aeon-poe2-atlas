@@ -15,7 +15,7 @@ Guías de builds de invocaciones, filtros de objetos y una aplicación que te ac
 
 [**🧭 Abrir la web**](https://ghenwy.github.io/aeon-poe2-atlas/)　·　[**Descargar PathFinder para Windows**](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest)　·　[Guías](#guías)　·　[Filtros](#filtros)　·　[PathFinder](pathfinder/README.md)　·　[Documentación](docs/README.md)　·　[English](pathfinder/docs/english.md)
 
-![Estado](https://img.shields.io/badge/estado-en_desarrollo-a87c39) ![Juego](https://img.shields.io/badge/PoE_2-parche_1.0.1-553872) ![PathFinder](https://img.shields.io/badge/PathFinder-0.1.0--alpha.8-20534e) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
+![Estado](https://img.shields.io/badge/estado-en_desarrollo-a87c39) ![Juego](https://img.shields.io/badge/PoE_2-parche_1.0.1-553872) ![PathFinder](https://img.shields.io/badge/PathFinder-0.1.0--alpha.14-20534e) [![MIT](https://img.shields.io/badge/licencia-MIT-354246)](LICENSE)
 
 </div>
 
@@ -25,11 +25,11 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 
 | Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
 |---|---|---|---|---|
-| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los diez ejércitos de Bruja, los cuatro de Druida, los dos de Cazadora, el de Exploradora, los dos de Hechicera, los dos de Mercenario, los dos de Guerrero y el de Monje, los ordena por daño y te lleva a lo que necesitas | 0.18.1 | 1.0.1 | Publicado, con los datos de las guías. Todos los personajes y toda la tropa tienen figura 3D propia |
+| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los diez ejércitos de Bruja, los cuatro de Druida, los dos de Cazadora, el de Exploradora, los dos de Hechicera, los dos de Mercenario, los dos de Guerrero y el de Monje, los ordena por daño y te lleva a lo que necesitas | 0.20.0 | 1.0.1 | Publicado, con los datos de las guías. Todos los personajes y toda la tropa tienen figura 3D propia, y en el [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html#coleccion) las giras con el dedo |
 | [**Guías**](#guías) | Diez ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora, dos de Hechicera, dos de Mercenario, dos de Guerrero, uno de Monje y una guía de Duelista | 27-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Optimizador**](https://ghenwy.github.io/aeon-poe2-atlas/optimizador/) | Lee tu personaje y te dice dónde va el siguiente punto del árbol, qué atributo elegir y si te compensa devolver alguno | 0.3.0 | 1.0.1 | Reparte puntos para las nueve clases con guía. Ningún reparto suyo se ha jugado todavía |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3a | 1.0.1 | Uno por clase, generado desde las guías y sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
-| [**PathFinder**](pathfinder/README.md) | Qué te dejas atrás en los seis actos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.8 | 1.0.1 | Se puede usar en la web y [en Windows](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest). La brújula está en pruebas y no viene en la descarga |
+| [**PathFinder**](pathfinder/README.md) | Qué te dejas atrás en los seis actos, mejoras permanentes y esquemas de zona | 0.1.0-alpha.14 | 1.0.1 | Se puede usar en la web y [en Windows](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest). La brújula está en pruebas y no viene en la descarga |
 
 Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de cada decisión, en la [bitácora](bitacora.md).
 
@@ -39,7 +39,7 @@ Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de ca
 
 ### Guías
 
-Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bruja ya tiene diez; el Druida, cuatro de animales; la Cazadora, dos de bestias domadas; la Exploradora, uno de hormigas y lobos; la Hechicera, dos con un genio de arena; el Mercenario, dos de granaderos; el Guerrero, dos de soldados de barro, y el Monje, uno que arde con las llamas que él va dejando. Todos se comparan en campaña, andando y contra jefes, con cada una de sus ascendencias. Cada guía trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego. Y cada una de esas clases te dice cuánta defensa deberías llevar a cada nivel y qué hacer si te matan.
+Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bruja ya tiene diez; el Druida, cuatro de animales; la Cazadora, dos de bestias domadas; la Exploradora, uno de hormigas y lobos; la Hechicera, dos con un genio de arena; el Mercenario, dos de granaderos; el Guerrero, dos de soldados de barro, y el Monje, uno que arde con las llamas que él va dejando. Todos se comparan en campaña, andando, contra grupos y contra jefes, con cada una de sus ascendencias. Cada guía trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego. Y cada una de esas clases te dice cuánta defensa deberías llevar a cada nivel y qué hacer si te matan.
 
 <a href="https://ghenwy.github.io/aeon-poe2-atlas/guias/"><img src="docs/img/guias.jpg" alt="Página donde se elige clase. Cazadora, Hechicera, Mercenario, Bruja, Druida, Guerrero y Exploradora, juntos delante de una nave en ruinas"></a>
 

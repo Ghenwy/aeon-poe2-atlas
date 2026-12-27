@@ -1,4 +1,4 @@
-"""Animales: carne hecha de esferas que se funden, pelo sembrado por la piel, cuernos, garras y ojos."""
+"""Animales: carne hecha de esferas que se funden, pelo sembrado por la piel, cuernos, garras y ojos. Y lo de los insectos: patas, placas, púas y hoces."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from piezas import *
@@ -159,6 +159,72 @@ class Bestia:
     def cuerno(s, puntos, r, m, n=46, seg=14, rug=.10, anillos=0, potencia=.8):
         """Colmillo o cuerno por una curva, con anillos si hacen falta."""
         return tubo([s.G@Vector(p) for p in puntos], lambda t: r*(1-t)**potencia*(1+.05*anillos*math.sin(t*70))+.0006, m, n=n, seg=seg, rug=rug, sem=r*99)
+
+    def placa(s, c, r, m, mat3=None):
+        """Placa de caparazón: un elipsoide, orientado con mat3."""
+        o = bola((0, 0, 0), 1)
+        o.matrix_world = s.G@T(c)@(mat3.to_4x4() if mat3 else Matrix.Identity(4))@Matrix.Diagonal((*r, 1))
+        o.data.materials.append(m)
+        o.data.shade_smooth()
+
+    def pata(s, puntos, radios, m, junta, giba=.35):
+        """Pata de insecto: un tramo por radio, más gordo en medio, con su juntura al empezar."""
+        for (a, b), r in zip(zip(puntos, puntos[1:]), radios):
+            a, b = Vector(a), Vector(b)
+            medio = a.lerp(b, .5)+Vector((0, .012, .020))
+            tubo([s.G@a, s.G@medio, s.G@b], lambda f, r=r: r*(.70+giba*math.sin(math.pi*min(1, f*.9+.08))), m, n=26, seg=12, rug=.07)
+            s.placa(a, (r*.98,)*3, junta)
+
+    def placas(s, a, b, r, fuera, m, canto, n=4):
+        """Tejas de caparazón a lo largo de un tramo de pata, cada una con su canto."""
+        a, b, h = Vector(a), Vector(b), Vector(fuera)
+        d = (b-a).normalized()
+        h = (h-d*h.dot(d)).normalized()
+        m3 = base(d, h)
+        l = (b-a).length
+        for k in range(n):
+            f = (k+.55)/n
+            g = r*(.80+.42*math.sin(math.pi*min(1, f*.9+.08)))
+            s.placa(a.lerp(b, f)+h*g*.40, (g*.80, g*.70, l/n*.92), m, m3@rot(-7, 0, 0).to_3x3())
+            s.placa(a.lerp(b, f)+h*g*.375+d*l/n*.09, (g*.80, g*.70, l/n*.90), canto, m3@rot(-7, 0, 0).to_3x3())
+
+    def puas(s, a, b, hacia, n, largo, r, m, desde=.15, hasta=.92):
+        """Fila de púas en un canto de la pata."""
+        a, b, h = Vector(a), Vector(b), Vector(hacia)
+        d = (b-a).normalized()
+        h = (h-d*h.dot(d)).normalized()
+        for k in range(n):
+            q = a.lerp(b, desde+(hasta-desde)*k/max(1, n-1))
+            s.cono(q+h*r*.4, q+h*(r*.4+largo*(1-.35*k/n))+d*largo*.35, r*.30, m)
+
+    def filo(s, puntos, ancho, grueso, m, lado, dientes=11):
+        """Hoja curva: plana hacia los lados, gruesa por el lomo y afilada por dentro, con sus dientes."""
+        c = curva([Vector(p) for p in puntos], 34)
+        vs, fs, seg = [], [], 14
+        n = Vector((lado, 0, 0))
+        for k, q in enumerate(c):
+            f = k/(len(c)-1)
+            d = (c[min(len(c)-1, k+1)]-c[max(0, k-1)]).normalized()
+            w = n.cross(d).normalized()*(-lado)
+            nn = d.cross(w).normalized()
+            A = ancho*(.55+.62*math.sin(math.pi*min(1, f*.80+.10)))*(1-f)**.42+.001
+            G_ = grueso*(1-f)**.55+.0008
+            for j in range(seg):
+                a = math.tau*j/seg
+                u = math.cos(a)
+                vs.append(s.G@(q+w*A*u+nn*G_*math.sin(a)*(.55+.45*u)))
+        for k in range(len(c)-1):
+            for j in range(seg):
+                a, b = k*seg+j, k*seg+(j+1) % seg
+                fs.append((a, b, b+seg, a+seg))
+        objeto('hoja', vs, fs, m)
+        for k in range(dientes):
+            i = 5+round((len(c)-12)*k/(dientes-1))
+            f = i/(len(c)-1)
+            d = (c[i+1]-c[i-1]).normalized()
+            w = n.cross(d).normalized()*lado
+            A = ancho*(.55+.62*math.sin(math.pi*min(1, f*.80+.10)))*(1-f)**.42
+            s.cono(c[i]+w*A*.72, c[i]+w*(A+.050*(1-.5*f))+d*.030, .0105, m)
 
     def ala(s, base, d, largo, ancho, normal, dobla, x, sem, membrana, nervio, atras, delante, nervios):
         """Un ala con su contorno, delante y detrás del eje, y los nervios en relieve. x: a qué lado va. Deja el atributo «borde» para comerle el canto."""
