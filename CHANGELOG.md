@@ -2,6 +2,18 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Una portada para saber por dónde empezar
+
+### Portal · 0.21.0
+
+- **«[¿Por dónde vas?](https://ghenwy.github.io/aeon-poe2-atlas/#empieza)»** Di si empiezas, si estás en la campaña o ya en mapas, y la portada te enseña un camino de cuatro paradas. Si ya pusiste tu nivel en una guía, se abre por el tuyo y te lleva a ella.
+- **Cada herramienta, con una foto y sus tres pasos**: el optimizador, PathFinder, el Companion y los filtros.
+- **Las nueve clases, con su personaje**, a un toque de su página.
+- **Los filtros tienen [su propia página](https://ghenwy.github.io/aeon-poe2-atlas/filtros.html)**: descarga, cómo se ponen y qué significa cada color.
+- «Los que más matan» enseña los cinco de mejor nota y quien es el mejor en algo. En el [índice de guías](https://ghenwy.github.io/aeon-poe2-atlas/guias/index.html#ranking) están los diez primeros de todas las clases y, plegados, los demás.
+- La portada lleva índice, como las guías: al lado en el ordenador, y en un botón abajo en el móvil.
+- El árbol por clases ya no está en la portada. El optimizador lo enseña con tu ruta encima.
+
 ## 27-12-2026 · Guías que no abruman, y criaturas que giran
 
 ### Guías

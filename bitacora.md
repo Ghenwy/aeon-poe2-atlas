@@ -935,6 +935,22 @@ Repasando los nombres que usan otras guías y las nuestras no, salió Daño cola
 
 **Sin comprobar.** Si los de al lado reciben el golpe entero, y si el cinturón vale también para los espectros: su texto dice «los golpes de los esbirros».
 
+## 27-12-2026 · Una portada para saber por dónde empezar (portal 0.21.0)
+
+**Lo que pidió Ghenwy.** Una guía de navegación más visual y una portada que reparta mejor lo que hay. Costaba ver cómo se usan PathFinder y su Companion, y el optimizador casi ni se nombraba.
+
+**Cómo queda.** La primera pantalla es la de siempre. Debajo hay tres maneras de entrar: por el momento de la partida, por la clase y por la herramienta.
+
+- **«¿Por dónde vas?»** sustituye a las siete preguntas. Eran ciertas, pero salían las siete a la vez y a nadie le tocan las siete. Ahora son tres caminos de cuatro paradas, y si AEON sabe tu nivel se abre por el tuyo. Las paradas son pasivas del árbol, con el engaste y la línea de siempre.
+- **Las fotos de las herramientas son de verdad.** Las hace `ventanas.py` abriendo cada una con un navegador vacío. La del Companion va sobre una escena nuestra, no sobre el juego.
+- **Los filtros tienen página.** Ocupaban pantalla y media de una portada que casi nadie recorría entera.
+- **Se quitó de la portada el árbol por clases.** Enseñaba cuántas pasivas quedan cerca de cada inicio, que no ayuda a elegir. Sin él, la portada pide 350 KB menos.
+- Los guiones de PathFinder solo bajan si hay progreso guardado.
+
+**Lo medido.** De 10,5 a 8,8 pantallas en un móvil de 390 px, con las cuatro fotos y sus pasos dentro.
+
+**Sin comprobar.** Un teléfono de verdad, y si quien llega nuevo encuentra antes lo suyo.
+
 ## 27-12-2026 · Guías que no abruman (portal 0.20.0)
 
 **Lo que pidió Ghenwy.** Las guías son buenas, pero abruman: páginas enormes, conceptos mezclados y mucha curva para quien llega nuevo. Quiere cada concepto en un solo sitio, plegables con nuestro estilo y una web más fácil de recorrer.

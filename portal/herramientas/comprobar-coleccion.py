@@ -50,6 +50,14 @@ def comprobar_coleccion(t, reducido):
             t.locator('#pose').click()
             t.locator('#figura').scroll_into_view_if_needed()
             t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+modelo+"'")
+    # Si la hoja no baja, el botón lo dice y al pulsarlo otra vez la vuelve a pedir
+    t.route('**/gira/*.webp', lambda r: r.abort('aborted'))
+    t.reload(wait_until='load')  # con la página ya abierta como archivo, no corta nada
+    t.locator('#girar').click()
+    t.locator('#girar', has_text='No ha cargado').wait_for()
+    t.unroute('**/gira/*.webp')
+    t.locator('#girar').click()
+    t.wait_for_function("document.querySelector('#figura').dataset.lado !== '0'")
     retratos.first.click()
     # Las flechas pasan a la ficha de al lado, y de la primera a la última
     for paso, ficha in (('-1', retratos.last), ('1', retratos.first)):
@@ -168,14 +176,15 @@ def comprobar_portada(t, reducido):
     assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/(escarcha|lobo|avispa)\\d_/.test(r.name))"), 'La portada carga modelos que no usa'
     ejercitos = t.evaluate("""Object.values(ATLAS.builds).filter(b => ['campana', 'andando', 'grupo', 'jefe'].every(k => b[k] !== null))
         .map(b => [b.n, b.ejercito.final.filas.reduce((s, f) => s + (f.t === 'osamenta' ? 0 : f.uds), 0)])""")
-    assert t.locator('#tablas li').count() == 4 * len(ejercitos)
-    # Donde no caben las cuatro listas, sale una y se elige cuál
-    una = t.viewport_size['width'] <= 1200
-    assert t.locator('#tablas ol:visible').count() == (1 if una else 4)
-    if una:
-        t.locator('#medida button', has_text='Jefes').click()
-        t.locator('#tablas .jefe').wait_for()
-        assert t.locator('#tablas ol:visible').count() == 1
+    # Los cinco de mejor nota y, detrás, quien no llega pero es el mejor en algo: entre todos están los cuatro mejores
+    assert t.locator('#mejores li').count() >= 5 and t.locator('#mejores .sello').count() == 4
+    # Quien llega nuevo empieza por el primer camino. Se ve uno cada vez, y su línea pasa por las cuatro medallas
+    for momento in ('empiezo', 'campana', 'mapas'):
+        if momento != 'empiezo':
+            t.locator(f'[data-momento={momento}]').click()
+        assert t.locator('[data-ruta]:visible').count() == 1 and t.locator(f'[data-ruta={momento}]').is_visible()
+        t.wait_for_function(f"document.querySelector('[data-ruta={momento}] .hecho').getAttribute('d').split('L').length === 4")
+    assert t.locator('.plantel li').count() == 9 and 'ejércitos' in t.locator('[data-cuantos=bruja]').inner_text()
     # El ejército se levanta solo al poco de abrir. Después, la flecha los enseña todos y vuelve al primero.
     t.wait_for_function("document.querySelector('#espiritu').value !== '0'")
     vistos = {}
@@ -195,14 +204,13 @@ def comprobar_portada(t, reducido):
     # Lo que se marca en PathFinder se lee en la portada.
     recargar_con(t, """localStorage.setItem('aeon-campaign-act1-v1', JSON.stringify(
         {profiles: [{name: 'Prueba', zone: 'frey', status: {spirit: 'done'}}], active: 0}))""")
-    mejoras = t.locator('#mejoras li').all_inner_texts()
-    assert mejoras == ['Espíritu: 30 de 100', 'Pasivas de set de armas: 0 de 24', 'Mejoras permanentes: 1 de 30'], mejoras
-    assert '«Prueba»' in t.locator('#pendiente').inner_text()
+    t.wait_for_function("document.querySelector('#atras').textContent.includes('«Prueba»')")
     # Quien vuelve se encuentra su ejército y un botón a lo que le toca. Manda lo último: aquí, lo que puso a mano
     recargar_con(t, """localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, ejercito: 'bruja-liche', leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Witch', nivel: 30 }] }));
         localStorage.setItem('aeon-nivel', JSON.stringify({ Druid: { nivel: 42, guia: 'druida-jauria', cuando: +new Date('2026/12/27') } }))""")
     assert t.locator('#ejercito').get_attribute('href').endswith('druida.html#druida-jauria')
     assert t.locator('#empezar').inner_text() == 'Seguir a nivel 42'
+    assert t.locator('[data-ruta=campana]').is_visible() and 'nivel 42' in t.locator('#a-tu-nivel').inner_text()
     t.locator('#empezar').click()
     t.wait_for_url('**/guias/clases/druida.html#druida-jauria-nivel')
     t.wait_for_load_state('load')
@@ -213,7 +221,7 @@ def comprobar_portada(t, reducido):
 
 
 PAGINAS = {
-    'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None,
+    'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None, 'portal/filtros.html': None,
     'guias/index.html': None, 'guias/clases/bruja.html': comprobar_ejercitos, 'guias/manual.html': comprobar_manual, 'guias/espectros.html': None, 'guias/metodo.html': None, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
     'pathfinder/lab.html': None,
 }

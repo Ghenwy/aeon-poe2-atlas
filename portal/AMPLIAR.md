@@ -86,7 +86,7 @@ La toma `_h` admite cualquier color. El mago de escarcha usa azul `#71baff`. Des
 La página de la clase la escribe el [generador de guías](../guias/LEEME.md#cambiar-algo). En la portada, el selector, la tabla «¿Quién pega más?» y la lista de clases se rellenan solos con los ejércitos que traigan las tres medidas. Queda a mano:
 
 1. Dar nombre y luz a sus tropas en `TROPAS`, de `js/ejercito.js`. Cada familia lleva el color de lo que invoca. El color luminoso no decora.
-2. Cambiar las cuentas escritas en `index.html`. `npm test` falla y dice cuáles.
+2. Ponerla en las dos listas de clases, la de `index.html` y la de `filtros.html`. `npm test` falla y dice cuál falta. Los ejércitos de cada una se cuentan solos.
 3. Modelar su personaje, con el nombre de la clase y sin número, como `bruja` o `druida`. En cuanto está en `js/datos-renders.js` encabeza la entrada de su guía. Su luz se elige en `LIDERES`, de `js/legion.js`, y su sitio junto a los demás, en `JUNTOS`. Su lámina sale sola en la página donde se elige clase. Hasta entonces, su guía enseña la tropa sin nadie delante.
 
 Los sellos no hay que dibujarlos: `Arbol.sello` los saca del árbol y ya están las 26 ascendencias.
