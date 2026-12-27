@@ -707,6 +707,9 @@ if(invoke){
     if(globalKey)invoke('hotkey',{enabled:false}).catch(()=>{});
   });
   document.querySelectorAll('.web').forEach(el=>el.hidden=true);
+  // The application never leaves its own page: the player's browser opens the repository.
+  $('repo').hidden=false;
+  $('repo').onclick=()=>invoke('open_repo').catch(()=>message('No se pudo abrir el navegador. El código está en github.com/Ghenwy/aeon-poe2-atlas'));
   window.addEventListener('aeon-menu',options);
   $('playControls').hidden=false;
   if(typeof setupPlayHud==='function')setupPlayHud();

@@ -177,6 +177,20 @@ async fn panel_size(window: WebviewWindow, state: State<'_, PanelSize>, compact:
     Ok(true)
 }
 
+// The only address AEON opens, in the player's own browser. The page cannot ask for another one.
+const REPO: &str = "https://github.com/Ghenwy/aeon-poe2-atlas";
+
+#[tauri::command]
+fn open_repo() -> Result<(), String> {
+    let program = if cfg!(windows) {
+        std::env::var_os("SystemRoot").map(|dir| std::path::PathBuf::from(dir).join("explorer.exe"))
+            .ok_or("Sin navegador")?
+    } else {
+        "open".into()
+    };
+    std::process::Command::new(program).arg(REPO).spawn().map(drop).map_err(|_| "Sin navegador".into())
+}
+
 #[tauri::command]
 fn guide_ready() -> bool {
     std::env::args().nth(1).as_deref() == Some("--smoke-test")
@@ -215,6 +229,6 @@ fn main() {
                 hud::open_menu(app);
             }
         }).build())
-        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,log_history,log_trees,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,hud::read_missions,guide_ready,smoke_complete])
+        .invoke_handler(tauri::generate_handler![choose_log,steam_available,use_steam,resume_log,stop_log,poll_log,log_history,log_trees,pin,hotkey,panel_size,hud::hud_available,hud::play_hud,hud::one_available,hud::read_once,hud::read_missions,open_repo,guide_ready,smoke_complete])
         .run(context).expect("Error al iniciar AEON POE2 PathFinder");
 }

@@ -177,7 +177,7 @@ main #panelF9[aria-pressed=true]{color:var(--alma);border-color:var(--alma)}
 }
 
 /* Compacto: lo justo, al lado del juego */
-.compact .hero,.compact aside,.compact footer,.compact .secciones>a,.compact .marca,.compact .cabecera>nav,.compact .luces,.compact #clue,.compact #journal{display:none}
+.compact .hero,.compact aside,.compact footer,.compact .secciones>a,.compact #repo,.compact .marca,.compact .cabecera>nav,.compact .luces,.compact #clue,.compact #journal{display:none}
 .compact .cabecera{position:absolute;inset:7px max(2%,50% - 270px) auto auto;z-index:3;width:auto;padding:0}.compact .cabecera::before{content:none}
 .compact .fase{margin:0}
 .compact .secciones{position:static;width:min(540px,96%);margin:auto;padding:7px 0 9px;gap:0 18px;font-size:16px}
