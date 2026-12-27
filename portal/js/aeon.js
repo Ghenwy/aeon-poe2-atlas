@@ -14,6 +14,7 @@
      data-foco                  la pieza alumbra el muro con su luz (--f o --luz) mientras se ve
      data-espina en <main>      un índice con sus h2 y con los h3 que titulan un bloque con id. En pantallas anchas va al lado;
                                 en las demás, detrás de un botón abajo que dice en qué parte estás
+     data-abre-todo             en un botón oculto: abre o cierra de una vez los temas (.tema) de su bloque [data-temas]
      data-reposo="sin-foco"     en <html>: la luz se queda quieta mientras la ventana no tiene el foco. Es lo que lleva la
                                 aplicación de escritorio, para que el juego tenga la gráfica entera
      data-muro="no"             sin muro, para una página con su propio fondo, como el árbol del optimizador */
@@ -77,6 +78,27 @@
     baja();
   }
 
+  /* ---------- Temas: lo largo, plegado ---------- */
+  // Quien llega con un enlace a algo plegado tiene que verlo. Algunos navegadores lo abren solos; los demás no hacen nada
+  const destapa = (e) => { for (let d = e?.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; };
+  const llegar = () => {
+    const meta = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!meta || !meta.closest(".tema")) return;
+    destapa(meta);
+    // En una guía baja guias/web/guia.js, que antes tiene que enseñar su ejército
+    if (!document.querySelector(".build")) meta.scrollIntoView({ behavior: "instant" });
+  };
+  addEventListener("hashchange", llegar);
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", llegar) : llegar();
+  for (const boton of document.querySelectorAll("[data-abre-todo]")) {
+    const temas = [...boton.closest("[data-temas]").querySelectorAll(".tema")], cerrados = () => temas.some((t) => !t.open);
+    const decir = () => { boton.textContent = cerrados() ? "Abrir todo" : "Cerrar todo"; };
+    boton.onclick = () => { const abrir = cerrados(); for (const t of temas) t.open = abrir; };
+    for (const t of temas) t.addEventListener("toggle", decir);
+    boton.hidden = temas.length < 3;
+    decir();
+  }
+
   /* ---------- Espina: el índice de las páginas largas ---------- */
   const cuerpo = document.querySelector("[data-espina]");
   if (cuerpo) {
@@ -91,7 +113,8 @@
     const bloque = (h) => { const caja = h.closest("[id]"); return caja && caja !== cuerpo && cuerpo.contains(caja) && caja.querySelector("h2,h3") === h ? caja : null; };
     const montar = () => {
       let suelto = 0;
-      hitos = [...cuerpo.querySelectorAll("h2,h3")].filter((h) => h.offsetParent && !h.closest(".umbral,dialog,details") && (h.tagName === "H2" || bloque(h)));
+      // De lo plegado solo cuenta el título de cada tema: lo de dentro se ve al abrirlo
+      hitos = [...cuerpo.querySelectorAll("h2,h3")].filter((h) => h.offsetParent && !h.closest(".umbral,dialog") && (h.parentElement.matches(".tema>summary") || !h.closest("details")) && (h.tagName === "H2" || bloque(h)));
       lista.replaceChildren(...hitos.map((h) => {
         if (h.tagName === "H2") suelto++;
         const id = bloque(h)?.id ?? (h.id ||= "parte-" + suelto);

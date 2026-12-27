@@ -315,9 +315,34 @@ test('el Enjambre voraz no lleva Frenesí voraz en ninguna guía', () => {
 
 test('cada clase a fondo tiene una fila por ejército, y nueve de la Bruja y los cuatro del Druida comparten árbol', () => {
   for (const [clase, comparten] of [['bruja', [1, 9]], ['druida', [4]]]) {
-    const h = lee(`clases/${clase}.html`), ids = [...h.matchAll(/<article class="build" id="([^"]+)"/g)].map(x => x[1]), filas = h.match(/<table class="ejercitos">[\s\S]*?<\/table>/)[0];
+    const h = lee(`clases/${clase}.html`), ids = [...h.matchAll(/<article class="build" id="([^"]+)"/g)].map(x => x[1]), filas = h.match(/<section class="bloque" id="ejercitos">[\s\S]*?<\/section>/)[0];
     for (const id of ids) assert.ok(filas.includes(`href="#${id}"`), id);
     assert.deepEqual([...new Set(ids.map(id => B[id].ruta.join()))].map(r => ids.filter(id => B[id].ruta.join() === r).length).sort(), comparten);
+  }
+});
+
+// Como lo pidió Ghenwy: diez como mucho, por la media de las cuatro medidas, y quien es el mejor de todos en algo no se queda fuera aunque no entre en los diez
+test('la lista de cada clase va por nota y no esconde a quien es el mejor en algo', () => {
+  for (const {id, builds} of aFondo) {
+    const h = lee(`clases/${id}.html`), nota = i => ventana.ATLAS.builds[i].nota, medidas = i => ['campana', 'andando', 'grupo', 'jefe'].map(k => ventana.ATLAS.builds[i][k]);
+    for (const i of builds) assert.equal(nota(i), Math.round(medidas(i).reduce((s, v) => s + v) / 4), i);
+    if (builds.length < 2) { assert.doesNotMatch(h, /id="ejercitos"/, id); continue; }
+    const [diez, aparte = ''] = h.match(/<section class="bloque" id="ejercitos">[\s\S]*?<\/section>/)[0].split('<ul class="candidatos">'), ids = s => [...s.matchAll(/<li><a href="#([\w-]+)">/g)].map(m => m[1]), salen = ids(diez);
+    assert.ok(salen.length <= 10, id); assert.deepEqual(salen, [...salen].sort((a, b) => nota(b) - nota(a)), id);
+    for (const i of builds) if (medidas(i).includes(100)) assert.ok(salen.includes(i) || ids(aparte).includes(i), i);
+  }
+});
+// Un tema plegado tiene que decir qué guarda sin abrirlo, y nada de una guía puede quedar fuera de los suyos
+test('cada ejército enseña qué hacer a tu nivel y pliega lo demás en temas que dicen qué guardan', () => {
+  for (const {id, builds} of ventana.ATLAS.clases) {
+    const h = lee(`clases/${id}.html`), ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, `${id}: ids repetidos`);
+    for (const [, tema, titulo, dice] of h.matchAll(/<details class="tema" id="([^"]+)"[^>]*><summary><h3>([^<]+)<\/h3><span>([\s\S]*?)<\/span><\/summary>/g)) { assert.ok(titulo && dice.split(' ').length > 4, tema); assert.doesNotMatch(dice, /undefined|NaN|\{/, tema); }
+    for (const b of builds) {
+      const ficha = h.split(`<article class="build" id="${b}"`)[1].split('<article class="build"')[0], fuera = ficha.split('<div class="temas"')[0];
+      for (const parte of ['jugar', 'gemas', 'equipo', 'arbol', 'fuentes']) assert.ok(ficha.includes(`id="tema-${b}-${parte}"`), `${b}: falta ${parte}`);
+      // A la vista, solo la ficha y «A tu nivel»
+      assert.ok((fuera.match(/<section /g) || []).length < 2, b); assert.match(fuera, /download>Descargar para el juego</, b);
+    }
   }
 });
 
@@ -407,7 +432,7 @@ test('cada guía dice a qué distancia pica el enjambre y cuánto pierdes desde 
   let n = 0, juntos = 0;
   for (const {id} of aFondo) {
     const h = lee(`clases/${id}.html`), nucleo = h.match(/<section class="bloque" id="nucleo">[\s\S]*?<\/section>/)[0].match(/<h3><b>Enjambre voraz<\/b>[\s\S]*?<\/li>/)[0], dicen = [...h.matchAll(/<b>Dónde ponerte\.<\/b> (?:Entre los tuyos y a|A) 4 metros o menos[^<]*?si no llega, pierdes un (\d+)\u00a0%/g)].map(m => +m[1]);
-    assert.match(nucleo, /a 4 metros/, id); assert.equal(dicen.length, (h.match(/id="[\w-]+-jugar"/g) || []).length, id); n += dicen.length;
+    assert.match(nucleo, /a 4 metros/, id); assert.equal(dicen.length, (h.match(/<section class="bloque" id="[\w-]+-jugar"/g) || []).length, id); n += dicen.length;
     // Fuera de alcance se pierde más que sin él, porque sigue reservando su Espíritu. La ficha de la clase redondea un punto si sus ejércitos casi empatan
     const rango = nucleo.match(/Sin él pierdes ([^.]*?)\u00a0%/)[1].match(/\d+/g).map(Number); for (const de of [Math.min, Math.max]) { const mas = de(...dicen) - de(...rango); assert.ok(mas >= -1 && mas <= 7, `${id}: ${dicen} y ${rango}`); }
     // Solo el zoo no lleva nada que dependa de tener cerca a los suyos. Las dos pérdidas se multiplican: juntas son menos que la suma
@@ -551,8 +576,8 @@ test('las capturas de cada ejército nombran zonas de PathFinder y cubren los ni
 
 // Frost Thunder la pidió Ghenwy para mapas: hielo y rayo, y un sabueso
 test('Frost Thunder es la primera de todas contra grupos', () => {
-  const l = [...aFondo.map(({id}) => lee(`clases/${id}.html`).match(/<table class="ejercitos">[\s\S]*?<\/table>/)[0]).join('').matchAll(/<a href="#([\w-]+)">[\s\S]*?<div data-n="Contra grupos">.*?<\/span><span>(\d+)<\/span>/g)].map(m => [m[1], +m[2]]);
-  assert.equal(l.length, aFondo.reduce((n, c) => n + c.builds.length, 0)); assert.deepEqual(l.filter(([, v]) => v === 100).map(([id]) => id), ['bruja-frost-thunder']); assert.ok(l.every(([id, v]) => id === 'bruja-frost-thunder' || v < 90), JSON.stringify(l));
+  const l = aFondo.flatMap(c => c.builds).map(id => [id, ventana.ATLAS.builds[id].grupo]);
+  assert.deepEqual(l.filter(([, v]) => v === 100).map(([id]) => id), ['bruja-frost-thunder']); assert.ok(l.every(([id, v]) => id === 'bruja-frost-thunder' || v < 90), JSON.stringify(l));
   // Lo que promete su texto: al raro lo congela casi siempre, y los otros dos de la tabla no congelan a nadie
   const filas = [...lee('clases/bruja.html').split('id="bruja-frost-thunder-grupos"')[1].split('</table>')[0].matchAll(/<tr><th scope="row">([\s\S]*?)<\/tr>/g)].map(m => m[1].replace(/<[^>]+>/g, ' ')); assert.equal(filas.length, 3); assert.match(filas[0], /Frost Thunder/); assert.ok(filas[0].match(/(\d+)\u00a0%/g).every(x => parseInt(x) >= 70), filas[0]); for (const x of filas.slice(1)) assert.equal((x.match(/Nunca/g) || []).length, 2, x);
 });

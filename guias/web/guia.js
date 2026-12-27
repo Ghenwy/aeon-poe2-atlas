@@ -58,22 +58,33 @@
   rango.addEventListener('input', () => pon(+rango.value)); for (const b of caja.querySelectorAll('[data-p]')) b.onclick = () => pon(+rango.value + +b.dataset.p);
   caja.hidden = false; if (tuyo) pon(tuyo.nivel); else { rango.value = 1; rango.style.setProperty('--p', '0%'); caja.querySelector('output').textContent = '¿?'; caja.querySelector('.veredicto').textContent = 'Ponlo y te digo cuál es el mejor que puedes capturar ya.'; }
 })();
-// Una clase con varias guías enseña solo la elegida. Sin JavaScript se ven todas seguidas.
+// Una clase con varios ejércitos tiene dos vistas, y manda la dirección: sin nada, la lista para elegir; con el nombre de uno o de una de sus partes, ese y nada más. Sin JavaScript se ve todo seguido.
 // Va lo último: lo de arriba enseña y esconde partes, y si se bajara antes se llegaría a otro sitio
 (() => {
-  const builds = [...document.querySelectorAll('.build')], barra = document.querySelector('.pestanas'); let actual = builds[0];
+  const main = document.getElementById('contenido'), builds = [...document.querySelectorAll('.build')], barra = document.querySelector('.pestanas'), varios = builds.length > 1; let actual = varios ? null : builds[0];
   if (!builds.length) return;
+  const destapa = e => { for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; }, temas = b => [...b.querySelectorAll('.tema')];
   // Al abrir un enlace se baja hasta su parte, de golpe. Al recargar o volver atrás no: el navegador ya te devuelve a donde estabas
   let baja = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
   const muestra = salto => {
-    // La dirección puede nombrar una guía o una de sus partes, como #bruja-liche-gemas
-    const meta = document.getElementById(decodeURIComponent(location.hash.slice(1))), v = meta && meta.closest('.build'); actual = v || actual;
-    if (barra) { builds.forEach(b => b.hidden = b !== actual); barra.querySelectorAll('a').forEach(a => a.hash === '#' + actual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
-    // Antes de bajar: el árbol de la guía que aparece empuja lo que tiene debajo, y se llegaría a otra parte
+    // La dirección puede nombrar un ejército o una de sus partes, como #bruja-liche-gemas. Lo que vale para todos se lee desde cualquiera de las dos vistas
+    const meta = document.getElementById(decodeURIComponent(location.hash.slice(1))), v = meta && meta.closest('.build'), antes = actual;
+    if (varios) {
+      actual = v || (meta && meta.closest('#comun') ? actual : null);
+      main.dataset.vista = actual ? 'ejercito' : 'clase'; builds.forEach(b => b.hidden = b !== actual);
+      barra.querySelectorAll('a').forEach(a => actual && a.hash === '#' + actual.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      // Quien compara dos ejércitos sigue por el mismo tema
+      if (antes && actual && antes !== actual) temas(antes).forEach((t, i) => { const z = temas(actual)[i]; if (z) z.open = t.open; });
+    }
+    if (!(salto || baja) || !meta) return;
+    destapa(meta);
+    // Antes de bajar: el árbol que aparece empuja lo que tiene debajo, y se llegaría a otra parte
     window.montarVisores && window.montarVisores();
-    if (v && (salto || baja)) (barra && v === meta ? barra : meta).scrollIntoView(salto ? {} : { behavior: 'instant' });
+    if (varios && meta === actual) scrollTo({ top: 0, behavior: 'instant' }); else meta.scrollIntoView({ behavior: 'instant' });
   };
   addEventListener('hashchange', muestra); muestra();
+  // El árbol se dibuja al abrir su tema: cerrado no tiene tamaño
+  document.addEventListener('toggle', e => { if (e.target.open && window.montarVisores) window.montarVisores(); }, true);
   // La letra llega después y cambia el alto de lo que hay encima: se vuelve a bajar, si nadie ha tocado la página
   for (const s of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(s, () => baja = false, { once: true, passive: true });
   document.fonts.ready.then(() => muestra());

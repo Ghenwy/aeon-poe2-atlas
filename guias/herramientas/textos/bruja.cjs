@@ -211,7 +211,7 @@ module.exports = {
       debil: ['Contra jefes es de los que menos daño hacen: no caben todos alrededor.', 'Pelean de cerca. Mueren más que los que disparan, y con áreas enormes se nota.', 'Sin nada que golpear no hay furia. Entre grupo y grupo vuelven a empezar.', VIDA]
     },
     'bruja-fuego': {
-      nombre: 'Legión de fuego', asc: 'Witch1', tipo: 'fuego', prueba: 'publicada', tropa: 'Pirómanos y calaveras', para: 'Te gustan las explosiones, o vienes de nuestra guía Legión de fuego.',
+      nombre: 'Legión de fuego', asc: 'Witch1', tipo: 'fuego', prueba: 'publicada', tropa: 'Pirómanos y calaveras', para: 'Te gustan las explosiones y pelear desde lejos.',
       resumen: '{uds:piromano} Pirómanos que tiran tres bombas cada uno, calaveras en llamas y un sabueso infernal. El sabueso mantiene a todo ardiendo, y con Inmolar los demás ganan un 30 % del daño como fuego.',
       uso: '1.212 personajes llevan Espíritus encolerizados, y el 98 % son Infernalistas. 289 llevan Pirómanos.',
       fuentes: [ninja('skills=Raging+Spirits'), video('1awF_ieNx-s', 'FIDISTI, Fábrica de bombas'), video('2xLQLTvN7mo', 'KadachiPOE2, horda infernal con Inmolar'), cc('witch')],
