@@ -225,6 +225,11 @@
    "nivel": 60,
    "enVenta": 2456
   },
+  "Medved's Crest of the Circle": {
+   "div": 0.000491,
+   "caos": 0.0116,
+   "ex": 0.174
+  },
   "Nascent Hope": {
    "div": 0.122,
    "caos": 3,
@@ -428,6 +433,11 @@
    "caos": 4230,
    "ex": 63700
   },
+  "Verisium": {
+   "div": 0.0000694,
+   "caos": 0.00164,
+   "ex": 0.0246
+  },
   "Vis Mortis": {
    "div": 0.00273,
    "caos": 0.068,
@@ -435,6 +445,16 @@
    "base": "Scholar's Raiment",
    "nivel": 58,
    "enVenta": 1230
+  },
+  "Vorana's Crest of the Scythe": {
+   "div": 0.00119,
+   "caos": 0.0281,
+   "ex": 0.422
+  },
+  "Warding Rune of Bodyguards": {
+   "div": 0.00483,
+   "caos": 0.114,
+   "ex": 1.71
   },
   "Xoph's Pyre": {
    "div": 30.4,

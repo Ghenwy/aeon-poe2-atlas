@@ -37,7 +37,7 @@ function sinCruzar(b, ejercito) {
 }
 function aTuNivel(b, ropa) {
   const { cambio = {}, clase } = builds[b.id], monta = clase === 'Witch' ? 1 : cambio.nivel || 22, dia = cambio.deCero ? monta : 1, con = K.filter(k => ropa.includes(k));
-  const cifras = Array.from({ length: HASTA }, (_, i) => { const n = i + 1; if (n < dia) return []; const [a, z] = [0, 1].map(q => defensas(b, n, ropa, q)); return [pasivas(b, n).length, a.vida, ...con.flatMap(k => [a[k], z[k]])].map(Math.round); });
+  const cifras = Array.from({ length: HASTA }, (_, i) => { const n = i + 1; if (n < dia) return []; const [a, z] = [0, 1].map(q => defensas(b, n, ropa, q)); return [pasivas(b, n).length, a.vida, ...con.flatMap(k => [a[k], z[k]]), z.B].map(Math.round); });
   // Hasta el día en que montas el ejército vas con tu arma, y estas piezas no te sirven. La Cazadora sí necesita antes Amanecer envolvente
   const pieza = (f, e) => ({ n: Math.max(f.nivel || 1, ETAPAS[e], clase === 'Huntress' && f.en === 'Enfolding Dawn' ? 1 : monta), es: f.es, pierde: f.pierde });
   const ejercito = [...subida(b.id, b.ev.seq, SUBIENDO), ...deMapas(b.id, b.ev, ETAPAS.mapas), deEtapa(b.id, b.ev, 'final', ETAPAS.final)];
