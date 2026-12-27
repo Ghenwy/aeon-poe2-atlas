@@ -1134,7 +1134,7 @@ El hormiguero es el de jefes y el mixto. Para mapas no ha salido uno propio: La 
 
 **Quién saca a cada tropa.** En Cortejo fúnebre se veían los Espíritus encolerizados y no quién los invoca. Lo decían las gemas y la ascendencia, pero no «Tu ejército». Ahora cada ejército lleva «Cómo sale cada uno», con una frase por tropa que no te sigue siempre o que no tallas tú. Las frases están en `COMO_SALE`, en `textos/comun.cjs`, y una prueba avisa si falta la de una tropa nueva.
 
-**Cuál es la mejor ascendencia.** El dato estaba en una tabla de la clase, plegada y con 100 para el mejor de toda la tabla, así que no se leía cuánto se pierde. Ahora va debajo de la cabecera de cada ejército: veredicto, pasos y cuánto cambia con las demás. La cuenta es la de siempre, `ascendencias()` en `evalua.cjs`: la misma tropa, terminada, con el árbol buscado para esa ascendencia.
+**Cuál es la mejor ascendencia.** El dato estaba en una tabla de la clase, plegada y con 100 para el mejor de toda la tabla, así que no se leía cuánto se pierde. Ahora el veredicto va en la cabecera de cada ejército. Detrás de «A tu nivel», a la vista, los pasos y cuánto cambia con las demás. La cuenta es la de siempre, `ascendencias()` en `evalua.cjs`: la misma tropa, terminada, con el árbol buscado para esa ascendencia.
 
 - Las 24 guías llevan la que más rinde con su tropa, menos tres, que existen para enseñar otra: Los que no mueren (con Liche, un 5 % más: es Hueste impía), La compañía (con Legionario gemita, un 14 % más: es La cohorte) y La forja de terracota (con Titán, un 12 % más: es Guerreros de terracota). Las tres lo dicen y enlazan la otra.
 - Menos de un 3 % de diferencia se escribe como empate. Legión vaal y Frost Thunder empatan con Liche.

@@ -6,7 +6,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Guías
 
-- **Cada ejército dice arriba qué ascendencia coger**, sin desplegar nada: si es la mejor para esa tropa, sus pasos en orden y cuánto cambia el daño con cada una de las demás, andando y contra jefes. Por ejemplo, [Cortejo fúnebre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-cortejo) es de Infernalista: con Liche haría un 10 % menos andando y un 3 % más contra jefes.
+- **Cada ejército dice en su cabecera cuál es su mejor ascendencia.** Un poco más abajo, sin desplegar nada, están sus pasos en orden y cuánto cambia el daño con cada una de las demás, andando y contra jefes. Por ejemplo, [Cortejo fúnebre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-cortejo) es de Infernalista: con Liche haría un 10 % menos andando y un 3 % más contra jefes.
 - En «Qué ascendencia elegir», 100 es ahora la mejor para cada tropa, y no la mejor de toda la tabla. Así se lee de un vistazo cuánto se pierde.
 - **La estampida ya no está entre los ejércitos del Druida.** Perdía frente a La jauría del sol en las cuatro medidas. El porqué se queda en «Lo que probamos y no entra».
 

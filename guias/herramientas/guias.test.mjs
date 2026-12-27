@@ -218,14 +218,15 @@ test('ningún paso manda usar una habilidad que a ese nivel todavía no se puede
   assert.ok(vistas > 100, `solo ${vistas}`);
 });
 // Pasó: la comparación entre ascendencias estaba en una tabla de la clase, plegada, y un lector no supo cuál era la buena para Cortejo fúnebre
-test('cada ejército dice arriba, sin desplegar nada, qué ascendencia coger, en qué orden y cuánto cambia con las demás', () => {
+test('cada ejército dice en su cabecera qué ascendencia coger y, sin desplegar nada, en qué orden y cuánto cambia con las demás', () => {
   const lados = {}; for (const id of conFicha) {
     const {clase, asc} = ventana.ATLAS.builds[id], html = lee(`clases/${clase}.html`).split(`id="${id}" data-build`)[1].split('</article>')[0], donde = html.indexOf(`id="${id}-ascendencia"`), s = html.slice(donde).split('</section>')[0], limpio = x => x.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim();
-    assert.ok(donde > 0 && donde < html.indexOf(`id="${id}-nivel"`), id); assert.doesNotMatch(html.slice(0, donde), /<details/, id); assert.ok(s.includes(`<h3>Tu ascendencia: ${asc}</h3>`), id);
+    const cabecera = limpio(html.split('</header>')[0]); assert.ok(donde > 0 && donde < html.indexOf('<div class="temas"'), id); assert.ok(s.includes(`<h3>Tu ascendencia: ${asc}</h3>`), id);
     const dice = limpio(s.match(/<h3>[\s\S]*?<\/h3><p>([\s\S]*?)<\/p>/)[1]), pasos = [...s.split('<details>')[0].matchAll(/<li><h4>([^<]+)</g)]; assert.ok(pasos.length >= 3, id);
     const filas = [...s.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map(([, n, ...v]) => [limpio(n), ...v.map(x => x === 'Igual' ? 0 : +x.replace('−', '-').replace(/[^\d+-]/g, ''))]), {columnas, filas: tabla} = ventana.ATLAS.ascendencias[clase]; assert.equal(filas.length, columnas.length - 1, id); assert.ok(filas.every(f => f.slice(1).every(Number.isFinite)), id);
     // Quien dice ser la mejor no tiene otra ascendencia que la gane en las dos cosas, y quien no lo es dice con cuál rinde más
     const ajenas = filas.filter(([n]) => !n.startsWith(asc)), gana = ajenas.filter(([, a, j]) => a >= 0 && j >= 0 && a + j > 6); if (/^Es la mejor para este ejército/.test(dice)) assert.deepEqual(gana, [], id); else { const m = dice.match(/^Con (.+?), la misma tropa rinde un \d+ % más/); assert.ok(m && ajenas.some(([n, a, j]) => n === m[1] && a + j > 6), `${id}: ${dice}`); }
+    assert.match(cabecera, new RegExp(`Tu ascendencia: ${asc}, ${/^Es la mejor/.test(dice) ? 'la mejor para este ejército' : 'aunque con .+ rinde un \\d+ % más'}\\. Qué coger, y cuánto pierdes con otra`), id);
     lados[/^Es la mejor/.test(dice)] = (lados[/^Es la mejor/.test(dice)] || 0) + 1;
     // En la tabla de la clase, la mejor de cada fila es 100
     for (const f of tabla) assert.equal(Math.max(...Object.values(f.v)), 100, f.id);

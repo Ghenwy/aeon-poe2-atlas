@@ -143,11 +143,12 @@ function build(b, C) {
   const t = b.t, e = b.ev.ejercito;
   return `<article class="build" id="${b.id}" data-build="${b.id}">
 <header class="ficha" data-luz="${luz(b.id)}">${suyas(b.id).length ? lamina(suyas(b.id)[0], '../') : ''}<div class="ficha-t"><p class="ruta">${h(b.claseES)} · ${h(b.asc)}</p><h2>${h(t.nombre)}</h2><p class="entrada">${h(t.resumen)}</p>${t.para ? `<p class="para"><b>Es la tuya si:</b> ${h(t.para[0].toLowerCase() + t.para.slice(1))}</p>` : ''}
+<p class="para"><b>Tu ascendencia:</b> ${h(b.asc)}${b.otras ? cual(b) : ''}. <a class="enlace" href="#${b.id}-ascendencia">Qué coger${b.otras ? ', y cuánto pierdes con otra' : ' y en qué orden'}</a></p>
 <div class="acciones"><a class="boton" href="../builds/${b.id}.build" download>Descargar para el juego</a>${b.optimiza ? `<a class="boton hueco" href="../../optimizador/index.html?e=${b.id}">Repartir mis puntos</a>` : ''}</div>
 <div class="acciones menores"><a class="enlace" href="../manual.html#build">Cómo se carga</a><a class="enlace" href="${h(filtro(C, b.cl))}" download>Filtro de objetos</a>${presa(b)}</div></div>
 <aside class="ficha-d">${b.hay ? indices(b) : '<p class="nota">Sin índice de daño: depende de tu arma y de tus habilidades más que del ejército.</p>'}</aside></header>
-${asciende(b)}
 ${aTuNivel(b)}
+${asciende(b)}
 ${temas([
     tema(`${b.id}-jugar`, 'jugar', 'Cómo se juega', 'Dónde ponerte, qué cambia en mapas y con los jefes, y sus puntos débiles.', jugar(b)),
     tema(`${b.id}-gemas`, 'gemas', 'Gemas', `${h(tropasDe(b))}, cada una con sus asistencias.`, gemasDe(b)),
@@ -162,9 +163,9 @@ ${temas([
 </article>`;
 }
 /* Qué ascendencia coger, en qué orden y cuánto se pierde con otra. Pasó: estaba en una tabla de la clase, plegada, y un lector no supo si para Cortejo fúnebre era el Magus, el Liche o los sabuesos. Menos de un 3 % es un empate */
-const EMPATE = 3, cambia = x => Math.abs(x) < .5 ? 'Igual' : `${x > 0 ? '+' : '−'}${Math.round(Math.abs(x))}\u00a0%`;
+const EMPATE = 3, rival = ({ asc, otras }) => otras.find(x => !x.n.startsWith(asc)), cual = b => { const a = rival(b); return a.nota > EMPATE ? `, aunque con ${h(a.n)} rinde un ${Math.round(a.nota)} % más` : ', la mejor para este ejército'; }, cambia = x => Math.abs(x) < .5 ? 'Igual' : `${x > 0 ? '+' : '−'}${Math.round(Math.abs(x))}\u00a0%`;
 // Se mide con las demás ascendencias: los otros caminos de la suya salen en la tabla
-const veredicto = ({ asc, otras, t }) => { const a = otras.find(x => !x.n.startsWith(asc)), n = Math.round(Math.abs(a.nota)); return a.nota > EMPATE ? `Con ${h(a.n)}, la misma tropa rinde un ${n} % más${a.guia ? `: esa versión es <a href="#${a.guia.id}">${h(a.guia.t.nombre)}</a>` : ''}. ${h(t.aCambio)}` : `<b>Es la mejor para este ejército</b>${a.nota > -EMPATE ? `, casi empatada con ${h(a.n)}` : `. La siguiente, ${h(a.n)}, se queda un ${n} % por detrás`}.`; };
+const veredicto = b => { const { t } = b, a = rival(b), n = Math.round(Math.abs(a.nota)); return a.nota > EMPATE ? `Con ${h(a.n)}, la misma tropa rinde un ${n} % más${a.guia ? `: esa versión es <a href="#${a.guia.id}">${h(a.guia.t.nombre)}</a>` : ''}. ${h(t.aCambio)}` : `<b>Es la mejor para este ejército</b>${a.nota > -EMPATE ? `, casi empatada con ${h(a.n)}` : `. La siguiente, ${h(a.n)}, se queda un ${n} % por detrás`}.`; };
 const asciende = b => `<section class="bloque" id="${b.id}-ascendencia"><h3>Tu ascendencia: ${h(b.asc)}</h3><p>${b.otras ? veredicto(b) + ' ' : ''}Coge estas, en este orden: cada prueba da dos puntos. <a href="../manual.html#pruebas">Dónde se hace cada una</a></p><ol class="pasos">${b.pasos.map(p => `<li><h4>${h(p.es)}</h4><p>${h(p.porque)}</p></li>`).join('')}</ol>
 <details><summary>Qué dice el juego de cada una, y qué se coge antes</summary><dl class="tipos">${b.pasos.map(p => `<div><dt>${h(p.es)}</dt><dd>${[p.txt.length ? h(p.txt.join('. ')) + '.' : '', `${ORDINAL[Math.ceil(p.hasta / 2) - 1]} prueba. ${p.previos.length ? `Antes: ${h(p.previos.join(', '))}. ` : ''}Llevas ${p.hasta} de 8 puntos.`].filter(Boolean).join('<br>')}</dd></div>`).join('')}</dl></details>${b.otras ? `
 <h4>¿Y con otra?</h4><table class="cuentas defensas"><thead><tr><td>El mismo ejército, con</td><th scope="col">Andando</th><th scope="col">Contra jefes</th></tr></thead><tbody>${b.otras.map(x => `<tr><th scope="row">${x.guia ? `<a href="#${x.guia.id}">${h(x.n)}</a>` : h(x.n)}</th><td>${cambia(x.andando)}</td><td>${cambia(x.jefe)}</td></tr>`).join('')}</tbody></table>
