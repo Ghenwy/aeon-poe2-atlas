@@ -10,9 +10,15 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Una medida nueva, «Contra grupos», en la página de la Bruja.** Las otras miden a un enemigo suelto, y en mapas vienen de doce en doce. Simulamos cada pelea golpe a golpe y contamos cuánto tiempo tienen para pegarte antes de morir o de congelarse. [Cómo se hace](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html#medidas).
 - **El aquelarre ya congela de verdad.** Sus Magos de escarcha llevaban Concentración elemental, que no les deja congelar. En su sitio van Proyectiles pesados II.
 
-### Portal
+### Portal · 0.19.0
 
 - La portada cuenta ya veinticuatro ejércitos, diez de ellos de Bruja.
+- **Al elegir un ejército de la Bruja, la portada enseña también cómo se defiende contra grupos.** Las otras tres barras miden a un enemigo suelto, y con ellas solas Frost Thunder parecía la peor.
+
+### PathFinder
+
+- Ir en barco a Ngakanu antes de tiempo ya no da por hecha La excavación ni por perdidas las mejoras del acto IV. Si te había pasado, se corrige sola la próxima vez que lea tu registro. Funciona ya en la web; al programa llega con su próxima versión.
+- En el móvil, la página no da un salto al terminar de cargar.
 
 ## 27-12-2026 · La armadura que completa la mejora más cara
 

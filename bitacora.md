@@ -903,6 +903,7 @@ La pidió Ghenwy: todo esqueletos de hielo y de rayo, el Magus con Cometa, un sa
 - Son supuestos nuestros que quien pelea de cerca tarda seis décimas en llegar, que nadie elige a quién le conviene pegar y que un grupo mide tres metros. Lo del segundo y medio de las granadas de la Guardia vaal es de las guías de espectros.
 - El primero no cambia con grupos de dos o de cinco metros, de veinte monstruos, con tres raros o con el doble de vida. Sí cambia si nadie tarda en llegar (gana Legión de fuego) o si las granadas estallan al caer (gana Legión vaal).
 - Solo está en la Bruja. En las demás clases falta el área de varias tropas.
+- La portada la enseña en el panel de esos diez ejércitos, y avisa de que sus tres listas miden a un enemigo suelto. Sin ella, Frost Thunder salía ahí la última y sin explicación.
 
 **Dos Magos de tormentas, y el resto de escarcha.** Con Electrocución, dos mantienen electrocutado al enemigo más de nueve de cada diez segundos. De dos a cuatro, el ejército gana menos de un 2 % de daño, y el raro pasa de congelarse casi siempre a hacerlo cuatro de cada cinco veces.
 
