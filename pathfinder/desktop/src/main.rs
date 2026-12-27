@@ -199,7 +199,12 @@ fn main() {
             window.visible = false;
         }
     }
-    let builder = tauri::Builder::default();
+    let mut builder = tauri::Builder::default();
+    // One window for each profile: a second double-click brings back the one already open, also if
+    // it is another version of AEON. Trials with a folder of their own never share the progress.
+    if std::env::var_os("WEBVIEW2_USER_DATA_FOLDER").is_none() && !guide_ready() {
+        builder = builder.plugin(tauri_plugin_single_instance::init(|app, _, _| hud::show(app)));
+    }
     #[cfg(all(windows, feature = "local-f9"))]
     let builder = builder.manage(vision::Session::default());
     builder.on_window_event(hud::restore)

@@ -50,6 +50,15 @@ fn release(_app: &tauri::AppHandle) {
     crate::vision::stop(_app);
 }
 
+// Back in front, even if the passive display had minimized it.
+pub fn show(app: &tauri::AppHandle) {
+    if let Some(main) = app.get_webview_window("main") {
+        let _ = main.unminimize();
+        let _ = main.show();
+        let _ = main.set_focus();
+    }
+}
+
 pub fn open_menu(app: &tauri::AppHandle) {
     if testing() { return; }
     if let Some(main) = app.get_webview_window("main") {
@@ -60,9 +69,7 @@ pub fn open_menu(app: &tauri::AppHandle) {
             let _ = hud.destroy();
         }
         let _ = main.eval("window.dispatchEvent(new Event('aeon-edit'))");
-        let _ = main.unminimize();
-        let _ = main.show();
-        let _ = main.set_focus();
+        show(app);
         let _ = main.eval("window.dispatchEvent(new Event('aeon-menu'))");
     }
 }
