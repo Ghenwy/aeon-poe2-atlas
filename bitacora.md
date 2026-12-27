@@ -827,6 +827,8 @@ Tensión de Hyrri se nos había pasado porque buscábamos la palabra «esbirro»
 
 **Y uno caro.** La Exigencia del Soberano pálido era la primera mejora de casi todas las guías, y se daba por hecho que llevabas las siete piezas con mejoras de esbirros que piden los esbirros gigantes. Path of Building cuenta una pieza si uno de sus modificadores lleva la etiqueta «minion», y ni los Huesos de Ullr ni el Anillo del agarre eterno la llevan: salen seis en las 23. Con seis da entre un 1 y un 5 %. La cuenta cambia ahora ese anillo por otro del Génesis. Una prueba cuenta las piezas de cada guía.
 
+**Lealtad.** Cinco guías de esbirros de Maxroll la llevan en la Manada de lobos, y aquí solo salía en el Magus y en el Protector. Un 10 % de cada golpe que recibes lo pierde antes el compañero que la lleva. La guía de Maxroll para la Caminante dice que suma con cada compañero, y ya no: las notas de la 1.0 lo corrigen como un fallo, y ahora se reparten el mismo 10 %. `{lealtad}`, en `defensa.cjs`, elige al compañero con más vida entre los que casi no lo notan.
+
 **Sin haber cruzado.** `subida()` admite ahora `sinCruzar`: la misma cuenta para quien no ha capturado la suya en Utzaal o en Aggorat, y sigue con la de espera hasta mapas. La hormiga que hace de Guardia lleva Frenesí voraz, Furia, Brutalidad y Congregación: de las 495 combinaciones de cuatro, es la mejor en Hueste impía y se queda a un 2 % de la mejor en Legión vaal.
 
 **Dónde ponerse.** La ficha del Enjambre voraz dice que los insectos salen de tu cuerpo y solo atacan a enemigos a 4 metros de ti, y su calidad suma uno. Nuestras cuentas dan por hecho que siempre pica, y cuatro textos decían que iba por delante. Si no llega, los 23 ejércitos pierden entre un 24 y un 49 %: más que sin él, porque sigue reservando su Espíritu, y la primera cuenta lo gastaba en más tropa. Y hay otra distancia: lo que dan el cetro, el Anillo del agarre eterno, «Señor de la guerra líder» y dos nodos de ascendencia dice «aliados en tu presencia», que son 4 metros (`base_presence_radius`) más lo que la agranda el árbol. Fuera de ahí, casi todos pierden alrededor de un 30 %; el Monje, un 67, porque sus llamas también van por presencia. Lo calcula `lejos`, en `evalua.cjs`. Está al empezar «Cómo se juega», en el núcleo de cada clase y en el método.
@@ -836,3 +838,16 @@ Tensión de Hyrri se nos había pasado porque buscábamos la palabra «esbirro»
 **Cuatro monstruos que otras listas ponen primeros.** Corriente, Escupefuego, Degolladora krell y Demoledor corteza negra tienen un tiempo de ataque de 0 en los datos del juego, y Path of Building los sube a su tope de 30 ataques por segundo. Nosotros les suponemos uno.
 
 **Sin comprobar.** Con qué marcha te siguen las Guardias vaal. Cuántos venenos junta un enemigo con el Enjambre voraz encima: lo dice el número del icono. La Fundición de Uruk cuenta sus cuatro roturas desde el principio contra un jefe, y en la pelea tardan unos 45 segundos.
+
+## 27-12-2026 · Seis figuras más, y por qué se caía Safari
+
+Con esto, todos los personajes, toda la tropa y las quince criaturas de la lista de espectros tienen figura propia: el Monje, su Protector de la Llama, la Avispa abrumadora con el Enjambre de plaga, el Subordinado, el Rompecostillas y el Entusiasta portaestandarte.
+
+- El fuego del Monje son tres capas translúcidas, una dentro de otra. Con mucha fuerza salía lila casi blanco: el revelado quita color a lo que brilla. Para que sea morado hace falta poca luz y el color muy saturado.
+- Las chispas que pasan por delante del cuerpo parecen ruido de la imagen. Solo van por detrás y por los lados.
+- El ala del Cosechador y el caparazón han pasado a `bestia.py`, para la avispa. El Cosechador sale igual, píxel a píxel.
+- El Protector y la cara del Monje bajo la máscara son interpretación nuestra: no hemos encontrado imagen del Protector.
+
+**Safari.** La comprobación de la portada en WebKit fallaba de vez en cuando, y subir la espera de 9 a 30 segundos no lo arregló. Repitiendo el paseo por los 23 ejércitos en GitHub se vio que el proceso del navegador se caía solo, siempre en el mismo sitio de su propio código, con memoria de sobra. Sin la escena no se cayó en 100 paseos; con ella, 10 de 401. En cada cambio rehacíamos todas las figuras, también las que seguían en pie. Ahora se quedan: 119 lienzos al abrir en lugar de 323, los mismos píxeles, y una caída en 270 paseos.
+
+**Sin comprobar.** Ninguna de las seis se ha comparado con la criatura en partida. Las caídas se han visto en el WebKit de pruebas para Linux, no en un iPhone.

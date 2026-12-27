@@ -363,6 +363,13 @@ test('cada clase dice qué hacer con lo que atraviesa el escudo', () => {
   for (const f of readdirSync(join(RAIZ, 'clases'))) { const h = lee('clases/' + f); if (h.includes('id="aguante"')) assert.match(h, f === 'druida.html' ? /los dos últimos atraviesan el escudo/ : /Dos viales más[\s\S]{0,60}atraviesan el escudo de energía/, f); }
 });
 
+// Los lobos y las bestias pueden llevarse parte de tus golpes, y tres clases no lo decían. En el Magus y en el Protector ya venía puesta
+test('la Lealtad dice en qué compañero va, en lugar de qué y cuánto cuesta', () => {
+  const s = c => lee(`clases/${c}.html`).split('id="aguante"')[1].split('</section>')[0];
+  for (const c of ['druida', 'exploradora', 'cazadora']) assert.match(s(c), /onla en [A-ZÁ][^:]+, en lugar de [A-ZÁ][^:]+: el ejército pierde (?:un|entre un|menos de un) \d/, c);
+  for (const c of ['druida', 'exploradora', 'cazadora', 'bruja', 'monje']) assert.match(s(c), /Lealtad[\s\S]*Compensación de Romira[^<]*costaba/, c);
+});
+
 // Pasó: la meta de todas las guías, una joya de 29 divinos, pide siete piezas con mejoras de esbirros. Se daba por hecho que las llevabas, y eran seis
 test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son las que faltan', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const [{deEsbirros}, C] = (await Promise.all(['./lista-equipo.cjs', './contenido.cjs'].map(f => import(f)))).map(m => m.default); let n = 0;
@@ -474,6 +481,17 @@ test('cada criatura de la campaña dice cómo se llega a su zona, por una puerta
   // Al otro lado del portal del tiempo no se vuelve como a las demás
   for (const f of fichas) assert.equal(PASADO.zonas.some(z => f.split('</p>')[0].includes(`<b>${ZONAS[z].es}</b>`)), f.includes(PASADO.vuelta), f.match(/id="([^"]+)"/)[1]);
   for (const f of [...paginas, ...readdirSync(join(RAIZ, 'builds')).map(f => 'builds/' + f)]) assert.ok(!/Biblioteca de Kamasa|Library of Kamasa/.test(lee(f)), f);
+});
+// La hormiga que hace de Guardia vaal llevaba las asistencias de lanzar granadas. Lo que no está en asistencias.cjs no suma daño, y lo que no es una tropa no está en tropas.cjs: esos no se miran
+test('«Tus gemas» no engarza a ninguna tropa una asistencia que no le vale, a ningún nivel', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{TROPAS}, {ASISTENCIAS}] = (await Promise.all(['./tropas.cjs', './asistencias.cjs'].map(f => import(f)))).map(m => m.default), limpia = s => s.replace(/&#39;/g, "'"), en = (va, n) => va.split(' ').some(r => { const [a, z] = r.split('-'); return +a <= n && n <= +z; }); let vistas = 0;
+  // Las de paso no son una tropa de las cuentas. El Arbalestero dispara virotes, y la wiki de espectros le pone Disparo múltiple
+  const porEn = {...Object.fromEntries(Object.values(TROPAS).map(u => [u.en.replace('Spectre: ', ''), u])), 'Crag Leaper': TROPAS.hormiga, 'Serpent Clan': TROPAS.sangre, 'Risen Arbalest': TROPAS.guardia};
+  for (const id of conFicha) for (const li of lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].match(/<ul class="engarces">[\s\S]*?<\/ul>/)[0].split('<li ').slice(1)) {
+    const gema = limpia(li.match(/<b data-en="([^"]+)"/)[1]), sop = [...li.matchAll(/<span data-va="([^"]+)" data-en="([^"]+)"/g)].map(m => [m[1], ASISTENCIAS[limpia(m[2])], limpia(m[2])]).filter(([, a]) => a?.si);
+    for (let n = 1; n <= 90; n++) { const u = porEn[gema === 'Bind Spectre' ? ventana.CAPTURAS[id]?.find(c => !c.doma && en(c.va, n))?.en : gema.replace('Tame Beast: ', '')]; if (!u || !en(li.match(/data-va="([^"]+)"/)[1], n)) continue; vistas++; for (const [va, a, q] of sop) assert.ok(!en(va, n) || a.si(u), `${id}, nivel ${n}: ${q} en ${u.es}`); }
+  }
+  assert.ok(vistas > 3000, String(vistas));
 });
 // Quien pasa de nivel sin haber capturado la suya leía «6 Guardias vaal» y las asistencias de lanzar granadas, que a una hormiga no le valen
 test('«A tu nivel» dice cómo se cruza al pasado, y con quién seguir, cuántas y con qué en su gema hasta entonces', () => {

@@ -5,58 +5,11 @@ from bestia import *
 
 pose, spp, esc = [f(x) for f, x in zip((int, int, float), argumentos())]
 s = Bestia([-27, 24][pose], pose+211)
-def quitina(nombre, oscuro, medio, claro, brillo=(.24,.58), grano=30, surco=.55, reflejo=.42):
-    """Caparazón: tres tonos en manchas, motas negras, brillo desigual y surcos finos."""
-    m = bpy.data.materials.new(nombre)
-    t, l = mat.nodos(m)
-    b, N = t['Principled BSDF'], mat.N
-    tc = N(t, 'ShaderNodeTexCoord')
-    gr = N(t, 'ShaderNodeTexNoise', inp={'Scale': 6.5, 'Detail': 9, 'Roughness': .66, 'Distortion': .6})
-    mo = N(t, 'ShaderNodeTexNoise', inp={'Scale': grano*2.1, 'Detail': 3, 'Roughness': .6})
-    su = N(t, 'ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE', inp={'Scale': grano, 'Randomness': 1})
-    fi = N(t, 'ShaderNodeTexNoise', inp={'Scale': grano*4, 'Detail': 5, 'Roughness': .7})
-    for k in (gr, mo, su, fi): l.new(tc.outputs['Object'], k.inputs['Vector'])
-    c = mat.rampa(t, (.30, oscuro), (.50, medio), (.72, claro)); l.new(gr.outputs['Fac'], c.inputs[0])
-    pi = mat.rampa(t, (.30, (.16,.15,.14)), (.44, (1,1,1))); l.new(mo.outputs['Fac'], pi.inputs[0])
-    ao = N(t, 'ShaderNodeAmbientOcclusion', samples=8, inp={'Distance': .07})
-    ho = mat.rampa(t, (.25, (.10,.085,.075)), (.88, (1,1,1))); l.new(ao.outputs['AO'], ho.inputs[0])
-    x = c.outputs[0]
-    for k in (pi, ho):
-        mu = N(t, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mu.inputs[0].default_value = 1
-        l.new(x, mu.inputs[6]); l.new(k.outputs[0], mu.inputs[7]); x = mu.outputs[2]
-    l.new(x, b.inputs['Base Color'])
-    ro = N(t, 'ShaderNodeMapRange', inp={'From Min': .34, 'From Max': .66, 'To Min': brillo[0], 'To Max': brillo[1]})
-    l.new(fi.outputs['Fac'], ro.inputs['Value']); l.new(ro.outputs[0], b.inputs['Roughness'])
-    b.inputs['Specular IOR Level'].default_value = reflejo
-    b1 = N(t, 'ShaderNodeBump', inp={'Strength': surco, 'Distance': .006}); l.new(su.outputs['Distance'], b1.inputs['Height'])
-    b2 = N(t, 'ShaderNodeBump', inp={'Strength': .5, 'Distance': .003}); l.new(fi.outputs['Fac'], b2.inputs['Height'])
-    l.new(b1.outputs[0], b2.inputs['Normal']); l.new(b2.outputs[0], b.inputs['Normal'])
-    return m
 coraza = quitina('coraza', (.018,.024,.016), (.074,.088,.048), (.215,.205,.108), reflejo=.26)
 canto = quitina('canto', (.060,.046,.028), (.210,.175,.100), (.420,.360,.215), (.30,.62), 44)
 junta = quitina('juntura', (.007,.008,.006), (.018,.020,.015), (.050,.050,.038), (.26,.55), 38)
 palo = quitina('palo', (.070,.056,.036), (.235,.200,.128), (.440,.385,.255), (.34,.66), 46)
 hoz = quitina('hoz', (.012,.001,.001), (.085,.004,.002), (.205,.012,.005), (.38,.66), 34, .45, .10)
-def faceta(nombre, fondo, color, fuerza, celdas=150):
-    """Ojo de insecto: vidrio oscuro en celdillas, encendido por dentro. Brilla el centro y se apaga hacia el borde."""
-    m = bpy.data.materials.new(nombre)
-    t, l = mat.nodos(m)
-    b, N = t['Principled BSDF'], mat.N
-    tc = N(t, 'ShaderNodeTexCoord')
-    ce = N(t, 'ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE', inp={'Scale': celdas, 'Randomness': .25}); l.new(tc.outputs['Object'], ce.inputs['Vector'])
-    re = mat.rampa(t, (.02, (0,0,0)), (.16, (1,1,1))); l.new(ce.outputs['Distance'], re.inputs[0])
-    ca = N(t, 'ShaderNodeLayerWeight', inp={'Blend': .5})
-    ap = mat.rampa(t, (.0, (1,1,1)), (.055, (.55,.55,.55)), (.17, (.10,.10,.10)), (.45, (.020,.020,.020)), (.8, (0,0,0))); l.new(ca.outputs['Facing'], ap.inputs[0])
-    mu = N(t, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mu.inputs[0].default_value = 1
-    l.new(re.outputs[0], mu.inputs[6]); l.new(ap.outputs[0], mu.inputs[7])
-    fu = N(t, 'ShaderNodeMath', operation='MULTIPLY'); fu.inputs[1].default_value = fuerza; l.new(mu.outputs[2], fu.inputs[0])
-    l.new(fu.outputs[0], b.inputs['Emission Strength'])
-    b.inputs['Emission Color'].default_value = (*color, 1)
-    b.inputs['Base Color'].default_value = (*fondo, 1)
-    b.inputs['Roughness'].default_value = .24
-    bp = N(t, 'ShaderNodeBump', inp={'Strength': .35, 'Distance': .0015}); l.new(re.outputs[0], bp.inputs['Height']); l.new(bp.outputs[0], b.inputs['Normal'])
-    m['emite'] = 1
-    return m
 
 base_ = base
 def placa(c, r, m, mat3=None):
@@ -253,52 +206,11 @@ def membrana():
 ALA = membrana()
 ATRAS = [(0,.030),(.10,.090),(.30,.200),(.46,.235),(.55,.215),(.605,.110),(.645,.095),(.72,.140),(.80,.120),(.90,.045),(1,.010)]
 DELANTE = [(0,.022),(.20,.040),(.50,.052),(.75,.040),(.92,.020),(1,.008)]
-def sigue(tabla, u):
-    for (a, x), (b, y) in zip(tabla, tabla[1:]):
-        if u <= b: return x+(y-x)*(u-a)/(b-a)
-    return tabla[-1][1]
-def ala(base, d, largo, ancho, normal, dobla, x, sem):
-    base, d, n = Vector(base), Vector(d).normalized(), Vector(normal).normalized()
-    w = d.cross(n).normalized()*x     # hacia el borde de atrás
-    n = w.cross(d).normalized()
-    nu, nv = 74, 16
-    centro = lambda u: base+d*(largo*u)+w*(-dobla*largo*u*u*.30+.11*largo*max(0,u-.84)**2*28)+n*(.10*largo*math.sin(u*2.4))
-    vs, fs, uv, borde = [], [], [], []
-    for a in range(nu+1):
-        u = a/nu
-        for b in range(nv+1):
-            v = b/nv
-            q = -sigue(DELANTE,u)*ancho*(1-v)+sigue(ATRAS,u)*ancho*v
-            onda = .012*math.sin(u*19+sem)*v+.020*noise.noise(Vector((u*7,v*3,sem)))
-            vs.append(s.G@(centro(u)+w*q+n*(onda-.35*q*q)))
-            uv.append((u*largo*15+sem, q*15))
-            borde.append(max(0,(v-.45)/.55)*min(1,u*3))
-    for a in range(nu):
-        for b in range(nv):
-            i = a*(nv+1)+b
-            fs.append((i,i+1,i+nv+2,i+nv+1))
-    o = objeto('ala', vs, fs, ALA)
-    ul = o.data.uv_layers.new(name='UVMap')
-    for p in o.data.polygons:
-        for li in p.loop_indices: ul.data[li].uv = uv[o.data.loops[li].vertex_index]
-    o.data.attributes.new('borde','FLOAT','POINT').data.foreach_set('value', borde)
-    def nervio(v0, v1, r, hasta=1.0):
-        q = []
-        for k in range(26):
-            u = hasta*k/25
-            v = v0+(v1-v0)*u
-            e = -sigue(DELANTE,u)*ancho*(1-v)+sigue(ATRAS,u)*ancho*v
-            q.append(s.G@(centro(u)+w*e+n*(.012*math.sin(u*19+sem)*v+.020*noise.noise(Vector((u*7,v*3,sem)))-.35*e*e)))
-        tubo(q, lambda f: r*(1-f)**.55+.0016, junta, n=60, seg=8)
-    nervio(0, 0, .0165)
-    nervio(.10, .12, .0095)
-    nervio(.24, .42, .0068, .86)
-    nervio(.34, .74, .0056, .58)
-    nervio(.44, .95, .0046, .50)
+HOJA = (ALA, junta, ATRAS, DELANTE, ((0,0,.0165,1.0), (.10,.12,.0095,1.0), (.24,.42,.0068,.86), (.34,.74,.0056,.58), (.44,.95,.0046,.50)))
 abre = [1, 1.16][pose]
 for x in (-1,1):
-    ala((x*.070,.105,1.540), (x*.56*abre,.38,.88), 1.42, 1.04, (x*.10,-1,.34), .55, x, 3+x+pose)
-    ala((x*.085,.150,1.430), (x*.98*abre,.36,.38), 1.26, .96, (x*.12,-1,.30), .50, x, 9+x+pose)
+    s.ala((x*.070,.105,1.540), (x*.56*abre,.38,.88), 1.42, 1.04, (x*.10,-1,.34), .55, x, 3+x+pose, *HOJA)
+    s.ala((x*.085,.150,1.430), (x*.98*abre,.36,.38), 1.26, .96, (x*.12,-1,.30), .50, x, 9+x+pose, *HOJA)
 
 LUZ = (.49,.19,1)
 plato(alto=3.06, centro=1.43, res=(int(1160*esc),int(1120*esc)), cam_z=1.5, dist=5.4)

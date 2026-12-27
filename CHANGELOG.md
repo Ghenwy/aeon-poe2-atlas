@@ -2,6 +2,21 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · El Monje y cinco criaturas más ya tienen cuerpo
+
+### Guías
+
+- **Lealtad: tus lobos se quedan con un 10 % de cada golpe que te den.** Es una asistencia para compañeros, y no la nombrábamos en el Druida, la Exploradora ni la Cazadora. «Cómo aguantas tú» dice ahora en quién ponerla, en lugar de qué, y lo que cuesta: entre menos de un 1 y un 3 % del daño. Con uno basta: desde la 1.0, si la llevan varios se reparten ese 10 %.
+- **Compensación de Romira hace lo mismo y además te devuelve vida.** Es de linaje, pide nivel 65 y costaba 4 orbes exaltados. Vale también para el Magus del Infernalista y el Protector del Monje, que ya llevaban Lealtad.
+- Leídas otra vez como las lee quien juega: el cetro ya no promete +4 a quien va por el acto 2, la Mirada de Amanamu avisa de que es para el final, y el cinturón del Génesis dice lo que vale.
+
+### Portal · 0.18.0
+
+- **El Monje tiene su figura, y su Protector también.** Lleva la Máscara hueca, se aguanta sobre un pie y sostiene la llama morada en la palma. Encabeza su ejército en la portada y en su guía, y sale con los otros siete personajes en la entrada de las guías.
+- **La Avispa abrumadora vuela.** Hasta ahora salía con una avispa sin alas. El Enjambre de plaga, su versión del acto 2, es la oscura.
+- **El Subordinado, el Rompecostillas y el Entusiasta portaestandarte** eran los últimos de la lista de espectros que salían con una llama. El [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html) llega a cuarenta fichas.
+- **La portada abre haciendo un tercio de los dibujos y se ve igual.** Cambiar de ejército da menos trabajo al móvil. En las pruebas con el motor de Safari, además, pasar muchos ejércitos seguidos tumbaba la página una de cada cuarenta veces, y ahora, una de cada doscientas setenta.
+
 ## 27-12-2026 · Si pasaste el acto 3 sin capturar a tu tropa
 
 ### Guías
