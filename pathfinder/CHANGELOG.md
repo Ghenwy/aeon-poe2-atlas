@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+### 27-12-2026 · Instalador para Windows
+
+- La descarga pasa a ser un instalador en español. No pide permisos de administrador, deja AEON en el menú Inicio y, si quieres, en el escritorio. Se quita desde la lista de aplicaciones de Windows. El ZIP sigue, para quien prefiera no instalar nada.
+- Tu progreso se conserva al pasar del ZIP al instalador, al cambiar de versión y al desinstalar. Solo se borra si lo marcas al desinstalar.
+- **Código en GitHub**, en el menú del programa, abre el repositorio en tu navegador. El instalador y la lista de aplicaciones de Windows también lo enlazan.
+- Si AEON ya está abierto, al abrirlo otra vez vuelve esa ventana. Antes se abría otra, y lo que marcabas en una de las dos no se guardaba.
+- Sigue sin ir firmado: Windows avisa al abrir el instalador. [Por qué](../docs/publicar.md#publicar-el-programa-de-windows).
+
 ### 27-12-2026 · Lo que te dejas atrás, primero lo de tu acto
 
 - Lo primero de la lista es siempre del acto en el que estás. En el acto III salía delante una mejora del I. Lo de otros actos queda plegado en **En otros actos** y no sale en la ventana compacta.

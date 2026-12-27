@@ -1,0 +1,20 @@
+{
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Ghenwy",
+    "homepage": "https://github.com/Ghenwy/aeon-poe2-atlas",
+    "copyright": "© 2026 Ghenwy · github.com/Ghenwy/aeon-poe2-atlas",
+    "resources": {"target/descarga/zip/LICENCIAS.txt": "LICENCIAS.txt"},
+    "windows": {
+      "nsis": {
+        "languages": ["Spanish"],
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "sidebarImage": "../assets/instalador.bmp",
+        "installerHooks": "instalador.nsh"
+      }
+    }
+  }
+}

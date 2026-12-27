@@ -27,10 +27,27 @@ test('the licences are those of the crates inside the program',async()=>{
     'Sin archivo de licencia en su paquete. Valen los textos de esa misma licencia que hay arriba.\n\nhoja 1.0.0 (MPL-2.0), Pepa']);
 });
 
+// Installing it for real is in installer.py.
+test('the installer speaks Spanish, asks for no administrator and leads to the public repository',()=>{
+  const {bundle}=JSON.parse(read('pathfinder/desktop/instalador.json')),pages=read('pathfinder/desktop/instalador.nsh');
+  const repo='https://github.com/Ghenwy/aeon-poe2-atlas',address=repo.replace('https://','');
+  assert.deepEqual(bundle.targets,['nsis']);
+  assert.deepEqual(bundle.windows.nsis.languages,['Spanish']);
+  assert.equal(bundle.windows.nsis.installMode,'currentUser');
+  // In the list of installed applications, at the foot of every page, on the first one and on the last.
+  assert.equal(bundle.homepage,repo);
+  assert.ok(bundle.copyright.endsWith(address));
+  assert.match(pages,/!define MUI_FINISHPAGE_LINK ".*GitHub"\r?\n *!define MUI_FINISHPAGE_LINK_LOCATION "\$\{HOMEPAGE\}"/);
+  const welcome=pages.match(/MUI_WELCOMEPAGE_TEXT "(.+)"/)[1];
+  for(const words of ['EN DESARROLLO','sin afiliación con Grinding Gear Games',address])assert.ok(welcome.includes(words),words);
+});
+
 // The web, GitHub and the file inside the ZIP tell the same story.
 test('the download says how to open it, what it does not carry and who is not behind it',()=>{
-  const zip=read('pathfinder/tools/package.mjs').match(/ZIP='([^']+)'/)[1],page=read('pathfinder/index.html');
-  assert.ok(read('.github/workflows/programa.yml').includes(zip));
+  const script=read('pathfinder/tools/package.mjs'),page=read('pathfinder/index.html');
+  const [zip,setup]=['ZIP','SETUP'].map(name=>script.match(new RegExp(name+"='([^']+)'"))[1]);
+  // Both leave GitHub in the draft of the release, after being opened there.
+  for(const name of [zip,setup])assert.match(read('.github/workflows/programa.yml'),new RegExp('gh release create .*'+name));
   assert.ok(page.includes('href="https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest/download/'+zip+'"'));
   assert.ok(page.includes('id="programa"')&&read('portal/index.html').includes('href="../pathfinder/index.html#programa"'));
   for(const name of ['pathfinder/index.html','pathfinder/desktop/LEEME.txt','pathfinder/desktop/version.md']){
