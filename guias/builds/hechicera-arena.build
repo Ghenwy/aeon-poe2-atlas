@@ -930,7 +930,7 @@
     100
    ],
    "unique_name": "Bones of Ullr",
-   "additional_text": "<gold>{Huesos de Ullr}\nDesde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Es cara: déjala para el final. Picada de escarabajo pega menos, pero saca escarabajos sola."
+   "additional_text": "<gold>{Huesos de Ullr}\nDesde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Es cara: déjala para el final. Hasta entonces, la Runa de la persecución de Farrul da un 5 %, desde nivel 50. Picada de escarabajo pega menos, pero saca escarabajos sola."
   },
   {
    "inventory_id": "Amulet1",

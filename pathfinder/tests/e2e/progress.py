@@ -51,6 +51,15 @@ def exercise(page):
     send(page, None, [], ["G3_3"])
     expect(page.locator("#chapterRewards")).to_contain_text("1 / 6")
     expect(page.locator("#alert")).to_contain_text("Marcado por el registro en «Bruja»")
+    # Sailing to a quiet Ngakanu is not getting there. The other version is, and
+    # it proves the Excavation.
+    known = "[current().visited.includes('ngakanu'),current().status['mission.excavation']||''].join()"
+    send(page, "Ngakanu", ["G4_11_1a"])
+    expect(page.locator("#title")).to_have_text("Ngakanu")
+    assert page.evaluate(known) == "false,"
+    expect(page.locator("#leftNotice")).to_be_hidden()
+    send(page, "Ngakanu", ["G4_11_1b"])
+    assert page.evaluate(known) == "true,done"
     # A reading without a new scene keeps the altars confirmed in this visit.
     send(page, "Villafrey", ["G1_12"])
     page.click("#confirmMission")
@@ -73,6 +82,27 @@ def exercise(page):
     expect(page.locator("#alert")).to_contain_text("ha cambiado en otra ventana")
     assert not errors, errors
     print("OK: recovered and live log evidence, altars, second profile and refusal")
+
+
+def outdated(page):
+    """What an earlier version took from the log by mistake goes with the first whole reading."""
+    page.add_init_script(BRIDGE)
+    page.add_init_script("test.history=['Exploradora',51,['G1_1','G1_town','G4_town','G4_11_1a','G4_10'],[],[],7,true]")
+    page.goto((ROOT / "dist/index.html").as_uri())
+    page.evaluate("""()=>{
+        const log='el registro',marks={'mission.black':log,'mission.excavation':log,'mission.eye':''};
+        Object.assign(current(),{hero:7,whole:true,visited:['bank','town','kingsmarch','ngakanu']});
+        for(const [id,proof] of Object.entries(marks)){current().status[id]='done';if(proof)current().proof[id]=proof;}
+        save();
+    }""")
+    page.reload()
+    page.wait_for_function("current().visited.includes('excavation')")
+    kept = "['mission.black','mission.excavation','mission.eye','mission.arastas'].map(id=>current().status[id]||'')"
+    assert page.evaluate(kept) == ["done", "", "done", "done"]
+    assert page.evaluate("current().visited") == ["bank", "town", "kingsmarch", "excavation"]
+    page.reload()
+    assert page.evaluate(kept) == ["done", "", "done", "done"]
+    print("OK: a mark the whole log does not prove is taken back")
 
 
 def native(runtime, folder, executable):
@@ -136,4 +166,9 @@ if __name__ == "__main__":
             page.set_default_timeout(5000)
             exercise(page)
             context.close()
+        context = browser.new_context()
+        page = context.new_page()
+        page.set_default_timeout(5000)
+        outdated(page)
+        context.close()
         browser.close()

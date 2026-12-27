@@ -35,7 +35,7 @@ const Progress=(()=>{
     // From here on, in the order of the quest states of PoE2DB.
     G3_6_1:['chimera'],G3_6_2:['machines'],G3_2_2:['zicoatl','core'],G3_8:['matlan'],
     G3_12:['queen'],G3_14:['kopec'],G3_16:['utzaal'],G4_town:['black'],
-    G4_2_2:['kedge'],G4_4_2:['eye'],G4_10:['arastas'],G4_11_1a:['excavation'],G4_11_1b:['excavation'],
+    G4_2_2:['kedge'],G4_4_2:['eye'],G4_10:['arastas'],G4_11_1b:['excavation'],
     G4_11_2:['ngakanu'],G5_1:['heart'],
     G5_town:['harbour'],G5_5:['vermin'],G5_8_1:['innocence'],G5_12:['estate'],G5_14:['cradle'],
     G5_15:['procession'],G5_16:['terraces'],G6_town:['saviour'],
@@ -73,6 +73,14 @@ const Progress=(()=>{
     for(const id of feats.map(feat).filter(Boolean).map(key))if(open(id))found.add(id);
     return [...found];
   }
-  return {proven,keys,key};
+  // Marks of the log that its whole story does not prove. An earlier version
+  // got them wrong. What the player or another reading said is not touched.
+  function undue({areas,points,feats},{status,proof}){
+    const marked=Object.keys(status).filter(id=>status[id]==='done'&&proof[id]==='el registro');
+    const rest=Object.fromEntries(Object.entries(status).filter(([id])=>!marked.includes(id)));
+    const due=proven(areas,points,rest,feats);
+    return marked.filter(id=>!due.includes(id));
+  }
+  return {proven,undue,keys,key};
 })();
 if(typeof module!=='undefined')module.exports=Progress;

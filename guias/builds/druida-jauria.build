@@ -1016,7 +1016,7 @@
     100
    ],
    "unique_name": "Bones of Ullr",
-   "additional_text": "<gold>{Huesos de Ullr}\nDesde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos. Un animal capturado como espectro cuenta como no muerto; los lobos, no. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Es cara: déjala para el final."
+   "additional_text": "<gold>{Huesos de Ullr}\nDesde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos. Un animal capturado como espectro cuenta como no muerto; los lobos, no. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Es cara: déjala para el final. Hasta entonces, la Runa de la persecución de Farrul da un 5 %, desde nivel 50."
   },
   {
    "inventory_id": "Amulet1",

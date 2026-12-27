@@ -37,7 +37,7 @@ El portal no guarda cifras propias. Si cambia la fuente, cambia la portada.
 | Lo que ya has recogido, tu ejército y tu nivel | El navegador del jugador, donde lo guardan PathFinder, el optimizador y las guías. No sale de ahí |
 | Colores del botín | Los filtros de `filtros/1.0.3a/invocador/` |
 
-Unas pocas cuentas van escritas en `index.html`, como «Nueve ejércitos de Bruja». Si dejan de ser verdad, falla `npm test` y dice cuál.
+Unas pocas cuentas van escritas en `index.html`, como «Diez ejércitos de Bruja». Si dejan de ser verdad, falla `npm test` y dice cuál.
 
 ## Archivos
 

@@ -2,6 +2,33 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Frost Thunder, para que los grupos no te toquen
+
+### Guías
+
+- **Frost Thunder, el décimo ejército de la Bruja: diez Magos de escarcha, dos de tormentas, el Magus con Cometa y un sabueso.** La idea es de Ghenwy, para mapas. Es el que menos tiempo le deja a un grupo para pegarte, alrededor de un tercio del que le deja Legión vaal, y el raro se congela casi siempre. No es para jefes: ahí hace la mitad de daño que ella. Comparte árbol y equipo con los demás del Infernalista, así que se prueba cambiando gemas. [La guía](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-frost-thunder).
+- **Una medida nueva, «Contra grupos», en la página de la Bruja.** Las otras miden a un enemigo suelto, y en mapas vienen de doce en doce. Simulamos cada pelea golpe a golpe y contamos cuánto tiempo tienen para pegarte antes de morir o de congelarse. [Cómo se hace](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html#medidas).
+- **El aquelarre ya congela de verdad.** Sus Magos de escarcha llevaban Concentración elemental, que no les deja congelar. En su sitio van Proyectiles pesados II.
+
+### Portal · 0.19.0
+
+- La portada cuenta ya veinticuatro ejércitos, diez de ellos de Bruja.
+- **Al elegir un ejército de la Bruja, la portada enseña también cómo se defiende contra grupos.** Las otras tres barras miden a un enemigo suelto, y con ellas solas Frost Thunder parecía la peor.
+
+### PathFinder
+
+- Ir en barco a Ngakanu antes de tiempo ya no da por hecha La excavación ni por perdidas las mejoras del acto IV. Si te había pasado, se corrige sola la próxima vez que lea tu registro. Funciona ya en la web; al programa llega con su próxima versión.
+- En el móvil, la página no da un salto al terminar de cargar.
+
+## 27-12-2026 · La armadura que completa la mejora más cara
+
+### Guías
+
+- **La séptima pieza de la Exigencia del Soberano pálido puede ser la armadura.** Esa joya hace gigantes a tus esbirros con siete piezas que los mejoren, y nuestras listas dejan seis. La base Manto de corvus trae la suya de serie, así que no tienes que renunciar al Anillo del agarre eterno. Rinde más que cambiar de anillo en los nueve ejércitos de la Bruja, los dos del Mercenario y el del Monje: a Legión vaal le da un 24 % en lugar de un 17. A cambio aguantas alrededor de un 10 % menos de golpes. Cada guía dice cuál le conviene.
+- **Cómo saber si una pieza cuenta**, sin salir del juego: con Alt, encima del nivel del modificador. Está en [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#exigencia).
+- «Qué mejora sube más» incluye **otra joya, engarzada en los guantes** con Epifanía de Cadigan: entre un 1,7 y un 3,5 % más de daño por 12 orbes de caos.
+- Si te sobra una resistencia y te falta otra, los flujos la cambian. Y mientras no tengas la Mirada de Amanamu, la Runa de la persecución de Farrul da un 5 % de velocidad de movimiento desde el nivel 50.
+
 ## 27-12-2026 · Una misión del acto 4 que te hace aguantar una cuarta parte más
 
 ### Guías

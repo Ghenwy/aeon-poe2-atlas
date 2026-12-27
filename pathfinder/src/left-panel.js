@@ -97,7 +97,7 @@ function createLeftPanel(){
     $('leftNo').onclick=()=>setStatus(doubt.key,'pending');
   }
   function show(profile,here){
-    const {now,behind,other,ahead,done,total}=Left.review({...profile,visited:[...profile.visited,here]},here);
+    const {now,behind,other,ahead,done,total}=Left.review(Left.standing(profile,here),here);
     const main=[...now,...behind],stops=[...main,...other];
     $('leftCount').textContent=done+' de '+total;
     $('leftMeter').max=total;

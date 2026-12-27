@@ -754,7 +754,7 @@
    "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 65.\nCongelan. Su orden, Armadura de hielo, da a tus esbirros un 40 % menos de daño de golpes durante 4 segundos. Con Voluntad del maestro la tienes siempre.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
+     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
      "level_interval": [
       1,
       100
@@ -762,15 +762,23 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
+     "id": "Metadata/Items/Gems/SupportGemDeceleration",
      "level_interval": [
       1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
+     "level_interval": [
+      25,
       32
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
+     "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
      "level_interval": [
       65,
       100
@@ -802,12 +810,12 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemElementalFocus",
+     "id": "Metadata/Items/Gems/SupportGemDecelerationTwo",
      "level_interval": [
       45,
       100
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
     }
    ]
   },
@@ -1320,7 +1328,7 @@
     100
    ],
    "unique_name": "Bones of Ullr",
-   "additional_text": "<gold>{Huesos de Ullr}\nDesde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son: con el mismo Espíritu llevas uno más por cada cuatro. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Es cara: déjala para el final."
+   "additional_text": "<gold>{Huesos de Ullr}\nDesde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son: con el mismo Espíritu llevas uno más por cada cuatro. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Es cara: déjala para el final. Hasta entonces, la Runa de la persecución de Farrul da un 5 %, desde nivel 50."
   },
   {
    "inventory_id": "Amulet1",

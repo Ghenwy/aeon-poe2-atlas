@@ -879,3 +879,39 @@ La guía de ejércitos de Maxroll cambió hoy, y al leerla entera salieron cuatr
 **Descartado.** El fragmento que deja ungir también el casco costaba 177 orbes divinos. El Vial de sangre de Komaki en el cetro da furia a las tropas, pero pide que tú la ganes cada poco, bebiendo un frasco. Forjar las mazas: a los compañeros les da igual, porque Marohi Erqi no se forja y Chober Chaber forjado solo la empata; al Estratega le suma un 3 %.
 
 **Sin comprobar.** Que el yunque forje únicos en cuanto se abre. Lo dice la guía de únicos de CFNBoost, puesta al día para la 1.0 el 26-12-2026; otras, escritas para la 0.5, lo ponen en el Refugio de los místicos, en el acto 3. Que una armadura normal siga contando como normal después de forjarla, que es lo que necesita el Herrero. Si no tener barrera cuenta como tenerla baja: entonces la runa valdría para cualquiera. Cada cuánto lanza el Magus la Cascada.
+
+### 27-12-2026 · Lo que otras guías nombran y las nuestras no
+
+Leídas enteras las cinco guías de invocador de Maxroll y sacados los nombres que no salían en ninguna de las nuestras. Cada uno se ha medido con nuestro cálculo antes de entrar.
+
+**Manto de corvus.** Su modificador de serie, 1 o 2 al límite de esbirros temporales, lleva la etiqueta de esbirros, y Path of Building cuenta también los de serie para las afinidades. Es la séptima pieza sin soltar el Anillo del agarre eterno. `evalua.cjs` calcula las dos opciones, `exigencia.anillo` y `exigencia.corvus`, y recomienda la armadura si gana por más de un punto. Donde gana el anillo (Druida, Exploradora, Hechicera y Guerrero) es por poco: entre 2 y 4 puntos.
+
+- Lo que se aguanta de menos: un 11 % la Bruja, un 9 el Mercenario y un 10 el Monje, con la ropa sin forjar.
+- Sacrosanto, el único de esa base, también cuenta, pero no puede llevar ni Espíritu ni vida.
+
+**Epifanía de Cadigan.** Cambia todos los engarces de los guantes por uno de joya. Suma entre un 1,7 y un 3,5 %. A la Cazadora no, que ya lleva ocho joyas, el tope del cálculo; ni a quien acaba con unos guantes únicos o necesita ahí una runa.
+
+**Descartado.** Esquirla tocada por el cuervo, que deja ungir también el casco: 177 orbes divinos. Vulnerabilidad: el enjambre ya rompe la armadura. Ídolo de Egrin: un 2,5 % y solo con maldiciones.
+
+## 27-12-2026 · Frost Thunder, y cómo se mide un grupo
+
+La pidió Ghenwy: todo esqueletos de hielo y de rayo, el Magus con Cometa, un sabueso y, si lo hubiera, un espectro que hiciera lo mismo a lo bestia. Para mapas, congelando y paralizando mucho.
+
+**Otra medida.** «Andando» cuenta lo que se le quita a un raro suelto, y ahí Frost Thunder es la última de las veinticuatro. Contra un grupo cambia el orden, porque sus golpes llegan al instante y saltan de uno a otro. `grupo.cjs` lo simula: doce monstruos en tres metros, nueve normales, dos mágicos y un raro, con el área y el ritmo de cada tropa. Suma los segundos que pasa cada uno vivo y sin congelar.
+
+- La vida y el umbral de cada nivel salen de Path of Building; lo que suben con la rareza, de poe2db. Congelar pide acumular 2,1 veces el daño de hielo sobre el umbral, y un Mago de escarcha cuenta el doble. Dura 4 segundos, y durante los 14 siguientes cuesta seis veces más.
+- Son supuestos nuestros que quien pelea de cerca tarda seis décimas en llegar, que nadie elige a quién le conviene pegar y que un grupo mide tres metros. Lo del segundo y medio de las granadas de la Guardia vaal es de las guías de espectros.
+- El primero no cambia con grupos de dos o de cinco metros, de veinte monstruos, con tres raros o con el doble de vida. Sí cambia si nadie tarda en llegar (gana Legión de fuego) o si las granadas estallan al caer (gana Legión vaal).
+- Solo está en la Bruja. En las demás clases falta el área de varias tropas.
+- La portada la enseña en el panel de esos diez ejércitos, y avisa de que sus tres listas miden a un enemigo suelto. Sin ella, Frost Thunder salía ahí la última y sin explicación.
+
+**Dos Magos de tormentas, y el resto de escarcha.** Con Electrocución, dos mantienen electrocutado al enemigo más de nueve de cada diez segundos. De dos a cuatro, el ejército gana menos de un 2 % de daño, y el raro pasa de congelarse casi siempre a hacerlo cuatro de cada cinco veces.
+
+**Descartado.**
+
+- Paralizar. Aunque todos los magos fueran de tormentas y llevaran la asistencia, a un raro de mapa habría que quitarle entre una y casi dos veces su vida. Congelarlo pide dos veces y media menos daño.
+- Un espectro de hielo o de rayo como tropa: de veintisiete, ninguno rinde por su Espíritu más que un mago. El Fanático de caos entra solo por ser un tipo más para Congregación, un 3 % contra jefes.
+- Mano de la muerte, que hace que todo el daño congele: no trae niveles, y se pierde entre un 40 y un 54 %.
+- Cometa se queda porque es lo que se pidió, y suma entre un 1 y un 4 %. El Magus vale por la maldición y la exposición: entre las dos, alrededor de una quinta parte del daño.
+
+**Sin comprobar.** Nada de esto se ha visto en partida. Si Fulminación, la del Cetro de ira, reacciona a los golpes de los esbirros: su texto dice «cualquier habilidad», y entonces cada grupo caería entre un 10 y un 25 % antes. Qué hechizo lanza el Magus y cada cuánto. A cuántos llega de verdad cada salto.

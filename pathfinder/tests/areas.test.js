@@ -26,3 +26,12 @@ test('Codes seen in a real log next to their names',()=>{
   assert.deepEqual(Areas.ids.filter(Areas.town),['town','caravan','ziggurat','kingsmarch','hideaway','remains','refuge']);
   assert.ok(Areas.near('hunt').includes('frey'));
 });
+
+test('The quiet version of an island is not the one of the story',()=>{
+  // In the game's own table these two only open to the ship. Their pairs, G4_8b
+  // and G4_11_1b, also open to the next zone.
+  const early=Areas.ids.flatMap(id=>Areas.codes(id)).filter(Areas.early);
+  assert.deepEqual(early,['G4_8a','G4_11_1a']);
+  assert.equal(Areas.early('constructor'),false);
+  assert.deepEqual(Areas.ids.filter(Areas.twice),['arastas','ngakanu']);
+});

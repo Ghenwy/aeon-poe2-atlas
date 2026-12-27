@@ -95,6 +95,11 @@ const Left=(()=>{
     return {to:null,walk:0};
   }
 
+  // The character with the zone it is in. An island before its time is not a
+  // step forward: the log would have it among the visited zones.
+  const standing=(profile,here)=>profile.hero&&areas.twice(here)&&!profile.visited.includes(here)?profile:
+    {...profile,visited:[...profile.visited,here]};
+
   function review(profile,here,items=catalog()){
     const {status,visited=[],level}=profile;
     const last=reached(visited),near=areas.ids.includes(here)?areas.near(here):[];
@@ -145,6 +150,6 @@ const Left=(()=>{
       (!profile.whole||missing(profile,item)))
       .sort((a,b)=>tiers.indexOf(a.type)-tiers.indexOf(b.type));
   }
-  return {stages,tiers,ring,review,leaving};
+  return {stages,tiers,ring,standing,review,leaving};
 })();
 if(typeof module!=='undefined')module.exports=Left;

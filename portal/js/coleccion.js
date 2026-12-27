@@ -56,7 +56,7 @@
       luz: "alma", modelos: ["clerigo0","clerigo1"],
       alt: "Esqueleto con capucha clara, estola granate y un incensario encendido colgando de la mano.",
       nota: "No pelea. Cura a los demás esbirros y levanta a los esqueletos que caen.",
-      rasgos: [["Gema", "Clérigo esqueleto"], ["En tu guía", "Los nueve ejércitos de la Bruja llevan uno."]]
+      rasgos: [["Gema", "Clérigo esqueleto"], ["En tu guía", "Los diez ejércitos de la Bruja llevan uno."]]
     },
     zombi: {
       nombre: "Zombi", corto: "Zombi", tipo: "Invocación · No muerto",
