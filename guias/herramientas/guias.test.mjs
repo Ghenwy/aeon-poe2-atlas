@@ -475,11 +475,13 @@ test('cada criatura de la campaña dice cómo se llega a su zona, por una puerta
   for (const f of fichas) assert.equal(PASADO.zonas.some(z => f.split('</p>')[0].includes(`<b>${ZONAS[z].es}</b>`)), f.includes(PASADO.vuelta), f.match(/id="([^"]+)"/)[1]);
   for (const f of [...paginas, ...readdirSync(join(RAIZ, 'builds')).map(f => 'builds/' + f)]) assert.ok(!/Biblioteca de Kamasa|Library of Kamasa/.test(lee(f)), f);
 });
-test('«A tu nivel» dice cómo se cruza al pasado y con qué tropa seguir hasta entonces', () => {
+// Quien pasa de nivel sin haber capturado la suya leía «6 Guardias vaal» y las asistencias de lanzar granadas, que a una hormiga no le valen
+test('«A tu nivel» dice cómo se cruza al pasado, y con quién seguir, cuántas y con qué en su gema hasta entonces', () => {
   let vistas = 0;
   for (const [id, l] of Object.entries(ventana.CAPTURAS)) { const pasado = l.find(c => !c.doma && ['Utzaal', 'Aggorat'].includes(c.zonas[0])); if (!pasado) continue;
     const filas = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0].split('<div class="tropa-de"').filter(x => x.includes(', en el pasado del acto 3')); if (!filas.length) continue; vistas++;
-    assert.match(filas[0], /Hasta que cruces, sigue con tus [A-Z]/, id); assert.match(filas[0], /y cómo volver<\/a>/, id); assert.ok(!/Hasta que cruces/.test(filas.at(-1)), id); }
+    assert.match(filas[0], /y cómo volver<\/a>/, id);
+    for (const f of filas) { const antes = +f.match(/data-n="(\d+)"/)[1] < 65, dice = f.match(/<b>¿Aún no has podido\?<\/b> Sigue con tus ([A-Z][^:]+): a este nivel te caben (\d+)\.(?: En su gema, (.*?)\.<\/p>)?/); assert.equal(!!dice, antes, id); if (dice) assert.ok(+dice[2] > 0 && !/granad|Disparo múltiple/.test(dice[3] || '') && (!/Hormigas/.test(dice[1]) || dice[3].split('<b ').length > 3), `${id}: ${dice[0]}`); } }
   assert.ok(vistas >= 6, String(vistas));
 });
 // La fila de una criatura de paso lleva la clave de la que sustituye: a nivel 22, el Druida buscaba su Emboscador en el sitio de la hormiga

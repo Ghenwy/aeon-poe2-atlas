@@ -16,13 +16,16 @@ const haciaMapas = (id, b, n) => {
   const ya = b.equipo.campana.plan.map(g => ({ ...g, sop: (mapas.find(x => x.t === g.t) || (sobra(g) && mapas.find(sobra)) || g).sop }));
   return [...ya.filter(g => !sobra(g)), ...llegan.filter(g => !sobra(g)), ...(nueva.length ? nueva : ya.filter(sobra))];
 };
-// La que hace su papel hasta entonces: otra tropa de las cuentas o un animal que no está en ellas, con lo que reserva y su nombre en inglés, que dice dónde se captura en mejores-espectros.cjs. desde y antes: si esa tampoco se tiene desde el primer día. Con t, además, lleva las asistencias de esa otra: un animal que muerde no admite las de lanzar granadas
-const LEAPER = { es: 'Emboscadores del risco', en: 'Crag Leaper', reserva: 22 }, HORMIGAS = { t: 'hormiga', desde: 34, antes: { t: 'tirador' } }, PROVISIONAL = {
+// La que hace su papel hasta entonces: otra tropa de las cuentas o un animal que no está en ellas, con lo que reserva y su nombre en inglés, que dice dónde se captura en mejores-espectros.cjs. desde y antes: si esa tampoco se tiene desde el primer día. Con t, además, lleva las asistencias de esa otra: un animal que muerde no admite las de lanzar granadas. sop: las de esa otra desde el acto 4, para quien llega hasta ahí sin la buena
+const LEAPER = { es: 'Emboscadores del risco', en: 'Crag Leaper', reserva: 22 }, HORMIGAS = { t: 'hormiga', desde: 34, antes: { t: 'tirador' }, sop: ['Feeding Frenzy II', 'Rage III', 'Brutality II', 'Muster', 'Heavy Swing'] }, PROVISIONAL = {
   // Las dos legiones de espectros esperan a la Guardia con hormigas: matan entre un 46 y un 93 % más que los Tiradores, y se capturan sin cruzar el portal
   'bruja-tormenta': { guardia: HORMIGAS }, 'bruja-liche': { guardia: HORMIGAS },
-  Witch: { guardia: { t: 'tirador' }, segador: { t: 'tirador' }, piromano: { t: 'guerrero' } }, Huntress: { punoplateado: { t: 'carronero' }, hormiga: LEAPER }, Mercenary: { guardia: { es: 'Arbalesteros levantados', en: 'Risen Arbalest', reserva: 50 } }, Monk: { guardia: { t: 'hormiga', desde: 34, antes: { ...LEAPER, t: 'hormiga' } } },
+  Witch: { guardia: { t: 'tirador', sop: ['Muster', 'Feeding Frenzy II', 'Impale', 'Brutality II', 'Heft'] }, segador: { t: 'tirador' }, piromano: { t: 'guerrero' } }, Huntress: { punoplateado: { t: 'carronero' }, hormiga: LEAPER }, Mercenary: { guardia: { es: 'Arbalesteros levantados', en: 'Risen Arbalest', reserva: 50 } }, Monk: { guardia: { ...HORMIGAS, antes: { ...LEAPER, t: 'hormiga' }, sop: ['Feeding Frenzy II', 'Rage III', 'Rapid Attacks II', 'Brutality II', 'Minion Mastery'] } },
   Druid: { hormiga: LEAPER, colmillo: LEAPER }, Ranger: { hormiga: LEAPER }, Sorceress: { hormiga: LEAPER, sangre: { es: 'Serpientes del clan', en: 'Serpent Clan', reserva: 58, desde: 24, antes: LEAPER } }
 };
+const espera = (id, t) => ({ ...PROVISIONAL[builds[id].clase], ...PROVISIONAL[id] })[t];
+// Las que viven al otro lado del portal del tiempo. Quien ha pasado de nivel sin capturarlas sigue con la que hace su papel
+const TRAS_EL_PORTAL = ['guardia', 'sangre'];
 // Los que se cuentan de uno en uno, en plural
 const VARIOS = { tirador: 'Tiradores esqueleto', guerrero: 'Guerreros esqueleto', piromano: 'Pirómanos esqueleto', segador: 'Desgarradores esqueleto', eterno: 'Zombis', guardia: 'Guardias vaal', bruto: 'Brutos esqueleto', escarcha: 'Magos de escarcha esqueleto', hormiga: 'Hormigas picadoras', picadora: 'Hormigas picadoras del acto 6', avispon: 'Avispas abrumadoras', saqueador: 'Saqueadores del clan del sol', plaga: 'Enjambres de plaga', colmillo: 'Jabalíes colmillo siniestro', sangre: 'Elementales de sangre', terracota: 'Soldados de terracota' };
 /* Lo que da cada fuente de Espíritu antes de mapas. Los jefes, por el nivel de su zona: el rey de las nieblas, 11, y se cuenta desde el 10, con las primeras gemas que lo gastan; Ignagduk, 40; y el corazón de la plaga, 58.
@@ -44,8 +47,8 @@ const deMapas = (id, ev, nivel) => {
   const q = builds[id].equipo.mapas, sin = { ...q, espiritu: q.espiritu.filter(x => x.de !== CUARTA.de) };
   return sin.espiritu.length === q.espiritu.length ? [deEtapa(id, ev, 'mapas', nivel)] : [deEtapa(id, ev, 'mapas', nivel, sin, calcula(sin, ev.etapa.mapas, builds[id].perfil)), deEtapa(id, ev, 'mapas', CUARTA.nivel)];
 };
-function subida(id, seq, niveles = NIVELES) {
-  const b = builds[id], dia = b.clase === 'Witch' ? 1 : (b.cambio || {}).nivel || PRIMERA, otra = { ...PROVISIONAL[b.clase], ...PROVISIONAL[id] }, todos = E.muertos.campana;
+function subida(id, seq, niveles = NIVELES, sinCruzar = false) {
+  const b = builds[id], falta = (t, n) => n < llega(t) || (sinCruzar && TRAS_EL_PORTAL.includes(t)), dia = b.clase === 'Witch' ? 1 : (b.cambio || {}).nivel || PRIMERA, otra = { ...PROVISIONAL[b.clase], ...PROVISIONAL[id] }, todos = E.muertos.campana;
   return niveles.map(n => {
     const antes = n < dia, tramo = TRAMOS.findLast(t => t.desde <= n && (t.n < 4 || n >= CUARTO)), G = grafoFijo(b.clase, { ...b.op, ...(n < SEGUNDA ? { titan: 0 } : {}) }), S = antes ? {} : seq.slice(0, puntos(n)).reduce((s, i) => suma(s, G.st[G.ix[String(i)]]), {});
     let q = b.equipo.campana;
@@ -60,14 +63,14 @@ function subida(id, seq, niveles = NIVELES) {
     // Con el arma de subir solo cabe una cosa. La Cazadora ya sigue la ruta: con Relación de confianza, el enjambre pasa a reservar más y necesita Amanecer envolvente
     if (antes) q = { ...q, espiritu: q.espiritu.filter(x => x.de === 'misiones' || (b.clase === 'Huntress' && x.de === 'Amanecer envolvente')), pctEspiritu: [], efi: [], ...(b.clase === 'Huntress' ? {} : { masEfi: [] }) };
     // Si la que hace el papel de otra ya iba en el plan, se cuenta una vez: en los primeros niveles, los Guerreros del cetro hacen de Pirómanos
-    const papel = q.plan.map(g => n < llega(g.t) && (otra[g.t] || {}).t);
+    const papel = q.plan.map(g => falta(g.t, n) && (otra[g.t] || {}).t);
     const plan = antes ? [{ t: b.clase === 'Warrior' ? 'estandarte' : 'enjambre', sop: [] }].filter(g => n >= llega(g.t)) : (n < CUARTO ? q.plan : haciaMapas(id, b, n)).flatMap(g => {
-      const de = otra[g.t], p = n < llega(g.t) && (de && n < de.desde ? de.antes : de), t = (p && p.t) || g.t; if (n < (p && p.es ? PRIMERA : llega(t)) || papel.includes(g.t)) return [];
-      return [{ ...g, t, ...(p && p.es ? { es: p.es, en: p.en, reserva: p.reserva / TROPAS[t].coste } : {}), sop: g.sop.length ? elige(n < CUARTO ? (b.sube || {})[t] || sube(t) : g.sop, tramo) : [] }];
+      const de = otra[g.t], p = falta(g.t, n) && (de && n < de.desde ? de.antes : de), t = (p && p.t) || g.t; if (n < (p && p.es ? PRIMERA : llega(t)) || papel.includes(g.t)) return [];
+      return [{ ...g, t, ...(p && p.es ? { es: p.es, en: p.en, reserva: p.reserva / TROPAS[t].coste } : {}), sop: g.sop.length ? elige(n < CUARTO ? (b.sube || {})[t] || sube(t) : (p && p.sop) || g.sop, tramo) : [] }];
     });
     const r = calcula({ ...q, plan }, S, b.perfil), filas = tropas(r, plan, antes);
     const piezas = [...new Set(Object.entries(q).flatMap(([k, l]) => Array.isArray(l) && k !== 'plan' ? l.map(x => enIngles(x.de)) : []).filter(Boolean))];
     return { nivel: n, antes, piezas, espiritu: r.espiritu, libre: Math.round(r.libre), fuentes: deDonde(q, r.espiritu), filas };
   });
 }
-module.exports = { NIVELES, subida, deEtapa, deDonde, puntos, deMapas, CUARTA };
+module.exports = { NIVELES, TRAS_EL_PORTAL, espera, subida, deEtapa, deDonde, puntos, deMapas, CUARTA };
