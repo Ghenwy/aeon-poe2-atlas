@@ -663,13 +663,21 @@ test('cada ejército de la Bruja dice qué comprar con 30 exaltados, con rareza 
   }
 });
 test('quien empieza con 30 exaltados llega a mapas sin la cuarta ascendencia y con el cetro de campaña', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
-  const [{recien}, {builds}, {CUARTA}, {E}] = (await Promise.all(['./presupuesto.cjs', './plan-calculo.cjs', './subida.cjs', './equipo.cjs'].map(f => import(f)))).map(m => m.default), pone = (q, de) => q.espiritu.some(x => x.de === de), {n} = E.muertos.campana.nivel.find(x => x.de === 'cetro'); let pactos = 0, zombis = 0;
+  const [{recien}, {builds}, {CUARTA}, {E}] = (await Promise.all(['./presupuesto.cjs', './plan-calculo.cjs', './subida.cjs', './equipo.cjs'].map(f => import(f)))).map(m => m.default), pone = (q, de) => q.espiritu.some(x => x.de === de), {n} = E.muertos.campana.nivel.find(x => x.de === 'cetro'); let pactos = 0;
   for (const id of aFondo.find(c => c.id === 'bruja').builds) {
     const {mapas} = builds[id].equipo, q = recien(mapas); assert.equal(pone(q, CUARTA.de), false, id); assert.deepEqual(q.nivel.filter(x => x.de === 'cetro').map(x => x.n), [n], id); pactos += pone(mapas, CUARTA.de);
-    // Al volver al cetro, los zombis pierden justo los niveles que da ese cetro
-    for (const g of q.plan) if (g.t === 'eterno') { zombis++; assert.equal(g.baja, n, id); } else assert.ok(!g.baja, `${id}: ${g.t}`);
   }
-  assert.equal(pactos, 10); assert.equal(zombis, 3);
+  assert.equal(pactos, 10);
+});
+// La cifra que se les restaba estaba escrita a mano, y no cambiaba con el cetro: al quitarlo para ver cuánto se pierde sin él, los zombis bajaban de nivel otra vez
+test('los zombis se levantan con el otro set de armas: el cetro del primero sube a la tropa, y a ellos no', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{builds}, {calcula}] = (await Promise.all(['./plan-calculo.cjs', './ejercito.cjs'].map(f => import(f)))).map(m => m.default); let n = 0;
+  for (const [id, b] of Object.entries(builds)) for (const [e, q] of Object.entries(b.equipo)) {
+    if (!q.plan.some(g => g.t === 'eterno') || !q.nivel.some(x => x.de === 'cetro')) continue; n++;
+    const vida = cetro => Object.fromEntries(calcula({...q, nivel: q.nivel.map(x => x.de === 'cetro' ? {...x, n: cetro} : x)}, {}, b.perfil).filas.map(f => [f.t, f.vida])), [sin, con] = [vida(0), vida(4)];
+    for (const t in con) if (con[t]) assert.ok(t === 'eterno' ? con[t] === sin[t] : con[t] > sin[t] || t === 'enjambre', `${id}, ${e}: ${t}`);
+  }
+  assert.equal(n, 9);
 });
 test('«Cuál elegir según tu dinero» nombra a quien gana en sus propias tablas', () => {
   const s = lee('clases/bruja.html').split('id="tema-dinero"')[1].split('</details>')[0], dice = s.match(/<summary>[\s\S]*?<span>([\s\S]*?)<\/span><\/summary>/)[1], tablas = [...s.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => [...m[0].matchAll(/<tr><th scope="row"><a href="#([\w-]+)">([^<]+)<\/a><\/th>([\s\S]*?)<\/tr>/g)].map(([, id, n, v]) => [n, ...[...v.matchAll(/<td>(?:<b>)?(\d+)/g)].map(x => +x[1])]));

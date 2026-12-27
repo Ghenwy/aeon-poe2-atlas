@@ -22,8 +22,8 @@ const DE_ZOMBIS = [['Segundo set de armas', 'Hand of Weeping Black', 'Con ella l
 const combina = l => l.reduce((r, hueco) => r.flatMap(x => [x, ...hueco.map(p => [...x, p])]), [[]]);
 const loPropio = q => Object.fromEntries(Object.entries(q).map(([k, l]) => [k, Array.isArray(l) && k !== 'plan' ? l.filter(x => NO_ES_OBJETO.test(x.de)) : l]));
 const CETRO = Object.fromEntries(Object.entries(E.muertos.campana).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.filter(x => x.de === 'cetro')]));
-// El ejército de mapas de quien acaba de llegar. Los zombis se quedan sin los niveles del cetro que llevas, que aquí es el de campaña
-const recien = q => ({ ...mezcla(loPropio(q), CETRO), espiritu: [...loPropio(q).espiritu.filter(x => x.de !== CUARTA.de), ...CETRO.espiritu], plan: q.plan.map(g => g.baja ? { ...g, baja: tot(CETRO.nivel) } : g) });
+// El ejército de mapas de quien acaba de llegar, con el cetro de campaña
+const recien = q => ({ ...mezcla(loPropio(q), CETRO), espiritu: [...loPropio(q).espiritu.filter(x => x.de !== CUARTA.de), ...CETRO.espiritu] });
 function inicio(b, p) {
   const { S, etapa } = b.ev, q0 = recien(p.equipo.mapas), fijas = q0.plan.some(g => g.t === 'eterno') ? DE_ZOMBIS : [], yaVan = junta(fijas.map(x => x[1]));
   const con = l => l.reduce((q, [, en, x]) => suma(q, en, x), q0), cuanto = l => nota(daño(con(l), p, S.mapas)), cuesta = l => yaVan + junta(l.map(x => x[1])), sin = (l, x) => l.filter(y => y !== x);
@@ -53,7 +53,7 @@ const CABEN = 170; // de Inteligencia, en un equipo con las mejores tiradas: ver
 const CARAS = [
   { es: 'Cetro de augurio raro', d: 'Con crítico y daño crítico, en lugar del traqueteante.', si: (b, p) => (p.o.variantes || {}).augurio, pon: q => mezcla(crudo({ ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, critico: MALICIA.final } }, plan: q.plan.filter(g => g.t !== 'guerrero') }, 'cetro'), { crit: [{ de: 'cetro', n: 36 }], danoCrit: [{ de: 'cetro', n: 37 }] }) },
   { es: 'Otro anillo del Génesis', d: 'Con crítico, daño crítico y recarga de esbirros, en lugar del de velocidad.', pon: q => mezcla(quita(q, ['anillo']), { inc: [{ de: 'anillo', n: 30 }], crit: [{ de: 'anillo', n: 48 }], danoCrit: [{ de: 'anillo', n: 33 }], recarga: [{ de: 'anillo', n: 25 }] }) },
-  { es: 'Levantar zombi, a nivel 21', d: 'Se consigue corrompiendo la gema.', si: (b, p) => p.equipo.final.plan.some(g => g.t === 'eterno'), pon: q => ({ ...q, plan: q.plan.map(g => g.t === 'eterno' ? { ...g, baja: (g.baja || 0) - 1 } : g) }) },
+  { es: 'Levantar zombi, a nivel 21', d: 'Se consigue corrompiendo la gema.', si: (b, p) => p.equipo.final.plan.some(g => g.t === 'eterno'), pon: q => ({ ...q, plan: q.plan.map(g => g.t === 'eterno' ? { ...g, sube: 1 } : g) }) },
   { es: 'Chober Chaber y Dedos de árbol', d: 'A una mano, en lugar del Timbre de trinchera.', en: ['Chober Chaber', 'Treefingers'], si: b => b.conChober && b.conChober <= CABEN, pon: conChober },
   { es: 'Runa protectora de guardaespaldas', d: 'En el sitio de un Ídolo del primate. Da Fervor a tu tropa.', en: ['Warding Rune of Bodyguards'], si: b => b.ev.fervor >= 1, pon: q => suma(q, 'Fervor', { vel: 20, inc: -40 }) },
   { es: 'Tensión de Hyrri', d: 'En tus Guardias vaal, en lugar de Disparo múltiple II.', en: ["Hyrri's Draw"], si: b => b.ev.hyrri >= 1, pon: hyrri },

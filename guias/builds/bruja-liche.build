@@ -579,7 +579,7 @@
     26,
     100
    ],
-   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 26.\nCon la Mano de lágrimas negras no gastan Espíritu, no piden cadáver, no caducan y salen siempre potenciados. Asigna la gema al segundo set de armas: al usarla cambias de arma sin tocar nada, y con cualquier otra vuelves. Cada uno que levantas te quita un 20 % de tu vida y tu escudo, así que de uno en uno, con el frasco a mano y antes de la pelea. La calidad de la gema sube lo que ganan por ir potenciados.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 26.\nCon la Mano de lágrimas negras no gastan Espíritu, no piden cadáver, no caducan y salen siempre potenciados. Pasa al segundo set de armas, levántalos y vuelve al primero, con la gema activada en los dos: si está en uno solo, puede que se vayan al cambiar. Cada uno que levantas te quita un 20 % de tu vida y tu escudo, así que de uno en uno, con el frasco a mano y antes de la pelea. La calidad de la gema sube lo que ganan por ir potenciados.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -1403,7 +1403,7 @@
     100
    ],
    "unique_name": "Hand of Weeping Black",
-   "additional_text": "<gold>{Mano de lágrimas negras}\nDesde nivel 26. Levantar zombi no pide cadáver, y los zombis salen potenciados y duran para siempre. No da Espíritu ni niveles: por eso va detrás, y delante siguen tu cetro y tu mazo. El mazo vale para los dos sets: en el inventario, haz clic derecho sobre el «I» que lleva encima, y los zombis saldrán también con sus niveles. En el panel de habilidades, deja Levantar zombi solo en el set II y el resto de tus tropas solo en el I, que es donde está el Espíritu del cetro."
+   "additional_text": "<gold>{Mano de lágrimas negras}\nDesde nivel 26. Levantar zombi no pide cadáver, y los zombis salen potenciados y duran para siempre. No da Espíritu ni niveles: por eso va detrás, y delante siguen tu cetro y tu mazo. El mazo vale para los dos sets: en el inventario, haz clic derecho sobre el «I» que lleva encima, y los zombis saldrán también con sus niveles. En el panel de habilidades, deja Levantar zombi activada en los dos sets, y el resto de tus tropas solo en el I, que es donde está el Espíritu del cetro. Lo de los dos sets no lo hemos visto con zombis: es lo que cuentan en el foro oficial quienes llevan los lobos de Acometida, que se van al cambiar si su gema está en uno solo. Como entonces el juego usa el set que lleves puesto, cambia tú antes de levantarlos."
   },
   {
    "inventory_id": "Helm1",

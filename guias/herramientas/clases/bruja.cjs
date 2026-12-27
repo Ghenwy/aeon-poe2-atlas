@@ -40,8 +40,7 @@ const NUCLEO = ['clerigo', 'tormenta', 'bruto', 'osamenta'], CORTEJO = ['clerigo
 const HUECOS = 9; // de gemas de habilidad. No gastan hueco los guerreros del cetro ni lo que da la ascendencia
 const DE_BALDE = new Set(['guerrero', 'sabueso']);
 /* Los zombis se levantan con la Mano de lágrimas negras, que va en el segundo set de armas con otro Timbre. Luego se vuelve al primero, con el cetro bueno.
-   No sabemos si entonces suben de nivel. Contamos que no: se quedan sin los que da el cetro. Que siguen vivos al cambiar lo dice quien lo juega: ver la bitácora, 27-12-2026 */
-const SIN_CETRO = e => E.muertos[e].nivel.find(x => x.de === 'cetro').n;
+   No sabemos si entonces suben de nivel. Contamos que no: se quedan sin los que da el cetro que lleves. Que siguen vivos al cambiar lo hace pensar quien lo juega: ver la bitácora, 27-12-2026 */
 /* Lo que da cada ascendencia al ejército. infernal: Magus, un sabueso, Carne alterada y Voluntad de Beidat. Es la que más daño da.
    jauria: Magus, tres sabuesos y Carne alterada, sin reservar vida. pactos: Magus, Carne alterada, Voluntad y Mano de Beidat, sin sabuesos. liche: Conducto, Corazón, Forma sin alma y Filacteria */
 // El Magus demonio lanza lo que le engarces: un hechizo de fuego para sacar calaveras, Debilidad elemental y Bomba de escarcha, que expone. Andando contamos que la maldición está puesta el 70 % del tiempo
@@ -61,7 +60,7 @@ const SABUESOS = { infernal: () => 1, jauria: porEtapa(1, 3, 3) }, conMagus = as
    suben: si los zombis cogen los niveles del cetro al volver a él. propias: las asistencias que esta build cambia. calaveras: si el Magus lanza fuego para sacarlas. electrocutado: qué parte del tiempo, cuando hay más de un Mago de tormentas */
 const ejercito = ({ asc, grueso, con, mapas = con, antes = grueso, campana = ['tormenta', 'osamenta'], mano, augurio, suben, propias = {}, calaveras = true }) => e => {
   const sopDe = t => propias[t] || (t === grueso && GRUESO[t]) || (SABUESOS[asc] && ARDE[t]) || SOP[t], lista = e === 'campana' ? campana : e === 'mapas' ? mapas : con;
-  const tropa = x => { const [t, n = 1, s] = [].concat(x); return t.startsWith('blasfemia:') ? { t: 'blasfemia', maldice: t.split(':')[1] } : { t, ...(t === 'osamenta' ? {} : { n }), ...(t === 'eterno' && !suben ? { baja: SIN_CETRO(e) } : {}), sop: engarces(e, s || sopDe(t), t) }; };
+  const tropa = x => { const [t, n = 1, s] = [].concat(x); return t.startsWith('blasfemia:') ? { t: 'blasfemia', maldice: t.split(':')[1] } : { t, ...(t === 'osamenta' ? {} : { n }), ...(t === 'eterno' && !suben ? { sin: ['cetro'] } : {}), sop: engarces(e, s || sopDe(t), t) }; };
   const ultimo = e === 'campana' ? antes : grueso, plan = [{ t: 'enjambre', sop: engarces(e, sopDe('enjambre'), 'enjambre') }, ...(conMagus(asc) && calaveras ? [{ t: 'espiritus', sop: engarces(e, SABUESOS[asc] ? CALAVERAS : CALAVERAS.with(3, 'Fire Attunement'), 'espiritus') }] : []), ...(SABUESOS[asc] ? [{ t: 'sabueso', uds: SABUESOS[asc](e), sop: engarces(e, sopDe('sabueso'), 'sabueso') }] : []), ...(ultimo === 'guerrero' || (augurio && e === 'final') || lista.some(x => [].concat(x)[0] === 'guerrero') ? [] : [{ t: 'guerrero', n: 2, sop: [] }]), ...lista.map(tropa), { t: ultimo, n: 'resto', sop: engarces(e, ultimo === 'guerrero' ? FILA : sopDe(ultimo), ultimo) }];
   const gemas = plan.filter(g => !DE_BALDE.has(g.t)).length + 1 + (mano && e !== 'campana' ? 1 : 0); if (gemas > HUECOS) throw Error(`${grueso}: ${gemas} gemas y solo hay ${HUECOS} huecos`);
   return plan;

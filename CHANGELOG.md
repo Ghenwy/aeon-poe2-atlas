@@ -16,7 +16,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Guías
 
-- **Zombis en el segundo set de armas.** La Mano de lágrimas negras, un cetro de unos dos orbes exaltados, levanta diez zombis que no gastan Espíritu ni caducan. No hace falta pelear con ella: los levantas, vuelves a tu cetro y ahí se quedan. Casi cualquier ejército de la Bruja puede añadirlos, y su guía dice cuánto gana.
+- **Zombis en el segundo set de armas.** La Mano de lágrimas negras, un cetro de unos dos orbes exaltados, levanta diez zombis que no gastan Espíritu ni caducan. No hace falta pelear con ella: los levantas y vuelves a tu cetro. Casi cualquier ejército de la Bruja puede añadirlos, y su guía dice cuánto gana.
 - **[Hueste impía](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-liche), rehecha con ellos**, es ahora el ejército de más nota de todas las clases. **[Los que no mueren](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis)** hace casi lo mismo con el Magus maldiciendo por ti, y es por donde empezaríamos, porque no obliga a capturar nada.
 - **[Cortejo fúnebre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-cortejo), nuevo.** Magos de escarcha, zombis y Guardias vaal: un solo personaje para mapas y para jefes.
 - **«Con cuánto dinero»**, en los once ejércitos de la Bruja: qué comprar con 30 exaltados para la build entera, cuánta rareza cabe para farmear y qué daño te cuesta, y en qué orden gastar 20 divinos. Eliges tu bolsa una vez y cada guía se abre por ella.
