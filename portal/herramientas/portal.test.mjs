@@ -132,7 +132,7 @@ test('la portada abre con seis puertas iguales, y cada una explica lo suyo en tr
   const grupos = [...portada.matchAll(/<div><h2>([^<]+)<\/h2><ul>([\s\S]*?)<\/ul>/g)].map(([, n, l]) => [n, [...l.matchAll(/<a href="#(\w+)">/g)].map(([, id]) => id)]);
   assert.deepEqual(grupos, [['Antes de jugar', ['guias', 'optimizador', 'filtros']], ['Mientras juegas', ['pathfinder', 'companion', 'brujula']]]);
   assert.ok(portada.indexOf('class="puertas"') < portada.indexOf('id="hueste"'), 'el ejército va después');
-  const fichas = [...portada.matchAll(/<article class="herramienta" id="(\w+)">([\s\S]*?)<\/article>/g)];
+  const fichas = [...portada.matchAll(/<article class="herramienta" id="(\w+)"[^>]*>([\s\S]*?)<\/article>/g)];
   assert.deepEqual(fichas.map(([, id]) => id), grupos.flatMap(([, ids]) => ids));
   for (const [, id, f] of fichas) assert.equal(f.match(/<ol class="como">([\s\S]*?)<\/ol>/)[1].match(/<li>/g).length, 3, id);
   // La brújula no se puede descargar todavía, y no puede parecer que sí

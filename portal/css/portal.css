@@ -152,7 +152,7 @@
   .ruta-pasos b{font-size:23px}.ruta-pasos a>span:not(.medalla){font-size:17.5px;max-width:none}
   .plantel{gap:6px}.plantel b{font-size:clamp(20px,6vw,25px);bottom:29px}.plantel span{font-size:14.5px;bottom:10px}
   .herramientas{grid-template-columns:1fr;gap:50px}.ventana:has(.suelo){aspect-ratio:auto}
-  #mando-nota,#mejores .para{display:none}
+  #mando-nota{display:none}
   .puerta{min-height:0;align-items:end}.friso{width:100%;height:240px;inset:0 0 auto}.friso img:nth-child(n+5){display:none}.puerta::before{background:linear-gradient(#060b0b22,#060b0b 236px)}.puerta .dentro{padding:196px 0 40px}.puerta h2{max-width:none}.puerta p{margin:10px 0 18px}
 }
 @media (max-width:350px){.mando .etapas button{font-size:14.5px;padding-inline:2px}}

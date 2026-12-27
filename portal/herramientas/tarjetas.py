@@ -14,10 +14,9 @@ PAGINAS = {'portada': 'portal/index.html', 'guias': 'guias/index.html', 'espectr
 # Solo el nombre, bien grande: la tarjeta se ve a un tercio de su tamaño en el móvil, y el texto ya lo pone cada red debajo
 LIMPIA = """.cabecera nav,.luces,.secciones,.espina,.umbral .ruta,.entrada,.lema p,.puertas,.prueba-luz,.acciones,.bar,.mando-puntos,.zoom,.leyenda,.lado>section{display:none!important}
 .cabecera{position:absolute!important;padding:38px 60px!important}.cabecera::before{content:none!important}.marca{font-size:36px!important}.marca svg{width:40px!important;height:40px!important}.fase{font-size:22px!important;padding:6px 14px 8px!important}
-.umbral,.portada{height:630px!important;min-height:0!important;padding:0 60px 40px!important}.umbral{align-content:end!important;margin:0!important}.portada{justify-content:end!important}.hero{margin:0!important}main{padding:0!important}
+.umbral{height:630px!important;min-height:0!important;padding:0 60px 40px!important;align-content:end!important;margin:0!important}.hero{margin:0!important}main{padding:0!important}
 h1{font-size:146px!important;max-width:6em!important}.umbral[data-lider=todos] h1{max-width:5.4em!important}.umbral:is([data-lider=tropa],[data-lider=todos],[data-lider=espectros]) h1{font-size:112px!important}
 .umbral.frontis{align-content:start!important}.frontis .lema{height:auto!important;padding-top:122px!important}.frontis>.escena-fondo{height:100%!important}.frontis h1{font-size:118px!important;max-width:4.6em!important}
-.portada .lema{max-width:none!important}.portada .mando{visibility:hidden!important;position:absolute!important;inset:auto 0 0!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;margin:0!important;overflow:hidden!important}
 .lado{padding:0 0 40px 60px!important;height:630px;margin-top:-630px!important;align-content:end!important;width:760px!important}.arbol{height:630px!important}"""
 
 with sync_playwright() as p:
