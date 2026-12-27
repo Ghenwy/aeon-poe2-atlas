@@ -52,13 +52,13 @@ function subida(id, seq, niveles = NIVELES, sinCruzar = false) {
   return niveles.map(n => {
     const antes = n < dia, tramo = TRAMOS.findLast(t => t.desde <= n && (t.n < 4 || n >= CUARTO)), G = grafoFijo(b.clase, { ...b.op, ...(n < SEGUNDA ? { titan: 0 } : {}) }), S = antes ? {} : seq.slice(0, puntos(n)).reduce((s, i) => suma(s, G.st[G.ix[String(i)]]), {});
     let q = b.equipo.campana;
-    // La Mano de lágrimas negras llega con los zombis, y la armadura normal del Herrero, con la segunda ascendencia: hasta entonces, el equipo de todos
-    if ((id === 'bruja-zombis' && n < llega('eterno')) || (id === 'guerrero-herrero' && n < SEGUNDA)) q = { ...q, nivel: todos.nivel, espiritu: todos.espiritu, pctEspiritu: [] };
+    // La armadura normal del Herrero llega con la segunda ascendencia: hasta entonces, el equipo de todos
+    if (id === 'guerrero-herrero' && n < SEGUNDA) q = { ...q, nivel: todos.nivel, espiritu: todos.espiritu, pctEspiritu: [] };
     // La Cazadora del zoo cambia el cetro por la Efigie de Sylvan en cuanto puede: trae su lobo
     const efigie = b.equipo.mapas.espiritu.find(x => x.de === 'Efigie de Sylvan' && pide(x.de) <= n); if (efigie) q = { ...q, espiritu: q.espiritu.map(x => x.de === 'cetro' ? efigie : x) };
     // La Runa de la floración solo da eficiencia con Sabiduría de los maji, la segunda ascendencia del Chamán. Su Espíritu, desde el primer día
     if (n < SEGUNDA && q.efi) q = { ...q, efi: q.efi.filter(x => x.de !== 'Runa de la floración') };
-    q = { ...q, espiritu: q.espiritu.map(x => ({ ...x, n: DA[x.de] ? DA[x.de](n) : x.n })), nivel: q.nivel.map(x => /^gema a nivel/.test(x.de) ? { ...x, n: nivelGema(n) - 20 } : x.de === 'cetro' ? { ...x, n: Math.min(x.n, delCetro(n)) } : x) };
+    q = { ...q, plan: q.plan.map(g => g.baja ? { ...g, baja: Math.min(g.baja, delCetro(n)) } : g), espiritu: q.espiritu.map(x => ({ ...x, n: DA[x.de] ? DA[x.de](n) : x.n })), nivel: q.nivel.map(x => /^gema a nivel/.test(x.de) ? { ...x, n: nivelGema(n) - 20 } : x.de === 'cetro' ? { ...x, n: Math.min(x.n, delCetro(n)) } : x) };
     q = Object.fromEntries(Object.entries(q).map(([k, l]) => [k, Array.isArray(l) && k !== 'plan' ? l.filter(x => pide(x.de) <= n) : l]));
     // Con el arma de subir solo cabe una cosa. La Cazadora ya sigue la ruta: con Relación de confianza, el enjambre pasa a reservar más y necesita Amanecer envolvente
     if (antes) q = { ...q, espiritu: q.espiritu.filter(x => x.de === 'misiones' || (b.clase === 'Huntress' && x.de === 'Amanecer envolvente')), pctEspiritu: [], efi: [], ...(b.clase === 'Huntress' ? {} : { masEfi: [] }) };

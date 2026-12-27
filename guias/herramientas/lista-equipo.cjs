@@ -122,4 +122,4 @@ function paraFiltro(listas) {
   };
 }
 const niveles = Object.fromEntries(Object.entries(NIVELES).map(([clase, inv]) => [clase, O.tramos(inv, 'nivel').map(({ o, a, afijo }) => ({ o, n: a, afijo }))]));
-module.exports = { UNICO, ENGARCE, ETAPA, ETAPAS, toca, deEsbirros, lista, inventario, paraFiltro, niveles };
+module.exports = { UNICO, ENGARCE, NO_ES_OBJETO, ETAPA, ETAPAS, toca, deEsbirros, lista, inventario, paraFiltro, niveles };

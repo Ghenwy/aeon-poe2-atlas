@@ -4,64 +4,72 @@
  "fecha": "27-12-2026",
  "objetos": {
   "Alpha's Howl": {
-   "div": 0.161,
+   "div": 0.171,
    "caos": 4,
-   "ex": 58.7,
+   "ex": 61.9,
    "base": "Plumed Cap",
    "nivel": 61,
-   "enVenta": 3487
+   "enVenta": 3642
   },
   "Amanamu's Gaze": {
-   "div": 6.15,
-   "caos": 154,
-   "ex": 2320
+   "div": 6.53,
+   "caos": 153,
+   "ex": 2380
   },
   "Ancient Rune of the Horde": {
-   "div": 0.0126,
-   "caos": 0.317,
-   "ex": 4.77
+   "div": 0.00901,
+   "caos": 0.211,
+   "ex": 3.29
   },
   "Arakaali's Gift": {
-   "div": 0.00291,
-   "caos": 0.0716,
-   "ex": 0.999,
+   "div": 0.00267,
+   "caos": 0.0666,
+   "ex": 1,
    "base": "Antidote Charm",
    "nivel": 24,
-   "enVenta": 7001
+   "enVenta": 7035
   },
   "Arakaali's Lust": {
-   "div": 0.0101,
-   "caos": 0.254,
-   "ex": 3.82
+   "div": 0.00929,
+   "caos": 0.218,
+   "ex": 3.39
   },
   "Astramentis": {
-   "div": 1.05,
-   "caos": 26.1,
-   "ex": 370,
+   "div": 0.999,
+   "caos": 25,
+   "ex": 376,
    "base": "Stellar Amulet",
    "nivel": 24,
-   "enVenta": 2882
+   "enVenta": 3558
   },
   "Atziri's Soul Core of Devotion": {
-   "div": 0.451,
-   "caos": 11.3,
-   "ex": 170
+   "div": 0.606,
+   "caos": 14.2,
+   "ex": 221
+  },
+  "Aurseize": {
+   "div": 0.0163,
+   "caos": 0.381,
+   "ex": 5.9,
+   "base": "Layered Gauntlets",
+   "nivel": 16,
+   "enVenta": 1424
   },
   "Beetlebite": {
    "div": 0.00273,
-   "caos": 0.068,
-   "ex": 0.999,
+   "caos": 0.0639,
+   "ex": 0.989,
    "base": "Threaded Shoes",
    "nivel": 16,
    "enVenta": 8554
   },
   "Bijouborne": {
-   "div": 0.00284,
-   "caos": 0.0705,
-   "ex": 1,
+   "div": 0.00265,
+   "caos": 0.0663,
+   "ex": 0.999,
    "base": "Double Belt",
    "nivel": 78,
-   "enVenta": 5798
+   "enVenta": 6332
   },
   "Blazing Flux": {
    "div": 0.0666,
@@ -69,46 +77,51 @@
    "ex": 23.6
   },
   "Bonemeld": {
-   "div": 0.00274,
-   "caos": 0.068,
-   "ex": 0.966,
+   "div": 0.00247,
+   "caos": 0.0618,
+   "ex": 0.931,
    "base": "Gold Amulet",
    "nivel": 45,
-   "enVenta": 9975
+   "enVenta": 10000
   },
   "Bones of Ullr": {
-   "div": 0.0401,
-   "caos": 1,
-   "ex": 14.7,
+   "div": 0.0418,
+   "caos": 0.977,
+   "ex": 15.1,
    "base": "Lattice Sandals",
    "nivel": 16,
    "enVenta": 10000
   },
   "Brutus' Lead Sprinkler": {
-   "div": 0.401,
-   "caos": 10.1,
-   "ex": 151,
+   "div": 0.359,
+   "caos": 9,
+   "ex": 135,
    "base": "Morning Star",
    "nivel": 46,
-   "enVenta": 4875
+   "enVenta": 5173
   },
   "Cadigan's Epiphany": {
-   "div": 0.505,
-   "caos": 11.9,
-   "ex": 179
+   "div": 0.533,
+   "caos": 12.5,
+   "ex": 195
   },
   "Carrion Call": {
-   "div": 0.00276,
-   "caos": 0.0688,
-   "ex": 1.01,
+   "div": 0.00252,
+   "caos": 0.0589,
+   "ex": 0.912,
    "base": "Engraved Focus",
    "nivel": 16,
-   "enVenta": 6233
+   "enVenta": 6325
   },
   "Carved Majesty": {
-   "div": 16.3,
-   "caos": 408,
-   "ex": 6150
+   "div": 13.7,
+   "caos": 321,
+   "ex": 5000
+  },
+  "Cat Idol": {
+   "div": 0.00422,
+   "caos": 0.0988,
+   "ex": 1.54
   },
   "Chober Chaber": {
    "div": 0.00254,
@@ -118,18 +131,26 @@
    "nivel": 33,
    "enVenta": 8811
   },
+  "Cloak of Defiance": {
+   "div": 0.00829,
+   "caos": 0.194,
+   "ex": 3,
+   "base": "Havoc Raiment",
+   "nivel": 65,
+   "enVenta": 5077
+  },
   "Crown of Eyes": {
    "div": 0.201,
-   "caos": 5,
-   "ex": 73.4,
+   "caos": 4.69,
+   "ex": 72.6,
    "base": "Vermeil Circlet",
    "nivel": 45,
    "enVenta": 4007
   },
   "Daresso's Passion": {
-   "div": 0.0151,
-   "caos": 0.379,
-   "ex": 5.7
+   "div": 0.0166,
+   "caos": 0.388,
+   "ex": 6.05
   },
   "Death's Hand": {
    "div": 0.00254,
@@ -140,25 +161,25 @@
    "enVenta": 8140
   },
   "Enfolding Dawn": {
-   "div": 0.00273,
-   "caos": 0.068,
+   "div": 0.00276,
+   "caos": 0.0646,
    "ex": 0.999,
    "base": "Pilgrim Vestments",
    "nivel": 0,
-   "enVenta": 7943
+   "enVenta": 8030
   },
   "Esh's Radiance": {
-   "div": 12.9,
-   "caos": 324,
-   "ex": 4880
+   "div": 12.2,
+   "caos": 286,
+   "ex": 4460
   },
   "Evergrasping Ring": {
-   "div": 0.00284,
-   "caos": 0.0705,
-   "ex": 1,
+   "div": 0.00264,
+   "caos": 0.0661,
+   "ex": 0.995,
    "base": "Pearl Ring",
    "nivel": 32,
-   "enVenta": 8662
+   "enVenta": 8634
   },
   "Farrul's Rune of the Chase": {
    "div": 0.194,
@@ -166,224 +187,237 @@
    "ex": 68.8
   },
   "Fixation of Yix": {
-   "div": 0.00568,
-   "caos": 0.141,
-   "ex": 2,
+   "div": 0.00265,
+   "caos": 0.0663,
+   "ex": 0.999,
    "base": "Stellar Amulet",
    "nivel": 24,
    "enVenta": 10000
   },
   "Forgotten Warden": {
-   "div": 0.00519,
+   "div": 0.00552,
    "caos": 0.129,
-   "ex": 1.9,
+   "ex": 2,
    "base": "Primal Markings",
    "nivel": 78,
    "enVenta": 10000
   },
   "Greater Rune of Leadership": {
-   "div": 0.64,
-   "caos": 16,
-   "ex": 241
+   "div": 0.552,
+   "caos": 12.9,
+   "ex": 202
   },
   "Hand of Weeping Black": {
-   "div": 0.0084,
-   "caos": 0.211,
-   "ex": 3.17,
+   "div": 0.00504,
+   "caos": 0.126,
+   "ex": 1.9,
    "base": "Rattling Sceptre",
    "nivel": 26,
-   "enVenta": 806
+   "enVenta": 882
   },
   "Hawk Idol": {
-   "div": 0.0611,
-   "caos": 1.53,
-   "ex": 23
+   "div": 0.0438,
+   "caos": 1.03,
+   "ex": 16
   },
   "Hyrri's Draw": {
-   "div": 6.73,
-   "caos": 168,
-   "ex": 2540
+   "div": 8.15,
+   "caos": 191,
+   "ex": 2970
   },
   "Idol of Maxarius": {
-   "div": 0.151,
-   "caos": 3.78,
-   "ex": 56.9
+   "div": 0.132,
+   "caos": 3.1,
+   "ex": 48.3
   },
   "Idol of Ralakesh": {
-   "div": 6.21,
-   "caos": 155,
-   "ex": 2340
+   "div": 8.12,
+   "caos": 190,
+   "ex": 2960
   },
   "Idol of the Sycophant": {
-   "div": 0.0721,
-   "caos": 1.8,
-   "ex": 27.2
+   "div": 0.064,
+   "caos": 1.5,
+   "ex": 23.4
   },
   "Irongrasp": {
-   "div": 0.321,
-   "caos": 8,
-   "ex": 117,
+   "div": 0.385,
+   "caos": 9,
+   "ex": 139,
    "base": "Knight Armour",
    "nivel": 45,
-   "enVenta": 2246
+   "enVenta": 2690
   },
   "Kurgal's Leash": {
-   "div": 0.00404,
-   "caos": 0.101,
-   "ex": 1.52
+   "div": 0.00389,
+   "caos": 0.0913,
+   "ex": 1.42
   },
   "Leer Cast": {
-   "div": 0.00273,
-   "caos": 0.068,
+   "div": 0.00276,
+   "caos": 0.0646,
    "ex": 0.999,
    "base": "Hooded Mask",
    "nivel": 16,
-   "enVenta": 5648
+   "enVenta": 5783
   },
   "Marohi Erqi": {
-   "div": 0.0401,
-   "caos": 1.01,
-   "ex": 15.1,
+   "div": 0.0626,
+   "caos": 1.57,
+   "ex": 23.6,
    "base": "Totemic Greatclub",
    "nivel": 60,
-   "enVenta": 2456
+   "enVenta": 2381
   },
   "Medved's Crest of the Circle": {
-   "div": 0.000491,
-   "caos": 0.0116,
-   "ex": 0.174
+   "div": 0.000899,
+   "caos": 0.0211,
+   "ex": 0.328
   },
   "Nascent Hope": {
-   "div": 0.122,
-   "caos": 3,
-   "ex": 41.8,
+   "div": 0.106,
+   "caos": 2.65,
+   "ex": 39.8,
    "base": "Thawing Charm",
    "nivel": 12,
-   "enVenta": 3341
+   "enVenta": 3041
+  },
+  "Owl Idol": {
+   "div": 0.00943,
+   "caos": 0.221,
+   "ex": 3.44
   },
   "Pale Sovereign's Demand": {
-   "div": 29,
-   "caos": 719,
-   "ex": 10400,
+   "div": 30,
+   "caos": 700,
+   "ex": 10700,
    "base": "Diamond",
    "nivel": 0,
    "enVenta": 10000
   },
   "Primate Idol": {
-   "div": 0.528,
-   "caos": 13.2,
-   "ex": 199
+   "div": 0.748,
+   "caos": 17.5,
+   "ex": 273
   },
   "Prism Guardian": {
-   "div": 0.241,
-   "caos": 6,
-   "ex": 88.1,
+   "div": 0.214,
+   "caos": 5,
+   "ex": 77.4,
    "base": "Intricate Crest Shield",
    "nivel": 65,
-   "enVenta": 4570
+   "enVenta": 4668
   },
   "Rabbit Idol": {
-   "div": 0.295,
-   "caos": 7.39,
-   "ex": 111
+   "div": 0.244,
+   "caos": 5.73,
+   "ex": 89.2
   },
   "Rakiata's Flow": {
-   "div": 22.1,
-   "caos": 553,
-   "ex": 8330
+   "div": 23.2,
+   "caos": 544,
+   "ex": 8470
+  },
+  "Riptide": {
+   "div": 0.0053,
+   "caos": 0.133,
+   "ex": 2,
+   "base": "Seaglass Spear",
+   "nivel": 51,
+   "enVenta": 6901
   },
   "Romira's Requital": {
-   "div": 0.0112,
-   "caos": 0.281,
-   "ex": 4.21
+   "div": 0.0117,
+   "caos": 0.275,
+   "ex": 4.28
   },
   "Rune of Liberation": {
-   "div": 0.045,
-   "caos": 1.13,
-   "ex": 17
+   "div": 0.0415,
+   "caos": 0.973,
+   "ex": 15.2
   },
   "Rune of Renown": {
-   "div": 0.143,
-   "caos": 3.57,
-   "ex": 53.7
+   "div": 0.153,
+   "caos": 3.58,
+   "ex": 55.8
   },
   "Rune of the Blossom": {
-   "div": 0.039,
-   "caos": 0.976,
-   "ex": 14.7
+   "div": 0.0218,
+   "caos": 0.511,
+   "ex": 7.95
   },
   "Rune of the Hunt": {
-   "div": 0.0882,
-   "caos": 2.21,
-   "ex": 33.2
+   "div": 0.0422,
+   "caos": 0.989,
+   "ex": 15.4
   },
   "Sacrosanctum": {
-   "div": 0.00547,
-   "caos": 0.136,
-   "ex": 2,
+   "div": 0.0056,
+   "caos": 0.131,
+   "ex": 2.03,
    "base": "Corvus Mantle",
    "nivel": 68,
-   "enVenta": 5051
+   "enVenta": 5318
   },
   "Sanguis Heroum": {
-   "div": 0.0114,
-   "caos": 0.28,
-   "ex": 3.9,
+   "div": 0.00801,
+   "caos": 0.2,
+   "ex": 3,
    "base": "Staunching Charm",
    "nivel": 18,
-   "enVenta": 4977
+   "enVenta": 5097
   },
   "Snake Idol": {
-   "div": 0.00919,
-   "caos": 0.23,
-   "ex": 3.46
+   "div": 0.0113,
+   "caos": 0.265,
+   "ex": 4.12
   },
   "Soul Core of Azcapa": {
-   "div": 1.21,
-   "caos": 30.3,
-   "ex": 456
+   "div": 1.35,
+   "caos": 31.6,
+   "ex": 493
   },
   "Soul Core of Tacati": {
-   "div": 0.264,
-   "caos": 6.15,
-   "ex": 93.6
+   "div": 0.278,
+   "caos": 6.5,
+   "ex": 101
   },
   "Soul Mantle": {
    "div": 0.00276,
-   "caos": 0.0688,
-   "ex": 1.01,
+   "caos": 0.0646,
+   "ex": 0.999,
    "base": "Sacrificial Mantle",
    "nivel": 36,
    "enVenta": 5202
   },
   "Sylvan's Effigy": {
-   "div": 0.028,
-   "caos": 0.703,
-   "ex": 10.6,
+   "div": 0.0399,
+   "caos": 1,
+   "ex": 15,
    "base": "Stoic Sceptre",
    "nivel": 78,
-   "enVenta": 8533
+   "enVenta": 8447
   },
   "Tangmazu's Thurible": {
-   "div": 0.0422,
-   "caos": 1.06,
-   "ex": 15.9
+   "div": 0.0358,
+   "caos": 0.839,
+   "ex": 13.1
   },
   "The Fallen Formation": {
    "div": 26,
-   "caos": 648,
-   "ex": 9510,
+   "caos": 608,
+   "ex": 9410,
    "base": "Lamellar Mail",
    "nivel": 54,
-   "enVenta": 1440
+   "enVenta": 1649
   },
   "The Hallowed Monarch": {
-   "div": 1.44,
-   "caos": 35.9,
-   "ex": 527,
+   "div": 1.2,
+   "caos": 28.1,
+   "ex": 435,
    "base": "Lavish Crown",
    "nivel": 54,
-   "enVenta": 2298
+   "enVenta": 2861
   },
   "The Hammer of Faith": {
    "div": 0.239,
@@ -394,100 +428,105 @@
    "enVenta": 3174
   },
   "The Hollow Mask": {
-   "div": 0.00074,
-   "caos": 0.0184,
-   "ex": 0.271,
+   "div": 0.00232,
+   "caos": 0.0543,
+   "ex": 0.84,
    "base": "Hewn Mask",
    "nivel": 5,
-   "enVenta": 5080
+   "enVenta": 5538
   },
   "The Master's Reach": {
    "div": 38,
-   "caos": 947,
-   "ex": 13900,
+   "caos": 889,
+   "ex": 13800,
    "base": "Tethering Bands",
    "nivel": 65,
    "enVenta": 475
   },
   "Trampletoe": {
    "div": 0.0803,
-   "caos": 2,
-   "ex": 29.4,
+   "caos": 1.88,
+   "ex": 29.1,
    "base": "Trimmed Greaves",
    "nivel": 27,
    "enVenta": 1954
   },
   "Treefingers": {
-   "div": 0.0803,
+   "div": 0.0855,
    "caos": 2,
-   "ex": 29.4,
+   "ex": 31,
    "base": "Riveted Mitts",
    "nivel": 11,
-   "enVenta": 4121
+   "enVenta": 4167
   },
   "Trenchtimbre": {
-   "div": 0.0196,
-   "caos": 0.492,
-   "ex": 7.4,
+   "div": 0.0133,
+   "caos": 0.333,
+   "ex": 5,
    "base": "Spiked Club",
    "nivel": 16,
-   "enVenta": 2456
+   "enVenta": 2504
   },
   "Tul's Stillness": {
-   "div": 35.6,
-   "caos": 891,
-   "ex": 13400
+   "div": 37.8,
+   "caos": 885,
+   "ex": 13800
   },
   "Umbilicus Immortalis": {
-   "div": 0.00074,
-   "caos": 0.0184,
-   "ex": 0.261,
+   "div": 0.00069,
+   "caos": 0.0173,
+   "ex": 0.26,
    "base": "Rawhide Belt",
    "nivel": 24,
-   "enVenta": 6899
+   "enVenta": 6983
   },
   "Uncut Support Gem (Level 5)": {
-   "div": 0.0182,
-   "caos": 0.455,
-   "ex": 6.85
+   "div": 0.0176,
+   "caos": 0.413,
+   "ex": 6.42
   },
   "Uruk's Smelting": {
-   "div": 0.0335,
-   "caos": 0.839,
-   "ex": 12.6
+   "div": 0.0403,
+   "caos": 0.944,
+   "ex": 14.7
   },
   "Uul-Netol's Embrace": {
-   "div": 169,
-   "caos": 4230,
-   "ex": 63700
+   "div": 204,
+   "caos": 4770,
+   "ex": 74300
   },
   "Verisium": {
-   "div": 0.0000694,
-   "caos": 0.00164,
-   "ex": 0.0246
+   "div": 0.0000672,
+   "caos": 0.00157,
+   "ex": 0.0245
   },
   "Vis Mortis": {
    "div": 0.00273,
-   "caos": 0.068,
-   "ex": 0.999,
+   "caos": 0.0639,
+   "ex": 0.989,
    "base": "Scholar's Raiment",
    "nivel": 58,
    "enVenta": 1230
   },
   "Vorana's Crest of the Scythe": {
-   "div": 0.00119,
-   "caos": 0.0281,
-   "ex": 0.422
+   "div": 0.00188,
+   "caos": 0.044,
+   "ex": 0.686
   },
   "Warding Rune of Bodyguards": {
-   "div": 0.00483,
-   "caos": 0.114,
-   "ex": 1.71
+   "div": 0.00566,
+   "caos": 0.133,
+   "ex": 2.06
+  },
+  "Wolf Idol": {
+   "div": 0.00349,
+   "caos": 0.0819,
+   "ex": 1.28
   },
   "Xoph's Pyre": {
-   "div": 30.4,
-   "caos": 762,
-   "ex": 11500
+   "div": 29.1,
+   "caos": 683,
+   "ex": 10600
   }
  }
 }

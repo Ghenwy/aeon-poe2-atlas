@@ -23,6 +23,9 @@ function log(clase,level,ids,first=2,who='85944171f73967e8'){
   return text+put(ids);
 }
 const witch=builds['bruja-tormenta'].ruta;
+// Ten armies of the Witch share that route. Without a choice, the one that kills most while walking.
+const first=Object.keys(builds).filter(id=>String(builds[id].ruta)===String(witch))
+  .sort((a,b)=>page.ATLAS.builds[b].andando-page.ATLAS.builds[a].andando)[0];
 // The first steps of the ascendancy of a guide, which open its starting place.
 const ascend=(id,codes=builds[id].ascendencia.slice(0,1).map(([code])=>code))=>
   codes.map(code=>line('Successfully allocated passive skill id: '+code)).join('');
@@ -30,7 +33,7 @@ const ascend=(id,codes=builds[id].ascendencia.slice(0,1).map(([code])=>code))=>
 test('On the route of the guide the next point is the next of the guide',()=>{
   const r=answer({text:log('Bruja',31,witch.slice(0,30))});
   assert.deepEqual([r.state,r.who.name,r.who.level,r.army,r.done,r.total,r.free,r.guided,r.whole],
-    ['ready','Bruja',31,'bruja-tormenta',30,110,0,true,true]);
+    ['ready','Bruja',31,first,30,110,0,true,true]);
   assert.deepEqual([...r.now,...r.then].map(one=>one.point),[31,32,33,34]);
   assert.ok([...r.now,...r.then].every(one=>one.name&&one.gives.endsWith('.')));
   assert.ok(r.goal.name&&r.goal.left>1);
@@ -58,7 +61,7 @@ test('Away from the guide the route starts from what the character has',()=>{
 test('An army chosen for the class is followed, and one of another class is not',()=>{
   const text=log('Bruja',31,witch.slice(0,30));
   assert.equal(answer({text,armies:{Witch:'bruja-liche'}}).army,'bruja-liche');
-  assert.equal(answer({text,armies:{Witch:'druida-nube'}}).army,'bruja-tormenta');
+  assert.equal(answer({text,armies:{Witch:'druida-nube'}}).army,first);
 });
 
 test('A character without a single passive is told its first one, not the next of another',()=>{

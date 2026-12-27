@@ -2,7 +2,7 @@
  "name": "Frost Thunder (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-frost-thunder",
- "description": "10 Magos de escarcha y dos de tormentas. Pegan al instante desde ocho metros, sus golpes saltan de un enemigo a otro y el raro del grupo casi siempre se congela. De los veinticuatro ejércitos de estas guías, es el que menos tiempo le deja a un grupo de mapa para pegarte. Contra un jefe hace la mitad que Legión vaal. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "10 Magos de escarcha y dos de tormentas. Pegan al instante desde ocho metros, sus golpes saltan de un enemigo a otro y el raro del grupo casi siempre se congela. De todos los ejércitos de estas guías, es el que menos tiempo le deja a un grupo de mapa para pegarte. Contra uno solo es la que menos pega de la clase, y tiene arreglo: está en «Cómo se juega». Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -755,7 +755,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nNi hielo ni rayo, y aun así se queda: sin él pierdes un 38 % del daño. Rompe la armadura, y con Armadura frágil esa armadura rota cuenta también para el hielo: tus Magos de escarcha pegan un 25 % más. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nNi hielo ni rayo, y aun así se queda: sin él pierdes un 38 % del daño. Rompe la armadura, y con Armadura frágil esa armadura rota cuenta también para el hielo: tus Magos de escarcha pegan un 25 % más. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad. Fundición de Uruk es de linaje y costaba 15 orbes exaltados el 27-12-2026.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
