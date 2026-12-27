@@ -33,6 +33,14 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Legión vaal y Hueste impía, para mapas:** si los grupos te llegan antes de que estallen las granadas, cambia el Desgarrador suelto y una Guardia por dos Magos de escarcha. Les queda alrededor de una cuarta parte menos de tiempo para pegarte. La guía de Frost Thunder trae los pasos siguientes: cuántos magos y cuántas Guardias en cada uno, y cómo queda contra grupos y contra jefes. También dice ya dónde se captura su Fanático de caos.
 - **«Cómo aguantas tú» cuenta la resistencia al caos.** Los actos no te la bajan, y al escudo de energía el caos le quita el doble. Solo lo decía el Monje.
 
+## 27-12-2026 · PathFinder para Windows ya se instala
+
+### PathFinder · 0.1.0-alpha.14
+
+- **Descargas un instalador en español.** No pide permisos de administrador, deja AEON en el menú Inicio y se quita desde la lista de aplicaciones de Windows. Tu progreso se conserva si vienes del ZIP, que sigue disponible.
+- **Si lo abres dos veces, vuelve la ventana que ya tenías.** Antes quedaban dos y una no guardaba lo que marcabas.
+- El programa y el instalador enlazan el código en GitHub. Sigue sin ir firmado, así que Windows avisa al abrirlo. [Todos los cambios](pathfinder/CHANGELOG.md).
+
 ## 27-12-2026 · Frost Thunder, para que los grupos no te toquen
 
 ### Guías
