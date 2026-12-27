@@ -765,3 +765,34 @@ Buscando más respuestas que faltaran, han salido otras dos.
 - Cuatro piezas de las guías solo las suelta un jefe, según sus fichas: el Prisma de creencia, la Exigencia del Soberano pálido, la Efigie de Sylvan y el Guardián olvidado.
 
 **Sin comprobar.** No hemos visto el panel de tallado en el juego: el nombre en español de cada pestaña es el que da poe2db. Las fuentes no coinciden en si el intercambio se abre antes del acto 4 en alguna ciudad, así que la guía dice lo seguro. Tampoco decimos cuánta calidad da cada prisma: en 2024 pasó de un 1 a un 5 %, y no hay nada escrito sobre la 1.0.
+
+## 27-12-2026 · El Monje, que arde por los demás
+
+**Decisión.** El Monje estaba descartado: solo invoca a su Protector. Pero el Acólito de Chayula deja llamas que dan daño, y en la 1.0 hay dos maneras de que les lleguen a los aliados: la Máscara hueca y Remanentes altruistas. Eso sí es un ejército, y es suyo. Lleva Guardias vaal, que entre lo que sabemos medir es lo que mejor las aprovecha.
+
+**Lo que salió al medir.** El mismo ejército con las tres ascendencias:
+
+| Ascendencia | Sobre 100 |
+|---|---|
+| Acólito de Chayula | 100 |
+| Artista marcial | 52 |
+| Invocador | 52 |
+
+Cinco búsquedas del árbol, desde puntos distintos, llegan a la misma ruta. Las hormigas del acto 6 hacen algo más de una cuarta parte menos. Los demonios de la fisura, que solo salen en mapas, no llegan a la cuarta parte de una Guardia por el mismo Espíritu. Los Fanáticos de caos, los que pone Maxroll, se quedan sin número: su daño depende de cuántas chispas acierten.
+
+**La máscara.** Las guías publicadas esperan a la asistencia del acto 5. Con el casco, el ejército arde desde la primera ascendencia. De los 16.356 Acólitos de la clasificación lo llevan 232, y ninguno con ejército.
+
+**Cómo se cuentan las llamas.** Sale una cada 1,2 o 1,3 segundos, dura ocho y se acumulan hasta diez. Llegan al azar, así que las que hay encendidas de media salen de una distribución de Poisson cortada en diez. Recoger dos de cada tres, o tres de cada cuatro con más alcance, es una estimación. Es también lo que más mueve el resultado: recoger la mitad quita una cuarta parte del daño.
+
+**Tensión de Hyrri.** Salió al mirar qué llevan los 561 personajes con Guardias vaal: tres de cada cuatro, Disparo múltiple II, y uno de cada cinco, esta. Lanza las mismas tres granadas y no les quita fuerza. Está ahora en los cinco ejércitos de granaderos y en «Qué mejora sube más».
+
+**Fallos encontrados por el camino.**
+
+- `elige`, en `equipo.cjs`, trataba como asistencias las habilidades que se engarzan dentro de otra. «A tu nivel» de la Cazadora se dejaba Aluvión de aceite.
+- Todas las fichas de criaturas decían «Desde nivel 22», que es lo que pide Vincular espectro. Ahora dicen el nivel de la zona donde se captura.
+
+**Descartado.** Desintegración marchitante hace que el marchitamiento suba también el daño de caos de los golpes. Con Presencia marchitante cuesta siete puntos y 30 de Espíritu: solo compensaría con las diez acumulaciones siempre puestas, y la gema mantiene unas siete.
+
+**Sin comprobar.** Nada se ha jugado. No sabemos cuántas llamas se recogen de verdad, ni si las tropas que lanzan de lejos están siempre dentro de la presencia. Al Protector le ponemos los dos golpes de bastón que sabemos medir. La mitad de la gente le pone otros.
+
+**Falta.** Las figuras del Monje y de su Protector.
