@@ -86,7 +86,7 @@ module.exports = {
     fuera: {
       intro: 'Hemos medido más tropas con las mismas llamas, el mismo árbol y el mismo equipo. Se quedan fuera, y por qué.',
       lista: [
-        ['Fanáticos de caos', 'Los que mejor le van al personaje, y lo que Maxroll pone en mapas. Salen en El templo de Caos y lanzan Chispa. Su daño depende de cuántas chispas acierten, y eso no sabemos medirlo: por eso no van aquí. Si te atraen, el resto de la guía te vale igual.'],
+        ['Fanáticos de caos', 'Los que mejor le van al personaje, y lo que Maxroll pone en mapas. Salen en El templo de Caos y lanzan Chispa. Su daño depende de cuántas chispas acierten, así que no les ponemos número y no van aquí. Si te atraen, el resto de la guía te vale igual.'],
         ['Hormigas pálidas', 'Las del <a href="../espectros.html#hormiga-del-acto-6">Nexo de pesadilla</a>, que le van como anillo al dedo a quien sueña despierto. Hacen algo más de una cuarta parte menos, y además se alejan: si no están cerca cuando recoges una llama, no les llega. Ya son el ejército del <a href="druida.html#druida-hormiguero">Druida</a>, de la <a href="exploradora.html">Exploradora</a> y de la <a href="hechicera.html">Hechicera</a>.'],
         ['Demonios de la fisura', 'Lo más suyo que podría capturar. Solo salen en mapas, y hay que atarlos mientras la fisura sigue abierta. Medimos los que había: el mejor no llega a una cuarta parte de una Guardia vaal por el mismo Espíritu.'],
         ['Una bestia domada', 'Casi cuatro de cada diez Acólitos con ejército llevan un Cosechador de plaga domado que arde con Legión infernal. Es una sola bestia que quema la pantalla entera, no un ejército. Y ocupa el sitio del Protector: los dos son compañeros, y sin Relación de confianza solo cabe uno.'],
@@ -117,7 +117,7 @@ module.exports = {
       }),
       mapas: ['Anda y recoge llamas. No vayas a por todas: pasa por encima de las que te pillen de camino.', 'Recógelas con tu ejército al lado: solo le llegan a quien esté cerca de ti, a unos 4 metros y medio.', 'Las granadas botan y estallan al segundo y medio. Párate un momento a la entrada de cada grupo y deja que vengan.'],
       jefes: ['Desesperación lo primero.', 'Da vueltas alrededor del jefe. Las llamas esperan 25 segundos en el suelo, así que siempre hay alguna cerca.', 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.'],
-      debil: ['Sin probar en partida. El daño base de los espectros sí coincide con medidas del juego: ver el método.', 'Lo menos seguro es cuántas llamas recoges. Contamos tres de cada cuatro: con la mitad, el ejército haría una cuarta parte menos.', 'Hasta la primera ascendencia no hay ruta: subes con el bastón y luego pagas por devolver los puntos.', 'Si te separas de tus tropas, las llamas no les llegan.']
+      debil: ['Lo menos seguro es cuántas llamas recoges. Contamos tres de cada cuatro: con la mitad, el ejército haría una cuarta parte menos.', 'Hasta la primera ascendencia no hay ruta: subes con el bastón y luego pagas por devolver los puntos.', 'Si te separas de tus tropas, las llamas no les llegan.']
     }
   }
 };

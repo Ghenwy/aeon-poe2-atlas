@@ -100,7 +100,7 @@ module.exports = {
       }),
       mapas: ['Anda. Ellas van solas: según la wiki de espectros corren bastante y se cuelan un poco entre los enemigos.', 'Si los grupos grandes tardan en caer, cambia Peso por Daño colateral de esbirros II. Contra un solo enemigo pierdes {quita:picadora:Heft} del daño, y a cambio cada mordisco alcanza a los de al lado.'],
       jefes: ['Desesperación y quédate cerca.', 'Es su punto flojo. Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.'],
-      debil: ['Sin probar en partida. El daño base de los animales sí coincide con medidas del juego: ver el método.', 'Contra jefes hace menos de la mitad que los mejores.', 'Hasta la primera ascendencia no hay ruta: subes con el arco y luego pagas por devolver los puntos.', 'Son muchas y pequeñas. Un golpe grande de un jefe se lleva a varias, y tardan unos segundos en volver.']
+      debil: ['Contra jefes hace menos de la mitad que los mejores.', 'Hasta la primera ascendencia no hay ruta: subes con el arco y luego pagas por devolver los puntos.', 'Son muchas y pequeñas. Un golpe grande de un jefe se lleva a varias, y tardan unos segundos en volver.']
     }
   }
 };

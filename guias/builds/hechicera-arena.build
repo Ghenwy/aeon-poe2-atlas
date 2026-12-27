@@ -2,7 +2,7 @@
  "name": "Arena y sangre (Hechicera, Discípula de Varashta)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-arena",
- "description": "7 elementales de sangre, cada uno con más del triple de vida que una hormiga, y un enjambre por encima. La arena la pone Kelari. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "7 elementales de sangre, cada uno con más del triple de vida que una hormiga, y un enjambre por encima. La arena la pone Kelari. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Sorceress3",
  "passives": [
   {

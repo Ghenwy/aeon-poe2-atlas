@@ -2,7 +2,7 @@
  "name": "Guerreros de terracota (Guerrero, Titán)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/guerrero.html#guerrero-terracota",
- "description": "11 soldados de barro, un enjambre que les abre la armadura y un Titán en primera fila. Andando matan ellos. Contra un jefe, tus golpes cargan un estandarte que los acelera y tus gritos levantan rocas. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "11 soldados de barro, un enjambre que les abre la armadura y un Titán en primera fila. Andando matan ellos. Contra un jefe, tus golpes cargan un estandarte que los acelera y tus gritos levantan rocas. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Warrior1",
  "passives": [
   {

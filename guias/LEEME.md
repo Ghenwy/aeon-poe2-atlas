@@ -10,6 +10,7 @@ Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**,
 - Cada clase va por su propio camino. Un druida no acaba con los esqueletos de la Bruja.
 - La ascendencia se calcula, no se elige de memoria.
 - Una clase que no sirve para llevar un ejército no se publica.
+- Las páginas no dicen si una guía está probada o sin probar: las cuentas se presentan como cuentas, y cada supuesto, con lo que cambia si no se cumple. Una prueba lo vigila. Lo que falta por mirar en el juego se apunta en [COMBOS](COMBOS.md#qué-mirar-en-el-juego) y en la bitácora.
 
 ## Qué hay
 
@@ -94,4 +95,4 @@ Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que
 
 ## Límites
 
-Los números son cálculos. Ninguna ruta se ha jugado entera. El juego ha cargado uno de los archivos `.build` sin dar error, pero falta ver cómo queda en pantalla. Lo que damos por hecho está en [Método](metodo.html#medidas). Cada ficha dice si la build ya la juega gente o es propia.
+Los números son cálculos nuestros. Lo que damos por hecho está en [Método](metodo.html#medidas). Cada ficha dice si la build ya la juega gente o es diseño propio.

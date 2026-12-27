@@ -2,7 +2,7 @@
 
 **La sustituye [`../1.0.3a/`](../1.0.3a/LEEME.md).** Se queda para comparar y volver atrás. Sus tres filtros de invocador ya no se generan: buscan Restricción de hierro en una base antigua y anuncian las runas más caras con menos ruido que NeverSink.
 
-Para el parche 1.0.1 del juego. **Ninguno se ha cargado todavía en el juego.** Si alguno diera error, los de `../1.0.1a/` siguen funcionando.
+Para el parche 1.0.1 del juego. Si alguno te diera error, los de `../1.0.1a/` siguen funcionando.
 
 | Archivo | Para quién |
 |---|---|

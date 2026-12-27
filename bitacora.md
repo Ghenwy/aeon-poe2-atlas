@@ -1196,6 +1196,16 @@ Una joya, El gorila: matajefes y el que más mata andando de los que no son de B
 
 **Para después.** Lujuria de Arakaali, que cuesta 3 exaltados, daría al gorila un 10 % más si el enemigo junta cinco venenos. Falta saber si el enjambre los pone.
 
+## 28-12-2026 · Las guías ya no llevan avisos de «sin probar»
+
+Lo pidió Ghenwy: la web no dice que una build esté probada, así que avisar de que no lo está solo quita confianza.
+
+**Qué cambia.** Se van el sello «Propia, sin probar», «Falta probarlo en partida» de los combos, «Son cálculos, no pruebas en partida» y el primer punto débil de siete guías. El sello queda en «Diseño propio». También cambia la descripción de los archivos `.build`, que se lee dentro del juego.
+
+**Qué se queda.** Que las cifras son cálculos nuestros, y cada supuesto con lo que pasa si no se cumple: cinco venenos para Lujuria de Arakaali, zombis que no suben de nivel, 36 de Espíritu por soldado. En Método, «Qué no sabemos» pasa a ser «Qué puede mover estos números». Donde ponía «Lo que probamos y no entra» dice «Lo que no entra, y por qué»: sin los avisos, «probamos» se podía leer como jugado.
+
+**Para que no vuelva.** Una prueba lee todas las páginas y los `.build`, y falla si encuentra un aviso de esos o la frase contraria.
+
 ## 28-12-2026 · Una portada igual para todos, y sin restarnos crédito (portal 0.26.0)
 
 **Lo que pidió Ghenwy.** Que «Seguir a nivel…» no salga en la portada, porque no le dice nada a quien llega. Y quitar todas las referencias a que una build está sin probar: no decimos que lo esté, y ponerlo quita toda la credibilidad.

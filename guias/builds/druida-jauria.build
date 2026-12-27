@@ -2,7 +2,7 @@
  "name": "La jauría del sol (Druida, Chamán)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html#druida-jauria",
- "description": "7 hienas centauro con lanza y dos manadas de lobos. Tienen el doble de vida que un espectro normal, corren y, más o menos una vez por pelea, arrojan la lanza. Las capturas en el acto 2 y llegan hasta el final. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "7 hienas centauro con lanza y dos manadas de lobos. Tienen el doble de vida que un espectro normal, corren y, más o menos una vez por pelea, arrojan la lanza. Las capturas en el acto 2 y llegan hasta el final. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Druid2",
  "passives": [
   {

@@ -513,10 +513,17 @@ test('cada criatura de la lista dice a qué paso va, y la Guardia vaal, sus dos 
   assert.equal(paso('guardia-vaal'), 'anda al 30 % de tu paso y corre al 100 %'); assert.equal(paso('hormiga-del-acto-3'), 'va al 105 % de tu paso'); assert.equal(paso('soldado-de-terracota'), 'va al 43 % de tu paso');
 });
 
+// Las cuentas se presentan como cuentas: ni avisos de que una guía está sin probar, ni lo contrario
+test('ninguna guía dice que está sin probar, ni que la hayamos probado', () => {
+  const NO = /sin (?:probar|jugar)|hemos (?:jugado|probado)|no (?:l[aeo]s? )?hemos visto|falta (?:por )?(?:probar|ver)|no (?:son |una )?pruebas? en partida|no sabemos|se ha jugado/i;
+  const paginas = [...readdirSync(RAIZ), ...readdirSync(join(RAIZ, 'clases')).map(f => 'clases/' + f)].filter(f => /\.html$/.test(f)), builds = readdirSync(join(RAIZ, 'builds')).map(f => 'builds/' + f);
+  assert.ok(paginas.length > 14 && builds.length > 20); for (const f of [...paginas, ...builds, 'datos/atlas.js']) assert.doesNotMatch(lee(f).replace(/<[^>]+>/g, ''), NO, f);
+});
+
 // Con qué cuenta la cifra de Lujuria de Arakaali, y cómo se comprueba en partida
 test('Lujuria de Arakaali sale con su condición donde alguien envenena', () => {
-  let n = 0; for (const f of readdirSync(join(RAIZ, 'clases'))) for (const s of lee('clases/' + f).match(/<section class="bloque" id="[\w-]+-mejoras">[\s\S]*?<\/section>/g) || []) if (s.includes('Lujuria de Arakaali')) { n++; assert.match(s, /si el enemigo junta cinco venenos/, f); assert.match(s, /Va en el hueco de [A-ZÁ]/, f); assert.match(s, /no lo hemos visto en partida/, f); }
-  assert.equal(n, 24); assert.match(lee('objetos.html').split('id="lujuria"')[1].split('</section>')[0], /por cada veneno[\s\S]*no lo hemos visto en partida[\s\S]*un 5 o más/);
+  let n = 0; for (const f of readdirSync(join(RAIZ, 'clases'))) for (const s of lee('clases/' + f).match(/<section class="bloque" id="[\w-]+-mejoras">[\s\S]*?<\/section>/g) || []) if (s.includes('Lujuria de Arakaali')) { n++; assert.match(s, /si el enemigo junta cinco venenos/, f); assert.match(s, /Va en el hueco de [A-ZÁ]/, f); assert.match(s, /Su cifra cuenta con cinco venenos: <a href="\.\.\/objetos\.html#lujuria">cómo comprobarlo/, f); }
+  assert.equal(n, 24); assert.match(lee('objetos.html').split('id="lujuria"')[1].split('</section>')[0], /por cada veneno[\s\S]*Compruébalo antes de comprarla[\s\S]*un 5 o más/);
 });
 
 // La runa sola no hace nada: hay que decir quién gasta la barrera. A los granaderos no les suma, porque sus granadas esperan a su recarga

@@ -2,7 +2,7 @@
  "name": "La cohorte (Mercenario, Legionario gemita)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/mercenario.html#mercenario-cohorte",
- "description": "19 granaderos con dos niveles más que en cualquier otra clase. Cada uno lanza tres granadas cada dos segundos, y un enjambre les abre la armadura. Tú andas. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "19 granaderos con dos niveles más que en cualquier otra clase. Cada uno lanza tres granadas cada dos segundos, y un enjambre les abre la armadura. Tú andas. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Mercenary3",
  "passives": [
   {
@@ -637,7 +637,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Qué criatura va en ella a cada nivel: del 38 al 42, Arbalestero levantado (El pasaje de la traidora y Santuarios enterrados); desde el 43, Guardia vaal (Utzaal).\nEspectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Captúrala antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base, y sube con su gema: no hace falta volver a por ella. Si el juego no te deja ponerles Deliberación, usa Proyectiles pesados II: los datos dicen que la admiten, pero no hemos visto a nadie que la lleve. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 31 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 8,2 orbes divinos el 27-12-2026. Contigo, la calidad de la gema da daño y además ahorra Espíritu. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 15 % del daño.",
+   "additional_text": "Qué criatura va en ella a cada nivel: del 38 al 42, Arbalestero levantado (El pasaje de la traidora y Santuarios enterrados); desde el 43, Guardia vaal (Utzaal).\nEspectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Captúrala antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base, y sube con su gema: no hace falta volver a por ella. Los datos del juego dicen que admiten Deliberación. Si no te deja ponérsela, usa Proyectiles pesados II. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 31 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 8,2 orbes divinos el 27-12-2026. Contigo, la calidad de la gema da daño y además ahorra Espíritu. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 15 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",

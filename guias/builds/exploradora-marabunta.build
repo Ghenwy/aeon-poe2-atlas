@@ -2,7 +2,7 @@
  "name": "La marabunta (Exploradora, Rastreadora)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/exploradora.html#exploradora-marabunta",
- "description": "12 hormigas gigantes, una manada de lobos y un enjambre por encima. Muerden cada 0,69 segundos: de los animales que se pueden capturar, ninguno ataca más deprisa. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "12 hormigas gigantes, una manada de lobos y un enjambre por encima. Muerden cada 0,69 segundos: de los animales que se pueden capturar, ninguno ataca más deprisa. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Ranger3",
  "passives": [
   {
