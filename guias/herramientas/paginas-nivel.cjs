@@ -5,7 +5,7 @@ const h = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').repl
 const CORTO = { misiones: 'jefes', cetro: 'cetro', 'Amanecer envolvente': 'Amanecer', 'Runa de la floración': 'runa', 'Flujo sagrado': 'viales vacíos', 'nodo del Estratega': 'ascendencia', 'Tributo a Utula': 'ascendencia', 'Voluntad de Beidat': 'ascendencia', 'nodo del Caminante': 'ascendencia', cuerpo: 'armadura', amuleto: 'amuleto', 'Efigie de Sylvan': 'Efigie', 'Chober Chaber': 'Chober', arbol: 'árbol' }, enumera = l => l.join(', ').replace(/, ([^,]*)$/, ' y $1');
 // La Runa de la floración baja un punto cada dos niveles. Eso cuenta en los niveles de la tabla; en los demás no, o la ficha tendría el doble de filas para decir lo mismo
 const firma = (f, runa) => f.filas.length ? [...f.fuentes.map(x => x.de + (runa || x.de !== 'Runa de la floración' ? x.n : '')), ...f.filas.map(x => ((x.grueso && !x.uno) || x.varios ? x.uds : '') + x.es)].join() : '';
-const distintas = l => l.reduce((r, f) => { const ya = r.at(-1), runa = NIVELES.includes(f.nivel); return ya && firma(f, runa) === firma(ya, runa) ? r : [...r, f]; }, []), deDonde = f => f.fuentes.map(x => `${CORTO[x.de]}&nbsp;${x.n}`).join(', ');
+const distintas = (l, sin = {}) => l.reduce((r, f) => { const ya = r.at(-1), runa = NIVELES.includes(f.nivel); return ya && firma(f, runa) === firma(ya, runa) && JSON.stringify(sin[f.nivel]) === JSON.stringify(sin[ya.nivel]) ? r : [...r, f]; }, []), deDonde = f => f.fuentes.map(x => `${CORTO[x.de]}&nbsp;${x.n}`).join(', ');
 // Los dos Guerreros que regala el cetro solo se dicen cuando no hay nada más a tu lado
 const tropa = f => {
   const con = f.filas.filter(x => !x.grueso && x.t !== 'guerrero' && x.t !== 'osamenta').map(x => (x.varios ? x.uds + ' ' : '') + x.es), cetro = f.filas.some(x => x.t === 'guerrero' && !x.grueso) ? 'los dos Guerreros del cetro' : '';
@@ -14,8 +14,8 @@ const tropa = f => {
 // La cara de la tropa principal. La que solo hace el papel de otra no tiene: saldría con la de la buena
 const cara = f => { const x = f.filas.find(x => x.grueso && !x.provisional); return x ? retrato(x.t, '../') : ''; };
 /* Dónde está la criatura que toca y cómo se llega. Las que se tallan o las da la ascendencia no salen aquí
-   ya: la tropa que llevabas. A la del pasado se llega por la historia y no por nivel, así que mientras suben se les dice con cuál seguir */
-const grueso = f => f.filas.filter(x => x.grueso).map(x => x.es), donde = (f, ya) => f.antes ? '' : f.filas.filter(x => x.grueso).map(x => captura(x.provisional ? x.en : x.t)).filter(Boolean).map((c, i, l) => `<p class="menor">Dónde se ${c.doma ? 'doma' : 'captura'}${l.length > 1 ? ` ${h(c.es)}` : ''}: <b>${h(c.sitio)}</b>. ${c.camino ? h(c.camino.es) + ' ' : ''}${c.camino?.vuelta && ya && f.nivel < 65 ? `Hasta que cruces, sigue con tus ${h(ya)}. ` : ''}${c.ficha ? `<a href="../espectros.html#${c.ficha}">Cuál es${c.camino?.vuelta ? ' y cómo volver' : ''}</a>` : 'Solo hasta que llegues a la tuya.'}</p>`).join('');
+   sin: con quién seguir hasta tener la del pasado. A ella se llega por la historia y no por nivel, y quien ya pasó por allí sin capturarla la espera durante medio acto */
+const donde = (f, sin) => f.antes ? '' : f.filas.filter(x => x.grueso).map(x => captura(x.provisional ? x.en : x.t)).filter(Boolean).map((c, i, l) => `<p class="menor">Dónde se ${c.doma ? 'doma' : 'captura'}${l.length > 1 ? ` ${h(c.es)}` : ''}: <b>${h(c.sitio)}</b>. ${c.camino ? h(c.camino.es) + ' ' : ''}${c.ficha ? `<a href="../espectros.html#${c.ficha}">Cuál es${c.camino?.vuelta ? ' y cómo volver' : ''}</a>` : 'Solo hasta que llegues a la tuya.'}</p>${c.camino?.vuelta && sin ? `<p class="menor"><b>¿Aún no has podido?</b> Sigue con tus ${h(sin.es)}: a este nivel te caben ${sin.uds}.${sin.sop.length ? ` En su gema, ${enumera(sin.sop.map(x => `<b data-en="${h(x.en)}">${h(x.es)}</b>`))}.` : ''}</p>` : ''}`).join('');
 function niveles(b) {
   const filas = distintas(b.subida), gigante = b.ruta.findIndex(p => p.en === 'Gigantic Following') + 1;
   return `<h4>¿Vas bien? Tu ejército, nivel a nivel</h4>
@@ -29,9 +29,9 @@ const nombreEn = (x, e) => `<${e} data-va="${x.va}" data-en="${h(x.en)}">${h(x.e
 const engarces = (gemas, id) => `<div class="ancho"><h4>Tus gemas</h4><ul class="engarces">${gemas.map(g => `<li data-va="${g.va}"><b data-en="${h(g.en)}">${h(g.es)}</b>${g.sop.map(x => nombreEn(x, 'span')).join('')}</li>`).join('')}</ul><p class="menor">${CABEN.map(([va, t]) => `<span data-va="${va}">${t}</span>`).join('')} Van por orden: si te faltan huecos, pon las primeras. <a href="#${id}-gemas">Qué hace cada una y con qué se talla</a></p></div>`;
 /* Sale solo con JavaScript: sin él, está todo en la tabla de arriba y en «Cómo se juega» */
 function aTuNivel(b) {
-  if (!b.nivel) return ''; const { clase, dia, cifras, defensas, ejercito, gemas, pasos, objetos } = b.nivel, primera = ejercito.find(f => f.filas.length);
-  const filas = distintas(ejercito), anterior = f => { const [mia] = grueso(f), g = filas.slice(0, filas.indexOf(f)).findLast(x => !x.antes && grueso(x).length && grueso(x)[0] !== mia); return g && grueso(g)[0]; };
-  const fila = f => f.filas.length ? `${cara(f)}<p>${tropa(f)}</p>${donde(f, anterior(f))}<p class="menor"><b>${f.espiritu}</b> de Espíritu: ${deDonde(f)}. Desde el nivel ${f.nivel}.</p>` : `<p>Hasta el nivel ${primera.nivel} peleas tú. Entonces llega ${h(primera.filas[0].es)}.</p>`;
+  if (!b.nivel) return ''; const { clase, dia, cifras, defensas, ejercito, sinCruzar, gemas, pasos, objetos } = b.nivel, primera = ejercito.find(f => f.filas.length);
+  const filas = distintas(ejercito, sinCruzar);
+  const fila = f => f.filas.length ? `${cara(f)}<p>${tropa(f)}</p>${donde(f, sinCruzar[f.nivel])}<p class="menor"><b>${f.espiritu}</b> de Espíritu: ${deDonde(f)}. Desde el nivel ${f.nivel}.</p>` : `<p>Hasta el nivel ${primera.nivel} peleas tú. Entonces llega ${h(primera.filas[0].es)}.</p>`;
   return `<section class="bloque a-tu-nivel" id="${b.id}-nivel" data-clase="${clase}" data-dia="${dia}" data-puntos="${b.ruta.length}" data-defensas="${h(defensas.join('|'))}" data-cifras="${h(JSON.stringify(cifras))}" hidden><h3>A tu nivel</h3>
 <div class="losa"><div class="paso"><button type="button" class="redondo" data-p="-1" aria-label="Un nivel menos">‹</button><label>Nivel <output>1</output><input type="range" min="1" max="${cifras.length}" value="1"></label><button type="button" class="redondo" data-p="1" aria-label="Un nivel más">›</button></div>
 <p class="menor origen"></p>

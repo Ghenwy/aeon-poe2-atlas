@@ -2,7 +2,7 @@
    cifras: de 1 a 90, el punto de la ruta, tu vida y lo que protege la ropa de esa clase, blanca y buena. Vacía mientras el personaje no sigue esta ruta
    ejercito: la cuenta de «¿Vas bien?» en todos los niveles hasta mapas, y las de mapas y del final. objetos: por etapa, de más a menos daño, con el nivel desde el que se llevan
    gemas: qué va engarzado a cada nivel. va: los niveles en que se lleva cada habilidad y cada una de sus asistencias, como «1-21 58-90». Las asistencias, por orden de importancia */
-const { NOMBRE, pasivas, defensas } = require('./defensa.cjs'), { subida, deEtapa, deMapas, CUARTA } = require('./subida.cjs'), { builds } = require('./plan-calculo.cjs'), { TRAMOS, elige } = require('./equipo.cjs'), { desde } = require('./atributos.cjs'), gema = require('./fuente-gemas.cjs'), nom = require('./nombres.cjs'), { captura } = require('./mejores-espectros.cjs');
+const { NOMBRE, pasivas, defensas } = require('./defensa.cjs'), { subida, deEtapa, deMapas, CUARTA, TRAS_EL_PORTAL, espera } = require('./subida.cjs'), { builds } = require('./plan-calculo.cjs'), { TRAMOS, elige, sube } = require('./equipo.cjs'), { desde } = require('./atributos.cjs'), gema = require('./fuente-gemas.cjs'), nom = require('./nombres.cjs'), { captura } = require('./mejores-espectros.cjs');
 const HASTA = 90, ETAPAS = { campana: 1, mapas: 65, final: 87 }, SUBIENDO = Array.from({ length: ETAPAS.mapas - 1 }, (_, i) => i + 1), K = ['A', 'V', 'E'];
 const TODOS = Array.from({ length: HASTA }, (_, i) => i + 1), rangos = l => l.reduce((r, n) => { const u = r.at(-1); if (u && u[1] === n - 1) u[1] = n; else r.push([n, n]); return r; }, []).map(r => r.join('-')).join(' ');
 // Los niveles en que una tropa está en tu ejército
@@ -29,6 +29,12 @@ function gemas(b, ejercito, monta) {
     return { t: g.t, ...queTallas(g), va: rangos(va), sop: [...sop.values()].sort((x, y) => x.orden - y.orden).map(({ a, n }) => ({ es: nom(a), en: a, va: rangos(n) })) };
   }).filter(g => g.va && g.sop.length);
 }
+/* Para quien sube sin haber capturado la suya al otro lado del portal: con quién sigue, cuántas le caben a cada nivel y qué lleva su gema, hasta mapas. sop va vacía si es la misma lista que la de la buena */
+function sinCruzar(b, ejercito) {
+  const suya = n => ejercito.findLast(f => f.nivel <= n).filas.find(x => x.grueso && !x.provisional && TRAS_EL_PORTAL.includes(x.t)), niveles = SUBIENDO.filter(suya); if (!niveles.length) return {};
+  const { t, es, sop } = espera(b.id, suya(niveles[0]).t), engarza = n => { const x = TRAMOS.findLast(x => x.desde <= n); return elige(x.grado > 3 ? sop : (builds[b.id].sube || {})[t] || sube(t), x).map(en => ({ es: nom(en), en })); };
+  return Object.fromEntries(subida(b.id, b.ev.seq, niveles, true).map(f => { const x = f.filas.findLast(x => x.grueso); return [f.nivel, { es: x.es, uds: x.uds, sop: es ? [] : engarza(f.nivel) }]; }));
+}
 function aTuNivel(b, ropa) {
   const { cambio = {}, clase } = builds[b.id], monta = clase === 'Witch' ? 1 : cambio.nivel || 22, dia = cambio.deCero ? monta : 1, con = K.filter(k => ropa.includes(k));
   const cifras = Array.from({ length: HASTA }, (_, i) => { const n = i + 1; if (n < dia) return []; const [a, z] = [0, 1].map(q => defensas(b, n, ropa, q)); return [pasivas(b, n).length, a.vida, ...con.flatMap(k => [a[k], z[k]])].map(Math.round); });
@@ -36,7 +42,7 @@ function aTuNivel(b, ropa) {
   const pieza = (f, e) => ({ n: Math.max(f.nivel || 1, ETAPAS[e], clase === 'Huntress' && f.en === 'Enfolding Dawn' ? 1 : monta), es: f.es, pierde: f.pierde });
   const ejercito = [...subida(b.id, b.ev.seq, SUBIENDO), ...deMapas(b.id, b.ev, ETAPAS.mapas), deEtapa(b.id, b.ev, 'final', ETAPAS.final)];
   return {
-    clase, dia, cifras, defensas: con.map(k => NOMBRE[k].toLowerCase()), ejercito, gemas: gemas(b, ejercito, monta), pasos: b.t.campana,
+    clase, dia, cifras, defensas: con.map(k => NOMBRE[k].toLowerCase()), ejercito, sinCruzar: sinCruzar(b, ejercito), gemas: gemas(b, ejercito, monta), pasos: b.t.campana,
     objetos: Object.fromEntries(Object.keys(ETAPAS).map(e => [e, b.lista[e].filas.filter(f => f.clase !== 'engarce' && f.pierde && !f.lujo).map(f => pieza(f, e))]))
   };
 }
