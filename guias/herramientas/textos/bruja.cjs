@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, PICA, ROMIRA, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -21,7 +21,7 @@ const NOTA = {
 const ANTES = { tirador: 'Tus arqueros de los dos primeros actos. Se tallan desde el nivel 1 y disparan de lejos. Cuando tengas tu tropa, quítalos y dale a ella todo el Espíritu.' };
 // Asistencias de las tropas cuyo daño no cuenta
 const APOYO = { guerrero: ['Sacrificial Lamb II', 'Elemental Army', 'Last Gasp', 'Deathmarch', 'Meat Shield II'], clerigo: ['Rapid Casting II', 'Last Gasp', 'Minion Mastery', 'Elemental Army', 'Deathmarch'] };
-const MAGUS = { g: 'Demon Magus', n: 'Lo da la ascendencia', aux: ['Living Bomb', 'Flame Wall', 'Elemental Weakness', 'Frost Bomb', 'Loyalty'], sueltos: 1, nota: 'Lanza solo lo que le engarces, también andando. Bomba viviente y Muro de fuego sacan las calaveras, Debilidad elemental maldice y Bomba de escarcha expone. El maná lo pagas tú, a mitad de precio: deja las dos de fuego a nivel bajo, porque las calaveras no dependen de él. Las otras dos, súbelas: a nivel bajo no afectan a enemigos de nivel alto.' };
+const MAGUS = { g: 'Demon Magus', n: 'Lo da la ascendencia', aux: ['Living Bomb', 'Flame Wall', 'Elemental Weakness', 'Frost Bomb', 'Loyalty'], sueltos: 1, nota: 'Lanza solo lo que le engarces, también andando. Bomba viviente y Muro de fuego sacan las calaveras, Debilidad elemental maldice y Bomba de escarcha expone. El maná lo pagas tú, a mitad de precio: deja las dos de fuego a nivel bajo, porque las calaveras no dependen de él. Las otras dos, súbelas: a nivel bajo no afectan a enemigos de nivel alto. Lealtad es una asistencia, y es para ti: el Magus se queda con un 10 % de cada golpe que te den.' };
 const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Poder profano hace que mucho de tu daño sea de caos, y esta maldición quita un 49 % de resistencia a nivel 20.' };
 
 /* Cada pieza: h, hueco; inv, su nombre en el juego; u, el único en inglés; es, cómo se llama; desde, el nivel en que sustituye a antes; t, lo que se cuenta de ella.
@@ -29,15 +29,15 @@ const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curs
    El precio no se escribe: sale de precios.json */
 const EQUIPO = [
   { h: 'Mano principal', inv: 'Weapon1', u: 'Trenchtimbre', es: 'Timbre de trinchera', alt: ['Prism Guardian'], t: TIMBRE + RUNA + ' Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre.' + ULTIMA },
-  { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro traqueteante raro', base: ['Rattling Sceptre'], mejora: { base: 'Omen Sceptre', variante: 'augurio' }, t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos.' },
+  { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro traqueteante raro', base: ['Rattling Sceptre'], mejora: { base: 'Omen Sceptre', variante: 'augurio' }, t: 'Nivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Es la base que da los guerreros esqueleto: no se tallan de una gema. Engarza Ídolos del primate en todos los huecos.' },
   { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', t: 'El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
   { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu e Inteligencia. Amanecer envolvente sigue dando más Espíritu, si aguantas sin las defensas de una rara.' },
   { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Resistencias, y Destreza o Inteligencia si te falta para las asistencias.' },
-  { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son: con el mismo Espíritu llevas uno más por cada cuatro. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
+  { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y los espectros lo son: con el mismo Espíritu llevas uno más por cada cuatro. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Es cara: déjala para el final.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Desde mapas lleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
   { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, velocidad y resistencias.' },
-  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. Vale tanto como el casco. Si tu tropa son brutos, desgarradores o guerreros, más adelante busca el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo»: cada golpe alcanza también a los de al lado.' },
+  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Si tu tropa son brutos, desgarradores o guerreros, más adelante busca el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo»: cada golpe alcanza también a los de al lado.' },
   { ...JOYAS, t: JOYAS.t + META }
 ];
 const equipo = (cambios = {}) => EQUIPO.map(o => cambios[o.h] ? { h: o.h, inv: o.inv, ...cambios[o.h] } : o);
@@ -100,6 +100,7 @@ module.exports = {
         ['Resistencias', RESISTENCIAS + ' Al Infernalista, Carne alterada le pasa a fuego una quinta parte del hielo y del rayo: que empiece por el fuego.'],
         ['Vial de deshielo', DESHIELO + SALE_DE_VIDA + NACIENTE],
         ATRAVIESAN,
+        ['Lealtad en tu Magus', 'Si eres Infernalista, es su quinta asistencia: se queda con un 10 % de cada golpe que te den.' + ROMIRA],
         ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Convalecencia', CONVALECENCIA + 'Quita el Clérigo para hacerle hueco. {gema} La lleva el 71 % de los Infernalistas con enjambre.'],
         ['Un Rompecostillas', 'Un espectro que no pega: maldice a todo lo que se le acerca. En una zona de cada tres, más o menos, el enemigo pega un 60 % menos, y en otra va un 30 % más lento. Se captura en Villafrey, acto 1, con otra gema Vincular espectro. En campaña, el ejército pierde {rompe}.', '../espectros.html#rompecostillas'],
