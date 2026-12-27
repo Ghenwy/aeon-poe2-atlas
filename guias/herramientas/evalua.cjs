@@ -97,8 +97,8 @@ function evalua(id) {
   // Lujuria de Arakaali, en la gema y el hueco donde más cambia la cuenta. Pide que alguien envenene: siempre es el enjambre
   const LUJURIA = "Arakaali's Lust", lujuria = base && final.plan.some(g => TROPAS[g.t].envenena) ? final.plan.filter(g => ASISTENCIAS[LUJURIA].si(TROPAS[g.t])).flatMap(g => (g.sop || []).map((n, i) => ({ en: TROPAS[g.t].es.replace('Espectro: ', ''), quita: nom(n), v: sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, sop: x.sop.map((y, j) => j === i ? LUJURIA : y) } : x) }) }))).sort((a, c) => c.v - a.v)[0] : null;
   if (lujuria) mejoras.push({ n: `Lujuria de Arakaali en la gema de ${lujuria.en}, si el enemigo junta cinco venenos`, en: LUJURIA, v: lujuria.v });
-  // Fervor para toda la tropa. La runa lo da mientras tu barrera rúnica está baja, y solo el Magus, que es quien saca los espíritus, puede gastarla por ti. Ocupa el sitio de un Ídolo del primate
-  const fervor = base && final.plan.some(g => g.t === 'espiritus') ? sube(mezcla(final, lista({ vel: 20, inc: -40 }, 'Fervor'))) : 0;
+  // Fervor para toda la tropa. La runa lo da mientras tu barrera rúnica está baja, y solo el Magus, que es del Infernalista, puede gastarla por ti. Ocupa el sitio de un Ídolo del primate
+  const fervor = base && b.arbol === 'bruja-arbol-infernalista' ? sube(mezcla(final, lista({ vel: 20, inc: -40 }, 'Fervor'))) : 0;
   if (fervor >= 1) mejoras.push({ n: 'Fervor para toda tu tropa: Runa protectora de guardaespaldas, en lugar de un Ídolo del primate', en: 'Warding Rune of Bodyguards', v: fervor });
   // Otro hueco de joya, en los guantes. No cabe con Dedos de árbol ni con una runa que haga falta ahí
   const enGuantes = base && etapa.final.J < JOYA.tope && !((final.da || {}).F >= 17) && !(final.gloria || []).length ? sube(final, { ...etapa.final, J: etapa.final.J + 1 }) : 0;

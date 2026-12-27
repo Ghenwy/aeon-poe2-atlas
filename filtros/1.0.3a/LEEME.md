@@ -4,7 +4,7 @@ Para el parche 1.0.1 del juego, con su último arreglo del 25-12-2026. **Ninguno
 
 | Archivo | Para quién |
 |---|---|
-| `invocador/AEON - Bruja.filter` | Los nueve ejércitos de la Bruja |
+| `invocador/AEON - Bruja.filter` | Los diez ejércitos de la Bruja |
 | `invocador/AEON - Druida.filter` | Los cuatro del Druida |
 | `invocador/AEON - Cazadora.filter` | Los dos de bestias domadas |
 | `invocador/AEON - Exploradora.filter` | La marabunta |

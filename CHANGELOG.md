@@ -2,6 +2,18 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Frost Thunder, para que los grupos no te toquen
+
+### Guías
+
+- **Frost Thunder, el décimo ejército de la Bruja: diez Magos de escarcha, dos de tormentas, el Magus con Cometa y un sabueso.** La idea es de Ghenwy, para mapas. Es el que menos tiempo le deja a un grupo para pegarte, alrededor de un tercio del que le deja Legión vaal, y el raro se congela casi siempre. No es para jefes: ahí hace la mitad de daño que ella. Comparte árbol y equipo con los demás del Infernalista, así que se prueba cambiando gemas. [La guía](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-frost-thunder).
+- **Una medida nueva, «Contra grupos», en la página de la Bruja.** Las otras miden a un enemigo suelto, y en mapas vienen de doce en doce. Simulamos cada pelea golpe a golpe y contamos cuánto tiempo tienen para pegarte antes de morir o de congelarse. [Cómo se hace](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html#medidas).
+- **El aquelarre ya congela de verdad.** Sus Magos de escarcha llevaban Concentración elemental, que no les deja congelar. En su sitio van Proyectiles pesados II.
+
+### Portal
+
+- La portada cuenta ya veinticuatro ejércitos, diez de ellos de Bruja.
+
 ## 27-12-2026 · La armadura que completa la mejora más cara
 
 ### Guías
