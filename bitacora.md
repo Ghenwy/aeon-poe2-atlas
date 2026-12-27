@@ -924,6 +924,8 @@ Repasando los nombres que usan otras guías y las nuestras no, salió Daño cola
 - La medida cuenta con la gema puesta, con el área que da el árbol y con el paso de cada tropa: un zombi o un soldado de terracota tarda más del doble en llegar que un esqueleto.
 - El radio del pisotón de los gorilas es suposición nuestra. El ataque del enjambre es de área, pero los datos no dicen de cuánta: cuenta como un solo golpe.
 
+**Entre Legión vaal y Frost Thunder.** Las mezclas salen bien, porque los magos llenan el segundo y medio que tardan las granadas. Con dos de escarcha, Legión vaal pierde un 8 % andando y un 6 contra jefes, y los grupos un 26 % de tiempo; con seis y seis Guardias, un tercio y una cuarta parte, y ellos la mitad. Las guías recomiendan los dos. En campaña no: hasta el nivel 58, cada Guardia es una parte demasiado grande del ejército.
+
 **Resistencia al caos.** Con un 30 % se aguantan entre un 5 y un 8 % más de golpes corrientes, según la clase. El Núcleo de alma de Tacati costaba 6 orbes de caos.
 
 **Sin comprobar.** Si los de al lado reciben el golpe entero, y si el cinturón vale también para los espectros: su texto dice «los golpes de los esbirros».
