@@ -115,7 +115,7 @@ function createLeftPanel(){
     compare(profile,stops);
     beside(main);
   }
-  $('leftFile').onclick=()=>$('file').click();
+  $('leftFile').onclick=$('heroFile').onclick=()=>$('file').click();
   $('leftLine').onclick=()=>{
     setCompact(false);
     $('left').scrollIntoView({block:'start'});

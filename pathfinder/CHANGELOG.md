@@ -1,5 +1,16 @@
 # CHANGELOG · AEON POE2 PathFinder
 
+## Después de la alpha.14
+
+Ya en la web. Al programa llega con la próxima versión.
+
+### 27-12-2026 · El Companion y cómo funciona, a la vista
+
+- **Cómo funciona**, justo debajo del título, explica las dos formas de usar PathFinder: en la web o, en Windows, con el Companion encima del juego. La descarga estaba al final de la página.
+- **Leer mi Client.txt** sale también en la portada. Si eliges otro archivo, como `LatestClient.txt`, o no tiene personajes, lo dice a la vista. Antes el aviso quedaba dentro de un apartado cerrado.
+- El cuaderno de zona, las pruebas de campo y el registro del juego van plegados al final, con el aspecto del resto de la web. **Detectar zona desde Client.txt** se llama ahora **El registro del juego**.
+- En el programa, el botón dice **Compactar (Companion)**.
+
 ## 0.1.0-alpha.14 · 27-12-2026
 
 De la alpha.9 a la alpha.13 fueron ensayos locales, con la brújula. Esta sale sin ella.

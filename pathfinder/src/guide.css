@@ -34,13 +34,16 @@ main select,dialog select{appearance:none;padding-right:38px;background:linear-g
 main select:hover,dialog select:hover,main input:hover{border-color:var(--laton)}
 
 /* Paneles */
-/* La descarga: solo en la web */
+/* Cómo funciona y el Companion: un tema apoyado en el borde de la ilustración. Solo en la web */
 .hero .acciones{margin-top:22px}
-#programa{margin-top:clamp(48px,6vw,84px);scroll-margin-top:92px}#programa .opciones{margin:20px 0 26px}#programa .opcion .acciones{margin-top:6px}#programa ol{margin:8px 0 14px;padding-left:1.3em;max-width:74ch}
+#como{position:relative;z-index:2;margin:-74px 0 14px}#como:not([hidden])+.bar{margin-top:0}
+#como .opciones{align-items:start}#como ol{margin:0;padding-left:1.3em}#como li+li{margin-top:6px}#como img{display:block;width:100%;height:auto;border:1px solid var(--bronce)}
+#programa{scroll-margin-top:92px}#programa .acciones{margin-top:6px}
+@media(min-width:821px){#como .opciones{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}#programa{grid-area:1/2/span 2}}
 
 .columns{display:grid;grid-template-columns:1.92fr 1fr;gap:18px;align-items:start}
-.columns>*,main>details{min-width:0;padding:clamp(16px,2vw,28px);border:1px solid #37453f;border-radius:3px;background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918eb,#0a1010f5);box-shadow:0 26px 50px -26px #000,inset 0 1px 0 #ffffff1f}
-main>details{margin-top:14px;padding:12px 24px 14px}
+.columns>*{min-width:0;padding:clamp(16px,2vw,28px);border:1px solid #37453f;border-radius:3px;background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918eb,#0a1010f5);box-shadow:0 26px 50px -26px #000,inset 0 1px 0 #ffffff1f}
+#more{margin-top:14px}
 main details details,.columns details{padding:0;border:0;background:none;box-shadow:none}
 .rule{border-top:1px solid var(--veta);padding-top:18px;margin-top:24px}
 .foot{margin-top:20px}
@@ -80,8 +83,8 @@ fieldset{margin:15px 0;min-width:0}fieldset label{display:inline-flex;align-item
 #menu select,#menu #filters button,.actions button{min-height:38px;padding:5px 14px 7px;font-size:16px}
 #menu select{padding-right:34px}
 #distanceNote{display:block;margin-top:9px}
-#log input[type=file]{display:block;margin:8px 0}
-#native label{margin:8px;display:inline-block}
+#log input[type=file]{display:block;margin:8px 0}#log p,#field p{margin:0 0 12px}
+#native label{margin:8px;display:inline-block}#native>button{margin:0 4px 10px 0}
 
 /* Pistas del terreno y rosa de los vientos */
 #landmarks{padding:14px 18px;border-left:3px solid var(--laton);background:#070d0db3}
@@ -179,7 +182,7 @@ main #panelF9[aria-pressed=true]{color:var(--alma);border-color:var(--alma)}
 }
 
 /* Compacto: lo justo, al lado del juego */
-.compact .hero,.compact aside,.compact footer,.compact .secciones>a,.compact #repo,.compact .marca,.compact .cabecera>nav,.compact .luces,.compact #clue,.compact #journal{display:none}
+.compact .hero,.compact #como,.compact aside,.compact footer,.compact .secciones>a,.compact #repo,.compact .marca,.compact .cabecera>nav,.compact .luces,.compact #clue,.compact #journal{display:none}
 .compact .cabecera{position:absolute;inset:7px max(2%,50% - 270px) auto auto;z-index:3;width:auto;padding:0}.compact .cabecera::before{content:none}
 .compact .fase{margin:0}
 .compact .secciones{position:static;width:min(540px,96%);margin:auto;padding:7px 0 9px;gap:0 18px;font-size:16px}
@@ -204,12 +207,13 @@ main #panelF9[aria-pressed=true]{color:var(--alma);border-color:var(--alma)}
 .compact #landmarks{padding:8px 11px}.compact #landmarks label{font-size:16px}
 .compact #advice{margin:7px 0 2px;gap:12px}.compact #adviceText{font-size:16px}.compact #rose{width:76px}
 .compact #evidence{min-height:36px;padding:3px 30px 5px 10px;font-size:16px}
-.compact main>details{padding:6px 14px 8px}
+.compact #more{margin-top:8px}.compact .tema>summary{grid-template-columns:1fr 14px;min-height:0;padding:7px 14px 10px}.compact .tema>summary::before,.compact .tema>summary>span{display:none}
+.compact .tema>summary>h2{grid-column:1;font-size:17px}.compact .tema>summary::after{grid-area:1/2}.compact .tema>div{padding:8px 14px 12px}
 .compact #liveState{font-size:15px}
 @media(max-width:470px){.compact #options{font-size:0}.compact #options kbd{font-size:17px}}
 
 @supports(corner-shape:bevel){
-  .bar,.columns>*,main>details,#playControls{border-radius:var(--corte);corner-shape:bevel}
+  .bar,.columns>*,#playControls{border-radius:var(--corte);corner-shape:bevel}
   main button,dialog button,main select,dialog select,main input:not([type=checkbox],[type=radio]),dialog input:not([type=checkbox],[type=radio]),textarea,#tabCompass,#gameCompass{border-radius:7px;corner-shape:bevel}
   main .perk{border-radius:0}
 }

@@ -466,9 +466,12 @@ $('profileForm').onsubmit=e=>{
 };
 $('alias').oninput=()=>$('alias').setCustomValidity('');
 let resizeQueue=Promise.resolve();
+// The web calls the small panel over the game «Companion». Only the application has it.
+const smaller='Compactar'+(invoke?' (Companion)':'');
+$('compact').textContent=smaller;
 function setCompact(compact){
   document.body.classList.toggle('compact',compact);
-  $('compact').textContent=compact?'Expandir':'Compactar';
+  $('compact').textContent=compact?'Expandir':smaller;
   $('compact').setAttribute('aria-pressed',String(compact));
   // The small panel sits over the game: no wall, no lights. The player's own choice comes back on expand.
   window.Aeon?.calma(compact);
@@ -568,12 +571,19 @@ function scene(id,name){
   $('logState').textContent=atlas[id].es+(follow?' · Siguiendo cambios':' · Consulta puntual');
   update({zone:id});
 }
+// Said in sight, under the character: the section of the log starts folded.
+function unread(text){
+  announce(text);
+  $('alert').scrollIntoView({block:'nearest'});
+}
 $('file').onchange=async e=>{
   const f=e.target.files[0];
   if(!f)return;
   e.target.value='';
   const token=++epoch;
-  if(f.name.toLowerCase()!=='client.txt'){$('logState').textContent='Elige Client.txt';return;}
+  if(f.name.toLowerCase()!=='client.txt'){unread('Has elegido «'+f.name+'». Hace falta Client.txt, que está en la carpeta logs del juego.');return;}
+  const reading='Leyendo tu registro…';
+  announce(reading);
   try{
     const start=Math.max(0,f.size-262144);
     const text=await f.slice(start).text();
@@ -584,7 +594,9 @@ $('file').onchange=async e=>{
       scene(Campaign.resolve(name),name);
       await readRuns(f,token);
     }
-  }catch{if(token===epoch)$('logState').textContent='No se pudo leer el archivo.';}
+  }catch{if(token===epoch)unread('No se pudo leer el archivo. Vuelve a elegirlo.');}
+  // Choosing a zone meanwhile leaves it halfway.
+  if($('alert').textContent===reading)announce('');
 };
 // The whole file, once and without leaving the browser, to know every step it
 // proves. What stays is a digest without names or chat, so that no other page
@@ -595,8 +607,11 @@ async function readRuns(file,token){
   if(token!==epoch)return;
   digestDate=digest.guarda();
   showDigest();
-  if(showRuns(digest.texto()))$('recovered').scrollIntoView({block:'nearest'});
-  else $('logState').textContent+=' · Sin personajes que reconocer';
+  announce('');
+  if(!showRuns(digest.texto()))return unread('Ese Client.txt no tiene personajes que reconocer. Tu progreso sigue igual.');
+  // Pressing the button always gets an answer, also when there is nothing new.
+  if($('recovered').hidden&&$('alert').hidden)announce('Registro leído. Nada nuevo que marcar en «'+current().name+'».');
+  $($('recovered').hidden?'alert':'recovered').scrollIntoView({block:'nearest'});
 }
 // A log can hold several characters: the last one played goes first.
 function showRuns(text){
