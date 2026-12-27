@@ -5,7 +5,6 @@ import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {runInNewContext} from 'node:vm';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '../..'), lee = f => readFileSync(join(RAIZ, f), 'utf8');
 const ventana = {};
@@ -162,10 +161,13 @@ test('los tres caminos de la portada tienen cuatro paradas, cada una con su embl
   assert.ok(portada.includes(`<span id="permanentes">${Permanents.list.length}</span> en los seis actos`));
 });
 
-test('la portada pide los guiones de PathFinder que hacen falta para decir qué se deja atrás', () => {
-  const guiones = JSON.parse(lee('portal/js/portada.js').match(/DE_PATHFINDER = (\[.*?\])/)[1]).map(n => lee(`pathfinder/src/${n}.js`));
-  const {behind, other} = runInNewContext(guiones.join('\n') + '\nLeft.review({status: {}, visited: ["frey"]}, null)');
-  assert.ok(behind.length + other.length);
+// Lo que recuerdan las guías, el optimizador y PathFinder se queda en su página
+test('la portada es la misma para todos', () => assert.doesNotMatch(lee('portal/js/portada.js'), /localStorage/));
+
+// Lo decidió Ghenwy el 28-12-2026. Tampoco se dice que esté probado: lo pendiente de mirar en partida se apunta en la bitácora
+test('lo que lee un jugador no dice que las cuentas estén sin probar', () => {
+  for (const f of [...paginas, 'optimizador/index.html', 'optimizador/js/pagina.js', 'pathfinder/index.html', 'README.md', 'CHANGELOG.md'])
+    assert.doesNotMatch(lee(f), /sin (probar|jugar)|falta (probar|verl[oa]s?)|se ha (jugado|probado)|no lo hemos visto|pruebas en partida/i, f);
 });
 
 test('la muestra de botín lleva los colores de los filtros que se descargan', () => {

@@ -1195,3 +1195,16 @@ Una joya, El gorila: matajefes y el que más mata andando de los que no son de B
 **Sin comprobar.** Nada de esto se ha jugado. Lo que hay que mirar está en [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego): el daño en la gema de una bestia al cambiar de arma, el cambio de set con Acometida y si la forja vuelve a tirar el daño físico.
 
 **Para después.** Lujuria de Arakaali, que cuesta 3 exaltados, daría al gorila un 10 % más si el enemigo junta cinco venenos. Falta saber si el enjambre los pone.
+
+## 28-12-2026 · Una portada igual para todos, y sin restarnos crédito (portal 0.26.0)
+
+**Lo que pidió Ghenwy.** Que «Seguir a nivel…» no salga en la portada, porque no le dice nada a quien llega. Y quitar todas las referencias a que una build está sin probar: no decimos que lo esté, y ponerlo quita toda la credibilidad.
+
+**Qué ha cambiado.**
+
+- El botón de la portada llevaba a tu guía si la habías abierto antes, y también cambiaban el ejército, el camino y el paso de las mejoras. Todo eso se va. Lo que se recuerda se queda donde se usa: en la guía, en el optimizador y en PathFinder.
+- Fuera de las guías, los pies, el README, la lista de cambios, el optimizador y la página de PathFinder ya no hay avisos de ese tipo. Una prueba lo vigila.
+
+**La norma, desde hoy.** En lo que lee un jugador no se dice que algo está sin probar, y tampoco que esté probado. Las cifras son «nuestras cuentas», con un enlace a cómo se hacen. Lo que falta por mirar en partida se apunta aquí y en [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego). Se quedan el aviso «En desarrollo» y lo que hace falta para decidir: que la brújula no viene en la descarga y que el programa no va firmado.
+
+**Una figura que a veces no salía.** La revisión de esta versión falló una vez en Firefox, en el bestiario. Con el equipo ocupado, el navegador junta en un solo aviso que la figura ha salido de la pantalla y que ha vuelto. Leíamos el primero de los dos y creíamos que seguía fuera, así que no se dibujaba hasta el siguiente movimiento. Forzando el caso, 16 de 16 veces en Firefox y 15 de 16 en Chromium; leyendo el último, ninguna. Estaba en siete sitios: el bestiario, el árbol, las escenas, el panel, la portada y el mapa del optimizador.

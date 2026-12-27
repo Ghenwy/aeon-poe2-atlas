@@ -11,9 +11,12 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Acometida también aquí**: un salto señala al jefe, recibe hasta un 45 % más de daño, y lo que muere señalado deja un lobo que no gasta Espíritu.
 - **Con cuánto dinero**: El gorila se monta con 15 exaltados y El zoo, con 29. Con el ejército terminado cabe un 85 % de rareza sin perder daño.
 - El zoo lleva una bestia más en mapas, que cabía y no estaba. Los anillos, los dos de crítico.
+- Las guías que salen de nuestros cálculos llevan el sello «Diseño propio». Las que ya juega otra gente, «Publicada».
 
 ### Portal · 0.26.0
 
+- **La portada es la misma para todos.** Ya no cambia con lo último que abriste. Tu nivel se sigue recordando donde lo usas: en tu guía y en el optimizador.
+- En un equipo lento, una figura del bestiario o la escena de un ejército podían quedarse sin dibujar hasta que deslizabas. Ya no.
 - El jabalí domado sale en la [escena del ejército](https://ghenwy.github.io/aeon-poe2-atlas/?e=cazadora-zoo#hueste): es el último que entra en El zoo.
 
 ## 27-12-2026 · Cuál es tu ascendencia
@@ -49,7 +52,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Guías
 
-- **[Los cuatro ejércitos del Druida](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html) llevan una segunda manada de lobos que no gasta Espíritu**, y una señal con la que lo más duro recibe más daño de toda la tropa. Las dos cosas salen de Acometida, una gema de talismán que va en el segundo set de armas: saltas, señalas y vuelves a tu cetro. Matan entre un 14 y un 30 % más andando y entre un 20 y un 55 % más contra jefes que sin ella. Falta verlo en partida, y la guía dice qué hacer si no te gusta.
+- **[Los cuatro ejércitos del Druida](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/druida.html) llevan una segunda manada de lobos que no gasta Espíritu**, y una señal con la que lo más duro recibe más daño de toda la tropa. Las dos cosas salen de Acometida, una gema de talismán que va en el segundo set de armas: saltas, señalas y vuelves a tu cetro. Matan entre un 14 y un 30 % más andando y entre un 20 y un 55 % más contra jefes que sin ella. La guía dice qué hacer si no te gusta.
 - **El hormiguero** es el mejor Druida para casi todo: sube de 52 a 61 de nota. **La nube** le gana solo contra grupos.
 - **«Con cuánto dinero»** llega al Druida: qué comprar con 30 exaltados, cuánta rareza cabe y en qué orden gastar 20 divinos. Lo que más se nota al empezar no cuesta nada: un cinturón con tres huecos de vial y un talismán cualquiera.
 - **La señal, para cualquier jefe.** Las demás clases la tienen como truco opcional en «Lo que llevan todos»: un hueco de gema y un talismán, y tu ejército le hace entre un 17 y un 28 % más de daño.
@@ -81,7 +84,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **«Cuál elegir según tu dinero»**, en la página de la Bruja: los once, con la misma bolsa.
 - El aquelarre lleva dos Guardias vaal en lugar del Bruto y mejora en tres de las cuatro medidas. Los demás ejércitos de esqueletos llevan una desde los primeros mapas, y su guía te avisa de capturarla al pasar por el acto 3.
 - El 100 de cada medida es ahora de los ejércitos nuevos, así que bajan las cifras de los demás. No es que peguen menos.
-- Todo está calculado y sin probar en partida. Que los zombis siguen en pie al cambiar de arma se ve en los personajes que ya lo hacen.
+- Que los zombis siguen en pie al cambiar de arma se ve en los personajes que ya lo hacen.
 
 ## 27-12-2026 · Para tu primera partida
 
@@ -272,7 +275,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 ### Guías
 
 - **El sangrado y el veneno atraviesan el escudo de energía**, y casi todas las guías viven de él. «Cómo aguantas tú» dice ahora qué dos viales los cortan: Sanguis Heroum, desde nivel 18, y Regalo de Arakaali, desde el 24. Cuestan unos pocos orbes exaltados. También nombra el que descongela y arranca la recarga del escudo.
-- **Lujuria de Arakaali, una gema de linaje de 4 orbes exaltados, sale en «Qué mejora sube más».** Sube entre un 5 y un 23 % los 23 ejércitos, si cada insecto del Enjambre voraz pone su propio veneno. Eso no lo hemos visto en partida: debajo de la lista dice cómo comprobarlo antes de comprarla.
+- **Lujuria de Arakaali, una gema de linaje de 4 orbes exaltados, sale en «Qué mejora sube más».** Sube entre un 5 y un 23 % los 23 ejércitos, si cada insecto del Enjambre voraz pone su propio veneno: debajo de la lista dice cómo comprobarlo antes de comprarla.
 - **Legión vaal, del nivel 52 a mapas: cinco Guardias, y no tres.** La guía metía al Bruto demasiado pronto y su Espíritu salía de tus Guardias. Ahora llega con los mapas: hasta entonces matas andando hasta un 20 % más. Hemos mirado lo mismo en las otras 22 guías, nivel a nivel, y no sobra nadie.
 - **El gorila, de la Cazadora, gana un 9 % en mapas y un 5 % al final** con un solo cambio: el oso lleva Empalar en lugar de Escisión. Como es el que más mata andando, y el 100 de la tabla es suyo, los demás bajan de dos a cuatro puntos sin haber empeorado.
 - Hemos medido las 87 gemas de linaje, las asistencias que no habíamos contado y los objetos únicos con efectos para aliados. Lo demás que compensa ya estaba en las guías.
@@ -459,7 +462,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Guías
 
-- **El Guerrero ya tiene dos ejércitos de verdad.** Soldados de terracota, los que guardan La ciudad perdida en el acto 2. Guerreros de terracota, con el Titán, hace 41 sobre 100 andando y 51 contra jefes. La forja de terracota, con el Herrero de Kitava, hace 37 y 46, lleva dos soldados más y tiene buena parte de las resistencias resueltas. Comparten árbol. Falta probarlos en partida.
+- **El Guerrero ya tiene dos ejércitos de verdad.** Soldados de terracota, los que guardan La ciudad perdida en el acto 2. Guerreros de terracota, con el Titán, hace 41 sobre 100 andando y 51 contra jefes. La forja de terracota, con el Herrero de Kitava, hace 37 y 46, lleva dos soldados más y tiene buena parte de las resistencias resueltas. Comparten árbol.
 - **Son las primeras guías en las que pegas tú.** Andando matan solos. Contra un jefe, tus golpes cargan un estandarte que acelera a todos, y tus gritos levantan rocas que pelean contigo.
 - **Un estandarte que no se cae.** Con una Runa de renombre en los guantes y Pasión de Daresso basta un golpe cada cuatro segundos. Las dos juntas costaban menos de cuatro orbes de caos.
 - **La compañía del Mercenario sube de 55 a 59 contra jefes** con esas mismas piezas: su estandarte se carga solo y ahora está siempre plantado.
@@ -504,7 +507,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Guías
 
-- **El Mercenario ya tiene dos ejércitos de granaderos.** Guardias vaal que lanzan solas sus mismas granadas, la explosiva y la de aceite. La cohorte, con el Legionario gemita, hace 81 sobre 100 andando, 58 contra jefes y 87 en campaña. La compañía, con el Estratega, hace 62, 55 y 79, y lleva estandarte y artillería. Comparten árbol. Falta probarlos en partida.
+- **El Mercenario ya tiene dos ejércitos de granaderos.** Guardias vaal que lanzan solas sus mismas granadas, la explosiva y la de aceite. La cohorte, con el Legionario gemita, hace 81 sobre 100 andando, 58 contra jefes y 87 en campaña. La compañía, con el Estratega, hace 62, 55 y 79, y lleva estandarte y artillería. Comparten árbol.
 - **Una ascendencia de gemas que casi nadie usa para esto.** Taumaturgia avanzada saca de cada gema un segundo efecto según su calidad, y en un espectro es eficiencia de reserva: tres granaderos más. De 6.728 Legionarios gemita, 31 llevan siquiera un Enjambre voraz.
 - **Hasta el nivel 38 se sube con la ballesta.** Las pasivas de esbirros quedan a 31 puntos del inicio del Mercenario. La guía dice cuándo devolver los puntos y cambiar de oficio.
 - En los combos, qué saca de la calidad cada invocación con el Legionario gemita.
@@ -533,7 +536,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Guías
 
-- **La Hechicera ya tiene dos ejércitos: La plaga, y Arena y sangre.** Hormigas en uno, elementales de sangre en el otro, y en los dos Kelari, un genio que explota donde señales, cada vez más fuerte. Hacen 51 y 49 sobre 100 andando, 50 y 49 contra jefes, y 45 y 41 en campaña. Comparten árbol. Falta probarlos en partida.
+- **La Hechicera ya tiene dos ejércitos: La plaga, y Arena y sangre.** Hormigas en uno, elementales de sangre en el otro, y en los dos Kelari, un genio que explota donde señales, cada vez más fuerte. Hacen 51 y 49 sobre 100 andando, 50 y 49 contra jefes, y 45 y 41 en campaña. Comparten árbol.
 - **Un combo que se alimenta solo y que casi nadie lleva.** Las botas Picada de escarabajo, de un orbe exaltado, sacan escarabajos que corren y explotan, y otros dos de cada cadáver. La guía dice cuánto daño cuesta ponérselas.
 - **Una joya que casi dobla lo que da un hueco.** Catorce guías dicen en qué hueco del árbol rinde más un Zafiro perdido en el tiempo, qué tiene que traer y cuánto sube el daño: hasta un 11 % en la Exploradora, un 9 % en la Hechicera y un 8 % en el Druida, cuando uno raro da un 3 %. Cuenta con el radio más corto de la 1.0.
 - **Corregido en la Bruja.** Destrucción controlada deja sin críticos a quien la lleva, y no lo descontábamos. Solo la usan los magos esqueleto, y ningún ejército cambia más de un punto.
@@ -569,7 +572,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Guías
 
-- **La Exploradora ya tiene ejército: La marabunta.** Hormigas, lobos y un enjambre con la Rastreadora, que empieza el árbol por dos sitios y a la que nada ralentiza. Hace 60 sobre 100 andando, 44 contra jefes y 58 en campaña. Falta probarla en partida.
+- **La Exploradora ya tiene ejército: La marabunta.** Hormigas, lobos y un enjambre con la Rastreadora, que empieza el árbol por dos sitios y a la que nada ralentiza. Hace 60 sobre 100 andando, 44 contra jefes y 58 en campaña.
 - **Con su arco no llega, y la guía dice cuánto falta.** Los enjambres azmerianos de Periferia y el carcaj Lluvia de espinas se quedan entre una quinta parte y un 40 %, porque sin cetro ni mazo los esbirros pierden seis niveles.
 - **Cada guía lleva su lista de objetos por etapa.** Eliges campaña, mapas o final y ves qué buscar, en orden de lo que más se nota: cuánto daño pierdes sin cada pieza, qué modificadores pueden salir ya, qué engarzar y qué cuesta hoy.
 - **El juego también te lo dice.** Con la build cargada, cada hueco del inventario explica qué va ahí a tu nivel. Vuelve a descargarla para tenerlo.
@@ -638,7 +641,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Qué atributo elegir en cada nodo**, según las gemas de asistencia que lleva tu ejército. Si copias tus tres números, lo ajusta a tu equipo.
 - Los pasos de ascendencia que te faltan, en orden.
 - Tu ruta se guarda como archivo para el planificador del juego.
-- Las cuentas usan el equipo de referencia de cada guía, no el tuyo. Ningún reparto se ha jugado todavía.
+- Las cuentas usan el equipo de referencia de cada guía, no el tuyo.
 
 ### Guías
 
@@ -654,7 +657,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 ### Guías
 
 - **La Cazadora pasa de una guía a dos ejércitos de bestias domadas.** El gorila lleva pocas y enormes. El zoo, siete clases de compañero. Comparten árbol y ascendencia, y sustituyen a La domadora.
-- **El gorila** es el segundo de todos nuestros ejércitos en daño andando, con 95 sobre 100. Contra jefes hace 65, y en campaña va justo: 32. Falta probarlo en partida.
+- **El gorila** es el segundo de todos nuestros ejércitos en daño andando, con 95 sobre 100. Contra jefes hace 65, y en campaña va justo: 32.
 - **Qué buscar al domar.** Una tabla dice cuánto sube tu ejército cada modificador que conserva la bestia. El que manda es Críticos adicionales en el gorila: entre un 22 y un 44 % más de daño.
 - Marohi Erqi en lugar de El martillo de la fe. Presta más daño a tus bestias y costaba 1 orbe de caos.
 - Caminante espiritual, Ritualista y Amazona, comparadas con los dos ejércitos. Y lo que probamos y no entra, con el motivo: el alfa, otros jefes, la montura de rhoa y el Recolector de plagas.
@@ -682,7 +685,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 ### Guías
 
 - **Vuelve el Druida, por su camino: cuatro ejércitos de animales.** El hormiguero, La jauría del sol, La nube de avispas y La estampida de jabalíes, siempre con una manada de lobos. Comparten árbol y ascendencia: cambias de animal cambiando una gema.
-- **El hormiguero** es el tercero de todos nuestros ejércitos en daño andando, con 92 sobre 100. Contra jefes se queda en 59. Falta probarlo en partida.
+- **El hormiguero** es el tercero de todos nuestros ejércitos en daño andando, con 92 sobre 100. Contra jefes se queda en 59.
 - El Chamán cobra 40 de Espíritu por cada hueco de vial vacío. La guía dice de dónde sacar cuatro, y cinco al final, y cómo repartir su furia a todo el ejército.
 - Truco opcional para jefes: dos esqueletos gratis para la Ofrenda de dolor suben el daño un 39 %.
 - Chamán con furia, Chamán resistente y Oráculo, comparados con los cuatro ejércitos. Y lo que probamos y no entra, con el motivo: el alfa y sus manadas, las bestias domadas, el oso y los cuervos.
@@ -717,7 +720,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 - La Bruja pasa de dos a nueve ejércitos: Guardias vaal con Infernalista y con Liche, Brutos, Guerreros con Tiradores, Guerreros con magos de hielo y fuego, Desgarradores, Tiradores, Pirómanos y zombis. Una tabla los compara en campaña, andando y contra jefes.
 - Ocho comparten árbol y ascendencia, así que cambias de tropa cambiando gemas. Otra tabla dice cuánto ganas o pierdes con cada ascendencia.
-- **Los que no mueren**: zombis que no gastan Espíritu, no caducan y no mueren, con dos únicos baratos. En campaña es el que más mata andando. Falta probarlo en partida.
+- **Los que no mueren**: zombis que no gastan Espíritu, no caducan y no mueren, con dos únicos baratos. En campaña es el que más mata andando.
 - Corregidos tres fallos de las guías publicadas. La Guardia vaal cuesta 32 de Espíritu, no 50. El Enjambre voraz no admite Frenesí voraz. El Timbre de trinchera pide nivel 16, no 10.
 - **Vuelve a bajar tu archivo para el juego.** A los de Bruja les faltaba la gema del espectro y al de la Cazadora, Domar bestia. Ya las llevan, con sus asistencias.
 - **Dos cuentas corregidas.** En campaña, los zombis cobraban el bono de unos espectros que no les caben. Siguen primeros, con menos ventaja. Y a los compañeros les conviene el Ídolo del primate, no el del adulador.
@@ -729,7 +732,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 ### PathFinder · 0.1.0-alpha.5
 
 - F9 lee también tu lista de misiones y marca los pasos que el juego da por terminados. En español e inglés.
-- La brújula ya no te hace volver atrás cuando tienes la salida delante, y ante una zona abierta apunta de frente. Falta probarla jugando.
+- La brújula ya no te hace volver atrás cuando tienes la salida delante, y ante una zona abierta apunta de frente.
 - Una recompensa del registro no se puede contar dos veces.
 - En el Atlas ya se puede marcar que has cruzado a la segunda explanada de la Cantera Mawdun.
 
@@ -760,7 +763,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Guías
 
-- Sitio nuevo con catorce builds de invocaciones para las diez clases, en el parche 1.0.1. Cada una con árbol punto a punto, ascendencia, gemas, objetos y archivo `.build` para el planificador del juego. Son cálculos, sin jugar enteras.
+- Sitio nuevo con catorce builds de invocaciones para las diez clases, en el parche 1.0.1. Cada una con árbol punto a punto, ascendencia, gemas, objetos y archivo `.build` para el planificador del juego.
 - Páginas de espectros y bestias, objetos comparados y método.
 - **Bruja invocadora · Nivel 50** y **Legión de fuego**, las guías anteriores. Ruta revisada para el parche 1.0.1. Los puntos 1 a 43 no cambian. Desde el 44 hay ruta nueva, porque la anterior pasaba por pasivas exclusivas del Oráculo.
 - **Duelista de sangrado.** Primeras 51 pasivas, con el árbol 1.0.0.
@@ -776,7 +779,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Los pasos que el registro del juego demuestra se marcan solos. El Espíritu, las resistencias y la vida se siguen confirmando a mano.
 - Atlas de los seis actos con 125 esquemas de zona.
 - Tres tamaños de visor en el ensayo de Windows.
-- Motor nuevo para la brújula. En simulación acerca al destino en 76 de cada 100 cruces, frente a 23 antes. Falta probarla en partida.
+- Motor nuevo para la brújula. En simulación acerca al destino en 76 de cada 100 cruces, frente a 23 antes.
 
 ## 15-12-2026 · PathFinder 0.1.0-alpha.1 a alpha.3
 

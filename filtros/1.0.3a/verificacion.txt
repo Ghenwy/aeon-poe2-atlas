@@ -1,5 +1,5 @@
 PoE 2 1.0.1 | NeverSink 1.0.3a
-Generado por herramientas/genera-filtros.mjs. Comprobado con un simulador en local; en el juego, todavía no.
+Generado por herramientas/genera-filtros.mjs. Comprobado con un simulador en local.
 originales NeverSink's filter 2 - 2-SEMI-STRICT.filter 76E4BB4230E36B5E431D6B178FE6D7B1B2556A74E14159EA641BDFE2F991C149
 invocador AEON - Bruja.filter 0467CC92B507C29AF2159D8EDC8AD021ED45538519D4112BFD9A1465E546BCD4
 invocador AEON - Druida.filter 94C7B4C2E5722E977496C5600C4FFE9D7C50596A37C69AB06E3CF3F6F33C4D81

@@ -126,7 +126,7 @@ export const personal = id => comenta([`${EQUIPO.clases[id].n}, filtro personal 
 
 /* Todo lo que se escribe en filtros/<versión>/: [carpeta, archivo, texto]. Las huellas sirven para comprobar la copia instalada en el juego */
 export const archivos = () => [...Object.entries(EQUIPO.clases).map(([id, k]) => ['invocador', k.filtro + '.filter', genera(id)]), ...Object.entries(PERSONALES).map(([id, {ruta}]) => [...ruta, personal(id)])];
-export const verificacion = l => [`PoE 2 ${EQUIPO.parche} | NeverSink ${VERSION}`, 'Generado por herramientas/genera-filtros.mjs. Comprobado con un simulador en local; en el juego, todavía no.', ...[['originales', "NeverSink's filter 2 - 2-SEMI-STRICT.filter", ORIGINAL], ...l].map(([carpeta, nombre, texto]) => `${carpeta} ${nombre} ${createHash('sha256').update(texto).digest('hex').toUpperCase()}`)].join('\n') + '\n';
+export const verificacion = l => [`PoE 2 ${EQUIPO.parche} | NeverSink ${VERSION}`, 'Generado por herramientas/genera-filtros.mjs. Comprobado con un simulador en local.', ...[['originales', "NeverSink's filter 2 - 2-SEMI-STRICT.filter", ORIGINAL], ...l].map(([carpeta, nombre, texto]) => `${carpeta} ${nombre} ${createHash('sha256').update(texto).digest('hex').toUpperCase()}`)].join('\n') + '\n';
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const carpeta = join(RAIZ, 'filtros', VERSION), l = archivos();
   for (const [donde, nombre, texto] of l) { mkdirSync(join(carpeta, donde), {recursive: true}); writeFileSync(join(carpeta, donde, nombre), texto); console.log(nombre); }

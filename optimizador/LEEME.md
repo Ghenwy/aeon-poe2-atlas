@@ -50,4 +50,3 @@ Se enlaza desde fuera con `optimizador/index.html?e=bruja-fuego` para abrirlo ya
 
 - Las cuentas usan el equipo de referencia de cada etapa de la guía, no el del jugador.
 - Solo hay reparto para las clases con guía. Las demás ven su árbol y poco más.
-- Nadie ha jugado todavía una ruta hecha aquí.

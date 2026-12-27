@@ -1,6 +1,6 @@
 # Filtros sobre NeverSink 1.0.3a
 
-Para el parche 1.0.1 del juego, con su último arreglo del 25-12-2026. **Ninguno se ha cargado todavía en el juego.** Si alguno diera error, los de `../1.0.1a/` siguen funcionando.
+Para el parche 1.0.1 del juego, con su último arreglo del 25-12-2026. Si alguno diera error, los de `../1.0.1a/` siguen funcionando.
 
 | Archivo | Para quién |
 |---|---|
