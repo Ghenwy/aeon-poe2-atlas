@@ -35,8 +35,8 @@ const elDia = ({ pide, equipo }, clase) => {
 };
 const cambio = v => Math.abs(v) < 1 ? 'lo mismo' : `un ${Math.abs(Math.round(v))} % ${v > 0 ? 'más' : 'menos'}`;
 // {caben:nivel}: cuántos de la tropa que se lleva el Espíritu caben a ese nivel mientras subes, de subida.cjs
-// {cuesta:objeto} y {hoy}: lo que costaba y cuándo, de precios.json
-const cuesta = n => { const p = O.precio(n); if (!p) throw Error(`Sin precio de ${n}: ejecuta precios.cjs`); return p.texto; }, conPrecio = s => s.replace(/\{cuesta:([^}]+)\}/g, (_, n) => cuesta(n)).replace(/\{hoy\}/g, O.PRECIOS.fecha);
+// {cuesta:objeto} y {hoy}: lo que costaba y cuándo, de precios.json. {hacer:objeto}: comprarlo sin forjar y pagar todas sus forjas
+const cuesta = n => { const p = O.precio(n); if (!p) throw Error(`Sin precio de ${n}: ejecuta precios.cjs`); return p.texto; }, conPrecio = s => s.replace(/\{cuesta:([^}]+)\}/g, (_, n) => cuesta(n)).replace(/\{hacer:([^}]+)\}/g, (_, n) => O.hacerla(n).texto).replace(/\{hoy\}/g, O.PRECIOS.fecha);
 // {prisma}: cuánto da un Prisma de creencia. Nada, si el daño se reparte entre muchas tropas
 const prisma = x => x && x.v >= 5 ? ` Mejor que un zafiro, un Prisma de creencia con niveles para ${x.a}: con +2, el daño sube un ${Math.round(x.v)} %.` : '';
 // {perdida}: en qué huecos rinde más un zafiro perdido en el tiempo que uno raro. Nada, si no se nota
@@ -128,7 +128,7 @@ function archivoBuild(b, claseES) {
     if (!ya) skills.push({ id, ...soloAntes, additional_text, support_skills }); else { ya.additional_text += '\n' + additional_text.replace(bruto(g.sale), '') + (igual(ya.support_skills, support_skills) ? '' : ` Asistencias: ${g.aux.map(a => a.es).join(', ')}.`); const [v, w] = [ya, soloAntes].map(x => x.level_interval); if (v && w) ya.level_interval = [Math.min(v[0], w[0]), Math.max(v[1], w[1])]; else delete ya.level_interval; } }
   // Al pasar por un hueco del inventario: qué va ahí a tu nivel, qué modificadores ya pueden salir y cómo se usa
   const inventory_slots = EQ.inventario(b, (o, busca, inv, desde) => `<gold>{${o.es}}` + (desde && !/^Desde nivel/.test(o.t) ? `\nDesde el nivel ${desde}.` : '') + (busca.length ? `\nBusca: ${busca.map(x => `${x.t} (${x.o})`).join(', ')}. Entre paréntesis, desde qué nivel de objeto sale.` : '') + `\n${limpiaJuego(o.t)}` + (inv === 'Amulet1' ? `\nUnción: ${b.uncion.es} (${b.uncion.receta})` : ''));
-  return JSON.stringify({ name: `${b.t.nombre} (${claseES}, ${b.asc})`, author: 'AEON Guías', link: `https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/${b.cl}.html#${b.id}`, description: `${b.t.resumen} Parche ${C.parche}, revisada el ${C.revisada}. ${b.t.prueba === 'propia' ? 'Build propia, sin probar en partida.' : 'Build que ya juega gente; ruta de pasivas calculada por nosotros.'}`, ascendancy: b.t.asc, passives: pas, skills, inventory_slots }, null, 1);
+  return JSON.stringify({ name: `${b.t.nombre} (${claseES}, ${b.asc})`, author: 'AEON Guías', link: `https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/${b.cl}.html#${b.id}`, description: `${b.t.resumen} Parche ${C.parche}, revisada el ${C.revisada}. ${b.t.prueba === 'propia' ? 'Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.' : 'Build que ya juega gente; ruta de pasivas calculada por nosotros.'}`, ascendancy: b.t.asc, passives: pas, skills, inventory_slots }, null, 1);
 }
 const DENTRO_DE = { 'Spirit Vessel': 'el Guardián olvidado', 'Keeper of the Flame': 'tu ascendencia' };
 const VINCULAR = 'Metadata/Items/Gems/SkillGemBindSpectre'; // Path of Building no la trae. Es el identificador de su ficha en poe2db
@@ -146,8 +146,8 @@ const todas = {}; for (const cl in C.clases) for (const id of C.clases[cl].build
 const tope = k => Math.max(...Object.values(todas).map(b => b.ev[k] || 0)); for (const b of Object.values(todas)) { b.hay = !!b.ev.base; b.andando = b.hay ? Math.round(b.ev.andando / tope('andando') * 100) : null; b.jefe = b.hay ? Math.round(b.ev.jefe / tope('jefe') * 100) : null; }
 const enCampana = b => b.ev.ejercito.campana.andando;
 for (const b of Object.values(todas)) b.lista = EQ.lista(b);
-// Con cuánto dinero: por ahora, la Bruja y el Druida
-for (const i of ['bruja', 'druida'].flatMap(k => C.clases[k].builds)) todas[i].dinero = presupuesto(todas[i], plan[i]);
+// Con cuánto dinero: por ahora, la Bruja, el Druida y la Cazadora
+for (const i of ['bruja', 'druida', 'cazadora'].flatMap(k => C.clases[k].builds)) todas[i].dinero = presupuesto(todas[i], plan[i]);
 // Lo que comparten las builds de una clase: el núcleo, con lo que pierde el ejército sin cada pieza, y el mismo ejército con cada ascendencia
 const aFondo = Object.values(C.clases).filter(k => k.nucleo).flatMap(k => k.builds).map(i => todas[i]), mayor = Math.max(...aFondo.map(enCampana)), menos = Math.min(...aFondo.map(b => b.ev.grupos.libres));
 for (const [cl, k] of Object.entries(C.clases)) { if (!k.nucleo) continue; k.builds.sort((a, b) => todas[b].ev.andando - todas[a].ev.andando); const bs = k.builds.map(i => todas[i]);

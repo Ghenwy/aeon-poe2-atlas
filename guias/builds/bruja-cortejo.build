@@ -2,7 +2,7 @@
  "name": "Cortejo fúnebre (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-cortejo",
- "description": "8 Magos de escarcha congelan al grupo, 4 Guardias vaal lo rematan con granadas y 12 zombis tumban a los grandes. Los zombis no gastan Espíritu: salen de un cetro único que costaba 2 orbes exaltados el 27-12-2026. Repartiendo el Espíritu de otra manera limpia mapas mejor que ninguna, o pega a un jefe casi como Los que no mueren, con el mismo árbol y el mismo equipo. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "8 Magos de escarcha congelan al grupo, 4 Guardias vaal lo rematan con granadas y 12 zombis tumban a los grandes. Los zombis no gastan Espíritu: salen de un cetro único que costaba 2 orbes exaltados el 27-12-2026. Repartiendo el Espíritu de otra manera limpia mapas mejor que ninguna, o pega a un jefe casi como Los que no mueren, con el mismo árbol y el mismo equipo. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -1443,7 +1443,7 @@
     100
    ],
    "unique_name": "Hand of Weeping Black",
-   "additional_text": "<gold>{Mano de lágrimas negras}\nDesde nivel 26. Levantar zombi no pide cadáver, y los zombis salen potenciados y duran para siempre. No da Espíritu ni niveles: por eso va detrás, y delante siguen tu cetro y tu mazo. El mazo vale para los dos sets: en el inventario, haz clic derecho sobre el «I» que lleva encima, y los zombis saldrán también con sus niveles. En el panel de habilidades, deja Levantar zombi activada en los dos sets, y el resto de tus tropas solo en el I, que es donde está el Espíritu del cetro. Lo de los dos sets no lo hemos visto con zombis: es lo que cuentan en el foro oficial quienes llevan los lobos de Acometida, que se van al cambiar si su gema está en uno solo. Como entonces el juego usa el set que lleves puesto, cambia tú antes de levantarlos."
+   "additional_text": "<gold>{Mano de lágrimas negras}\nDesde nivel 26. Levantar zombi no pide cadáver, y los zombis salen potenciados y duran para siempre. No da Espíritu ni niveles: por eso va detrás, y delante siguen tu cetro y tu mazo. El mazo vale para los dos sets: en el inventario, haz clic derecho sobre el «I» que lleva encima, y los zombis saldrán también con sus niveles. En el panel de habilidades, deja Levantar zombi activada en los dos sets, y el resto de tus tropas solo en el I, que es donde está el Espíritu del cetro. Es lo que cuentan en el foro oficial quienes llevan los lobos de Acometida: se van al cambiar si su gema está en uno solo. Como entonces el juego usa el set que lleves puesto, cambia tú antes de levantarlos."
   },
   {
    "inventory_id": "Helm1",

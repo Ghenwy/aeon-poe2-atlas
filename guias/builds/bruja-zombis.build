@@ -2,7 +2,7 @@
  "name": "Los que no mueren (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis",
- "description": "12 zombis que no gastan Espíritu, y 13 Guardias vaal con todo el que sobra. Los zombis salen de un cetro único que costaba 2 orbes exaltados el 27-12-2026. El truco es no pelear con él: va en el segundo set de armas, levantas el ejército y vuelves a tu cetro y a tu mazo. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "12 zombis que no gastan Espíritu, y 13 Guardias vaal con todo el que sobra. Los zombis salen de un cetro único que costaba 2 orbes exaltados el 27-12-2026. El truco es no pelear con él: va en el segundo set de armas, levantas el ejército y vuelves a tu cetro y a tu mazo. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -837,7 +837,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Se llevan todo el Espíritu que los zombis no gastan. Disparo múltiple les da dos granadas más. Si el juego no te deja ponerles Deliberación, usa Adaptación al caos: los datos dicen que la admiten, pero no hemos visto a nadie que la lleve. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 16 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 8,2 orbes divinos el 27-12-2026. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 8 % del daño.",
+   "additional_text": "Espectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Se llevan todo el Espíritu que los zombis no gastan. Disparo múltiple les da dos granadas más. Los datos del juego dicen que admiten Deliberación. Si no te deja ponérsela, usa Adaptación al caos. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 16 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 8,2 orbes divinos el 27-12-2026. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 8 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",
@@ -1423,7 +1423,7 @@
     100
    ],
    "unique_name": "Hand of Weeping Black",
-   "additional_text": "<gold>{Mano de lágrimas negras}\nDesde nivel 26. Levantar zombi no pide cadáver, y los zombis salen potenciados y duran para siempre. No da Espíritu ni niveles: por eso va detrás, y delante siguen tu cetro y tu mazo. El mazo vale para los dos sets: en el inventario, haz clic derecho sobre el «I» que lleva encima, y los zombis saldrán también con sus niveles. En el panel de habilidades, deja Levantar zombi activada en los dos sets, y el resto de tus tropas solo en el I, que es donde está el Espíritu del cetro. Lo de los dos sets no lo hemos visto con zombis: es lo que cuentan en el foro oficial quienes llevan los lobos de Acometida, que se van al cambiar si su gema está en uno solo. Como entonces el juego usa el set que lleves puesto, cambia tú antes de levantarlos."
+   "additional_text": "<gold>{Mano de lágrimas negras}\nDesde nivel 26. Levantar zombi no pide cadáver, y los zombis salen potenciados y duran para siempre. No da Espíritu ni niveles: por eso va detrás, y delante siguen tu cetro y tu mazo. El mazo vale para los dos sets: en el inventario, haz clic derecho sobre el «I» que lleva encima, y los zombis saldrán también con sus niveles. En el panel de habilidades, deja Levantar zombi activada en los dos sets, y el resto de tus tropas solo en el I, que es donde está el Espíritu del cetro. Es lo que cuentan en el foro oficial quienes llevan los lobos de Acometida: se van al cambiar si su gema está en uno solo. Como entonces el juego usa el set que lleves puesto, cambia tú antes de levantarlos."
   },
   {
    "inventory_id": "Helm1",

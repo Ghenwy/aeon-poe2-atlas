@@ -42,8 +42,8 @@ const campana = pasos => porNivel({
 const TALLA = 'Nivel 22: pasa el talismán al segundo set de armas y pon delante Timbre de trinchera y un cetro. Acometida se queda activada en los dos sets. Ponte Amanecer envolvente, que da 100 de Espíritu, y talla Vincular espectro. {dia} Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
 const PASEO = 'Andando no lances nada. Cada habilidad tuya gasta 5 de furia, y tarda unos dos segundos en volver. La excepción es Acometida: los lobos que mueren no reviven, así que cuando te falten salta sobre un raro. Si cae señalado, sale otro.';
 const CERCA = 'Salta sobre el jefe con Acometida, vuelve a tu primer set y lanza Desesperación. Quédate cerca, y repite el salto cada vez que se acabe la señal.', TRUCO = 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.';
-const SALTO = 'Lo que no hemos visto en partida es el cambio de arma. Mientras llevas el talismán te falta el Espíritu del cetro, así que tu animal se va hasta que vuelves. Que los lobos se quedan si Acometida está activada en los dos sets lo cuentan varios jugadores en el foro oficial, antes de la 1.0. Si algo falla, quita la gema: sin lobos ni señal haces {va:solos} andando y {vj:solos} contra jefes.';
-const SIN_VIALES = 'No llevas viales: el hielo, el sangrado y el veneno te duran lo que duran, y los dos últimos atraviesan el escudo. Cuidado con las cajas fuertes.', SIN_PROBAR = 'Sin probar en partida. El daño base de los animales sí coincide con medidas del juego: ver el método.';
+const SALTO = 'Mientras llevas el talismán te falta el Espíritu del cetro, así que tu animal se va hasta que vuelves. Los lobos se quedan si Acometida está activada en los dos sets, según varios jugadores del foro oficial, antes de la 1.0. Si al volver no están, quita la gema: sin lobos ni señal haces {va:solos} andando y {vj:solos} contra jefes.';
+const SIN_VIALES = 'No llevas viales: el hielo, el sangrado y el veneno te duran lo que duran, y los dos últimos atraviesan el escudo. Cuidado con las cajas fuertes.';
 
 module.exports = {
   NOTA, ANTES,
@@ -116,7 +116,7 @@ module.exports = {
       campana: campana({ 22: TALLA + ' Captura un Emboscador del risco en los Alrededores del Vastiri.', 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.' }),
       mapas: ['Anda. Según la wiki de espectros corren bastante y se cuelan un poco entre los enemigos.', PASEO],
       jefes: [CERCA, 'Alrededor de un jefe no caben todos: según nuestras cuentas, unos 30 animales de este tamaño. Entre las hormigas y las dos manadas ya te pasas, así que no busques más: busca que peguen más.', TRUCO],
-      debil: [SIN_PROBAR, 'Son muchas y pequeñas. Un golpe grande de un jefe se lleva a varias, y tardan unos segundos en volver.', SALTO, SIN_VIALES]
+      debil: ['Son muchas y pequeñas. Un golpe grande de un jefe se lleva a varias, y tardan unos segundos en volver.', SALTO, SIN_VIALES]
     },
     'druida-jauria': {
       nombre: 'La jauría del sol', asc: 'Druid2', tipo: 'animales', prueba: 'propia', tropa: 'Saqueadores del clan del sol', para: 'Prefieres pocos y duros, y no cambiar de tropa en toda la partida.',
@@ -128,7 +128,7 @@ module.exports = {
       campana: campana({ 22: TALLA + ' Captura un Saqueador del clan del sol en los Alrededores del Vastiri. Con los viales vacíos te caben {caben:22}.', 65: 'En mapas, cada 70 de Espíritu, más o menos, es una hiena más.' }),
       mapas: ['Anda y deja que persigan. Cada una tiene el doble de vida que una hormiga.', PASEO],
       jefes: [CERCA, 'Tu animal y los lobos empalan, y cada golpe del enjambre cobra un empalamiento.', TRUCO],
-      debil: [SIN_PROBAR, 'Son pocas: si cae una, se nota.', 'El Espíritu sobra o falta de golpe, porque cada una cuesta mucho. Un poco más de eficiencia puede darte una hiena entera.', SALTO, SIN_VIALES]
+      debil: ['Son pocas: si cae una, se nota.', 'El Espíritu sobra o falta de golpe, porque cada una cuesta mucho. Un poco más de eficiencia puede darte una hiena entera.', SALTO, SIN_VIALES]
     },
     'druida-nube': {
       nombre: 'La nube', asc: 'Druid2', tipo: 'animales', prueba: 'publicada', tropa: 'Avispas abrumadoras', para: 'Quieres que nada las frene: vuelan por encima de los obstáculos.',

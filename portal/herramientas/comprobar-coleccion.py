@@ -50,6 +50,13 @@ def comprobar_coleccion(t, reducido):
             t.locator('#pose').click()
             t.locator('#figura').scroll_into_view_if_needed()
             t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+modelo+"'")
+    # Con el equipo ocupado, la figura sale de la pantalla y vuelve antes de que nadie lo mire. Tiene que dibujarse igual
+    retratos.first.click()
+    t.evaluate('''() => new Promise(hecho => { const y = scrollY, ocupa = () => { const t = performance.now(); while (performance.now() - t < 50); };
+        requestAnimationFrame(() => { scrollTo({ top: y + 4000, behavior: 'instant' }); ocupa();
+            requestAnimationFrame(() => { scrollTo({ top: y, behavior: 'instant' }); ocupa(); setTimeout(hecho, 200); }); }); })''')
+    t.evaluate("document.querySelector('#pose').click()")  # y no con el ratón, que podría mover la página
+    t.wait_for_function("document.querySelector('#figura').dataset.modelo === 'escarcha1'", timeout=5000)
     # Si la hoja no baja, el botón lo dice y al pulsarlo otra vez la vuelve a pedir. Solo Chromium deja cortar la descarga de un archivo
     if t.context.browser.browser_type.name == 'chromium':
         t.route('**/gira/*.webp', lambda r: r.abort('aborted'))
@@ -225,20 +232,14 @@ def comprobar_portada(t, reducido):
     t.locator('#espiritu').fill('0')
     t.locator('#etapas button').first.click()
     assert int(t.locator('#espiritu').input_value()) > 0, 'Cada etapa trae su Espíritu'
-    # Lo que se marca en PathFinder se lee en la portada.
-    recargar_con(t, """localStorage.setItem('aeon-campaign-act1-v1', JSON.stringify(
-        {profiles: [{name: 'Prueba', zone: 'frey', status: {spirit: 'done'}}], active: 0}))""")
-    t.wait_for_function("document.querySelector('#atras').textContent.includes('«Prueba»')")
-    # Quien vuelve se encuentra su ejército y un botón a lo que le toca. Manda lo último: aquí, lo que puso a mano
+    # La portada es la misma para todos, aunque el optimizador y las guías se acuerden de tu personaje
     recargar_con(t, """localStorage.setItem('aeon-optimizador-v1', JSON.stringify({ cual: 0, ejercito: 'bruja-liche', leido: '2026/12/26 19:05:00', personajes: [{ clase: 'Witch', nivel: 30 }] }));
         localStorage.setItem('aeon-nivel', JSON.stringify({ Druid: { nivel: 42, guia: 'druida-jauria', cuando: +new Date('2026/12/27') } }))""")
+    assert t.locator('.umbral .boton').inner_text() == 'Por dónde empiezo' and t.locator('[data-ruta=empiezo]').is_visible()
     t.locator('#hueste').scroll_into_view_if_needed()
-    t.wait_for_function("document.querySelector('#ejercito').getAttribute('href').endsWith('druida.html#druida-jauria')")
-    assert t.locator('#empezar').inner_text() == 'Seguir a nivel 42'
-    assert t.locator('[data-ruta=campana]').is_visible() and 'nivel 42' in t.locator('#a-tu-nivel').inner_text()
-    t.locator('#empezar').click()
-    t.wait_for_url('**/guias/clases/druida.html#druida-jauria-nivel')
-    t.wait_for_load_state('load')
+    t.wait_for_function("document.querySelector('#ejercito').getAttribute('href').endsWith('bruja.html#bruja-fuego')")
+    # El optimizador enlaza la ficha «A tu nivel» de un ejército: al llegar de otra página hay que caer en ella
+    t.goto((portal.parent / 'guias/clases/druida.html').as_uri() + '#druida-jauria-nivel', wait_until='load')
     t.evaluate('document.fonts.ready')
     t.wait_for_timeout(300)
     arriba, margen = t.evaluate("[document.getElementById('druida-jauria-nivel').getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)]")

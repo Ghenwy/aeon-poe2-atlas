@@ -108,7 +108,7 @@
       pedir();
     }
     new ResizeObserver(medir).observe(lienzo);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) pedir(); }).observe(lienzo);
+    new IntersectionObserver((avisos) => { visible = avisos.at(-1).isIntersecting; if (visible) pedir(); }).observe(lienzo);
     medir();
 
     return {

@@ -96,8 +96,9 @@ Una gema que casi todos usan para otra cosa. Va en el segundo set de armas, como
 | Los lobos | Si muere señalado, sale un lobo que te sigue hasta que lo maten: ni caduca ni revive. Caben 4, 5 desde nivel de gema 7, 6 desde 14, 7 desde 22 y 8 desde 31. Dos más con Ejército prescindible. No gastan Espíritu ni cuentan como compañeros. [Dato] |
 | Sus niveles | La gema es de esbirro y de cuerpo a cuerpo, así que le llegan los niveles de las dos. Un talismán da hasta +5 y unos guantes, hasta +2. [Dato] |
 | Marca y maldición | Caben las dos a la vez, así que no estorba a Desesperación. Sí sustituye a otra marca. Así lo cuenta Path of Building |
+| Qué gana la Cazadora | Con lobos y señal, un 10 % más andando y entre un 33 y un 37 % más contra jefes. Además la cobran la Majestad grabada y la Efigie de Sylvan. [Cálculo] |
 | Qué gana el Druida | Con lobos y señal, entre un 14 y un 30 % más andando y entre un 20 y un 55 % más contra jefes. Contamos un 36 de los 45, por lo que se tarda en cambiar de set, y que tienes ocho lobos de cada diez. [Cálculo] |
-| Qué ganan los demás, solo con la señal | Contra un jefe: la Bruja, entre un 17 y un 19 % más, porque deja el Clérigo para hacerle hueco; Guerrero, un 22; Cazadora y Exploradora, un 23; Hechicera y Mercenario, un 24, y el Monje, un 28. [Cálculo] |
+| Qué ganan los demás, solo con la señal | Contra un jefe: la Bruja, entre un 17 y un 19 % más, porque deja el Clérigo para hacerle hueco; Guerrero, un 22; Exploradora, un 23; Hechicera y Mercenario, un 24, y el Monje, un 28. [Cálculo] |
 | Quién la lleva | 7.598 personajes de poe.ninja el 27-12-2026. 218 van también con un Enjambre voraz, y 37 le ponen asistencias para los lobos |
 
 En qué set va activada la gema, y qué pasa con la tropa al cambiar, solo se sabe jugando. Varios hilos del foro oficial, de antes de la 1.0, cuentan que los lobos se van si está en uno solo y se quedan si está en los dos. [Jugando]
@@ -126,16 +127,28 @@ Es la base de sus [dos ejércitos](clases/cazadora.html). Nada de esto se lanza,
 
 | Pieza | Qué pasa | Sin ella |
 |---|---|---|
-| Equilibrio de Mórrigan | Cada golpe de cada compañero suma el 60 % del daño de tu maza. Desde la 1.0, los que más pegan multiplican además ese añadido. [Dato] | 38 y 51 % menos |
-| Enjambre voraz | Rompe la armadura y remata, y nadie puede tocarlo. Las bestias pegan físico, que es lo que más se nota con la armadura rota. [Dato] | 28 % menos en los dos |
-| Protector salvaje | Ruge cada 12 segundos e intimida durante 8: el enemigo recibe un 10 % más. No gasta ni ocupa sitio. [Dato] | 19 y 15 % menos, contando sus golpes |
-| Lobo azmeriano | Aúlla cada 20 segundos: durante 8, todos ganan un 20 % de su daño como físico. Lo da la Efigie de Sylvan. [Dato] | 18 % menos en El zoo, contando sus mordiscos |
+| Equilibrio de Mórrigan | Cada golpe de cada compañero suma el 60 % del daño de tu maza. Desde la 1.0, los que más pegan multiplican además ese añadido. [Dato] | 36 y 50 % menos |
+| Enjambre voraz | Rompe la armadura y remata, y nadie puede tocarlo. Las bestias pegan físico, que es lo que más se nota con la armadura rota. [Dato] | 27 y 26 % menos |
+| Protector salvaje | Ruge cada 12 segundos e intimida durante 8: el enemigo recibe un 10 % más. No gasta ni ocupa sitio. [Dato] | 20 y 14 % menos, contando sus golpes |
+| Lobo azmeriano | Aúlla cada 20 segundos: durante 8, todos ganan un 20 % de su daño como físico. Lo da la Efigie de Sylvan. [Dato] | 17 % menos en El zoo, contando sus mordiscos |
 | Aura de celeridad | Un modificador que conserva la bestia al domarla: 20 % de velocidad para todos. [Dato] | Da un 11 % más |
 | Dos Runas de liderazgo | Un 20 % del daño físico como rayo. Electrocuta casi siempre, y el enemigo recibe un 20 % más. [Dato] | Nadie más electrocuta |
-| Malicia, del Cetro de augurio | Diez acumulaciones de debilidad crítica en todo lo que tienes cerca: un 10 % más de críticos para cada bestia. [Dato] | 15 % menos en El gorila, con un Cetro temporal en su lugar. El zoo lleva la Efigie de Sylvan en esa mano |
-| Majestad grabada en los guantes, y una señal | Tus compañeros ganan Fervor, un 20 % de velocidad, al golpear a lo que has señalado. [Dato] | Contra jefes, 8 y 20 % menos sin señal. En El zoo cuenta también la Efigie |
+| Malicia, del Cetro de augurio | Diez acumulaciones de debilidad crítica en todo lo que tienes cerca: un 10 % más de críticos para cada bestia. [Dato] | 16 % menos en El gorila, con un Cetro temporal en su lugar. El zoo lleva la Efigie de Sylvan en esa mano |
+| Majestad grabada en los guantes, y una señal | Tus compañeros ganan Fervor, un 20 % de velocidad, al golpear a lo que has señalado. [Dato] | Contra jefes, 8 y 9 % menos. Y si no señalas nunca, 25 y 35 % menos: en El zoo cuenta también la Efigie |
 
-**Truco para jefes.** Un Clérigo esqueleto al que clavar la Ofrenda de dolor sube el daño contra jefes un 40 y un 42 %, y cuesta poco más de 20 de Espíritu. [Cálculo]
+**Truco para jefes.** Un Clérigo esqueleto al que clavar la Ofrenda de dolor sube el daño contra jefes un 41 y un 43 %, y cuesta poco más de 20 de Espíritu. [Cálculo]
+
+**Con qué arma, y cuándo.** El Equilibrio de Mórrigan se coge en el acto 3, y desde ese día el arma la pegan las bestias. Comparadas las 76 únicas que hay, también forjadas, estas son las que salen a cuenta. El ejército con el Timbre es 100 en cada columna. [Cálculo]
+
+| En la mano principal | Daño por golpe | Costaba el 27-12-2026 | Nivel 55 | Nivel 60 |
+|---|---:|---:|---:|---:|
+| Timbre de trinchera | 43 | 5 exaltados | 100 | 100 |
+| Corriente traicionera, desde nivel 51 | 223, casi todo frío | 2 exaltados | 115 | 110 |
+| Garras de la tiranía, forjada una vez | 155 | 7 exaltados | 121 | 115 |
+| Garras de la tiranía, forjada dos veces | 365 | 29 exaltados | 184 | 169 |
+| Marohi Erqi con Dedos de árbol, desde nivel 60 | 752 | 55 exaltados | · | 268 |
+
+El precio de las forjas es comprando todo el verisium. Farrow regala 300 al abrir el yunque, y la primera pide 225. Marea creciente, un talismán de dos manos y un exaltado, presta 367 y deja usar Acometida sin cambiar de arma, pero te quedas sin cetro: gana al Timbre entre el 52 y el 59, y pide 60 de Fuerza.
 
 ## Hechicera: un genio que encadena y escarabajos que se alimentan solos
 
@@ -251,7 +264,9 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 4. Con Furia III, ¿el enjambre muestra Furia?
 5. Con el Chamán, ata dos animales distintos y ponles Congregación. ¿Sube el daño en la ficha al sacar el segundo?
 6. Con Acometida en el segundo set y activada en los dos: ¿siguen los lobos al volver al primero? ¿Vuelve entera la tropa que se va al perder el cetro, y dónde aparece? ¿Cuánto baja la vida de un jefe mientras dura la señal, y cuánto sin ella?
-7. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
+7. Con el Equilibrio de Mórrigan, mira el daño en la gema de una bestia con el Timbre en la mano y con otra arma. ¿Sube un 60 % de la diferencia entre las dos? ¿Cuenta también el frío de Corriente traicionera?
+8. Apunta el daño físico de Garras de la tiranía antes y después de cada forja. ¿El modificador sigue igual o se vuelve a tirar?
+9. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
 
 ## Para quien mantiene las guías
 

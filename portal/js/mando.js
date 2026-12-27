@@ -50,7 +50,7 @@ void main(){vec2 p=gl_FragCoord.xy/220.*2.-1.;float r=length(p);if(r>1.){gl_Frag
       if (visible && !quieto.matches) pedir();
     }
     const pedir = () => { if (!pedido) pedido = requestAnimationFrame(pintar); };
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) pedir(); }).observe(caja);
+    new IntersectionObserver((avisos) => { visible = avisos.at(-1).isIntersecting; if (visible) pedir(); }).observe(caja);
     return (v) => { meta = v; pedir(); };
   }
 

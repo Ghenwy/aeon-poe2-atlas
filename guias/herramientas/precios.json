@@ -472,6 +472,14 @@
    "caos": 885,
    "ex": 13800
   },
+  "Tyranny's Grip": {
+   "div": 0.00243,
+   "caos": 0.0609,
+   "ex": 0.917,
+   "base": "Ironhead Spear",
+   "nivel": 5,
+   "enVenta": 10000
+  },
   "Umbilicus Immortalis": {
    "div": 0.00069,
    "caos": 0.0173,

@@ -1130,7 +1130,7 @@ El hormiguero es el de jefes y el mixto. Para mapas no ha salido uno propio: La 
 **Para después.**
 
 - La estampida perdía en todo frente a La jauría. **Retirada el 27-12-2026**, por decisión de Ghenwy: ni página, ni archivo para el juego, ni sitio en el optimizador.
-- **La Cazadora ya marca al jefe con Marca de congelación.** La señal haría lo mismo y sumaría un 23 %. Es lo primero que mirar al cerrarla.
+- La Cazadora marcaba al jefe con Marca de congelación. **Hecho el 28-12-2026**: la señal suma más de un 30 %.
 - **Señor de la guerra berserker**, ungido, repartiría 5 de furia por segundo a las tropas que disparan, si la Bruja tuviera de dónde sacar furia cada ocho segundos.
 - Área concentrada en el enjambre de las demás clases: entre nada y un 6 %.
 
@@ -1143,3 +1143,78 @@ El hormiguero es el de jefes y el mixto. Para mapas no ha salido uno propio: La 
 - Las 24 guías llevan la que más rinde con su tropa, menos tres, que existen para enseñar otra: Los que no mueren (con Liche, un 5 % más: es Hueste impía), La compañía (con Legionario gemita, un 14 % más: es La cohorte) y La forja de terracota (con Titán, un 12 % más: es Guerreros de terracota). Las tres lo dicen y enlazan la otra.
 - Menos de un 3 % de diferencia se escribe como empate. Legión vaal y Frost Thunder empatan con Liche.
 - El árbol del Oráculo se ha buscado otra vez, con Acometida puesta, para que la comparación con el Chamán sea justa: pasa de quedarse entre un 10 y un 15 % por detrás a entre un 9 y un 12 %.
+
+## 28-12-2026 · Cerrar la Cazadora: el arma la pegan las bestias
+
+**Lo que pidió Ghenwy.** El tercer ejercicio, después de la Bruja y el Druida: buscar lo que nadie cuenta, con su versión de 30 exaltados y la cara, y tratar de tumbarlo antes de darlo por bueno.
+
+**La pieza.** El Equilibrio de Mórrigan suma a cada golpe de cada compañero un 60 % del daño de tu arma. La guía lo dejaba para mapas, con Marohi Erqi. Se puede coger en la segunda prueba, en el acto 3, y vale cualquier arma marcial. Desde ese día lo que manda es el daño por golpe de lo que llevas en la mano, y ahí las armas baratas de dos manos y las forjadas valen mucho más de lo que cuestan.
+
+- Comparadas las 76 únicas de la 1.0.1, y las que se pueden forjar, forjadas. La tabla por nivel está en [COMBOS](guias/COMBOS.md#cazadora-cada-bestia-mejora-a-las-demás).
+- Garras de la tiranía, una lanza que cuesta un exaltado, hace 35 de daño medio sin forjar, 155 con una forja y 365 con dos. Es la mitad que Marohi Erqi, a una mano y con 31 de Fuerza. Ya forjada cuesta 132 exaltados; hacerla, 29 comprando todo el verisium.
+- El daño de frío prestado rinde la mitad que el físico, porque no lo suben ni la armadura rota ni el empalamiento ni las Runas de liderazgo. Por eso Corriente traicionera, con 223, va por detrás de la lanza con una sola forja.
+
+**Qué ha salido.** Entre paréntesis, lo que había.
+
+| Ejército | Campaña | Andando | Grupos | Jefes | Nota |
+|---|---:|---:|---:|---:|---:|
+| El gorila | 33 (25) | 92 (83) | 42 (41) | 80 (60) | 62 (52) |
+| El zoo | 33 (25) | 68 (62) | 56 (55) | 68 (52) | 56 (49) |
+
+Una joya, El gorila: matajefes y el que más mata andando de los que no son de Bruja. El zoo es el de grupos. No hay un tercero: todo lo que muerde llega andando, como en el Druida.
+
+**De dónde sale cada parte.**
+
+- **Acometida**, desde un talismán en el segundo set, en lugar de Marca de congelación: entre un 33 y un 37 % más contra jefes, contando los lobos, y un 10 % más andando.
+- **Una bestia más en El zoo.** En mapas le sobraba un 30 % del Espíritu. Con el Saqueador y la hormiga juntos hace un 18 % más. Al final, el jabalí gana a la hormiga por un 3 %.
+- **Dos anillos de crítico** en lugar de uno de crítico y otro de velocidad: un 3 % en El zoo y un 6 % en El gorila.
+- **Las asistencias, con la Fuerza a precio.** Las listas que más pegaban pedían 145 de Fuerza. Las de ahora, 86, y el ejército pierde menos de un 3 %.
+- **El árbol**, buscado doce veces: entre la mejor y la peor hay un 0,4 %. La de más nota dejaba fuera a la hormiga en mapas, porque el buscador cuenta bestias a medias y a esa le faltaba eficiencia de reserva. Va la segunda. Con tropas que reservan un porcentaje hay que mirar siempre las unidades enteras.
+
+**Intento de tumbarlas.** Sobre 100, andando y contra jefes:
+
+| Si falla | El gorila | El zoo |
+|---|---:|---:|
+| Nada | 91 y 80 | 68 y 68 |
+| Los lobos de Acometida | 79 y 69 | 62 y 63 |
+| Acometida entera, y vuelves a Marca de congelación | 79 y 56 | 62 y 52 |
+| Los modificadores de las bestias | 63 y 56 | 46 y 48 |
+| La maza, y te quedas con la lanza | 74 y 65 | 50 y 51 |
+| Lobos, señal, modificadores y recipiente a la vez | 54 y 36 | 37 y 24 |
+
+**El dinero.** Con 30 exaltados gana la lanza con una forja en los dos. Lo que más sube después es la segunda forja, un 45 y un 59 %, y después Marohi Erqi con los Dedos de árbol. El zoo tiene un pero: casi todas las Efigies de Sylvan que se venden piden nivel 78. Por eso su guía manda empezar por El gorila, que lleva el mismo árbol.
+
+**Descartado.**
+
+- **Las demás bestias, hasta 182.** Las mejores de las pequeñas reservan más de la mitad que un Saqueador y pegan menos de la mitad. Morvak, en el sitio del gorila, quita entre un 19 y un 24 %; Rathbreaker y Caedron, entre un 22 y un 31.
+- **El orden natural en la segunda prueba**, para domar a Puñoplateado en el acto 3: entre un 3 y un 13 % menos hasta los mapas, con el Timbre. Con un arma mejor, más.
+- **La Ritualista con hormigas** y tres Anillos del agarre eterno: 41 andando y 29 contra jefes. Lo mismo que La marabunta y que la propia Ritualista con El gorila.
+- **Marea creciente**, un talismán de dos manos que presta 367 y ahorra el cambio de set: sin cetro solo gana entre los niveles 52 y 59.
+- **Una gema de Domar bestia corrompida a nivel 21**: subiría entre un 4 y un 6 %. No hemos encontrado a nadie que cuente si deja domar, así que no está en la versión cara.
+
+**Sin comprobar.** Nada de esto se ha jugado. Lo que hay que mirar está en [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego): el daño en la gema de una bestia al cambiar de arma, el cambio de set con Acometida y si la forja vuelve a tirar el daño físico.
+
+**Para después.** Lujuria de Arakaali, que cuesta 3 exaltados, daría al gorila un 10 % más si el enemigo junta cinco venenos. Falta saber si el enjambre los pone.
+
+## 28-12-2026 · Las guías ya no llevan avisos de «sin probar»
+
+Lo pidió Ghenwy: la web no dice que una build esté probada, así que avisar de que no lo está solo quita confianza.
+
+**Qué cambia.** Se van el sello «Propia, sin probar», «Falta probarlo en partida» de los combos, «Son cálculos, no pruebas en partida» y el primer punto débil de siete guías. El sello queda en «Diseño propio». También cambia la descripción de los archivos `.build`, que se lee dentro del juego.
+
+**Qué se queda.** Que las cifras son cálculos nuestros, y cada supuesto con lo que pasa si no se cumple: cinco venenos para Lujuria de Arakaali, zombis que no suben de nivel, 36 de Espíritu por soldado. En Método, «Qué no sabemos» pasa a ser «Qué puede mover estos números». Donde ponía «Lo que probamos y no entra» dice «Lo que no entra, y por qué»: sin los avisos, «probamos» se podía leer como jugado.
+
+**Para que no vuelva.** Una prueba lee todas las páginas y los `.build`, y falla si encuentra un aviso de esos o la frase contraria.
+
+## 28-12-2026 · Una portada igual para todos, y sin restarnos crédito (portal 0.26.0)
+
+**Lo que pidió Ghenwy.** Que «Seguir a nivel…» no salga en la portada, porque no le dice nada a quien llega. Y quitar todas las referencias a que una build está sin probar: no decimos que lo esté, y ponerlo quita toda la credibilidad.
+
+**Qué ha cambiado.**
+
+- El botón de la portada llevaba a tu guía si la habías abierto antes, y también cambiaban el ejército, el camino y el paso de las mejoras. Todo eso se va. Lo que se recuerda se queda donde se usa: en la guía, en el optimizador y en PathFinder.
+- Fuera de las guías, los pies, el README, la lista de cambios, el optimizador y la página de PathFinder ya no hay avisos de ese tipo. Una prueba lo vigila.
+
+**La norma, desde hoy.** En lo que lee un jugador no se dice que algo está sin probar, y tampoco que esté probado. Las cifras son «nuestras cuentas», con un enlace a cómo se hacen. Lo que falta por mirar en partida se apunta aquí y en [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego). Se quedan el aviso «En desarrollo» y lo que hace falta para decidir: que la brújula no viene en la descarga y que el programa no va firmado.
+
+**Una figura que a veces no salía.** La revisión de esta versión falló una vez en Firefox, en el bestiario. Con el equipo ocupado, el navegador junta en un solo aviso que la figura ha salido de la pantalla y que ha vuelto. Leíamos el primero de los dos y creíamos que seguía fuera, así que no se dibujaba hasta el siguiente movimiento. Forzando el caso, 16 de 16 veces en Firefox y 15 de 16 en Chromium; leyendo el último, ninguna. Estaba en siete sitios: el bestiario, el árbol, las escenas, el panel, la portada y el mapa del optimizador.

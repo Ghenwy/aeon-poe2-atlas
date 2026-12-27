@@ -1,5 +1,5 @@
 > [!WARNING]
-> **EN DESARROLLO.** Casi nada se ha probado jugando.
+> **EN DESARROLLO.**
 
 **PathFinder para Windows.** Lee el registro del juego mientras juegas y te dice qué mejoras permanentes te dejas atrás. Si se lo pides, también cuál es tu siguiente pasiva. [Qué ha cambiado](https://github.com/Ghenwy/aeon-poe2-atlas/blob/{tag}/pathfinder/CHANGELOG.md).
 

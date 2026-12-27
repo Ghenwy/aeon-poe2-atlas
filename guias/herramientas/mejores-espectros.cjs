@@ -9,13 +9,13 @@ const GRUPOS = {
   'muy-buenos': ['Muy buenos', 'La mitad de daño que una Guardia por el mismo Espíritu, y aun así por delante de todos los demás.'],
   'a-mano': ['Buenos, según por dónde vayas', 'Entre estos hay poca diferencia. Quédate con el que te pille de camino.'],
   ayudan: ['Los que ayudan', 'No van por lo que pegan, sino por lo que hacen por los demás. Llevar uno te quita, según tu ejército, entre un 2 y un 8 % del daño.'],
-  'sin-medir': ['Los que otros defienden y no sabemos medir', 'A sus datos les falta un ataque, o su daño depende de cuántos proyectiles acierten. No les ponemos número: te decimos quién los lleva.']
+  'sin-medir': ['Los que otros defienden', 'A sus datos les falta un ataque, o su daño depende de cuántos proyectiles acierten. No les ponemos número: te decimos quién los lleva.']
 };
 // gente: personajes que llevan esa criatura, no su gemela, en la clasificación de poe.ninja el día de GENTE
 const GENTE = { fecha: '26-12-2026', de: 124032 };
 const LISTA = [
   { grupo: 'mejor', id: 'guardia-vaal', lejos: 1, gente: 576, quienes: [{ es: 'Guardia vaal', en: 'Vaal Guard', de: 'VaalGuardMortarLiving', marcha: 236, t: ['guardia'], zonas: ['Utzaal'] }],
-    nota: 'Cada dos segundos lanza una granada que pega 4,4 veces su daño y alcanza a todo el grupo. Hay varias con el mismo nombre: la tuya es la que tira granadas, no la del arco ni la de la lanza. Tiene dos marchas, y no sabemos cuál usa cuando te sigue. La granada tarda segundo y medio en estallar.' },
+    nota: 'Cada dos segundos lanza una granada que pega 4,4 veces su daño y alcanza a todo el grupo. Hay varias con el mismo nombre: la tuya es la que tira granadas, no la del arco ni la de la lanza. Tiene dos marchas, una lenta y otra como la tuya. La granada tarda segundo y medio en estallar.' },
   { grupo: 'muy-buenos', id: 'hormiga-del-acto-6', gente: 41, quienes: [{ es: 'Hormiga picadora, la pálida', en: 'Serrated Vermin', de: 'Serrated Vermin', paso: 39, t: ['picadora'], zonas: ['Nexus of Nightmare'] }],
     nota: 'Muerde cada 0,69 segundos: ningún otro animal ataca más deprisa. Sale al final de la campaña.' },
   { grupo: 'muy-buenos', id: 'hormiga-del-acto-3', gente: 22, quienes: [{ es: 'Hormiga picadora, la rojiza', en: 'Nettle Ant', de: 'NettleAntSummoned', t: ['hormiga', 'hormigaDomada'], zonas: ['Jungle Ruins', 'Infested Barrens'] }],
@@ -77,7 +77,7 @@ const sitio = c => { if (c.donde) return c.donde; const actos = new Set(c.sitios
 const DE_PASO = { 'Crag Leaper': { es: 'Emboscador del risco', zonas: ['Vastiri Outskirts'] }, 'Serpent Clan': { es: 'Serpiente del clan', zonas: ['Keth', 'The Lost City'] }, 'Risen Arbalest': { es: 'Arbalestero levantado', zonas: ["Traitor's Passage", 'Buried Shrines'] } };
 for (const c of Object.values(DE_PASO)) c.sitios = c.zonas.map(zona);
 // De qué criatura sale cada tropa, por su clave en tropas.cjs o, si es de paso, por su nombre en inglés: dónde está y en qué parte de la página se cuenta. Los gorilas no se capturan: solo se doman
-const DOMADAS = { sargento: { donde: 'el mapa Ciudad vaal' }, punoplateado: { sitios: [zona('Jungle Ruins')] } }, CAPTURAS = Object.fromEntries(LISTA.flatMap(x => x.quienes.flatMap(c => (c.t || []).map(t => [t, { ...c, ficha: x.id }]))));
+const DOMADAS = { sargento: { donde: 'el mapa Ciudad vaal' } }, CAPTURAS = Object.fromEntries(LISTA.flatMap(x => x.quienes.flatMap(c => (c.t || []).map(t => [t, { ...c, ficha: x.id }]))));
 const captura = t => {
   const c = DE_PASO[t] || DOMADAS[t] || CAPTURAS[t], tropa = TROPAS[t]; if (!c) return null;
   return { es: DE_PASO[t] ? c.es : tropa.es.replace('Espectro: ', ''), en: DE_PASO[t] ? t : tropa.en.replace('Spectre: ', ''), doma: !!tropa?.pct, sitio: sitio(c), zonas: (c.sitios || []).map(z => z.en), nivel: Math.min(...(c.sitios || [{ nivel: 65 }]).map(z => z.nivel)), camino: camino((c.sitios || []).map(z => z.en)), ficha: DE_PASO[t] ? null : c.ficha || 'domar' };

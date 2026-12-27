@@ -2,7 +2,7 @@
  "name": "El gorila (Cazadora, Caminante espiritual)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html#cazadora-gorila",
- "description": "Un gorila que hace crítico en más de la mitad de sus golpes, y todo lo demás a su servicio: el oso intimida, un saqueador acelera, el enjambre rompe la armadura y 4 hormigas se quedan con el Espíritu que sobra. Es la misma idea que juega casi toda la clase, afinada. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "Un gorila que hace crítico en más de la mitad de sus golpes, y todo lo demás a su servicio: el oso intimida, un saqueador acelera, el enjambre rompe la armadura y 5 hormigas se quedan con el Espíritu que sobra. Es la misma idea que juega casi toda la clase, afinada: con otra maza, otras asistencias y otra señal. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Huntress2",
  "passives": [
   {
@@ -11,7 +11,7 @@
   },
   {
    "id": "dexterity17",
-   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Relación de confianza\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 2 de 110}\nTramo: Relación de confianza\nElige Fuerza"
   },
   {
    "id": "dexterity16",
@@ -23,7 +23,7 @@
   },
   {
    "id": "dexterity18",
-   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Relación de confianza\nElige Fuerza"
+   "additional_text": "<gold>{Punto 5 de 110}\nTramo: Relación de confianza\nElige Inteligencia"
   },
   {
    "id": "dexterity19",
@@ -94,72 +94,72 @@
    "additional_text": "<gold>{Punto 22 de 110}\nTramo: Amigo para toda la vida"
   },
   {
-   "id": "companions11",
+   "id": "companions14",
    "additional_text": "<gold>{Punto 23 de 110}\nTramo: Amigo para toda la vida"
   },
   {
-   "id": "companions9",
+   "id": "companions16",
    "additional_text": "<gold>{Punto 24 de 110}\nTramo: Amigo para toda la vida"
   },
   {
-   "id": "companions18",
+   "id": "companions17",
    "additional_text": "<gold>{Punto 25 de 110}\nTramo: Amigo para toda la vida"
   },
   {
-   "id": "companions14",
+   "id": "companions7",
    "additional_text": "<gold>{Punto 26 de 110}\nTramo: Amigo para toda la vida"
   },
   {
-   "id": "companions16",
-   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Amigo para toda la vida"
-  },
-  {
-   "id": "companions17",
-   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Amigo para toda la vida"
-  },
-  {
-   "id": "companions7",
-   "additional_text": "<gold>{Punto 29 de 110}\nTramo: Amigo para toda la vida"
-  },
-  {
    "id": "jewel_slot1964",
-   "additional_text": "<gold>{Punto 30 de 110}\nTramo: Afable"
+   "additional_text": "<gold>{Punto 27 de 110}\nTramo: Vínculo de la mamba"
   },
   {
-   "id": "companions1_",
-   "additional_text": "<gold>{Punto 31 de 110}\nTramo: Afable"
+   "id": "companions11",
+   "additional_text": "<gold>{Punto 28 de 110}\nTramo: Vínculo de la mamba"
   },
   {
-   "id": "companions12",
-   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Relación a distancia"
+   "id": "companions9",
+   "additional_text": "<gold>{Punto 29 de 110}\nTramo: Vínculo de la mamba"
   },
   {
-   "id": "companions5",
-   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Relación a distancia"
+   "id": "companions18",
+   "additional_text": "<gold>{Punto 30 de 110}\nTramo: Vínculo de la mamba"
   },
   {
    "id": "companions67",
-   "additional_text": "<gold>{Punto 34 de 110}\nTramo: Vínculo de la mamba"
+   "additional_text": "<gold>{Punto 31 de 110}\nTramo: Vínculo de la mamba"
   },
   {
    "id": "companions63",
-   "additional_text": "<gold>{Punto 35 de 110}\nTramo: Vínculo de la mamba"
+   "additional_text": "<gold>{Punto 32 de 110}\nTramo: Vínculo de la mamba"
   },
   {
    "id": "companions62__",
-   "additional_text": "<gold>{Punto 36 de 110}\nTramo: Vínculo de la mamba"
+   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Vínculo de la mamba"
   },
   {
    "id": "companions52",
-   "additional_text": "<gold>{Punto 37 de 110}\nTramo: Vínculo de la mamba"
+   "additional_text": "<gold>{Punto 34 de 110}\nTramo: Vínculo de la mamba"
   },
   {
-   "id": "evasion17_",
-   "additional_text": "<gold>{Punto 38 de 110}\nTramo: Velocidad de huida"
+   "id": "bow5",
+   "additional_text": "<gold>{Punto 35 de 110}\nTramo: Francotirador"
   },
   {
-   "id": "evasion31",
-   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Velocidad de huida"
+   "id": "bow9",
+   "additional_text": "<gold>{Punto 36 de 110}\nTramo: Francotirador"
+  },
+  {
+   "id": "bow14",
+   "additional_text": "<gold>{Punto 37 de 110}\nTramo: Francotirador"
+  },
+  {
+   "id": "jewel_slot1957",
+   "additional_text": "<gold>{Punto 38 de 110}\nTramo: Afable"
+  },
+  {
+   "id": "companions1_",
+   "additional_text": "<gold>{Punto 39 de 110}\nTramo: Afable"
   },
   {
    "id": "dexterity82_",
@@ -223,62 +223,62 @@
   },
   {
    "id": "duelist_minions4",
-   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Desvío de aguante"
+   "additional_text": "<gold>{Punto 55 de 110}\nTramo: Velocidad de huida"
   },
   {
    "id": "companions19_",
-   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Desvío de aguante"
+   "additional_text": "<gold>{Punto 56 de 110}\nTramo: Velocidad de huida"
   },
   {
    "id": "companions58",
-   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Desvío de aguante"
+   "additional_text": "<gold>{Punto 57 de 110}\nTramo: Velocidad de huida"
   },
   {
    "id": "companions69",
-   "additional_text": "<gold>{Punto 58 de 110}\nTramo: Desvío de aguante"
+   "additional_text": "<gold>{Punto 58 de 110}\nTramo: Velocidad de huida"
   },
   {
    "id": "companions20",
-   "additional_text": "<gold>{Punto 59 de 110}\nTramo: Desvío de aguante"
+   "additional_text": "<gold>{Punto 59 de 110}\nTramo: Velocidad de huida"
   },
   {
    "id": "companions68",
-   "additional_text": "<gold>{Punto 60 de 110}\nTramo: Desvío de aguante"
+   "additional_text": "<gold>{Punto 60 de 110}\nTramo: Velocidad de huida"
+  },
+  {
+   "id": "evasion17_",
+   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Velocidad de huida"
+  },
+  {
+   "id": "evasion31",
+   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Velocidad de huida"
+  },
+  {
+   "id": "companions12",
+   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Relación a distancia"
+  },
+  {
+   "id": "companions5",
+   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Relación a distancia"
   },
   {
    "id": "deflect39",
-   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Desvío de aguante"
+   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Desvío de aguante"
   },
   {
    "id": "deflect38",
-   "additional_text": "<gold>{Punto 62 de 110}\nTramo: Desvío de aguante"
+   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Desvío de aguante"
   },
   {
    "id": "deflect41",
-   "additional_text": "<gold>{Punto 63 de 110}\nTramo: Desvío de aguante"
+   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Desvío de aguante"
   },
   {
    "id": "deflect40",
-   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Arquería emplumada"
+   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Vínculo del búho"
   },
   {
    "id": "jewel_slot1959",
-   "additional_text": "<gold>{Punto 65 de 110}\nTramo: Arquería emplumada"
-  },
-  {
-   "id": "bow5",
-   "additional_text": "<gold>{Punto 66 de 110}\nTramo: Arquería emplumada"
-  },
-  {
-   "id": "bow8",
-   "additional_text": "<gold>{Punto 67 de 110}\nTramo: Arquería emplumada"
-  },
-  {
-   "id": "bow13",
-   "additional_text": "<gold>{Punto 68 de 110}\nTramo: Arquería emplumada"
-  },
-  {
-   "id": "jewel_slot1957",
    "additional_text": "<gold>{Punto 69 de 110}\nTramo: Vínculo del búho"
   },
   {
@@ -286,127 +286,127 @@
    "additional_text": "<gold>{Punto 70 de 110}\nTramo: Vínculo del búho"
   },
   {
-   "id": "azmerianimals8",
-   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Vínculo del búho"
-  },
-  {
    "id": "dexterity85_",
-   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Vínculo del búho\nElige Destreza"
+   "additional_text": "<gold>{Punto 71 de 110}\nTramo: Vínculo del búho\nElige Fuerza"
   },
   {
    "id": "companions41",
-   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Vínculo del búho"
+   "additional_text": "<gold>{Punto 72 de 110}\nTramo: Vínculo del búho"
   },
   {
    "id": "companions65",
-   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Vínculo del búho"
+   "additional_text": "<gold>{Punto 73 de 110}\nTramo: Vínculo del búho"
   },
   {
    "id": "companions64",
-   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Vínculo del búho"
+   "additional_text": "<gold>{Punto 74 de 110}\nTramo: Vínculo del búho"
   },
   {
    "id": "companions51",
-   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Vínculo del búho"
+   "additional_text": "<gold>{Punto 75 de 110}\nTramo: Vínculo del búho"
+  },
+  {
+   "id": "azmerianimals8",
+   "additional_text": "<gold>{Punto 76 de 110}\nTramo: Abrazo conductor"
   },
   {
    "id": "azmerianimals9",
    "additional_text": "<gold>{Punto 77 de 110}\nTramo: Abrazo conductor"
   },
   {
-   "id": "azmerianimals39",
+   "id": "shock_mitigation1__",
    "additional_text": "<gold>{Punto 78 de 110}\nTramo: Abrazo conductor"
   },
   {
-   "id": "evasion8",
+   "id": "shock22_",
    "additional_text": "<gold>{Punto 79 de 110}\nTramo: Abrazo conductor"
   },
   {
-   "id": "shock_mitigation1__",
+   "id": "shock23",
    "additional_text": "<gold>{Punto 80 de 110}\nTramo: Abrazo conductor"
   },
   {
-   "id": "shock22_",
+   "id": "shock36",
    "additional_text": "<gold>{Punto 81 de 110}\nTramo: Abrazo conductor"
   },
   {
-   "id": "shock23",
-   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Abrazo conductor"
-  },
-  {
-   "id": "shock36",
-   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Abrazo conductor"
-  },
-  {
    "id": "jewel_slot1966",
-   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Control de los elementos"
+   "additional_text": "<gold>{Punto 82 de 110}\nTramo: Toxinas acumulativas"
   },
   {
-   "id": "evasion10",
-   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Control de los elementos"
-  },
-  {
-   "id": "elemental28",
-   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Control de los elementos"
-  },
-  {
-   "id": "elemental25",
-   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Control de los elementos"
-  },
-  {
-   "id": "elemental18",
-   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Control de los elementos"
-  },
-  {
-   "id": "elemental32",
-   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Control de los elementos"
-  },
-  {
-   "id": "jewel_slot1963",
-   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Toxinas acumulativas"
-  },
-  {
-   "id": "evasion18",
-   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Toxinas acumulativas"
+   "id": "azmerianimals39",
+   "additional_text": "<gold>{Punto 83 de 110}\nTramo: Toxinas acumulativas"
   },
   {
    "id": "poison3",
-   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Toxinas acumulativas"
+   "additional_text": "<gold>{Punto 84 de 110}\nTramo: Toxinas acumulativas"
   },
   {
    "id": "poison19",
-   "additional_text": "<gold>{Punto 93 de 110}\nTramo: Toxinas acumulativas"
+   "additional_text": "<gold>{Punto 85 de 110}\nTramo: Toxinas acumulativas"
   },
   {
    "id": "poison37",
-   "additional_text": "<gold>{Punto 94 de 110}\nTramo: Toxinas acumulativas"
+   "additional_text": "<gold>{Punto 86 de 110}\nTramo: Toxinas acumulativas"
   },
   {
    "id": "poison30",
-   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Toxinas acumulativas"
+   "additional_text": "<gold>{Punto 87 de 110}\nTramo: Toxinas acumulativas"
   },
   {
    "id": "jewel_slot1958",
-   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Dosis intensa"
+   "additional_text": "<gold>{Punto 88 de 110}\nTramo: Aspecto de la arboleda"
+  },
+  {
+   "id": "charms20",
+   "additional_text": "<gold>{Punto 89 de 110}\nTramo: Aspecto de la arboleda"
+  },
+  {
+   "id": "charms14",
+   "additional_text": "<gold>{Punto 90 de 110}\nTramo: Aspecto de la arboleda"
+  },
+  {
+   "id": "charms7",
+   "additional_text": "<gold>{Punto 91 de 110}\nTramo: Aspecto de la arboleda"
+  },
+  {
+   "id": "charms12",
+   "additional_text": "<gold>{Punto 92 de 110}\nTramo: Dosis intensa"
+  },
+  {
+   "id": "jewel_slot1968",
+   "additional_text": "<gold>{Punto 93 de 110}\nTramo: Dosis intensa"
+  },
+  {
+   "id": "evasion8",
+   "additional_text": "<gold>{Punto 94 de 110}\nTramo: Dosis intensa"
   },
   {
    "id": "ailments42",
-   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Dosis intensa"
+   "additional_text": "<gold>{Punto 95 de 110}\nTramo: Dosis intensa"
   },
   {
    "id": "ailments41_",
-   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Dosis intensa"
+   "additional_text": "<gold>{Punto 96 de 110}\nTramo: Dosis intensa"
   },
   {
    "id": "ailments43",
-   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Dosis intensa"
+   "additional_text": "<gold>{Punto 97 de 110}\nTramo: Dosis intensa"
   },
   {
    "id": "ailments44",
-   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Últimos puntos"
+   "additional_text": "<gold>{Punto 98 de 110}\nTramo: Últimos puntos"
   },
   {
    "id": "jewel_slot1960",
+   "additional_text": "<gold>{Punto 99 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "evasion10",
+   "additional_text": "<gold>{Punto 100 de 110}\nTramo: Últimos puntos"
+  },
+  {
+   "id": "evasion15",
    "additional_text": "<gold>{Punto 101 de 110}\nTramo: Últimos puntos"
   },
   {
@@ -415,7 +415,7 @@
   },
   {
    "id": "dexterity76",
-   "additional_text": "<gold>{Punto 103 de 110}\nTramo: Últimos puntos\nElige Destreza"
+   "additional_text": "<gold>{Punto 103 de 110}\nTramo: Últimos puntos\nElige Fuerza"
   },
   {
    "id": "duelist_minions1",
@@ -434,7 +434,7 @@
    "additional_text": "<gold>{Punto 107 de 110}\nTramo: Últimos puntos"
   },
   {
-   "id": "attack_speed22",
+   "id": "attack_speed23",
    "additional_text": "<gold>{Punto 108 de 110}\nTramo: Últimos puntos"
   },
   {
@@ -454,19 +454,19 @@
    "additional_text": "<gold>{Ascendencia, paso 2}"
   },
   {
-   "id": "AscendancyHuntress2Small7",
+   "id": "AscendancyHuntress2Small4",
    "additional_text": "<gold>{Ascendencia, paso 3}"
   },
   {
-   "id": "AscendancyHuntress2Notable7",
+   "id": "AscendancyHuntress2Notable4",
    "additional_text": "<gold>{Ascendencia, paso 4}"
   },
   {
-   "id": "AscendancyHuntress2Small4",
+   "id": "AscendancyHuntress2Small7",
    "additional_text": "<gold>{Ascendencia, paso 5}"
   },
   {
-   "id": "AscendancyHuntress2Notable4",
+   "id": "AscendancyHuntress2Notable7",
    "additional_text": "<gold>{Ascendencia, paso 6}"
   },
   {
@@ -481,7 +481,7 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemTameBeast",
-   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Lanza.\nCompañero: Sargento cuadrila. Es el jefe de la Ciudad vaal, un mapa. Zekoa, que sale en los mapas Grieta y Ribera, es el mismo animal y reserva algo más. El ejército no pierde ni un 1 %, así que no cambies uno bueno. Búscalo con Críticos adicionales. En campaña, Puñoplateado poderoso.\nCompañero: Saqueador del clan del sol. De las bestias que no son jefes, la que más pega por lo que reserva. Sale en los Alrededores del Vastiri y en La llanura de huesos, en el acto 2. Búscalo con Aura de celeridad. Un Jabalí colmillo siniestro con esa aura también vale: el ejército pierde un 5 %. Asistencias: Frenesí voraz II, Empalar, Furia III, Brutalidad II, Giro pesado.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Lanza.\nCompañero: Sargento cuadrila. Es el jefe de la Ciudad vaal, un mapa. Zekoa, que sale en los mapas Grieta y Ribera, es el mismo animal y reserva algo más. El ejército no pierde ni un 1 %, así que no cambies uno bueno. Búscalo con Críticos adicionales. Mientras no te salga ese mapa, Puñoplateado poderoso, que vive en las Ruinas de la jungla, en el acto 3, y también es el mismo animal.\nCompañero: Saqueador del clan del sol. De las bestias que no son jefes, la que más pega por lo que reserva. Sale en los Alrededores del Vastiri y en La llanura de huesos, en el acto 2. Búscalo con Aura de celeridad. Un Jabalí colmillo siniestro con esa aura también vale: el ejército pierde un 5 %. Asistencias: Frenesí voraz II, Empalar, Furia III, Brutalidad II, Ataques rápidos II.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
@@ -558,13 +558,17 @@
    ]
   },
   {
-   "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nQué criatura va en ella a cada nivel: del 22 al 33, Emboscador del risco (Alrededores del Vastiri); del 34 al 64, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 65, Hormiga picadora del acto 6 (Nexo de pesadilla).\nEspectro: Hormiga picadora del acto 6. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "id": "Metadata/Items/Gems/SkillGemWolfPounce",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Gema de habilidad sin tallar de nivel 3, pestaña Primalismo.\nDesde el nivel 22.\nLo único que haces tú: un salto de hombre lobo que señala a lo más duro que alcance. Lo señalado recibe más daño de todos, la Majestad grabada de los guantes da Fervor a tus bestias contra él y la Efigie de Sylvan, si la llevas, les sube el daño. Y lo que muere señalado deja un lobo que te sigue hasta que lo maten, sin gastar Espíritu ni contar como compañero. Va en los dos sets de armas y pide un talismán, que llevas en el segundo. Las asistencias son para los lobos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
      "level_interval": [
-      22,
+      1,
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
@@ -581,7 +585,7 @@
      "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
      "level_interval": [
       33,
-      44
+      100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
@@ -589,7 +593,7 @@
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
       45,
-      64
+      100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
@@ -605,57 +609,17 @@
      "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
      "level_interval": [
       45,
-      64
+      100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemExcision",
-     "level_interval": [
-      45,
-      64
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemRageThree",
      "level_interval": [
       55,
-      64
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
-     "level_interval": [
-      65,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemRageThree",
-     "level_interval": [
-      65,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-     "level_interval": [
-      65,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemExcision",
-     "level_interval": [
-      65,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemMinionMastery",
@@ -668,13 +632,13 @@
    ]
   },
   {
-   "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Qué criatura va en ella a cada nivel: del 22 al 33, Emboscador del risco (Alrededores del Vastiri); del 34 al 64, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 65, Hormiga picadora del acto 6 (Nexo de pesadilla).\nEspectro: Hormiga picadora del acto 6. Atadas como espectros. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes un 5 %. Hay dos que en español se llaman igual. La buena, Serrated Vermin, sale en el Nexo de pesadilla, en el acto 6. Para los grupos de mapa, cambia Escisión por Daño colateral de esbirros II: cada golpe da también a los que haya a metro y medio.",
+   "id": "Metadata/Items/Gems/SkillGemBindSpectre",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nQué criatura va en ella a cada nivel: del 22 al 33, Emboscador del risco (Alrededores del Vastiri); desde el 34, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado).\nEspectro: Hormiga picadora del acto 3. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
      "level_interval": [
-      22,
+      1,
       44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
@@ -696,10 +660,18 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
       45,
-      64
+      100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
@@ -712,68 +684,106 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
     },
     {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
      "level_interval": [
       45,
-      64
+      100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemExcision",
-     "level_interval": [
-      45,
-      64
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemRageThree",
      "level_interval": [
       55,
-      64
+      100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+    }
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+   "additional_text": "Qué criatura va en ella a cada nivel: del 22 al 33, Emboscador del risco (Alrededores del Vastiri); desde el 34, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado).\nEspectro: Hormiga picadora del acto 3. Atadas como espectros: aquí no se doman, se capturan. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes un 13 %. Son las del acto 3, de las Ruinas de la jungla. Las del acto 6, que en español se llaman igual, muerden más y reservan más: el ejército mata lo mismo. Para los grupos de mapa, cambia Ataques rápidos II por Daño colateral de esbirros II: cada golpe da también a los que haya a metro y medio.",
+   "support_skills": [
+    {
+     "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
-      65,
+      45,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemRageThree",
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
      "level_interval": [
-      65,
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      45,
       100
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
      "level_interval": [
-      65,
+      45,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemExcision",
+     "id": "Metadata/Items/Gems/SupportGemRageThree",
      "level_interval": [
-      65,
+      55,
       100
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
-     "level_interval": [
-      65,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
     }
    ]
   },
@@ -783,7 +793,7 @@
     26,
     64
    ],
-   "additional_text": "Gema de espíritu sin tallar de nivel 8, pestaña Primalismo.\nCinco lobos que pelean por su cuenta. Ocupan sitio de compañero, así que dejan el suyo al saqueador en cuanto domes uno con Aura de celeridad.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 8, pestaña Primalismo.\nCinco lobos que pelean por su cuenta. Ocupan sitio de compañero, así que dejan el suyo al gorila en cuanto lo domes.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
@@ -883,7 +893,7 @@
      "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
      "level_interval": [
       33,
-      100
+      44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
@@ -896,6 +906,22 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
     },
     {
+     "id": "Metadata/Items/Gem/SupportGemImpale",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
      "id": "Metadata/Items/Gem/SupportGemCullingStrikeTwo",
      "level_interval": [
       55,
@@ -904,42 +930,12 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Destreza."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
-     "level_interval": [
-      55,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
-    },
-    {
      "id": "Metadata/Items/Gems/SupportGemUruksSmelting",
      "level_interval": [
       65,
       100
      ],
      "additional_text": "De linaje: no se talla, se compra. Pide 5 de Fuerza."
-    }
-   ]
-  },
-  {
-   "id": "Metadata/Items/Gem/SkillGemFreezingMark",
-   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Arco o Bastón.\nLo único que lanzas tú. Con una asistencia le sobra. Contra lo que señalas, la Majestad grabada de los guantes da Fervor a tus bestias, y la Efigie de Sylvan, si la llevas, más daño. Se gasta al congelar, y tu ejército no congela: por eso dura entera. La Señal del tirador, que es la que más se usa, la gasta el primer golpe crítico.",
-   "support_skills": [
-    {
-     "id": "Metadata/Items/Gems/SupportGemPersistence",
-     "level_interval": [
-      1,
-      32
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemPersistenceTwo",
-     "level_interval": [
-      33,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
     }
    ]
   }
@@ -952,7 +948,7 @@
     59
    ],
    "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo."
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Con el yunque abierto hay algo mejor, y es una lanza: Garras de la tiranía. A nivel 55, forjada una vez, el ejército mata un 21 % más, y forjada dos, un 84 %. ¿Sin verisium? Corriente traicionera, otra lanza única, de nivel 51: un 15 % más, por 2 orbes exaltados."
   },
   {
    "inventory_id": "Weapon1",
@@ -961,7 +957,47 @@
     100
    ],
    "unique_name": "Marohi Erqi",
-   "additional_text": "<gold>{Marohi Erqi}\nTú no la usas: la pegan tus bestias. Con una tirada media y calidad al 20 % son 752 de daño por golpe, más que ninguna otra maza única de las que hemos comparado. Que sea lenta da igual. Póntela cuando tengas Equilibrio de Mórrigan: sin él no da nada, y el Timbre sí. Engarza dos Runas de liderazgo mayores."
+   "additional_text": "<gold>{Marohi Erqi}\nTú no la usas: la pegan tus bestias, por el Equilibrio de Mórrigan. Con una tirada media y calidad al 20 % son 752 de daño por golpe, más que ninguna otra de las 76 armas únicas que hemos comparado. Que sea lenta da igual. Necesita los Dedos de árbol: si no te llega para las dos cosas, sigue con Garras de la tiranía. Engarza dos Runas de liderazgo mayores."
+  },
+  {
+   "inventory_id": "Weapon2",
+   "level_interval": [
+    1,
+    21
+   ],
+   "additional_text": "<gold>{Talismán raro}\nDesde el nivel 22.\nSolo para saltar con Acometida, que pide un talismán. No pelees con él puesto: no presta el daño de tu maza ni da el Espíritu de la otra mano. Lo que buscas son niveles de habilidades de cuerpo a cuerpo, que suben a los lobos. Elige una base que pida pocos atributos. En el panel de habilidades, deja Acometida, el enjambre y la Manada de lobos activadas en los dos sets, y las bestias domadas solo en el I."
+  },
+  {
+   "inventory_id": "Weapon2",
+   "level_interval": [
+    22,
+    32
+   ],
+   "additional_text": "<gold>{Talismán raro}\nBusca: +2 a cuerpo a cuerpo (18). Entre paréntesis, desde qué nivel de objeto sale.\nSolo para saltar con Acometida, que pide un talismán. No pelees con él puesto: no presta el daño de tu maza ni da el Espíritu de la otra mano. Lo que buscas son niveles de habilidades de cuerpo a cuerpo, que suben a los lobos. Elige una base que pida pocos atributos. En el panel de habilidades, deja Acometida, el enjambre y la Manada de lobos activadas en los dos sets, y las bestias domadas solo en el I."
+  },
+  {
+   "inventory_id": "Weapon2",
+   "level_interval": [
+    33,
+    54
+   ],
+   "additional_text": "<gold>{Talismán raro}\nBusca: +3 a cuerpo a cuerpo (36). Entre paréntesis, desde qué nivel de objeto sale.\nSolo para saltar con Acometida, que pide un talismán. No pelees con él puesto: no presta el daño de tu maza ni da el Espíritu de la otra mano. Lo que buscas son niveles de habilidades de cuerpo a cuerpo, que suben a los lobos. Elige una base que pida pocos atributos. En el panel de habilidades, deja Acometida, el enjambre y la Manada de lobos activadas en los dos sets, y las bestias domadas solo en el I."
+  },
+  {
+   "inventory_id": "Weapon2",
+   "level_interval": [
+    55,
+    77
+   ],
+   "additional_text": "<gold>{Talismán raro}\nBusca: +4 a cuerpo a cuerpo (55). Entre paréntesis, desde qué nivel de objeto sale.\nSolo para saltar con Acometida, que pide un talismán. No pelees con él puesto: no presta el daño de tu maza ni da el Espíritu de la otra mano. Lo que buscas son niveles de habilidades de cuerpo a cuerpo, que suben a los lobos. Elige una base que pida pocos atributos. En el panel de habilidades, deja Acometida, el enjambre y la Manada de lobos activadas en los dos sets, y las bestias domadas solo en el I."
+  },
+  {
+   "inventory_id": "Weapon2",
+   "level_interval": [
+    78,
+    100
+   ],
+   "additional_text": "<gold>{Talismán raro}\nBusca: +5 a cuerpo a cuerpo (81). Entre paréntesis, desde qué nivel de objeto sale.\nSolo para saltar con Acometida, que pide un talismán. No pelees con él puesto: no presta el daño de tu maza ni da el Espíritu de la otra mano. Lo que buscas son niveles de habilidades de cuerpo a cuerpo, que suben a los lobos. Elige una base que pida pocos atributos. En el panel de habilidades, deja Acometida, el enjambre y la Manada de lobos activadas en los dos sets, y las bestias domadas solo en el I."
   },
   {
    "inventory_id": "Offhand1",
@@ -1163,7 +1199,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nDesde el nivel 65.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nDesde el nivel 65.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases: ponerlo aquí quita un 8 %."
   },
   {
    "inventory_id": "Ring1",
@@ -1171,7 +1207,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 37 a 44 % de probabilidad de crítico (70), 26 a 30 % de daño crítico (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 37 a 44 % de probabilidad de crítico (70), 26 a 30 % de daño crítico (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases: ponerlo aquí quita un 8 %."
   },
   {
    "inventory_id": "Ring1",
@@ -1179,7 +1215,7 @@
     78,
     81
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 45 a 52 % de probabilidad de crítico (81), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 45 a 52 % de probabilidad de crítico (81), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases: ponerlo aquí quita un 8 %."
   },
   {
    "inventory_id": "Ring1",
@@ -1187,7 +1223,7 @@
     82,
     100
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 45 a 52 % de probabilidad de crítico (81), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 45 a 52 % de probabilidad de crítico (81), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases: ponerlo aquí quita un 8 %."
   },
   {
    "inventory_id": "Ring2",
@@ -1195,7 +1231,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con velocidad}\nDesde el nivel 65.\nDaño y velocidad de esbirros, y resistencias."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nDesde el nivel 65.\nIgual que el otro. Si el que tienes es de daño y velocidad, sirve: pierdes entre un 3 y un 6 %."
   },
   {
    "inventory_id": "Ring2",
@@ -1203,7 +1239,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con velocidad}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño y velocidad de esbirros, y resistencias."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 37 a 44 % de probabilidad de crítico (70), 26 a 30 % de daño crítico (69). Entre paréntesis, desde qué nivel de objeto sale.\nIgual que el otro. Si el que tienes es de daño y velocidad, sirve: pierdes entre un 3 y un 6 %."
   },
   {
    "inventory_id": "Ring2",
@@ -1211,7 +1247,7 @@
     78,
     81
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con velocidad}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño y velocidad de esbirros, y resistencias."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 45 a 52 % de probabilidad de crítico (81), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nIgual que el otro. Si el que tienes es de daño y velocidad, sirve: pierdes entre un 3 y un 6 %."
   },
   {
    "inventory_id": "Ring2",
@@ -1219,7 +1255,7 @@
     82,
     100
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con velocidad}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño y velocidad de esbirros, y resistencias."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 45 a 52 % de probabilidad de crítico (81), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nIgual que el otro. Si el que tienes es de daño y velocidad, sirve: pierdes entre un 3 y un 6 %."
   },
   {
    "inventory_id": "Belt1",
@@ -1227,7 +1263,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 7 % menos de tiempo para pegarte. A un enemigo suelto le haces un 1 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 8 % menos de tiempo para pegarte. A un enemigo suelto le haces un 2 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   },
   {
    "inventory_id": "Belt1",
@@ -1235,7 +1271,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 7 % menos de tiempo para pegarte. A un enemigo suelto le haces un 1 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 8 % menos de tiempo para pegarte. A un enemigo suelto le haces un 2 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   }
  ]
 }

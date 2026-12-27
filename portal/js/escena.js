@@ -313,7 +313,7 @@ void main(){float z=.12+.88*a.w*a.w,v=fract(a.z+uT*(.035+.05*a.y)),s=z; vec2 q=v
       pedir();
       requestAnimationFrame(() => { caja.classList.add("lista"); desde = performance.now(); });
       new ResizeObserver(() => { medir(); pedir(); }).observe(caja);
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) pedir(); }).observe(caja);
+      new IntersectionObserver((avisos) => { visible = avisos.at(-1).isIntersecting; if (visible) pedir(); }).observe(caja);
       document.addEventListener("visibilitychange", pedir);
       avisos.addEventListener("luces", pedir);
     });

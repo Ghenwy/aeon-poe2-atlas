@@ -1,5 +1,5 @@
 AEON PathFinder para Windows · {version}
-EN DESARROLLO. Casi nada se ha probado jugando.
+EN DESARROLLO.
 
 
 CÓMO EMPEZAR

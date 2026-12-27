@@ -16,9 +16,9 @@ const golpea = (paso, x) => ({ golpea: 1, tarda: LLEGA * 37 / paso, ...x }), COL
   escarcha: { id: 'RaisedSkeletonFrostMage', salta: 0, estalla: .8, parte: esquirla, congela: 2 }, tormenta: { id: 'RaisedSkeletonStormMage', salta: 2 }, fanatico: { fijo: 1 / 1.4, salta: 0 },
   // El ataque del enjambre es de área, pero los datos no dicen de cuánta: cuenta como un solo golpe
   enjambre: { tarda: LLEGA }, espiritus: golpea(37), sabueso: golpea(37), guerrero: golpea(42), bruto: golpea(42), segador: golpea(42), eterno: golpea(16),
-  lobos: golpea(42), acometida: golpea(42), hormiga: golpea(39), picadora: golpea(39), hormigaDomada: golpea(39), saqueador: golpea(39), carronero: golpea(39), avispon: golpea(50), plaga: golpea(50), colmillo: golpea(36), sangre: golpea(32), terracota: golpea(16), lobazmeri: golpea(36), arma: golpea(37),
+  lobos: golpea(42), acometida: golpea(42), hormiga: golpea(39), picadora: golpea(39), hormigaDomada: golpea(39), saqueador: golpea(39), carronero: golpea(39), avispon: golpea(50), plaga: golpea(50), colmillo: golpea(36), jabali: golpea(36), sangre: golpea(32), terracota: golpea(16), lobazmeri: golpea(36), arma: golpea(37),
   // El oso da además un pisotón cada cinco segundos. Los gorilas, uno cada doce, con un tercio de su daño: su radio lo suponemos
-  oso: golpea(37, { estalla: 2.5, parte: .12 }), punoplateado: golpea(55, { estalla: 2, parte: .3 }), sargento: golpea(55, { estalla: 2, parte: .3 }),
+  oso: golpea(37, { estalla: 2.5, parte: .12 }), sargento: golpea(55, { estalla: 2, parte: .3 }),
   // Las tres bombas del Recipiente, y la media del cono de Rayo atronador y la línea de Ola de tormenta
   recipiente: { r: 2.1 }, protector: { r: 2, tarda: LLEGA }
 };
