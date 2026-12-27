@@ -13,6 +13,8 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - «Los que más matan» enseña los cinco de mejor nota y quien es el mejor en algo. En el [índice de guías](https://ghenwy.github.io/aeon-poe2-atlas/guias/index.html#ranking) están los diez primeros de todas las clases y, plegados, los demás.
 - La portada lleva índice, como las guías: al lado en el ordenador, y en un botón abajo en el móvil.
 - El árbol por clases ya no está en la portada. El optimizador lo enseña con tu ruta encima.
+- En [Espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) quedan a la vista los que tienen puesto. Los que ayudan y los que no sabemos medir van plegados.
+- Si a una criatura del bestiario no le carga la vuelta, el botón ya la vuelve a pedir. Antes había que recargar la página.
 
 ## 27-12-2026 · Guías que no abruman, y criaturas que giran
 

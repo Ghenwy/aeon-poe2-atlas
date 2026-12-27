@@ -964,7 +964,7 @@ Repasando los nombres que usan otras guías y las nuestras no, salió Daño cola
 | Las demás clases | de 37 a 45 | de 2,7 a 5,3 |
 | Índice de guías | 16,3 | 5,0 |
 | Objetos | 26,6 | 4,1 |
-| Espectros | 19,7 | 8,7 |
+| Espectros | 19,7 | 6,6 |
 | Método | 15,6 | 2,3 |
 
 **Cómo queda.**
