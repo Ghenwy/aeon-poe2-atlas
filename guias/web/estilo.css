@@ -111,7 +111,8 @@ details.tramos{margin-top:14px}
 .gemas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:30px 46px}
 .gema h5 b,.nucleo h3 b{color:#5fd0c5}
 .grupo{margin-block:30px 16px;padding-bottom:8px;border-bottom:1px solid var(--veta);font-size:21px;color:var(--oro)}.gema .coste{font-size:16.5px;color:var(--ceniza)}
-.gema>p:last-child{font-size:17.5px;line-height:1.42}
+[data-gemas]>.etapas{max-width:460px;margin-bottom:22px}.con-tramo .cuando{display:none}
+.gema>details{font-size:17.5px;line-height:1.42}.gema>details>summary{padding:3px 0 5px}
 .gema:has(>.retrato){display:grid;grid-template-columns:122px minmax(0,1fr);gap:0 16px;align-content:start}.gema:has(>.retrato)>:is(h5,.coste){grid-column:2}.gema>.retrato{grid-area:1/1/span 2;width:100%;margin-top:5px}.gema>.retrato~*{grid-column:1/-1}
 /* Los grupos de una o dos gemas comparten fila. Los anchos son los de las columnas de .gemas */
 .grupos>*{grid-column:1/-1}
@@ -136,7 +137,7 @@ details.tramos{margin-top:14px}
 .equipo dt{color:var(--ceniza)}.equipo dd{grid-column:2}.equipo dd+dd{margin-top:8px}.equipo em{font-style:normal;color:var(--ceniza)}.equipo dd>span:last-child{display:block;font-size:17.5px;line-height:1.42;max-width:74ch}
 /* En texto corrido, la rareza va un punto más clara que en el nombre de un objeto */
 .unico{color:#e08a4a}.raro{color:#f3ec83}
-.bloque>p+.tres{margin-top:24px}.tres h4{margin-bottom:8px}.tres ol{padding-left:1.1em;display:grid;gap:8px}.tres p+p{margin-top:10px}.tres{font-size:18px;line-height:1.45}
+.bloque>p+.tres{margin-top:24px}.tres.de-2{grid-template-columns:1fr 1fr;margin-top:22px}.campana-entera{margin-top:12px}.campana-entera ol{margin-top:8px;padding-left:1.2em;display:grid;gap:8px;max-width:76ch;font-size:18px;line-height:1.45}.tres h4{margin-bottom:8px}.tres ol{padding-left:1.1em;display:grid;gap:8px}.tres p+p{margin-top:10px}.tres{font-size:18px;line-height:1.45}
 .otras{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:50px;padding-top:22px;border-top:1px solid #26312e}
 
 /* Clase con varios ejércitos: núcleo común y ascendencias. La lista para elegir es .candidatos, de aeon.css */
@@ -160,7 +161,7 @@ details.tramos{margin-top:14px}
 @media(max-width:1100px){.ficha:has(>.lamina){grid-template-columns:200px 1fr}.ficha:has(>.lamina) .ficha-d{grid-column:1/-1}}
 @media(max-width:1020px){.visor{grid-template-columns:1fr}.lienzo{height:58vh}.panel{height:auto;padding:16px 6px}.ahora{min-height:0}.tramos ol{columns:1}}
 @media(max-width:820px){
-  .dos,.ficha,.ficha:has(>.lamina),.por-etapas,.tres{grid-template-columns:1fr}
+  .dos,.ficha,.ficha:has(>.lamina),.por-etapas,.tres,.tres.de-2{grid-template-columns:1fr}
   .ficha>.lamina img{aspect-ratio:4/3;object-position:50% 22%}
   .pasos li:not(:last-child)::after{left:22px;right:auto;top:46px;width:3px;height:auto;bottom:-26px;background:linear-gradient(#ffd9a0,#8a6a36)}.pasos li{padding:8px 0 0 64px}
   .tipos>div,.equipo>div{grid-template-columns:1fr}.equipo dd{grid-column:1}
@@ -177,7 +178,7 @@ details.tramos{margin-top:14px}
   .apila tr{display:grid;grid-template-columns:1fr auto;gap:3px 18px;padding:12px 0;border-bottom:1px solid #26312e}.apila :is(td,th){padding:0;border:0;grid-column:1/-1}
   .apila .t{grid-area:1/1;font-weight:600}.apila :is(.n,.lado):not([data-t]){grid-area:1/2;max-width:44vw;text-align:right}.apila .n[data-t]{text-align:left}.apila [data-t]::before{content:attr(data-t) ": ";color:var(--ceniza)}.apila [data-l]::after{content:" " attr(data-l);color:var(--ceniza);font-size:16px}
   /* Lo que explica cada fila pasa por debajo de sus cifras, a todo el ancho: al lado se quedaba en una columna de tres palabras */
-  .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal));margin-right:-100vw}.cuentas.pares th .en{display:block}
+  .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal));margin-right:-100vw}.tema .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal) - 36px)}.cuentas.defensas{font-size:15.5px}.cuentas.defensas :is(th,td){padding-left:8px}.cuentas.pares th .en{display:block}
   #cambiar>.pestanas{display:flex;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
   .pestanas>:has(.retrato){flex:0 0 158px;grid-template-columns:1fr;gap:0;padding:8px 10px 11px;scroll-snap-align:center}
   .pestanas .retrato{grid-row:auto;width:100%;margin-bottom:7px}.pestanas::-webkit-scrollbar{display:none}

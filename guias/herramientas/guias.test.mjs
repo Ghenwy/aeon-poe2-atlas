@@ -62,7 +62,7 @@ test('cada gema de la ficha que se talla está en el archivo del juego, y ningun
   const DENTRO = {'Spirit Vessel': ['OilBarrage', 'WyvernDevour'], 'Keeper of the Flame': ['FallingThunder', 'StormWave']}, llana = s => s.toLowerCase().replace(/[^a-z]/g, ''), seTalla = en => DENTRO[en] || (/^Spectre: /.test(en) ? ['BindSpectre', 'SummonSpectre'] : /^Companions?: /.test(en) ? ['TameBeast'] : [en]);
   let vistas = 0;
   for (const p of paginas) for (const [, id, ficha] of lee(p).matchAll(/<article class="build" id="([^"]+)"([\s\S]*?)<\/article>/g)) {
-    const gemas = [...ficha.matchAll(/<div class="gema">[\s\S]*?class="en">([^<]*)/g)].map(x => x[1].replace(/&#39;/g, "'")).filter(en => DENTRO[en] || !comun.PROPIAS.includes(en)); vistas += gemas.length;
+    const gemas = [...ficha.matchAll(/<div class="gema"[^>]*>[\s\S]*?class="en">([^<]*)/g)].map(x => x[1].replace(/&#39;/g, "'")).filter(en => DENTRO[en] || !comun.PROPIAS.includes(en)); vistas += gemas.length;
     const juego = JSON.parse(lee(`builds/${id}.build`)).skills.map(s => llana(s.id.split('SkillGem')[1]));
     assert.deepEqual(juego.sort(), [...new Set(gemas.flatMap(seTalla).map(llana))].sort(), id);
   }
@@ -70,10 +70,22 @@ test('cada gema de la ficha que se talla está en el archivo del juego, y ningun
 });
 
 // Los esqueletos y los espectros gastan Espíritu y salen de la gema de habilidad. Las guías no lo decían, y quien no lo sabe busca la de espíritu
+test('las gemas se ven por tramos, y ningún tramo deja un grupo vacío', () => {
+  let con = 0;
+  for (const p of paginas) for (const [, id, atr, cuerpo] of lee(p).matchAll(/<section class="bloque" id="([^"]+)-gemas"([^>]*)>([\s\S]*?)<\/section>/g)) {
+    if (!/data-gemas/.test(atr)) { assert.doesNotMatch(cuerpo, /data-tramo/, id); continue; }
+    con++;
+    for (const tramo of ['antes', 'despues']) for (const g of cuerpo.split(/<div(?: class="de-\d")?(?: data-tramo="\w+")?><h4 class="grupo">/).slice(1)) {
+      const otro = tramo === 'antes' ? 'despues' : 'antes', cabeza = cuerpo.slice(0, cuerpo.indexOf(g)).match(/<div[^>]*><h4 class="grupo">$/)[0]; if (cabeza.includes(`data-tramo="${otro}"`)) continue;
+      const fichas = [...g.matchAll(/<div class="gema"([^>]*)>/g)].filter(([, a]) => !a.includes(`data-tramo="${otro}"`)); assert.ok(fichas.length, `${id}, ${tramo}: ${g.slice(0, 20)}`);
+    }
+  }
+  assert.ok(con > 20, `solo ${con}`);
+});
 test('cada habilidad que se talla dice de qué gema sale, y el archivo del juego también', () => {
   const DE = {'Enjambre voraz': 'Gema de espíritu de nivel 4, pestaña Ocultismo', 'Espíritus encolerizados': 'Gema de espíritu de nivel 4, pestaña Ocultismo', 'Manada de lobos': 'Gema de espíritu de nivel 8, pestaña Primalismo', 'Estandarte de guerra': 'Gema de espíritu de nivel 4, pestaña Espada o Ballesta', 'Tirador esqueleto': 'Gema de habilidad de nivel 1, pestaña Ocultismo', 'Clérigo esqueleto': 'Gema de habilidad de nivel 13, pestaña Ocultismo', 'Invocar magus demonio': 'Lo que le engarzas: gemas de habilidad, pestaña Elemental'};
   const vistas = {}, espera = es => /^Espectro: /.test(es) ? 'Vincular espectro: gema de habilidad de nivel 7, pestaña Ocultismo' : /^Compañeros?: /.test(es) ? 'Domar bestia: gema de habilidad de nivel 7, pestaña Lanza' : DE[es];
-  for (const p of paginas) for (const [, es, en, coste] of lee(p).matchAll(/<div class="gema"><h5><b>([^<]*)<\/b>(?: <span class="en">([^<]*)<\/span>)?<\/h5><p class="coste">([\s\S]*?)<\/p>/g)) {
+  for (const p of paginas) for (const [, es, en, coste] of lee(p).matchAll(/<div class="gema"[^>]*><h5><b>([^<]*)<\/b>(?: <span class="en">([^<]*)<\/span>)?<\/h5><p class="coste">([\s\S]*?)<\/p>/g)) {
     const dice = (coste.split('<br>')[1] || '').replace(/<[^>]+>/g, '');
     if (comun.PROPIAS.includes((en || '').replace(/&#39;/g, "'"))) assert.doesNotMatch(dice, / de nivel /, `${p}: ${es} no se talla`); else assert.match(dice, /[Gg]ema de (?:habilidad|espíritu) de nivel \d+, pestaña /, `${p}: ${es}`);
     if (espera(es)) { assert.equal(dice, espera(es), `${p}: ${es}`); vistas[es.split(':')[0]] = 1; }
@@ -94,7 +106,7 @@ test('el archivo del juego dice qué criatura va en la gema del espectro a cada 
 
 // Las cuentas dan por hecho un 20 % de calidad, y ninguna guía mandaba subirla: en la gema de un espectro son más de la décima parte del daño
 test('la calidad de la gema de la tropa sale en su ficha, y en «Cómo se hace» con las mismas cifras', () => {
-  const v = []; for (const p of paginas) for (const [, es, t] of lee(p).matchAll(/<div class="gema"><h5><b>([^<]*)<\/b>([\s\S]*?)<\/div>/g)) { const m = t.match(/Prismas del tallador de gemas: sin ella, tu ejército pierde un (\d+)\s% del daño/); if (m) v.push([es, +m[1]]); }
+  const v = []; for (const p of paginas) for (const [, es, t] of lee(p).matchAll(/<div class="gema"[^>]*><h5><b>([^<]*)<\/b>([\s\S]*?)<\/details><\/div>/g)) { const m = t.match(/Prismas del tallador de gemas: sin ella, tu ejército pierde un (\d+)\s% del daño/); if (m) v.push([es, +m[1]]); }
   const n = v.filter(([es]) => /^Espectro: /.test(es)).map(x => x[1]); assert.ok(n.length >= 13, `solo ${n.length}`); assert.ok(Math.min(...n) >= 5 && Math.max(...n) < 100 / 6, n.join());
   assert.match(lee('manual.html'), new RegExp(`si son espectros, vale entre un ${Math.min(...n)} y un ${Math.max(...n)}\\s% del daño`));
 });
@@ -310,7 +322,7 @@ test('cada guía explica de dónde sale todo su Espíritu', () => {
 
 // Frenesí voraz pide esbirros que puedan recibir daño y al Enjambre voraz nadie lo toca. Desde el 1.0.1 ya no lo cuenta ni por error
 test('el Enjambre voraz no lleva Frenesí voraz en ninguna guía', () => {
-  let vistos = 0; for (const p of paginas) for (const [, g] of lee(p).matchAll(/<div class="gema">([\s\S]*?)<\/div>/g)) { if (!g.includes('Ravenous Swarm')) continue; vistos++; assert.doesNotMatch(g.replace(/<p>[\s\S]*$/, ''), /Feeding Frenzy/, p); }
+  let vistos = 0; for (const p of paginas) for (const [, g] of lee(p).matchAll(/<div class="gema"[^>]*>([\s\S]*?)<\/details><\/div>/g)) { if (!g.includes('Ravenous Swarm')) continue; vistos++; assert.doesNotMatch(g.replace(/<p>[\s\S]*$/, ''), /Feeding Frenzy/, p); }
   assert.ok(vistos >= 10, `solo ${vistos} fichas del enjambre`);
 });
 
@@ -376,20 +388,20 @@ test('antes de la segunda ascendencia, la Runa de la floración no abarata los a
 });
 // La sección «Cómo aguantas tú» de las clases estudiadas a fondo. Los guantes con los que acaba el Mercenario no llevan escudo: por eso la defensa puede bajar hasta un 10 % en el último tramo
 const aFondo = ventana.ATLAS.clases.filter(c => ventana.ATLAS.ascendencias[c.id]), cifra = s => +s.replace(/\./g, '');
-test('cada clase dice cómo aguantas tú, y a más nivel, más defensa. La barrera rúnica llega con el yunque', () => {
+test('cada clase dice cuánta defensa llevar y qué hacer si te matan, y a más nivel, más defensa. La barrera rúnica llega con el yunque', () => {
   for (const {id} of aFondo) {
     const s = lee(`clases/${id}.html`).match(/<section class="bloque" id="aguante">[\s\S]*?<\/section>/)?.[0]; assert.ok(s, id); assert.doesNotMatch(s, /\{\w/, id);
     // Con ropa mixta, Amanecer envolvente da escudo y la rara que la sustituye reparte: se mira la suma
     const filas = [...s.matchAll(/Nivel (\d+)<\/th><td>([\d.]+)<\/td>((?:<td>[\d.]+ a [\d.]+<\/td>)+)<td>(—|[\d.]+)<\/td>/g)].map(([, n, vida, v, barrera]) => { const p = [...v.matchAll(/([\d.]+) a ([\d.]+)/g)].map(m => [cifra(m[1]), cifra(m[2])]); for (const [a, z] of p) assert.ok(z >= a, `${id}, nivel ${n}: ${a} a ${z}`); return {n: +n, vida: cifra(vida), peor: p.reduce((s, x) => s + x[0], 0), mejor: p.reduce((s, x) => s + x[1], 0), barrera: barrera === '—' ? 0 : cifra(barrera)}; });
     assert.equal(filas.length, 6, id); filas.forEach((f, i) => { if (i) { const de = filas[i - 1]; assert.ok(f.n > de.n && f.vida >= de.vida && f.peor >= .9 * de.peor && f.mejor >= .9 * de.mejor, `${id}, nivel ${f.n}`); } if (f.n < 53) assert.equal(f.barrera, 0, id); else if (f.n < 87) assert.ok(f.barrera > 0, `${id}, nivel ${f.n}`); });
-    assert.ok(s.match(/<li>/g).length >= 4, id);
+    assert.ok(lee(`clases/${id}.html`).split('id="si-te-matan"')[1].split('</section>')[0].match(/<li>/g).length >= 4, id);
   }
 });
 // Pasó: la 1.0 deja añadir barrera a la ropa y mejorar los únicos de nivel bajo, y ninguna guía lo contaba
 test('cada clase dice qué forjar, qué gana, cuánto cuesta y dónde está cómo se abre el yunque', () => {
   assert.match(lee('manual.html').split('id="yunque"')[1].split('</section>')[0], /Farrow[\s\S]*Marca del rey[\s\S]*Bahía de las anclas[\s\S]*Dannig[\s\S]*Punta del botín[\s\S]*Puesto abandonado[\s\S]*300 de verisium/);
   for (const {id} of aFondo) {
-    const h = lee(`clases/${id}.html`), s = h.match(/<h3 id="forja">[\s\S]*?(?=<h3>Si te matan)/)?.[0]; assert.ok(s, id); assert.doesNotMatch(s, /\{\w|Infinity|NaN|undefined/, id);
+    const h = lee(`clases/${id}.html`), s = h.match(/<section class="bloque" id="forja">[\s\S]*?<\/section>/)?.[0]; assert.ok(s, id); assert.doesNotMatch(s, /\{\w|Infinity|NaN|undefined/, id);
     // «Alrededor de una cuarta parte» es lo que promete el paso del nivel 53
     const [, mas] = s.match(/aguantas (.*?)\u00a0% más de golpes corrientes/); for (const n of mas.match(/\d+/g)) assert.ok(+n >= 20 && +n <= 33, `${id}: ${mas}`);
     const [, a, z] = s.match(/Pasa de ([\d.]+) a ([\d.]+) de escudo de energía/); assert.ok(cifra(z) / cifra(a) > 3.5 && cifra(z) / cifra(a) < 4, id);
@@ -409,7 +421,7 @@ test('cada clase dice qué hacer con lo que atraviesa el escudo', () => {
 
 // Los lobos y las bestias pueden llevarse parte de tus golpes, y tres clases no lo decían. En el Magus y en el Protector ya venía puesta
 test('la Lealtad dice en qué compañero va, en lugar de qué y cuánto cuesta', () => {
-  const s = c => lee(`clases/${c}.html`).split('id="aguante"')[1].split('</section>')[0];
+  const s = c => lee(`clases/${c}.html`).split('id="si-te-matan"')[1].split('</section>')[0];
   for (const c of ['druida', 'exploradora', 'cazadora']) assert.match(s(c), /onla en [A-ZÁ][^:]+, en lugar de [A-ZÁ][^:]+: el ejército pierde (?:un|entre un|menos de un) \d/, c);
   for (const c of ['druida', 'exploradora', 'cazadora', 'bruja', 'monje']) assert.match(s(c), /Lealtad[\s\S]*Compensación de Romira[^<]*costaba/, c);
 });
@@ -453,13 +465,14 @@ test('cada criatura de la lista dice a qué paso va, y la Guardia vaal, sus dos 
 // Con qué cuenta la cifra de Lujuria de Arakaali, y cómo se comprueba en partida
 test('Lujuria de Arakaali sale con su condición donde alguien envenena', () => {
   let n = 0; for (const f of readdirSync(join(RAIZ, 'clases'))) for (const s of lee('clases/' + f).match(/<section class="bloque" id="[\w-]+-mejoras">[\s\S]*?<\/section>/g) || []) if (s.includes('Lujuria de Arakaali')) { n++; assert.match(s, /si el enemigo junta cinco venenos/, f); assert.match(s, /Va en el hueco de [A-ZÁ]/, f); assert.match(s, /no lo hemos visto en partida/, f); }
-  assert.equal(n, 24);
+  assert.equal(n, 24); assert.match(lee('objetos.html').split('id="lujuria"')[1].split('</section>')[0], /por cada veneno[\s\S]*no lo hemos visto en partida[\s\S]*un 5 o más/);
 });
 
 // La runa sola no hace nada: hay que decir quién gasta la barrera. A los granaderos no les suma, porque sus granadas esperan a su recarga
 test('Fervor para toda la tropa sale en los ocho ejércitos del Magus que ganan con él, y dice cómo se mantiene', () => {
+  assert.match(lee('objetos.html').split('id="fervor"')[1].split('</section>')[0], /al 35\u00a0% o menos[\s\S]*Cascada trisqueliana en lugar de Lealtad[\s\S]*menos del 70\u00a0%/);
   const con = (lee('clases/bruja.html').match(/<section class="bloque" id="[\w-]+-mejoras">[\s\S]*?<\/section>/g) || []).filter(s => s.includes('Runa protectora de guardaespaldas'));
-  for (const s of con) { assert.match(s, /al 35\u00a0% o menos[\s\S]*Cascada trisqueliana en lugar de Lealtad[\s\S]*href="#forja"[\s\S]*menos del 70\u00a0%/); assert.match(s, /Runa protectora de guardaespaldas[^<]*<small>Costaba /); }
+  for (const s of con) { assert.match(s, /Cascada trisqueliana en lugar de Lealtad[\s\S]*href="#forja"[\s\S]*objetos\.html#fervor/); assert.match(s, /Runa protectora de guardaespaldas[^<]*<small>Costaba /); }
   assert.deepEqual(con.map(s => s.match(/id="([\w-]+)-mejoras"/)[1]).sort(), ['brutos', 'desgarradores', 'frost-thunder', 'fuego', 'guerreros', 'magos', 'tiradores', 'zombis'].map(x => 'bruja-' + x));
   for (const f of readdirSync(join(RAIZ, 'clases'))) { if (f !== 'bruja.html') assert.doesNotMatch(lee('clases/' + f), /Runa protectora de guardaespaldas/, f); assert.equal((lee('clases/' + f).match(/Forjar Chober Chaber/g) || []).length > 0, f === 'mercenario.html', f); }
 });
@@ -503,7 +516,7 @@ test('cada ejército de criaturas dice en la cabecera y en «A tu nivel» dónde
 test('la ficha de una criatura dice desde qué nivel se captura, y no desde cuál se talla su gema', async () => {
   const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), nivel = en => niveles.level(zonas.flat().find(z => z[2] === en)[0]); let vistas = 0;
   for (const [id, l] of Object.entries(ventana.CAPTURAS)) {
-    const fichas = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-gemas"`)[1].split('</section>')[0].split('<div class="gema">');
+    const fichas = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-gemas"`)[1].split('</section>')[0].split(/<div class="gema"[^>]*>/);
     for (const c of l) for (const x of fichas.filter(x => x.includes(`${c.doma ? 'Companion' : 'Spectre'}: ${c.en}<`))) { assert.equal(+x.match(/Desde nivel (\d+)/)[1], Math.max(22, parseInt(c.va), c.zonas.length ? Math.min(...c.zonas.map(nivel)) : 65), `${id}: ${c.en}`); vistas++; }
   }
   assert.ok(vistas >= 20, String(vistas));
@@ -515,7 +528,7 @@ test('la ficha de cada gema y el archivo del juego dicen el día en que entra en
     const h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), nivel = h.split(`id="${id}-nivel"`)[1]?.split('</section>')[0], plan = {}; if (!nivel) continue;
     for (const [, va, en] of nivel.matchAll(/<li data-va="([^"]*)"><b data-en="([^":]*)/g)) { const k = letras(en), [a, z] = plan[k] || [100, 0]; plan[k] = [Math.min(a, parseInt(va)), Math.max(z, +va.match(/\d+$/)[0])]; }
     const dia = Math.min(...Object.values(plan).map(v => v[0]));
-    for (const [, en, coste] of h.split(`id="${id}-gemas"`)[1].split('</section>')[0].matchAll(/<div class="gema"><h5><b>[^<]*<\/b> <span class="en">([^<:]*)<\/span><\/h5><p class="coste">([\s\S]*?)<\/p>/g)) {
+    for (const [, en, coste] of h.split(`id="${id}-gemas"`)[1].split('</section>')[0].matchAll(/<div class="gema"[^>]*><h5><b>[^<]*<\/b> <span class="en">([^<:]*)<\/span><\/h5><p class="coste">([\s\S]*?)<\/p>/g)) {
       const [entra] = plan[letras(en)] || [0]; if (entra <= dia) continue;
       assert.match(coste, new RegExp(`Desde nivel ${entra}\\b`), `${id}: ${en}`); fichas++;
     }
@@ -595,7 +608,7 @@ test('ningún Mago de escarcha lleva Concentración elemental, que no deja conge
 });
 // Un escudo de energía se va dos veces más deprisa con el caos, y solo el Monje lo contaba
 test('cada clase a fondo dice qué hacer con la resistencia al caos', () => {
-  for (const {id} of aFondo) assert.match(lee(`clases/${id}.html`).split('id="aguante"')[1].split('</section>')[0], /Resistencia al caos/, id);
+  for (const {id} of aFondo) assert.match(lee(`clases/${id}.html`).split('id="si-te-matan"')[1].split('</section>')[0], /Resistencia al caos/, id);
 });
 // Con la gema de daño colateral cada golpe da también a los de al lado. Tiene que salir donde se busca: en la ficha de la gema, en «Mapas» y en el archivo del juego
 test('quien pega cuerpo a cuerpo sabe qué gema cambiar para los grupos, y quien no golpea no la lleva', () => {
@@ -604,7 +617,7 @@ test('quien pega cuerpo a cuerpo sabe qué gema cambiar para los grupos, y quien
     const h = lee(`clases/${clase}.html`), parte = n => h.split(`id="${id}-${n}"`)[1].split('</section>')[0], consejo = parte('jugar').match(/<b>Para los grupos<\/b>[\s\S]*?en la gema de ([^,]+), en lugar de ([^.]+)\.[\s\S]*?les queda un (\d+)\u00a0% menos/), nota = /cambia ([^.<]+?) por Daño colateral de esbirros II/;
     if (!consejo) { assert.doesNotMatch(parte('gemas'), nota, id); assert.doesNotMatch(lee(`builds/${id}.build`), nota, id); continue; }
     assert.ok(!SIN.includes(id), id); con++; const [, tropa, quita, tiempo] = consejo; assert.ok(+tiempo >= 5 && +tiempo < 50, `${id}: ${tiempo}`);
-    const ficha = parte('gemas').split('<div class="gema">').find(x => x.includes(tropa) && nota.test(x)); assert.ok(ficha, `${id}: ${tropa}`); assert.equal(ficha.match(nota)[1], quita, id); assert.ok(ficha.includes(`>${quita}<`), `${id}: ${quita} no está en la ficha`);
+    const ficha = parte('gemas').split(/<div class="gema"[^>]*>/).find(x => x.includes(tropa) && nota.test(x)); assert.ok(ficha, `${id}: ${tropa}`); assert.equal(ficha.match(nota)[1], quita, id); assert.ok(ficha.includes(`>${quita}<`), `${id}: ${quita} no está en la ficha`);
     assert.equal(lee(`builds/${id}.build`).match(nota)[1], quita, id);
   }
   assert.ok(con >= 14, `${con}`);

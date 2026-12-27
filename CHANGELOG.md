@@ -2,6 +2,17 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Cada cosa en su tema
+
+### Guías
+
+- **Las gemas se ven por tramos**: hasta el acto 3 o desde el 4. Se abre por el tuyo, si has puesto tu nivel. Para qué sirve cada una y cómo se usa está a un toque.
+- **«Cómo aguantas tú» son ahora tres temas**: «Si te matan», con qué arreglar primero, «Cuánta defensa llevar» y «Forjar tu ropa».
+- **«Tu ejército» y «Espíritu y atributos» van por separado**: cuántos llevas, por un lado, y de dónde sale para pagarlos, por otro.
+- «Cómo se juega» empieza por dónde ponerte, los mapas y los jefes. La campaña entera va plegada: lo que toca a tu nivel ya lo dice la ficha de arriba.
+- Lujuria de Arakaali y Fervor se explican una sola vez, en [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#lujuria). Cada guía dice solo en qué hueco van.
+- En el móvil, las explicaciones de «De dónde sale ese Espíritu» y de otras tablas llegaban hasta el borde de su cuadro, y la tabla del equipo de referencia se cortaba. Ya caben.
+
 ## 27-12-2026 · Una portada para saber por dónde empezar
 
 ### Portal · 0.21.0

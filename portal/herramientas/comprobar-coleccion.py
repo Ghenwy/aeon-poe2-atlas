@@ -112,7 +112,7 @@ def comprobar_ejercitos(t, reducido):
     assert t.locator('.tema[open]').count() == 0
     # El índice: al lado en el PC; en lo demás, detrás de un botón que dice en qué parte estás. Abre el tema al que lleva
     if estrecha:
-        assert not boton.is_visible()  # no tapa la entrada
+        boton.wait_for(state='hidden')  # no tapa la entrada, en cuanto la página ha subido
         t.evaluate("document.getElementById('tema-aguante').scrollIntoView()")
         boton.click()
         assert espina.is_visible()
@@ -184,7 +184,7 @@ def comprobar_portada(t, reducido):
         if momento != 'empiezo':
             t.locator(f'[data-momento={momento}]').click()
         assert t.locator('[data-ruta]:visible').count() == 1 and t.locator(f'[data-ruta={momento}]').is_visible()
-        t.wait_for_function(f"document.querySelector('[data-ruta={momento}] .hecho').getAttribute('d').split('L').length === 4")
+        t.wait_for_function(f"document.querySelector('[data-ruta={momento}] .hecho')?.getAttribute('d').split('L').length === 4")
     assert t.locator('.plantel li').count() == 9 and 'ejércitos' in t.locator('[data-cuantos=bruja]').inner_text()
     # El ejército se levanta solo al poco de abrir. Después, la flecha los enseña todos y vuelve al primero.
     t.wait_for_function("document.querySelector('#espiritu').value !== '0'")
@@ -221,6 +221,10 @@ def comprobar_portada(t, reducido):
     assert abs(arriba - margen) < 3, ('No cae en la ficha', arriba, margen)
 
 
+# Con todo abierto, qué se sale por la derecha de su tema. La página lo recorta, así que mirar solo su ancho no lo encuentra
+SE_SALE = """() => { for (const d of document.querySelectorAll('.tema, .tema details')) d.open = true;
+    return [...document.querySelectorAll('.tema>div :is(p,span,td,th,li,h3,h4,h5,b,dd,dt,img)')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && !e.closest('.oculto,.visor') && r.right > e.closest('.tema>div').getBoundingClientRect().right + 1; }).slice(0, 3).map((e) => e.closest('.tema').id + ': ' + e.textContent.trim().slice(0, 40)); }"""
+
 PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None, 'portal/filtros.html': None,
     'guias/index.html': None, 'guias/clases/bruja.html': comprobar_ejercitos, 'guias/manual.html': comprobar_manual, 'guias/espectros.html': None, 'guias/metodo.html': None, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
@@ -247,6 +251,7 @@ with sync_playwright() as p:
                 assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), (pagina,ancho)
                 assert t.evaluate("[...document.querySelectorAll('.cabecera nav a')].every(a => a.scrollWidth <= a.clientWidth)"), (pagina, ancho, 'Los nombres del menú se pisan')
                 assert not fallos, (pagina,ancho,modo,fallos)
+                assert not (fuera := t.evaluate(SE_SALE)), (pagina, ancho, fuera)
                 t.close()
                 print(pagina,ancho,modo,'OK',flush=True)
     browser.close()
