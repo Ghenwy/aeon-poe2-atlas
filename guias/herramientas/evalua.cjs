@@ -118,6 +118,8 @@ function evalua(id) {
   // deja: a qué tropas quita el hueco de gema quien los tiene todos llenos
   if (base && !final.plan.some(g => g.t === 'estandarte')) variantes.estandarte = compara(conEstandarte(final, b.deja));
   if (final.nivel.some(x => x.de === 'Trenchtimbre')) variantes.chober = compara(conChober(final));
+  // Los zombis de la Mano: no gastan Espíritu y van en el hueco del comodín
+  if (variantes.zombis) mejoras.push({ n: 'Diez zombis levantados con la Mano de lágrimas negras, en el segundo juego de armas', en: 'Hand of Weeping Black', v: (Math.sqrt((1 + variantes.zombis.andando / 100) * (1 + variantes.zombis.jefe / 100)) - 1) * 100 });
   // Qué vale cada modificador al domar, en la bestia única y en otra cualquiera, partiendo de bestias que no traen ninguno
   const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
   // Cuánto baja el ejército si te separas de él, y si además el enjambre no alcanza a nadie. La presencia llega a 4 metros, más lo que la agrande el árbol

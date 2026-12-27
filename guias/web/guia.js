@@ -8,6 +8,15 @@
   for (const l of listas) { const barra = l.querySelector('.etapas'); barra.hidden = false; barra.addEventListener('click', ev => { const b = ev.target.closest('[data-etapa]'); if (b) { guarda(b.dataset.etapa); muestra(b.dataset.etapa); } }); }
   if (listas.length) muestra(etapas.includes(lee()) ? lee() : etapas[0]);
 })();
+// Las gemas, las de tu tramo. Se empieza por el de tu nivel, si lo has puesto en alguna guía de la clase, y se acuerda de lo que elijas. Sin JavaScript salen los dos
+(() => {
+  const CLAVE = 'aeon-tramo', listas = [...document.querySelectorAll('[data-gemas]')]; if (!listas.length) return;
+  const lee = k => { try { return localStorage.getItem(k); } catch { return null; } }, clase = document.querySelector('.a-tu-nivel')?.dataset.clase;
+  let nivel = 0; try { nivel = JSON.parse(lee('aeon-nivel'))[clase].nivel; } catch {}
+  const muestra = cual => { for (const l of listas) { for (const b of l.querySelectorAll('[data-pon-tramo]')) b.setAttribute('aria-pressed', b.dataset.ponTramo === cual); for (const e of l.querySelectorAll('[data-tramo]')) e.hidden = e.dataset.tramo !== cual; } };
+  for (const l of listas) { const barra = l.querySelector('.etapas'); barra.hidden = false; l.classList.add('con-tramo'); barra.onclick = ev => { const b = ev.target.closest('[data-pon-tramo]'); if (!b) return; try { localStorage.setItem(CLAVE, b.dataset.ponTramo); } catch {} muestra(b.dataset.ponTramo); }; }
+  muestra(lee(CLAVE) || (nivel >= 45 ? 'despues' : 'antes'));
+})();
 // Las gemas de asistencia, por su nombre en español o en inglés, que es como salen en casi todas las guías y tiendas. También se acuerda
 (() => {
   const CLAVE = 'aeon-nombres', botones = [...document.querySelectorAll('[data-nombres]')], nombres = [...document.querySelectorAll('[data-en]')].map(e => ({ e, es: e.textContent }));

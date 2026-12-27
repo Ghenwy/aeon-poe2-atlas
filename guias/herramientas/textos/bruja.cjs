@@ -12,7 +12,7 @@ const NOTA = {
   clerigo: 'Cura a los demás y levanta a los esqueletos caídos. No ataca.',
   bruto: 'Uno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.',
   segador: 'Uno, para que Congregación cuente un tipo más.',
-  guardia: 'Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma.',
+  guardia: 'Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma. Con cuatro en lugar de una, a cambio de alguno de los tuyos, haces {va:guardias} andando y {vj:guardias} contra jefes: la gema es la misma.',
   fanatico: 'Uno, y el que lanza chispas. Está en El templo de Caos, en el acto 3: hay varios con el mismo nombre, y el bueno suelta además una bola grande de rayo azul de vez en cuando. Cuenta como un tipo más para Congregación, así que todos los tuyos pegan algo más. Suma poco, alrededor de un 3 % contra jefes y nada contra grupos: es lo último que tienes que ir a buscar.',
   osamenta: 'Saca constructos de los cadáveres. Cada esqueleto tuyo que cae también deja uno, así que funciona contra jefes.',
   eterno: 'Con la Mano de lágrimas negras no gastan Espíritu, no piden cadáver, no caducan y salen siempre potenciados. Asigna la gema al segundo juego de armas: el juego cambia solo al usarla. Cada uno que levantas te quita un 20 % de tu vida y tu escudo, así que de uno en uno, con el frasco a mano y antes de la pelea. La calidad de la gema sube lo que ganan por ir potenciados.',
@@ -59,6 +59,7 @@ const VASALLO_DE_HIELO = [[13174, 'Va lo primero. El Magus demonio maldice, expo
 const AMANECER1 = 'Compra Amanecer envolvente en cuanto puedas: 100 de Espíritu sin nivel mínimo. Costaba {cuesta:Enfolding Dawn} el {hoy}.', ENJAMBRE10 = 'Nivel 10: Enjambre voraz. ' + REY, TIMBRE16 = 'Nivel 16: Timbre de trinchera en una mano y el cetro en la otra. Pide 31 de Fuerza: con los nodos de atributo la tienes en el punto {fuerza}; antes, si tu equipo lleva algo.';
 // Pasos de la campaña por nivel. Las claves enteras de un objeto salen ya ordenadas
 const MAGO41 = 'Nivel 41: un Mago de tormentas. Ocupa el sitio de uno de tu tropa, y a cambio electrocuta por todos.', UTZAAL = 'Al cruzar el portal del tiempo, al final del acto 3, estás en Utzaal. Captura allí una Guardia vaal de las que tiran granadas', DE_HORMIGA = UTZAAL.replace('allí una', 'allí, con otra gema Vincular espectro, una') + ', y pásale todo el Espíritu de las hormigas.', HORMIGA34 = 'Acto 3: talla Vincular espectro y captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Captura antes de engarzar: sin monstruo, la gema casi no admite asistencias. Pásale todo el Espíritu de los Tiradores: por lo mismo, las hormigas matan bastante más.', AL_PASAR = ' Hazlo al pasar: cuando derrotes a Doryani, el portal se apaga.';
+const GUARDIA43 = UTZAAL + ', aunque no te haga falta hasta los mapas: allí irá suelta entre los tuyos.' + AL_PASAR;
 const MANO26 = 'Nivel 26: compra la Mano de lágrimas negras y ponla en el segundo juego de armas. Engarza Levantar zombi, asígnala a ese juego y levanta los diez, de uno en uno y con el frasco de vida a mano. De cinturón, el Umbilicus Immortalis: con él no pueden morir.';
 const campana = pasos => porNivel({ 2: AMANECER1, 10: ENJAMBRE10, 16: TIMBRE16, 22: 'Primera ascendencia: Vasallo de K\'Tash. Talla Espíritus encolerizados con otra gema de espíritu: hay una segura en la Tumba dorada de La ciudad perdida. Dale al Magus un hechizo de fuego y las calaveras saldrán solas.', 38: 'Segunda ascendencia: Cancerbero leal, tu sabueso.', 41: MAGO41, 52: 'Nivel 52: Clérigo y Bruto.', 66: 'Tercera ascendencia, ya en mapas: Carne alterada.', 75: 'Cuarta ascendencia, hacia el nivel 75: Voluntad de Beidat. Son unos 70 de Espíritu más para la tropa.', ...pasos });
 const DE_ESPERA = { hormiga: 'Tu tropa desde el acto 3 hasta que tengas Guardias. Muerde muy deprisa y cuesta poco. Está en el presente, en las Ruinas de la jungla y en el Yermo infestado: sirve también si el portal del tiempo ya se te ha cerrado.' };
@@ -85,7 +86,7 @@ module.exports = {
         { g: 'Pain Offering', papel: 'El tambor', d: 'La clavas en un guerrero cada 6 segundos en las peleas largas.' },
         { es: 'Cetro de augurio', en: 'Malice', n: 'Opcional, y solo al final', papel: 'Lo que queda por mejorar', d: 'Con todo lo demás hecho, ponlo en lugar del Cetro traqueteante. Da Malicia, un aura sin Espíritu: tu ejército pasa del 5 al 15 % de críticos. A cambio pierdes los dos guerreros, y la ofrenda se clava en otro de tus esqueletos. Haces {va:augurio} andando y {vj:augurio} contra jefes. Quédate con el tuyo si los guerreros son tu tropa.' },
         { es: 'Zombis de la Mano', en: 'Hand of Weeping Black', n: 'Opcional, sin Espíritu', papel: 'Lo más barato que puedes añadir', d: 'Un cetro único que costaba {cuesta:Hand of Weeping Black} el {hoy}. Va en el segundo juego de armas y solo sirve para levantar diez zombis que no caducan; luego vuelves a tu cetro. Ocupan el hueco del comodín. Haces {va:zombis} andando y {vj:zombis} contra jefes. Los que no mueren, Hueste impía y Cortejo fúnebre ya los llevan.' },
-        { ...ESTANDARTE_JEFES('Para hacerles sitio, deja el Clérigo y el Bruto; en Muro de brutos, el Clérigo y el Desgarrador.'), n: 'Opcional, 30 de Espíritu y dos huecos' }
+        { ...ESTANDARTE_JEFES('Para hacerles sitio, deja el Clérigo y el Bruto. En Muro de brutos, el Clérigo y el Desgarrador; en El aquelarre, el Clérigo y las Guardias; en Cortejo fúnebre, el Clérigo y las calaveras.'), n: 'Opcional, 30 de Espíritu y dos huecos' }
       ]
     },
     ascendencias: {
@@ -122,13 +123,13 @@ module.exports = {
   },
   builds: {
     'bruja-zombis': {
-      nombre: 'Los que no mueren', asc: 'Witch1', tipo: 'zombis', prueba: 'propia', tropa: 'Zombis y Guardias vaal', para: 'Vas a por jefes, o acabas de empezar y quieres subir con lo que más pega.',
+      nombre: 'Los que no mueren', asc: 'Witch1', tipo: 'zombis', prueba: 'propia', tropa: 'Zombis y Guardias vaal', para: 'Vas a por jefes, o acabas de empezar y quieres subir con lo que más pega.', empieza: 'Diez zombis que no gastan Espíritu ni caducan desde el nivel 26, sin capturar nada, con un cetro que costaba {cuesta:Hand of Weeping Black}.',
       resumen: '{uds:eterno} zombis que no gastan Espíritu, y {uds:guardia} Guardias vaal con todo el que sobra. Los zombis salen de un cetro único que costaba {cuesta:Hand of Weeping Black} el {hoy}. El truco es no pelear con él: va en el segundo juego de armas, levantas el ejército y vuelves a tu cetro y a tu mazo.',
       uso: 'El 27-12-2026, 86 personajes de nivel 80 o más llevaban la Mano de lágrimas negras. 46 la tienen en el segundo juego de armas, y 40 de ellos, con otro cetro delante: por ellos sabemos que los zombis siguen en pie al cambiar. Solo 4 los juntan con Guardias vaal. El reparto y las cuentas son nuestros.',
       fuentes: [ninja('items=Hand+of+Weeping+Black', 'quién lleva la Mano,', '27-12-2026'), { t: 'poe2db, Mano de lágrimas negras', u: 'https://poe2db.tw/sp/Hand_of_Weeping_Black' }, { t: 'poe2db, Levantar zombi', u: 'https://poe2db.tw/sp/Raise_Zombie' }, { t: 'poe2db, Umbilicus Immortalis', u: 'https://poe2db.tw/sp/Umbilicus_Immortalis' }],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador'], notas: { guardia: GUARDIA + ' Se llevan todo el Espíritu que los zombis no gastan. Disparo múltiple les da dos granadas más.' + DELIBERA('Adaptación al caos') + HYRRI },
       equipo: equipo({ Cinturón: UMBILICUS }, [MANO]),
-      campana: campana({ 1: 'Niveles 1 a 25: Tiradores esqueleto y Exhumar.', 26: MANO26, 43: UTZAAL + '. Pásale el Espíritu de los Tiradores.' + AL_PASAR, 52: 'Nivel 52: Clérigo y Bruto.' }),
+      campana: campana({ 1: 'Niveles 1 a 25: Tiradores esqueleto y Exhumar.', 26: MANO26, 43: UTZAAL + '. Pásale el Espíritu de los Tiradores.' + AL_PASAR + ' ¿Se te ha pasado? Sigue con ellos: con los zombis, en campaña matas más que cualquier ejército de esqueletos.', 52: 'Nivel 52: Clérigo y Bruto.' }),
       mapas: ['Levanta los zombis al entrar, antes del primer grupo. Luego anda a tu paso: las granadas limpian lo pequeño y los zombis alcanzan a lo que aguanta de pie.', '¿Los grupos te llegan encima? Es lo que peor lleva. Cortejo fúnebre es este mismo personaje con parte de las Guardias cambiadas por Magos de escarcha: cambias una gema y ya está.'],
       jefes: ['Zombis en pie, Ofrenda de dolor, orden del Bruto y Exhumar sobre lo que vaya cayendo.', 'Si te caen varios, sepárate antes de volver a levantarlos. Al cambiar de arma te quedas sin el Espíritu del cetro, y las tropas que pagas con él se van hasta que vuelves.', 'Contra un jefe que barre el suelo, el Umbilicus Immortalis: no pueden morir y hacen de muro.'],
       debil: ['No la hemos jugado. Que los zombis sobreviven al cambio de arma lo sabemos por quien los lleva así. Que suban de nivel al volver al cetro bueno, no: contamos que no suben. Si suben, harías {va:suben} andando y {vj:suben} contra jefes.', 'Los zombis van a dos tercios de tu paso. Si cruzas el mapa corriendo, llegas solo.', 'Levantar los {uds:eterno} cuesta casi dos veces y media tu vida y tu escudo juntos. Hazlo antes de la pelea, no durante.', 'Contamos que pegan cuatro quintas partes del tiempo. Aunque fuera una sola de cada cinco, seguiría por delante de Legión vaal contra un jefe.', VIDA]
@@ -201,7 +202,7 @@ module.exports = {
       fuentes: [ninja('skills=Skeletal+Brute'), video('simovQndX4U', 'Barczi, Brutos en el juego final'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador'], notas: { bruto: 'Desde el nivel 52. Todos comparten la orden: un grito de guerra que intimida. Úsala cada 4 segundos contra jefes.' },
       equipo: equipo(),
-      campana: campana({ 1: 'Niveles 1 a 30: Tiradores esqueleto.', 31: 'Nivel 31: Desgarradores mientras esperas.', 52: 'Nivel 52: Clérigo, y cambia todo el Espíritu a Brutos.' }),
+      campana: campana({ 1: 'Niveles 1 a 30: Tiradores esqueleto.', 31: 'Nivel 31: Desgarradores mientras esperas.', 43: GUARDIA43, 52: 'Nivel 52: Clérigo, y cambia todo el Espíritu a Brutos.' }),
       mapas: ['Golpean despacio, y el primer golpe suele bastar. Deja que el enjambre y las calaveras rematen.'],
       jefes: ['Grito, Ofrenda de dolor y Exhumar. Aturden muy rápido: aprovecha para pegar todo lo que tengas.'],
       debil: ['Hasta el nivel 52 no existe: la campaña la haces con otra tropa.', 'Son pocos: cada uno que cae se nota.', VIDA]
@@ -213,7 +214,7 @@ module.exports = {
       fuentes: [ninja('skills=Skeletal+Warrior,Skeletal+Sniper'), video('Lt5RgPlmC0M', 'Action RPG, ejército sin botones'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { guerrero: 'Salen del Cetro traqueteante, no de una gema, así que no gastan hueco. Los dos primeros son gratis. Aquí llevan gemas de daño, no de escudo.', tirador: 'Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre.' },
       equipo: equipo(),
-      campana: campana({ 1: 'Nivel 1: con cualquier Cetro traqueteante ya tienes tu tropa. Mete todo el Espíritu en Guerreros y usa Exhumar sobre los que caigan.', 65: 'En mapas, añade los Tiradores.' }),
+      campana: campana({ 1: 'Nivel 1: con cualquier Cetro traqueteante ya tienes tu tropa. Mete todo el Espíritu en Guerreros y usa Exhumar sobre los que caigan.', 43: GUARDIA43, 65: 'En mapas, añade los Tiradores y la Guardia vaal.' }),
       mapas: ['Anda. La fila ocupa todo el pasillo y tú vas detrás, con los arqueros.', 'Solo con Guerreros mata {va:solos} andando, y {vj:solos} contra jefes. Si no vas a hacer jefes, quita los Tiradores.'],
       jefes: ['Alrededor de un jefe no caben todos: calculamos que unos 24. Por eso el resto del Espíritu va a Tiradores, que no ocupan sitio.', 'Ofrenda de dolor y orden del Bruto.'],
       debil: ['En pasillos estrechos se estorban.', 'Es la que más cuerpos mueve. Si el juego te va a tirones, elige Brutos.', VIDA]
@@ -225,7 +226,7 @@ module.exports = {
       fuentes: [ninja('skills=Skeletal+Reaver'), video('iIHmU6ygE10', 'Nihilus_Ancients, Desgarradores en la 1.0'), video('HH9QTes8VhM', 'Nihilus_Ancients, árbol y subida'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador'], notas: { segador: 'Furia III no se quita nunca: es la que les da furia. Sin ella el ejército baja {quita:segador:Rage III}. Su orden, Enfurecer, también la da, pero les va quitando vida.' },
       equipo: equipo(),
-      campana: campana({ 1: 'Niveles 1 a 30: Tiradores esqueleto.', 31: 'Nivel 31: ya puedes tallar Desgarradores. Cambia toda la tropa de golpe.' }),
+      campana: campana({ 1: 'Niveles 1 a 30: Tiradores esqueleto.', 31: 'Nivel 31: ya puedes tallar Desgarradores. Cambia toda la tropa de golpe.', 43: GUARDIA43 }),
       mapas: ['Anda hacia los grupos, no alrededor. Pegan de cerca, y si pasan cuatro segundos sin golpear empiezan a perder la furia.'],
       jefes: ['Ofrenda de dolor y orden del Bruto. Si el jefe se aleja, llévalos detrás de ti para que no pierdan furia.'],
       debil: ['Contra jefes es de los que menos daño hacen: no caben todos alrededor.', 'Pelean de cerca. Mueren más que los que disparan, y con áreas enormes se nota.', 'Sin nada que golpear no hay furia. Entre grupo y grupo vuelven a empezar.', VIDA]
@@ -237,19 +238,19 @@ module.exports = {
       fuentes: [ninja('skills=Raging+Spirits'), video('1awF_ieNx-s', 'FIDISTI, Fábrica de bombas'), video('2xLQLTvN7mo', 'KadachiPOE2, horda infernal con Inmolar'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { piromano: PIROMANO },
       equipo: equipo(),
-      campana: campana({ 1: 'Niveles 1 a 5: Guerreros del cetro, con todo el Espíritu.', 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.' }),
+      campana: campana({ 1: 'Niveles 1 a 5: Guerreros del cetro, con todo el Espíritu.', 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.', 43: GUARDIA43 }),
       mapas: ['Anda y no te pares. El sabueso prende al grupo y las bombas caen encima.', 'El Magus gasta tu maná. Si te quedas sin él, quítale Bomba de escarcha.'],
       jefes: ['Ofrenda de dolor y Exhumar. El Magus maldice y expone: eso es lo que baja la resistencia al fuego.', 'Contra un jefe quieto, cambia Disparo múltiple II de los Pirómanos por Área concentrada: una bomba en lugar de tres, pero más fuerte.'],
       debil: ['Los jefes finales resisten un 50 % del daño elemental, y aquí hay mucho fuego.', 'Si muere el sabueso, el enemigo se apaga e Inmolar deja de sumar hasta que resucite.', VIDA]
     },
     'bruja-magos': {
       nombre: 'El aquelarre', asc: 'Witch1', tipo: 'esqueletos', prueba: 'publicada', tropa: 'Guerreros y magos', para: 'Quieres guerreros delante y magia detrás.',
-      resumen: '{uds:guerrero} Guerreros con escudo delante. Detrás, {uds:piromano} Pirómanos, {uds:escarcha} Magos de escarcha y un Mago de tormentas. Queman, congelan y electrocutan a la vez, y poco llega hasta ti.',
+      resumen: '{uds:guerrero} Guerreros con escudo delante. Detrás, {uds:escarcha} Magos de escarcha, {uds:piromano} Pirómanos, uno de tormentas y dos Guardias vaal. Queman, congelan y electrocutan a la vez, y poco llega hasta ti.',
       uso: '252 personajes llevan Guerreros y Magos de escarcha a la vez, y 95 de ellos suman Pirómanos. El 73 % son Infernalistas.',
       fuentes: [ninja('skills=Skeletal+Warrior,Skeletal+Frost+Mage'), video('zWk45hkKpdw', 'MinionCasualMaster, ejército con todos los esqueletos'), cc('witch')],
-      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { escarcha: 'Congelan. Su orden, Armadura de hielo, da a tus esbirros un 40 % menos de daño de golpes durante 4 segundos. Con Voluntad del maestro la tienes siempre.', piromano: PIROMANO, guerrero: 'Salen del Cetro traqueteante, así que no gastan hueco. Los dos primeros son gratis. Llevan gemas de daño, no de escudo.' },
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { guardia: 'Dos Guardias vaal del acto 3, en el hueco que en otros ejércitos lleva el Bruto. Con el grupo congelado, sus granadas no fallan.', escarcha: 'Congelan. Su orden, Armadura de hielo, da a tus esbirros un 40 % menos de daño de golpes durante 4 segundos. Con Voluntad del maestro la tienes siempre.', piromano: PIROMANO, guerrero: 'Salen del Cetro traqueteante, así que no gastan hueco. Los dos primeros son gratis. Llevan gemas de daño, no de escudo.' },
       equipo: equipo(),
-      campana: campana({ 1: 'Nivel 1: Guerreros del cetro.', 6: 'Nivel 6: Pirómanos.', 14: 'Nivel 14: un Mago de escarcha.' }),
+      campana: campana({ 1: 'Nivel 1: Guerreros del cetro.', 6: 'Nivel 6: Pirómanos.', 14: 'Nivel 14: un Mago de escarcha.', 43: GUARDIA43, 52: 'Nivel 52: Clérigo.' }),
       mapas: ['Anda despacio. Los Guerreros frenan al grupo y los magos lo deshacen desde ocho metros. Lo que se congela no te pega.'],
       jefes: ['Un jefe no se queda congelado mucho tiempo. Cuenta con Exhumar y con la Ofrenda de dolor.', 'Usa Armadura de hielo justo antes de su golpe fuerte.'],
       debil: ['No quites a los Guerreros: los mismos magos sin nadie delante matan {va:solos} andando y {vj:solos} contra jefes.', 'Los jefes finales resisten un 50 % del daño elemental.', VIDA]
@@ -261,7 +262,7 @@ module.exports = {
       fuentes: [ninja('skills=Skeletal+Sniper'), video('IqjudKet6FA', 'Mynriath, Comandante infernalista'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { tirador: 'Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre. No necesitas su orden, Flecha de gas.' },
       equipo: equipo(),
-      campana: campana({ 1: 'Nivel 1: Tiradores esqueleto y Exhumar. Es tu tropa desde el principio.' }),
+      campana: campana({ 1: 'Nivel 1: Tiradores esqueleto y Exhumar. Es tu tropa desde el principio.', 43: GUARDIA43 }),
       mapas: ['Quédate justo detrás del sabueso y deja que disparen. Si corres, dejan de atacar para seguirte.'],
       jefes: ['Su terreno. Los arqueros no ocupan sitio, así que llena el frente con Exhumar.', 'Ofrenda de dolor y orden del Bruto.'],
       debil: ['Cada flecha da a un enemigo. Andando limpia menos que los demás.', 'Delante solo tienes al sabueso y a dos Guerreros. Si se te echan encima, pásate a Marea de huesos: es la misma tropa con una fila delante.', VIDA]

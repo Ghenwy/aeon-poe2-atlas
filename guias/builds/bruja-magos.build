@@ -2,7 +2,7 @@
  "name": "El aquelarre (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-magos",
- "description": "10 Guerreros con escudo delante. Detrás, 5 Pirómanos, 3 Magos de escarcha y un Mago de tormentas. Queman, congelan y electrocutan a la vez, y poco llega hasta ti. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "10 Guerreros con escudo delante. Detrás, 4 Magos de escarcha, 3 Pirómanos, uno de tormentas y dos Guardias vaal. Queman, congelan y electrocutan a la vez, y poco llega hasta ti. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -746,44 +746,28 @@
    ]
   },
   {
-   "id": "Metadata/Items/Gems/SkillGemSkeletalFrostMage",
+   "id": "Metadata/Items/Gems/SkillGemBindSpectre",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Guardia vaal. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "level_interval": [
     65,
     100
    ],
-   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 65.\nCongelan. Su orden, Armadura de hielo, da a tus esbirros un 40 % menos de daño de golpes durante 4 segundos. Con Voluntad del maestro la tienes siempre.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
+     "id": "Metadata/Items/Gems/SupportGemScattershot",
      "level_interval": [
       1,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemDeceleration",
-     "level_interval": [
-      1,
-      32
+      15
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
+     "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
      "level_interval": [
-      25,
-      32
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
-     "level_interval": [
-      65,
+      16,
       100
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gem/SupportGemMuster",
@@ -810,9 +794,173 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemDecelerationTwo",
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
      "level_interval": [
       45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Desde el nivel 65.\nEspectro: Guardia vaal. Dos Guardias vaal del acto 3, en el hueco que en otros ejércitos lleva el Bruto. Con el grupo congelado, sus granadas no fallan.",
+   "support_skills": [
+    {
+     "id": "Metadata/Items/Gems/SupportGemScattershot",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
+     "level_interval": [
+      16,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalFrostMage",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 65.\nCongelan. Su orden, Armadura de hielo, da a tus esbirros un 40 % menos de daño de golpes durante 4 segundos. Con Voluntad del maestro la tienes siempre.",
+   "support_skills": [
+    {
+     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
+     "level_interval": [
+      1,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChain",
+     "level_interval": [
+      1,
+      15
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChainTwo",
+     "level_interval": [
+      16,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChainTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemDeceleration",
+     "level_interval": [
+      25,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemMuster",
+     "level_interval": [
+      33,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChainThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemDecelerationTwo",
+     "level_interval": [
+      65,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Destreza."
@@ -1030,76 +1178,6 @@
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
-     "level_interval": [
-      55,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
-    }
-   ]
-  },
-  {
-   "id": "Metadata/Items/Gems/SkillGemSkeletalBrute",
-   "additional_text": "Gema de habilidad sin tallar de nivel 13, pestaña Ocultismo.\nUno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.",
-   "support_skills": [
-    {
-     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
-     "level_interval": [
-      1,
-      32
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
-     "level_interval": [
-      45,
-      54
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemColdInfusion",
-     "level_interval": [
-      65,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gem/SupportGemMuster",
-     "level_interval": [
-      33,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
-     "level_interval": [
-      33,
-      44
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
-     "level_interval": [
-      33,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
-     "level_interval": [
-      45,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemMinionMastery",
@@ -1434,7 +1512,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 11 % menos de tiempo para pegarte. A un enemigo suelto le haces un 3 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 7 % menos de tiempo para pegarte. A un enemigo suelto le haces un 2 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   },
   {
    "inventory_id": "Belt1",
@@ -1442,7 +1520,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 11 % menos de tiempo para pegarte. A un enemigo suelto le haces un 3 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 7 % menos de tiempo para pegarte. A un enemigo suelto le haces un 2 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   }
  ]
 }

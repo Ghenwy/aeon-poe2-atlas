@@ -747,7 +747,7 @@
     65,
     100
    ],
-   "additional_text": "Desde el nivel 65.\nEspectro: Guardia vaal. Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma.",
+   "additional_text": "Desde el nivel 65.\nEspectro: Guardia vaal. Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma. Con cuatro en lugar de una, a cambio de alguno de los tuyos, haces un 11 % más andando y un 12 % más contra jefes: la gema es la misma.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",
