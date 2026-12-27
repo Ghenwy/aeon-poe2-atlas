@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -38,7 +38,7 @@ const EQUIPO = [
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
   { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, velocidad y resistencias.' },
   { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. Vale tanto como el casco. Si tu tropa son brutos, desgarradores o guerreros, más adelante busca el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo»: cada golpe alcanza también a los de al lado.' },
-  { ...JOYAS, t: JOYAS.t + ' Tu meta es la Exigencia del Soberano pálido con Afinidad de liderazgo mayor.' }
+  { ...JOYAS, t: JOYAS.t + META }
 ];
 const equipo = (cambios = {}) => EQUIPO.map(o => cambios[o.h] ? { h: o.h, inv: o.inv, ...cambios[o.h] } : o);
 

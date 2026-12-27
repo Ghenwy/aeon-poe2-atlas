@@ -1,6 +1,6 @@
 // Textos del Guerrero. Las tropas, sus asistencias y cuántas caben salen de clases/guerrero.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, cc, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, ninja, cc, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , COLATERAL, porNivel, subir } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = { t: 'Wiki de espectros de Truditoru, Soldado de terracota', u: 'https://poe2spectrewiki.com/terracotta-soldier-details/' };
 
 const NOTA = {
@@ -25,7 +25,7 @@ const equipo = armadura => [
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
   { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, Inteligencia y resistencias.' },
   { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. Vale tanto como el casco.' + COLATERAL },
-  { ...JOYAS, t: JOYAS.t + ' Tu meta es la Exigencia del Soberano pálido con Afinidad de liderazgo mayor.' }
+  { ...JOYAS, t: JOYAS.t + META }
 ];
 const DE_CAMPANA = { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER };
 const TUNICA = { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: DE_CAMPANA, t: 'Hasta +61 de Espíritu. Que sea de escudo de energía puro. Suena raro en un Guerrero, pero es lo que tu árbol multiplica.' };

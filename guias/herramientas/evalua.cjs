@@ -51,8 +51,9 @@ const RUNAS = {
     ['Mazo', 'Greater Rune of Leadership', { ...RAYO, choque: 17 }, '10 % del daño físico de esbirros como rayo adicional, que además electrocuta'], ['Guantes', 'Carved Majesty', { vel: 20, solo: 'comp', mano: 1 }, 'Fervor, 20 % de velocidad, para los compañeros que golpean a lo que has señalado', 1], ['Casco', 'Idol of Ralakesh', { efi: 8 }, '8 % de eficiencia de reserva de esbirros', 1]
   ] }
 };
-// Exigencia del Soberano pálido con Liderazgo mayor y siete piezas con mejoras de esbirros: ya son gigantes, así que sobra Seguimiento gigantesco y su 25 % menos de eficiencia
-const EXIGENCIA = { inc: 18 - 10, vel: -3, efi: 6, vida: 16 };
+/* Exigencia del Soberano pálido con Afinidad de liderazgo superior, en lugar de un zafiro. Lo que da depende de cuántas piezas lleven una mejora de esbirros, y el equipo de referencia lleva seis.
+   La séptima los hace gigantes: sobra Seguimiento gigantesco, con su 25 % menos de eficiencia. Sale de cambiar el Anillo del agarre eterno por otro raro del Génesis */
+const EXIGENCIA = { inc: 18 - 10, vel: -3, efi: 6, vida: 16 }, AGARRE = 'Evergrasping Ring', OTRO_ANILLO = { inc: 30, vel: 9 };
 // Nota de un ejército: media geométrica de lo que hace andando y contra un jefe
 const nota = r => Math.sqrt(r.andando * r.jefe);
 /* Un zafiro perdido en el tiempo hace que las pasivas compradas a su alrededor den algo más. Contamos uno con lo mejor que puede traer: 2 % de daño de esbirros por cada pequeña, y 2 % de velocidad y 12 % de daño crítico por cada notable. Los nodos de atributo no cuentan.
@@ -78,7 +79,8 @@ function evalua(id) {
   const ejercito = Object.fromEntries(Object.entries(b.equipo).map(([e, q]) => [e, calcula(q, etapa[e], p)]));
   const ref = hay ? mide(final, etapa.final) : { andando: 0, jefe: 0 }, base = nota(ref), sube = (q, s = etapa.final) => base ? (nota(mide(q, s)) / base - 1) * 100 : 0;
   const mejoras = base ? [...MEJORAS, ...(final.viales === undefined ? [] : [MARCA_VIAL])].map(([n, x]) => ({ n, v: sube(mezcla(final, lista(x, 'm'))) })) : [], tipo = p.comp ? 'companeros' : 'muertos';
-  if (base && tipo === 'muertos' && etapa.final.G) mejoras.push({ n: 'Exigencia del Soberano pálido con Liderazgo mayor', v: sube({ ...mezcla(final, lista(EXIGENCIA, 'm')), gigante: 1 }, { ...etapa.final, G: 0, Em: etapa.final.Em - 25 }) });
+  const conSeis = mezcla(final, lista(EXIGENCIA, 'm')), exigencia = base && tipo === 'muertos' && etapa.final.G ? { seis: sube(conSeis), siete: sube({ ...mezcla(quita(conSeis, [AGARRE]), lista(OTRO_ANILLO, 'm')), gigante: 1 }, { ...etapa.final, G: 0, Em: etapa.final.Em - 25 }) } : null;
+  if (exigencia) mejoras.push({ n: 'Exigencia del Soberano pálido con Liderazgo superior y siete piezas de esbirros', en: "Pale Sovereign's Demand", desde: 1, v: exigencia.siete });
   const joyas = base ? perdidas(G, seq, etapa.final, s => nota(mide(final, s))) : [];
   if (joyas.length) mejoras.push({ n: `Zafiro perdido en el tiempo en el punto ${joyas[0].punto}, en lugar de uno raro`, v: ((100 + joyas[0].v) / (100 + joyas[0].rara) - 1) * 100 });
   // Prisma de creencia: de 1 a 3 niveles a una sola habilidad. Contamos 2, en la tropa que más los agradece, y que ocupa el hueco de un zafiro raro
@@ -87,10 +89,10 @@ function evalua(id) {
   if (prisma) { const u = TROPAS[prisma.t]; prisma.a = /^Espectro: /.test(u.es) ? 'los espectros' : u.pct ? 'las bestias domadas' : nom(u.en) || u.es; if (prisma.v >= 3) mejoras.push({ n: `Prisma de creencia con +2 a ${prisma.a}, en lugar de un zafiro`, v: prisma.v }); }
   // La gema de linaje que más cambia la cuenta: las tres granadas de Disparo múltiple, sin que pierdan fuerza. Solo donde las Guardias son la tropa gruesa
   const granaderos = base && final.plan.find(g => g.t === 'guardia' && g.n === 'resto'), hyrri = granaderos ? sube({ ...final, plan: final.plan.map(x => x === granaderos ? { ...x, sop: x.sop.map(n => n === 'Multishot II' ? "Hyrri's Draw" : n) } : x) }) : 0;
-  if (hyrri) mejoras.push({ n: 'Tensión de Hyrri en tus Guardias vaal, en lugar de Disparo múltiple II', v: hyrri });
+  if (hyrri) mejoras.push({ n: 'Tensión de Hyrri en tus Guardias vaal, en lugar de Disparo múltiple II', en: "Hyrri's Draw", v: hyrri });
   // Lujuria de Arakaali, en la gema y el hueco donde más cambia la cuenta. Pide que alguien envenene: siempre es el enjambre
   const LUJURIA = "Arakaali's Lust", lujuria = base && final.plan.some(g => TROPAS[g.t].envenena) ? final.plan.filter(g => ASISTENCIAS[LUJURIA].si(TROPAS[g.t])).flatMap(g => (g.sop || []).map((n, i) => ({ en: TROPAS[g.t].es.replace('Espectro: ', ''), quita: nom(n), v: sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, sop: x.sop.map((y, j) => j === i ? LUJURIA : y) } : x) }) }))).sort((a, c) => c.v - a.v)[0] : null;
-  if (lujuria) mejoras.push({ n: `Lujuria de Arakaali en la gema de ${lujuria.en}, si el enemigo junta cinco venenos`, v: lujuria.v });
+  if (lujuria) mejoras.push({ n: `Lujuria de Arakaali en la gema de ${lujuria.en}, si el enemigo junta cinco venenos`, en: LUJURIA, v: lujuria.v });
   // La calidad de cada gema: cuánto baja el ejército si la de esa tropa no tiene ninguna. Solo las que ganan daño con ella y se notan
   const calidad = base ? final.plan.filter(g => TROPAS[g.t].calidad).map(g => ({ t: g.t, v: -sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, factor: (x.factor || 1) / TROPAS[g.t].calidad } : x) }) })).filter(x => x.v >= 5) : [];
   const conChoque = (q, choque) => choque === undefined ? q : { ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, choque } } }, propio = ((final.enemigo || {}).siempre || {}).choque;
@@ -107,7 +109,7 @@ function evalua(id) {
   const alDomar = final.plan.some(g => g.mods) ? (() => { const pel = final.plan.map(g => ({ ...g, mods: [] })), v0 = nota(mide({ ...final, plan: pel }, etapa.final)), en = (t, k) => (nota(mide({ ...final, plan: pel.map(g => g.t === t ? { ...g, mods: [k] } : g) }, etapa.final)) / v0 - 1) * 100; return Object.entries(MODS).map(([k, m]) => ({ es: m.es, en: m.en, t: m.t, unica: en('sargento', k), otra: en('carronero', k) })).sort((a, c) => c.unica - a.unica); })() : null;
   // Nota del ejército en una etapa con otro equipo: con ella se ordena la lista de la compra
   const notaEn = (e, q) => nota(mide(q, etapa[e]));
-  return { id, alDomar, joyas, prisma, hyrri, lujuria, calidad, etapa, notaEn, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
+  return { id, alDomar, joyas, prisma, exigencia, hyrri, lujuria, calidad, etapa, notaEn, sin, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
 // El mismo ejército con cada ascendencia de la clase, sobre 100. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {

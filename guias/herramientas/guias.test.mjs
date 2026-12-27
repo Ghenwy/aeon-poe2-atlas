@@ -353,6 +353,17 @@ test('cada clase dice qué hacer con lo que atraviesa el escudo', () => {
   for (const f of readdirSync(join(RAIZ, 'clases'))) { const h = lee('clases/' + f); if (h.includes('id="aguante"')) assert.match(h, f === 'druida.html' ? /los dos últimos atraviesan el escudo/ : /Dos viales más[\s\S]{0,60}atraviesan el escudo de energía/, f); }
 });
 
+// Pasó: la meta de todas las guías, una joya de 29 divinos, pide siete piezas con mejoras de esbirros. Se daba por hecho que las llevabas, y eran seis
+test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son las que faltan', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{deEsbirros}, C] = (await Promise.all(['./lista-equipo.cjs', './contenido.cjs'].map(f => import(f)))).map(m => m.default); let n = 0;
+  for (const [id, b] of Object.entries(C.builds)) {
+    const joya = b.equipo.find(o => /Exigencia/.test(o.t || '')); if (!joya) continue; const piezas = b.equipo.filter(o => o.inv); n++;
+    assert.match(joya.t, /Afinidad de liderazgo superior[\s\S]*pide siete piezas con mejoras de esbirros, y con esta lista llevas seis/, id); assert.equal(piezas.filter(deEsbirros).length, 6, id);
+    if (/La séptima es otro anillo raro del Génesis/.test(joya.t)) assert.ok(piezas.some(o => o.u === 'Evergrasping Ring'), id);
+  }
+  assert.equal(n, 23); for (const o of [{u: 'Bones of Ullr'}, {u: 'Evergrasping Ring'}]) assert.equal(deEsbirros(o), false, o.u);
+});
+
 // Con qué cuenta la cifra de Lujuria de Arakaali, y cómo se comprueba en partida
 test('Lujuria de Arakaali sale con su condición donde alguien envenena', () => {
   let n = 0; for (const f of readdirSync(join(RAIZ, 'clases'))) for (const s of lee('clases/' + f).match(/<section class="bloque" id="[\w-]+-mejoras">[\s\S]*?<\/section>/g) || []) if (s.includes('Lujuria de Arakaali')) { n++; assert.match(s, /si el enemigo junta cinco venenos/, f); assert.match(s, /Va en el hueco de [A-ZÁ]/, f); assert.match(s, /no lo hemos visto en partida/, f); }
