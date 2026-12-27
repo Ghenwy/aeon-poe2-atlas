@@ -29,7 +29,7 @@ const nombreEn = (x, e) => `<${e} data-va="${x.va}" data-en="${h(x.en)}">${h(x.e
 const engarces = (gemas, id) => `<div class="ancho"><h4>Tus gemas</h4><ul class="engarces">${gemas.map(g => `<li data-va="${g.va}"><b data-en="${h(g.en)}">${h(g.es)}</b>${g.sop.map(x => nombreEn(x, 'span')).join('')}</li>`).join('')}</ul><p class="menor">${CABEN.map(([va, t]) => `<span data-va="${va}">${t}</span>`).join('')} Van por orden: si te faltan huecos, pon las primeras. <a href="#${id}-gemas">Qué hace cada una y con qué se talla</a></p></div>`;
 /* Sale solo con JavaScript: sin él, está todo en la tabla de arriba y en «Cómo se juega» */
 function aTuNivel(b) {
-  if (!b.nivel) return ''; const { clase, dia, cifras, defensas, ejercito, sinCruzar, gemas, pasos, objetos } = b.nivel, primera = ejercito.find(f => f.filas.length);
+  if (!b.nivel) return ''; const { clase, dia, cifras, defensas, ejercito, salen, sinCruzar, gemas, pasos, objetos } = b.nivel, primera = ejercito.find(f => f.filas.length);
   const filas = distintas(ejercito, sinCruzar);
   const fila = f => f.filas.length ? `${cara(f)}<p>${tropa(f)}</p>${donde(f, sinCruzar[f.nivel])}<p class="menor">${f.espiritu ? `<b>${f.espiritu}</b> de Espíritu: ${deDonde(f)}` : 'No gastan Espíritu'}. Desde el nivel ${f.nivel}.</p>` : `<p>Hasta el nivel ${primera.nivel} peleas tú. Entonces ${/^\S+s /.test(primera.filas[0].es) ? 'llegan los' : 'llega'} ${h(primera.filas[0].es)}.</p>`;
   return `<section class="bloque a-tu-nivel" id="${b.id}-nivel" data-clase="${clase}" data-dia="${dia}" data-puntos="${b.ruta.length}" data-defensas="${h(defensas.join('|'))}" data-cifras="${h(JSON.stringify(cifras))}" hidden><h3>A tu nivel</h3>
@@ -37,6 +37,7 @@ function aTuNivel(b) {
 <p class="menor origen"></p>
 <div class="ahora-mismo"><div><h4>Qué toca</h4><ol class="toca">${pasos.map(x => `<li data-n="${x.n}">${h(x.t)}${/(primera|segunda|tercera|cuarta) ascendencia/i.test(x.t) ? ` <a href="../manual.html#pruebas">Dónde se hace la prueba</a>` : /\bcompra /i.test(x.t) ? ' <a href="../manual.html#comprar">Dónde se compra</a>' : /forja tu ropa/i.test(x.t) ? ' <a href="#forja">Cómo se hace</a>' : /captura un Fanático/i.test(x.t) ? ' <a href="../espectros.html#fanatico-de-la-chispa">Cuál es y cómo se llega</a>' : ''}</li>`).join('')}</ol></div>
 <div><h4>Tu ejército</h4>${filas.map(f => `<div class="tropa-de" data-n="${f.nivel}">${fila(f)}</div>`).join('')}</div>
+<div class="ancho" data-va="${primera.nivel}-${cifras.length}"><h4>Cómo sale cada uno</h4><ul class="salen">${salen.map(x => `<li data-va="${x.va}">${h(x.es)}</li>`).join('')}</ul></div>
 <div><h4>Tú</h4><p class="tu"></p><button type="button" class="enlace" data-ver>Verlo en el árbol</button></div>
 <div><h4>Qué llevar</h4>${Object.entries(objetos).map(([e, l]) => `<ul class="llevar" data-etapa="${e}">${l.map(o => `<li data-n="${o.n}">${h(o.es)} <small>−${o.pierde}&nbsp;%</small></li>`).join('')}</ul>`).join('')}<p class="menor">Lo que pierde tu ejército sin cada pieza. <a href="#${b.id}-objetos">Todos los objetos</a></p></div>
 ${engarces(gemas, b.id)}</div></div></section>`;

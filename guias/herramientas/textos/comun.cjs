@@ -115,4 +115,22 @@ const FUENTES = [
 const porNivel = pasos => Object.entries(pasos).map(([n, t]) => ({ n: +n, t }));
 /* El cinturón que piden, para el final, las cinco guías de ejércitos de Maxroll. Solo sirve a quien pega cuerpo a cuerpo, así que la frase y sus cifras las pone colateral(), en genera-web.cjs */
 const COLATERAL = '{colateral}';
-module.exports = { META, PICA, FORJA, FORJA53, MAS_GOLPES, LEALTAD, ROMIRA, HYRRI, DELIBERA, REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, NACIENTE, ATRAVIESAN, AL_CAOS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, SEÑAL_JEFES, AUGURIO, PROPIAS };
+/* Quién saca a cada tropa que no te sigue siempre, o que no sale de una gema tuya. Pasó: «Tu ejército» ponía las calaveras de la Infernalista y no decía que las saca su Magus.
+   LOS_DEMAS vale para el resto: cada una se activa una vez y revive */
+const COMO_SALE = {
+  enjambre: 'El Enjambre voraz sale de ti en cuanto hay enemigos. Lo activas una vez.',
+  espiritus: 'Los Espíritus encolerizados los saca tu Magus demonio, el mago que te da la primera ascendencia: lanza él solo los hechizos de fuego que le engarces, también mientras andas.',
+  sabueso: 'El Sabueso infernal te lo da la ascendencia, y te sigue siempre.',
+  eterno: 'Los Zombis los levantas tú con la Mano de lágrimas negras, una vez en cada mapa.',
+  osamenta: 'Exhumar lo lanzas tú sobre los caídos. Es para los jefes: andando no hace falta.',
+  acometida: 'Cada enemigo que muere con tu señal puesta deja un lobo de Acometida.',
+  kelari: 'El Engaño de Kelari te lo da la ascendencia. Lo lanzas tú, y explota donde apuntes.',
+  artilleria: 'Fuego de apoyo te lo da la ascendencia. Dispara donde señales, y solo cuando se lo ordenas.',
+  estandarte: 'El Estandarte de guerra se carga con tus golpes, y lo plantas tú.',
+  arma: 'Manifestar arma te la da la ascendencia: es una copia de tu maza y pelea sola.',
+  oso: 'El Protector salvaje te lo da la ascendencia, y te sigue siempre.',
+  lobazmeri: 'El Lobo azmeriano sale de la Efigie de Sylvan, y te sigue siempre.',
+  recipiente: 'El Recipiente de espíritu sale de tu armadura, Guardián olvidado, y te sigue siempre.',
+  protector: 'El Protector de la Llama te lo da la ascendencia, y te sigue siempre.'
+}, LOS_DEMAS = 'Los demás te siguen siempre: los activas una vez y, si caen, vuelven solos.';
+module.exports = { COMO_SALE, LOS_DEMAS, META, PICA, FORJA, FORJA53, MAS_GOLPES, LEALTAD, ROMIRA, HYRRI, DELIBERA, REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, NACIENTE, ATRAVIESAN, AL_CAOS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, SEÑAL_JEFES, AUGURIO, PROPIAS };

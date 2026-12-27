@@ -2,11 +2,13 @@
    cifras: de 1 a 90, el punto de la ruta, tu vida y lo que protege la ropa de esa clase, blanca y buena. Vacía mientras el personaje no sigue esta ruta
    ejercito: la cuenta de «¿Vas bien?» en todos los niveles hasta mapas, y las de mapas y del final. objetos: por etapa, de más a menos daño, con el nivel desde el que se llevan
    gemas: qué va engarzado a cada nivel. va: los niveles en que se lleva cada habilidad y cada una de sus asistencias, como «1-21 58-90». Las asistencias, por orden de importancia */
-const { NOMBRE, pasivas, defensas } = require('./defensa.cjs'), { subida, deEtapa, deMapas, CUARTA, TRAS_EL_PORTAL, espera } = require('./subida.cjs'), { builds } = require('./plan-calculo.cjs'), { TRAMOS, elige, sube } = require('./equipo.cjs'), { desde } = require('./atributos.cjs'), gema = require('./fuente-gemas.cjs'), nom = require('./nombres.cjs'), { captura } = require('./mejores-espectros.cjs');
+const { NOMBRE, pasivas, defensas } = require('./defensa.cjs'), { subida, deEtapa, deMapas, CUARTA, TRAS_EL_PORTAL, espera } = require('./subida.cjs'), { builds } = require('./plan-calculo.cjs'), { TRAMOS, elige, sube } = require('./equipo.cjs'), { desde } = require('./atributos.cjs'), gema = require('./fuente-gemas.cjs'), nom = require('./nombres.cjs'), { captura } = require('./mejores-espectros.cjs'), { COMO_SALE, LOS_DEMAS } = require('./textos/comun.cjs');
 const HASTA = 90, ETAPAS = { campana: 1, mapas: 65, final: 87 }, SUBIENDO = Array.from({ length: ETAPAS.mapas - 1 }, (_, i) => i + 1), K = ['A', 'V', 'E'];
 const TODOS = Array.from({ length: HASTA }, (_, i) => i + 1), rangos = l => l.reduce((r, n) => { const u = r.at(-1); if (u && u[1] === n - 1) u[1] = n; else r.push([n, n]); return r; }, []).map(r => r.join('-')).join(' ');
 // Los niveles en que una tropa está en tu ejército
 const cuando = (ejercito, t) => TODOS.filter(n => ejercito.findLast(f => f.nivel <= n).filas.some(f => f.t === t));
+// Quién saca a cada tropa, y en qué niveles la llevas
+const salen = ejercito => [...Object.entries(COMO_SALE).map(([t, es]) => ({ es, va: rangos(cuando(ejercito, t)) })), { es: LOS_DEMAS, va: rangos(TODOS.filter(n => ejercito.findLast(f => f.nivel <= n).filas.some(f => !COMO_SALE[f.t]))) }].filter(x => x.va);
 /* Las criaturas que hay que ir a buscar en cada ejército, para que PathFinder avise al entrar en su zona: dónde están, en inglés como en su tabla, en qué niveles se llevan y si se capturan o se doman.
    paso: solo hace el papel de otra hasta que llega la buena. Una sin zonas no está en la campaña */
 function capturas(ejercito) {
@@ -42,7 +44,7 @@ function aTuNivel(b, ropa) {
   const pieza = (f, e) => ({ n: Math.max(f.nivel || 1, ETAPAS[e], clase === 'Huntress' && f.en === 'Enfolding Dawn' ? 1 : monta), es: f.es, pierde: f.pierde });
   const ejercito = [...subida(b.id, b.ev.seq, SUBIENDO), ...deMapas(b.id, b.ev, ETAPAS.mapas), deEtapa(b.id, b.ev, 'final', ETAPAS.final)];
   return {
-    clase, dia, cifras, defensas: con.map(k => NOMBRE[k].toLowerCase()), ejercito, sinCruzar: sinCruzar(b, ejercito), gemas: gemas(b, ejercito, monta), pasos: b.t.campana,
+    clase, dia, cifras, defensas: con.map(k => NOMBRE[k].toLowerCase()), ejercito, salen: salen(ejercito), sinCruzar: sinCruzar(b, ejercito), gemas: gemas(b, ejercito, monta), pasos: b.t.campana,
     objetos: Object.fromEntries(Object.keys(ETAPAS).map(e => [e, b.lista[e].filas.filter(f => f.clase !== 'engarce' && f.pierde && !f.lujo).map(f => pieza(f, e))]))
   };
 }

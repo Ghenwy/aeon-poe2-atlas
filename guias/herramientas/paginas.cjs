@@ -96,6 +96,8 @@ ${porEtapas(filas)}${b.sinChober ? `
 function ejercito(b, C) {
   const e = b.ev.ejercito; if (!b.hay) return '';
   return `<section class="bloque" id="${b.id}-ejercito"><div class="por-etapas">${Object.keys(ETAPA).map(k => { const x = e[k]; return `<div class="etapa"><h4>${ETAPA[k][0]}</h4><p class="menor">${ETAPA[k][1](b.ev.N1, b.equipo[k].espiritu.some(x => x.de === CUARTA.de))}</p><dl><div><dt>Espíritu</dt><dd>${num(x.espiritu)}</dd></div><div><dt>Nivel de gema</dt><dd>${x.nivel}</dd></div></dl><ul class="tropas">${x.filas.filter(f => f.uds).map(f => `<li>${retrato(f.t, '../')}<b>${f.uds}</b><span>${h(f.es)}${f.gasto ? `<span class="menor">${f.gasto} de Espíritu</span>` : ''}</span></li>`).join('')}</ul></div>`; }).join('')}</div>
+<h4>Cómo sale cada uno</h4>
+<ul class="lista">${b.nivel.salen.map(x => `<li>${h(x.es)}</li>`).join('')}</ul>
 ${niveles(b)}</section>`;
 }
 const sostener = (b, C) => `<section class="bloque" id="${b.id}-espiritu">${espiritu(b, C)}

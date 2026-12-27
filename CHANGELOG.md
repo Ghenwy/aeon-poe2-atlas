@@ -2,6 +2,12 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Quién saca a cada tropa
+
+### Guías
+
+- **Cada ejército dice cómo sale cada uno de los suyos**, en «A tu nivel» y en «Tu ejército»: los que te siguen siempre, los que salen solos, los que te da la ascendencia o un objeto y los que levantas tú. Un lector preguntó quién invoca a los Espíritus encolerizados de [Cortejo fúnebre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-cortejo): los saca el Magus demonio de la Infernalista, y la lista no lo decía.
+
 ## 27-12-2026 · El Druida señala a su presa
 
 ### Guías
