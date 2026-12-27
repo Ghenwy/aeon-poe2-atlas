@@ -217,6 +217,18 @@ test('ningún paso manda usar una habilidad que a ese nivel todavía no se puede
   for (const id of conFicha) for (const p of ficha(id).pasos) for (const [es, n] of nivel) if (new RegExp(`(?<!\\p{L})${es}(?!\\p{L})`, 'u').test(p.t)) { assert.ok(n <= p.n, `${id}, nivel ${p.n}: ${es} es de nivel ${n}`); vistas++; }
   assert.ok(vistas > 100, `solo ${vistas}`);
 });
+// Pasó: la lista ponía los Espíritus encolerizados y no decía que los saca el Magus, y un lector preguntó quién los invoca
+test('«Cómo sale cada uno» dice quién saca a cada tropa que no te sigue siempre, y quién te la da si no la tallas', () => {
+  const NO_SIGUEN = /^(Enjambre voraz|Espíritus encolerizados|Exhumar|Zombi|Acometida|Engaño de Kelari|Fuego de apoyo|Estandarte de guerra|Manifestar arma)$/; let vistas = 0, dadas = 0;
+  for (const id of conFicha) {
+    const html = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), trozo = s => html.split(`id="${id}-${s}"`)[1].split('</section>')[0], frases = [...trozo('ejercito').split('Cómo sale cada uno')[1].split('</ul>')[0].matchAll(/<li>([^<]+)/g)].map(m => m[1]);
+    assert.deepEqual([...trozo('nivel').split('class="salen"')[1].split('</ul>')[0].matchAll(/<li data-va="[\d -]+">([^<]+)/g)].map(m => m[1]), frases, id); assert.match(frases.at(-1), /^Los demás te siguen siempre/, id);
+    const tropas = new Set(Object.values(ventana.ATLAS.builds[id].ejercito).flatMap(x => x.filas.filter(f => f.uds).map(f => f.es)));
+    for (const es of tropas) if (NO_SIGUEN.test(es)) { assert.ok(frases.some(f => f.includes(es)), `${id}: ${es}`); vistas++; }
+    for (const [, es, quien] of trozo('gemas').matchAll(/<h5><b>([^<]+)<\/b> <span class="en">[^<]+<\/span><\/h5><p class="coste">Lo da (?:la|el) ([^,]+), sin Espíritu/g)) if (tropas.has(es)) { assert.ok(frases.some(f => f.includes(es) && f.includes(quien)), `${id}: ${es}, de ${quien}`); dadas++; }
+  }
+  assert.ok(vistas > 40 && dadas > 12, `solo ${vistas} y ${dadas}`);
+});
 // Pasó: contaba el Espíritu de Ignagduk desde el 37, y su zona es de nivel 40. Las zonas y lo que da cada jefe, de los datos de PathFinder. Se admite entrar un nivel antes
 test('el Espíritu de cada jefe cuenta desde el nivel de su zona', () => {
   const modulo = (f, n) => new Function(`${readFileSync(join(RAIZ, '../pathfinder/src', f), 'utf8')};return ${n}`)(), Areas = modulo('areas.js', 'Areas'), jefes = [...readFileSync(join(RAIZ, '../pathfinder/src/permanents.js'), 'utf8').matchAll(/\{act:\d,zone:'(\w+)',[^}]*?type:'spirit',value:(\d+)/g)].map(m => [Areas.level(m[1]), +m[2]]), hasta = n => jefes.filter(x => x[0] <= n).reduce((s, x) => s + x[1], 0);
