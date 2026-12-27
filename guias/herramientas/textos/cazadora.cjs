@@ -73,7 +73,7 @@ module.exports = {
       intro: 'Una bestia conserva hasta cuatro de los modificadores que tenía al domarla. Esto es lo que sube el daño de todo tu ejército cada uno, si partes de bestias que no traen ninguno. Los números van de un ejército al otro.',
       pasos: [
         'Domar bestia rodea al animal de espíritus durante unos segundos. Tienes que matarlo mientras le duran. Cada bestia necesita su propia gema, y el nivel de la bestia lo pone la gema: da igual en qué zona la encuentres.',
-        'Un jefe sale sin modificadores. Se los dan las tablillas que añaden uno a los monstruos únicos, y Hegemonía cruel. Con tres o cuatro puestas, el gorila sale con tres o cuatro al azar.',
+        'Un jefe sale sin modificadores. Se los dan las tablillas que pones en el mapa: las que añaden uno a los monstruos únicos, y Hegemonía cruel, que es una tablilla única. Con tres o cuatro puestas, el gorila sale con tres o cuatro al azar.',
         'Para el aura, HelmBreaker recomienda en Maxroll el campamento del Yermo infestado, en el acto 3. Junto al punto de control salen una o dos bestias raras. Desactiva a tus esbirros para que no las maten, mira qué traen y reaparece en el punto de control hasta que salga la buena.',
         'Si dos bestias tienen la misma aura, solo cuenta una.'
       ]

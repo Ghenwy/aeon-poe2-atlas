@@ -20,7 +20,9 @@ const REGLAS = [
   ['He', /^(\d+)% increased maximum Energy Shield$/], ['Hv', /^(\d+)% increased Evasion Rating$/], ['Ha', /^(\d+)% increased Armour$/], ['Vi', /^(\d+)% increased maximum Life$/],
   ['Fu', /^\+(\d+) to (?:Strength|Strength and (?:Dexterity|Intelligence)|all Attributes)$/], ['De', /^\+(\d+) to (?:Dexterity|Strength and Dexterity|Dexterity and Intelligence|all Attributes)$/],
   ['Pc', /^(\d+)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill$/], ['Pe', /^(\d+)% increased Effect of Puppet Master$/], ['Pm', /^\+(\d+) maximum stacks of Puppet Master$/],
-  ['Hk', /^(\d+)% increased Armour, Evasion and Energy Shield while your Companion is in your Presence$/]
+  ['Hk', /^(\d+)% increased Armour, Evasion and Energy Shield while your Companion is in your Presence$/],
+  // Remanentes: lo que dan, que salga otro, que lo den dos veces y desde cuánto más lejos se recogen. Solo cuentan para quien reparte llamas a su ejército
+  ['Rf', /^Remnants you create have (\d+)% increased effect$/], ['Ro', /^(\d+)% chance to create an additional Remnant$/], ['Rd', /^(\d+)% chance for Remnants you create to grant their effects twice$/], ['Rr', /^Remnants can be collected from (\d+)% further away$/]
 ];
 const DOBLE = [['Ha', 'Hv', /^(\d+)% increased Armour and Evasion Rating$/], ['Hv', 'He', /^(\d+)% increased Evasion Rating and Energy Shield$/]];
 function lee(n) {

@@ -66,10 +66,10 @@ test('A character without a single passive is told its first one, not the next o
   const druid=answer({text:after('Druida',3)});
   assert.deepEqual([druid.state,druid.who.name,druid.who.level,druid.done,druid.free],['ready','Druida',3,0,2]);
   assert.equal(druid.now[0].point,1);
-  const monk=answer({text:after('Monje',2)});
-  assert.deepEqual([monk.state,monk.who.name],['guideless','Monje']);
+  const shadow=answer({text:after('Sombra',2)});
+  assert.deepEqual([shadow.state,shadow.who.name],['guideless','Sombra']);
   // The profile of the guide knows better who is playing.
-  assert.deepEqual([answer({text:after('Monje',2),hero:'85944171f73967e8'}).who.name,answer({text:before,hero:'af63dc4c8601ec8c'}).state],['Bruja','nobody']);
+  assert.deepEqual([answer({text:after('Sombra',2),hero:'85944171f73967e8'}).who.name,answer({text:before,hero:'af63dc4c8601ec8c'}).state],['Bruja','nobody']);
 });
 
 test('Nobody is sent to a part of the tree that their ascendancy has not opened yet',()=>{
@@ -87,8 +87,8 @@ test('Nobody is sent to a part of the tree that their ascendancy has not opened 
 
 test('A character known only in part, without a guide or without passives says so',()=>{
   assert.equal(answer({text:log('Bruja',31,witch.slice(0,30),12)}).whole,false);
-  const none=answer({text:log('Monje',9,witch.slice(0,3))});
-  assert.deepEqual([none.state,none.who.name],['guideless','Monje']);
+  const none=answer({text:log('Sombra',9,witch.slice(0,3))});
+  assert.deepEqual([none.state,none.who.name],['guideless','Sombra']);
   assert.ok(none.classes.includes('Bruja'));
   assert.equal(answer({text:''}).state,'nobody');
 });

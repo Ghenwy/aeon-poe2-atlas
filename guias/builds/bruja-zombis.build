@@ -2,7 +2,7 @@
  "name": "Los que no mueren (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis",
- "description": "12 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: el 26-12-2026 costaban 3 orbes exaltados y un orbe exaltado o menos. En campaña matan un 39 % más andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
+ "description": "12 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: el 27-12-2026 costaban 3 orbes exaltados y un orbe exaltado o menos. En campaña matan un 39 % más andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -653,7 +653,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",

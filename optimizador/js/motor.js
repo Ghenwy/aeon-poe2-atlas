@@ -15,8 +15,8 @@ function Motor(arbol, tablas) {
 // Busca el mejor conjunto conectado de pasivas para una build y el orden de compra.
 const { grafo, suma, lee } = require('./arbol.cjs'), { prepara, JOYA } = require('./ejercito.cjs'); const L = Math.log;
 /* Qué defensa tuya cuenta en cada clase. En casi todas, el escudo de energía: sus pasivas están al lado de las de esbirros, así que es lo que menos ejército cuesta y lo que más te protege (lo mide defensa.cjs).
-   La Cazadora es la excepción: sus compañeros están junto a la evasión, y para llegar al escudo cruza media rueda. Sombra, Monje y Duelista, sin estudiar a fondo, reparten a medias */
-const escudo = s => s.He || 0, DEFENSA = { Witch: escudo, Sorceress: escudo, Druid: escudo, Warrior: escudo, Mercenary: escudo, Ranger: escudo, Huntress: s => s.Hv || 0, Monk: s => .6 * ((s.He || 0) + (s.Hv || 0)), Shadow: s => .6 * ((s.He || 0) + (s.Hv || 0)), Duelist: s => .6 * ((s.Ha || 0) + (s.Hv || 0)) };
+   La Cazadora es la excepción: sus compañeros están junto a la evasión, y para llegar al escudo cruza media rueda. Sombra y Duelista, sin estudiar a fondo, reparten a medias */
+const escudo = s => s.He || 0, DEFENSA = { Witch: escudo, Sorceress: escudo, Druid: escudo, Warrior: escudo, Mercenary: escudo, Ranger: escudo, Monk: escudo, Huntress: s => s.Hv || 0, Shadow: s => .6 * ((s.He || 0) + (s.Hv || 0)), Duelist: s => .6 * ((s.Ha || 0) + (s.Hv || 0)) };
 /* Utilidad de una suma de pasivas, en logaritmos: 0,01 equivale a un 1 % más. La mitad del daño es lo que mata andando y la otra mitad, lo que hace contra un jefe.
    b: equipo y plan de una etapa. p: { wVida, wRes, wRev, wArea, wDef } pesan el aguante de los esbirros, su área y tu defensa; soloDano los quita */
 function utilidad(b, p, clase, soloDano = false) {
@@ -86,7 +86,9 @@ const REGLAS = [
   ['He', /^(\d+)% increased maximum Energy Shield$/], ['Hv', /^(\d+)% increased Evasion Rating$/], ['Ha', /^(\d+)% increased Armour$/], ['Vi', /^(\d+)% increased maximum Life$/],
   ['Fu', /^\+(\d+) to (?:Strength|Strength and (?:Dexterity|Intelligence)|all Attributes)$/], ['De', /^\+(\d+) to (?:Dexterity|Strength and Dexterity|Dexterity and Intelligence|all Attributes)$/],
   ['Pc', /^(\d+)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill$/], ['Pe', /^(\d+)% increased Effect of Puppet Master$/], ['Pm', /^\+(\d+) maximum stacks of Puppet Master$/],
-  ['Hk', /^(\d+)% increased Armour, Evasion and Energy Shield while your Companion is in your Presence$/]
+  ['Hk', /^(\d+)% increased Armour, Evasion and Energy Shield while your Companion is in your Presence$/],
+  // Remanentes: lo que dan, que salga otro, que lo den dos veces y desde cuánto más lejos se recogen. Solo cuentan para quien reparte llamas a su ejército
+  ['Rf', /^Remnants you create have (\d+)% increased effect$/], ['Ro', /^(\d+)% chance to create an additional Remnant$/], ['Rd', /^(\d+)% chance for Remnants you create to grant their effects twice$/], ['Rr', /^Remnants can be collected from (\d+)% further away$/]
 ];
 const DOBLE = [['Ha', 'Hv', /^(\d+)% increased Armour and Evasion Rating$/], ['Hv', 'He', /^(\d+)% increased Evasion Rating and Energy Shield$/]];
 function lee(n) {
@@ -153,11 +155,20 @@ function conAuras(b, plan) {
   const auras = [...new Set(plan.flatMap(g => g.mods || []))].map(n => MODS[n]).filter(m => m.aura), animan = plan.map(g => TROPAS[g.t]).filter(u => u.anima); if (!auras.length && !animan.length) return b;
   return { ...b, vel: [...(b.vel || []), ...auras.filter(m => m.aura.vel).map(m => ({ de: m.es, n: m.aura.vel }))], incFis: [...(b.incFis || []), ...auras.filter(m => m.aura.incFis).map(m => ({ de: m.es, n: m.aura.incFis }))], extra: [...(b.extra || []), ...animan.map(u => ({ de: u.es, n: u.anima, como: 'fis' }))] };
 }
+/* Llamas de Chayula. Cada una que recoges da un 7 % del daño como caos durante 8 segundos, hasta diez a la vez, y con la Máscara hueca o Remanentes altruistas se lo da a los aliados que tengas cerca.
+   Cuántas recoges es lo menos seguro: contamos dos de cada tres con el alcance de Elección de poder y Remanentes armónicos II, y más con las pasivas que lo suben. Quien las juega dice que así mantiene las diez.
+   Cuántas hay encendidas de media: las que recoges en 8 segundos, contando que llegan al azar y que se pierden las que pasan de diez */
+const LLAMA = { da: 7, dura: 8, tope: 10, coge: .523 }, encendidas = m => { let p = Math.exp(-m), junta = 0, r = 0; for (let k = 0; k < LLAMA.tope; k++) { junta += p; r += 1 - junta; p *= m / (k + 1); } return r; };
+const llamas = (l, S) => {
+  if (!l) return null; const coge = 1 - Math.exp(-LLAMA.coge * (1 + (l.alcance + (S.Rr || 0)) / 100)), n = encendidas(LLAMA.dura / l.cada * (1 + (l.otra + (S.Ro || 0)) / 100) * (1 + (S.Rd || 0) / 100) * coge), da = LLAMA.da * (1 + (l.efecto + (S.Rf || 0)) / 100);
+  return { n, da, coge, suma: n * da * (l.parte || 1) };
+};
 /* Prepara el cálculo de una build y devuelve una función que lo resuelve para una suma de pasivas S. Es la misma cuenta que usa el buscador de árboles.
    b: { nivel, espiritu, pctEspiritu, efi, masEfi, inc, incOrden, vel, extra, mas, limite, cd, arma, fuerza, destreza, crit, danoCrit, gloria } son listas [{de, n, solo?}] con lo que da el equipo y la ascendencia.
       extra: gana n % del daño como otro tipo: como = 'cao' si no se dice; base = 'fis' si solo cuenta el daño físico. enemigo: { siempre, jefe }: lo que le hacen tu ascendencia y tus maldiciones.
       plan: [{ t: tropa, n: número | 'resto', pagados: sin las unidades que regala un cetro, sop: asistencias, mods: modificadores de una bestia domada, uso, nivel: el de su gema, si no es de esbirros, ordenes, usaOrdenes: qué parte de sus órdenes le das, manos, maldice }] en orden de prioridad.
       estandarte: { mas, vel, dura, larga, pide, gloria }: el de guerra, que solo cuenta contra jefes. Lo que da a los ataques, segundos que dura, lo que lo alarga su asistencia, la gloria que pide, 100 si no se dice, y la que gana por segundo antes de los aumentos de la lista gloria.
+      llamas: { cada: segundos entre una y otra, efecto, otra y alcance: lo que ya dan la gema, sus asistencias y la ascendencia, parte: las que son moradas, si no son todas }.
       furia: la Furia que mantienes sin hacer nada. viales: huecos de vial vacíos, para el Flujo sagrado.
       perfil.golpeas: contra jefes pegas tú, y cuentan las pasivas que piden haber golpeado hace poco.
       perfil.joyaCrit: aumento del daño crítico de esbirros que llevan tus joyas en lugar de resistencias. Solo cuenta para quien pasa del 5 % de crítico de todos.
@@ -179,26 +190,27 @@ function prepara(b, perfil = {}) {
       unidades: u.unico ? (g.uds || (typeof u.unidades === 'function' ? u.unidades(nv) : u.unidades) || 1) + a.limite : 0, limite: u.temporal && !u.porBarrera ? tot(b.limite) : null, vida: tot(b.vida, vale), cd: base.cd + a.cd, topeCd: u.topeOrden ? u.topeOrden(nv) : 1e9, masOrden: a.masOrden, dex: u.dex || 0, fue: u.fue || 0, golpeOrden: g.ordenes ? p.ordenGolpe * g.ordenes : 0, dpsOrden: p.ordenDps * (g.usaOrdenes || 0), empala: { andando: aA.empala, jefe: a.empala }, ritmo: (u.ataque ? p.ritmo * a.velMas : 0) * uso * a.extrae, ritmoCd: (u.ataque ? p.ritmoCd : 0) * uso * a.extrae };
   });
   return function resuelve(S = {}, detalle = false) {
-    const At = 5 * (S.At || 0), fue = base.fue + (S.Fu || 0) + (perfil.fuerza ? At : 0), dex = base.dex + (S.De || 0) + (perfil.destreza ? At : 0), J = Math.min(JOYA.tope, S.J || 0), ti = titiritero(S, perfil.mandos), furia = tot(b.furia) && tot(b.furia) + (S.Fm || 0), gig = S.G || b.gigante ? 1.2 : 1;
+    const At = 5 * (S.At || 0), fue = base.fue + (S.Fu || 0) + (perfil.fuerza ? At : 0), dex = base.dex + (S.De || 0) + (perfil.destreza ? At : 0), J = Math.min(JOYA.tope, S.J || 0), ti = titiritero(S, perfil.mandos), furia = tot(b.furia) && tot(b.furia) + (S.Fm || 0), gig = S.G || b.gigante ? 1.2 : 1, ll = llamas(b.llamas, S), kl = ll ? ll.suma : 0;
     const total = red((base.esp * (1 + (base.pct + (S.Sp || 0)) / 100) + (S.Spf || 0) + 40 * Math.max(0, Math.min(6 - (b.viales ?? 6), S.Cv || 0))) * (b.masEspiritu || 1)); const band = estandarte(plan.some(g => g.t === 'estandarte') && b.estandarte, S, base.gloria); let libre = total, andando = 0, jefe = 0, bulto = 0, suelo = 0; const E = { andando: [0, 0, 0], jefe: [0, 0, 0] }; const filasD = detalle ? [] : null;
     // Empalar guarda un 30 % del golpe físico y lo cobra el siguiente golpe de otra tropa: [daño guardado, golpes que empalan, golpes que cobran]
-    const apunta = (n, f, dano, golpes) => { const x = E[n]; if (f.empala[n]) { x[0] += dano * f[n].fis * f.empala[n]; x[1] += golpes; } else x[2] += golpes; }, cobra = ([, a, c]) => Math.min(1, c / Math.max(1e-9, a));
+    const conLlamas = r => r.m + r.cao * kl, fisico = r => kl ? r.fis * r.m / conLlamas(r) : r.fis;
+    const apunta = (n, f, dano, golpes) => { const x = E[n]; if (f.empala[n]) { x[0] += dano * fisico(f[n]) * f.empala[n]; x[1] += golpes; } else x[2] += golpes; }, cobra = ([, a, c]) => Math.min(1, c / Math.max(1e-9, a));
     for (const f of filas) { const { u, g, k } = f, efi = u.ajena ? 1 : (1 + (f.efi + (S.E || 0) - (S.Em || 0) + k * (S.Ke || 0)) / 100) * f.masEfi, coste = red((f.pct ? total * f.pct / 100 : f.coste) / efi), gratis = g.pagados ? 0 : u.gratis || 0;
       let grupos = u.unico ? 1 : g.n === 'resto' ? ent(libre / Math.max(1, coste)) + gratis : g.n, gasto = Math.max(0, grupos - gratis) * coste, parte = 1;
       // Lo que no cabe se queda fuera. En modo fino cuenta solo la parte que se puede pagar
       if (gasto > libre + 1e-6) { if (u.unico) { if (!b.fino) { if (detalle) filasD.push({ t: g.t, es: u.es, en: u.en, sop: g.sop || [], uds: 0, coste, gasto: 0, andando: 0, jefe: 0, orden: 0, guarda: [0, 0] }); continue; } gasto = Math.max(0, libre); parte = gasto / coste; } else { grupos = ent(Math.max(0, libre) / coste) + gratis; gasto = Math.max(0, grupos - gratis) * coste; } } libre -= gasto;
       const uds = u.unico ? f.unidades * parte + (f.limite === null ? 0 : f.limite + (S.Tl || 0)) : grupos;
       const inc = (S.D || 0) + JOYA.inc * J + k * (S.Kd || 0) + ruido * (S.Do || 0) + (S.Fd || 0) * furia + f.fue * fue, vel = (S.S || 0) + JOYA.vel * J + (u.hechizo ? (S.Sc || 0) - (S.Scm || 0) : (S.Sa || 0) - (S.Sam || 0) + (u.ataque ? (S.Fs || 0) * Math.floor(furia / 5) : 0)) + k * (S.Ks || 0) + f.dex * dex, kx = k * (S.Kx || 0), crit = critico(f.pc, S.C, f.danoCrit + (u.critico || debil ? (perfil.joyaCrit || 0) * J : 0), f.critBase, f.critPor);
-      const mult = (r, i) => (r.m + r.cao * ((S.Xe || 0) * f.tE + (S.Xf || 0) * f.tF + kx)) * (1 + (i + ((S.Dp || 0) + base.incFis) * r.fis) / 100) * (gig > 1 ? 1.2 : f.gig) * crit;
+      const mult = (r, i) => (conLlamas(r) + r.cao * ((S.Xe || 0) * f.tE + (S.Xf || 0) * f.tF + kx)) * (1 + (i + ((S.Dp || 0) + base.incFis) * fisico(r)) / 100) * (gig > 1 ? 1.2 : f.gig) * crit;
       const quieto = f.manos ? 0 : (f.mix * (1 + (f.velQ + vel) / 100) * f.velMas + f.fijo) * mult(f.andando, f.incQ + inc) * uds, alza = u.ataque && band.parte ? b.estandarte : null, pega = perfil.golpeas ? S.X || 0 : 0, golpea = v => f.mix * (1 + (f.vel + vel + 3 * ti + v) / 100) * f.velMas + f.fijo, todo = (alza ? golpea(0) * (1 - band.parte) + golpea(alza.vel * band.k) * (1 + alza.mas * band.k / 100) * band.parte : golpea(0)) * mult(f.jefe, f.inc + inc + pega) * uds;
       const orden = f.golpeOrden || f.dpsOrden ? (f.golpeOrden + f.dpsOrden * Math.min(1 + (f.cd + (S.Cd || 0)) / 100, f.topeCd) * uds) * mult(f.jefe, f.inc + inc + pega + 10 * ti + base.incOrden + (S.Dc || 0) + (perfil.tipos || 0) * (S.Dt || 0)) * f.masOrden * (alza ? 1 + alza.mas * band.k / 100 * band.parte : 1) : 0;
       if (!f.manos) apunta('andando', f, quieto, (f.ritmo * (1 + (f.velQ + vel) / 100) + f.ritmoCd) * uds); apunta('jefe', f, todo, (f.ritmo * (1 + (f.vel + vel + 3 * ti) / 100) + f.ritmoCd) * uds);
       andando += quieto; jefe += todo + orden; if (u.bulto) { bulto += u.bulto * uds * f.uso; suelo += todo; }
-      if (detalle) filasD.push({ t: g.t, manos: f.manos, es: u.es, en: u.en, sop: g.sop || [], uds: Math.round(uds), coste, gasto, andando: quieto, jefe: todo, orden, suelo: !!u.bulto, guarda: [f.manos ? 0 : quieto * f.andando.fis * f.empala.andando, todo * f.jefe.fis * f.empala.jefe], vida: Math.round(f.p.vida * (1 + (f.vida + (S.L || 0) + k * (S.Kl || 0)) / 100) * gig), inc: Math.round(f.inc + inc), vel: Math.round(f.vel + vel), efi: Math.round((efi - 1) * 100) }); }
+      if (detalle) filasD.push({ t: g.t, manos: f.manos, es: u.es, en: u.en, sop: g.sop || [], uds: Math.round(uds), coste, gasto, andando: quieto, jefe: todo, orden, suelo: !!u.bulto, guarda: [f.manos ? 0 : quieto * fisico(f.andando) * f.empala.andando, todo * fisico(f.jefe) * f.empala.jefe], vida: Math.round(f.p.vida * (1 + (f.vida + (S.L || 0) + k * (S.Kl || 0)) / 100) * gig), inc: Math.round(f.inc + inc), vel: Math.round(f.vel + vel), efi: Math.round((efi - 1) * 100) }); }
     // Alrededor de un jefe no cabe un número cualquiera de esqueletos cuerpo a cuerpo
     const cA = cobra(E.andando), cJ = cobra(E.jefe), cabe = Math.min(1, CORRO / Math.max(1e-9, bulto)); andando += E.andando[0] * cA; jefe += E.jefe[0] * cJ - suelo * (1 - cabe);
     if (detalle) for (const x of filasD) { const [a, j] = x.guarda; x.andando = Math.round(x.andando + a * cA); x.jefe = Math.round(x.jefe * (x.suelo ? cabe : 1) + j * cJ + x.orden); x.orden = Math.round(x.orden); delete x.guarda; delete x.suelo; }
-    return detalle ? { nivel, nivelEsbirro: 2 * nivel, espiritu: total, libre, clases, enemigo: { andando: ESC.andando.e, jefe: ESC.jefe.e }, filas: filasD, andando: Math.round(andando), jefe: Math.round(jefe) } : { andando, jefe };
+    return detalle ? { ...(ll ? { llamas: ll } : {}), nivel, nivelEsbirro: 2 * nivel, espiritu: total, libre, clases, enemigo: { andando: ESC.andando.e, jefe: ESC.jefe.e }, filas: filasD, andando: Math.round(andando), jefe: Math.round(jefe) } : { andando, jefe };
   };
 }
 // Una tropa que no cabe no cuenta para Congregación ni le hace nada al enemigo: se repite la cuenta sin ella y su fila se queda a cero
@@ -322,13 +334,13 @@ const NIVEL_GEMA = [1, 1, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64],
    comprobado el 26-12-2026 con las 291 que poe2db reparte entre las dos. La pestaña sale de esas mismas páginas, y solo están las que usan las guías */
 const DE_ESPIRITU = [4, 8, 14], PESTAÑA = {
   Ocultismo: ['Spectre: {0}', 'Skeletal Sniper', 'Skeletal Arsonist', 'Skeletal Frost Mage', 'Skeletal Reaver', 'Skeletal Storm Mage', 'Skeletal Cleric', 'Skeletal Brute', 'Raise Zombie', 'Unearth', 'Pain Offering', 'Bone Offering', 'Despair', 'Ravenous Swarm', 'Raging Spirits', 'Blasphemy'],
-  Primalismo: ['Wolf Pack', 'Oil Barrage', 'Devour'], Lanza: ['Tame Beast'], Elemental: ['Living Bomb', 'Flame Wall', 'Elemental Weakness', 'Frost Bomb'], Maza: ['Earthshatter'], Espada: ['Intimidate'], 'Arco o Bastón': ['Freezing Mark'], 'Espada o Ballesta': ['War Banner', 'Defiance Banner']
+  Primalismo: ['Wolf Pack', 'Oil Barrage', 'Devour'], Lanza: ['Tame Beast'], Elemental: ['Living Bomb', 'Flame Wall', 'Elemental Weakness', 'Frost Bomb'], Maza: ['Earthshatter'], Bastón: ['Falling Thunder', 'Storm Wave'], Espada: ['Intimidate'], 'Arco o Bastón': ['Freezing Mark'], 'Espada o Ballesta': ['War Banner', 'Defiance Banner']
 };
 const sinTallar = en => { const nivel = nivelGema(desde(en)), pestaña = Object.keys(PESTAÑA).find(p => PESTAÑA[p].includes(en)); if (!pestaña) throw Error(en + ': falta en qué pestaña se talla'); return { de: DE_ESPIRITU.includes(nivel) ? 'espíritu' : 'habilidad', nivel, pestaña }; };
 // El atributo de una asistencia. Cada una que engarzas pide 5, y las de todas tus habilidades se suman
 const color = a => { const g = gema(a); return K.find(k => g[PARTE[k]]) || null; };
 // La gema de la que sale una tropa. Lo que dan el cetro, el arma o la ascendencia no se talla y no pide nada. El estandarte se deja a nivel 4: lo que da no crece con el nivel, y sus 13 de Fuerza y Destreza ya los tienes
-const DE_BALDE = new Set(['guerrero', 'sabueso', 'oso', 'lobazmeri', 'recipiente', 'kelari', 'artilleria', 'estandarte']), deTropa = t => { const u = TROPAS[t]; return DE_BALDE.has(t) ? null : /^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.pct ? 'Tame Beast' : u.en; };
+const DE_BALDE = new Set(['guerrero', 'sabueso', 'oso', 'lobazmeri', 'recipiente', 'protector', 'kelari', 'artilleria', 'estandarte']), deTropa = t => { const u = TROPAS[t]; return DE_BALDE.has(t) ? null : /^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.pct ? 'Tame Beast' : u.en; };
 /* Los días de la campaña que piden atributos antes de tiempo: a nivel 10, el Enjambre voraz, y el día en que se cuelga el arma de subir, el Timbre, el Cetro de augurio y las gemas que ya se pueden llevar.
    cambio: { nivel, puntos: los que se tienen entonces, deCero: si ese día se devuelven los de antes, luego: { gemas, nivel, puntos }, las que ya se podrían llevar y para las que ese día el árbol no llega }. monta marca el día del ejército. Sin esto, la Fuerza que piden las asistencias del acto 4 se lleva los primeros nodos y falta Inteligencia para los espectros */
 const CETRO = { F: 12, I: 25 }, dias = (habilidades, equipo, { nivel = 22, puntos = 26, deCero, luego } = {}) => {

@@ -2,7 +2,7 @@
  "name": "Marea de huesos (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-guerreros",
- "description": "12 Guerreros con escudo caminan delante y 8 Tiradores disparan por encima. El Guerrero es la tropa de ataque más barata y bloquea un 30 % de los golpes. De los ejércitos de esqueletos, es de los que más daño hacen a los jefes. Parche 1.0.1, revisada el 26-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "12 Guerreros con escudo caminan delante y 8 Tiradores disparan por encima. El Guerrero es la tropa de ataque más barata y bloquea un 30 % de los golpes. De los ejércitos de esqueletos, es de los que más daño hacen a los jefes. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -699,7 +699,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",

@@ -2,7 +2,7 @@
  "name": "El zoo (Cazadora, Caminante espiritual)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html#cazadora-zoo",
- "description": "Un oso, un lobo azmeriano, un recipiente de espíritu, un gorila, un saqueador, una hormiga y 8 lobos, con el enjambre por encima. Cinco cosas distintas les suben el daño a todos a la vez, y ninguna la lanzas tú. Parche 1.0.1, revisada el 26-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "Un oso, un lobo azmeriano, un recipiente de espíritu, un gorila, un saqueador, una hormiga y 8 lobos, con el enjambre por encima. Cinco cosas distintas les suben el daño a todos a la vez, y ninguna la lanzas tú. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Huntress2",
  "passives": [
   {
@@ -811,7 +811,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",

@@ -1,0 +1,121 @@
+// Textos del Monje. Las tropas, sus asistencias y cuántas caben salen de clases/monje.cjs: aquí solo va lo que se cuenta de ellas.
+// Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
+const { REY, ninja, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
+const MAXROLL = { t: 'Maxroll, ejército de esbirros con Acólito de Chayula', u: 'https://maxroll.gg/poe2/build-guides/minion-army-acolyte-of-chayula-build-guide' }, SUBIR = { t: 'PoE Vault, subir de Acólito con esbirros', u: 'https://www.poe-vault.com/poe2/monk/acolyte-of-chayula/chaos-minion-leveling-build' };
+const ACOLITOS = ninja('class=Acolyte+of+Chayula&allskills=Selfless+Remnants&spiritgems=Ravenous+Swarm', 'Acólitos que reparten sus llamas', '27-12-2026');
+
+const NOTA = {
+  protector: 'Pelea con las habilidades de bastón que le engarces, y cada una distinta le sube el daño un 20 %. Las dos primeras son esas: Rayo atronador pega de cerca y Ola de tormenta llega a 8 metros. Déjalas a nivel 10, que piden 37 de Destreza: a nivel 20 pedirían 86, y tu ejército solo ganaría un 2 %. Lealtad no es para él, es para ti: se queda con un 10 % de cada golpe que te den. Desde el nivel 65, Compensación de Romira hace lo mismo y te devuelve en vida el doble de lo que se queda. La mitad de la gente le pone Asalto giratorio y Campana de tempestad: dan muchos golpes seguidos, y como los datos no dicen cuántos, no podemos compararlos.'
+};
+// Las llamas salen de la ascendencia. baja: con la Máscara hueca, en los tres primeros actos. alta: Potencia hace el papel de Resonancia hasta el nivel 55
+const LLAMAS = { g: 'Into the Breach', grupo: 'nucleo', n: 'La da la ascendencia, sin Espíritu', aux: ['Selfless Remnants', 'Harmonic Remnants II', 'Abundant Remnants II', 'Remnant Resonance'], baja: ['Harmonic Remnants II', 'Remnant Potency', 'Abundant Remnants I'], alta: ['Selfless Remnants', 'Harmonic Remnants II', 'Abundant Remnants II', 'Remnant Resonance', 'Remnant Potency'],
+  nota: 'Enciéndela y no la apagues. Cada segundo y pico sale una llama a tu alrededor, a menos de 9 metros, y espera 25 segundos en el suelo. La que recoges da un 7 % del daño como caos durante 8 segundos, y caben diez a la vez. Con todo lo que las sube aquí, cada una da un {llama} %. Contamos que recoges tres de cada cuatro y que mantienes unas {llamas}. Resonancia retrasa su efecto 5 segundos: mientras no pares de recoger, ni lo notas. Hasta el nivel 55, en lugar de Remanentes altruistas, la Máscara hueca.' };
+const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'Más de la mitad del daño de tu ejército es de caos, y esta maldición quita un 49 % de resistencia a nivel 20. En ninguna otra guía rinde tanto. Úsala contra lo duro.' };
+const CAPTURA = 'Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Captúrala antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Sube con su gema: no hace falta volver a por ella. Aquí no lleva Peso ni Empalar: solo suben el daño físico, y las llamas dan caos.' + DELIBERA('Brutalidad II') + HYRRI;
+
+// Los campos están explicados en textos/bruja.cjs. contado: de cuándo son sus porcentajes de uso, si no son los del resto de guías
+const CONTADO = { fecha: '27-12-2026', poblacion: 124034 };
+const EQUIPO = [
+  { h: 'Mano principal', inv: 'Weapon1', u: 'Trenchtimbre', es: 'Timbre de trinchera', t: TIMBRE + RUNA + ULTIMA },
+  { h: 'Mano secundaria', inv: 'Offhand1', es: 'Cetro de augurio raro', base: ['Omen Sceptre'], t: '+4 al nivel de esbirros, Espíritu aumentado y daño de aliados. ' + AUGURIO + ' Engarza Ídolos del primate: 40 % de daño de aliados cada uno. Para que quepan dos hace falta una base excepcional.' },
+  { h: 'Casco', inv: 'Helm1', es: 'Raro con +2 a esbirros', desde: 55, antes: { u: 'The Hollow Mask', es: 'Máscara hueca', t: 'La pieza que hace posible esta guía. Con ella, lo que recoges les llega también a tus aliados: sin ella, las llamas son solo tuyas. Costaba {cuesta:The Hollow Mask} el {hoy}. Trae además Dones del bosque, que hace salir flores: cada una recarga tus frascos y tus viales. Quita un 10 % de cada resistencia elemental, y da un 15 % menos de daño físico y un 13 % de resistencia al caos.' }, t: 'El día que talles Remanentes altruistas, la máscara sobra: cámbiala por este. El resto, resistencias y escudo de energía. Engarza un Ídolo de Ralakesh: 8 % de eficiencia de reserva. Es caro: déjalo para el final.' },
+  { h: 'Armadura', inv: 'BodyArmour1', es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu. Que sea de escudo de energía puro, no de evasión: es lo que multiplica tu árbol.' },
+  { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Escudo de energía, resistencias y los atributos que te falten.' },
+  { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %.' },
+  { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Desde mapas lleva la unción: la misma que eligen tres de cada cuatro Acólitos con ejército. Además del daño, tus llamas llegan más lejos.' },
+  { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
+  { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, resistencias y los atributos que te falten.' },
+  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. Vale tanto como el casco.' },
+  { ...JOYAS, t: JOYAS.t + ' Si una trae área de presencia, mejor: tus llamas llegan a más tropas. Tu meta es la Exigencia del Soberano pálido con Afinidad de liderazgo mayor.' }
+];
+const ACOLITO = [
+  [50098, 'Va lo primero. Desde hoy salen llamas a tu alrededor, de tres colores. Las moradas dan daño; las rojas absorben un 20 % de la vida máxima, y las azules, un 20 % del maná. Con la Máscara hueca puesta, las recoges tú y valen también para los tuyos.'],
+  [52395, 'Te deja elegir una de tres. Coge Elección de poder: todas las llamas salen moradas. Además dan un 50 % más y se recogen desde un 50 % más lejos.'],
+  [18826, 'Un maestro que pelea a tu lado con las habilidades de bastón que le engarces. No gasta Espíritu, y con Lealtad se lleva parte de tus golpes.'],
+  [59759, 'Esta es para ti. Duplica tu resistencia al caos, sube su tope a 85 y hace que un 20 % del daño físico te llegue como caos. La llevan 98 de cada 100 Acólitos con ejército.']
+];
+
+module.exports = {
+  NOTA,
+  clase: {
+    n: 'Monje', en: 'Monk', lema: 'Ve llamas que nadie más ve. Las recoge andando, y es su ejército el que arde.',
+    builds: ['monje-llama'],
+    nucleo: {
+      intro: 'Un Monje pelea solo, y su árbol empieza lejos de las pasivas de esbirros. Pero el Acólito de Chayula ve las llamas de la fisura, y quien recoge una pega más fuerte. Hay dos maneras de que les lleguen a tus tropas: un casco que no cuesta casi nada, desde el principio, y una gema de asistencia, desde el acto 5. Así que tu trabajo es andar y recoger. El suyo, arder.',
+      piezas: [
+        { g: 'Into the Breach', papel: 'Las llamas', d: 'La razón de esta guía. Cada llama que recoges da a los aliados que tengas cerca parte de su daño otra vez, como caos, durante 8 segundos. Se acumulan hasta diez. Sin ellas, tu ejército haría {va:apagadas} andando y {vj:apagadas} contra jefes.' },
+        { es: 'Máscara hueca', en: 'The Hollow Mask', n: 'Un casco único, desde nivel 5', papel: 'El atajo', d: 'Lo que recoges les llega también a tus aliados. Las guías que hay de este ejército esperan a la gema del acto 5. Con la máscara, tus tropas arden desde la primera ascendencia. Costaba {cuesta:The Hollow Mask} el {hoy}. En cuanto talles Remanentes altruistas, cámbiala: al final harías {va:mascara} que con un casco que suba los niveles de tus esbirros.' },
+        { t: 'protector', papel: 'El maestro', d: 'Lo único que invoca el propio Monje. Pelea con bastón, no gasta Espíritu y para algunos golpes por ti. Su daño es poco, {sin:protector}: lo que vale es tenerlo delante.' },
+        { t: 'enjambre', papel: 'El verdugo', d: 'Nadie puede apuntarle ni matarlo, y rompe la armadura del enemigo. Y remata: a los raros, cuando les queda un 10 % de vida; a los jefes, un 5 %. Sin él pierdes {sin:enjambre} del daño.' },
+        { es: 'Runa de liderazgo mayor', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tu ejército gana un 10 % de su daño físico como rayo y electrocuta solo: según nuestras cuentas, algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Mientras dura, todos hacen un 20 % más.' },
+        { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus granaderos pasan del 5 al 15 %.' },
+        { g: 'Despair', papel: 'Tu mano contra jefes', d: 'Lo único que lanzas tú. Con tanto daño de caos, es la maldición que toca.' },
+        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Aquí no lo contamos, porque nuestro Monje va sin esqueletos. Tú decides.' },
+        ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran.')
+      ]
+    },
+    ascendencias: {
+      intro: 'El mismo ejército con cada ascendencia. 100 es el mejor de esta tabla. Cada número junta a partes iguales lo que mata andando y lo que hace contra un jefe.',
+      columnas: [['acolito', 'Acólito de Chayula'], ['invocador', 'Invocador'], ['marcial', 'Artista marcial']],
+      textos: [
+        ['Acólito de Chayula', 'La de esta guía. No habla de esbirros, pero sus llamas doblan el daño de quien las recibe, y trae a su Protector.'],
+        ['Invocador', 'A pesar del nombre, no invoca nada: llama a los elementos para sus propios golpes. Y su pasiva de Espíritu te lo da por la armadura que lleves, a cambio de quitarte el del cetro, el amuleto y todo lo demás. Con eso te cabe menos de la mitad del ejército.'],
+        ['Artista marcial', 'Golpes, guantes y posturas. Todo es para quien pega con sus manos. A un aliado no le llega nada.']
+      ]
+    },
+    // Los campos están explicados en defensa.cjs
+    defensa: {
+      ropa: 'E', frente: 'VE',
+      intro: 'Con escudo de energía puro, y no con la mezcla de evasión y escudo que pide tu clase. La ruta pasa por las pasivas de escudo, que están al lado de las de esbirros: lo multiplica por {por:45} en campaña y por {por:65} desde mapas. Frente a la ropa mezclada, aguantas {golpes} golpes corrientes y el mayor que sobrevives es {mayor}.',
+      bastante: 'De los cien Acólitos con ejército de más nivel, seis de cada diez llevan escudo, y la mitad de esos pasa de 7.000. Los demás van con evasión y vida. La vida se queda corta en todos: la mitad no llega a 1.800.',
+      orden: [
+        ['Resistencias', RESISTENCIAS],
+        ['Resistencia al caos', 'Aquí te sale a mitad de precio. Con Regalo de Chayula cuenta doble y su tope es 85: con un 43 % en la ropa ya estás. Y como un 20 % de cada golpe físico te llega como caos, al tope esos golpes te quitan un 14 % menos.'],
+        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA + ' Con la máscara puesta, las flores que recoges lo recargan.'],
+        ['Lealtad en tu Protector', 'Se queda con un 10 % de cada golpe que te den. Si cae, vuelve solo a los pocos segundos.'],
+        ['Convalecencia', CONVALECENCIA + 'A nivel 4 solo pide 21 de Inteligencia. {gema}'],
+        ['Fuera el anillo', AGARRE + '{anillo}'],
+        ['Una armadura rara en campaña', CON_ESCUDO],
+        ['Guardián prismático', PRISMA]
+      ],
+      no: 'Las llamas rojas curan, y con Elección de vida saldrían todas así. No la cojas: con Remanentes altruistas curarían a tus tropas, no a ti, y perderías la mitad del daño.'
+    },
+    fuera: {
+      intro: 'Hemos medido más tropas con las mismas llamas, el mismo árbol y el mismo equipo. Se quedan fuera, y por qué.',
+      lista: [
+        ['Fanáticos de caos', 'Los que mejor le van al personaje, y lo que Maxroll pone en mapas. Salen en El templo de Caos y lanzan Chispa. Su daño depende de cuántas chispas acierten, y eso no sabemos medirlo: por eso no van aquí. Si te atraen, el resto de la guía te vale igual.'],
+        ['Hormigas pálidas', 'Las del <a href="../espectros.html#hormiga-del-acto-6">Nexo de pesadilla</a>, que le van como anillo al dedo a quien sueña despierto. Hacen algo más de una cuarta parte menos, y además se alejan: si no están cerca cuando recoges una llama, no les llega. Ya son el ejército del <a href="druida.html#druida-hormiguero">Druida</a>, de la <a href="exploradora.html">Exploradora</a> y de la <a href="hechicera.html">Hechicera</a>.'],
+        ['Demonios de la fisura', 'Lo más suyo que podría capturar. Solo salen en mapas, y hay que atarlos mientras la fisura sigue abierta. Medimos los que había: el mejor no llega a una cuarta parte de una Guardia vaal por el mismo Espíritu.'],
+        ['Una bestia domada', 'Casi cuatro de cada diez Acólitos con ejército llevan un Cosechador de plaga domado que arde con Legión infernal. Es una sola bestia que quema la pantalla entera, no un ejército. Y ocupa el sitio del Protector: los dos son compañeros, y sin Relación de confianza solo cabe uno.'],
+        ['Heraldo, Arconte e Ilusión del vacío', 'El resto de la ascendencia. Todo funciona con los golpes que das tú.']
+      ]
+    }
+  },
+  builds: {
+    'monje-llama': {
+      nombre: 'La llama morada', asc: 'Monk3', tipo: 'espectros', prueba: 'propia', tropa: 'Guardias vaal en llamas', para: 'Quieres un ejército fuerte desde la campaña y que andar sirva para algo más que llegar.',
+      resumen: '{uds:guardia} Guardias vaal, un maestro con bastón y un enjambre, ardiendo todos con las llamas que recoges tú. Hacen el doble de daño que sin ellas.',
+      uso: 'En la clasificación hay 16.356 Acólitos. Unos 400 reparten sus llamas, y 113 de ellos llevan además el Enjambre voraz. Casi todos mandan esqueletos o una bestia. Las Guardias, y la máscara para subir, son cosa nuestra.',
+      fuentes: [ACOLITOS, MAXROLL, DB('Into_the_Breach', 'Hacia la fisura'), DB('The_Hollow_Mask', 'Máscara hueca'), DB('Selfless_Remnants', 'Remanentes altruistas'), DB('Keeper_of_the_Flame', 'Protector de la Llama'), GRANADERO, LUGO, SUBIR],
+      contado: CONTADO, ascendencia: ACOLITO, extras: [LLAMAS, MALICIA, DESESPERACION], subida: ['hormiga'], notas: { guardia: CAPTURA },
+      equipo: EQUIPO,
+      campana: porNivel({
+        1: 'Niveles 1 a 21: sube con tu bastón. Palma mortal acaba con los que están a punto de caer y te da cargas de poder; Rayo atronador las gasta. Los puntos del árbol, cerca de tu inicio: luego los devuelves.',
+        2: 'Antes del nivel 22, compra Amanecer envolvente y la Máscara hueca. La primera da 100 de Espíritu sin nivel mínimo, y la segunda pide nivel 5. Hasta ese día no las necesitas.',
+        6: 'Nivel 6: Campana de tempestad. Pide cuatro golpes seguidos. Plántala delante de lo que más aguante y pégale: cada golpe la hace sonar.',
+        10: 'Nivel 10: Enjambre voraz. ' + REY + ' Pide 21 de Inteligencia y empiezas con 11: búscala en el equipo o en dos nodos de atributo.',
+        22: 'Nivel 22, primera ascendencia: Soñar despierto. Devuelve tus puntos al Encapuchado, que cobra en oro, y empieza la ruta de esta guía desde el punto 1. El principio es largo: hasta el punto {primera} solo da atributos.',
+        23: 'Ese día deja el bastón por Timbre de trinchera y un Cetro de augurio, y ponte la máscara. {dia} Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.',
+        34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.',
+        38: 'Segunda ascendencia: Sueños lúcidos, con Elección de poder. Todas las llamas pasan a ser moradas.',
+        43: 'Al final del acto 3, en la Biblioteca de Kamasa, captura una Guardia vaal de las que tiran granadas. Desde hoy, todo el Espíritu para ellas.',
+        55: 'Acto 5: con la primera gema de asistencia sin tallar de nivel 5, talla Remanentes altruistas. Engárzala en Hacia la fisura y cambia la máscara por un casco con niveles de esbirros.',
+        66: 'Tercera ascendencia: La orden de los protectores. Engárzale a tu Protector dos habilidades de bastón.', 75: 'Cuarta ascendencia, hacia el nivel 75: Regalo de Chayula.'
+      }),
+      mapas: ['Anda y recoge llamas. No vayas a por todas: pasa por encima de las que te pillen de camino.', 'Recógelas con tu ejército al lado: solo le llegan a quien esté cerca de ti, a unos 4 metros y medio.', 'Las granadas botan y estallan al segundo y medio. Párate un momento a la entrada de cada grupo y deja que vengan.'],
+      jefes: ['Desesperación lo primero.', 'Da vueltas alrededor del jefe. Las llamas esperan 25 segundos en el suelo, así que siempre hay alguna cerca.', 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.'],
+      debil: ['Sin probar en partida. El daño base de los espectros sí coincide con medidas del juego: ver el método.', 'Lo menos seguro es cuántas llamas recoges. Contamos tres de cada cuatro: con la mitad, el ejército haría una cuarta parte menos.', 'Hasta la primera ascendencia no hay ruta: subes con el bastón y luego pagas por devolver los puntos.', 'Si te separas de tus tropas, las llamas no les llegan.']
+    }
+  }
+};

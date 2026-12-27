@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel } = require('./comun.cjs');
+const { REY, ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -128,7 +128,7 @@ module.exports = {
       resumen: 'Espectros capturados. Cada Guardia vaal lanza tres granadas cada dos segundos, y al final llevas {uds:guardia}. El Magus demonio saca calaveras, maldice y expone por su cuenta.',
       uso: 'La guía de espectros de GhazzyTV y Lollash para la 1.0 empieza también con Guardias vaal. Debajo, el armazón más común: 2.479 personajes llevan Mago de tormentas y el 86 % son Infernalistas.',
       fuentes: [VAULT, video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin'), ninja('class=Infernalist&skills=Skeletal+Storm+Mage'), cc('witch')],
-      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador'], notas: { guardia: GUARDIA + ' Disparo múltiple le da dos granadas más. Si el juego no te deja ponerle Deliberación, usa Adaptación al caos: los datos dicen que la admite, pero no hemos visto a nadie que la lleve.' },
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador'], notas: { guardia: GUARDIA + ' Disparo múltiple les da dos granadas más.' + DELIBERA('Adaptación al caos') + HYRRI },
       equipo: equipo(),
       campana: campana({ 1: 'Niveles 1 a 10: Exhumar y Tirador esqueleto. Mata algo, saca constructos y sigue andando.', 43: KAMASA + ', y mete en ella todo el Espíritu que tenías en Tiradores.' }),
       mapas: ['Anda a su paso. Las Guardias son lentas y sus granadas tardan un segundo y medio en estallar. El Magus, el enjambre y las calaveras limpian lo que se mueve.', 'Cuando te quepan cuatro Cosechadores de plaga, pruébalos: 84 de Espíritu cada uno, y se capturan en El Acorazado, en el acto 2. Es lo que hacen GhazzyTV y Lollash con buen equipo. Vuelan y atacan sin parar. Nosotros no podemos medirlos: falta un dato de su ataque.'],
@@ -141,7 +141,7 @@ module.exports = {
       uso: '221 Liches llevan Ofrenda de dolor. El 96 % coge el Conducto nigromántico y el 42 %, el Corazón ennegrecido.',
       fuentes: [ninja('class=Lich&skills=Pain+Offering'), mob('lich-minions-animeprincess', 'AnimePrincess, esbirros con Liche')],
       ascendencia: [[26085, 'Poder profano para ti y tus aliados. A cambio pierdes un 5 % del maná por segundo.'], [33570, 'Regenera maná a partir de tu vida y tapa la pérdida del Conducto. Cógela la segunda.'], [2877, 'Con 1.500 de maná, el Poder profano sube de 30 a 48 %.'], [17788, 'Un hueco para una joya rara con el doble de efecto. Una de esbirros con daño y velocidad.']],
-      extras: [DOLOR, DESESPERACION], subida: ['tirador'], notas: { guardia: GUARDIA },
+      extras: [DOLOR, DESESPERACION], subida: ['tirador'], notas: { guardia: GUARDIA + HYRRI },
       equipo: equipo({ Armadura: { es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu e Inteligencia. No uses Vis Mortis: ya tienes Poder profano y no se suma.' } }),
       campana: porNivel({ 1: 'Niveles 1 a 10: Exhumar y Tirador esqueleto.', 2: AMANECER1, 10: ENJAMBRE10, 16: TIMBRE16, 22: 'Primera ascendencia: Conducto nigromántico. Hasta la segunda, Forma sin alma, lleva siempre un frasco de maná.', 38: 'Segunda ascendencia: Forma sin alma. Tapa la pérdida de maná del Conducto.', 41: MAGO41, 43: KAMASA + ', y pásale todo el Espíritu de los Tiradores.', 52: 'Nivel 52: Clérigo y Bruto.', 66: 'Tercera ascendencia, ya en mapas: Corazón ennegrecido.', 75: 'Cuarta ascendencia, hacia el nivel 75: Filacteria cristalina, un hueco para una joya rara.' }),
       mapas: ['Ofrenda de dolor en los grupos duros y seguir. El Poder profano funciona mientras no estés con poco maná.', 'Quédate a menos de 4 metros de tus esbirros: el efecto solo llega a tu presencia.'],

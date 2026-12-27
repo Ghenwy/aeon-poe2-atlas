@@ -14,9 +14,9 @@ const haciaMapas = (b, n) => {
   const ya = b.equipo.campana.plan.map(g => ({ ...g, sop: (mapas.find(x => x.t === g.t) || (sobra(g) && mapas.find(sobra)) || g).sop }));
   return [...ya.filter(g => !sobra(g)), ...llegan.filter(g => !sobra(g)), ...(nueva.length ? nueva : ya.filter(sobra))];
 };
-// La que hace su papel hasta entonces: otra tropa de las cuentas o un animal que no está en ellas, con lo que reserva y su nombre en inglés, que dice dónde se captura en mejores-espectros.cjs. desde y antes: si esa tampoco se tiene desde el primer día
+// La que hace su papel hasta entonces: otra tropa de las cuentas o un animal que no está en ellas, con lo que reserva y su nombre en inglés, que dice dónde se captura en mejores-espectros.cjs. desde y antes: si esa tampoco se tiene desde el primer día. Con t, además, lleva las asistencias de esa otra: un animal que muerde no admite las de lanzar granadas
 const LEAPER = { es: 'Emboscadores del risco', en: 'Crag Leaper', reserva: 22 }, PROVISIONAL = {
-  Witch: { guardia: { t: 'tirador' }, segador: { t: 'tirador' }, piromano: { t: 'guerrero' } }, Huntress: { punoplateado: { t: 'carronero' }, hormiga: LEAPER }, Mercenary: { guardia: { es: 'Arbalesteros levantados', en: 'Risen Arbalest', reserva: 50 } },
+  Witch: { guardia: { t: 'tirador' }, segador: { t: 'tirador' }, piromano: { t: 'guerrero' } }, Huntress: { punoplateado: { t: 'carronero' }, hormiga: LEAPER }, Mercenary: { guardia: { es: 'Arbalesteros levantados', en: 'Risen Arbalest', reserva: 50 } }, Monk: { guardia: { t: 'hormiga', desde: 34, antes: { ...LEAPER, t: 'hormiga' } } },
   Druid: { hormiga: LEAPER, colmillo: LEAPER }, Ranger: { hormiga: LEAPER }, Sorceress: { hormiga: LEAPER, sangre: { es: 'Serpientes del clan', en: 'Serpent Clan', reserva: 58, desde: 24, antes: LEAPER } }
 };
 // Los que se cuentan de uno en uno, en plural
