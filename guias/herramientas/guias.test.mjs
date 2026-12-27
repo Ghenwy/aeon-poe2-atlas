@@ -562,7 +562,7 @@ test('Frost Thunder no lleva más fuego que el del sabueso', () => {
   assert.ok(nombres.length > 30, `${nombres.length}`); assert.deepEqual(nombres.filter(n => /Fire|Flame|Living Bomb|Immolate|Raging Spirits|Arsonist|Ignite/.test(n)), []);
 });
 // Pasó en El aquelarre: su texto decía que congelan, y su asistencia lo impide
-test('ningún Mago de escarcha lleva Concentración elemental, que no deja congelar', async () => {
+test('ningún Mago de escarcha lleva Concentración elemental, que no deja congelar', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const {builds} = (await import('./plan-calculo.cjs')).default; let n = 0;
   for (const [id, b] of Object.entries(builds)) for (const [e, q] of Object.entries(b.equipo)) for (const g of q.plan) if (g.t === 'escarcha') { n++; assert.ok(!(g.sop || []).includes('Elemental Focus'), `${id}, ${e}`); }
   assert.ok(n >= 5, `${n}`);
