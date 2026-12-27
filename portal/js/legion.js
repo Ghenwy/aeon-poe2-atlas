@@ -27,8 +27,10 @@
     const ruta = (mediana === true ? "media/" : "") + n;
     if (!cache.has(ruta)) cache.set(ruta, new Promise((bien, mal) => {
       const i = new Image();
+      // La que falla no se queda guardada: así se puede volver a pedir
+      const falla = (e) => { cache.delete(ruta); mal(e); };
       i.onload = () => bien(i);
-      i.onerror = () => mediana === true ? imagen(n).then(bien, mal) : mal(new Error("No se pudo cargar " + n));
+      i.onerror = () => mediana === true ? imagen(n).then(bien, falla) : falla(new Error("No se pudo cargar " + n));
       i.src = RUTA + ruta + ".webp";
     }));
     return cache.get(ruta);

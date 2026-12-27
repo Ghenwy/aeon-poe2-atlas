@@ -25,7 +25,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 
 | Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
 |---|---|---|---|---|
-| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Levanta cualquiera de los diez ejércitos de Bruja, los cuatro de Druida, los dos de Cazadora, el de Exploradora, los dos de Hechicera, los dos de Mercenario, los dos de Guerrero y el de Monje, los ordena por daño y te lleva a lo que necesitas | 0.20.0 | 1.0.1 | Publicado, con los datos de las guías. Todos los personajes y toda la tropa tienen figura 3D propia, y en el [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html#coleccion) las giras con el dedo |
+| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Dile si empiezas, si estás en la campaña o en mapas, y te enseña por dónde seguir. También levanta cualquiera de los veinticuatro ejércitos, y explica cada herramienta en tres pasos | 0.21.0 | 1.0.1 | Publicado, con los datos de las guías. Todos los personajes y toda la tropa tienen figura 3D propia, y en el [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html#coleccion) las giras con el dedo |
 | [**Guías**](#guías) | Diez ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora, dos de Hechicera, dos de Mercenario, dos de Guerrero, uno de Monje y una guía de Duelista | 27-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Optimizador**](https://ghenwy.github.io/aeon-poe2-atlas/optimizador/) | Lee tu personaje y te dice dónde va el siguiente punto del árbol, qué atributo elegir y si te compensa devolver alguno | 0.3.0 | 1.0.1 | Reparte puntos para las nueve clases con guía. Ningún reparto suyo se ha jugado todavía |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3a | 1.0.1 | Uno por clase, generado desde las guías y sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
@@ -66,7 +66,7 @@ Elige tu zona y confirma las mejoras que ya tienes. Antes de cambiar de mapa ver
 
 ### Filtros
 
-1. Descarga [desde la web](https://ghenwy.github.io/aeon-poe2-atlas/#filtros) el [filtro de tu clase](filtros/1.0.3a/LEEME.md): **Bruja**, **Druida**, **Cazadora**, **Exploradora**, **Hechicera**, **Mercenario**, **Guerrero**, **Monje** o **Duelista**. Señala lo que piden sus guías en cada zona: los niveles de esbirros, las bases de sus únicos y las runas que usa. Cada guía enlaza el suyo.
+1. Descarga [desde la web](https://ghenwy.github.io/aeon-poe2-atlas/filtros.html) el [filtro de tu clase](filtros/1.0.3a/LEEME.md): **Bruja**, **Druida**, **Cazadora**, **Exploradora**, **Hechicera**, **Mercenario**, **Guerrero**, **Monje** o **Duelista**. Señala lo que piden sus guías en cada zona: los niveles de esbirros, las bases de sus únicos y las runas que usa. Cada guía enlaza el suyo.
 2. Cópialo en `Documentos/My Games/Path of Exile 2/`.
 3. En el juego, abre **Opciones → Juego → Filtro de objetos**, elígelo y pulsa la flecha de recarga.
 
