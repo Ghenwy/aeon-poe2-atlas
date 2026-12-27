@@ -2,6 +2,16 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · Las bestias pegan con tu arma
+
+### Guías
+
+- **La Cazadora, cerrada.** Sus dos ejércitos suben en las cuatro medidas. [El gorila](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html#cazadora-gorila) pasa de 52 a 62 de nota, y es el que más pega de todos los que no son de Bruja. [El zoo](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html#cazadora-zoo) pasa de 49 a 56.
+- **Tu arma importa desde el acto 3, aunque no la uses.** La segunda ascendencia presta un 60 % de su daño a cada bestia. La guía dice cuál llevar a cada nivel. La primera que cambia las cosas es una lanza de un exaltado, forjada dos veces.
+- **Acometida también aquí**: un salto señala al jefe, recibe hasta un 45 % más de daño, y lo que muere señalado deja un lobo que no gasta Espíritu.
+- **Con cuánto dinero**: El gorila se monta con 15 exaltados y El zoo, con 29. Con el ejército terminado cabe un 85 % de rareza sin perder daño.
+- El zoo lleva una bestia más en mapas, que cabía y no estaba. Los anillos, los dos de crítico.
+
 ## 27-12-2026 · Cuál es tu ascendencia
 
 ### Guías

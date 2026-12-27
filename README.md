@@ -39,7 +39,7 @@ Lo que cambia entre versiones está en [Cambios](CHANGELOG.md). El porqué de ca
 
 ### Guías
 
-Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bruja ya tiene once; el Druida, cuatro de animales; la Cazadora, dos de bestias domadas; la Exploradora, uno de hormigas y lobos; la Hechicera, dos con un genio de arena; el Mercenario, dos de granaderos; el Guerrero, dos de soldados de barro, y el Monje, uno que arde con las llamas que él va dejando. Todos se comparan en campaña, andando, contra grupos y contra jefes, con cada una de sus ascendencias. Cada guía trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego. Y cada una de esas clases te dice cuánta defensa deberías llevar a cada nivel y qué hacer si te matan.
+Ejércitos que matan mientras tú solo caminas, estudiados clase a clase. La Bruja ya tiene once; el Druida, tres de animales; la Cazadora, dos de bestias domadas; la Exploradora, uno de hormigas y lobos; la Hechicera, dos con un genio de arena; el Mercenario, dos de granaderos; el Guerrero, dos de soldados de barro, y el Monje, uno que arde con las llamas que él va dejando. Todos se comparan en campaña, andando, contra grupos y contra jefes, con cada una de sus ascendencias. Cada guía trae el árbol punto a punto, los objetos y un archivo `.build` para el planificador del juego. Y cada una de esas clases te dice cuánta defensa deberías llevar a cada nivel y qué hacer si te matan.
 
 <a href="https://ghenwy.github.io/aeon-poe2-atlas/guias/"><img src="docs/img/guias.jpg" alt="Página donde se elige clase. Cazadora, Hechicera, Mercenario, Bruja, Druida, Guerrero y Exploradora, juntos delante de una nave en ruinas"></a>
 
