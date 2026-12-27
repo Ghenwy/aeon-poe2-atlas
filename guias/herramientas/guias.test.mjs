@@ -304,6 +304,15 @@ test('el Prisma de creencia sale en Objetos con las cifras de las guías, y la C
   // Los Guerreros los da el cetro: no están entre lo que puede tocar
   for (const p of paginas) assert.doesNotMatch(lee(p), /Prisma de creencia con \+2 a Guerrero/, p);
 });
+// Los zombis se levantan con el otro set de armas y se quedan sin los niveles del cetro. El prisma se los devolvía además de dar los suyos, y prometía hasta un 56 %
+test('el Prisma de creencia da dos niveles a los zombis, y no seis', () => {
+  const h = lee('clases/bruja.html'); let n = 0;
+  for (const id of ['bruja-zombis', 'bruja-liche', 'bruja-cortejo']) {
+    const trozo = a => h.split(`id="${id}-${a}"`)[1].split('</section>')[0], uno = +trozo('dinero').match(/Levantar zombi, a nivel 21[\s\S]*?(\d+)\s%<\/td>/)[1], dos = trozo('mejoras').match(/Prisma de creencia con \+2 a Levantar zombi[\s\S]*?\+([\d,]+)\s%/);
+    if (dos) { n++; assert.ok(+dos[1].replace(',', '.') < 4 * uno, `${id}: un nivel da un ${uno} %, y dos, un ${dos[1]} %`); }
+  }
+  assert.ok(n);
+});
 
 // Golpe de gracia II salía para campaña, y pide una gema sin tallar que no cae hasta el acto 5
 test('cada asistencia sale en el archivo del juego cuando ya se puede tallar, y nunca hay más de las que caben', () => {
