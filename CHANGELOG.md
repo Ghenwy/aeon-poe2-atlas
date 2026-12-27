@@ -9,7 +9,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **Ponte entre los tuyos y a 4 metros o menos de lo que quieras matar: desde atrás, casi todos los ejércitos hacen la mitad del daño.** El Enjambre voraz sale de ti y no pica más lejos; sin él pierdes entre un 18 y un 47 %. Lo que dan el cetro, el Anillo del agarre eterno y algunas pasivas solo llega a los aliados que tengas en tu presencia, a poco más de 4 metros: otro 30 % en casi todas las guías. En Legión vaal, las dos cosas juntas son el 49 %.
 - Cada guía lo pone ahora al empezar «Cómo se juega», con su cifra. Las del Guerrero, el Mercenario y la Hechicera ya no dicen que el enjambre va por delante.
 - **La lista de espectros dice a qué paso va cada criatura, comparado contigo.** Una hormiga va un poco más deprisa que tú sin botas, un Cosechador de plaga, la mitad más, y un Soldado de terracota, a menos de la mitad. La Guardia vaal tiene dos marchas: una lenta y otra igual que la tuya.
-- **«Los que no mueren»: los zombis van a la mitad de tu paso.** La guía decía que iban delante.
+- **«Los que no mueren»: los zombis van a dos tercios de tu paso.** La guía decía que iban delante.
 - En «No te fíes de estos» hay cuatro monstruos que otras listas ponen los primeros. Es un fallo de los datos.
 
 ### Portal · 0.17.5
