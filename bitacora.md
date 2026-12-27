@@ -916,6 +916,10 @@ La pidió Ghenwy: todo esqueletos de hielo y de rayo, el Magus con Cometa, un sa
 
 **Sin comprobar.** Nada de esto se ha visto en partida. Si Fulminación, la del Cetro de ira, reacciona a los golpes de los esbirros: su texto dice «cualquier habilidad», y entonces cada grupo caería entre un 10 y un 25 % antes. Qué hechizo lanza el Magus y cada cuánto. A cuántos llega de verdad cada salto.
 
+**Las dudas, en contra.** Lo que un grupo pasa vivo y sin congelar suma 4,1 segundos, y con la segunda, Lluvia de flechas, 7,2. Si Encadenamiento III no hiciera nada serían 6,5, y si saltara sin estallar en los siguientes, 4,7: sigue la primera. Solo la perdería, con 8,1, si la esquirla tampoco estallara, y eso lo dicen los datos del juego. El juego recomienda para este mago Encadenamiento II, Perforar III y Esquirlas salvajes II. Perforar, contado como una línea recta detrás del primero, deja entre 4,7 y 5,8: se queda Encadenamiento III.
+
+**Quién la juega ya.** El 27-12-2026 había en poe.ninja 278 Infernalistas con los dos magos. El 98 % lleva también Clérigo; el 79 %, Tiradores; el 76 %, Guerreros, y el 69 %, Segadores. Parece uno de cada tipo para Congregación. Ninguna asistencia de encadenar o perforar aparece entre las del Mago de escarcha, y Esquirlas salvajes II, en el 24 %.
+
 ### 27-12-2026 · Daño colateral, y «Contra grupos» en todas las clases
 
 Repasando los nombres que usan otras guías y las nuestras no, salió Daño colateral de esbirros (Minion Splash). Las cinco guías de ejércitos de Maxroll lo llevan, cuatro de ellas desde el acto 2: primero en gema y al final en el cinturón del Árbol del Génesis. Nosotros solo nombrábamos el cinturón, y sin cifras: nuestras medidas miraban a un enemigo solo, y contra uno solo no hace nada.
