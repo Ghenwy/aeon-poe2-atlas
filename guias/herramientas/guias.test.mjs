@@ -348,6 +348,17 @@ test('cada clase dice cómo aguantas tú, y a más nivel, más defensa', () => {
     assert.ok(s.match(/<li>/g).length >= 4, id);
   }
 });
+// El sangrado y el veneno se saltan el escudo de energía, que es de lo que viven casi todas las clases. El Chamán no puede llevar viales: a él se le avisa
+test('cada clase dice qué hacer con lo que atraviesa el escudo', () => {
+  for (const f of readdirSync(join(RAIZ, 'clases'))) { const h = lee('clases/' + f); if (h.includes('id="aguante"')) assert.match(h, f === 'druida.html' ? /los dos últimos atraviesan el escudo/ : /Dos viales más[\s\S]{0,60}atraviesan el escudo de energía/, f); }
+});
+
+// Con qué cuenta la cifra de Lujuria de Arakaali, y cómo se comprueba en partida
+test('Lujuria de Arakaali sale con su condición donde alguien envenena', () => {
+  let n = 0; for (const f of readdirSync(join(RAIZ, 'clases'))) for (const s of lee('clases/' + f).match(/<section class="bloque" id="[\w-]+-mejoras">[\s\S]*?<\/section>/g) || []) if (s.includes('Lujuria de Arakaali')) { n++; assert.match(s, /si el enemigo junta cinco venenos/, f); assert.match(s, /Va en el hueco de [A-ZÁ]/, f); assert.match(s, /no lo hemos visto en partida/, f); }
+  assert.equal(n, 23);
+});
+
 // El Guerrero recomendaba armadura y su árbol casi no la subía: con escudo de energía aguanta el doble
 test('la ropa que recomienda cada clase es la que más aguanta con su árbol, y la cuenta se parece a lo que lleva la gente', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const [D, C, {builds}] = (await Promise.all(['./defensa.cjs', './contenido.cjs', './plan-calculo.cjs'].map(f => import(f)))).map(m => m.default);

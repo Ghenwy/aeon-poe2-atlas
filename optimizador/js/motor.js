@@ -271,6 +271,8 @@ const ASISTENCIAS = {
   'Supercritical': { critBase: .75, critMas: .8, si: u => u.critico }, 'Pinpoint Critical': { critMas: 1.6, critPor: .7, si: u => u.critico },
   // Poder profano para quien obedece: un 30 % de todo su daño como caos
   "Kurgal's Leash": { gana: { cao: 30 }, linaje: 1, si: u => u.manda && u.intocable },
+  // Un 8 % más por cada veneno que tenga el enemigo, hasta un 40 %. Contamos cinco: los insectos del enjambre son siete u ocho. Si el juego les deja uno solo entre todos, no da casi nada
+  "Arakaali's Lust": { mas: 1.4, pide: 'veneno', linaje: 1, si: u => hiere(u) && !u.envenena },
   'Bidding II': { masOrden: 1.3, cd: 30, si: u => u.manda }, 'Bidding I': { masOrden: 1.2, cd: 20, si: u => u.manda }, "Master's Will": { cd: 80, si: u => u.manda }, 'Swift Affliction II': { masDot: 1.3, si: u => u.dot }
 };
 /* Efecto de una lista de asistencias sobre la tropa u. e: estado del enemigo. clases: tipos de no muerto que resucitan, para Congregación.
