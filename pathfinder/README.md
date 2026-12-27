@@ -117,7 +117,7 @@ Este ejercicio usa ocho orientaciones de un dibujo inventado. Falta comprobar co
 |---|---|
 | [Web y móvil](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/) | Seleccionar zona, consultar pistas, llevar la lista y saber [qué te dejas atrás](docs/companion.md) a partir de tu `Client.txt`, sin enviarlo. [Vista móvil](docs/previews/mobile.jpg). |
 | [Descarga web sin conexión](https://github.com/Ghenwy/aeon-poe2-atlas/archive/refs/heads/main.zip) | Descomprimir la carpeta completa y abrir `pathfinder/index.html`. El almacenamiento local depende del navegador. |
-| [Programa para Windows](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest) | Ventana que se queda encima del juego y lee `Client.txt` mientras juegas. Marca lo que el registro demuestra y dice qué te dejas atrás y cuál es tu siguiente pasiva. Modo compacto y F8 global opcional. La brújula y los precios están en pruebas y no vienen. [Cómo funciona](docs/escritorio.md). |
+| [Programa para Windows](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest) | Con el Companion, una ventana pequeña que se queda encima del juego y lee `Client.txt` mientras juegas. Marca lo que el registro demuestra y dice qué te dejas atrás y cuál es tu siguiente pasiva. Modo compacto y F8 global opcional. La brújula y los precios están en pruebas y no vienen. [Cómo funciona](docs/escritorio.md). |
 
 > [!IMPORTANT]
 > En escritorio se han ensayado registros simulados. El seguimiento de escenas no confirma recompensas ni interpreta el minimapa. No hay lectura de memoria, captura continua, automatización de acciones ni IA en ejecución.

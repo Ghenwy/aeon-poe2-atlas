@@ -36,12 +36,12 @@ La app abre una ventana independiente de Tauri 2 con la guía incorporada. Puede
 
 Para probar un cambio que aún no se ha publicado, elige su ejecución en las [compilaciones de desarrollo](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/desktop.yml) y descarga el artefacto pathfinder-dev-Windows-X64. Incluye el ejecutable, el simulador, la guía, la licencia, Cargo.lock y la revisión con el SHA-256. GitHub pide iniciar sesión y los borra pasado un tiempo. WebView2 debe estar disponible. En Mac se compila un binario de prueba para Apple Silicon, sin paquete .app ni notarización.
 
-**Compactar** solicita un área interior de 400 × 580 unidades lógicas y conserva el tamaño anterior para **Expandir**. En una ventana maximizada o en pantalla completa solo cambia el contenido. El botón **Pista** despliega el detalle de cada objetivo. **Objetivos de la zona** expande la guía y abre el cuaderno. El tamaño de la ventana y la escala del juego son independientes.
+**Compactar (Companion)** deja PathFinder en la ventana pequeña que se queda encima del juego. En la alpha.14 el botón dice solo **Compactar**. Solicita un área interior de 400 × 580 unidades lógicas y conserva el tamaño anterior para **Expandir**. En una ventana maximizada o en pantalla completa solo cambia el contenido. El botón **Pista** despliega el detalle de cada objetivo. **Objetivos de la zona** expande la guía y abre el cuaderno. El tamaño de la ventana y la escala del juego son independientes.
 
 ### Primera prueba sin abrir el juego
 
 1. Elige **+ Perfil** y crea un alias de prueba. Desde el ZIP extraído, ejecuta `node replay.mjs` o, desde la raíz del código fuente, `node tools/replay.mjs` en una terminal con Node 22.16 o posterior.
-2. En la aplicación, abre **Detectar zona desde Client.txt** y usa **Solo cambios nuevos · Esta sesión**. Selecciona el archivo temporal cuya ruta imprimió la terminal. La escena anterior a la selección debe ignorarse.
+2. En la aplicación, abre **El registro del juego** (en la alpha.14, **Detectar zona desde Client.txt**) y usa **Solo cambios nuevos · Esta sesión**. Selecciona el archivo temporal cuya ruta imprimió la terminal. La escena anterior a la selección debe ignorarse.
 3. Pulsa Intro una vez por paso y deja que se actualice la pantalla. Comprueba Terrenos de caza, ningún cambio por el mensaje simulado, Villafrey, zona sin identificar y El enredo sombrío. El contador de recompensas debe seguir a cero.
 4. Desconecta en la aplicación y pulsa Intro en la terminal para eliminar la prueba. El programa de prueba genera su propio directorio temporal y no acepta rutas de usuario.
 

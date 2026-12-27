@@ -22,7 +22,7 @@ if(native)windows.push('src/next.js','src/next-worker.js','src/next-panel.js','s
 // Al publicar la web, componer-web.mjs quita esta copia y enlaza la de la raíz.
 const comun=['css/aeon.css','js/aeon.js','js/talla.js','js/resumen.js',...['400-normal','400-italic','600-normal','gotisch'].map(f=>'fonts/grenze-'+f+'.woff2'),
   ...['losa','placa','marco','calavera','orbe','nodo_on','nodo_off'].map(f=>'img/ui/'+f+'.webp'),'img/pathfinder.jpg',
-  ...native?[]:['js/escena.js','js/datos-escenas.js','img/ui/remate.webp','img/legion/nave_f.webp','img/legion/nave_h.webp','img/legion/llama.webp']];
+  ...native?[]:['js/escena.js','js/datos-escenas.js','img/ui/remate.webp','img/legion/nave_f.webp','img/legion/nave_h.webp','img/legion/llama.webp','img/ui/tema-jugar.webp','img/ventanas/companion.webp']];
 rmSync(out,{recursive:true,force:true});
 for(const name of comun)cpSync('../portal/'+name,out+'/portal/'+name);
 for(const name of next)cpSync('../'+name,out+'/'+name);
