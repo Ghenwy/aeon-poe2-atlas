@@ -13,6 +13,15 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Lujuria de Arakaali y Fervor se explican una sola vez, en [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#lujuria). Cada guía dice solo en qué hueco van.
 - En el móvil, las explicaciones de «De dónde sale ese Espíritu» y de otras tablas llegaban hasta el borde de su cuadro, y la tabla del equipo de referencia se cortaba. Ya caben.
 
+### PathFinder
+
+- **«Cómo funciona», justo debajo del título de [PathFinder](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/)**: en la web, o con el Companion encima del juego, paso a paso y con la descarga al lado. Antes estaba al final, después de seis pantallas de móvil.
+- Al leer tu registro, la página contesta siempre a la vista: qué ha marcado, si no hay nada nuevo o si ese archivo no era.
+
+### Portal · 0.22.0
+
+- Los pasos del Companion dicen también que pongas el juego en ventana sin bordes.
+
 ## 27-12-2026 · Una portada para saber por dónde empezar
 
 ### Portal · 0.21.0
