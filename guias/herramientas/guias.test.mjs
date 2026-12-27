@@ -645,7 +645,7 @@ test('de Legión vaal a Frost Thunder, cada mago de más gana contra grupos y pi
 test('cada ejército de la Bruja dice qué comprar con 30 exaltados, con rareza y con 20 divinos, y no se pasa de la bolsa', () => {
   const h = lee('clases/bruja.html'), cifra = s => +s.replace(/<[^>]+>/g, '').replace(',', '.'), filas = t => [...t.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map(([, n, v]) => [n.replace(/<[^>]+>/g, ' ').trim(), ...[...v.matchAll(/<td>([\s\S]*?)<\/td>/g)].map(m => m[1])]);
   for (const id of aFondo.find(c => c.id === 'bruja').builds) {
-    const s = h.split(`<section class="bloque" id="${id}-dinero">`)[1].split('</section>')[0], [barata, rareza, cara] = [...s.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => filas(m[0]));
+    const s = h.split(`<section class="bloque" id="${id}-dinero" data-dinero>`)[1].split('</section>')[0], [barata, rareza, cara] = [...s.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => filas(m[0]));
     const suma = barata.reduce((t, f) => t + cifra(f[1]), 0); assert.ok(suma > 15 && suma <= 30.5, `${id}: ${suma}`); assert.ok(barata.length >= 5, id); assert.doesNotMatch(s, /undefined|NaN/, id);
     // Quien levanta zombis lleva las dos piezas que los hacen posibles, y nadie más
     const zombis = ventana.ATLAS.builds[id].ejercito.final.filas.some(f => f.t === 'eterno' && f.uds); for (const n of ['Mano de lágrimas negras', 'Umbilicus Immortalis']) assert.equal(barata.some(f => f[0].startsWith(n)), zombis, `${id}: ${n}`);

@@ -131,6 +131,12 @@ def comprobar_ejercitos(t, reducido):
     espanol = gema.inner_text()
     t.locator('#bruja-liche [data-nombres]').click()
     assert gema.inner_text() == gema.get_attribute('data-en') != espanol
+    # Con cuánto dinero: una bolsa cada vez, y sigue siendo la tuya al pasar a otro ejército
+    t.evaluate("location.hash = 'bruja-liche-dinero'")
+    t.locator('#bruja-liche-dinero [data-etapa=cara]').click()
+    t.evaluate("location.hash = 'bruja-cortejo-dinero'")
+    t.locator('#bruja-cortejo-dinero').wait_for()
+    assert t.locator('#bruja-cortejo-dinero [data-panel]:visible').count() == 1 and t.locator('#bruja-cortejo-dinero [data-panel=cara]').is_visible()
     # Y se vuelve a la lista
     t.locator('.volver a').click()
     t.locator('.candidatos').wait_for()
@@ -225,6 +231,7 @@ def comprobar_portada(t, reducido):
 
 # Con todo abierto, qué se sale por la derecha de su tema. La página lo recorta, así que mirar solo su ancho no lo encuentra
 SE_SALE = """() => { for (const d of document.querySelectorAll('.tema, .tema details')) d.open = true;
+    for (const p of document.querySelectorAll('.tema :is([data-panel], [data-tramo])')) p.hidden = false;
     return [...document.querySelectorAll('.tema>div :is(p,span,td,th,li,h3,h4,h5,b,dd,dt,img)')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && !e.closest('.oculto,.visor') && r.right > e.closest('.tema>div').getBoundingClientRect().right + 1; }).slice(0, 3).map((e) => e.closest('.tema').id + ': ' + e.textContent.trim().slice(0, 40)); }"""
 
 PAGINAS = {
