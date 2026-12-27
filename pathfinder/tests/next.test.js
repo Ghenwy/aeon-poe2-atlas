@@ -23,8 +23,8 @@ function log(clase,level,ids,first=2,who='85944171f73967e8'){
   return text+put(ids);
 }
 const witch=builds['bruja-tormenta'].ruta;
-// Ten armies of the Witch share that route. Without a choice, the one that kills most while walking.
-const first=Object.keys(builds).filter(id=>String(builds[id].ruta)===String(witch))
+// Every army of the Witch starts with the same thirty. Without a choice, the one that kills most while walking.
+const first=Object.keys(builds).filter(id=>builds[id].clase==='Witch'&&witch.slice(0,30).every(passive=>builds[id].ruta.includes(passive)))
   .sort((a,b)=>page.ATLAS.builds[b].andando-page.ATLAS.builds[a].andando)[0];
 // The first steps of the ascendancy of a guide, which open its starting place.
 const ascend=(id,codes=builds[id].ascendencia.slice(0,1).map(([code])=>code))=>

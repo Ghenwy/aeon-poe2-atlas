@@ -6,13 +6,13 @@
 <link rel="stylesheet" href="css/portal.css"></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="../optimizador/index.html">Optimizador</a><a href="index.html#filtros">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="bestiario.html">Bestiario</a></nav></header>
-<main id="contenido">
+<header class="cabecera"><a class="marca" href="index.html"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 1.5l2.7 8.8 8.800 2.7-8.800 2.7L13 24.500l-2.700-8.800L1.500 13l8.800-2.700z"/></svg>AEON <i>/</i> POE2</a><span class="fase">En desarrollo</span><nav aria-label="Principal"><a href="../guias/index.html">Guías</a><a href="../optimizador/index.html">Optimizador</a><a href="filtros.html">Filtros</a><a href="../pathfinder/index.html">PathFinder</a><a href="bestiario.html">Bestiario</a></nav></header>
+<main id="contenido" data-espina>
 <section class="portada">
 <div class="escena" id="escena"></div>
 <div class="lema"><h1>Que peleen ellos</h1>
 <p>Ejércitos de invocaciones para Path of Exile&nbsp;2: cuál llevar, dónde gastar los puntos, qué objetos buscar y por dónde ir.</p>
-<div class="acciones"><a class="boton" id="empezar" href="#ranking">Elegir ejército</a><a class="boton hueco" href="../pathfinder/index.html">Abrir PathFinder</a></div></div>
+<div class="acciones"><a class="boton" id="empezar" href="../guias/index.html">Elegir ejército</a><a class="boton hueco" href="#empieza">Por dónde empiezo</a></div></div>
 <div class="mando marco" id="mando">
  <div class="orbe" id="orbe"><canvas width="220" height="220" aria-hidden="true"></canvas><output id="espiritu-v" for="espiritu">0</output></div>
  <div class="canal">
@@ -24,53 +24,80 @@
  <div class="parte"><p class="menor" id="mando-nota"></p><div id="medidas"></div></div></div>
 </section>
 <div class="remate" aria-hidden="true"></div>
-<section class="seccion" id="preguntas"><div class="dentro"><h2>¿Qué necesitas ahora?</h2>
-<p>Siete dudas de cualquier partida, en el orden en que llegan. Encendido, lo que ya puedes usar. Apagado, lo que está a medias.</p>
-<div class="camino"><ol id="camino">
-<li class="viva"><div><h3><a href="#clases">¿Qué personaje quiero jugar?</a></h3><p>Bruja, Druida, Cazadora, Exploradora, Hechicera, Mercenario, Guerrero, Monje y Duelista tienen guía. La Sombra no: su camino no lleva ejército.</p></div><span>Nueve clases listas</span></li>
-<li class="viva"><div><h3><a href="#ranking">¿Qué ejército quiero construir?</a></h3><p>Diez ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora, dos de Hechicera, dos de Mercenario, dos de Guerrero y uno de Monje, comparados en campaña, andando, contra grupos y contra jefes. Dile tu nivel a la guía y sabrás qué toca ahora. Si tu tropa se captura, aquí están <a href="../guias/espectros.html">los mejores espectros y dónde encontrarlos</a>.</p></div><span>Veinticuatro ejércitos</span></li>
-<li class="viva"><div><h3><a href="../optimizador/index.html">¿Cómo distribuyo mis puntos?</a></h3><p>Dale el registro del juego y sabrá qué pasivas llevas. Te dice cuál toca, qué atributo elegir y si te compensa devolver alguna.</p></div><span>Con tu personaje</span></li>
-<li class="viva"><div><h3><a href="../guias/objetos.html">¿Qué objetos necesito?</a></h3><p>Cada guía lleva su lista por etapa: qué buscar, cuánto daño pierdes sin ello y qué cuesta. Y hay <a href="#filtros">un filtro por clase</a> que te lo señala cuando cae.</p></div><span>Filtros sin probar en el juego</span></li>
-<li class="viva"><div><h3><a href="../pathfinder/index.html#mejoras">¿Dónde consigo las mejoras permanentes?</a></h3><p>Son 30 en los seis actos y 7 más al terminar. De cada una sabrás qué da, en qué zona está y cómo se consigue.</p></div><span>Los seis actos</span></li>
-<li><div><h3><a href="https://github.com/Ghenwy/aeon-poe2-atlas/blob/main/pathfinder/docs/brujula.md">¿Hacia dónde camino?</a></h3><p>La brújula leerá tu mapa desde el programa de Windows. Se está probando y todavía no viene en la descarga. En la web tienes <a href="../pathfinder/index.html">pistas para cinco zonas</a>.</p></div><span>En pruebas</span></li>
-<li class="viva"><div><h3><a href="../pathfinder/index.html">¿Qué me estoy dejando atrás?</a></h3><p id="pendiente">Elige el registro del juego y PathFinder marca lo que ya tienes. Te dice qué mejoras has dejado por el camino, cuál te conviene primero y cómo llegar.</p></div><span>Los seis actos</span></li>
-</ol></div></div></section>
-<section class="seccion" id="ranking"><div class="dentro"><h2>¿Quién pega más?</h2>
-<p>Según nuestras cuentas. 100 es el mejor en cada medida. Contra grupos se mide a doce monstruos de mapa; en las otras tres, a uno suelto. <span class="con-raton">Pasa por un ejército y lo verás en las cuatro.</span></p>
-<div class="etapas medida" id="medida" role="group" aria-label="Ordenar por"></div>
-<div class="ranking" id="tablas"></div>
-<p class="menor">Son cálculos, no pruebas en partida, y no cuentan supervivencia ni precio. Menos de 10 puntos de diferencia es un empate. <a href="../guias/metodo.html">Cómo se hacen</a>.</p></div></section>
-<section class="eleccion" id="clases"><div class="dentro">
-<div><h2>El árbol, visto por un invocador</h2>
-<p>De sus <span id="pasivas"></span> pasivas, <span id="tuyas"></span> hablan de los tuyos. <span class="clave" style="--f:var(--brasa)"></span><span id="de-esbirros"></span> nombran a los esbirros y <span class="clave" style="--f:var(--bestia)"></span><span id="de-companeros"></span> a los compañeros.</p>
-<p class="menor">La barra cuenta las que quedan a 15 pasos o menos del inicio de cada clase. Mide cercanía, no calidad.</p>
-<ul class="clases" id="lista"></ul></div>
-<div class="lienzo"><canvas id="mapa" role="img" aria-label="Árbol de pasivas completo, con las pasivas de esbirros y de compañeros encendidas."></canvas></div>
+<section class="seccion" id="empieza"><div class="dentro"><h2>¿Por dónde vas?</h2>
+<p>Elige tu momento de la partida y sigue el camino.</p>
+<div class="etapas" id="momentos" role="group" aria-label="Momento de la partida" hidden><button type="button" data-momento="empiezo">Empiezo</button><button type="button" data-momento="campana">En campaña</button><button type="button" data-momento="mapas">En mapas</button></div>
+<section class="tramo-ruta" data-ruta="empiezo"><h3>Empiezo de cero</h3><ol class="ruta-pasos">
+<li><a href="../guias/index.html"><span class="medalla" data-emblema="ejercito"></span><b>Elige ejército</b><span>Nueve clases. En cada una, cuál mata más y para quién es.</span><small>Guías</small></a></li>
+<li><a href="../guias/manual.html#build"><span class="medalla" data-emblema="arbol"></span><b>Cárgalo en el juego</b><span>Un archivo, y el árbol del juego te marca cada pasiva.</span><small>Guías, Cómo se hace</small></a></li>
+<li><a href="filtros.html"><span class="medalla" data-emblema="botin"></span><b>Pon el filtro de tu clase</b><span>Lo que te sirve brilla en el suelo.</span><small>Filtros</small></a></li>
+<li><a href="../pathfinder/index.html"><span class="medalla" data-emblema="jugar"></span><b>Juega con PathFinder al lado</b><span>Te dice qué mejoras no puedes dejarte atrás.</span><small>PathFinder</small></a></li>
+</ol></section>
+<section class="tramo-ruta" data-ruta="campana"><h3>Estoy en la campaña</h3><ol class="ruta-pasos">
+<li id="a-tu-nivel"><a href="../guias/index.html"><span class="medalla" data-emblema="jugar"></span><b>Mira qué toca a tu nivel</b><span>Pon tu nivel en tu guía: tropa, gemas y objetos de hoy.</span><small>Guías</small></a></li>
+<li><a href="../optimizador/index.html"><span class="medalla" data-emblema="arbol"></span><b>Gasta bien tu siguiente punto</b><span>Lee tu personaje y te dice cuál es, y por qué.</span><small>Optimizador</small></a></li>
+<li id="atras"><a href="../pathfinder/index.html#mejoras"><span class="medalla" data-emblema="ascendencia"></span><b>No te dejes mejoras atrás</b><span>Son <span id="permanentes">30</span> en los seis actos. De cada una, dónde está y qué da.</span><small>PathFinder</small></a></li>
+<li><a href="../guias/espectros.html"><span class="medalla" data-emblema="ejercito"></span><b>Captura tu tropa</b><span>Qué espectros merecen la pena, y en qué zona están.</span><small>Guías, Espectros</small></a></li>
+</ol></section>
+<section class="tramo-ruta" data-ruta="mapas"><h3>Ya estoy en mapas</h3><ol class="ruta-pasos">
+<li><a href="../guias/objetos.html"><span class="medalla" data-emblema="equipo"></span><b>Mejora el equipo por orden</b><span>Qué comprar antes y cuánto daño da cada pieza.</span><small>Guías, Objetos</small></a></li>
+<li><a href="../guias/manual.html#genesis"><span class="medalla" data-emblema="nucleo"></span><b>Consigue el cinturón del Génesis</b><span>Sin él, casi todos los ejércitos pierden una cuarta parte del daño.</span><small>Guías, Cómo se hace</small></a></li>
+<li><a href="../optimizador/index.html"><span class="medalla" data-emblema="arbol"></span><b>Repasa tu árbol</b><span>Si te compensa devolver alguna pasiva, te lo dice.</span><small>Optimizador</small></a></li>
+<li><a href="../guias/index.html#ranking"><span class="medalla" data-emblema="aguante"></span><b>Que los grupos no te toquen</b><span>Qué ejércitos los paran antes, y cómo aguanta cada clase.</span><small>Guías</small></a></li>
+</ol></section>
 </div></section>
-<section class="seccion" id="filtros"><div class="dentro"><h2>Que lo tuyo brille en el suelo</h2>
-<p>Un filtro de objetos por clase, sobre el de NeverSink, con lo que piden sus guías. El mismo cetro puede salir de tres colores.</p>
-<ul class="suelo">
-<li><b class="botin unico">Cetro traqueteante</b><span>Un único que usa tu ejército. Sin identificar no se sabe cuál es.</span></li>
-<li><b class="botin nivel">Cetro traqueteante</b><span>Raro con niveles de esbirros, o la base para fabricarlo.</span></li>
-<li><b class="botin duda">Cetro traqueteante</b><span>Sin identificar. Puede traer esos niveles.</span></li>
-<li><b class="botin runa">Ídolo del primate</b><span>Runas, ídolos, joyas y gemas de linaje que usa tu ejército.</span></li></ul>
-<ul class="descargas">
-<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Bruja.filter" download>Bruja</a><span>Para sus diez ejércitos.</span></li>
-<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Druida.filter" download>Druida</a><span>Para sus cuatro ejércitos de animales.</span></li>
-<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Cazadora.filter" download>Cazadora</a><span>Para sus dos ejércitos de bestias.</span></li>
-<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Exploradora.filter" download>Exploradora</a><span>Para su ejército de hormigas y lobos.</span></li>
-<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Hechicera.filter" download>Hechicera</a><span>Para sus dos ejércitos con genio.</span></li>
-<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Mercenario.filter" download>Mercenario</a><span>Para sus dos ejércitos de granaderos.</span></li>
-<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Guerrero.filter" download>Guerrero</a><span>Para sus dos ejércitos de terracota.</span></li>
-<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Monje.filter" download>Monje</a><span>Para La llama morada.</span></li>
-<li><a class="boton hueco" href="../filtros/1.0.3a/invocador/AEON%20-%20Duelista.filter" download>Duelista</a><span>Para El Escudero.</span></li></ul>
-<ol class="pasos"><li>Descarga el tuyo.</li><li>Cópialo en Documentos, My Games, Path of Exile 2.</li><li>En el juego, abre Opciones, Juego, Filtro de objetos. Elígelo y pulsa la flecha de recarga.</li></ol>
-<p class="menor">Ninguno se ha cargado todavía en el juego. Si el tuyo falla, <a href="https://github.com/Ghenwy/aeon-poe2-atlas/issues">cuéntanoslo</a>.</p></div></section>
-<section class="puerta" id="pathfinder"><div class="dentro"><h2>¿Sigues en campaña?</h2>
-<p>PathFinder te recuerda las mejoras que aún no has recogido, empezando por el Espíritu.</p>
-<p>En la web le das el registro del juego cuando quieras. El programa de Windows lo lee mientras juegas.</p>
-<ul class="mejoras" id="mejoras" aria-label="Mejoras permanentes de los seis actos"></ul>
-<div class="acciones"><a class="boton" href="../pathfinder/index.html">Abrir PathFinder</a><a class="boton hueco" href="../pathfinder/index.html#programa">Descargar para Windows</a><a class="enlace" href="https://github.com/Ghenwy/aeon-poe2-atlas">Código en GitHub</a></div></div></section>
+<section class="seccion" id="clases"><div class="dentro"><h2>Elige tu clase</h2>
+<ul class="plantel">
+<li><a href="../guias/clases/bruja.html"><img src="img/legion/lamina-invocadora.webp" width="480" height="640" alt="" loading="lazy"><b>Bruja</b><span data-cuantos="bruja"></span></a></li>
+<li><a href="../guias/clases/druida.html"><img src="img/legion/lamina-druida.webp" width="480" height="640" alt="" loading="lazy"><b>Druida</b><span data-cuantos="druida"></span></a></li>
+<li><a href="../guias/clases/cazadora.html"><img src="img/legion/lamina-cazadora.webp" width="480" height="640" alt="" loading="lazy"><b>Cazadora</b><span data-cuantos="cazadora"></span></a></li>
+<li><a href="../guias/clases/exploradora.html"><img src="img/legion/lamina-exploradora.webp" width="480" height="640" alt="" loading="lazy"><b>Exploradora</b><span data-cuantos="exploradora"></span></a></li>
+<li><a href="../guias/clases/hechicera.html"><img src="img/legion/lamina-hechicera.webp" width="480" height="640" alt="" loading="lazy"><b>Hechicera</b><span data-cuantos="hechicera"></span></a></li>
+<li><a href="../guias/clases/mercenario.html"><img src="img/legion/lamina-mercenario.webp" width="480" height="640" alt="" loading="lazy"><b>Mercenario</b><span data-cuantos="mercenario"></span></a></li>
+<li><a href="../guias/clases/guerrero.html"><img src="img/legion/lamina-titan.webp" width="480" height="640" alt="" loading="lazy"><b>Guerrero</b><span data-cuantos="guerrero"></span></a></li>
+<li><a href="../guias/clases/monje.html"><img src="img/legion/lamina-monje.webp" width="480" height="640" alt="" loading="lazy"><b>Monje</b><span data-cuantos="monje"></span></a></li>
+<li><a href="../guias/clases/duelista.html"><img src="img/legion/lamina-estandarte.webp" width="480" height="640" alt="" loading="lazy"><b>Duelista</b><span data-cuantos="duelista"></span></a></li>
+</ul>
+<p class="menor">La Sombra no está: su camino no lleva ejército.</p></div></section>
+<section class="seccion" id="herramientas"><div class="dentro"><h2>Cómo funciona cada herramienta</h2>
+<p>Ninguna pide cuenta, y nada de lo que leen sale de tu equipo.</p>
+<div class="herramientas">
+<article class="herramienta" id="optimizador">
+<div class="ventana"><img src="img/ventanas/optimizador.webp" width="1200" height="720" alt="El optimizador con una Bruja de 45 puntos: en oro lo gastado y en verde el siguiente" loading="lazy"></div>
+<h3>Optimizador del árbol</h3><p>Dónde va tu próximo punto, y por qué.</p>
+<ol class="como"><li>Elige <b>Client.txt</b>, el registro que escribe el juego, o di cuántos puntos llevas.</li><li>En el árbol, lo tuyo sale en oro y lo que toca, en verde.</li><li>Debajo tienes lo que viene después, qué atributo elegir y si te compensa devolver algo.</li></ol>
+<div class="acciones"><a class="boton chico" href="../optimizador/index.html">Abrir el optimizador</a></div></article>
+<article class="herramienta" id="pathfinder">
+<div class="ventana"><img src="img/ventanas/pathfinder.webp" width="1200" height="720" alt="PathFinder en Terrenos de caza: el desvío a Villafrey y la lista de lo que te dejas" loading="lazy"></div>
+<h3>PathFinder</h3><p>Las mejoras permanentes de la campaña: cuáles te faltan, dónde están y cómo llegar.</p>
+<ol class="como"><li>Ábrelo en la web. No hay que instalar nada.</li><li>Elige tu <b>Client.txt</b> y se marca solo lo que ya tienes.</li><li>Sigue la lista: primero lo que tienes a mano y después lo que más te da.</li></ol>
+<div class="acciones"><a class="boton chico" href="../pathfinder/index.html">Abrir PathFinder</a></div></article>
+<article class="herramienta" id="companion">
+<div class="ventana"><img src="img/ventanas/companion.webp" width="1200" height="720" alt="La ventana compacta de PathFinder encima de una escena de ejemplo" loading="lazy"></div>
+<h3>Companion</h3><p>PathFinder en pequeño, encima del juego. Te acompaña mientras juegas.</p>
+<ol class="como"><li>Descarga PathFinder para Windows y elige tu <b>Client.txt</b> una vez.</li><li>Pulsa <b>Compactar</b> y déjalo a un lado de la pantalla.</li><li>Juega. Marca tus pasos, avisa de lo que dejas atrás y, si quieres, te dice la siguiente pasiva.</li></ol>
+<div class="acciones"><a class="boton chico" href="../pathfinder/index.html#programa">Descargar para Windows</a></div></article>
+<article class="herramienta" id="filtros">
+<div class="ventana"><ul class="suelo"><li><b class="botin unico">Cetro traqueteante</b><span>El único que pide tu guía</span></li><li><b class="botin nivel">Cetro traqueteante</b><span>Con niveles de esbirros</span></li><li><b class="botin duda">Cetro traqueteante</b><span>Sin identificar, puede traerlos</span></li><li><b class="botin runa">Ídolo del primate</b><span>Runas, ídolos y joyas que usas</span></li></ul></div>
+<h3>Filtros de objetos</h3><p>Lo que piden las guías de tu clase, marcado en el suelo.</p>
+<ol class="como"><li>Descarga el de tu clase.</li><li>Cópialo en la carpeta del juego.</li><li>Elígelo en Opciones, Juego, Filtro de objetos.</li></ol>
+<div class="acciones"><a class="boton chico" href="filtros.html">Elegir mi filtro</a></div></article>
+</div></div></section>
+<section class="seccion" id="ranking"><div class="dentro"><h2>Los que más matan</h2>
+<p>La nota es la media de cuatro medidas, y en cada una 100 es el mejor de todas las clases.</p>
+<ol class="candidatos" id="mejores"></ol>
+<p class="acciones"><a class="boton hueco" href="../guias/index.html#ranking">Ver todos, por orden</a></p>
+<p class="menor">Son cálculos, no pruebas en partida. <a href="../guias/metodo.html">Cómo se hacen</a>.</p></div></section>
+<section class="puerta friso-puerta" id="bestiario"><div class="friso" aria-hidden="true">
+<img src="img/legion/lamina-guardia.webp" width="480" height="640" alt="" loading="lazy">
+<img src="img/legion/lamina-cosechador.webp" width="480" height="640" alt="" loading="lazy">
+<img src="img/legion/lamina-oso.webp" width="480" height="640" alt="" loading="lazy">
+<img src="img/legion/lamina-filocortante.webp" width="480" height="640" alt="" loading="lazy">
+<img src="img/legion/lamina-escarcha.webp" width="480" height="640" alt="" loading="lazy">
+<img src="img/legion/lamina-avispaB.webp" width="480" height="640" alt="" loading="lazy">
+</div><div class="dentro"><h2>Mira a tu tropa de cerca</h2>
+<p>Cuarenta y una fichas con modelos nuestros. Arrástralos y los verás por todos lados.</p>
+<div class="acciones"><a class="boton" href="bestiario.html">Abrir el bestiario</a><a class="enlace" href="../guias/espectros.html">Los mejores espectros y dónde están</a></div></div></section>
 </main>
 <footer class="pie"><div class="dentro">
 <p>Este producto no está afiliado a Grinding Gear Games ni cuenta con su respaldo. <span lang="en">This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span></p>
@@ -80,16 +107,9 @@
 <script src="js/aeon.js"></script>
 <script src="js/escena.js"></script>
 <script src="../guias/datos/atlas.js"></script>
-<script src="js/datos-arbol.js"></script>
-<script src="js/arbol.js"></script>
 <script src="js/datos-renders.js"></script>
 <script src="js/legion.js"></script>
 <script src="js/ejercito.js"></script>
 <script src="js/mando.js"></script>
-<script src="../pathfinder/src/act1.js"></script>
-<script src="../pathfinder/src/areas.js"></script>
-<script src="../pathfinder/src/permanents.js"></script>
-<script src="../pathfinder/src/itineraries.js"></script>
-<script src="../pathfinder/src/left.js"></script>
 <script src="js/portada.js"></script>
 </body></html>

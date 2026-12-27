@@ -37,69 +37,65 @@
 .parte{grid-column:2/-1;display:grid;grid-template-columns:1fr minmax(250px,36%);gap:6px 34px;align-items:center}
 .parte .menor{max-width:none}
 
-/* Todos los ejércitos en cada medida */
-.ranking{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.2vw,32px);margin-bottom:26px}
-.medida{display:none;margin-bottom:18px}
-.ranking h3+p{margin-top:4px;color:var(--ceniza);font-size:17px}
-.ranking ol{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--veta)}
-.ranking a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:7px 12px 9px;color:var(--hueso);text-decoration:none;border-bottom:1px solid #26312e;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--s) 20%,transparent),color-mix(in srgb,var(--s) 46%,transparent)) 0/var(--v) 100% no-repeat;transition:background-color .2s}
-.ranking b{font-variant-numeric:lining-nums tabular-nums}.ranking small{margin-left:.3em}
-.ranking li:first-child a{padding-block:12px 14px;font:600 24px/1.1 var(--texto)}.ranking li:first-child b{font:560 36px/.8 var(--titulo)}
-.ranking a:is(:hover,.vista){background-color:#e2bf8424;color:var(--oro)}
+/* Seis bloques cortos: menos aire entre uno y otro que en una página de texto */
+.portada~.seccion{padding-block:clamp(44px,5.6vw,80px)}
+#mejores~.menor{margin-top:16px}
+/* Por dónde vas: un camino del árbol con cuatro paradas. js/portada.js enseña el de tu momento y dibuja la línea entre medallas */
+#momentos{max-width:540px;margin-bottom:46px}#momentos button{min-height:48px;font-size:19px}
+.con-momento .tramo-ruta>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tramo-ruta+.tramo-ruta{margin-top:64px}
+.ruta-pasos{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.tramo-ruta>h3+.ruta-pasos{margin-top:26px}.con-momento .tramo-ruta>h3+.ruta-pasos{margin-top:0}
+.ruta-pasos svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ruta-pasos path{fill:none;stroke-linecap:round}.ruta-pasos .halo{stroke:#ff7a2a6b;stroke-width:15}.ruta-pasos .hecho{stroke:#ffd9a0;stroke-width:4}
+.ruta-pasos a{position:relative;display:grid;justify-items:center;gap:7px;color:inherit;text-align:center;text-decoration:none}
+.ruta-pasos li:nth-child(even){padding-top:38px}
+/* La medalla es una pasiva del árbol: el engaste de hierro y, dentro, de qué va */
+.medalla{position:relative;width:122px;height:122px;margin-bottom:6px;background:url(../img/ui/nodo_off.webp) 50%/contain no-repeat;filter:drop-shadow(0 0 12px #ff7a2a70);transition:filter var(--prende),scale var(--prende)}
+.medalla::after{content:"";position:absolute;inset:17%;background:var(--e) 50%/contain no-repeat}
+.ruta-pasos a:hover .medalla{scale:1.05;filter:drop-shadow(0 0 20px #ff9a4d) brightness(1.15)}
+.ruta-pasos b{font-size:25px;line-height:1.14;color:var(--oro);text-wrap:balance}.ruta-pasos a:hover b{color:var(--hueso)}
+.ruta-pasos a>span:not(.medalla){max-width:27ch;font-size:18px;line-height:1.36;text-wrap:balance}
 
-/* Índice de clases sobre el árbol */
-.eleccion{position:relative;border-top:1px solid #2a3330;background:radial-gradient(80% 90% at 68% 50%,#0b141300,#060a0ab0 78%)}
-.eleccion .dentro{display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:clamp(20px,4vw,64px);width:min(1500px,100% - 2*var(--canal));padding:clamp(56px,8vw,110px) 0}
-.eleccion .lienzo{position:sticky;top:0;height:min(860px,92vh);margin:0 calc(-1*var(--canal)) 0 0}
-.eleccion canvas{width:100%;height:100%;display:block}
-.eleccion h2+p{margin:18px 0 10px}
-.clave{display:inline-block;width:.62em;height:.62em;rotate:45deg;margin:0 .32em .04em .1em;background:var(--f);box-shadow:0 0 12px var(--f)}
-.clases{list-style:none;margin:22px 0 14px;padding:0;border-top:1px solid var(--veta)}
-.clases a,.clases button{display:grid;grid-template-columns:1fr auto;gap:1px 14px;align-items:baseline;width:100%;padding:10px 4px 11px;text-align:left;background:none;border:0;border-bottom:1px solid var(--veta);color:var(--hueso);text-decoration:none;cursor:pointer}
-.clases .n{font:600 25px/1.05 var(--texto)}
-.clases .c{font-size:17px;color:var(--ceniza)}.clases .menor{grid-column:1/-1}
-.clases .barra{grid-column:1/-1;height:4px;display:flex;gap:2px;margin-top:5px}
-.clases .barra i{height:100%;background:var(--f);opacity:.65}
-.clases .activa{background:linear-gradient(90deg,#1f2d2a,transparent)}
-.clases .activa .n{color:var(--oro)}.clases .activa i{opacity:1;box-shadow:0 0 10px var(--f)}
-.clases .lista{color:var(--oro)}
+/* Las clases, como en la pantalla de elegir personaje. Al pasar por una se abre y la ves entera */
+.plantel{list-style:none;margin:28px 0 18px;padding:0;display:flex;gap:8px}
+.plantel li{flex:1 1 0;transition:flex-grow var(--prende)}
+.plantel a{position:relative;display:block;height:clamp(290px,27vw,350px);overflow:hidden;border:1px solid #37453f;border-radius:3px;background:#0a1010;color:var(--hueso);text-align:center;text-decoration:none;transition:border-color var(--prende)}
+.plantel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter var(--prende)}
+.plantel a::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,#060a0ae6 64%)}
+.plantel :is(b,span){position:absolute;z-index:1;inset-inline:0;white-space:nowrap;text-shadow:0 1px 3px #000}
+.plantel b{bottom:36px;font:520 27px/1 var(--titulo);color:var(--oro)}.plantel span{bottom:13px;font-size:16px;line-height:1.1;color:var(--ceniza)}
+@media (hover:hover){.plantel li:hover{flex-grow:1.9}}
+.plantel a:is(:hover,:focus-visible){border-color:var(--oro)}.plantel a:is(:hover,:focus-visible) img{filter:brightness(1.35)}
 
-/* Las siete preguntas: una ruta del árbol con lo que ya se puede usar encendido */
-.camino{position:relative;margin-top:26px}
-.camino svg{position:absolute;left:0;top:0;width:100px;overflow:visible}
-.camino path{fill:none;stroke-linecap:round}
-.camino .halo{stroke:#ff7a2a6b;stroke-width:16}.camino .hecho{stroke:#ffd9a0;stroke-width:4}.camino .falta{stroke:#e8dfc880;stroke-width:3;stroke-dasharray:4 9}
-.camino ol{list-style:none;margin:0;padding:0}
-.camino li{display:grid;grid-template-columns:1fr 250px;gap:4px 40px;align-items:center;min-height:104px;padding:14px 0 16px 124px}
-.camino li+li{border-top:1px solid #26312e}
-.camino h3 a{color:var(--hueso);text-decoration:none}.camino h3 a:hover,.camino h3 a:focus-visible{color:var(--oro)}
-.camino h3+p{margin-top:4px;color:var(--ceniza)}
-.camino li>span{color:var(--ceniza);font-size:17px;line-height:1.3}.camino .viva>span{color:var(--oro)}
+/* Las herramientas: una foto de cada una y cómo se usa. Las fotos las hace herramientas/ventanas.py */
+.herramientas{display:grid;grid-template-columns:1fr 1fr;gap:76px 52px;margin-top:44px}
+.herramienta{display:grid;align-content:start;gap:8px;scroll-margin-top:92px}
+.ventana{overflow:hidden;aspect-ratio:5/3;margin-bottom:12px;border:1px solid #5d4b2c;border-radius:3px;background:#070b0b;box-shadow:0 30px 54px -30px #000}
+.ventana img{display:block;width:100%;height:100%;object-fit:cover}
+.herramienta h3{font-size:28px;color:var(--oro)}
+/* Cómo se hace algo, en pocos pasos y dentro de otra pieza */
+.como{list-style:none;counter-reset:como;margin:8px 0 14px;padding:0;display:grid;gap:10px;font-size:18px;line-height:1.42}
+.como li{position:relative;padding:3px 0 0 48px;max-width:60ch}
+.como li::before{counter-increment:como;content:counter(como);position:absolute;left:0;top:0;display:grid;place-items:center;width:34px;height:34px;background:url(../img/ui/nodo_off.webp) 50%/contain no-repeat;font-weight:600;font-size:16px;line-height:1;text-shadow:0 1px 3px #000}
 
 /* Filtros: así se ve el botín en el juego. Los colores son los de los propios filtros */
 .suelo{list-style:none;margin:34px 0 0;padding:34px clamp(18px,3vw,40px) 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;background:radial-gradient(60% 120% at 50% 0,#0b1513a0,#050808e6),url(../img/ui/losa.webp) 20% 60%/1100px;border-block:1px solid #2a3330}
 .suelo li{display:grid;justify-items:center;align-content:start;gap:12px;text-align:center;font-size:17px;line-height:1.35;color:var(--ceniza)}
-.descargas{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:22px 18px}
-.descargas .boton{width:100%;padding-inline:12px}
-.descargas li{display:grid;gap:8px;align-content:start;line-height:1.35;font-size:17px;color:var(--ceniza)}
-.pasos{margin:30px 0 20px;padding-left:1.2em;display:grid;gap:6px;max-width:66ch}.pasos li::marker{color:var(--oro);font-weight:600}
-.mejoras{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:7px;text-shadow:0 1px 8px #000}.mejoras li{color:var(--hueso)}.mejoras li::before{color:var(--oro);flex:none}
+.ventana .suelo{height:100%;margin:0;padding:18px;grid-template-columns:1fr 1fr;align-content:center;gap:clamp(18px,3vw,38px) 12px;border:0}.ventana .suelo span{font-size:16px}
 
-/* Franja de PathFinder. Está al final y su ilustración pesa 285 KB: portada.js la pide al acercarse */
-.puerta{--vista:none}.puerta.cerca{--vista:url(../img/pathfinder.jpg)}
-.puerta{position:relative;min-height:min(640px,86vh);display:grid;align-items:center;background:linear-gradient(90deg,#060b0be0,#060b0b66 45%,transparent 70%),var(--vista) 70% 50%/cover #060b0b}
-.puerta .dentro{padding:80px 0}.puerta p{margin:18px 0 26px;max-width:38ch;text-shadow:0 1px 10px #000}.puerta p+p{margin-top:-12px}
+/* La franja del final: seis de la tropa, hombro con hombro */
+.puerta{position:relative;isolation:isolate;overflow:hidden;min-height:min(560px,74vh);display:grid;align-items:center;border-top:1px solid #2a3330}
+.friso{position:absolute;inset:0 0 0 auto;z-index:-1;width:min(64%,1240px);display:flex}.friso img{flex:1 1 0;width:0;height:100%;object-fit:cover}
+.puerta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#060b0b 36%,#060b0b80 50%,#060b0b14 74%),linear-gradient(transparent 70%,#060b0bd9)}
+.puerta .dentro{padding:70px 0}.puerta h2{max-width:7.4em}.puerta .acciones{flex-direction:column;align-items:flex-start;gap:6px}.puerta p{margin:18px 0 26px;max-width:32ch;text-shadow:0 1px 10px #000}
 
-/* Cuatro listas de veinticuatro no caben por debajo de aquí: sale la que elijas */
-@media (max-width:1200px){
-  .ranking{grid-template-columns:1fr}.medida{display:flex}.ranking>.fuera,.con-raton{display:none}
-}
 @media (max-width:1000px){
   .mando{grid-template-columns:112px 1fr}.mando .tropas{grid-column:1/-1;margin-top:6px}.tropas{grid-auto-rows:104px}
   .parte{grid-template-columns:1fr}.mando .parte{grid-column:1/-1}
-  .eleccion .dentro{grid-template-columns:1fr}.suelo{grid-template-columns:1fr 1fr}.camino li{grid-template-columns:1fr}
-  .eleccion .lienzo{order:-1;top:0;height:54svh;margin:0 calc(-1*var(--canal));z-index:1;background:radial-gradient(#13201f,var(--noche) 78%)}
+  .suelo{grid-template-columns:1fr 1fr}
+  .plantel{display:grid;grid-template-columns:repeat(3,1fr)}.plantel a{height:auto;aspect-ratio:3/4}
+  .herramientas{gap:64px 30px}
 }
 @media (max-width:760px){
   .portada{min-height:max(820px,100svh);padding-top:112px;padding-bottom:14px}
@@ -111,8 +107,15 @@
   .mando .orbe{width:124px;margin:-52px 0 -14px -34px}.mando .orbe output{font-size:32px}
   .mando .menor{font-size:15px}
   .elige{gap:6px}.elige .redondo{width:34px}.elige a{font-size:22px}.elige span{font-size:15px}
-  .camino svg{width:64px}.camino li{padding-left:80px}
   .tropas{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:6px}.tropa-b:last-child:nth-child(odd){grid-column:1/-1}.tropa-b{min-height:66px;padding:5px 9px 6px}.tropa-b b{font-size:27px}
-  .puerta{background:linear-gradient(0deg,#060b0bf2 30%,#060b0b55 75%,transparent),var(--vista) 78% 50%/cover #060b0b;align-items:end}
+  #momentos{margin-bottom:34px}
+  .ruta-pasos{grid-template-columns:1fr;gap:20px}.ruta-pasos li:nth-child(even){padding:0 0 0 16px}
+  .ruta-pasos a{grid-template-columns:88px 1fr;justify-items:start;align-content:center;gap:2px 18px;min-height:92px;text-align:left}
+  .medalla{grid-row:1/span 5;align-self:center;width:88px;height:88px;margin:0}
+  .ruta-pasos b{font-size:23px}.ruta-pasos a>span:not(.medalla){font-size:17.5px;max-width:none}
+  .plantel{gap:6px}.plantel b{font-size:clamp(20px,6vw,25px);bottom:29px}.plantel span{font-size:14.5px;bottom:10px}
+  .herramientas{grid-template-columns:1fr;gap:50px}.ventana:has(.suelo){aspect-ratio:auto}
+  #mando-nota,#mejores .para{display:none}
+  .puerta{min-height:0;align-items:end}.friso{width:100%;height:240px;inset:0 0 auto}.friso img:nth-child(n+5){display:none}.puerta::before{background:linear-gradient(#060b0b22,#060b0b 236px)}.puerta .dentro{padding:196px 0 40px}.puerta h2{max-width:none}.puerta p{margin:10px 0 18px}
 }
 @media (max-width:350px){.mando .etapas button{font-size:14.5px;padding-inline:2px}}

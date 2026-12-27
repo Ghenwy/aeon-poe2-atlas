@@ -118,29 +118,37 @@ test('cada criatura del bestiario se puede ver por todos lados', () => {
   }
 });
 
-test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {
-  const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiún', 'veintidós', 'veintitrés', 'veinticuatro'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
-  const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora, exploradora, hechicera, mercenario, guerrero, monje] = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera', 'mercenario', 'guerrero', 'monje'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
-  // El juego tiene diez clases y la Sombra se queda fuera, porque su camino no lleva ejército.
-  for (const frase of [
-    `${Ejercito.lista(guias)} tienen guía. La Sombra no: su camino no lleva ejército.`, `${Mayuscula(NUMERO[guias.length])} clases listas`,
-    `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora, ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora, ${NUMERO[hechicera]} de Hechicera, ${NUMERO[mercenario]} de Mercenario, ${NUMERO[guerrero]} de Guerrero y ${monje === 1 ? 'uno' : NUMERO[monje]} de Monje`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora + hechicera + mercenario + guerrero + monje])} ejércitos`, `Para sus ${NUMERO[bruja]} ejércitos.`, `Para sus ${NUMERO[druida]} ejércitos de animales.`, `Para sus ${NUMERO[cazadora]} ejércitos de bestias.`, `Para ${exploradora === 1 ? 'su ejército' : `sus ${NUMERO[exploradora]} ejércitos`} de hormigas y lobos.`, `Para sus ${NUMERO[hechicera]} ejércitos con genio.`, `Para sus ${NUMERO[mercenario]} ejércitos de granaderos.`, `Para ${guerrero === 1 ? 'su ejército' : `sus ${NUMERO[guerrero]} ejércitos`} de terracota.`, `Para ${ATLAS.builds['monje-llama'].n}.`,
-    `Son ${Permanents.list.length} en los seis actos y ${Permanents.after.length} más al terminar.`,
-  ]) assert.ok(portada.includes(frase), `portal/index.html ya no dice: ${frase}`);
+test('la portada y los filtros enseñan todas las clases, en el orden de las guías', () => {
+  const clases = f => [...lee(f).match(/<ul class="plantel">([\s\S]*?)<\/ul>/)[1].matchAll(/<li><a href="([^"]+)"[^>]*><img src="([^"]+)"[^>]*><b>([^<]+)</g)];
+  assert.deepEqual(clases('portal/index.html').map(([, a, , n]) => [a, n]), ATLAS.clases.map(({id, n}) => [`../guias/clases/${id}.html`, n]));
+  assert.deepEqual(clases('portal/filtros.html').map(([, a, , n]) => [a, n]), ATLAS.clases.map(({id, n}) => [`../filtros/${ATLAS.filtros.version}/invocador/${encodeURIComponent(ATLAS.filtros[id])}.filter`, n]));
+  for (const f of ['portal/index.html', 'portal/filtros.html']) for (const [, , img] of clases(f)) assert.ok(existsSync(join(RAIZ, 'portal', img)), img);
+  // El juego tiene diez clases y la Sombra se queda fuera, porque su camino no lleva ejército
+  assert.equal(ATLAS.clases.length, 9); assert.ok(portada.includes('Nueve clases.')); assert.ok(portada.includes('La Sombra no está: su camino no lleva ejército.'));
 });
 
-test('la portada carga todos los guiones de PathFinder que hacen falta para decir qué se deja atrás', () => {
-  const guiones = [...portada.matchAll(/<script src="\.\.\/(pathfinder\/[^"]+)"/g)].map(m => lee(m[1]));
+test('los tres caminos de la portada tienen cuatro paradas, cada una con su emblema y su sitio', () => {
+  const css = lee('portal/css/aeon.css'), rutas = [...portada.matchAll(/data-ruta="(\w+)"[\s\S]*?<\/section>/g)];
+  assert.deepEqual(rutas.map(([, r]) => r), [...portada.matchAll(/data-momento="(\w+)"/g)].map(([, m]) => m));
+  for (const [ruta, cual] of rutas) {
+    const paradas = [...ruta.matchAll(/<a href="([^"#]+)(?:#([^"]+))?"><span class="medalla" data-emblema="(\w+)">/g)]; assert.equal(paradas.length, 4, cual);
+    for (const [, destino, ancla, emblema] of paradas) {
+      assert.ok(css.includes(`[data-emblema=${emblema}]`), emblema);
+      // #mejoras la abre PathFinder con su guion, no es un sitio de la página
+      if (ancla && ancla !== 'mejoras') assert.ok(lee(join('portal', destino)).includes(`id="${ancla}"`), `${destino}#${ancla}`);
+    }
+  }
+  assert.ok(portada.includes(`<span id="permanentes">${Permanents.list.length}</span> en los seis actos`));
+});
+
+test('la portada pide los guiones de PathFinder que hacen falta para decir qué se deja atrás', () => {
+  const guiones = JSON.parse(lee('portal/js/portada.js').match(/DE_PATHFINDER = (\[.*?\])/)[1]).map(n => lee(`pathfinder/src/${n}.js`));
   const {behind, other} = runInNewContext(guiones.join('\n') + '\nLeft.review({status: {}, visited: ["frey"]}, null)');
   assert.ok(behind.length + other.length);
 });
 
-test('la portada ofrece el filtro de cada clase que tiene guía', () => {
-  for (const {id, n} of ATLAS.clases) assert.ok(portada.includes(`href="../filtros/${ATLAS.filtros.version}/invocador/${encodeURIComponent(ATLAS.filtros[id])}.filter" download>${n}<`), n);
-});
-
 test('la muestra de botín lleva los colores de los filtros que se descargan', () => {
-  const filtro = decodeURIComponent(portada.match(/href="\.\.\/(filtros\/[^"]+)" download>Bruja/)[1]), reglas = lee(filtro), css = lee('portal/css/aeon.css');
+  const filtro = decodeURIComponent(lee('portal/filtros.html').match(/href="\.\.\/(filtros\/[^"]+Bruja\.filter)"/)[1]), reglas = lee(filtro), css = lee('portal/css/aeon.css');
   const rgb = hex => (hex.length === 4 ? [...hex.slice(1)].map(c => c + c) : hex.slice(1).match(/../g)).map(c => parseInt(c, 16)).join(' ');
   const muestras = [...css.matchAll(/\.botin\.(\w+)\{[^}]*background:(#\w+);border-color:(#\w+)/g)];
   assert.equal(muestras.length, 4);
