@@ -579,7 +579,7 @@
     26,
     100
    ],
-   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 26.\nCon la Mano de lágrimas negras no gastan Espíritu, no piden cadáver, no caducan y salen siempre potenciados. Asigna la gema al segundo set de armas: al usarla cambias de arma sin tocar nada. Cada uno que levantas te quita un 20 % de tu vida y tu escudo, así que de uno en uno, con el frasco a mano y antes de la pelea. La calidad de la gema sube lo que ganan por ir potenciados.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 26.\nCon la Mano de lágrimas negras no gastan Espíritu, no piden cadáver, no caducan y salen siempre potenciados. Asigna la gema al segundo set de armas: al usarla cambias de arma sin tocar nada, y con cualquier otra vuelves. Cada uno que levantas te quita un 20 % de tu vida y tu escudo, así que de uno en uno, con el frasco a mano y antes de la pelea. La calidad de la gema sube lo que ganan por ir potenciados.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",

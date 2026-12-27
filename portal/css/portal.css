@@ -54,6 +54,7 @@
 .medalla{position:relative;width:122px;height:122px;margin-bottom:6px;background:url(../img/ui/nodo_off.webp) 50%/contain no-repeat;filter:drop-shadow(0 0 12px #ff7a2a70);transition:filter var(--prende),scale var(--prende)}
 .medalla::after{content:"";position:absolute;inset:17%;background:var(--e) 50%/contain no-repeat}
 .ruta-pasos a:hover .medalla{scale:1.05;filter:drop-shadow(0 0 20px #ff9a4d) brightness(1.15)}
+.de-paso{margin-top:34px}
 .ruta-pasos b{font-size:25px;line-height:1.14;color:var(--oro);text-wrap:balance}.ruta-pasos a:hover b{color:var(--hueso)}
 .ruta-pasos a>span:not(.medalla){max-width:27ch;font-size:18px;line-height:1.36;text-wrap:balance}
 

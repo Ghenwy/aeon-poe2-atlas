@@ -70,6 +70,13 @@ test('cada gema de la ficha que se talla está en el archivo del juego, y ningun
 });
 
 // Los esqueletos y los espectros gastan Espíritu y salen de la gema de habilidad. Las guías no lo decían, y quien no lo sabe busca la de espíritu
+test('las palabras que da por sabidas una guía están en el manual, en una línea cada una', () => {
+  const manual = lee('manual.html'), l = [...manual.split('id="palabras"')[1].split('</section>')[0].matchAll(/<div><dt>(.*?)<\/dt><dd>(.*?)<\/dd><\/div>/g)]; assert.ok(l.length >= 15, `solo ${l.length}`);
+  for (const [, dt, dd] of l) {
+    assert.ok(dd.split(' ').length <= 24, dt); const u = dt.match(/href="([^"#]*)#([^"]+)"/); if (u) assert.ok(lee(u[1] || 'manual.html').includes(` id="${u[2]}"`), dt);
+    const palabra = dt.replace(/<[^>]+>/g, ''), en = new RegExp(palabra.split(' ').map(x => x + '(?:e?s)?').join(' '), 'i'); assert.ok(paginas.some(p => p.startsWith('clases/') && en.test(lee(p))), `${palabra} no sale en ninguna guía`);
+  }
+});
 test('las gemas se ven por tramos, y ningún tramo deja un grupo vacío', () => {
   let con = 0;
   for (const p of paginas) for (const [, id, atr, cuerpo] of lee(p).matchAll(/<section class="bloque" id="([^"]+)-gemas"([^>]*)>([\s\S]*?)<\/section>/g)) {

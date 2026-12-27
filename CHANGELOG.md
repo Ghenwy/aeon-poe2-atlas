@@ -15,6 +15,13 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - El 100 de cada medida es ahora de los ejércitos nuevos, así que bajan las cifras de los demás. No es que peguen menos.
 - Todo está calculado y sin probar en partida. Que los zombis siguen en pie al cambiar de arma se ve en los personajes que ya lo hacen.
 
+## 27-12-2026 · Para tu primera partida
+
+### Guías
+
+- **[Palabras que vas a leer](https://ghenwy.github.io/aeon-poe2-atlas/guias/manual.html#palabras)**: Espíritu, presencia, linaje, unción y doce más, en una línea cada una y con enlace a donde se explican. La portada las enlaza en el camino de quien empieza.
+- El [índice de guías](https://ghenwy.github.io/aeon-poe2-atlas/guias/) abre ya en «Elige tu clase», con las primeras a la vista. Antes repetía la entrada de la portada y había que bajar.
+
 ## 27-12-2026 · Cada cosa en su tema
 
 ### Guías

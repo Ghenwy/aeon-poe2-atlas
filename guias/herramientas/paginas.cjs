@@ -231,9 +231,9 @@ exports.indice = (C, B) => {
   const m = B['bruja-tormenta'], ref = m.ev, vale = n => ref.mejoras.find(x => x.n === n).v, nivel = vale('+1 nivel a las habilidades de esbirros'), aumento = vale('50 % de daño aumentado'), escudo = ref.huecos.find(x => x.hueco === 'Pareja del cetro').op[0].v, chober = ref.huecos.find(x => x.hueco === 'Mano principal').op[0].v, calc = Object.values(B).filter(b => b.hay).sort((a, b) => b.andando - a.andando), W = C.clases.bruja, cohorte = B['mercenario-cohorte'], hormigas = B['druida-hormiguero'], gorila = B['cazadora-gorila'], zoo = B['cazadora-zoo'], fila = id => W.matriz.find(f => f.id === id).v, chispa = W.builds.map(i => B[i].ev.sin.tormenta), monje = B['monje-llama'], hyrri = calc.filter(b => suyas(b.id)[0] === 'guardia').map(b => b.ev.hyrri), fervor = calc.map(b => b.ev.fervor).filter(v => v >= 1);
   const porNota = [...calc].sort((a, b) => b.nota - a.nota), diez = porNota.slice(0, CABEN_EN_LISTA), aparte = porNota.slice(CABEN_EN_LISTA).filter(b => por100(b).length), otros = porNota.slice(CABEN_EN_LISTA).filter(b => !aparte.includes(b));
   return doc(`Ejércitos de invocaciones, clase a clase · Path of Exile 2 ${C.parche}`, 'Builds de esbirros para Path of Exile 2, estudiadas clase a clase: árbol punto a punto, cálculos propios y archivo para cargar en el juego.', '', `${cab('', 'index.html')}
-<main id="contenido" class="guia" data-espina>${umbral(`Que peleen ellos`, `Ejércitos que andan contigo y matan solos. Cada clase va por su camino: ${calc.length} ejércitos, calculados con cada una de sus ascendencias.`, 'data-lider="todos" data-luz="brasa"')}
+<main id="contenido" class="guia" data-espina>${umbral('Elige tu clase', `Cada una lleva su propio ejército: ${calc.length} en total, que andan contigo y matan solos.`, 'data-lider="todos" data-luz="brasa"')}
 
-<section class="bloque" id="clases"><h2>Elige clase</h2><div class="clases">${Object.entries(C.clases).map(([k, c]) => `<a class="clase" href="clases/${k}.html">${personaje(k, '')}<h3>${h(c.n)}</h3><p>${h(c.lema)}</p><p class="cuantos">${c.builds.length > 1 ? `${c.builds.length} ejércitos` : 'Un ejército'}</p><ul>${c.builds.map(i => `<li title="${h(B[i].t.nombre)}">${retrato(suyas(i)[0], '')}<span class="oculto">${h(B[i].t.nombre)}</span></li>`).join('')}</ul></a>`).join('')}</div></section>
+<section class="bloque" id="clases"><h2 class="oculto">Las clases</h2><div class="clases">${Object.entries(C.clases).map(([k, c]) => `<a class="clase" href="clases/${k}.html">${personaje(k, '')}<h3>${h(c.n)}</h3><p>${h(c.lema)}</p><p class="cuantos">${c.builds.length > 1 ? `${c.builds.length} ejércitos` : 'Un ejército'}</p><ul>${c.builds.map(i => `<li title="${h(B[i].t.nombre)}">${retrato(suyas(i)[0], '')}<span class="oculto">${h(B[i].t.nombre)}</span></li>`).join('')}</ul></a>`).join('')}</div></section>
 
 ${C.estudio.length ? `
 <section class="bloque"><h2>En estudio</h2><p>Estas clases también invocan, y no queremos darles los esqueletos de la Bruja. Cada una saldrá cuando la hayamos calculado por su propio camino.</p><dl class="tipos">${C.estudio.map(([n, d]) => `<div><dt>${h(n)}</dt><dd>${h(d[0].toUpperCase() + d.slice(1))}.</dd></div>`).join('')}</dl></section>
@@ -272,9 +272,30 @@ const ESPIRITU = C => `<section class="bloque" id="espiritu"><p>Un ejército de 
 const CARGAR = `<section class="bloque" id="build"><ol class="lista"><li>Descarga el archivo .build de la guía.</li><li>Cópialo en Documentos, My Games, Path of Exile 2, BuildPlanner.</li><li>Abre el árbol de pasivas en el juego y elige la build en el planificador.</li></ol><p>El árbol marca las pasivas y te dice qué punto es cada una. Las gemas y los huecos del inventario llevan también una nota. El formato es el <a href="https://www.pathofexile.com/developer/docs/game#buildplanner">oficial de GGG</a>, que lo llama experimental. Las habilidades que da una ascendencia o un objeto no aparecen, porque el juego no las corta de una gema.</p></section>`;
 const FILTRAR = C => `<section class="bloque" id="filtro"><ol class="lista"><li>Descarga el filtro desde la ficha de tu build. Hay uno por clase, y vale para todos sus ejércitos.</li><li>Cópialo en Documentos, My Games, Path of Exile 2.</li><li>En el juego, abre Opciones, Juego, Filtro de objetos. Elígelo y pulsa la flecha de recarga.</li></ol><p>Naranja con estrella es la base de un único que piden las guías de tu clase. Morado con rombo, una pieza con niveles de esbirros, o que puede traer los mejores. Turquesa con hexágono, una runa, un ídolo, una joya, una gema de linaje o un regalo del Génesis que usas. Lavanda, algo sin identificar que puede traer niveles. Se adapta solo a la zona: mientras subes enseña los cetros, cascos y amuletos sin identificar, y en mapas solo los que merecen la pena. Todo lo demás lo decide el filtro ${C.filtros.version} de <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2">NeverSink</a>, que va entero debajo.</p></section>`;
 /* Lo que vale para cualquier ejército, una sola vez. Las guías enlazan aquí en lugar de repetirlo */
+// Lo que da por sabido cualquier guía. Una línea por palabra: quien quiera más, la tiene explicada en su tema
+const PALABRAS = [
+  ['Esbirro', 'Cualquier criatura que invocas: esqueletos, zombis, espectros, lobos o llamas.'],
+  ['Espíritu', 'Lo que apartan tus esbirros permanentes y tus auras mientras los llevas. No se gasta: si quitas uno, vuelve.', 'espiritu'],
+  ['Espectro', 'Un monstruo que capturas de su cadáver y pasa a pelear contigo.', 'espectros.html#capturar'],
+  ['Compañero', 'Una bestia que domas. Aparta un porcentaje de tu Espíritu, no una cantidad fija.', 'espectros.html#domar'],
+  ['Gema sin tallar', 'La que cae en el suelo. Tú eliges en qué habilidad se convierte.', 'gemas'],
+  ['Asistencia', 'La gema que engarzas en una habilidad para cambiarla: más daño, más golpes o más alcance.', 'gemas'],
+  ['Linaje', 'Las asistencias únicas. No se tallan: se encuentran o se compran.', 'comprar'],
+  ['Ascendencia', 'La especialidad de tu clase. Se abre con cuatro pruebas y tiene ocho puntos propios.', 'pruebas'],
+  ['Presencia', 'El círculo a tu alrededor en el que tus aliados reciben lo que les das. Si se alejan, lo pierden.'],
+  ['Eficiencia de reserva', 'Con más, cada esbirro aparta menos Espíritu, y te caben más.'],
+  ['Nivel de objeto', 'Sale de la zona en la que cayó, y decide qué modificadores puede traer.', 'objetos.html#tema-modificadores'],
+  ['Set de armas', 'Llevas dos y cambias de uno a otro. Las pasivas de set de armas cuentan solo en el suyo.'],
+  ['Escudo de energía', 'Se gasta antes que tu vida y se recarga solo. El sangrado y el veneno lo atraviesan.'],
+  ['Barrera rúnica', 'La añade el yunque a tu ropa. Si un golpe te dejaría sin vida, se lleva lo que falte.', 'yunque'],
+  ['Unción', 'Una pasiva del árbol en tu amuleto, sin gastar un punto.', 'uncion'],
+  ['Andando', 'En nuestras tablas, lo que matan tus esbirros mientras tú solo caminas.', 'metodo.html#medidas']
+];
+const DICE = `<section class="bloque" id="palabras"><dl class="datos palabras">${PALABRAS.map(([n, d, u]) => `<div><dt>${u ? `<a href="${u.includes('.html') ? u : '#' + u}">${n}</a>` : n}</dt><dd>${d}</dd></div>`).join('')}</dl></section>`;
 exports.manual = (C, B) => doc(`Cómo se hace: lo que vale para cualquier ejército · Path of Exile 2 ${C.parche}`, 'Cargar una guía en el juego, tallar gemas, juntar Espíritu, capturar espectros, forjar, ungir y comprar. Explicado una vez, para cualquier clase.', '', `${cab('', 'manual.html')}
 <main id="contenido" class="guia" data-espina>${umbral('Cómo se hace', 'Lo que vale para cualquier ejército, explicado una sola vez. Abre lo que necesites.')}
 <section class="bloque" id="empezar"><h2>Para empezar</h2>${temas([
+    tema('palabras', '', 'Palabras que vas a leer', 'Espíritu, presencia, linaje, unción… Cada una, en una línea.', DICE),
     tema('build', 'arbol', 'Cargar una guía en el juego', 'Tres pasos, y el juego te marca cada pasiva, cada gema y cada objeto.', CARGAR),
     tema('filtro', 'botin', 'Que tu botín brille en el suelo', 'Dónde se copia el filtro de tu clase y qué significa cada color.', FILTRAR(C)),
     tema('gemas', 'gemas', 'Tallar gemas', 'Las tres clases de gema sin tallar, dónde están las primeras y cómo leer las de una guía.', SIN_TALLAR(B)),
