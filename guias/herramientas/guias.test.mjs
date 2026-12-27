@@ -315,7 +315,7 @@ test('el Enjambre voraz no lleva Frenesí voraz en ninguna guía', () => {
 
 test('cada clase a fondo tiene una fila por ejército, y nueve de la Bruja y los cuatro del Druida comparten árbol', () => {
   for (const [clase, comparten] of [['bruja', [1, 9]], ['druida', [4]]]) {
-    const h = lee(`clases/${clase}.html`), ids = [...h.matchAll(/<article class="build" id="([^"]+)"/g)].map(x => x[1]), filas = h.match(/<table class="ejercitos[^"]*">[\s\S]*?<\/table>/)[0];
+    const h = lee(`clases/${clase}.html`), ids = [...h.matchAll(/<article class="build" id="([^"]+)"/g)].map(x => x[1]), filas = h.match(/<table class="ejercitos">[\s\S]*?<\/table>/)[0];
     for (const id of ids) assert.ok(filas.includes(`href="#${id}"`), id);
     assert.deepEqual([...new Set(ids.map(id => B[id].ruta.join()))].map(r => ids.filter(id => B[id].ruta.join() === r).length).sort(), comparten);
   }
@@ -550,10 +550,9 @@ test('las capturas de cada ejército nombran zonas de PathFinder y cubren los ni
 });
 
 // Frost Thunder la pidió Ghenwy para mapas: hielo y rayo, y un sabueso
-test('Frost Thunder es la primera contra grupos, y esa medida solo sale en la Bruja', () => {
-  const l = [...lee('clases/bruja.html').match(/<table class="ejercitos cuatro">[\s\S]*?<\/table>/)[0].matchAll(/<a href="#([\w-]+)">[\s\S]*?<div data-n="Contra grupos">.*?<\/span><span>(\d+)<\/span>/g)].map(m => [m[1], +m[2]]);
-  assert.equal(l.length, ventana.ATLAS.clases.find(c => c.id === 'bruja').builds.length); assert.deepEqual(l.filter(([, v]) => v === 100).map(([id]) => id), ['bruja-frost-thunder']); assert.ok(l.every(([id, v]) => id === 'bruja-frost-thunder' || v < 90), JSON.stringify(l));
-  for (const {id} of aFondo) if (id !== 'bruja') assert.doesNotMatch(lee(`clases/${id}.html`), /Contra grupos/, id);
+test('Frost Thunder es la primera de todas contra grupos', () => {
+  const l = [...aFondo.map(({id}) => lee(`clases/${id}.html`).match(/<table class="ejercitos">[\s\S]*?<\/table>/)[0]).join('').matchAll(/<a href="#([\w-]+)">[\s\S]*?<div data-n="Contra grupos">.*?<\/span><span>(\d+)<\/span>/g)].map(m => [m[1], +m[2]]);
+  assert.equal(l.length, aFondo.reduce((n, c) => n + c.builds.length, 0)); assert.deepEqual(l.filter(([, v]) => v === 100).map(([id]) => id), ['bruja-frost-thunder']); assert.ok(l.every(([id, v]) => id === 'bruja-frost-thunder' || v < 90), JSON.stringify(l));
   // Lo que promete su texto: al raro lo congela casi siempre, y los otros dos de la tabla no congelan a nadie
   const filas = [...lee('clases/bruja.html').split('id="bruja-frost-thunder-grupos"')[1].split('</table>')[0].matchAll(/<tr><th scope="row">([\s\S]*?)<\/tr>/g)].map(m => m[1].replace(/<[^>]+>/g, ' ')); assert.equal(filas.length, 3); assert.match(filas[0], /Frost Thunder/); assert.ok(filas[0].match(/(\d+)\u00a0%/g).every(x => parseInt(x) >= 70), filas[0]); for (const x of filas.slice(1)) assert.equal((x.match(/Nunca/g) || []).length, 2, x);
 });
@@ -566,4 +565,25 @@ test('ningún Mago de escarcha lleva Concentración elemental, que no deja conge
   const {builds} = (await import('./plan-calculo.cjs')).default; let n = 0;
   for (const [id, b] of Object.entries(builds)) for (const [e, q] of Object.entries(b.equipo)) for (const g of q.plan) if (g.t === 'escarcha') { n++; assert.ok(!(g.sop || []).includes('Elemental Focus'), `${id}, ${e}`); }
   assert.ok(n >= 5, `${n}`);
+});
+// Un escudo de energía se va dos veces más deprisa con el caos, y solo el Monje lo contaba
+test('cada clase a fondo dice qué hacer con la resistencia al caos', () => {
+  for (const {id} of aFondo) assert.match(lee(`clases/${id}.html`).split('id="aguante"')[1].split('</section>')[0], /Resistencia al caos/, id);
+});
+// Con la gema de daño colateral cada golpe da también a los de al lado. Tiene que salir donde se busca: en la ficha de la gema, en «Mapas» y en el archivo del juego
+test('quien pega cuerpo a cuerpo sabe qué gema cambiar para los grupos, y quien no golpea no la lleva', () => {
+  let con = 0; const SIN = ['bruja-frost-thunder', 'bruja-tiradores', 'mercenario-cohorte', 'mercenario-compania', 'monje-llama'];
+  for (const {id: clase, builds} of aFondo) for (const id of builds) {
+    const h = lee(`clases/${clase}.html`), parte = n => h.split(`id="${id}-${n}"`)[1].split('</section>')[0], consejo = parte('jugar').match(/<b>Para los grupos<\/b>[\s\S]*?en la gema de ([^,]+), en lugar de ([^.]+)\.[\s\S]*?les queda un (\d+)\u00a0% menos/), nota = /cambia ([^.<]+?) por Daño colateral de esbirros II/;
+    if (!consejo) { assert.doesNotMatch(parte('gemas'), nota, id); assert.doesNotMatch(lee(`builds/${id}.build`), nota, id); continue; }
+    assert.ok(!SIN.includes(id), id); con++; const [, tropa, quita, tiempo] = consejo; assert.ok(+tiempo >= 5 && +tiempo < 50, `${id}: ${tiempo}`);
+    const ficha = parte('gemas').split('<div class="gema">').find(x => x.includes(tropa) && nota.test(x)); assert.ok(ficha, `${id}: ${tropa}`); assert.equal(ficha.match(nota)[1], quita, id); assert.ok(ficha.includes(`>${quita}<`), `${id}: ${quita} no está en la ficha`);
+    assert.equal(lee(`builds/${id}.build`).match(nota)[1], quita, id);
+  }
+  assert.ok(con >= 14, `${con}`);
+});
+test('de Legión vaal a Frost Thunder, cada mago de más gana contra grupos y pierde contra jefes, y los extremos son los de la tabla de la clase', () => {
+  const h = lee('clases/bruja.html'), filas = [...h.split('id="bruja-frost-thunder-mezcla"')[1].split('</table>')[0].matchAll(/<tr><th scope="row">[\s\S]*?<\/tr>/g)].map(m => [...m[0].matchAll(/<td>(\d+)<\/td>/g)].map(x => +x[1])), {builds} = ventana.ATLAS;
+  assert.ok(filas.length >= 5); for (const [i, k] of [[0, 'bruja-tormenta'], [filas.length - 1, 'bruja-frost-thunder']]) assert.deepEqual(filas[i], [builds[k].andando, builds[k].grupo, builds[k].jefe], k);
+  filas.reduce((a, b) => { assert.ok(b[1] > a[1] && b[2] < a[2], `${a} y ${b}`); return b; });
 });

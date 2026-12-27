@@ -1,6 +1,6 @@
 // Textos de la Cazadora. Las tropas, sus asistencias y cuántas caben salen de clases/cazadora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, LEALTAD, ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, DESHIELO, ATRAVIESAN, COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, PICA, LEALTAD, ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, AL_CAOS, DESHIELO, ATRAVIESAN, COLATERAL, porNivel, subir } = require('./comun.cjs');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Caminante espiritual (HelmBreaker)', u: 'https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide' }, CAMINANTES = ninja('class=Spirit+Walker', 'Caminantes espirituales'), DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u });
 const NOTAS_1_0 = { t: 'Notas oficiales de la 1.0', u: 'https://pathofexile2.com/news/683' };
 
@@ -96,6 +96,7 @@ module.exports = {
         ['Resistencias', RESISTENCIAS + ' Idolatría te quita un 4 % por cada engarce que no sea un ídolo: con las dos runas de la maza, reúne 143.'],
         ['Vial de deshielo', DESHIELO + 'Lo que tardan en congelarte sale de tu vida, y tú tienes poca.'],
         ATRAVIESAN,
+        AL_CAOS,
         ['Lealtad', LEALTAD],
         ['Baile de fantasmas', 'Una gema tuya, desde nivel 10. Sale de una de espíritu, pestaña Bastón. Reserva 30 de Espíritu, que con Relación de confianza acaban en 34. Cada once segundos ganas un velo, hasta tres. Cuando te golpean gastas uno, y en cuatro segundos recuperas {velo} de escudo. {gema} La lleva el 45 % de los Caminantes con Enjambre voraz.'],
         ['Bailarín del viento', 'Otra gema de espíritu, que cuesta lo mismo y está en tu pestaña, Lanza. Cada segundo y medio suma un 10 % más de evasión, hasta un 30 %, y la pierdes entera cuando te golpean. Pide un arma marcial, y tu maza lo es. En El zoo te caben las dos al empezar mapas; con el ejército completo, una. La lleva el 40 %.'],

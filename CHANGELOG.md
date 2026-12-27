@@ -2,6 +2,16 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Que cada golpe dé también a los de al lado
+
+### Guías
+
+- **«Contra grupos», en las ocho clases.** Los veinticuatro ejércitos llevan ya las cuatro medidas. Frost Thunder es la primera de todas; en cada página ves cómo queda el tuyo.
+- **Si tus esbirros pegan cuerpo a cuerpo, la guía te dice en qué gema poner Daño colateral de esbirros II, y qué quitar.** Cada golpe da también a los que haya a metro y medio. A un grupo le queda entre un 6 y un 34 % menos de tiempo para pegarte, según el ejército, y junto a cada uno pone lo que pierdes contra un enemigo suelto. En campaña vale la I, desde el acto 2. Está en la ficha de la gema, en «Mapas» y en el archivo del juego.
+- El cinturón que lo da a todos a la vez trae ya sus cifras. En Legión vaal, un 21 % menos de tiempo por un 6 % menos de daño.
+- **Legión vaal y Hueste impía, para mapas:** si los grupos te llegan antes de que estallen las granadas, cambia el Desgarrador suelto y una Guardia por dos Magos de escarcha. Les queda alrededor de una cuarta parte menos de tiempo para pegarte. La guía de Frost Thunder trae los pasos siguientes: cuántos magos y cuántas Guardias en cada uno, y cómo queda contra grupos y contra jefes.
+- **«Cómo aguantas tú» cuenta la resistencia al caos.** Los actos no te la bajan, y al escudo de energía el caos le quita el doble. Solo lo decía el Monje.
+
 ## 27-12-2026 · Frost Thunder, para que los grupos no te toquen
 
 ### Guías

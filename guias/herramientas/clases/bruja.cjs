@@ -68,6 +68,8 @@ const MALDICION = { desesperacion: 49, debilidad: 59 };
 // deja: las dos gemas que cuesta menos quitar para llevar el estandarte y el golpe que lo carga
 // cambia: { sin: piezas del equipo de referencia que esta build no lleva, con: lo que da lo que lleva en su lugar }
 const AUGURIO = { variantes: { augurio: { augurio: 1 } } };
+// Las granadas tardan un segundo y medio en estallar. Dos Magos de escarcha, en el sitio del Desgarrador suelto y de una Guardia, llenan ese hueco
+const ESCARCHA = ['escarcha', 2, HIELO_Y_RAYO.escarcha], GUARDIAS = { variantes: { ...AUGURIO.variantes, escarcha: { con: [...NUCLEO, ESCARCHA], mapas: [...NUCLEO, ESCARCHA] } } };
 const conEquipo = (eq, x) => x ? Object.fromEntries(Object.entries(eq).map(([e, q]) => [e, mezcla(quita(q, x.sin), x.con)])) : eq;
 const build = o => ({ clase: 'Witch', o, con: x => build({ ...o, ...x }), arbol: conMagus(o.asc) ? 'bruja-arbol-infernalista' : 'bruja-arbol-liche', deja: ['clerigo', o.grueso === 'bruto' ? 'segador' : 'bruto'], perfil: {}, equipo: conEquipo(etapas('muertos', e => { const a = ASC[o.asc](e), n = a.enemigo || {}, critico = o.augurio && e === 'final' ? { critico: MALICIA.final } : {}; return { ...a, ...(o.electrocutado ? { electrocutado: o.electrocutado(e) } : {}), enemigo: { ...n, siempre: { ...n.siempre, ...critico }, ...(o.mano && e !== 'campana' ? { jefe: { [o.mano]: MALDICION[o.mano] } } : {}) } }; }, ejercito(o)), o.cambia) });
 // El mismo ejército con otra ascendencia. Sin el Magus, el hueco de las calaveras pasa a una maldición: lanzada a mano o como aura de Blasfemia. Devuelve las opciones, y se queda la mejor
@@ -75,8 +77,8 @@ const conOtra = (id, asc) => { const { mano, ...o } = module.exports.builds[id].
 module.exports = {
   SOP, ARDE, FILA, NUCLEO, HUECOS, DE_BALDE, ASC, build, conOtra,
   builds: {
-    'bruja-tormenta': build({ ...AUGURIO, asc: 'infernal', grueso: 'guardia', con: [...NUCLEO, 'segador'], mapas: NUCLEO }),
-    'bruja-liche': build({ ...AUGURIO, asc: 'liche', grueso: 'guardia', con: [...NUCLEO, 'segador'], mapas: NUCLEO, mano: 'desesperacion' }),
+    'bruja-tormenta': build({ ...GUARDIAS, asc: 'infernal', grueso: 'guardia', con: [...NUCLEO, 'segador'], mapas: NUCLEO }),
+    'bruja-liche': build({ ...GUARDIAS, asc: 'liche', grueso: 'guardia', con: [...NUCLEO, 'segador'], mapas: NUCLEO, mano: 'desesperacion' }),
     // Alrededor de un jefe no caben todos los Guerreros: doce delante y el resto del Espíritu, en arqueros
     'bruja-guerreros': build({ asc: 'infernal', grueso: 'tirador', con: [...NUCLEO, 'guardia', ['guerrero', 12, FILA]], mapas: [...NUCLEO, ['guerrero', 9, FILA]], antes: 'guerrero', variantes: { solos: { grueso: 'guerrero', con: [...NUCLEO, 'segador', 'guardia'] } } }),
     // Magos de fuego y de hielo detrás de una fila de Guerreros. Sin ella, los mismos magos rinden menos

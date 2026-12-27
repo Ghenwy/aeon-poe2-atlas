@@ -262,7 +262,7 @@ const ASISTENCIAS = {
   'Elemental Penetration': { penetra: 30, si: hiere }, "Rakiata's Flow": { invierte: 1, linaje: 1, si: hiere }, 'Fire Exposure': { pone: 'expuesto', sin: 'Immolate', si: u => (u.tipos || {}).fue }, 'Lightning Exposure': { pone: 'expuesto', si: u => u.electrocuta }, 'Brittle Armour': { pone: 'quebradiza', si: u => u.rompe },
   'Concentrated Area': { mas: 1.3, si: u => u.area }, 'Controlled Destruction': { mas: 1.3, nunca: 1, si: u => u.hechizo && !u.apoyo }, 'Deliberation': { mas: 1.2, si: u => u.movil }, 'Heavy Projectiles II': { mas: 1.15, si: u => u.proyectil }, 'Heavy Projectiles I': { mas: 1.1, si: u => u.proyectil },
   // Contra uno solo no suman: alcanzan a más enemigos. Ver grupo.cjs
-  'Chain III': { si: u => u.proyectil || u.electrocuta }, 'Wildshards II': { fam: 'Multi', si: u => u.hechizo && u.proyectil }, 'Pierce III': { si: u => u.proyectil },
+  'Chain III': { si: u => u.proyectil || u.electrocuta }, 'Wildshards II': { fam: 'Multi', si: u => u.hechizo && u.proyectil }, 'Pierce III': { si: u => u.proyectil }, 'Minion Splash II': { fam: 'Colateral', si: u => u.cuerpo && !u.area }, 'Minion Splash I': { fam: 'Colateral', si: u => u.cuerpo && !u.area },
   'Overabundance I': { limite: 1, si: u => u.cupo },
   // Tres proyectiles que explotan: contamos que dos de los tres dan en el mismo enemigo
   'Multishot II': { fam: 'Multi', mas: .75, disparos: 2, velMas: .8, si: u => u.explota }, 'Multishot I': { fam: 'Multi', mas: .65, disparos: 2, velMas: .8, si: u => u.explota }, "Hyrri's Draw": { fam: 'Multi', disparos: 2, velMas: .8, linaje: 1, si: u => u.explota && u.ataque },

@@ -43,7 +43,7 @@
 .hallazgos{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 52px}
 .hallazgos b{display:block;color:var(--oro);font-size:21px;line-height:1.25;margin-bottom:4px}
 
-/* Gráficos de barras. Tres series son las medidas comunes. La cuarta, contra grupos, solo está en las clases donde la hemos medido */
+/* Gráficos de barras. Sus cuatro series son las medidas comunes de aeon.css */
 .barra{height:14px;width:var(--v);border-radius:0 4px 4px 0;background:linear-gradient(#ffffff2e,transparent 60%),var(--andando)}
 .barra.b{background:linear-gradient(#ffffff2e,transparent 60%),var(--jefe)}.barra.c{background:linear-gradient(#ffffff2e,transparent 60%),var(--campana)}.barra.d{background:linear-gradient(#ffffff2e,transparent 60%),var(--grupo)}.barra:hover{filter:brightness(1.18)}
 .grafico{border-collapse:collapse;width:100%;max-width:760px}
@@ -151,7 +151,7 @@ details.tramos{margin-top:14px}
 .ejercitos .retrato{position:absolute;left:0;top:50%;translate:0 -50%;width:104px;transition:filter var(--prende)}
 .ejercitos th a{display:block;font-weight:600;font-size:21px}.ejercitos th>span{color:var(--ceniza);font-size:16.5px}
 .ejercitos tbody tr{transition:background var(--prende)}.ejercitos tbody tr:hover{background:linear-gradient(90deg,#e2bf8417,transparent 70%)}.ejercitos tr:hover .retrato{filter:brightness(1.25)}
-.ejercitos .medida{width:14.5%;padding-right:0}.ejercitos.cuatro .medida{width:11.5%}.medida div{display:grid;grid-template-columns:1fr 40px;align-items:center;gap:8px;font-variant-numeric:lining-nums tabular-nums}
+.ejercitos .medida{width:11.5%;padding-right:0}.medida div{display:grid;grid-template-columns:1fr 40px;align-items:center;gap:8px;font-variant-numeric:lining-nums tabular-nums}
 .nucleo{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:34px 46px}
 .nucleo li{font-size:18px;line-height:1.45}.nucleo li:not(:has(.retrato)){border-top:1px solid var(--veta);padding-top:12px}
 :is(.nucleo,.tropa-de) .retrato{width:100%;height:auto;aspect-ratio:300/112;margin-bottom:12px}:is(.nucleo,.tropa-de) .retrato img{object-position:50% 55%}
@@ -180,8 +180,7 @@ details.tramos{margin-top:14px}
   .grafico tr{display:block;padding-block:6px}.grafico th{display:block;width:auto;padding:0 0 2px}
   .matriz{table-layout:fixed;border-spacing:2px;font-size:16px}.matriz th{padding:6px 4px 6px 0}.matriz thead th,.matriz thead th:first-child{width:auto;padding:0 0 4px;font-size:13.5px}.matriz thead th:first-child{width:28%}.matriz td{padding:9px 0}
   .ejercitos thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .ejercitos tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;padding-block:16px;border-top:1px solid #26312e}
-  .ejercitos.cuatro tr{grid-template-columns:1fr 1fr}
+  .ejercitos tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;padding-block:16px;border-top:1px solid #26312e}
   .ejercitos th,.ejercitos td{border:0;padding:0;width:auto!important}.ejercitos th[scope=row]{min-width:0;height:auto;min-height:60px;padding:4px 0 0 118px}.ejercitos th,.ejercitos .para{grid-column:1/-1}
   .medida div::before{content:attr(data-n);grid-column:1/-1;margin-bottom:-6px;color:var(--ceniza);font-size:16px}
 }
