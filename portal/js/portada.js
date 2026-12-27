@@ -48,6 +48,14 @@
   }
   ver(!tuyo ? "empiezo" : tuyo.nivel < 65 ? "campana" : "mapas");
 
+  /* A quien no sabe cuál coger se le dice uno, y por qué. La frase es la de las guías */
+  const primero = ids.find((id) => ATLAS.builds[id].empieza);
+  if (primero) {
+    const b = ATLAS.builds[primero];
+    $("primero").innerHTML = `<span>¿No sabes cuál? Empieza por <a href="${guia(primero)}">${b.n}</a>, de ${Ejercito.clase(b)}. ${b.empieza}</span>`;
+    $("primero").hidden = false;
+  }
+
   /* Cuántos ejércitos tiene cada clase */
   for (const e of document.querySelectorAll("[data-cuantos]")) {
     const { length } = ATLAS.clases.find((c) => c.id === e.dataset.cuantos).builds;
@@ -58,8 +66,8 @@
   const CORTA = { campana: ["Campaña", "c", "en campaña"], andando: ["Andando", "", "andando"], grupo: ["Grupos", "d", "contra grupos"], jefe: ["Jefes", "b", "contra jefes"] }, MEDIDAS = Object.entries(CORTA);
   const porNota = [...ids].sort((a, b) => ATLAS.builds[b].nota - ATLAS.builds[a].nota), primeros = porNota.slice(0, 5), mejorEn = (id) => MEDIDAS.filter(([k]) => ATLAS.builds[id][k] === 100);
   $("mejores").innerHTML = [...primeros, ...porNota.slice(5).filter((id) => mejorEn(id).length)].map((id, i) => {
-    const b = ATLAS.builds[id], [t] = Ejercito.orden(b).propias;
-    return `<li><a href="${guia(id)}"><span class="puesto">${i < 5 ? i + 1 : ""}</span><span class="retrato" style="--f:var(--${Ejercito.TROPAS[t].luz})"><img src="img/legion/retrato-${Ejercito.enRetrato(t)}.webp" width="300" height="170" alt="" loading="lazy"></span><span class="nombre"><b>${b.n}</b><span>${Ejercito.clase(b)} · ${b.tropa}</span>${mejorEn(id).map(([, [, , n]]) => `<span class="sello propia">La mejor ${n}</span>`).join(" ")}</span><span class="para">${b.para}</span>` +
+    const b = ATLAS.builds[id], t = b.cara ?? Ejercito.orden(b).propias[0];
+    return `<li><a href="${guia(id)}"><span class="puesto">${i < 5 ? i + 1 : ""}</span><span class="retrato" style="--f:var(--${Ejercito.TROPAS[t].luz})"><img src="img/legion/retrato-${Ejercito.enRetrato(t)}.webp" width="300" height="170" alt="" loading="lazy"></span><span class="nombre"><b>${b.n}</b><span>${Ejercito.clase(b)} · ${b.tropa}</span>${[...(b.empieza ? ["Para empezar"] : []), ...mejorEn(id).map(([, [, , n]]) => `La mejor ${n}`)].map((x) => `<span class="sello propia">${x}</span>`).join(" ")}</span><span class="para">${b.para}</span>` +
       `<span class="cuatro">${MEDIDAS.map(([k, [n, s]]) => `<span><small>${n}</small> <b>${b[k]}</b><span class="barra ${s}" style="--v:${b[k]}%"></span></span>`).join("")}</span><span class="media"><small>Nota</small> <b>${b.nota}</b></span></a></li>`;
   }).join("");
 

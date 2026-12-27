@@ -21,6 +21,12 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 - **[Palabras que vas a leer](https://ghenwy.github.io/aeon-poe2-atlas/guias/manual.html#palabras)**: Espíritu, presencia, linaje, unción y doce más, en una línea cada una y con enlace a donde se explican. La portada las enlaza en el camino de quien empieza.
 - El [índice de guías](https://ghenwy.github.io/aeon-poe2-atlas/guias/) abre ya en «Elige tu clase», con las primeras a la vista. Antes repetía la entrada de la portada y había que bajar.
+- **¿No sabes cuál? Se te dice uno**, y por qué: [Los que no mueren](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis), de Bruja. Sale en la portada, en el índice y en su clase, con el sello «Para empezar».
+- El ejército que no entra entre los diez de su clase se nombra debajo de la lista. Antes solo se llegaba a él desde otro.
+
+### Portal · 0.23.0
+
+- La portada enseña cada ejército con la tropa que lo distingue. Los tres que llevan zombis salían casi iguales.
 
 ## 27-12-2026 · Cada cosa en su tema
 

@@ -336,9 +336,16 @@ test('el Enjambre voraz no lleva Frenesí voraz en ninguna guía', () => {
 test('a cada ejército se llega desde la lista de su clase o desde «Cambiar de ejército», y diez de la Bruja y los cuatro del Druida comparten árbol', () => {
   for (const [clase, comparten] of [['bruja', [1, 10]], ['druida', [4]]]) {
     const h = lee(`clases/${clase}.html`), ids = [...h.matchAll(/<article class="build" id="([^"]+)"/g)].map(x => x[1]), [filas, cambiar] = ['ejercitos', 'cambiar'].map(x => h.match(new RegExp(`<section class="bloque" id="${x}">[\\s\\S]*?</section>`))[0]);
-    for (const id of ids) assert.ok(cambiar.includes(`href="#${id}"`), id); assert.equal(ids.filter(id => filas.includes(`href="#${id}"`)).length, Math.min(10, ids.length), clase);
+    for (const id of ids) for (const donde of [cambiar, filas]) assert.ok(donde.includes(`href="#${id}"`), id); const lista = filas.match(/<ol class="candidatos">[\s\S]*?<\/ol>/)[0]; assert.equal(ids.filter(id => lista.includes(`href="#${id}"`)).length, Math.min(10, ids.length), clase);
     assert.deepEqual([...new Set(ids.map(id => B[id].ruta.join()))].map(r => ids.filter(id => B[id].ruta.join() === r).length).sort(), comparten);
   }
+});
+
+// Quien llega nuevo no sabe elegir entre once. Se le dice uno, el mismo en los tres sitios por los que entra
+test('hay un solo ejército para empezar, y lo dicen su clase, el índice y la portada', () => {
+  const [[id, b], ...mas] = Object.entries(ventana.ATLAS.builds).filter(([, b]) => b.empieza); assert.equal(mas.length, 0); assert.doesNotMatch(b.empieza, /\{/);
+  for (const [f, href] of [[`clases/${b.clase}.html`, `#${id}`], ['index.html', `clases/${b.clase}.html#${id}`]]) assert.ok(lee(f).includes(`<p class="aviso primero"><span>¿No sabes cuál? Empieza por <a href="${href}">`), f);
+  assert.equal((lee(`clases/${b.clase}.html`).match(/>Para empezar</g) || []).length, 1); assert.ok(lee('../portal/index.html').includes('id="primero"'));
 });
 
 // Como lo pidió Ghenwy: diez como mucho, por la media de las cuatro medidas, y quien es el mejor de todos en algo no se queda fuera aunque no entre en los diez
