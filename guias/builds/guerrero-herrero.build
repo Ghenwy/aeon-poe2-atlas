@@ -2,7 +2,7 @@
  "name": "La forja de terracota (Guerrero, Herrero de Kitava)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/guerrero.html#guerrero-herrero",
- "description": "12 soldados de barro, uno más que el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
+ "description": "12 soldados de barro, uno más que el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Warrior3",
  "passives": [
   {
@@ -527,7 +527,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",

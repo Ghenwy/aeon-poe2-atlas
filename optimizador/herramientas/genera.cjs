@@ -101,7 +101,7 @@ function ejercitos(ventana) {
     const pide = Object.fromEntries(Object.entries(TRAMO).map(([e, tramo]) => { const { plan: tropas, pide, da } = b.equipo[e]; return [e, {
       // Lo que da la ascendencia no se talla, así que no pide atributos
       habilidades: [...tropas.map((p) => deTropa(p.t)), ...deApoyo.filter((g) => !g.bajo).map((g) => g.g).filter((g) => !PROPIAS.includes(g))].filter(Boolean),
-      asistencias: [...tropas.flatMap((p) => ((p.sop || []).length ? p.sop : elige(C.APOYO[p.t] || [], tramo))), ...deApoyo.flatMap((g) => elige(g.aux || [], tramo))],
+      asistencias: [...tropas.flatMap((p) => ((p.sop || []).length ? p.sop : elige(C.APOYO[p.t] || [], tramo))), ...deApoyo.flatMap((g) => elige((e === "campana" && g.baja) || g.aux || [], tramo))],
       equipo: { pide, da } }]; }));
     pide.campana.antes = dias(pide.campana.habilidades, b.equipo.campana, b.cambio);
     // Las guías sin ejército que calcular ponen todos sus nodos de atributo en uno

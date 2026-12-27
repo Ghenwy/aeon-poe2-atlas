@@ -115,6 +115,11 @@ details.tramos{margin-top:14px}
 .gema h5 b,.nucleo h3 b{color:#5fd0c5}
 .grupo{margin-block:30px 16px;padding-bottom:8px;border-bottom:1px solid var(--veta);font-size:21px;color:var(--oro)}.gema .coste{font-size:16.5px;color:var(--ceniza)}
 .gema>p:last-child{font-size:17.5px;line-height:1.42}
+.gema:has(>.retrato){display:grid;grid-template-columns:122px minmax(0,1fr);gap:0 16px;align-content:start}.gema:has(>.retrato)>:is(h5,.coste){grid-column:2}.gema>.retrato{grid-area:1/1/span 2;width:100%;margin-top:5px}.gema>.retrato~*{grid-column:1/-1}
+/* Los grupos de una o dos gemas comparten fila. Los anchos son los de las columnas de .gemas */
+.grupos>*{grid-column:1/-1}
+@media (min-width:862px){.grupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:46px}.grupos>.de-1{grid-column:auto}}
+@media (min-width:1320px){.grupos{grid-template-columns:repeat(3,minmax(0,1fr))}.grupos>.de-2{grid-column:span 2}}
 .aux{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
 .aux li{font-size:16px;line-height:1.15;padding:5px 9px;background:var(--losa);border-radius:3px;cursor:help}
 .aux .linaje{box-shadow:inset 0 0 0 1px var(--oro)}.aux small{margin-left:7px;font-size:15px;color:var(--ceniza)}

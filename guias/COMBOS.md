@@ -179,6 +179,23 @@ Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los soldados 
 
 De 6.203 personajes con Enjambre voraz, el 26-12-2026 lo plantaban unos tres de cada cien. Un acierto de un personaje sin precisión no siempre entra: habrá que lanzar alguna de más. [Jugando]
 
+## Monje: las llamas son suyas y arden los demás
+
+Es la base de [La llama morada](clases/monje.html). Con Hacia la fisura encendida, al Acólito de Chayula le salen llamas alrededor cada segundo y pico. La que recoge le da un 7 % del daño como caos durante 8 segundos, y se acumulan hasta diez. [Dato] No hay que lanzar nada: basta con andar. Falta que les lleguen a los esbirros, y hay dos maneras.
+
+| Pieza | Qué pasa | Cuánto vale |
+|---|---|---|
+| Máscara hueca, casco único de nivel 5 | Lo que recoges afecta también a los aliados que estén en tu presencia. [Dato] El 27-12-2026 costaba un orbe exaltado o menos | Sin ella, un 34 % menos en campaña. [Cálculo] |
+| Remanentes altruistas, asistencia de nivel 5 | Lo mismo, desde el acto 5. Deja libre el casco para uno con niveles de esbirros. [Dato] | Con la máscara puesta hasta el final, un 20 % menos. [Cálculo] |
+| Elección de poder, de Sueños lúcidos | Todas las llamas salen moradas, dan un 50 % más y se recogen desde un 50 % más lejos. [Dato] | Entra en el total |
+| Remanentes armónicos, abundantes y Resonancia, en Hacia la fisura | Cada llama da más y dura más. [Dato] | Entra en el total |
+
+Con todo, cada llama da un 19 % y hay unas siete encendidas. Sin ninguna, el ejército haría un 47 % menos andando y un 52 % menos contra jefes. [Cálculo] De 16.356 Acólitos, 232 llevan la máscara, y ninguno de ellos manda un ejército.
+
+**Lo que no vale.** Duración prolongada no sirve para Hacia la fisura, y con Elección de vida las llamas curan a la tropa en vez de darle daño. [Dato] El marchitamiento solo sube el daño con el tiempo, y las llamas suman daño a los golpes. Lo arregla una pasiva clave, Desintegración marchitante, con la gema Presencia marchitante: siete puntos y 30 de Espíritu. Solo compensaría con las diez acumulaciones siempre puestas, y la gema mantiene unas siete. [Cálculo]
+
+**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 15 % más de daño contra jefes. [Cálculo]
+
 ## Semillas para las demás clases
 
 Salen de los textos del juego. Sin calcular, para cuando toque cada una.

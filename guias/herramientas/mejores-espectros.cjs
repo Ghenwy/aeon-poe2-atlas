@@ -75,6 +75,6 @@ for (const c of Object.values(DE_PASO)) c.sitios = c.zonas.map(zona);
 const DOMADAS = { sargento: { donde: 'el mapa Ciudad vaal' }, punoplateado: { sitios: [zona('Jungle Ruins')] } }, CAPTURAS = Object.fromEntries(LISTA.flatMap(x => x.quienes.flatMap(c => (c.t || []).map(t => [t, { ...c, ficha: x.id }]))));
 const captura = t => {
   const c = DE_PASO[t] || DOMADAS[t] || CAPTURAS[t], tropa = TROPAS[t]; if (!c) return null;
-  return { es: DE_PASO[t] ? c.es : tropa.es.replace('Espectro: ', ''), en: DE_PASO[t] ? t : tropa.en.replace('Spectre: ', ''), doma: !!tropa?.pct, sitio: sitio(c), zonas: (c.sitios || []).map(z => z.en), ficha: DE_PASO[t] ? null : c.ficha || 'domar' };
+  return { es: DE_PASO[t] ? c.es : tropa.es.replace('Espectro: ', ''), en: DE_PASO[t] ? t : tropa.en.replace('Spectre: ', ''), doma: !!tropa?.pct, sitio: sitio(c), zonas: (c.sitios || []).map(z => z.en), nivel: Math.min(...(c.sitios || [{ nivel: 65 }]).map(z => z.nivel)), ficha: DE_PASO[t] ? null : c.ficha || 'domar' };
 };
 module.exports = { GRUPOS, LISTA, NO, GENTE, DESDE, captura, sitio, enumera };

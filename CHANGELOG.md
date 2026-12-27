@@ -2,6 +2,21 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · El Monje, y una gema de linaje para las Guardias vaal
+
+### Guías
+
+- **[El Monje ya tiene ejército](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/monje.html): La llama morada.** El Acólito de Chayula deja llamas a su alrededor, y quien las recoge pega más. Con la Máscara hueca, un casco de un orbe exaltado, arden también sus Guardias vaal desde la primera ascendencia. Tú andas y recoges. Sale el segundo de todos en campaña y andando. Trae su filtro y su archivo para el juego.
+- **Tensión de Hyrri, si llevas Guardias vaal.** Es una gema de linaje que va donde Disparo múltiple II, y sube entre un 21 y un 30 % el daño de los cinco ejércitos que mandan granaderos. Costaba 6,5 orbes divinos. Está en la ficha de la gema y en «Qué mejora sube más».
+- **Cada criatura dice desde qué nivel se captura.** Su ficha ponía «Desde nivel 22» en todas, que es lo que pide la gema. La Guardia vaal no aparece hasta el 43, y la hormiga del acto 6, hasta el 64.
+- A la Cazadora, «A tu nivel» no le enseñaba una de las dos habilidades que lleva el Recipiente de espíritu: Aluvión de aceite.
+- **Cada tropa sale con su cara junto a sus gemas.** En una pantalla ancha, los grupos de una o dos gemas comparten fila.
+
+### Portal · 0.17.0
+
+- Todo lo que cuenta ejércitos cuenta ya con el Monje. Su figura está por hacer: de momento salen al frente sus Guardias vaal.
+- Las páginas que enseñan un ejército bajan 48 KB menos. La llama pesaba 109 KB y ahora 61, y se ve igual.
+
 ## 27-12-2026 · Cada cosa dice de dónde sale, y primero va lo de tu acto
 
 ### Guías

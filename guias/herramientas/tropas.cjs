@@ -21,6 +21,9 @@ const domar = porNivel('SummonBeastPlayer', 'active_skill_minion_damage_+%_final
 /* Recipiente de espíritu: pelea con las habilidades de forma animal que le engarces y su propio daño, un 210 % del de un aliado. Cada habilidad distinta le sube el daño un 20 %.
    Contamos Aluvión de aceite, tres proyectiles cada segundo y medio, seis de cada diez segundos: el resto se le va en la otra habilidad y en moverse */
 const recipiente = al => { const m = D.S.OilBarragePlayer.levels[Math.min(20, Math.round(al / 2))].baseMultiplier * 2.1 * 3 / 1.5 * 1.4 * .6, T = D.at(D.AD, al); return { ...nada(), auto: T * m, golpes: m, ritmo: 1.2, vida: D.at(D.AL, al) * 2.1 }; };
+/* Protector de la Llama: pelea con las habilidades de bastón que le engarces, y cada una distinta le sube el daño un 20 %. Un golpe normal suyo tarda 0,72 segundos.
+   Contamos Rayo atronador y Ola de tormenta por turnos, ocho de cada diez segundos: el resto se le va en moverse. Entre las dos, siete partes de cada diez son rayo. Las dos gemas, a nivel 10: más arriba piden mucha Destreza y apenas suben el daño del ejército */
+const BASTON = ['FallingThunderPlayer', 'StormWavePlayer'], protector = al => { const q = BASTON.map(k => D.S[k].levels[Math.min(10, Math.round(al / 2))]), tarda = q.reduce((s, x) => s + .72 / (1 + x.attackSpeedMultiplier / 100), 0), m = q.reduce((s, x) => s + x.baseMultiplier, 0) / tarda * 1.4 * .8; return { ...nada(), auto: D.at(D.AD, al) * m, golpes: m, ritmo: 2 / tarda * .8, vida: D.at(D.AL, al) * 1.5 * 1.2 }; };
 // Un zombi potenciado pega un 253 % más a nivel 20, y la calidad de la gema sube ese aumento un 25 %
 const potencia = porNivel('RaiseZombiePlayer', 'power_charged_zombie_hit_damage_+%_final'), potenciado = f => al => { const p = f(al), k = 1 + 1.25 * potencia(al / 2) / 100; return { ...p, auto: p.auto * k, golpes: p.golpes * k }; };
 /* Kelari solo actúa cuando se lo ordenas. Su Engaño explota donde le digas y deja un clon, que explota al usarlo otra vez y pega un 20 % más. Cada uso seguido suma un 50 %, hasta el 300 %: contamos la cadena ya en su tope.
@@ -79,6 +82,7 @@ const TROPAS = {
   // Ruge cada 12 segundos e intimida durante 8
   oso: { es: 'Protector salvaje', en: 'Wild Protector', coste: 0, unico: 1, comp: 1, revive: 1, ...CUERPO, ruge: .67, bulto: 1.5, dps: deEsbirro('BearCompanion') },
   recipiente: { es: 'Recipiente de espíritu', en: 'Spirit Vessel', coste: 0, unico: 1, comp: 1, revive: 1, ataque: 1, area: 1, proyectil: 1, vel: 25, dps: recipiente },
+  protector: { es: 'Protector de la Llama', en: 'Keeper of the Flame', coste: 0, unico: 1, comp: 1, revive: 1, ...CUERPO, area: 1, disp: 0, tipos: { fis: .3, ray: .7 }, dps: protector },
   // Bestias domadas. Puñoplateado, Zekoa y el Sargento cuadrila son el mismo gorila, con un 15 % de crítico. El Sargento reserva menos
   punoplateado: { es: 'Puñoplateado poderoso', en: 'Mighty Silverfist', pct: 47.4, ...DOMADA, critico: 15, bulto: 2, dps: deEsbirro('QuadrillaBossMinion1', { espectro: 1, domada: 1 }) },
   sargento: { es: 'Sargento cuadrila', en: 'Quadrilla Sergeant', pct: 42.3, ...DOMADA, critico: 15, bulto: 2, dps: deEsbirro('SoulCoreQuadrillaMinion', { espectro: 1, domada: 1 }) },
