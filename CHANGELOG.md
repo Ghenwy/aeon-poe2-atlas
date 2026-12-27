@@ -2,6 +2,14 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · PathFinder para Windows ya se instala
+
+### PathFinder · 0.1.0-alpha.14
+
+- **Descargas un instalador en español.** No pide permisos de administrador, deja AEON en el menú Inicio y se quita desde la lista de aplicaciones de Windows. Tu progreso se conserva si vienes del ZIP, que sigue disponible.
+- **Si lo abres dos veces, vuelve la ventana que ya tenías.** Antes quedaban dos y una no guardaba lo que marcabas.
+- El programa y el instalador enlazan el código en GitHub. Sigue sin ir firmado, así que Windows avisa al abrirlo. [Todos los cambios](pathfinder/CHANGELOG.md).
+
 ## 27-12-2026 · Frost Thunder, para que los grupos no te toquen
 
 ### Guías
