@@ -7,12 +7,12 @@
 
 ## Descargar
 
-[AEON-PathFinder-Windows.zip](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest), para Windows 10 y 11. Extrae el ZIP y abre **AEON PathFinder**. No se instala nada.
+[AEON-PathFinder-Instalador.exe](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest), para Windows 10 y 11. No pide permisos de administrador y deja **AEON POE2 PathFinder** en el menú Inicio. En esa misma página está el ZIP, para quien prefiera no instalar nada: se extrae y se abre **AEON PathFinder**. Es el mismo programa y comparten el progreso.
 
 - **Windows avisa de que no lo conoce**, porque no va firmado. Pulsa **Más información** y después **Ejecutar de todas formas**. Si tienes encendido el Control inteligente de aplicaciones, no da esa opción: usa la web.
 - **Qué lleva.** La lectura de `Client.txt` mientras juegas, [qué te dejas atrás](companion.md), la [siguiente pasiva](siguiente-pasiva.md) y el Atlas. No se conecta a internet ni mira la pantalla.
 - **Qué no lleva.** La brújula que lee el mapa y los precios. Están en pruebas, y las secciones de F9 de esta página son de compilaciones locales.
-- **Dónde guarda tus datos.** En `%LOCALAPPDATA%\dev.ghenwy.aeonpathfinder`. Para quitarlo todo, borra el programa y esa carpeta.
+- **Dónde guarda tus datos.** En `%LOCALAPPDATA%\dev.ghenwy.aeonpathfinder`. Se conservan al cambiar de versión. Para quitarlo todo, desinstálalo desde la lista de aplicaciones de Windows y marca **Eliminar los datos de aplicación**. Con el ZIP, borra el programa y esa carpeta.
 
 ## Brújula F9 · Edición local de ensayo
 

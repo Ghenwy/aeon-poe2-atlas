@@ -48,7 +48,7 @@ test('the download says how to open it, what it does not carry and who is not be
   const [zip,setup]=['ZIP','SETUP'].map(name=>script.match(new RegExp(name+"='([^']+)'"))[1]);
   // Both leave GitHub in the draft of the release, after being opened there.
   for(const name of [zip,setup])assert.match(read('.github/workflows/programa.yml'),new RegExp('gh release create .*'+name));
-  assert.ok(page.includes('href="https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest/download/'+zip+'"'));
+  for(const name of [zip,setup])assert.ok(page.includes('href="https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest/download/'+name+'"'),name);
   assert.ok(page.includes('id="programa"')&&read('portal/index.html').includes('href="../pathfinder/index.html#programa"'));
   for(const name of ['pathfinder/index.html','pathfinder/desktop/LEEME.txt','pathfinder/desktop/version.md']){
     const text=read(name).replace(/\s+/g,' ');
