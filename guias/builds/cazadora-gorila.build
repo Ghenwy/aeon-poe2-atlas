@@ -669,7 +669,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Qué criatura va en ella a cada nivel: del 22 al 33, Emboscador del risco (Alrededores del Vastiri); del 34 al 64, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 65, Hormiga picadora del acto 6 (Nexo de pesadilla).\nEspectro: Hormiga picadora del acto 6. Atadas como espectros. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes un 5 %. Hay dos que en español se llaman igual. La buena, Serrated Vermin, sale en el Nexo de pesadilla, en el acto 6.",
+   "additional_text": "Qué criatura va en ella a cada nivel: del 22 al 33, Emboscador del risco (Alrededores del Vastiri); del 34 al 64, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 65, Hormiga picadora del acto 6 (Nexo de pesadilla).\nEspectro: Hormiga picadora del acto 6. Atadas como espectros. Pegan poco, pero dan muchos golpes, y cada golpe cobra el empalamiento que deja el gorila: sin ellas pierdes un 5 %. Hay dos que en español se llaman igual. La buena, Serrated Vermin, sale en el Nexo de pesadilla, en el acto 6. Para los grupos de mapa, cambia Escisión por Daño colateral de esbirros II: cada golpe da también a los que haya a metro y medio.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -1227,7 +1227,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. Más adelante hay uno mejor: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Con él, cada golpe alcanza también a los de al lado. Ocupa el sitio de la eficiencia, y Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 7 % menos de tiempo para pegarte. A un enemigo suelto le haces un 1 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   },
   {
    "inventory_id": "Belt1",
@@ -1235,7 +1235,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. Más adelante hay uno mejor: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Con él, cada golpe alcanza también a los de al lado. Ocupa el sitio de la eficiencia, y Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 7 % menos de tiempo para pegarte. A un enemigo suelto le haces un 1 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   }
  ]
 }

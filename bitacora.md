@@ -914,3 +914,16 @@ La pidió Ghenwy: todo esqueletos de hielo y de rayo, el Magus con Cometa, un sa
 - Cometa se queda porque es lo que se pidió, y suma entre un 1 y un 4 %. El Magus vale por la maldición y la exposición: entre las dos, alrededor de una quinta parte del daño.
 
 **Sin comprobar.** Nada de esto se ha visto en partida. Si Fulminación, la del Cetro de ira, reacciona a los golpes de los esbirros: su texto dice «cualquier habilidad», y entonces cada grupo caería entre un 10 y un 25 % antes. Qué hechizo lanza el Magus y cada cuánto. A cuántos llega de verdad cada salto.
+
+### 27-12-2026 · Daño colateral, y «Contra grupos» en todas las clases
+
+Repasando los nombres que usan otras guías y las nuestras no, salió Daño colateral de esbirros (Minion Splash). Las cinco guías de ejércitos de Maxroll lo llevan, cuatro de ellas desde el acto 2: primero en gema y al final en el cinturón del Árbol del Génesis. Nosotros solo nombrábamos el cinturón, y sin cifras: nuestras medidas miraban a un enemigo solo, y contra uno solo no hace nada.
+
+- Vale para lo que el juego llama golpe (Strike). Lo son los de todas nuestras tropas cuerpo a cuerpo menos los del enjambre, que ya es de área, y los del Protector de la Llama. El radio, metro y medio, es el de la ayuda del juego, que no habla de rebaja de daño: contamos que los de al lado reciben el golpe entero.
+- `frenteAGrupos()`, en `grupo.cjs`, prueba la gema en cada tropa, en el sitio de la asistencia que menos se nota. La recomienda si a los grupos les quita al menos un 5 % de tiempo y tres puntos más de lo que cuesta. No sale en Frost Thunder, en Lluvia de flechas ni en las Guardias vaal del Mercenario y del Monje, que no golpean; ni en Marea de huesos, El aquelarre y Legión de fuego, donde no compensa.
+- La medida cuenta con la gema puesta, con el área que da el árbol y con el paso de cada tropa: un zombi o un soldado de terracota tarda más del doble en llegar que un esqueleto.
+- El radio del pisotón de los gorilas es suposición nuestra. El ataque del enjambre es de área, pero los datos no dicen de cuánta: cuenta como un solo golpe.
+
+**Resistencia al caos.** Con un 30 % se aguantan entre un 5 y un 8 % más de golpes corrientes, según la clase. El Núcleo de alma de Tacati costaba 6 orbes de caos.
+
+**Sin comprobar.** Si los de al lado reciben el golpe entero, y si el cinturón vale también para los espectros: su texto dice «los golpes de los esbirros».

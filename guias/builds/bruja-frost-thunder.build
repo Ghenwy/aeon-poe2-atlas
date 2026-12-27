@@ -2,7 +2,7 @@
  "name": "Frost Thunder (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-frost-thunder",
- "description": "10 Magos de escarcha y dos de tormentas. Pegan al instante desde ocho metros, sus golpes saltan de un enemigo a otro y el raro del grupo casi siempre se congela. De los diez ejércitos de la Bruja, es el que menos tiempo le deja a un grupo de mapa para pegarte. Contra un jefe hace la mitad que Legión vaal. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "10 Magos de escarcha y dos de tormentas. Pegan al instante desde ocho metros, sus golpes saltan de un enemigo a otro y el raro del grupo casi siempre se congela. De los veinticuatro ejércitos de estas guías, es el que menos tiempo le deja a un grupo de mapa para pegarte. Contra un jefe hace la mitad que Legión vaal. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -1456,7 +1456,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Si tu tropa son brutos, desgarradores o guerreros, más adelante busca el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo»: cada golpe alcanza también a los de al lado."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota."
   },
   {
    "inventory_id": "Belt1",
@@ -1464,7 +1464,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Si tu tropa son brutos, desgarradores o guerreros, más adelante busca el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo»: cada golpe alcanza también a los de al lado."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota."
   }
  ]
 }

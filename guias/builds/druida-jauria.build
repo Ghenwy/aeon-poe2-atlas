@@ -739,7 +739,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemWolfPack",
-   "additional_text": "Gema de espíritu sin tallar de nivel 8, pestaña Primalismo.\nDe cinco a ocho lobos según el nivel de la gema. Son tu único compañero: para llevar otro hace falta Relación de confianza, que encarece todo lo demás.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 8, pestaña Primalismo.\nDe cinco a ocho lobos según el nivel de la gema. Son tu único compañero: para llevar otro hace falta Relación de confianza, que encarece todo lo demás. Para los grupos de mapa, cambia Brutalidad II por Daño colateral de esbirros II: cada golpe da también a los que haya a metro y medio.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -1130,7 +1130,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros, eficiencia de reserva y dos huecos de vial, que dejas vacíos. Más adelante hay uno mejor: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Con él, cada golpe alcanza también a los de al lado. Ocupa el sitio de la eficiencia, y Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros, eficiencia de reserva y dos huecos de vial, que dejas vacíos. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 28 % menos de tiempo para pegarte. A un enemigo suelto le haces un 10 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   }
  ]
 }

@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ROMIRA, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, PICA, ROMIRA, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, COLATERAL, porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -40,7 +40,7 @@ const EQUIPO = [
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Desde mapas lleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
   { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, velocidad y resistencias.' },
-  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Si tu tropa son brutos, desgarradores o guerreros, más adelante busca el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo»: cada golpe alcanza también a los de al lado.' },
+  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota.' + COLATERAL },
   { ...JOYAS, t: JOYAS.t + META }
 ];
 const equipo = (cambios = {}) => EQUIPO.map(o => cambios[o.h] ? { h: o.h, inv: o.inv, ...cambios[o.h] } : o);
@@ -66,7 +66,7 @@ module.exports = {
   NOTA, APOYO, ANTES,
   clase: {
     n: 'Bruja', en: 'Witch', lema: 'Diez ejércitos. Nueve comparten árbol y ascendencia, así que cambias de tropa cambiando gemas.',
-    builds: ['bruja-frost-thunder', 'bruja-tormenta', 'bruja-liche', 'bruja-brutos', 'bruja-guerreros', 'bruja-desgarradores', 'bruja-fuego', 'bruja-magos', 'bruja-tiradores', 'bruja-zombis'], grupos: 1,
+    builds: ['bruja-frost-thunder', 'bruja-tormenta', 'bruja-liche', 'bruja-brutos', 'bruja-guerreros', 'bruja-desgarradores', 'bruja-fuego', 'bruja-magos', 'bruja-tiradores', 'bruja-zombis'],
     nucleo: {
       intro: 'Por debajo, una Bruja invocadora es siempre la misma. Estas piezas van en casi todos los ejércitos. Encima pones tu tropa, que se lleva el Espíritu que sobre, y un comodín. El juego te deja nueve huecos de gemas, y así se llenan.',
       piezas: [
@@ -133,7 +133,7 @@ module.exports = {
     },
     'bruja-frost-thunder': {
       nombre: 'Frost Thunder', asc: 'Witch1', tipo: 'esqueletos', prueba: 'propia', tropa: 'Magos de hielo y de tormenta', para: 'Vas a mapas y quieres que los grupos caigan antes de tocarte.',
-      resumen: '{uds:escarcha} Magos de escarcha y dos de tormentas. Pegan al instante desde ocho metros, sus golpes saltan de un enemigo a otro y el raro del grupo casi siempre se congela. De los diez ejércitos de la Bruja, es el que menos tiempo le deja a un grupo de mapa para pegarte. Contra un jefe hace la mitad que Legión vaal.',
+      resumen: '{uds:escarcha} Magos de escarcha y dos de tormentas. Pegan al instante desde ocho metros, sus golpes saltan de un enemigo a otro y el raro del grupo casi siempre se congela. De los veinticuatro ejércitos de estas guías, es el que menos tiempo le deja a un grupo de mapa para pegarte. Contra un jefe hace la mitad que Legión vaal.',
       uso: 'La idea es de Ghenwy, y las cuentas, nuestras. 394 personajes llevan a la vez Magos de escarcha y de tormentas, y el 71 % son Infernalistas, pero no sabemos cuántos los tienen de tropa principal. Maxroll publicó una guía de cada mago para las primeras versiones del juego; para la 1.0 no hemos encontrado ninguna.',
       fuentes: [ninja('skills=Skeletal+Frost+Mage,Skeletal+Storm+Mage', 'personajes', '27-12-2026'), { t: 'Maxroll, Magos de escarcha con Infernalista, de enero de 2025', u: 'https://maxroll.gg/poe2/build-guides/frost-mage-infernalist-build-guide' }, { t: 'poe2db, Cetro de ira y Fulminación', u: 'https://poe2db.tw/sp/Fulmination' }, cc('witch')],
       ascendencia: VASALLO_DE_HIELO, extras: [MAGUS_DE_HIELO, DOLOR], subida: ['tirador'],
