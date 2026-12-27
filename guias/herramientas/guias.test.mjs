@@ -587,3 +587,9 @@ test('de Legión vaal a Frost Thunder, cada mago de más gana contra grupos y pi
   assert.ok(filas.length >= 5); for (const [i, k] of [[0, 'bruja-tormenta'], [filas.length - 1, 'bruja-frost-thunder']]) assert.deepEqual(filas[i], [builds[k].andando, builds[k].grupo, builds[k].jefe], k);
   filas.reduce((a, b) => { assert.ok(b[1] > a[1] && b[2] < a[2], `${a} y ${b}`); return b; });
 });
+// La Guardia vaal enseñó que un «captura» sin su «dónde» no sirve
+test('cada paso que manda capturar algo dice dónde está o lleva a su ficha', () => {
+  // Lo dice el propio paso, o «Tu ejército», al lado, si es la tropa principal
+  let n = 0; for (const id of conFicha) { const h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0], aqui = n => h.split(`data-n="${n}"`).slice(1).some(x => /Dónde se (?:captura|doma)/.test(x.split('data-n=')[0])); for (const p of ficha(id).pasos) for (const [, quien, sigue] of p.t.matchAll(/\b(?:[Cc]aptura|[Dd]oma) una? ([A-ZÁÉÍÓÚ][^,.]*?)(?= en | y |[,.])(.{0,60})/g)) { n++; assert.ok(/^ en |Está en /.test(sigue) || aqui(p.n), `${id}, nivel ${p.n}: ${quien}, y no dice dónde`); } }
+  assert.ok(n >= 10, `${n}`);
+});
