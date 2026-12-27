@@ -1076,6 +1076,10 @@ Plegar no bastaba: abierto, el tema de las gemas de Legión vaal medía nueve pa
 
 **Descartado.** Un menú con el Companion en lugar del Bestiario: el Companion no tiene página propia, y su sitio es la de PathFinder. Y abrir cada herramienta con un solo toque: quien llega nuevo no sabe todavía qué es, y quien ya la conoce la tiene en el menú.
 
+**Safari en GitHub, otra vez.** La comprobación de la portada se para de vez en cuando al pasar de ejército. Contado aparte: 2 de 96 paseos con esta portada y 3 de 96 con la anterior. Es la caída de su motor en Linux que ya conocíamos, y no ha ido a más. Cuando salga, se repite el trabajo.
+
+**La prueba de las puertas.** Con el equipo muy cargado fallaba a veces: tocaba la puerta siguiente con la página aún en marcha, y entonces es Playwright quien la mueve al reintentar. Ahora espera a que se pare. A la página no le pasaba nada.
+
 **Sin comprobar.** Un teléfono de verdad, y si a alguien que llega nuevo le quita la impresión.
 
 ## 27-12-2026 · Cerrar el Druida: una señal desde el segundo set de armas
