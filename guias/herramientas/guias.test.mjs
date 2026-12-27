@@ -378,12 +378,12 @@ test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son la
 test('cada guía dice a qué distancia pica el enjambre y cuánto pierdes desde más lejos', () => {
   let n = 0, juntos = 0;
   for (const {id} of aFondo) {
-    const h = lee(`clases/${id}.html`), nucleo = h.match(/<section class="bloque" id="nucleo">[\s\S]*?<\/section>/)[0].match(/<h3><b>Enjambre voraz<\/b>[\s\S]*?<\/li>/)[0], dicen = [...h.matchAll(/<b>Dónde ponerte\.<\/b> (?:Entre los tuyos y a|A) 4 metros o menos[^<]*?sin él pierdes un (\d+)\u00a0%/g)].map(m => +m[1]);
+    const h = lee(`clases/${id}.html`), nucleo = h.match(/<section class="bloque" id="nucleo">[\s\S]*?<\/section>/)[0].match(/<h3><b>Enjambre voraz<\/b>[\s\S]*?<\/li>/)[0], dicen = [...h.matchAll(/<b>Dónde ponerte\.<\/b> (?:Entre los tuyos y a|A) 4 metros o menos[^<]*?si no llega, pierdes un (\d+)\u00a0%/g)].map(m => +m[1]);
     assert.match(nucleo, /a 4 metros/, id); assert.equal(dicen.length, (h.match(/id="[\w-]+-jugar"/g) || []).length, id); n += dicen.length;
-    // La ficha de la clase redondea un punto si sus ejércitos casi empatan
-    const rango = nucleo.match(/Sin él pierdes ([^.]*?)\u00a0%/)[1].match(/\d+/g).map(Number); assert.ok(Math.abs(Math.max(...dicen) - Math.max(...rango)) <= 1 && Math.abs(Math.min(...dicen) - Math.min(...rango)) <= 1, `${id}: ${dicen} y ${rango}`);
+    // Fuera de alcance se pierde más que sin él, porque sigue reservando su Espíritu. La ficha de la clase redondea un punto si sus ejércitos casi empatan
+    const rango = nucleo.match(/Sin él pierdes ([^.]*?)\u00a0%/)[1].match(/\d+/g).map(Number); for (const de of [Math.min, Math.max]) { const mas = de(...dicen) - de(...rango); assert.ok(mas >= -1 && mas <= 7, `${id}: ${dicen} y ${rango}`); }
     // Solo el zoo no lleva nada que dependa de tener cerca a los suyos. Las dos pérdidas se multiplican: juntas son menos que la suma
-    for (const [, e, v, j] of h.matchAll(/sin él pierdes un (\d+)[^<]*? si los dejas solos, pierden un (\d+)[^<]*? juntas son el (\d+)\u00a0%/g)) { juntos++; assert.ok(+j > Math.max(+e, +v) && +j < +e + +v, `${id}: ${e}, ${v} y ${j}`); }
+    for (const [, e, v, j] of h.matchAll(/si no llega, pierdes un (\d+)[^<]*? si los dejas solos, pierden un (\d+)[^<]*? juntas son el (\d+)\u00a0%/g)) { juntos++; assert.ok(+j > Math.max(+e, +v) && +j < +e + +v, `${id}: ${e}, ${v} y ${j}`); }
     assert.doesNotMatch(h, /enjambre (?:va por delante|llega primero|y las hormigas van solos)/i, id);
   }
   assert.deepEqual([n, juntos], [23, 22]);
