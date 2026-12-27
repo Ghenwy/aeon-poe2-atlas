@@ -231,10 +231,10 @@ void main(){
   };
   const FONDO = Array.from({ length: 17 }, (_, i) => -0.56 + i * 0.07);
   // Sitios de una tropa numerosa según pelee de cerca o de lejos, y los que quedan libres para las demás.
-  const CERCA = ["guerrero", "bruto", "segador", "zombi", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "sangre", "terracota", "arma", "cosechador", "orok", "avispon", "subordinado", "protector", "filocortante"], VUELAN = ["espiritus", "enjambre"], ALADAS = ["avispon"];
+  const CERCA = ["guerrero", "bruto", "segador", "zombi", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "colmilloB", "gorila", "oso", "sangre", "terracota", "arma", "cosechador", "orok", "avispon", "subordinado", "protector", "filocortante"], VUELAN = ["espiritus", "enjambre"], ALADAS = ["avispon"];
   // Los animales miran hacia fuera de la escena y no al azar, y el bruto también, o su maza taparía a quien manda. La segunda pose de los últimos viene ya girada.
-  const ANIMALES = ["sabuesos", "lobos", "avispa", "avispaB", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "bruto", "recipiente", "kelari", "cosechador", "cangrejo", "avispon"], CON_GIRADA = ["hormigas", "saqueador", "colmillo", "cosechador", "cangrejo", "avispon"];
-  const ANCHOS = ["constructos", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "recipiente", "terracota", "cosechador", "cangrejo"];
+  const ANIMALES = ["sabuesos", "lobos", "avispa", "avispaB", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "colmilloB", "gorila", "oso", "bruto", "recipiente", "kelari", "cosechador", "cangrejo", "avispon"], CON_GIRADA = ["hormigas", "saqueador", "colmillo", "cosechador", "cangrejo", "avispon"];
+  const ANCHOS = ["constructos", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "colmilloB", "gorila", "oso", "recipiente", "terracota", "cosechador", "cangrejo"];
   const FRENTE = [[3, .14], [3, -.15], [3, .275], [3, -.3], [2, .075], [2, -.075], [2, .205], [2, -.22], [3, .41], [3, -.44], [2, .34], [2, -.35], [1, .02], [1, .15], [1, -.12], [1, .27], [1, -.25]];
   const DETRAS = [...PUESTOS.piromanos, [2, -.06], [2, .07], [1, .29]];
   const LIBRES = [[2, .235], [2, -.225], [1, .155], [1, -.14], [3, .3], [3, -.3], [1, -.28], [1, .29], [2, .38], [2, -.375], [3, .43], [3, -.45], [1, .44], [1, -.4], [2, .07], [2, -.06]];
@@ -272,17 +272,17 @@ void main(){
     bruto: ["bruto0", "bruto1"], segador: ["desgarrador0", "desgarrador1"], tirador: ["tirador0", "tirador1"], zombi: ["zombi0", "zombi1"],
     clerigo: ["clerigo0", "clerigo1"], tormenta: ["tormenta0", "tormenta1"],
     hormigas: ["hormiga0", "hormiga1"], hormigasB: ["hormiga2"], saqueador: ["saqueador0", "saqueador1"], saqueadorB: ["saqueador2"],
-    colmillo: ["colmillo0", "colmillo1"], gorila: ["gorila0"], oso: ["oso0"],
+    colmillo: ["colmillo0", "colmillo1"], colmilloB: ["colmillo0"], gorila: ["gorila0"], oso: ["oso0"],
     kelari: ["genio0"], sangre: ["elemental0", "elemental1"], recipiente: ["recipiente0"], estandarte: ["estandarte0"],
     terracota: ["terracota0", "terracota1"], arma: ["viviente0"], artilleria: ["artillero0"],
     cosechador: ["cosechador0", "cosechador1"], fanatico: ["fanatico0", "fanatico1"], orok: ["orok0", "orok1"], cultista: ["cultista0", "cultista1"], cangrejo: ["cangrejo0", "cangrejo1"],
     avispon: ["avispon0", "avispon1"], subordinado: ["subordinado0", "subordinado1"], rompecostillas: ["rompecostillas0"], portaestandarte: ["portaestandarte0"], filocortante: ["filocortante0"], protector: ["protector0", "protector1"],
   };
-  const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2, hormigas: .66, hormigasB: .66, colmillo: .85, arma: 1.1, artilleria: 1.15, cosechador: .92, cangrejo: .66, avispon: .74 }; // las demás, 1
+  const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2, hormigas: .66, hormigasB: .66, colmillo: .85, colmilloB: .85, arma: 1.1, artilleria: 1.15, cosechador: .92, cangrejo: .66, avispon: .74 }; // las demás, 1
   const FAMILIA = { escarcha: "escarcha", lobos: "bestia", avispa: "espectro", avispaB: "bestia",
     guerrero: "alma", guardia: "espectro", enjambre: "bestia",
     bruto: "alma", clerigo: "alma", tormenta: "escarcha", segador: "alma", tirador: "alma", zombi: "alma",
-    hormigas: "espectro", hormigasB: "bestia", saqueador: "espectro", saqueadorB: "bestia", colmillo: "espectro", gorila: "bestia", oso: "bestia",
+    hormigas: "espectro", hormigasB: "bestia", saqueador: "espectro", saqueadorB: "bestia", colmillo: "espectro", colmilloB: "bestia", gorila: "bestia", oso: "bestia",
     kelari: "brasa", sangre: "espectro", recipiente: "espectro", estandarte: "brasa", terracota: "espectro", arma: "brasa", artilleria: "brasa",
     cosechador: "espectro", fanatico: "espectro", orok: "espectro", cultista: "espectro", cangrejo: "espectro", avispon: "espectro", subordinado: "espectro", rompecostillas: "espectro", portaestandarte: "espectro", protector: "espectro", filocortante: "espectro" };
   // La luz que lleva quien manda el ejército. Quien no esté aquí lleva la del alma.

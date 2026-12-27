@@ -87,7 +87,6 @@ const TROPAS = {
   recipiente: { es: 'Recipiente de espíritu', en: 'Spirit Vessel', coste: 0, unico: 1, comp: 1, revive: 1, ataque: 1, area: 1, proyectil: 1, vel: 25, dps: recipiente },
   protector: { es: 'Protector de la Llama', en: 'Keeper of the Flame', coste: 0, unico: 1, comp: 1, revive: 1, ...CUERPO, area: 1, disp: 0, tipos: { fis: .3, ray: .7 }, dps: protector },
   // Bestias domadas. Puñoplateado, Zekoa y el Sargento cuadrila son el mismo gorila, con un 15 % de crítico. El Sargento reserva menos
-  punoplateado: { es: 'Puñoplateado poderoso', en: 'Mighty Silverfist', pct: 47.4, ...DOMADA, critico: 15, bulto: 2, dps: deEsbirro('QuadrillaBossMinion1', { espectro: 1, domada: 1 }) },
   sargento: { es: 'Sargento cuadrila', en: 'Quadrilla Sergeant', pct: 42.3, ...DOMADA, critico: 15, bulto: 2, dps: deEsbirro('SoulCoreQuadrillaMinion', { espectro: 1, domada: 1 }) },
   carronero: { es: 'Saqueador del clan del sol', en: 'Sun Clan Scavenger', pct: 42.3, ...DOMADA, bulto: 1.5, dps: deEsbirro('HyenaCentaurSpear', { espectro: 1, domada: 1 }) },
   jabali: { es: 'Jabalí colmillo siniestro', en: 'Diretusk Boar', pct: 39, ...DOMADA, bulto: 1.5, dps: deEsbirro('GoreCharger', { espectro: 1, domada: 1 }) },

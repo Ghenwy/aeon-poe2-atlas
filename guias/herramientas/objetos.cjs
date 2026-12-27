@@ -32,6 +32,10 @@ function unico(en) {
 const FORJA = { 'Enfolding Dawn': ['Runemastered Pilgrim Vestments', 230, "Medved's Crest of the Circle", 53], 'The Hollow Mask': ['Runemastered Hewn Mask', 330, "Vorana's Crest of the Scythe", 53], 'Bones of Ullr': ['Runemastered Lattice Sandals', 1690, "Vorana's Crest of the Scythe", 65] };
 const forja = en => { if (!FORJA[en]) return null; const [base, verisium, emblema, desde] = FORJA[en], p = PRECIOS.objetos; return { desde, protege: BASES[base].protege, fuerza: BASES[base].fuerza, verisium, emblema: nombre(emblema), precio: enMoneda(p.Verisium.div * verisium + p[emblema].div) }; };
 
+/* Un arma que se forja más de una vez: cada paso, con la base que sale, su verisium, su emblema y el nivel que pide. Las mismas recetas. hacerla: la única sin forjar y todos los pasos hasta ese */
+const FORJA_ARMA = { "Tyranny's Grip": [['Runeforged Ironhead Spear', 225, "Medved's Crest of the Circle", 38], ['Runemastered Ironhead Spear', 860, "Vorana's Crest of the Scythe", 55]] };
+const hacerla = (en, pasos = 2) => { const p = PRECIOS.objetos, l = FORJA_ARMA[en].slice(0, pasos); return enMoneda(l.reduce((s, [, v, e]) => s + p.Verisium.div * v + p[e].div, p[en].div)); };
+
 const RUNAS = tabla('ModRunes.lua');
 // Runa, ídolo o núcleo. nivel: el que pide para engarzarlo. limite: solo cabe uno en todo el equipo
 const engarce = en => { const r = RUNAS[en]; if (!r) throw Error(`${en} no está entre las runas de Path of Building`); const l = Object.values(r); return { en, es: nombre(en), nivel: Math.max(1, ...l.map(x => x.levelReq || 0)), ...(l.some(x => x.limit === 1) ? { limite: 1 } : {}), precio: precio(en) }; };
@@ -69,5 +73,5 @@ const TABLA = [
   ['Cinturón del Génesis', 'Niveles de esbirros', 'Belt1', 'nivel'], ['Cinturón del Génesis', 'Eficiencia de reserva, fabricada en el Árbol', 'Belt1', 'efi', ' %'], ['Cinturón del Génesis', 'Daño con órdenes', escalones(CINTURON, 'MinionCommandSkillDamage'), 0, ' %'],
   ['Anillo del Génesis', 'Daño de esbirros', 'Ring', 'inc', ' %'], ['Anillo del Génesis', 'Velocidad de esbirros', 'Ring', 'vel', ' %'], ['Anillo del Génesis', 'Probabilidad de crítico', 'Ring', 'crit', ' %'], ['Anillo del Génesis', 'Daño crítico', 'Ring', 'danoCrit', ' %']
 ].map(([pieza, que, de, k, unidad]) => { const l = typeof de === 'string' ? BUSCA[de][k][0] : de; return [pieza, que, l[0].tipo, l.map(e => [unidad === undefined ? '+' + e.a : (e.a === e.b ? e.a : e.a + ' a ' + e.b) + unidad, e.o])]; });
-module.exports = { PRECIOS, BASES, MODS, pesa, TABLA, nombre, precio, enMoneda, unico, forja, engarce, pideCifra, mejor, claves, tramos: (inv, k) => deHueco(inv)[k][0].map(e => ficha(k, deHueco(inv)[k], e)) };
+module.exports = { hacerla, PRECIOS, BASES, MODS, pesa, TABLA, nombre, precio, enMoneda, unico, forja, engarce, pideCifra, mejor, claves, tramos: (inv, k) => deHueco(inv)[k][0].map(e => ficha(k, deHueco(inv)[k], e)) };
 if (require.main === module) for (const n of process.argv.slice(2)) console.log(UNICOS[n] ? unico(n) : engarce(n));

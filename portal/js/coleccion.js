@@ -133,7 +133,7 @@
       luz: "espectro", modelos: ["colmillo0","colmillo1"],
       alt: "Jabalí enorme de lomo erizado, con cuatro colmillos curvos.",
       nota: "Cuatro colmillos y mucha carrerilla. Embiste cada pocos segundos, y ese golpe es el que más duele.",
-      rasgos: [["Dónde", "Yermo infestado y Humedales de las quimerinas, en el acto 3."], ["En tu guía", "Domado, vale para El gorila, un ejército de la Cazadora."]]
+      rasgos: [["Dónde", "Yermo infestado y Humedales de las quimerinas, en el acto 3."], ["En tu guía", "Domado, entra el último en El zoo, un ejército de la Cazadora."]]
     },
     cosechador: {
       nombre: "Cosechador de plaga", corto: "Cosechador", tipo: "Espectro · Insecto",

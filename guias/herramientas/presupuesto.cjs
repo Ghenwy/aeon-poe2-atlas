@@ -1,7 +1,7 @@
 /* Con cuánto dinero. El mismo ejército con tres bolsas: 30 exaltados por la build entera, para empezar los mapas; con rareza puesta, para farmear, y con 20 divinos, 60 orbes de caos y 100 exaltados.
    Aquí se dice qué da cada pieza, con su tirada media. Lo que cuesta sale de precios.json: cuando cambian los precios, el reparto se rehace solo. Las piezas raras no tienen precio publicado: van aparte, y se dice.
-   Las listas valen para quien lleva mazo, cetro y Huesos de Ullr. Lo propio de una clase va aparte. Por ahora, la Bruja y el Druida */
-const { E, MALICIA, mezcla, quita, conChober } = require('./equipo.cjs'), { calcula, prepara, tot } = require('./ejercito.cjs'), { CUARTA } = require('./subida.cjs'), { atacantes, contra, NIVEL } = require('./grupo.cjs'), { NO_ES_OBJETO, conVial } = require('./lista-equipo.cjs'), O = require('./objetos.cjs');
+   Las listas valen para quien lleva mazo, cetro y Huesos de Ullr. Lo propio de una clase está en presupuesto-clases.cjs. Por ahora, la Bruja, el Druida y la Cazadora */
+const { E, MALICIA, mezcla, quita, conChober } = require('./equipo.cjs'), { calcula, prepara, tot } = require('./ejercito.cjs'), { CUARTA } = require('./subida.cjs'), { atacantes, contra, NIVEL } = require('./grupo.cjs'), { NO_ES_OBJETO, conVial } = require('./lista-equipo.cjs'), { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE } = require('./presupuesto-clases.cjs'), O = require('./objetos.cjs');
 const P = O.PRECIOS.objetos, ex = en => { if (!P[en]) throw Error(`${en} no tiene precio: ejecuta node precios.cjs`); return P[en].ex; }, junta = l => l.reduce((s, en) => s + ex(en), 0), { ex: E1, div: D1, caos: C1 } = P.Trenchtimbre;
 // En exaltados. Las dos las puso Ghenwy el 27-12-2026
 const BOLSA = { inicio: 30, cara: 20 * E1 / D1 + 60 * E1 / C1 + 100 };
@@ -17,40 +17,35 @@ const BARATAS = [
   [['Amuleto', 'Bonemeld', { nivel: 1 }], ['Amuleto', 'Fixation of Yix', { vel: 15 }]], [['Anillo', 'Evergrasping Ring', { extra: 20 }]], [['Botas', 'Bones of Ullr', { efi: { n: 22, solo: 'muertos' } }]],
   [['Engarce del cetro', 'Snake Idol', { vel: { n: 10, solo: 'ataque' } }], ['Engarce del cetro', 'Owl Idol', { vel: { n: 10, solo: 'hechizo' } }], ['Engarce del cetro', 'Cat Idol', { crit: 14 }], ['Engarce del cetro', 'Wolf Idol', { danoCrit: 20 }]]
 ], SE_NOTA = .02;
-/* Lo que solo cobra el Chamán: un hueco de vial vacío, y el efecto chamánico de runas e ídolos. A la Runa de la floración le quedan unos 15 de Espíritu en los primeros mapas.
-   sueltas: lo que hace falta y no se compra, porque vale cualquiera. sin: cómo queda el ejército si no lo lleva */
-const DEL_CHAMAN = {
-  baratas: [[['Engarce del mazo', 'Rune of Liberation', { espiritu: 40 }]], [['Engarce de la armadura', 'Rune of the Blossom', { espiritu: 15, efi: 5 }]]], delCetro: [['Engarce del cetro', 'Idol of the Sycophant', { extra: 20 }]],
-  sueltas: [{ h: 'Segundo set de armas', es: 'Un talismán cualquiera', t: 'Con él saltas con Acometida', sin: q => ({ ...q, plan: q.plan.filter(g => g.t !== 'acometida'), enemigo: { ...q.enemigo, jefe: { ...q.enemigo.jefe, señal: 0 } } }) }, { h: 'Cualquiera', es: 'Cinturón con tres huecos de vial', t: 'Déjalos vacíos', sin: q => conVial(q, 3) }]
-}, DE_CLASE = { Druid: DEL_CHAMAN };
 // Quien levanta zombis lleva siempre las dos piezas que los hacen posibles
 const DE_ZOMBIS = [['Segundo set de armas', 'Hand of Weeping Black', 'Con ella levantas los zombis'], ['Cinturón', 'Umbilicus Immortalis', 'Con él, los zombis no pueden morir']];
 const combina = l => l.reduce((r, hueco) => r.flatMap(x => [x, ...hueco.map(p => [...x, p])]), [[]]);
 // Lo que da la cuarta ascendencia, que pide una prueba de nivel 75
 const TARDE = [CUARTA.de, 'Manantial furioso'];
-const loPropio = q => Object.fromEntries(Object.entries(q).map(([k, l]) => [k, Array.isArray(l) && k !== 'plan' ? l.filter(x => NO_ES_OBJETO.test(x.de) && !TARDE.includes(x.de)) : l]));
+const loPropio = (q, ademas = /^$/) => Object.fromEntries(Object.entries(q).map(([k, l]) => [k, Array.isArray(l) && k !== 'plan' ? l.filter(x => ademas.test(x.de) || NO_ES_OBJETO.test(x.de) && !TARDE.includes(x.de)) : l]));
 const CETRO = Object.fromEntries(Object.entries(E.muertos.campana).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.filter(x => x.de === 'cetro')]));
-/* El ejército de mapas de quien acaba de llegar, con el cetro de campaña. Fuera de esta bolsa quedan la Runa de liderazgo, que electrocuta a quien no lleva magos, y el Ídolo de Maxarius, que abre un hueco de vial */
-const recien = q => { const r = mezcla(loPropio(q), CETRO), { siempre } = q.enemigo || {}; if (siempre && siempre.choque) r.enemigo = { ...q.enemigo, siempre: { ...siempre, choque: 0 } }; return q.viales === undefined ? r : conVial(r, 1); };
+/* El ejército de mapas de quien acaba de llegar, con el cetro de campaña o, si es un zoo, con la Efigie de Sylvan. Fuera de esta bolsa quedan la Runa de liderazgo, que electrocuta a quien no lleva magos, y el Ídolo de Maxarius, que abre un hueco de vial */
+const recien = q => { const r = q.plan.some(g => g.t === 'lobazmeri') ? loPropio(q, /^Efigie de Sylvan/) : mezcla(loPropio(q), CETRO), { siempre } = q.enemigo || {}; if (siempre && siempre.choque) r.enemigo = { ...q.enemigo, siempre: { ...siempre, choque: 0 } }; return q.viales === undefined ? r : conVial(r, 1); };
 function inicio(b, p) {
-  const { S, etapa } = b.ev, q0 = recien(p.equipo.mapas), fijas = q0.plan.some(g => g.t === 'eterno') ? DE_ZOMBIS : [], yaVan = junta(fijas.map(x => x[1])), { baratas = [], delCetro = [], sueltas = [] } = DE_CLASE[p.clase] || {}, listas = [...BARATAS.slice(0, -1), [...BARATAS.at(-1), ...delCetro], ...baratas];
-  const con = l => l.reduce((q, [, en, x]) => suma(q, en, x), q0), cuanto = l => nota(daño(con(l), p, S.mapas)), cuesta = l => yaVan + junta(l.map(x => x[1])), sin = (l, x) => l.filter(y => y !== x);
+  const { S, etapa } = b.ev, q0 = recien(p.equipo.mapas), { mano = BARATAS[0], baratas = [], delCetro = [], sueltas = [], fijas: suyas = [], sigue } = DE_CLASE[p.clase] || {}, fijas = [...(q0.plan.some(g => g.t === 'eterno') ? DE_ZOMBIS : []), ...suyas.filter(x => q0.plan.some(g => g.t === x[3]))], yaVan = junta(fijas.map(x => x[1])), listas = [mano, ...BARATAS.slice(1, -1), [...BARATAS.at(-1), ...delCetro], ...baratas];
+  const con = l => l.reduce((q, [, en, x]) => suma(q, en, x), q0), cuanto = l => nota(daño(con(l), p, S.mapas)), vale = ([, en, , veces]) => veces ? O.hacerla(en, veces).div * E1 / D1 : ex(en), cuesta = l => l.reduce((s, x) => s + vale(x), yaVan), sin = (l, x) => l.filter(y => y !== x);
   let l = combina(listas).filter(l => cuesta(l) <= BOLSA.inicio).map(l => [l, cuanto(l)]).sort((a, z) => z[1] - a[1])[0][0]; l = l.filter(x => 1 - cuanto(sin(l, x)) / cuanto(l) >= SE_NOTA);
-  const q = con(l), r = daño(q, p, S.mapas);
-  return { ex: cuesta(l), andando: r.andando, jefe: r.jefe, parte: nota(r) / nota(daño(p.equipo.mapas, p, etapa.mapas)), ...grupo(b, p, 'mapas', q),
-    piezas: [...[...l.map(x => ({ h: x[0], en: x[1], ex: ex(x[1]), pierde: (1 - cuanto(sin(l, x)) / nota(r)) * 100 })), ...sueltas.map(({ sin, ...x }) => ({ ...x, pierde: (1 - nota(daño(sin(q), p, S.mapas)) / nota(r)) * 100 }))].sort((a, z) => z.pierde - a.pierde), ...fijas.map(([h, en, t]) => ({ h, en, t, ex: ex(en) }))] };
+  const q = con(l), r = daño(q, p, S.mapas), dice = x => x[3] ? `${O.unico(x[1]).es}, forjada ${x[3] > 1 ? 'dos veces' : 'una vez'}` : undefined;
+  // Las armas que vienen después, en el sitio de la que lleva: qué suman, y lo que falta por pagar
+  const luego = (sigue || []).map(x => { const antes = l.find(y => y[0] === x[0]), v = cuanto([...sin(l, antes), x]); return { es: [x[1]].flat().map(en => O.unico(en).es), veces: x[3], ex: x[3] ? vale(x) - (antes[1] === x[1] ? vale(antes) : 0) : junta(x[1]), gana: (v / cuanto(l) - 1) * 100 }; });
+  return { ex: cuesta(l), luego, andando: r.andando, jefe: r.jefe, parte: nota(r) / nota(daño(p.equipo.mapas, p, etapa.mapas)), ...grupo(b, p, 'mapas', q),
+    piezas: [...[...l.map(x => ({ h: x[0], en: x[1], es: dice(x), ex: vale(x), pierde: (1 - cuanto(sin(l, x)) / nota(r)) * 100 })), ...sueltas.map(({ sin, ...x }) => ({ ...x, pierde: (1 - nota(daño(sin(q), p, S.mapas)) / nota(r)) * 100 }))].sort((a, z) => z.pierde - a.pierde), ...fijas.map(([h, en, t]) => ({ h, en, t, ex: ex(en) }))] };
 }
 
 /* ---------- Para farmear ----------
-   La rareza media de lo mejor que puede traer una pieza desde nivel de objeto 47: un 17,5 % de prefijo, solo en casco, amuleto y anillos, y un 16,5 % de sufijo. Aurseize trae de 40 a 50. En casco y amuleto caben los dos sin quitar los niveles de esbirros.
-   Cada paso suma al anterior y dice qué pieza del ejército final deja en casa */
-const PREFIJO = 17.5, SUFIJO = 16.5, PASOS = [
-  ['Nada de rareza', '', 0], ['Guantes, casco y amuleto', 'Los guantes, Aurseize. En los otros dos, los dos modificadores de rareza.', 45 + 2 * (PREFIJO + SUFIJO), 'guantes'], ['Y un anillo', 'En el sitio del raro del Génesis.', PREFIJO + SUFIJO, 'anillo'],
+   En casco y amuleto caben los dos modificadores de rareza sin quitar los niveles de esbirros. Cada paso suma al anterior y dice qué pieza del ejército final deja en casa */
+const PASOS = [
+  ['Nada de rareza', '', 0], ['Guantes, casco y amuleto', 'Los guantes, Aurseize. En los otros dos, los dos modificadores de rareza.', AURSEIZE + 2 * (PREFIJO + SUFIJO), 'guantes'], ['Y un anillo', 'En el sitio del raro del Génesis.', PREFIJO + SUFIJO, 'anillo'],
   ['Y el otro anillo', 'En el sitio del Agarre eterno.', PREFIJO + SUFIJO, 'Evergrasping Ring'], ['Y las botas', 'Unas rápidas, en el sitio de los Huesos de Ullr.', SUFIJO, 'Huesos de Ullr']
 ];
 function farmeo(b, p) {
   let rareza = 0, q = p.equipo.final; const S = b.ev.etapa.final, ref = nota(daño(q, p, S));
-  return PASOS.map(([t, d, n, sin]) => { rareza += n; q = quita(q, [sin]); return { t, d, rareza: Math.round(rareza), queda: nota(daño(q, p, S)) / ref, ...grupo(b, p, 'final', q) }; });
+  return ((DE_CLASE[p.clase] || {}).pasos || PASOS).map(([t, d, n, sin, pon = x => x]) => { rareza += n; q = pon(quita(q, [sin])); return { t, d, rareza: Math.round(rareza), queda: nota(daño(q, p, S)) / ref, ...grupo(b, p, 'final', q) }; });
 }
 
 /* ---------- La cara ----------
@@ -60,7 +55,7 @@ const crudo = (q, de) => ({ ...q, vel: (q.vel || []).filter(x => x.de !== de) })
 const CABEN = 170; // de Inteligencia, en un equipo con las mejores tiradas: ver conChober, en equipo.cjs
 const CARAS = [
   { es: 'Cetro de augurio raro', d: 'Con crítico y daño crítico, en lugar del traqueteante.', si: (b, p) => (p.o.variantes || {}).augurio, pon: q => mezcla(crudo({ ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, critico: MALICIA.final } }, plan: q.plan.filter(g => g.t !== 'guerrero') }, 'cetro'), { crit: [{ de: 'cetro', n: 36 }], danoCrit: [{ de: 'cetro', n: 37 }] }) },
-  { es: 'Otro anillo del Génesis', d: 'Con crítico, daño crítico y recarga de esbirros, en lugar del de velocidad.', pon: q => mezcla(quita(q, ['anillo']), { inc: [{ de: 'anillo', n: 30 }], crit: [{ de: 'anillo', n: 48 }], danoCrit: [{ de: 'anillo', n: 33 }], recarga: [{ de: 'anillo', n: 25 }] }) },
+  { es: 'Otro anillo del Génesis', d: 'Con crítico, daño crítico y recarga de esbirros, en lugar del de velocidad.', si: (b, p) => p.equipo.final.vel.some(x => x.de === 'anillo'), pon: q => mezcla(quita(q, ['anillo']), { inc: [{ de: 'anillo', n: 30 }], crit: [{ de: 'anillo', n: 48 }], danoCrit: [{ de: 'anillo', n: 33 }], recarga: [{ de: 'anillo', n: 25 }] }) },
   { es: 'Levantar zombi, a nivel 21', d: 'Se consigue corrompiendo la gema.', si: (b, p) => p.equipo.final.plan.some(g => g.t === 'eterno'), pon: q => ({ ...q, plan: q.plan.map(g => g.t === 'eterno' ? { ...g, sube: 1 } : g) }) },
   { es: 'Vincular espectro, a nivel 21', d: 'Se consigue corrompiendo la gema.', si: (b, p) => p.clase === 'Druid', pon: q => ({ ...q, plan: q.plan.map(g => g.n === 'resto' ? { ...g, sube: 1 } : g) }) },
   { es: 'Cinturón del Génesis con tres huecos de vial', d: 'También con +2 a esbirros. En lugar del de dos.', si: (b, p) => p.equipo.final.viales !== undefined, pon: q => conVial(q, -1) },
@@ -70,10 +65,11 @@ const CARAS = [
   { es: 'Ídolo de Ralakesh', d: 'En el casco.', en: ['Idol of Ralakesh'], pon: q => suma(q, 'Ídolo de Ralakesh', { efi: 8 }) }
 ], CORRE = { es: 'Mirada de Amanamu', en: ["Amanamu's Gaze"], corre: 1 };
 function cara(b, p) {
-  const S = b.ev.etapa.final, mide = q => daño(q, p, S), base = quita(p.equipo.final, ['Ídolo de Ralakesh']), ref = mide(p.equipo.final), partida = b.lista.final.filas.filter(f => f.precio && !CARAS.some(x => x.en && x.en.includes(f.en)) && f.en !== CORRE.en[0]), de0 = partida.reduce((s, f) => s + ex(f.en) * (f.n || 1), 0);
-  const sube = (q, x) => nota(mide(x.pon(q))) / nota(mide(q)), valen = [...CARAS, CORRE].filter(x => (!x.si || x.si(b, p)) && (x.en || sube(base, x) > 1.005)).map(x => ({ ...x, ex: x.en ? junta(x.en) : 0 }));
+  const { caras = [], sinCorrer } = DE_CLASE[p.clase] || {}, aplican = [...CARAS, ...caras, ...(sinCorrer ? [] : [CORRE])].filter(x => !x.si || x.si(b, p));
+  const S = b.ev.etapa.final, mide = q => daño(q, p, S), base = quita(p.equipo.final, ['Ídolo de Ralakesh', ...caras.map(x => x.de)]), ref = mide(p.equipo.final), partida = b.lista.final.filas.filter(f => f.precio && !aplican.some(x => x.en && x.en.includes(f.en))), de0 = partida.reduce((s, f) => s + ex(f.en) * (f.n || 1), 0);
+  const sube = (q, x) => nota(mide(x.pon(q))) / nota(mide(q)), valen = aplican.filter(x => x.en || sube(base, x) > 1.005).map(x => ({ ...x, ex: x.en ? junta(x.en) : 0 }));
   // Primero, las que no tienen precio. Después se eligen las otras, dejando sitio a la que hace correr
-  let q = valen.filter(x => !x.en).reduce((q, x) => x.pon(q), base), queda = BOLSA.cara - de0 - valen.find(x => x.corre).ex, faltan = valen.filter(x => x.en && !x.corre); const van = valen.filter(x => !x.en || x.corre);
+  let q = valen.filter(x => !x.en).reduce((q, x) => x.pon(q), base), queda = BOLSA.cara - de0 - (sinCorrer ? 0 : valen.find(x => x.corre).ex), faltan = valen.filter(x => x.en && !x.corre); const van = valen.filter(x => !x.en || x.corre);
   while (faltan.length) { const [x] = faltan.map(x => [x, Math.log(sube(q, x)) / x.ex]).sort((a, z) => z[1] - a[1])[0]; faltan = faltan.filter(y => y !== x); if (x.ex <= queda && sube(q, x) > 1.005) { van.push(x); q = x.pon(q); queda -= x.ex; } }
   // En la tabla, de lo más barato a lo más caro, y lo que no tiene precio al final: lo que gana cada una sobre la anterior
   let r = base; const pasos = van.sort((a, z) => !a.en - !z.en || a.ex - z.ex).map(x => { if (x.corre) return { es: x.es, d: `En las botas. No da daño: corres un ${Math.min(40, Math.floor(calcula(r, S, p.perfil).espiritu / 15))} % más.`, ex: x.ex }; const gana = (sube(r, x) - 1) * 100; r = x.pon(r); return { es: x.es, d: x.d, ex: x.ex, gana }; });
