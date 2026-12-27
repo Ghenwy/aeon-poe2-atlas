@@ -2,6 +2,18 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Las criaturas del bestiario se giran con el dedo
+
+### Portal · 0.20.0
+
+- **Arrastra una criatura del [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html#coleccion) y la verás por todos lados.** Con el dedo o con el ratón, y al soltarla sigue un poco. «Girar» le da una vuelta entera. Los ojos y el fuego siguen brillando mientras se mueve, y la peana señala hacia dónde mira.
+- Cada vuelta pesa menos de 1 MB y solo se descarga cuando la pides.
+- Con las dos flechas de arriba pasas de una criatura a otra sin bajar hasta los retratos.
+- **El Especialista filocortante ya tiene figura y [ficha](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html?ficha=filocortante#coleccion)**: capucha de oro en punta, penacho y cuatro hojas de acero donde tuvo los brazos y las piernas. Con él, todos los de la [lista de espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) tienen cuerpo.
+- **La avispa ninfa se ha rehecho de arriba abajo**: patas de hueso con las puntas manchadas, dos hoces con sierra y el aguijón doblado sobre el lomo. En ámbar si es salvaje, en verde si la has domado y en violeta si es un espectro.
+- **«¿Quién pega más?» tiene una cuarta lista, «Contra grupos»**, con los veinticuatro ejércitos. En el móvil sale la que elijas.
+- Al compartir la lista de espectros, el enlace los enseña a ellos.
+
 ## 27-12-2026 · Que cada golpe dé también a los de al lado
 
 ### Guías

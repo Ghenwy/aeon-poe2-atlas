@@ -27,10 +27,11 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 | Persona de carne con oro y plumas | `vaal.py` | Penachos pluma a pluma, collar y faldar de placas que se ajustan al cuerpo, paño con cenefa y flecos |
 | Guerrero pintado o desollado | `orok.py` o `fanatico.py`, que también es el portaestandarte | `atleta()`, de `carne.py`, pone el cuerpo. `piel_pintada()` cuartea el barro donde diga `pinta()`, y `fibras()` peina el músculo a lo largo de cada haz |
 | Alguien con máscara y arco | `cultista.py` | Un cráneo de ciervo con su cornamenta, manto de plumas sobre los hombros, polainas de pelo y las vainas del suelo |
-| Insecto grande o cangrejo | `cosechador.py` o `cangrejo.py` | Caparazón con manchas y surcos, ojos de celdillas, alas con nervios, hojas curvas con dientes y púas por miles |
+| Insecto grande o cangrejo | `cosechador.py` o `cangrejo.py` | Caparazón con manchas y surcos, ojos de celdillas, alas con nervios y púas por miles. Las patas, las placas y las hoces con dientes son de `bestia.py` |
 | Insecto con alas que vuela | `avispon.py` | Cola en anillos con la luz entre uno y otro, pelusa y cuatro alas con `ala()`, de `bestia.py`, que también valen rotas |
 | Alguien consumido, con saco y harapos | `subordinado.py` | Un saco cosido por cabeza, vendas, calzón de arpillera y garras |
 | Espantajo de huesos atados | `rompecostillas.py` | Huesos sueltos del esqueleto unidos con soga: un yugo de fémures, brazos colgando y un sonajero |
+| Alguien con cuchillas por brazos y piernas | `filocortante.py` | `hoja()` hace hojas largas con lomo, mesa, filo y mellas. La capucha de oro en punta y las hombreras son chapas curvas con su greca. Trae también el muslo desollado y el espinazo de acero |
 | Una estatua o algo de barro | `terracota.py` | Barro agrietado con la luz dentro, láminas cosidas, casco, escudo y hoz |
 | Varios iguales en formación | `artilleria.py` | Un soldado vestido una vez y copiado, con su fuego |
 | Un arma suelta | `viviente.py` | Hierro al rojo, cadenas y chispas. Flota por encima de la tropa |
@@ -63,6 +64,18 @@ python -B "$d/vista.py" "$env:TALLER/out/s" "$env:TALLER/vista.jpg" escarcha0
 - En `js/ejercito.js`, ponle `lamina: true` y, si su clave en la escena es otra, `escena`. Si comparte escena con otra pero no aspecto, `cara` dice cuál es su retrato. Desde ese momento sale con su figura y su retrato en vez de la llama, también en las guías.
 - Si está en la lista de espectros y ninguna guía la lleva, pon su clave en `figura`, en `guias/herramientas/mejores-espectros.cjs`.
 - Los costes y las unidades no se tocan aquí. Vienen de las guías.
+
+**7. Dale la vuelta.** En el bestiario, la primera pose de cada ficha se gira con el dedo. Con `VUELTA`, el script de la criatura hace todos sus lados en vez de las dos tomas. `hoja.py` los junta en `img/legion/gira/` y apunta sus medidas en `js/datos-gira.js`. Hazlo con la pose ya empaquetada, porque se mide sobre ella.
+
+```powershell
+$env:VUELTA = 36
+$env:GRAFICA = 'OPTIX'
+blender --background --factory-startup --python-exit-code 1 --python "$d/escarcha.py" -- 0 32 1
+Remove-Item env:VUELTA, env:GRAFICA
+python -B "$d/hoja.py" escarcha0
+```
+
+Son de dos a seis minutos con la tarjeta de vídeo. Los ojos y el fuego siguen brillando mientras gira, y desaparecen cuando la figura los tapa. Si `hoja.py` dice que se sale del encuadre, sube `HOLGURA` en `lib.py` y repítela. Si cambias la pose, repite también la vuelta: `npm test` avisa si los ojos ya no caen en su sitio.
 
 ## Magos de hielo y otras luces
 

@@ -1,12 +1,13 @@
 /* El folio se lee sobre la piedra. La familia únicamente tiñe la luz del modelo. */
-#coleccion{--familia:var(--escarcha);padding-block:clamp(34px,5vw,70px);scroll-margin-top:-52px}
+#coleccion{--familia:var(--escarcha);padding-block:clamp(34px,5vw,70px);scroll-margin-top:-48px}
 #coleccion [hidden]{display:none}
 .folio,.mandos,.familia{display:flex;align-items:center}
-.folio{gap:20px;color:var(--oro);letter-spacing:.13em;text-transform:uppercase;font-size:16px}
+.folio{gap:14px;color:var(--oro);letter-spacing:.13em;text-transform:uppercase;font-size:16px}
 .folio span{position:relative;flex:1;background:linear-gradient(90deg,#ae8d56,#594c36);height:1px}
 .folio span::before,.folio span::after{content:"";position:absolute;top:-3px;width:7px;height:7px;background:#ae8d56;transform:rotate(45deg)}
 .folio span::after{right:0;background:#594c36}
-.folio output{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.folio output{font-variant-numeric:tabular-nums;letter-spacing:.08em;white-space:nowrap}
+.folio .redondo{flex:none;width:40px;height:40px;letter-spacing:0}
 .perfil{display:grid;grid-template-columns:52% 1fr;align-items:center;margin:16px 0 18px;position:relative;isolation:isolate}
 .vitrina{isolation:isolate;position:relative;height:clamp(425px,36vw,536px)}
 .vitrina::before,.vitrina::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -51,7 +52,7 @@
   #retratos{grid-template-columns:repeat(4,1fr)}
   .perfil{display:flex;flex-direction:column;align-items:stretch;margin-top:8px}
   .vitrina{height:clamp(254px,75vw,360px)}
-  .folio{gap:10px;font-size:15px;letter-spacing:.069em}
+  .folio{gap:9px;font-size:15px;letter-spacing:.05em}
   .descripcion{padding:8px 0 0}
   .descripcion h2{margin-top:10px;font-size:clamp(40px,10.8vw,52px)}
   .familia{font-size:15px;letter-spacing:.09em}
@@ -61,3 +62,4 @@
   #retratos img{max-height:68px}
   #retratos span{padding-block:6px 8px}
 }
+@media(max-width:380px){.folio span{visibility:hidden}}

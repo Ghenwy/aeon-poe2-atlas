@@ -191,6 +191,13 @@
       nota: "No pega. Maldice a todo lo que se le acerca, y en cada zona le toca una maldición distinta. Va a la mitad de tu paso.",
       rasgos: [["Dónde", "Villafrey, en el acto 1. El de otras zonas no maldice."], ["En tu guía", "Es una de las salidas de la Bruja cuando la matan."]]
     },
+    filocortante: {
+      nombre: "Especialista filocortante", corto: "Filocortante", tipo: "Espectro · Constructo",
+      luz: "espectro", modelos: ["filocortante0"],
+      alt: "Vaal de carne muerta con capucha de oro en punta y penacho de plumas. En vez de antebrazos y piernas tiene cuatro hojas de acero, y una calavera le cuelga del cinto.",
+      nota: "Corre, salta sobre el enemigo y encadena golpes. También las piernas son cuchillas: por eso no se confunde con ningún otro.",
+      rasgos: [["Dónde", "Las cámaras negras, en el pasado del acto 3. Se entra desde Aggorat."], ["En tu guía", "Ninguna lo lleva todavía. Maxroll lo pone al final del todo, en lugar de la Guardia."]]
+    },
     portaestandarte: {
       nombre: "Entusiasta portaestandarte", corto: "Entusiasta", tipo: "Espectro · Ayuda",
       luz: "espectro", modelos: ["portaestandarte0"],
@@ -236,21 +243,21 @@
     ninfa: {
       nombre: "Avispa ninfa", corto: "Ninfa", tipo: "Enemigo · Bestia",
       luz: "hueso", modelos: ["avispa0"], natural: true,
-      alt: "Insecto terrestre con placas de quitina y dos hoces levantadas.",
+      alt: "Insecto de patas de hueso con las puntas ensangrentadas, dos hoces dentadas en alto y el aguijón doblado sobre el lomo.",
       nota: "Reconócela por las dos hoces delanteras. Antes de abatirla, decide cómo quieres incorporarla a tu ejército.",
       rasgos: [["Compañera", "Usa Domar bestia mientras esté viva."], ["Espectro", "Vincula su cadáver después del combate."]]
     },
     avispaB: {
       nombre: "Avispa domada", corto: "Domada", tipo: "Bestia · Compañera",
       luz: "bestia", modelos: ["avispa1"],
-      alt: "Avispa ninfa de frente con reflejos verdes sobre el caparazón.",
+      alt: "La misma avispa, casi de frente, con los ojos y el lomo encendidos de verde.",
       nota: "La misma criatura ocupa ahora un lugar entre tus compañeros. La luz verde la identifica en la guía.",
       rasgos: [["Habilidad", "Domar bestia"], ["En tu guía", "Revisa las bonificaciones a compañeros y la reserva que te queda para la manada."]]
     },
     avispa: {
       nombre: "Avispa vinculada", corto: "Espectro", tipo: "Invocación · Espectro",
       luz: "espectro", modelos: ["avispa2"],
-      alt: "Avispa ninfa de perfil, iluminada de violeta desde el abdomen y los ojos.",
+      alt: "La misma avispa, de costado, con los ojos y el lomo encendidos de violeta.",
       nota: "Invoca a la avispa que has vinculado. El violeta permite distinguirla de la versión domada incluso si llevas las dos.",
       rasgos: [["Origen", "Cadáver de avispa ninfa"], ["En tu guía", "Busca esta variante entre los espectros y comprueba su reserva de Espíritu."]]
     },
@@ -287,15 +294,68 @@
   const raiz = document.getElementById("coleccion");
   const buscar = id => raiz.querySelector("#"+id);
   const lienzo = buscar("figura"), ctx = lienzo.getContext("2d");
-  const lamina = buscar("lamina"), pose = buscar("pose"), pausa = buscar("pausa");
+  const lamina = buscar("lamina"), pose = buscar("pose"), pausa = buscar("pausa"), girar = buscar("girar");
   const claves = Object.keys(fichas);
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
   let clave, ficha, variante, color, tomas, pedido = 0, carga = 0, visible = false, parado = false, tiempo = 0, antes = 0;
+  /* La figura por todos lados: una hoja de fotogramas, img/legion/gira, que se pide la primera vez que alguien la gira.
+     vuelta va de 0 a 1 y crece con la cámara hacia la derecha. En el 0 se ve la figura de siempre */
+  let hoja = null, vuelta = 0, impulso = 0, agarre = null, bajando = false, dando = false;
+  const deLado = () => GIRA[ficha.modelos[variante]];
+  // Los ojos y el fuego vistos desde el lado n: dónde caen y con qué fuerza, que la figura los tapa
+  const luces = (g, n) => {
+    const de = puntos => puntos.map(p => [p[3*n]/1000, p[3*n+1]/1000, p[3*n+2]/10]);
+    return { ojos: de(g.ojos), fuego: de(g.fuego) };
+  };
 
-  function animar(t, modelo, x, y, w, h) {
+  /* La peana, un aro en el suelo: se ve que la figura se puede girar y, en el rombo, hacia dónde mira.
+     Una mitad se pinta detrás de la figura y la otra delante. Mientras baja la hoja, corre un brillo por el aro */
+  function peana(x, y, r, t, delante) {
+    const medio = delante ? 0 : Math.PI, fino = lienzo.height/480;
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(1,.25);
+    ctx.strokeStyle=ctx.fillStyle="#d3b277";
+    ctx.globalAlpha=delante ? .8 : .42;
+    for (const [radio,grueso] of [[1,1.5],[.9,.7]]) {
+      ctx.lineWidth=fino*grueso;
+      ctx.beginPath();
+      ctx.arc(0,0,r*radio,medio,medio+Math.PI);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    for (let k=0;k<36;k++) {
+      const a=2*Math.PI*(k/36-vuelta), s=Math.sin(a), c=Math.cos(a);
+      if (c>=0!==delante) continue;
+      ctx.moveTo(r*.9*s,r*.9*c);
+      ctx.lineTo(r*(k%9 ? .94 : 1)*s,r*(k%9 ? .94 : 1)*c);
+    }
+    ctx.stroke();
+    if (bajando) {
+      const a=quieto.matches ? 0 : 5*t%(2*Math.PI);
+      ctx.lineWidth=fino*4;
+      ctx.globalAlpha=1;
+      for (const b of [a,a-2*Math.PI]) {
+        const desde=Math.max(medio,b), hasta=Math.min(medio+Math.PI,b+1.3);
+        ctx.beginPath();
+        if (hasta>desde) ctx.arc(0,0,r,desde,hasta);
+        ctx.stroke();
+      }
+    }
+    const a=-2*Math.PI*vuelta;
+    if (Math.cos(a)>=0===delante) {
+      ctx.globalAlpha=1;
+      ctx.translate(r*Math.sin(a),r*Math.cos(a));
+      ctx.rotate(-a);
+      ctx.beginPath();
+      for (const [u,v] of [[0,19],[7,0],[0,-19],[-7,0]]) ctx.lineTo(fino*u,fino*v);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  function animar(t, m, x, y, w, h) {
     const imagen=tomas[2];
     if (!imagen) return;
-    const m=LEGION[modelo];
     ctx.save();
     if (ficha.efecto==="vuelo") {
       for (let k=0;k<5;k++) {
@@ -308,7 +368,8 @@
         ctx.restore();
       }
     } else {
-      const [u,v]=m.fuego[0], tira=LEGION.llama, alto=h*.24, ancho=alto*tira.w/tira.h;
+      const [u,v,ve=1]=m.fuego[0], tira=LEGION.llama, alto=h*.24, ancho=alto*tira.w/tira.h;
+      ctx.globalAlpha=ve;
       ctx.globalCompositeOperation="lighter";
       ctx.drawImage(imagen,Math.floor(t*22)%tira.n*tira.w,0,tira.w,tira.h,x+w*u-ancho/2,y+h*v-alto*.91,ancho,alto);
     }
@@ -322,19 +383,32 @@
     const t = quieto.matches ? 1 : tiempo;
     const w = lienzo.width, h = lienzo.height, modelo = ficha.modelos[variante], m = LEGION[modelo];
     const arde=ficha.efecto==="llama";
-    const k = Math.min(w*.87/m.w, h*(arde ? .73 : .9)/m.h), ancho = m.w*k, alto = m.h*k;
+    const g=deLado(), n=g && hoja ? Math.round(vuelta*g.n)%g.n : 0, [cx,cy,cw,ch]=g ? g.caja : [0,0,1,1];
+    // Que quepan todos los lados, no solo el de frente
+    const k = Math.min(w*.87/m.w, w*.49/m.w/Math.max(.5-cx,cx+cw-.5), h*(arde ? .73 : .9)/m.h), ancho = m.w*k, alto = m.h*k;
     const x = (w-ancho)/2, y = arde ? h*.95-alto : (h-alto)/2;
     ctx.clearRect(0,0,w,h);
-    ctx.save();
-    ctx.drawImage(tomas[0],x,y,ancho,alto);
-    ctx.globalCompositeOperation="lighter";
-    ctx.globalAlpha=ficha.natural ? 1 : .79+.19*Math.sin(t*2.15);
-    ctx.drawImage(tomas[1],x,y,ancho,alto);
-    ctx.restore();
-    if (!ficha.natural) Legion.iluminar(ctx, modelo, color, t, x,y,ancho,alto,1,true);
-    animar(t,modelo,x,y,ancho,alto);
+    // Mientras se mueve, todo sale de la hoja. Al pararse de frente vuelve la figura grande
+    const deHoja=n || g && hoja && (agarre || dando || impulso), luz=deHoja ? luces(g,n) : m;
+    // La peana recoge las patas. Si la criatura vuela, se queda justo debajo
+    const px=x+ancho*m.pie[0][0], aro=g && Math.min(px-3,w-px-3,Math.max(alto*.16,ancho*.25,ancho*g.aro*1.1)), py=Math.min(y+alto*m.pie[0][1],h*.985-aro*.25);
+    if (g) peana(px,py,aro,ahora/1000,false);
+    if (deHoja) {
+      ctx.drawImage(hoja,n%g.c*g.w,Math.floor(n/g.c)*g.h,g.w,g.h,x+ancho*cx,y+alto*cy,ancho*cw,alto*ch);
+    } else {
+      ctx.save();
+      ctx.drawImage(tomas[0],x,y,ancho,alto);
+      ctx.globalCompositeOperation="lighter";
+      ctx.globalAlpha=ficha.natural ? 1 : .79+.19*Math.sin(t*2.15);
+      ctx.drawImage(tomas[1],x,y,ancho,alto);
+      ctx.restore();
+    }
+    if (g) peana(px,py,aro,ahora/1000,true);
+    if (!ficha.natural) Legion.iluminar(ctx, modelo, color, t, x,y,ancho,alto,1,true,luz);
+    animar(t,luz,x,y,ancho,alto);
     if (lienzo.dataset.modelo!==modelo) lienzo.dataset.modelo=modelo;
-    if (!parado && !quieto.matches && !ficha.natural) programar();
+    if (lienzo.dataset.lado!==String(n)) lienzo.dataset.lado=n;
+    if (bajando || !parado && !quieto.matches && !ficha.natural) programar();
   }
   function programar() {
     if (!pedido && visible && !document.hidden && tomas) pedido=requestAnimationFrame(pintar);
@@ -346,7 +420,36 @@
     lienzo.height=Math.round(rect.height*escala);
     programar();
   }
+  function gira(cuanto) {
+    vuelta=((vuelta+cuanto)%1+1)%1;
+    programar();
+  }
+  async function traerHoja() {
+    const turno=carga;
+    if (hoja || bajando) return !!hoja;
+    bajando=true;
+    controles();
+    const imagen=await Legion.imagen("gira/"+ficha.modelos[variante]).catch(()=>null);
+    if (turno!==carga) return false;
+    hoja=imagen;
+    bajando=false;
+    controles();
+    if (!hoja) girar.textContent="No ha cargado. Probar otra vez";
+    return !!hoja;
+  }
+  // Al soltarla sigue un poco y se para sola
+  function inercia() {
+    if (agarre) return;
+    if (Math.abs(impulso)<.0006) impulso=0;
+    gira(impulso);
+    impulso*=.93;
+    if (impulso) requestAnimationFrame(inercia);
+  }
   function controles() {
+    girar.hidden=!deLado();
+    girar.textContent=bajando ? "Cargando…" : dando ? "Parar" : "Girar";
+    lienzo.style.touchAction=deLado() ? "pan-y" : "";
+    lienzo.style.cursor=!deLado() ? "" : agarre ? "grabbing" : "grab";
     pose.hidden=ficha.modelos.length<2;
     pose.textContent="Cambiar pose · "+(variante+1)+"/"+ficha.modelos.length;
     pausa.hidden=quieto.matches || ficha.natural;
@@ -356,7 +459,9 @@
   }
   async function mostrar() {
     const turno=++carga, modelo=ficha.modelos[variante];
-    tomas=null;
+    tomas=hoja=null;
+    vuelta=impulso=0;
+    bajando=dando=false;
     controles();
     if (!ctx) {
       pose.hidden=pausa.hidden=true;
@@ -411,8 +516,49 @@
     };
     buscar("retratos").append(b);
   }
+  for (const b of raiz.querySelectorAll("[data-paso]")) b.onclick=()=>elegir(claves.at((claves.indexOf(clave)+Number(b.dataset.paso))%claves.length));
   pose.onclick=()=>{ variante=(variante+1)%ficha.modelos.length; mostrar(); };
   pausa.onclick=()=>{ parado=!parado; controles(); };
+  // Con el botón da una vuelta entera, y otra pulsación la para. Si has pedido menos movimiento, un octavo cada vez
+  girar.onclick=async()=>{
+    if (dando) { dando=false; return controles(); }
+    if (!await traerHoja()) return;
+    if (quieto.matches) return gira(1/8);
+    const desde=vuelta, inicio=performance.now(), turno=carga;
+    impulso=0;
+    dando=true;
+    controles();
+    requestAnimationFrame(function paso(ahora) {
+      if (turno!==carga || !dando) return;
+      const p=Math.min(1,Math.max(0,ahora-inicio)/3600);
+      vuelta=(desde+p*p*(3-2*p))%1;
+      dando=p<1;
+      if (dando) requestAnimationFrame(paso); else controles();
+      programar();
+    });
+  };
+  lienzo.onpointerdown=e=>{
+    if (!deLado() || e.button) return;
+    agarre={ x:e.clientX, cuando:e.timeStamp };
+    impulso=0;
+    dando=false;
+    lienzo.setPointerCapture(e.pointerId);
+    traerHoja();
+    controles();
+  };
+  lienzo.onpointermove=e=>{
+    if (!agarre) return;
+    const paso=(agarre.x-e.clientX)/lienzo.clientWidth*1.1, dt=Math.max(1,e.timeStamp-agarre.cuando);
+    impulso=quieto.matches ? 0 : paso/dt*16;
+    agarre={ x:e.clientX, cuando:e.timeStamp };
+    gira(paso);
+  };
+  lienzo.onpointerup=lienzo.onpointercancel=()=>{
+    if (!agarre) return;
+    agarre=null;
+    controles();
+    inercia();
+  };
   quieto.addEventListener("change",controles);
   new ResizeObserver(medir).observe(lienzo.parentElement);
   new IntersectionObserver(([e])=>{ visible=e.isIntersecting; antes=0; programar(); }).observe(lienzo.parentElement);

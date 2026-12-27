@@ -77,6 +77,7 @@ manto(perfil, capa, nu=120, nv=90, defo=cubre, cuerpos=cu, centro=cen, sem=i+2, 
       abre=lambda v: (1+47*min(1,max(0,v-.05)/.1)) if v<.27 else (48-30*min(1,(v-.27)/.09) if v<.36 else 18-8*min(1,(v-.36)/.3)),
       fijos=lambda u, v: .7 if v<.12 else (1 if abs(v-.36)<.02 else 0))
 quita(cu)
+E.quitar('occipital|parietal|scapula')  # asomaban por detrás de la tela
 
 # Cinto, correas cruzadas y placas atadas.
 C = T((pe.x,pe.y,pe.z+.075))@Rz.to_4x4()

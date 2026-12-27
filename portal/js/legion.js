@@ -168,8 +168,8 @@ void main(){
     });
     return luces.get(color);
   }
-  function iluminar(c, modelo, color, t, x, y, w, h, fuerza = 1, detalle = false) {
-    const m = D[modelo], hielo = modelo.startsWith("escarcha"), d = Math.max(w, h);
+  function iluminar(c, modelo, color, t, x, y, w, h, fuerza = 1, detalle = false, m = D[modelo]) {
+    const hielo = modelo.startsWith("escarcha"), d = Math.max(w, h);
     const { halo, chispa } = lucesDe(color);
     c.save();
     c.globalCompositeOperation = "lighter";
@@ -178,9 +178,9 @@ void main(){
       c.globalAlpha = Math.min(1, fuerza * a);
       c.drawImage(tipo, cx-r, cy-r, 2*r, 2*r);
     }
-    for (const [u,v] of m.ojos) destello(chispa, x+u*w, y+v*h, d*(hielo ? .019 : .015), .95);
-    for (const [i,[u,v]] of m.fuego.entries()) {
-      const cx=x+u*w, cy=y+v*h, pulso=.82+.17*Math.sin(2*t+i);
+    for (const [u,v,ve=1] of m.ojos) destello(chispa, x+u*w, y+v*h, d*(hielo ? .019 : .015), .95*ve);
+    for (const [i,[u,v,ve=1]] of m.fuego.entries()) {
+      const cx=x+u*w, cy=y+v*h, pulso=ve*(.82+.17*Math.sin(2*t+i));
       const escala = hielo ? 1 : .66;
       destello(halo, cx, cy, d*.31*escala, pulso*.68);
       const n = detalle ? (hielo ? 34 : 24) : 7;
@@ -229,7 +229,7 @@ void main(){
   };
   const FONDO = Array.from({ length: 17 }, (_, i) => -0.56 + i * 0.07);
   // Sitios de una tropa numerosa según pelee de cerca o de lejos, y los que quedan libres para las demás.
-  const CERCA = ["guerrero", "bruto", "segador", "zombi", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "sangre", "terracota", "arma", "cosechador", "orok", "avispon", "subordinado", "protector"], VUELAN = ["espiritus", "enjambre"], ALADAS = ["avispon"];
+  const CERCA = ["guerrero", "bruto", "segador", "zombi", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "sangre", "terracota", "arma", "cosechador", "orok", "avispon", "subordinado", "protector", "filocortante"], VUELAN = ["espiritus", "enjambre"], ALADAS = ["avispon"];
   // Los animales miran hacia fuera de la escena y no al azar, y el bruto también, o su maza taparía a quien manda. La segunda pose de los últimos viene ya girada.
   const ANIMALES = ["sabuesos", "lobos", "avispa", "avispaB", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "bruto", "recipiente", "kelari", "cosechador", "cangrejo", "avispon"], CON_GIRADA = ["hormigas", "saqueador", "colmillo", "cosechador", "cangrejo", "avispon"];
   const ANCHOS = ["constructos", "hormigas", "hormigasB", "saqueador", "saqueadorB", "colmillo", "gorila", "oso", "recipiente", "terracota", "cosechador", "cangrejo"];
@@ -274,7 +274,7 @@ void main(){
     kelari: ["genio0"], sangre: ["elemental0", "elemental1"], recipiente: ["recipiente0"], estandarte: ["estandarte0"],
     terracota: ["terracota0", "terracota1"], arma: ["viviente0"], artilleria: ["artillero0"],
     cosechador: ["cosechador0", "cosechador1"], fanatico: ["fanatico0", "fanatico1"], orok: ["orok0", "orok1"], cultista: ["cultista0", "cultista1"], cangrejo: ["cangrejo0", "cangrejo1"],
-    avispon: ["avispon0", "avispon1"], subordinado: ["subordinado0", "subordinado1"], rompecostillas: ["rompecostillas0"], portaestandarte: ["portaestandarte0"], protector: ["protector0", "protector1"],
+    avispon: ["avispon0", "avispon1"], subordinado: ["subordinado0", "subordinado1"], rompecostillas: ["rompecostillas0"], portaestandarte: ["portaestandarte0"], filocortante: ["filocortante0"], protector: ["protector0", "protector1"],
   };
   const TALLA = { constructos: .74, espiritus: 1.75, lobos: .9, avispa: .77, avispaB: .77, enjambre: .62, bruto: 1.2, hormigas: .66, hormigasB: .66, colmillo: .85, arma: 1.1, artilleria: 1.15, cosechador: .92, cangrejo: .66, avispon: .74 }; // las demás, 1
   const FAMILIA = { escarcha: "escarcha", lobos: "bestia", avispa: "espectro", avispaB: "bestia",
@@ -282,7 +282,7 @@ void main(){
     bruto: "alma", clerigo: "alma", tormenta: "escarcha", segador: "alma", tirador: "alma", zombi: "alma",
     hormigas: "espectro", hormigasB: "bestia", saqueador: "espectro", saqueadorB: "bestia", colmillo: "espectro", gorila: "bestia", oso: "bestia",
     kelari: "brasa", sangre: "espectro", recipiente: "espectro", estandarte: "brasa", terracota: "espectro", arma: "brasa", artilleria: "brasa",
-    cosechador: "espectro", fanatico: "espectro", orok: "espectro", cultista: "espectro", cangrejo: "espectro", avispon: "espectro", subordinado: "espectro", rompecostillas: "espectro", portaestandarte: "espectro", protector: "espectro" };
+    cosechador: "espectro", fanatico: "espectro", orok: "espectro", cultista: "espectro", cangrejo: "espectro", avispon: "espectro", subordinado: "espectro", rompecostillas: "espectro", portaestandarte: "espectro", protector: "espectro", filocortante: "espectro" };
   // La luz que lleva quien manda el ejército. Quien no esté aquí lleva la del alma.
   const LIDERES = { druida: "bestia", cazadora: "bestia", exploradora: "espectro", hechicera: "brasa", mercenario: "brasa", guerrero: "brasa", monje: "espectro" };
   // Los ocho personajes juntos, para la página donde se elige clase. El Guerrero va como «titan»: «guerrero» es la tropa.

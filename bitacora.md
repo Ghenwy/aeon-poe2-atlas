@@ -930,3 +930,20 @@ Repasando los nombres que usan otras guías y las nuestras no, salió Daño cola
 **Resistencia al caos.** Con un 30 % se aguantan entre un 5 y un 8 % más de golpes corrientes, según la clase. El Núcleo de alma de Tacati costaba 6 orbes de caos.
 
 **Sin comprobar.** Si los de al lado reciben el golpe entero, y si el cinturón vale también para los espectros: su texto dice «los golpes de los esbirros».
+
+## 27-12-2026 · Las criaturas se giran con el dedo (portal 0.20.0)
+
+**Cómo va.** Cada ficha del bestiario tiene una hoja con los 36 lados de su primera pose, y el lienzo de siempre pinta el que toca. Son 41 hojas, 23 MB en total, la mayor de 926 KB. Solo baja la que alguien gira. Llevar los modelos 3D al navegador no compensa: cada uno son decenas de megas de malla, y los materiales son de Cycles.
+
+- **El color cambiaba al girar.** De frente se suman dos tomas, la luz fría y la propia de la criatura. La vuelta las hacía juntas, y el revelado les quitaba color: el morado de la hormiga salía casi blanco. Ahora un solo render separa las dos con grupos de luces, y cada una se limpia y se revela por su cuenta. En nueve criaturas medidas, el brillo se separa del de frente entre un 1 y un 3 %.
+- **Los ojos y el fuego se apagaban al girar.** Blender apunta dónde caen en cada lado y si la propia figura los tapa. Con eso la web los sigue encendiendo.
+- **Medir sobre el recorte de frente** evita el salto al empezar. Y la figura se encoge lo justo para que quepan todos los lados.
+- **Nadie había visto las espaldas.** Al Bruto y al Clérigo les asomaba el cráneo por la capucha, al portaestandarte el sol le atravesaba el pendón, la capucha del Protector estaba abierta por la nuca, el carcaj del Saqueador flotaba y al Pirómano le salía un hueso por el faldón. Están arregladas en sus recetas.
+
+**El Especialista filocortante.** Era el único de la lista de espectros sin figura. Se modeló mirando su ficha en la [wiki de Gaming with Daopa](https://gamingwithdaopa.ellatha.com/poe2/wiki/monsters/bladelash-transcendent/): capucha de oro en punta, penacho, calavera al cinto y hojas de acero por brazos y piernas. Los datos lo llaman constructo, y por eso lleva también el espinazo de acero, que es cosa nuestra.
+
+**La avispa ninfa.** Era de los primeros modelos: bolas, púas sueltas y los ojos naranjas en sus tres estados. Se ha rehecho mirando su ficha en la [wiki de Gaming with Daopa](https://gamingwithdaopa.ellatha.com/poe2/wiki/monsters/nymph-wasp/), con las patas, las placas y las hoces del Cosechador. Esas piezas viven ahora en `bestia.py`, y el Cosechador sale igual que antes.
+
+**Medido.** La web publicada, en un móvil modesto con 4G: todas las páginas se ven en alrededor de un segundo. PathFinder daba un salto de 0,28 al cargar, y su hilo ya lo ha corregido.
+
+**Sin comprobar.** Un teléfono de verdad. El dedo está probado con los gestos táctiles de Chromium: en horizontal gira y en vertical desplaza la página.

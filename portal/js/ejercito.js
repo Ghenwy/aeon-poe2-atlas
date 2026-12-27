@@ -41,6 +41,7 @@
     protector: { uno: "Protector de la Llama", varios: "Protectores de la Llama", luz: "espectro", lamina: true },
     subordinado: { uno: "subordinado", varios: "subordinados", luz: "espectro", lamina: true },
     rompecostillas: { uno: "rompecostillas", varios: "rompecostillas", luz: "espectro", lamina: true },
+    filocortante: { uno: "especialista filocortante", varios: "especialistas filocortantes", luz: "espectro", lamina: true },
     portaestandarte: { uno: "portaestandarte", varios: "portaestandartes", luz: "espectro", lamina: true },
     arma: { uno: "maza viviente", varios: "mazas vivientes", luz: "brasa", fem: true, lamina: true },
     kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa", lamina: true },

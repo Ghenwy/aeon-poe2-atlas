@@ -25,7 +25,7 @@ for nombre, m in modelos.items():
 POSES = {
     **{k: [k + '0', k + '1'] for k in ('escarcha', 'guerrero', 'guardia', 'enjambre', 'bruto', 'clerigo', 'tormenta', 'tirador', 'zombi', 'saqueador', 'colmillo', 'cosechador', 'fanatico', 'orok', 'cultista', 'cangrejo', 'avispon', 'subordinado', 'protector')},
     'piromanos': [f'piro{i}' for i in range(6)], 'segador': ['desgarrador0', 'desgarrador1'], 'hormigas': ['hormiga0', 'hormiga1'], 'lobos': ['lobo1', 'lobo0'],
-    'rompecostillas': ['rompecostillas0'], 'portaestandarte': ['portaestandarte0'], 'gorila': ['gorila0'], 'oso': ['oso0'], 'kelari': ['genio0'], 'sangre': ['elemental0', 'elemental1'], 'recipiente': ['recipiente0'], 'estandarte': ['estandarte0'], 'terracota': ['terracota0', 'terracota1'], 'arma': ['viviente0'], 'artilleria': ['artillero0'], 'ninfa': ['avispa0'], 'avispaB': ['avispa1'], 'avispa': ['avispa2'],
+    'rompecostillas': ['rompecostillas0'], 'filocortante': ['filocortante0'], 'portaestandarte': ['portaestandarte0'], 'gorila': ['gorila0'], 'oso': ['oso0'], 'kelari': ['genio0'], 'sangre': ['elemental0', 'elemental1'], 'recipiente': ['recipiente0'], 'estandarte': ['estandarte0'], 'terracota': ['terracota0', 'terracota1'], 'arma': ['viviente0'], 'artilleria': ['artillero0'], 'ninfa': ['avispa0'], 'avispaB': ['avispa1'], 'avispa': ['avispa2'],
     'gema': ['gema'], 'zafiro': ['zafiro'], 'cetro': ['cetro'],
 }
 
@@ -45,11 +45,16 @@ def comprobar_coleccion(t, reducido):
         t.locator('#figura').scroll_into_view_if_needed()
         t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+POSES[clave][0]+"'")
         assert t.locator('#pausa').is_visible() == (not reducido and clave != 'ninfa')
+        assert t.locator('#girar').is_visible(), clave
         for modelo in POSES[clave][1:]:
             t.locator('#pose').click()
             t.locator('#figura').scroll_into_view_if_needed()
             t.wait_for_function("document.querySelector('#figura').dataset.modelo === '"+modelo+"'")
     retratos.first.click()
+    # Las flechas pasan a la ficha de al lado, y de la primera a la última
+    for paso, ficha in (('-1', retratos.last), ('1', retratos.first)):
+        t.locator(f'[data-paso="{paso}"]').click()
+        assert ficha.get_attribute('aria-pressed') == 'true', paso
     t.locator('#figura').scroll_into_view_if_needed()
     t.wait_for_function("document.querySelector('#figura').dataset.modelo === 'escarcha0'")
     t.wait_for_timeout(180)
@@ -66,6 +71,18 @@ def comprobar_coleccion(t, reducido):
         t.wait_for_timeout(140)
         assert not cambia(), 'Pausa'
         t.locator('#pausa').click()
+    # El botón da una vuelta entera y acaba de frente. Con menos movimiento, un octavo. Arrastrándola se queda de lado
+    lado = "document.querySelector('#figura').dataset.lado"
+    t.locator('#girar').click()
+    t.wait_for_function(lado + " !== '0'")
+    if not reducido:
+        t.wait_for_function("document.querySelector('#girar').textContent === 'Girar' && " + lado + " === '0'")
+    antes, c = t.evaluate(lado), t.locator('#figura').bounding_box()
+    t.mouse.move(c['x'] + c['width'] / 2, c['y'] + c['height'] / 2)
+    t.mouse.down()
+    t.mouse.move(c['x'] + c['width'] / 4, c['y'] + c['height'] / 2, steps=5)
+    t.wait_for_function(lado + " !== '" + antes + "'")
+    t.mouse.up()
     t.locator('#conjunto summary').click()
     t.locator('#companeros.lista').wait_for()
     t.locator('#companeros').scroll_into_view_if_needed()

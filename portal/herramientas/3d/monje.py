@@ -325,6 +325,8 @@ else:
     o.modifiers.new('g', 'SOLIDIFY').thickness = .007
     tubo(vs[:nu+1], .0062, faja_, n=160, seg=8, rug=.2)
     embozo(t, paño, 5+i, r=(.078,.205), z=(1.452,1.325), pliegues=2.6)
+    # Por detrás, la capucha se queda corta: un paño tapa la nuca hasta el embozo.
+    tapiz(lambda a, v: K((.096+.030*v)*math.cos(math.pi*a), .024+(.106+.046*v)*math.sin(math.pi*a), 1.605-.225*v), paño, 40, 12, False)
     # La barba del maestro, larga y con las puntas prendidas.
     canas = pelaje('canas', (0,(.120,.105,.115)), (.6,(.330,.300,.310)), (1,(.560,.520,.530)), brasa=LUZ, fuerza=1.6)
     cu_, to_ = [], []

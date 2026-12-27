@@ -70,6 +70,7 @@ for lado, s in LADO.items():
     fuera = lambda v, C=C: ((C[int(v*120)]-t.pecho(0,.02,C[int(v*120)].z*0+1.24))*Vector((1,1,0))+Vector((0,0,max(0,1-v*4)))).normalized()
     cinta(camino, lambda v: .068+.02*max(0,v-.8)*5, estola, fuera, lambda v: 1 if v<.36 else 0, cu, sem=s+i, cuadros=36)
 quita(cu)
+E.quitar('occipital|parietal')  # asomaban por detrás del velo
 # Cuentas del cinto con una pieza de hueso.
 c0 = Vector((pe.x,pe.y,pe.z+.065))
 sarta = curva([c0+Rz@Vector((.10,-.105,0)), c0+Rz@Vector((.115,-.15,-.13)), c0+Rz@Vector((.085,-.165,-.24)), c0+Rz@Vector((.05,-.14,-.12)), c0+Rz@Vector((.045,-.125,0))], 30)

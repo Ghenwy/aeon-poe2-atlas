@@ -7,7 +7,7 @@ HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para a
 | Página | Qué enseña |
 |---|---|
 | `index.html` | Siete preguntas del jugador, un ejército para levantar, todos ordenados por daño, el árbol por clases, los filtros y PathFinder |
-| `bestiario.html` | Cuarenta fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
+| `bestiario.html` | Cuarenta y una fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
 | `guia-visual.html` | Todas las piezas dibujadas, con la clase que lleva cada una. Color, luz, letra, superficies, datos, lo que va encima del juego y reglas de arte |
 | `404.html` | La que sirve GitHub cuando una dirección no existe |
 
@@ -49,10 +49,10 @@ Unas pocas cuentas van escritas en `index.html`, como «Diez ejércitos de Bruja
 - `js/ejercito.js`: nombre, luz y retrato de cada tropa, y el reparto del Espíritu. Es el mismo reparto de `guias/herramientas/ejercito.cjs`.
 - `js/mando.js`: el panel y el orbe. `js/portada.js`: el resto de la portada. Con `?e=bruja-zombis` empieza por ese ejército. Sin nada, por el tuyo: el último que miraste al poner tu nivel en una guía o al leer tu registro en el optimizador. El botón te lleva a su ficha «A tu nivel».
 - `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama con el color de su familia. La luz de cada líder está en `LIDERES`, y el sitio de cada uno cuando salen juntos, en `JUNTOS`. Dibuja con la gráfica, a través de un pincel que entiende las órdenes 2D que usa la escena: `drawImage`, giros, escalas y recortes rectos.
-- `js/coleccion.js`: fichas, poses y efectos del bestiario.
+- `js/coleccion.js`: fichas, poses y efectos del bestiario, y el giro. Cada criatura tiene en `img/legion/gira/` una hoja con sus 36 lados, que solo se descarga al girarla.
 - `js/arbol.js`: el árbol de la portada y los sellos de ascendencia.
 - `js/resumen.js`: el resumen de `Client.txt` que comparten las páginas, para que el jugador elija el archivo una sola vez. Vuelve a escribir solo las líneas que reconoce, así que el chat no pasa, y cambia los nombres por un número. Quita las zonas y los niveles que se repiten, y no pierde ninguna pasiva ni ningún punto. Guarda hasta 1 MB: si no cabe, deja fuera las partidas más viejas y lo dice en `recortado`, para que nadie cambie un personaje entero por uno a medias. La página que lo use tiene que decirlo y dejar borrarlo.
-- `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
+- `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`. `js/datos-gira.js`: las de cada hoja, y dónde caen los ojos y el fuego en cada lado. Lo escribe `herramientas/3d/hoja.py`.
 - `img/legion/media/`: las mismas figuras a mitad de tamaño, para móviles y pantallas de hasta 1080p. `python portal/herramientas/3d/mediana.py` las rehace.
 - `img/legion/`: renders de la nave, la tropa, los personajes y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
 
