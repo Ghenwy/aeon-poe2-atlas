@@ -11,7 +11,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Portal · 0.17.3
 
-- La portada y el optimizador llevan las cuentas nuevas.
+- Solo cambian las guías.
 
 ## 27-12-2026 · Lo que atraviesa tu escudo, y otra gema de linaje
 
