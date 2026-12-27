@@ -837,7 +837,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Qué criatura va en ella a cada nivel: del 34 al 42, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 43, Guardia vaal (Utzaal).\nEspectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 22 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 6,7 orbes divinos el 27-12-2026. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 11 % del daño.",
+   "additional_text": "Qué criatura va en ella a cada nivel: del 34 al 42, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 43, Guardia vaal (Utzaal).\nEspectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 23 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 6,7 orbes divinos el 27-12-2026. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 12 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
@@ -1306,7 +1306,7 @@
     100
    ],
    "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 20 % más de daño, y contra jefes, un 12 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 20 % más de daño, y contra jefes, un 13 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
   },
   {
    "inventory_id": "Offhand1",
@@ -1550,7 +1550,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 18 % menos de tiempo para pegarte. A un enemigo suelto le haces un 8 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 16 % menos de tiempo para pegarte. A un enemigo suelto le haces un 8 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   },
   {
    "inventory_id": "Belt1",
@@ -1558,7 +1558,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 18 % menos de tiempo para pegarte. A un enemigo suelto le haces un 8 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 16 % menos de tiempo para pegarte. A un enemigo suelto le haces un 8 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   }
  ]
 }

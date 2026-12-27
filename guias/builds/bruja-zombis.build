@@ -2,7 +2,7 @@
  "name": "Los que no mueren (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-zombis",
- "description": "12 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: el 27-12-2026 costaban 3 orbes exaltados y un orbe exaltado o menos. En campaña matan un 39 % más andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "12 zombis que no gastan Espíritu, no caducan y no pueden morir. Hacen falta dos únicos baratos: el 27-12-2026 costaban 3 orbes exaltados y un orbe exaltado o menos. En campaña matan un 44 % más andando que la Marea de huesos, y en mapas aguantan el ritmo hasta que encuentres un buen cetro. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -1334,7 +1334,7 @@
     100
    ],
    "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 13 % más de daño, y contra jefes, un 10 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 15 % más de daño, y contra jefes, un 11 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
   },
   {
    "inventory_id": "Offhand1",
