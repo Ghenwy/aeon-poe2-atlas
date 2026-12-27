@@ -221,6 +221,10 @@ def comprobar_portada(t, reducido):
     assert abs(arriba - margen) < 3, ('No cae en la ficha', arriba, margen)
 
 
+# Con todo abierto, qué se sale por la derecha de su tema. La página lo recorta, así que mirar solo su ancho no lo encuentra
+SE_SALE = """() => { for (const d of document.querySelectorAll('.tema, .tema details')) d.open = true;
+    return [...document.querySelectorAll('.tema>div :is(p,span,td,th,li,h3,h4,h5,b,dd,dt,img)')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && !e.closest('.oculto,.visor') && r.right > e.closest('.tema>div').getBoundingClientRect().right + 1; }).slice(0, 3).map((e) => e.closest('.tema').id + ': ' + e.textContent.trim().slice(0, 40)); }"""
+
 PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None, 'portal/filtros.html': None,
     'guias/index.html': None, 'guias/clases/bruja.html': comprobar_ejercitos, 'guias/manual.html': comprobar_manual, 'guias/espectros.html': None, 'guias/metodo.html': None, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
@@ -247,6 +251,7 @@ with sync_playwright() as p:
                 assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), (pagina,ancho)
                 assert t.evaluate("[...document.querySelectorAll('.cabecera nav a')].every(a => a.scrollWidth <= a.clientWidth)"), (pagina, ancho, 'Los nombres del menú se pisan')
                 assert not fallos, (pagina,ancho,modo,fallos)
+                assert not (fuera := t.evaluate(SE_SALE)), (pagina, ancho, fuera)
                 t.close()
                 print(pagina,ancho,modo,'OK',flush=True)
     browser.close()

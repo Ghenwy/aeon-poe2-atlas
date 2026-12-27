@@ -935,6 +935,21 @@ Repasando los nombres que usan otras guías y las nuestras no, salió Daño cola
 
 **Sin comprobar.** Si los de al lado reciben el golpe entero, y si el cinturón vale también para los espectros: su texto dice «los golpes de los esbirros».
 
+## 27-12-2026 · Cada cosa en su tema (portal 0.22.0)
+
+Plegar no bastaba: abierto, el tema de las gemas de Legión vaal medía nueve pantallas de móvil, y «Cómo aguantas tú», seis. Mezclaban preguntas distintas.
+
+| Tema de Legión vaal, abierto | Antes | Ahora |
+|---|---:|---:|
+| Gemas | 8,9 | 4,6 |
+| Cómo aguantas tú | 6,2 | 3,8, 1,0 y 1,4, en tres temas |
+| Tu ejército y tu Espíritu | 5,7 | 3,4 y 2,3, en dos |
+| Cómo se juega | 3,7 | 2,0 |
+
+- **Un tema contesta a una pregunta.** «Si te matan» se busca con prisa, y estaba detrás de una tabla y de la forja.
+- **Las gemas, por tramos.** Cada una llevaba sus asistencias de antes y de después del acto 3, y siempre sobra una lista. Se abre por el nivel que pusiste en la guía.
+- **Las tablas se salían de su tema en el móvil.** Su texto medía el ancho de la pantalla, y dentro de un tema hay menos. La página recorta lo que sobra, así que medir solo su ancho no lo veía. El recorrido con navegador abre ahora todos los temas y mira que nada pase de su borde.
+
 ## 27-12-2026 · Una portada para saber por dónde empezar (portal 0.21.0)
 
 **Lo que pidió Ghenwy.** Una guía de navegación más visual y una portada que reparta mejor lo que hay. Costaba ver cómo se usan PathFinder y su Companion, y el optimizador casi ni se nombraba.

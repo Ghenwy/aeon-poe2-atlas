@@ -12,7 +12,7 @@ A Spanish-language campaign companion with English zone names. Select your chara
 | Spanish control | Meaning |
 |---|---|
 | Personaje / Zona | Character / Area |
-| Compactar / Expandir | Switch between the compact panel and the full guide |
+| Compactar (Companion) / Expandir | Switch between the small panel that sits over the game and the full guide |
 | Todo el acto I | Search for objectives across Act I |
 | Menos cambios de zona | Sort by area transitions to the next available step |
 | No coincide / Nueva instancia | Discard a clue for this visit / Clear clues without losing rewards |

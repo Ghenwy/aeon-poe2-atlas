@@ -46,7 +46,7 @@ Compara el hash con el de `revision.txt`. Sirve para detectar una copia dañada.
 node .\replay.mjs
 ```
 
-4. En **Detectar zona desde Client.txt**, pulsa **Solo cambios nuevos · Esta sesión** y elige el archivo **temporal** cuya ruta ha impreso el simulador. No selecciones el registro del juego en esta prueba. La escena anterior a la conexión se ignora. Pulsa Intro una vez por fila, dejando que la vista responda antes de continuar.
+4. En **El registro del juego** (en la alpha.14, **Detectar zona desde Client.txt**), pulsa **Solo cambios nuevos · Esta sesión** y elige el archivo **temporal** cuya ruta ha impreso el simulador. No selecciones el registro del juego en esta prueba. La escena anterior a la conexión se ignora. Pulsa Intro una vez por fila, dejando que la vista responda antes de continuar.
 
 | Pulsación | Qué debe verse |
 |---|---|

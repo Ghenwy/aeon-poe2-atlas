@@ -36,6 +36,9 @@ def exercise(page):
     page.add_init_script(BRIDGE)
     page.goto((ROOT / "dist/index.html").as_uri())
     offer, stops, notice = page.locator("#recovered"), page.locator("#leftStops summary"), page.locator("#leftNotice")
+    # The web calls the small panel over the game «Companion», and the application says so too.
+    expect(page.locator("#compact")).to_have_text("Compactar (Companion)")
+    expect(page.locator("#como")).to_be_hidden()
 
     # What the log proves is marked without asking. One button undoes it, and
     # then AEON only offers it.
@@ -217,6 +220,24 @@ def web(page, folder):
     write("Primera", "Duelista", 5, ACT1[:4])
     write("Segunda", "Bruja", 16, act1, ["G1_11"])
     page.goto((ROOT / "site/index.html").as_uri())
+    # Folded, but one press away: how it works and the program that sits over the game.
+    guide = page.locator("#como details")
+    expect(guide).not_to_have_attribute("open", "")
+    page.get_by_role("link", name="Companion para Windows").click()
+    expect(guide).to_have_attribute("open", "")
+    expect(page.get_by_role("heading", name="Companion, mientras juegas")).to_be_in_viewport()
+    expect(page.locator("#compact")).to_have_text("Compactar")
+    page.click("#compact")
+    expect(guide).to_be_hidden()
+    page.click("#compact")
+    # The game leaves another log beside it. The wrong one is told in sight.
+    other = log.with_name("LatestClient.txt")
+    other.write_text("hola\n", encoding="utf-8")
+    with page.expect_file_chooser() as chosen:
+        page.click("#heroFile")
+    chosen.value.set_files(other)
+    expect(page.locator("#alert")).to_contain_text("Has elegido «LatestClient.txt». Hace falta Client.txt")
+    expect(page.locator("#alert")).to_be_in_viewport()
     expect(page.locator("#leftFile")).to_be_visible()
     with page.expect_file_chooser() as chosen:
         page.click("#leftFile")
@@ -240,6 +261,10 @@ def web(page, folder):
     expect(page.locator("#alert")).to_contain_text("del registro en «Bruja»")
     expect(page.locator("#recovered")).to_be_hidden()
     assert page.evaluate("current().status.count==='done'&&current().level===17")
+    # And again without having played: it says so.
+    page.set_input_files("#file", log)
+    expect(page.locator("#alert")).to_have_text("Registro leído. Nada nuevo que marcar en «Bruja».")
+    expect(page.locator("#alert")).to_be_in_viewport()
     # The answer is kept. Nothing is asked again until some page reads more.
     expect(page.locator("#leftRead")).to_contain_text("Registro leído el")
     assert "Segunda" not in page.evaluate("JSON.stringify(localStorage)")
@@ -269,7 +294,8 @@ def web(page, folder):
     # A file without the game's lines is refused without losing anything.
     log.write_text("hola\n", encoding="utf-8")
     page.set_input_files("#file", log)
-    expect(page.locator("#logState")).to_contain_text("Sin personajes que reconocer")
+    expect(page.locator("#alert")).to_contain_text("no tiene personajes que reconocer")
+    expect(page.locator("#alert")).to_be_in_viewport()
     expect(page.locator("#leftCount")).to_contain_text("1 de ")
     assert not errors, errors
     print("OK: a chosen Client.txt is read whole, two characters, read again, shared, forgotten and nothing sent")
