@@ -42,7 +42,7 @@ Unas pocas cuentas van escritas en `index.html`, como «Diez ejércitos de Bruja
 ## Archivos
 
 - `css/aeon.css`: el estilo común. `css/portal.css`: solo la portada. `css/coleccion.css`: solo el bestiario. `css/guia-visual.css`: solo el catálogo.
-- `js/aeon.js`: luces, muro, cabecera y el índice de las páginas largas. `js/escena.js`: la nave y el camino con profundidad.
+- `js/aeon.js`: luces, muro, cabecera, el índice de las páginas largas y los temas plegados: un enlace a algo de dentro abre el suyo. `js/escena.js`: la nave y el camino con profundidad.
 - Todo lo que se anima pregunta a `Aeon.toca` si le toca dibujar: 60 veces por segundo como mucho y 30 en reposo. Y todo lienzo WebGL se pide con `Aeon.lienzo`, que lo suelta al salir de la página. Sin eso, 24 páginas seguidas ocupaban 1,8 GB de gráfica.
 - Un programa de la gráfica no se puede usar hasta que se cumple su `lista`. La primera visita tarda en prepararlos, y esperarlos ahí mismo dejaba la página sin responder.
 - `js/talla.js`: el árbol que va tallado en el muro. `js/datos-escenas.js`: las imágenes de las escenas, porque con doble clic el navegador no deja leerlas sueltas.
@@ -65,6 +65,8 @@ python portal/herramientas/generar-arbol.py guias/herramientas/datos/arbol/1.0.1
 El archivo de origen es el `data.json` de [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), con la versión como nombre. Se descartan las pasivas que exigen otra ascendencia. Cuentan como tuyas las que nombran a esbirros, no muertos, espectros o compañeros.
 
 Si cambia un render de la nave o la ilustración de PathFinder, `node portal/herramientas/datos-escenas.mjs` rehace `js/datos-escenas.js`.
+
+Los emblemas de los temas, `img/ui/tema-*.webp`, son recortes de nuestras figuras. `python portal/herramientas/emblemas.py` los rehace.
 
 Si cambia el aspecto de una cabecera, `python -B portal/herramientas/tarjetas.py` rehace `img/tarjetas/`, la imagen que sale al pegar un enlace, y `img/icono.png`. Al montar la web, cada página recibe la que se llama como ella.
 

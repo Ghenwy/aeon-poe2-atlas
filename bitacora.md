@@ -935,6 +935,34 @@ Repasando los nombres que usan otras guías y las nuestras no, salió Daño cola
 
 **Sin comprobar.** Si los de al lado reciben el golpe entero, y si el cinturón vale también para los espectros: su texto dice «los golpes de los esbirros».
 
+## 27-12-2026 · Guías que no abruman (portal 0.20.0)
+
+**Lo que pidió Ghenwy.** Las guías son buenas, pero abruman: páginas enormes, conceptos mezclados y mucha curva para quien llega nuevo. Quiere cada concepto en un solo sitio, plegables con nuestro estilo y una web más fácil de recorrer.
+
+**Lo medido.** En un móvil de 390 px, la página de la Bruja ocupaba 49 pantallas y las demás clases, entre 37 y 45. De cada diez palabras, seis estaban repetidas en otra parte de la web.
+
+| Página | Antes | Ahora |
+|---|---:|---:|
+| Bruja | 49,4 | 4,5 |
+| Un ejército suyo | — | 5,5 |
+| Las demás clases | de 37 a 45 | de 2,7 a 5,3 |
+| Índice de guías | 16,3 | 5,0 |
+| Objetos | 26,6 | 4,1 |
+| Espectros | 19,7 | 8,7 |
+| Método | 15,6 | 2,3 |
+
+**Cómo queda.**
+
+- **Una página de clase tiene dos vistas**, según la dirección: elegir ejército, o el elegido. Es la misma página, así que cambiar de uno a otro no descarga nada y los enlaces de siempre valen. Lo decide un guion en línea antes de pintar, para que no parpadee.
+- **Lo largo va en temas**, plegados. El título dice de qué va y la línea de debajo, qué hay dentro. No se anima la altura: con un enlace a algo de dentro, el salto caía en otro sitio.
+- **«Cómo se hace» (`manual.html`)** recoge lo que sirve a cualquier ejército. Las guías enlazan. Las direcciones viejas, como `objetos.html#comprar`, llevan allí.
+- **La nota es la media de las cuatro medidas**, y la lista enseña diez como mucho. Lo pidió Ghenwy. Quien no entra pero tiene un 100 sale aparte, como especialista.
+- El árbol se monta al abrir su tema, no al cargar la página.
+
+**Descartado.** Una página por ejército: serían veinticuatro más, con todo lo común repetido otra vez.
+
+**Sin comprobar.** Que se entienda mejor. Está medido lo que ocupa, no cuánto tarda alguien nuevo en encontrar lo suyo.
+
 ## 27-12-2026 · Las criaturas se giran con el dedo (portal 0.20.0)
 
 **Cómo va.** Cada ficha del bestiario tiene una hoja con los 36 lados de su primera pose, y el lienzo de siempre pinta el que toca. Son 41 hojas, 23 MB en total, la mayor de 926 KB. Solo baja la que alguien gira. Llevar los modelos 3D al navegador no compensa: cada uno son decenas de megas de malla, y los materiales son de Cycles.

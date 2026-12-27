@@ -1,3 +1,5 @@
+// Lo que el 27-12-2026 se mudó al manual. Quien llegue con un enlace de antes acaba en su sitio nuevo
+(() => { const id = location.hash.slice(1); if (['comprar', 'gemas', 'genesis', 'uncion', 'espiritu', 'build', 'filtro'].includes(id) && !document.getElementById(id)) location.replace('manual.html#' + id); })();
 // La lista de objetos enseña una etapa cada vez y se acuerda de la tuya en todas las guías. Sin JavaScript se ven las tres seguidas.
 (() => {
   const CLAVE = 'aeon-etapa', listas = [...document.querySelectorAll('[data-equipo]')], etapas = ['campana', 'mapas', 'final'];

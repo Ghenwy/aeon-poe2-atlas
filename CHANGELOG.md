@@ -2,7 +2,15 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
-## 27-12-2026 · Las criaturas del bestiario se giran con el dedo
+## 27-12-2026 · Guías que no abruman, y criaturas que giran
+
+### Guías
+
+- **Cada página de clase enseña solo el ejército que eliges.** Primero, la lista de los suyos; al tocar uno, su guía y nada más. La de [Bruja](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html) medía 49 pantallas de móvil y ahora mide cinco.
+- **Lo largo va plegado por temas**: cómo se juega, gemas, equipo, árbol y ejército. Cerrado, cada tema dice en una línea qué hay dentro. Al cambiar de ejército siguen abiertos los mismos, para que compares.
+- **Diez ejércitos por clase como mucho, ordenados por su nota media.** Si uno no entra pero es el mejor en algo, sale aparte, entre los especialistas, y dice en qué.
+- **Nueva página, [Cómo se hace](https://ghenwy.github.io/aeon-poe2-atlas/guias/manual.html).** Cargar una guía en el juego, poner el filtro, tallar gemas, juntar Espíritu, abrir la ascendencia, comprar, forjar, el Árbol del Génesis y ungir. Es lo que vale para cualquier ejército, contado una sola vez. Antes se repetía en cada guía.
+- [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html), [Espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html), [Método](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html) y el índice de guías van plegados igual. Los enlaces antiguos siguen llevando a su sitio.
 
 ### Portal · 0.20.0
 
