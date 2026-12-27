@@ -6,8 +6,8 @@ import {cpSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, 
 import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-// Están en el repositorio, pero no en la web. La del Duelista de sangrado no es una build de invocaciones.
-const FUERA_DE_LA_WEB = ['herramientas', 'PoE 2 - Duelista de sangrado - Mapa de pasivas.html'];
+// Están en el repositorio, pero no en la web. Las tres primeras guías se escribieron para una partida concreta, y la del Duelista de sangrado ni siquiera es de invocaciones.
+const FUERA_DE_LA_WEB = ['herramientas', 'PoE 2 - Duelista de sangrado - Mapa de pasivas.html', 'PoE 2 - Bruja invocadora - Legion de fuego.html', 'PoE 2 - Bruja invocadora - Nivel 50.html'];
 
 // Clases que tuvieron página y se retiraron hasta estudiarlas. Quien llegue con un enlace antiguo va al índice.
 const RETIRADAS = ['monje', 'druida', 'exploradora', 'hechicera', 'mercenario', 'sombra'];

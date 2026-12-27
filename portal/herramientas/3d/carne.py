@@ -290,6 +290,44 @@ def fibras(o, ejes, grueso=.0032):
     o.data.attributes.new('tendon', 'FLOAT', 'POINT').data.foreach_set('value', Q)
 
 
+def carne_viva():
+    """Músculo sin piel: la fibra sigue a cada haz y blanquea en los tendones. Brilla, que está húmedo."""
+    m = bpy.data.materials.new('músculo')
+    t_, l = mat.nodos(m)
+    b, N = t_['Principled BSDF'], mat.N
+    fi, te, tc = N(t_, 'ShaderNodeAttribute', attribute_name='fibra'), N(t_, 'ShaderNodeAttribute', attribute_name='tendon'), N(t_, 'ShaderNodeTexCoord')
+    h = N(t_, 'ShaderNodeTexNoise', inp={'Scale': 1, 'Detail': 4, 'Roughness': .55})
+    l.new(fi.outputs['Vector'], h.inputs['Vector'])
+    g = N(t_, 'ShaderNodeTexNoise', inp={'Scale': 9, 'Detail': 5, 'Roughness': .6})
+    l.new(tc.outputs['Object'], g.inputs['Vector'])
+    c = mat.rampa(t_, (.28,(.050,.003,.003)), (.46,(.185,.010,.007)), (.60,(.330,.030,.018)), (.76,(.500,.150,.100)))
+    l.new(h.outputs['Fac'], c.inputs[0])
+    q = N(t_, 'ShaderNodeMath', operation='MULTIPLY_ADD')
+    l.new(te.outputs['Fac'], q.inputs[0]); q.inputs[1].default_value = .42; l.new(h.outputs['Fac'], q.inputs[2])
+    f = mat.rampa(t_, (.80,(0,0,0)), (1.0,(.85,.85,.85)))
+    l.new(q.outputs[0], f.inputs[0])
+    mx = N(t_, 'ShaderNodeMix', data_type='RGBA')
+    l.new(f.outputs[0], mx.inputs[0]); l.new(c.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (.400,.215,.140,1)
+    ma = mat.rampa(t_, (.30,(.45,.40,.40)), (.62,(1,1,1)))
+    l.new(g.outputs['Fac'], ma.inputs[0])
+    ao = N(t_, 'ShaderNodeAmbientOcclusion', samples=8, inp={'Distance': .035})
+    ho = mat.rampa(t_, (.25,(.16,.05,.05)), (.85,(1,1,1)))
+    l.new(ao.outputs['AO'], ho.inputs[0])
+    x = mx.outputs[2]
+    for k in (ma, ho):
+        mu = N(t_, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mu.inputs[0].default_value = 1
+        l.new(x, mu.inputs[6]); l.new(k.outputs[0], mu.inputs[7]); x = mu.outputs[2]
+    l.new(x, b.inputs['Base Color'])
+    r = N(t_, 'ShaderNodeMapRange', inp={'From Min': .3, 'From Max': .7, 'To Min': .24, 'To Max': .50})
+    l.new(g.outputs['Fac'], r.inputs['Value']); l.new(r.outputs[0], b.inputs['Roughness'])
+    b.inputs['Coat Weight'].default_value, b.inputs['Coat Roughness'].default_value = .25, .16
+    b.inputs['Subsurface Weight'].default_value, b.inputs['Subsurface Scale'].default_value = .08, .4
+    b.inputs['Subsurface Radius'].default_value = (.015,.004,.003)
+    bp = N(t_, 'ShaderNodeBump', inp={'Strength': .75, 'Distance': .0035})
+    l.new(h.outputs['Fac'], bp.inputs['Height']); l.new(bp.outputs[0], b.inputs['Normal'])
+    return m
+
+
 def piel_pintada(nombre, claro, oscuro, barro, sucio, brillo=.48, poro=150, grieta=34):
     """Piel con pintura de barro seco encima, por el atributo «tono»: cuarteada y con el borde mal dado."""
     m = bpy.data.materials.new(nombre)

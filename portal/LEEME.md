@@ -7,7 +7,7 @@ HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para a
 | Página | Qué enseña |
 |---|---|
 | `index.html` | Siete preguntas del jugador, un ejército para levantar, todos ordenados por daño, el árbol por clases, los filtros y PathFinder |
-| `bestiario.html` | Cuarenta fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
+| `bestiario.html` | Cuarenta y una fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
 | `guia-visual.html` | Todas las piezas dibujadas, con la clase que lleva cada una. Color, luz, letra, superficies, datos, lo que va encima del juego y reglas de arte |
 | `404.html` | La que sirve GitHub cuando una dirección no existe |
 
@@ -42,17 +42,17 @@ Unas pocas cuentas van escritas en `index.html`, como «Diez ejércitos de Bruja
 ## Archivos
 
 - `css/aeon.css`: el estilo común. `css/portal.css`: solo la portada. `css/coleccion.css`: solo el bestiario. `css/guia-visual.css`: solo el catálogo.
-- `js/aeon.js`: luces, muro, cabecera y el índice de las páginas largas. `js/escena.js`: la nave y el camino con profundidad.
+- `js/aeon.js`: luces, muro, cabecera, el índice de las páginas largas y los temas plegados: un enlace a algo de dentro abre el suyo. `js/escena.js`: la nave y el camino con profundidad.
 - Todo lo que se anima pregunta a `Aeon.toca` si le toca dibujar: 60 veces por segundo como mucho y 30 en reposo. Y todo lienzo WebGL se pide con `Aeon.lienzo`, que lo suelta al salir de la página. Sin eso, 24 páginas seguidas ocupaban 1,8 GB de gráfica.
 - Un programa de la gráfica no se puede usar hasta que se cumple su `lista`. La primera visita tarda en prepararlos, y esperarlos ahí mismo dejaba la página sin responder.
 - `js/talla.js`: el árbol que va tallado en el muro. `js/datos-escenas.js`: las imágenes de las escenas, porque con doble clic el navegador no deja leerlas sueltas.
 - `js/ejercito.js`: nombre, luz y retrato de cada tropa, y el reparto del Espíritu. Es el mismo reparto de `guias/herramientas/ejercito.cjs`.
 - `js/mando.js`: el panel y el orbe. `js/portada.js`: el resto de la portada. Con `?e=bruja-zombis` empieza por ese ejército. Sin nada, por el tuyo: el último que miraste al poner tu nivel en una guía o al leer tu registro en el optimizador. El botón te lleva a su ficha «A tu nivel».
 - `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama con el color de su familia. La luz de cada líder está en `LIDERES`, y el sitio de cada uno cuando salen juntos, en `JUNTOS`. Dibuja con la gráfica, a través de un pincel que entiende las órdenes 2D que usa la escena: `drawImage`, giros, escalas y recortes rectos.
-- `js/coleccion.js`: fichas, poses y efectos del bestiario.
+- `js/coleccion.js`: fichas, poses y efectos del bestiario, y el giro. Cada criatura tiene en `img/legion/gira/` una hoja con sus 36 lados, que solo se descarga al girarla.
 - `js/arbol.js`: el árbol de la portada y los sellos de ascendencia.
 - `js/resumen.js`: el resumen de `Client.txt` que comparten las páginas, para que el jugador elija el archivo una sola vez. Vuelve a escribir solo las líneas que reconoce, así que el chat no pasa, y cambia los nombres por un número. Quita las zonas y los niveles que se repiten, y no pierde ninguna pasiva ni ningún punto. Guarda hasta 1 MB: si no cabe, deja fuera las partidas más viejas y lo dice en `recortado`, para que nadie cambie un personaje entero por uno a medias. La página que lo use tiene que decirlo y dejar borrarlo.
-- `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`.
+- `js/datos-renders.js`: medidas de cada render. Lo escribe `herramientas/3d/empaqueta.py`. `js/datos-gira.js`: las de cada hoja, y dónde caen los ojos y el fuego en cada lado. Lo escribe `herramientas/3d/hoja.py`.
 - `img/legion/media/`: las mismas figuras a mitad de tamaño, para móviles y pantallas de hasta 1080p. `python portal/herramientas/3d/mediana.py` las rehace.
 - `img/legion/`: renders de la nave, la tropa, los personajes y el fuego. `img/ui/`: marcos, orbe, engastes y texturas. Se hacen en el [taller de Blender](herramientas/3d/LEEME.md).
 
@@ -65,6 +65,8 @@ python portal/herramientas/generar-arbol.py guias/herramientas/datos/arbol/1.0.1
 El archivo de origen es el `data.json` de [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), con la versión como nombre. Se descartan las pasivas que exigen otra ascendencia. Cuentan como tuyas las que nombran a esbirros, no muertos, espectros o compañeros.
 
 Si cambia un render de la nave o la ilustración de PathFinder, `node portal/herramientas/datos-escenas.mjs` rehace `js/datos-escenas.js`.
+
+Los emblemas de los temas, `img/ui/tema-*.webp`, son recortes de nuestras figuras. `python portal/herramientas/emblemas.py` los rehace.
 
 Si cambia el aspecto de una cabecera, `python -B portal/herramientas/tarjetas.py` rehace `img/tarjetas/`, la imagen que sale al pegar un enlace, y `img/icono.png`. Al montar la web, cada página recibe la que se llama como ella.
 

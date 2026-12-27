@@ -16,26 +16,19 @@
 .lista li::marker{color:var(--oro)}
 
 /* Índice */
-.clases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:16px}
-.clase{--quien:min(42%,270px);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px 28px 28px;border:1px solid #37453f;border-radius:3px;background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918e6,#0a1010f0);box-shadow:inset 0 1px 0 #ffffff1f;color:inherit;text-decoration:none;transition:border-color var(--prende)}
+.clases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:16px}
+.clase{--quien:min(44%,220px);min-height:250px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px 28px 28px;border:1px solid #37453f;border-radius:3px;background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918e6,#0a1010f0);box-shadow:inset 0 1px 0 #ffffff1f;color:inherit;text-decoration:none;transition:border-color var(--prende)}
 .clase h3{font:520 40px/1 var(--titulo);color:var(--oro)}
 .clase:hover{border-color:var(--laton)}.clase:hover h3{color:var(--hueso)}
 .clase p{color:var(--ceniza);font-size:17.5px;line-height:1.4}
-.clase ul{list-style:none;padding:0;margin-top:10px;display:grid;gap:10px 26px}
-.clase.mayor{grid-column:1/-1;--quien:min(38%,330px)}.clase.mayor ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.clase .cuantos{margin-top:auto;padding-top:8px;color:var(--oro);font-weight:600}
+.clase ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.clase li>.retrato{width:54px}
 /* Su personaje, a la derecha de la tarjeta */
 .quien{position:absolute;z-index:-1;inset:0 0 auto auto;width:var(--quien);height:100%;object-fit:cover;object-position:50% 16%;mask-image:linear-gradient(90deg,transparent,#000 48%);transition:filter var(--prende)}.clase:hover>.quien{filter:brightness(1.3)}
 .quien~*{margin-right:calc(var(--quien)*.88)}
 @media (max-width:600px){
-  /* En el móvil se queda arriba, y la lista recupera todo el ancho */
-  .clase,.clase.mayor{--quien:46%}.quien{height:250px;object-position:50% 0;mask-image:linear-gradient(90deg,transparent,#000 60%),linear-gradient(#000 62%,transparent);mask-composite:intersect}
-  .quien~h3{min-height:44px}.quien~p{min-height:112px}.quien~ul{margin-right:0}
+  .clase{--quien:44%;min-height:0;padding:16px 18px 18px}.clase h3{font-size:36px}.clase p{font-size:16.5px}.clase li>.retrato{width:44px}.quien~ul{margin-right:calc(var(--quien)*.5)}
 }
-.clase li{position:relative;display:grid;grid-template-columns:auto 1fr;align-content:center;gap:0 14px;min-height:52px;line-height:1.25}
-.clase li>.retrato{grid-row:1/span 3;width:92px;align-self:center}
-.clase li>b{align-self:end}.clase li>:not(.retrato){grid-column:2}.clase li:not(:has(.retrato))>*{grid-column:1/-1}
-.clase li>span:not(.sello,.retrato){color:var(--ceniza);font-size:16.5px}
-.clase .sello{justify-self:start;margin-top:3px;font-size:15px}
 .tipos,.equipo{display:grid;gap:0}
 .tipos>div,.equipo>div{display:grid;grid-template-columns:minmax(150px,250px) 1fr;gap:4px 32px;padding-block:14px;border-top:1px solid #26312e}
 .tipos dt{font-weight:600}.tipos dd p+p{margin-top:4px}
@@ -43,7 +36,7 @@
 .hallazgos{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 52px}
 .hallazgos b{display:block;color:var(--oro);font-size:21px;line-height:1.25;margin-bottom:4px}
 
-/* Gráficos de barras. Tres series son las medidas comunes. La cuarta, contra grupos, solo está en las clases donde la hemos medido */
+/* Gráficos de barras. Sus cuatro series son las medidas comunes de aeon.css */
 .barra{height:14px;width:var(--v);border-radius:0 4px 4px 0;background:linear-gradient(#ffffff2e,transparent 60%),var(--andando)}
 .barra.b{background:linear-gradient(#ffffff2e,transparent 60%),var(--jefe)}.barra.c{background:linear-gradient(#ffffff2e,transparent 60%),var(--campana)}.barra.d{background:linear-gradient(#ffffff2e,transparent 60%),var(--grupo)}.barra:hover{filter:brightness(1.18)}
 .grafico{border-collapse:collapse;width:100%;max-width:760px}
@@ -56,18 +49,23 @@
 .leyenda span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:8px;background:var(--andando)}
 .leyenda .b::before{background:var(--jefe)}
 
-/* Clase y ficha */
-.guia>.pestanas{margin-block:54px 30px}
+/* Clase y ficha. Con varios ejércitos hay dos vistas: elegir, o el elegido */
+.guia[data-vista=ejercito]{padding-top:132px}.guia[data-vista=ejercito]>:is(.umbral,#ejercitos){display:none}
+.guia[data-vista=clase]>:is(.volver,#cambiar){display:none}.guia[data-vista]>.build{scroll-margin-top:300px}
+.volver{margin-bottom:-6px;font-size:18px}.volver a{display:inline-flex;align-items:center;gap:12px;padding:8px 0;text-decoration:none}.volver a::before{content:"";width:9px;height:9px;rotate:45deg;border:solid currentColor;border-width:0 0 2px 2px}
+.temas>.abre{justify-self:end;margin-block:-14px -4px;font-size:17px}
+#comun{padding-top:26px}
+.tema .bloque{padding-block:0}.tema .bloque+.bloque{margin-top:34px;padding-top:30px;border-top:1px solid #26312e}
+.build .bloque.a-tu-nivel{padding-block:14px 0}
 .pestanas>:has(.retrato){grid-template-columns:78px 1fr;gap:0 14px;align-items:center;align-content:center;padding:9px 16px 9px 9px}
 .pestanas .retrato{grid-row:1/span 2;width:78px}.pestanas>:has(.retrato) b{align-self:end}.pestanas>:has(.retrato) span:not(.retrato){align-self:start}
 .build:not([hidden])~.build:not([hidden]){border-top:1px solid var(--veta);padding-top:40px}
 .ficha{display:grid;grid-template-columns:1.45fr 1fr;gap:34px 56px;align-items:start;padding-block:26px 20px}
 .ficha:has(>.lamina){grid-template-columns:minmax(190px,250px) 1.45fr 1fr;gap:34px 44px}
 .ficha h2{margin-block:6px 16px}.ficha .uso{margin-top:14px}.ficha .para{margin-top:14px}
-.ficha .acciones{margin-top:24px;gap:12px 22px}
-.ficha-d dl>div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding-block:8px;border-bottom:1px solid #26312e}
-.ficha-d dt{color:var(--ceniza)}
-.indices{margin-top:18px}.indices p{font-size:16.5px;line-height:1.4;color:var(--ceniza);margin-bottom:8px}
+.ficha .acciones{margin-top:24px;gap:12px 22px}.ficha .acciones.menores{margin-top:8px;gap:0 26px}
+.indices p{margin-top:16px;font-size:16.5px;line-height:1.4;color:var(--ceniza)}
+.indices .cuatro{grid-template-columns:1fr;gap:15px}.indices .cuatro>span{grid-template-columns:92px 1fr 34px;gap:12px;align-items:center}.indices .cuatro :is(small,b){font-size:18px}.indices .cuatro b{order:1;text-align:right}.indices .cuatro .barra{grid-column:2;height:13px}
 
 /* A tu nivel: lo de ahora, junto */
 .ahora-mismo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:24px 40px;margin-top:22px}.ahora-mismo h4{color:var(--oro);margin-bottom:6px}
@@ -144,14 +142,15 @@ details.tramos{margin-top:14px}
 .otras{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:50px;padding-top:22px;border-top:1px solid #26312e}
 
 /* Clase con varios ejércitos: tabla para elegir, núcleo común y ascendencias */
-.ejercitos{border-collapse:collapse;width:100%;margin-top:26px;font-size:18px;line-height:1.35}
-.ejercitos th,.ejercitos td{text-align:left;font-weight:400;vertical-align:middle;padding:12px 26px 12px 0;border-top:1px solid #26312e}
-.ejercitos thead th{border:0;padding-block:0 8px;color:var(--ceniza);font-size:16px}
-.ejercitos th[scope=row]{position:relative;min-width:300px;height:86px;padding-left:122px}
-.ejercitos .retrato{position:absolute;left:0;top:50%;translate:0 -50%;width:104px;transition:filter var(--prende)}
-.ejercitos th a{display:block;font-weight:600;font-size:21px}.ejercitos th>span{color:var(--ceniza);font-size:16.5px}
-.ejercitos tbody tr{transition:background var(--prende)}.ejercitos tbody tr:hover{background:linear-gradient(90deg,#e2bf8417,transparent 70%)}.ejercitos tr:hover .retrato{filter:brightness(1.25)}
-.ejercitos .medida{width:14.5%;padding-right:0}.ejercitos.cuatro .medida{width:11.5%}.medida div{display:grid;grid-template-columns:1fr 40px;align-items:center;gap:8px;font-variant-numeric:lining-nums tabular-nums}
+.candidatos{list-style:none;padding:0;margin:24px 0 18px;border-bottom:1px solid #26312e}
+.candidatos a{display:grid;grid-template-columns:30px 120px minmax(210px,1fr) minmax(200px,1.15fr) minmax(300px,1.35fr) 62px;gap:4px 24px;align-items:center;min-height:92px;padding:12px 14px 13px 6px;border-top:1px solid #26312e;color:var(--hueso);text-decoration:none;font-size:17.5px;line-height:1.35;transition:background var(--prende)}
+.candidatos a:hover{background:linear-gradient(90deg,#e2bf841f,transparent 75%)}.candidatos a:hover .retrato{filter:brightness(1.25)}.candidatos a:hover .nombre>b{color:var(--hueso)}
+ul.candidatos a{grid-template-columns:120px minmax(210px,1fr) minmax(200px,1.15fr) minmax(300px,1.35fr) 62px;padding-left:0}
+.candidatos .puesto{font:520 34px/1 var(--titulo);color:var(--laton);text-align:center}.candidatos li:first-child .puesto{color:var(--oro)}
+.candidatos .retrato{width:120px;transition:filter var(--prende)}
+.nombre>b{display:block;font-size:22px;line-height:1.2;color:var(--oro);transition:color var(--prende)}.nombre>span:not(.sello){display:block;color:var(--ceniza);font-size:16.5px}.nombre .sello{margin-top:5px}
+.cuatro{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cuatro>span{display:grid;grid-template-columns:1fr auto;gap:3px;align-items:baseline;font-variant-numeric:lining-nums tabular-nums}.cuatro small{font-size:15px}.cuatro b{font-size:16.5px}.cuatro .barra{grid-column:1/-1;height:7px;border-radius:0 3px 3px 0}
+.media{text-align:right}.media small{display:block;font-size:15px}.media b{font:520 40px/.95 var(--titulo);color:var(--oro)}
 .nucleo{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:34px 46px}
 .nucleo li{font-size:18px;line-height:1.45}.nucleo li:not(:has(.retrato)){border-top:1px solid var(--veta);padding-top:12px}
 :is(.nucleo,.tropa-de) .retrato{width:100%;height:auto;aspect-ratio:300/112;margin-bottom:12px}:is(.nucleo,.tropa-de) .retrato img{object-position:50% 55%}
@@ -169,6 +168,7 @@ details.tramos{margin-top:14px}
 .bloque>h3+.tabla{margin-bottom:26px}.tabla+h3{margin-top:34px}
 
 @supports(corner-shape:bevel){.clase,.uncion,.aparte{border-radius:var(--corte);corner-shape:bevel}}
+@media(max-width:1180px){.candidatos a{grid-template-columns:30px 120px 1fr 1.2fr 62px}ul.candidatos a{grid-template-columns:120px 1fr 1.2fr 62px}.candidatos .para{display:none}}
 @media(max-width:1100px){.ficha:has(>.lamina){grid-template-columns:200px 1fr}.ficha:has(>.lamina) .ficha-d{grid-column:1/-1}}
 @media(max-width:1020px){.visor{grid-template-columns:1fr}.lienzo{height:58vh}.panel{height:auto;padding:16px 6px}.ahora{min-height:0}.tramos ol{columns:1}}
 @media(max-width:820px){
@@ -179,11 +179,9 @@ details.tramos{margin-top:14px}
   .cuentas th,.cuentas td{padding-left:12px;width:18%}.cuentas td span{font-size:15px}
   .grafico tr{display:block;padding-block:6px}.grafico th{display:block;width:auto;padding:0 0 2px}
   .matriz{table-layout:fixed;border-spacing:2px;font-size:16px}.matriz th{padding:6px 4px 6px 0}.matriz thead th,.matriz thead th:first-child{width:auto;padding:0 0 4px;font-size:13.5px}.matriz thead th:first-child{width:28%}.matriz td{padding:9px 0}
-  .ejercitos thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .ejercitos tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;padding-block:16px;border-top:1px solid #26312e}
-  .ejercitos.cuatro tr{grid-template-columns:1fr 1fr}
-  .ejercitos th,.ejercitos td{border:0;padding:0;width:auto!important}.ejercitos th[scope=row]{min-width:0;height:auto;min-height:60px;padding:4px 0 0 118px}.ejercitos th,.ejercitos .para{grid-column:1/-1}
-  .medida div::before{content:attr(data-n);grid-column:1/-1;margin-bottom:-6px;color:var(--ceniza);font-size:16px}
+  .guia[data-vista=ejercito]{padding-top:142px}
+  .candidatos a,ul.candidatos a{grid-template-columns:96px 1fr auto;gap:8px 14px;padding:14px 0 16px}.candidatos .puesto{display:none}.candidatos .retrato{width:96px;align-self:start}.candidatos .para{display:block;order:1}.candidatos .cuatro{order:2}.candidatos :is(.para,.cuatro){grid-column:1/-1}.media{align-self:start}.media small{display:none}
+  .cuatro,.indices .cuatro{grid-template-columns:repeat(4,1fr);gap:12px}.indices .cuatro>span{grid-template-columns:1fr auto;gap:3px}.indices .cuatro small{font-size:15px}.indices .cuatro b{order:0;font-size:16.5px}.indices .cuatro .barra{grid-column:1/-1;height:7px}
 }
 /* En el móvil los ejércitos van en una tira que se desliza con el dedo, como una mano de cartas */
 @media(max-width:600px){
@@ -193,9 +191,9 @@ details.tramos{margin-top:14px}
   .apila .t{grid-area:1/1;font-weight:600}.apila :is(.n,.lado):not([data-t]){grid-area:1/2;max-width:44vw;text-align:right}.apila .n[data-t]{text-align:left}.apila [data-t]::before{content:attr(data-t) ": ";color:var(--ceniza)}.apila [data-l]::after{content:" " attr(data-l);color:var(--ceniza);font-size:16px}
   /* Lo que explica cada fila pasa por debajo de sus cifras, a todo el ancho: al lado se quedaba en una columna de tres palabras */
   .cuentas th[scope=row]>span{width:calc(100vw - 2*var(--canal));margin-right:-100vw}.cuentas.pares th .en{display:block}
-  .guia>.pestanas{display:flex;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+  #cambiar>.pestanas{display:flex;margin-inline:calc(-1*var(--canal));padding-inline:var(--canal);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
   .pestanas>:has(.retrato){flex:0 0 158px;grid-template-columns:1fr;gap:0;padding:8px 10px 11px;scroll-snap-align:center}
-  .pestanas .retrato{grid-row:auto;width:100%;margin-bottom:7px}.guia>.pestanas::-webkit-scrollbar{display:none}
+  .pestanas .retrato{grid-row:auto;width:100%;margin-bottom:7px}.pestanas::-webkit-scrollbar{display:none}
 }
 @media(forced-colors:active){.barra{background:Highlight;forced-color-adjust:none}}
 
@@ -208,6 +206,6 @@ details.tramos{margin-top:14px}
 .criaturas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:30px 48px;margin-top:22px}.criaturas+h2{margin-top:48px}.criaturas+p{margin-top:36px}
 .criatura{display:grid;grid-template-columns:clamp(112px,30%,176px) 1fr;gap:12px 18px;align-content:start;padding-top:18px;border-top:1px solid #26312e}
 .criatura .retrato{width:100%;transition:filter var(--prende)}.criatura a.retrato:hover{filter:brightness(1.3)}.criatura .resto{grid-column:1/-1}.criatura .puesto{color:var(--oro);font-variant-numeric:lining-nums tabular-nums;margin-right:4px}.criatura .sitio{margin-top:4px;line-height:1.36}.criatura .sitio b{color:var(--alma)}
-.criatura .barra{display:block;height:9px;margin-bottom:9px}.criatura p+p{margin-top:9px}.criatura p+.barra{margin-top:13px}
+.criatura details{margin-top:4px}.criatura details>summary{font-size:17px;padding:4px 0}.criatura details>p{margin-top:9px}.criatura .barra{display:block;height:9px;margin-bottom:9px}.criatura p+p{margin-top:9px}.criatura p+.barra{margin-top:13px}
 @media (min-width:760px){.criatura:only-child{grid-template-columns:300px 1fr;column-gap:32px}.criatura:only-child .retrato{grid-row:1/span 2;align-self:start}.criatura:only-child .resto{grid-column:2}}
 .criatura:target h3{color:var(--oro)}.criatura.luego .retrato{filter:grayscale(1) brightness(.62)}.criatura.luego :is(h3,.puesto,.sitio b){color:var(--ceniza)}.criatura.luego .sitio::after{content:"Todavía no: nivel " attr(data-n);display:block;color:var(--oro)}

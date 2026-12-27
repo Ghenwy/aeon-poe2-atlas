@@ -15,16 +15,17 @@ Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**,
 
 | Ruta | Qué es |
 |---|---|
-| `index.html`, `clases/` | Índice y una página por clase, con sus builds |
+| `index.html`, `clases/` | Índice y una página por clase. Con varios ejércitos, primero sale la lista y después solo el que eliges |
+| `manual.html` | «Cómo se hace»: lo que vale para cualquier ejército, contado una sola vez. Las guías enlazan aquí en lugar de repetirlo |
 | `objetos.html`, `espectros.html`, `metodo.html` | Objetos comparados, los mejores espectros con su sitio, bestias para domar, y cómo se calcula todo |
 | `builds/*.build` | Un archivo por build para el planificador del juego. Formato oficial de GGG, experimental |
 | `datos/*.js` | Árbol de pasivas y ruta de cada build, listos para el navegador. `atlas.js` es el resumen que lee la portada de la web. `equipo.js`, qué objetos pide cada ejército en cada etapa: de ahí salen los filtros |
 | `web/` | Estilo, visor del árbol y letras |
 | `herramientas/` | Con qué se calcula y se genera todo lo anterior |
 | `COMBOS.md` | Invocaciones que sacan, alimentan o potencian a otras |
-| `PoE 2 - *.html` | Las tres guías anteriores, sueltas e independientes |
+| `PoE 2 - *.html` | Las tres primeras guías, sueltas. Se escribieron para una partida concreta y no salen en la web |
 
-`index.html`, `objetos.html`, `espectros.html`, `metodo.html`, `clases/`, `builds/` y `datos/` son **generados**. No se editan a mano: se cambia la herramienta y se vuelven a generar.
+`index.html`, `manual.html`, `objetos.html`, `espectros.html`, `metodo.html`, `clases/`, `builds/` y `datos/` son **generados**. No se editan a mano: se cambia la herramienta y se vuelven a generar.
 
 ## Cambiar algo
 
@@ -45,7 +46,9 @@ Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**,
 | Qué espectros se recomiendan, dónde está cada uno y cuáles no son lo que parecen | `mejores-espectros.cjs`. El orden sale solo de `espectros.cjs`, y el nombre, el acto y el nivel de cada zona, de PathFinder, por `lugares.cjs`. La página es `paginas-espectros.cjs` |
 | Qué criatura y en qué zona avisa PathFinder | Nada: `capturas()`, en `a-tu-nivel.cjs`, escribe `datos/capturas.js` con las tropas de cada guía |
 | Los datos de una tropa, una asistencia o el enemigo | `tropas.cjs`, `asistencias.cjs` o `enemigo.cjs` |
-| La medida «Contra grupos» | `grupo.cjs`: el área y el ritmo de cada tropa, y los supuestos. Sale en la clase que lleve `grupos: 1` en `textos/`, si están todas las suyas en `FORMA`. `node grupo.cjs` enseña qué pasa si cambian los supuestos |
+| La medida «Contra grupos» | `grupo.cjs`: el área y el ritmo de cada tropa, y los supuestos. Una tropa nueva necesita la suya en `FORMA`. De ahí salen también la gema y el cinturón de daño colateral que recomienda cada guía. `node grupo.cjs` enseña qué pasa si cambian los supuestos |
+| Qué va plegado, y con qué título, emblema y resumen | `tema()`, en `temas.cjs`. Lo que explique algo que sirve a más de un ejército va en `manual()`, dentro de `paginas.cjs`, y se enlaza |
+| Cuántos ejércitos salen en la lista de una clase, y quién es especialista | `elegir()`, en `paginas.cjs`. La nota es la media de las cuatro medidas |
 | El aspecto de las páginas | `paginas.cjs` y `../web/estilo.css`, que solo coloca lo propio de una guía. Colores, letra y piezas son los de [`portal/css/aeon.css`](../portal/LEEME.md#un-solo-estilo-para-todo). La figura y la luz de cada tropa las pone `retratos.cjs` |
 
 Para una clase nueva, haz como con esas tres: un archivo en `clases/` con el cálculo y otro en `textos/`. El primero exporta `builds` y `conOtra(id, ascendencia)`; el segundo, `clase`, con su `nucleo`, sus `ascendencias` y lo que se queda `fuera`, y `builds`. Añádelos a `plan-calculo.cjs` y a `contenido.cjs`. Después, [lo que queda por hacer en la portada](../portal/AMPLIAR.md#una-clase-nueva).

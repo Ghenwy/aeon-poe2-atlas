@@ -139,8 +139,47 @@ def emision(si):
             b=m.node_tree.nodes['Principled BSDF'];i=b.inputs['Emission Color']
             if 'c0' not in m: m['c0']=list(i.default_value)
             i.default_value=m['c0'] if si else (0,0,0,1)
+HOLGURA=1.14
+def tapado(p,margen):
+    """Si la propia figura se interpone entre la cámara y el punto. El margen deja fuera lo que lo envuelve: el cristal, la llama, la cuenca"""
+    o=sc().camera.matrix_world.translation;r=Vector(p)-o
+    return sc().ray_cast(bpy.context.evaluated_depsgraph_get(),o,r.normalized(),distance=r.length-margen)[0]
+def dos_luces():
+    """Las tomas _f y _h de un solo render: cada luz en su grupo, y cada grupo limpio de ruido y revelado aparte. Devuelve las dos salidas"""
+    s=sc();vl=s.view_layers[0];s.cycles.use_denoising=False;vl.cycles.denoising_store_passes=True
+    for g in ('f','h'): vl.lightgroups.add(name=g)
+    s.world.lightgroup='f'
+    for o in s.objects:
+        emite=o.type=='MESH' and any(m and m.get('emite') for m in o.data.materials)
+        o.lightgroup='h' if o in FUEGO or emite else 'f'
+    s.use_nodes=True;nt=s.node_tree;nt.nodes.clear();capas=nt.nodes.new('CompositorNodeRLayers');salidas=[]
+    for g in ('f','h'):
+        limpia=nt.nodes.new('CompositorNodeDenoise');alfa=nt.nodes.new('CompositorNodeSetAlpha');alfa.mode='REPLACE_ALPHA';sale=nt.nodes.new('CompositorNodeOutputFile')
+        sale.base_path=TALLER+'/out/v';sale.format.file_format='PNG';sale.format.color_mode='RGBA'
+        for a,b in ((capas.outputs['Combined_'+g],limpia.inputs['Image']),(capas.outputs['Denoising Normal'],limpia.inputs['Normal']),(capas.outputs['Denoising Albedo'],limpia.inputs['Albedo']),
+                    (limpia.outputs['Image'],alfa.inputs['Image']),(capas.outputs['Alpha'],alfa.inputs['Alpha']),(alfa.outputs['Image'],sale.inputs[0])): nt.links.new(a,b)
+        salidas.append(sale)
+    return salidas
+def vuelta(nombre,n,spp,puntos):
+    """La figura por todos lados. Giran la cámara y los focos del plató; las luces que lleva la figura se quedan con ella.
+    De lado y de espaldas ocupa más que de frente: la cámara abre un poco, y hoja.py lo descuenta.
+    Con cada lado va dónde caen los ojos y el fuego y si se ven, para que en la web sigan brillando"""
+    s=sc();c=s.camera.data;c.angle=2*math.atan(math.tan(c.angle/2)*HOLGURA);s.cycles.samples=min(spp,32);s.render.resolution_percentage=56;s.render.resolution_x=int(s.render.resolution_x*1.35);eje=objeto('eje',[],[]);os.makedirs(TALLER+'/out/v',exist_ok=True)
+    for o in [s.camera,*[o for o in FRIO+FUEGO if o.data.type=='AREA']]: o.parent=eje
+    s.world.node_tree.nodes['Background'].inputs[0].default_value=(.006,.011,.013,1);lados=[]
+    for k in range(n):
+        eje.rotation_euler.z=2*math.pi*k/n;bpy.context.view_layer.update()
+        lados.append({q:[proy(p)+[int(not tapado(p,margen))] for p in puntos[q]] for q,margen in (('ojos',.04),('fuego',.13))})
+    json.dump({'holgura':HOLGURA,'lados':lados},open(TALLER+f'/out/v/{nombre}.json','w'))
+    if os.environ.get('SOLO_LUCES'): return
+    salidas=dos_luces()
+    for k in range(int(os.environ.get('LADOS',n))):
+        eje.rotation_euler.z=2*math.pi*k/n
+        for g,sale in zip('fh',salidas): sale.file_slots[0].path=f'{nombre}-{k:02}_{g}_'
+        bpy.ops.render.render()
 def tomas(nombre,spp=48,puntos=None,solo=None):
     """dos tomas: _f luz fría, _h solo fuego; en la web se suman y el fuego parpadea"""
+    if os.environ.get('VUELTA'): return vuelta(nombre,int(os.environ['VUELTA']),spp,puntos)
     s=sc();s.cycles.samples=spp;bg=s.world.node_tree.nodes['Background'].inputs[0];os.makedirs(TALLER+'/out/s',exist_ok=True)
     for k in ('f','h'):
         if solo and k!=solo: continue

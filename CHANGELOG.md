@@ -2,6 +2,37 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Guías que no abruman, y criaturas que giran
+
+### Guías
+
+- **Cada página de clase enseña solo el ejército que eliges.** Primero, la lista de los suyos; al tocar uno, su guía y nada más. La de [Bruja](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html) medía 49 pantallas de móvil y ahora mide cinco.
+- **Lo largo va plegado por temas**: cómo se juega, gemas, equipo, árbol y ejército. Cerrado, cada tema dice en una línea qué hay dentro. Al cambiar de ejército siguen abiertos los mismos, para que compares.
+- **Diez ejércitos por clase como mucho, ordenados por su nota media.** Si uno no entra pero es el mejor en algo, sale aparte, entre los especialistas, y dice en qué.
+- **Nueva página, [Cómo se hace](https://ghenwy.github.io/aeon-poe2-atlas/guias/manual.html).** Cargar una guía en el juego, poner el filtro, tallar gemas, juntar Espíritu, abrir la ascendencia, comprar, forjar, el Árbol del Génesis y ungir. Es lo que vale para cualquier ejército, contado una sola vez. Antes se repetía en cada guía.
+- [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html), [Espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html), [Método](https://ghenwy.github.io/aeon-poe2-atlas/guias/metodo.html) y el índice de guías van plegados igual. Los enlaces antiguos siguen llevando a su sitio.
+
+### Portal · 0.20.0
+
+- **Arrastra una criatura del [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html#coleccion) y la verás por todos lados.** Con el dedo o con el ratón, y al soltarla sigue un poco. «Girar» le da una vuelta entera. Los ojos y el fuego siguen brillando mientras se mueve, y la peana señala hacia dónde mira.
+- Cada vuelta pesa menos de 1 MB y solo se descarga cuando la pides.
+- Con las dos flechas de arriba pasas de una criatura a otra sin bajar hasta los retratos.
+- **El Especialista filocortante ya tiene figura y [ficha](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html?ficha=filocortante#coleccion)**: capucha de oro en punta, penacho y cuatro hojas de acero donde tuvo los brazos y las piernas. Con él, todos los de la [lista de espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) tienen cuerpo.
+- **La avispa ninfa se ha rehecho de arriba abajo**: patas de hueso con las puntas manchadas, dos hoces con sierra y el aguijón doblado sobre el lomo. En ámbar si es salvaje, en verde si la has domado y en violeta si es un espectro.
+- **«¿Quién pega más?» tiene una cuarta lista, «Contra grupos»**, con los veinticuatro ejércitos. En el móvil sale la que elijas.
+- Al compartir la lista de espectros, el enlace los enseña a ellos.
+- **Fuera las dos primeras guías de Bruja**, la de nivel 50 y la Legión de fuego vieja. Eran de una partida concreta y confundían. Lo que valía está en la [Legión de fuego](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-fuego) de ahora.
+
+## 27-12-2026 · Que cada golpe dé también a los de al lado
+
+### Guías
+
+- **«Contra grupos», en las ocho clases.** Los veinticuatro ejércitos llevan ya las cuatro medidas. Frost Thunder es la primera de todas; en cada página ves cómo queda el tuyo.
+- **Si tus esbirros pegan cuerpo a cuerpo, la guía te dice en qué gema poner Daño colateral de esbirros II, y qué quitar.** Cada golpe da también a los que haya a metro y medio. A un grupo le queda entre un 6 y un 34 % menos de tiempo para pegarte, según el ejército, y junto a cada uno pone lo que pierdes contra un enemigo suelto. En campaña vale la I, desde el acto 2. Está en la ficha de la gema, en «Mapas» y en el archivo del juego.
+- El cinturón que lo da a todos a la vez trae ya sus cifras. En Legión vaal, un 21 % menos de tiempo por un 6 % menos de daño.
+- **Legión vaal y Hueste impía, para mapas:** si los grupos te llegan antes de que estallen las granadas, cambia el Desgarrador suelto y una Guardia por dos Magos de escarcha. Les queda alrededor de una cuarta parte menos de tiempo para pegarte. La guía de Frost Thunder trae los pasos siguientes: cuántos magos y cuántas Guardias en cada uno, y cómo queda contra grupos y contra jefes. También dice ya dónde se captura su Fanático de caos.
+- **«Cómo aguantas tú» cuenta la resistencia al caos.** Los actos no te la bajan, y al escudo de energía el caos le quita el doble. Solo lo decía el Monje.
+
 ## 27-12-2026 · PathFinder para Windows ya se instala
 
 ### PathFinder · 0.1.0-alpha.14

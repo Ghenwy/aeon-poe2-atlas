@@ -11,12 +11,7 @@ junta = quitina('juntura', (.007,.008,.006), (.018,.020,.015), (.050,.050,.038),
 palo = quitina('palo', (.070,.056,.036), (.235,.200,.128), (.440,.385,.255), (.34,.66), 46)
 hoz = quitina('hoz', (.012,.001,.001), (.085,.004,.002), (.205,.012,.005), (.38,.66), 34, .45, .10)
 
-base_ = base
-def placa(c, r, m, mat3=None):
-    o = bola((0,0,0), 1)
-    o.matrix_world = s.G@T(c)@(mat3.to_4x4() if mat3 else Matrix.Identity(4))@Matrix.Diagonal((*r,1))
-    o.data.materials.append(m)
-    o.data.shade_smooth()
+placa = s.placa
 
 # ---------- Vientre colgante y tórax alto, en anillos
 def camino(puntos):
@@ -85,58 +80,9 @@ for x in (-1,1):
         s.cuerno([K(x*(.016+.034*k),-.035+.010*k,.080), K(x*(.030+.052*k),.035,.140), K(x*(.036+.070*k),.120,.185-.018*k)], .0145, canto, n=14, seg=8)
 
 # ---------- Patas
-def pata(puntos, radios, m, giba=.35):
-    for (a, b), r in zip(zip(puntos, puntos[1:]), radios):
-        a, b = Vector(a), Vector(b)
-        medio = a.lerp(b,.5)+Vector((0,.012,.020))
-        tubo([s.G@a, s.G@medio, s.G@b], lambda f, r=r: r*(.70+giba*math.sin(math.pi*min(1,f*.9+.08))), m, n=26, seg=12, rug=.07)
-        placa(a, (r*.98,)*3, junta)
-def placas(a, b, r, fuera, n=4, m=coraza):
-    a, b, h = Vector(a), Vector(b), Vector(fuera)
-    d = (b-a).normalized()
-    h = (h-d*h.dot(d)).normalized()
-    m3 = base_(d, h)
-    l = (b-a).length
-    for k in range(n):
-        f = (k+.55)/n
-        g = r*(.80+.42*math.sin(math.pi*min(1,f*.9+.08)))
-        placa(a.lerp(b,f)+h*g*.40, (g*.80, g*.70, l/n*.92), m, m3@rot(-7,0,0).to_3x3())
-        placa(a.lerp(b,f)+h*g*.375+d*l/n*.09, (g*.80, g*.70, l/n*.90), canto, m3@rot(-7,0,0).to_3x3())
-def puas(a, b, hacia, n, largo, r, m=canto, desde=.15, hasta=.92):
-    a, b, h = Vector(a), Vector(b), Vector(hacia)
-    d = (b-a).normalized()
-    h = (h-d*h.dot(d)).normalized()
-    for k in range(n):
-        q = a.lerp(b, desde+(hasta-desde)*k/max(1,n-1))
-        s.cono(q+h*r*.4, q+h*(r*.4+largo*(1-.35*k/n))+d*largo*.35, r*.30, m)
-def filo_de(puntos, ancho, grueso, m, lado, dientes=11):
-    """Hoja curva: plana hacia los lados, gruesa por el lomo y afilada por dentro, con sus dientes."""
-    c = curva([Vector(p) for p in puntos], 34)
-    vs, fs, seg = [], [], 14
-    n = Vector((lado,0,0))
-    for k, q in enumerate(c):
-        f = k/(len(c)-1)
-        d = (c[min(len(c)-1,k+1)]-c[max(0,k-1)]).normalized()
-        w = n.cross(d).normalized()*(-lado)
-        nn = d.cross(w).normalized()
-        A = ancho*(.55+.62*math.sin(math.pi*min(1,f*.80+.10)))*(1-f)**.42+.001
-        G_ = grueso*(1-f)**.55+.0008
-        for j in range(seg):
-            a = math.tau*j/seg
-            u = math.cos(a)
-            vs.append(s.G@(q+w*A*u+nn*G_*math.sin(a)*(.55+.45*u)))
-    for k in range(len(c)-1):
-        for j in range(seg):
-            a, b = k*seg+j, k*seg+(j+1)%seg
-            fs.append((a,b,b+seg,a+seg))
-    objeto('hoja', vs, fs, m)
-    for k in range(dientes):
-        i = 5+round((len(c)-12)*k/(dientes-1))
-        f = i/(len(c)-1)
-        d = (c[i+1]-c[i-1]).normalized()
-        w = n.cross(d).normalized()*lado
-        A = ancho*(.55+.62*math.sin(math.pi*min(1,f*.80+.10)))*(1-f)**.42
-        s.cono(c[i]+w*A*.72, c[i]+w*(A+.050*(1-.5*f))+d*.030, .0105, m)
+pata = lambda puntos, radios, m, giba=.35: s.pata(puntos, radios, m, junta, giba)
+placas = lambda a, b, r, fuera, n=4: s.placas(a, b, r, fuera, coraza, canto, n)
+puas = lambda a, b, hacia, n, largo, r, m=canto: s.puas(a, b, hacia, n, largo, r, m)
 # Los brazos de segar: uno arriba, a punto de caer, y el otro delante. Se alza el de fuera, que el otro taparía la cara
 ALTOS = [(0, 1), (1, .38)][pose]
 for x, sube in zip((1,-1), ALTOS):
@@ -151,7 +97,7 @@ for x, sube in zip((1,-1), ALTOS):
     p1 = c.lerp(Vector((x*(.400+.13*sube),-.900+.03*sube,1.330+.80*sube)), .62)
     p2 = Vector((x*(.350+.12*sube),-.930-.02*sube,1.100+.72*sube))
     p3 = Vector((x*(.240+.07*sube),-.900-.03*sube,.790+.68*sube))
-    filo_de((c, p1, p2, p3), .066, .021, hoz, x)
+    s.filo((c, p1, p2, p3), .066, .021, hoz, x)
 # Los de en medio, finos y claros, recogidos delante del vientre
 for x in (-1,1):
     e = .03*x*(1-2*pose)

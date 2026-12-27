@@ -915,3 +915,67 @@ La pidió Ghenwy: todo esqueletos de hielo y de rayo, el Magus con Cometa, un sa
 - Cometa se queda porque es lo que se pidió, y suma entre un 1 y un 4 %. El Magus vale por la maldición y la exposición: entre las dos, alrededor de una quinta parte del daño.
 
 **Sin comprobar.** Nada de esto se ha visto en partida. Si Fulminación, la del Cetro de ira, reacciona a los golpes de los esbirros: su texto dice «cualquier habilidad», y entonces cada grupo caería entre un 10 y un 25 % antes. Qué hechizo lanza el Magus y cada cuánto. A cuántos llega de verdad cada salto.
+
+**Las dudas, en contra.** Lo que un grupo pasa vivo y sin congelar suma 4,1 segundos, y con la segunda, Lluvia de flechas, 7,2. Si Encadenamiento III no hiciera nada serían 6,5, y si saltara sin estallar en los siguientes, 4,7: sigue la primera. Solo la perdería, con 8,1, si la esquirla tampoco estallara, y eso lo dicen los datos del juego. El juego recomienda para este mago Encadenamiento II, Perforar III y Esquirlas salvajes II. Perforar, contado como una línea recta detrás del primero, deja entre 4,7 y 5,8: se queda Encadenamiento III.
+
+**Quién la juega ya.** El 27-12-2026 había en poe.ninja 278 Infernalistas con los dos magos. El 98 % lleva también Clérigo; el 79 %, Tiradores; el 76 %, Guerreros, y el 69 %, Segadores. Parece uno de cada tipo para Congregación. Ninguna asistencia de encadenar o perforar aparece entre las del Mago de escarcha, y Esquirlas salvajes II, en el 24 %.
+
+### 27-12-2026 · Daño colateral, y «Contra grupos» en todas las clases
+
+Repasando los nombres que usan otras guías y las nuestras no, salió Daño colateral de esbirros (Minion Splash). Las cinco guías de ejércitos de Maxroll lo llevan, cuatro de ellas desde el acto 2: primero en gema y al final en el cinturón del Árbol del Génesis. Nosotros solo nombrábamos el cinturón, y sin cifras: nuestras medidas miraban a un enemigo solo, y contra uno solo no hace nada.
+
+- Vale para lo que el juego llama golpe (Strike). Lo son los de todas nuestras tropas cuerpo a cuerpo menos los del enjambre, que ya es de área, y los del Protector de la Llama. El radio, metro y medio, es el de la ayuda del juego, que no habla de rebaja de daño: contamos que los de al lado reciben el golpe entero.
+- `frenteAGrupos()`, en `grupo.cjs`, prueba la gema en cada tropa, en el sitio de la asistencia que menos se nota. La recomienda si a los grupos les quita al menos un 5 % de tiempo y tres puntos más de lo que cuesta. No sale en Frost Thunder, en Lluvia de flechas ni en las Guardias vaal del Mercenario y del Monje, que no golpean; ni en Marea de huesos, El aquelarre y Legión de fuego, donde no compensa.
+- La medida cuenta con la gema puesta, con el área que da el árbol y con el paso de cada tropa: un zombi o un soldado de terracota tarda más del doble en llegar que un esqueleto.
+- El radio del pisotón de los gorilas es suposición nuestra. El ataque del enjambre es de área, pero los datos no dicen de cuánta: cuenta como un solo golpe.
+
+**Entre Legión vaal y Frost Thunder.** Las mezclas salen bien, porque los magos llenan el segundo y medio que tardan las granadas. Con dos de escarcha, Legión vaal pierde un 8 % andando y un 6 contra jefes, y los grupos un 26 % de tiempo; con seis y seis Guardias, un tercio y una cuarta parte, y ellos la mitad. Las guías recomiendan los dos. En campaña no: hasta el nivel 58, cada Guardia es una parte demasiado grande del ejército.
+
+**Resistencia al caos.** Con un 30 % se aguantan entre un 5 y un 8 % más de golpes corrientes, según la clase. El Núcleo de alma de Tacati costaba 6 orbes de caos.
+
+**Sin comprobar.** Si los de al lado reciben el golpe entero, y si el cinturón vale también para los espectros: su texto dice «los golpes de los esbirros».
+
+## 27-12-2026 · Guías que no abruman (portal 0.20.0)
+
+**Lo que pidió Ghenwy.** Las guías son buenas, pero abruman: páginas enormes, conceptos mezclados y mucha curva para quien llega nuevo. Quiere cada concepto en un solo sitio, plegables con nuestro estilo y una web más fácil de recorrer.
+
+**Lo medido.** En un móvil de 390 px, la página de la Bruja ocupaba 49 pantallas y las demás clases, entre 37 y 45. De cada diez palabras, seis estaban repetidas en otra parte de la web.
+
+| Página | Antes | Ahora |
+|---|---:|---:|
+| Bruja | 49,4 | 4,5 |
+| Un ejército suyo | — | 5,5 |
+| Las demás clases | de 37 a 45 | de 2,7 a 5,3 |
+| Índice de guías | 16,3 | 5,0 |
+| Objetos | 26,6 | 4,1 |
+| Espectros | 19,7 | 8,7 |
+| Método | 15,6 | 2,3 |
+
+**Cómo queda.**
+
+- **Una página de clase tiene dos vistas**, según la dirección: elegir ejército, o el elegido. Es la misma página, así que cambiar de uno a otro no descarga nada y los enlaces de siempre valen. Lo decide un guion en línea antes de pintar, para que no parpadee.
+- **Lo largo va en temas**, plegados. El título dice de qué va y la línea de debajo, qué hay dentro. No se anima la altura: con un enlace a algo de dentro, el salto caía en otro sitio.
+- **«Cómo se hace» (`manual.html`)** recoge lo que sirve a cualquier ejército. Las guías enlazan. Las direcciones viejas, como `objetos.html#comprar`, llevan allí.
+- **La nota es la media de las cuatro medidas**, y la lista enseña diez como mucho. Lo pidió Ghenwy. Quien no entra pero tiene un 100 sale aparte, como especialista.
+- El árbol se monta al abrir su tema, no al cargar la página.
+
+**Descartado.** Una página por ejército: serían veinticuatro más, con todo lo común repetido otra vez.
+
+**Sin comprobar.** Que se entienda mejor. Está medido lo que ocupa, no cuánto tarda alguien nuevo en encontrar lo suyo.
+
+## 27-12-2026 · Las criaturas se giran con el dedo (portal 0.20.0)
+
+**Cómo va.** Cada ficha del bestiario tiene una hoja con los 36 lados de su primera pose, y el lienzo de siempre pinta el que toca. Son 41 hojas, 23 MB en total, la mayor de 926 KB. Solo baja la que alguien gira. Llevar los modelos 3D al navegador no compensa: cada uno son decenas de megas de malla, y los materiales son de Cycles.
+
+- **El color cambiaba al girar.** De frente se suman dos tomas, la luz fría y la propia de la criatura. La vuelta las hacía juntas, y el revelado les quitaba color: el morado de la hormiga salía casi blanco. Ahora un solo render separa las dos con grupos de luces, y cada una se limpia y se revela por su cuenta. En nueve criaturas medidas, el brillo se separa del de frente entre un 1 y un 3 %.
+- **Los ojos y el fuego se apagaban al girar.** Blender apunta dónde caen en cada lado y si la propia figura los tapa. Con eso la web los sigue encendiendo.
+- **Medir sobre el recorte de frente** evita el salto al empezar. Y la figura se encoge lo justo para que quepan todos los lados.
+- **Nadie había visto las espaldas.** Al Bruto y al Clérigo les asomaba el cráneo por la capucha, al portaestandarte el sol le atravesaba el pendón, la capucha del Protector estaba abierta por la nuca, el carcaj del Saqueador flotaba y al Pirómano le salía un hueso por el faldón. Están arregladas en sus recetas.
+
+**El Especialista filocortante.** Era el único de la lista de espectros sin figura. Se modeló mirando su ficha en la [wiki de Gaming with Daopa](https://gamingwithdaopa.ellatha.com/poe2/wiki/monsters/bladelash-transcendent/): capucha de oro en punta, penacho, calavera al cinto y hojas de acero por brazos y piernas. Los datos lo llaman constructo, y por eso lleva también el espinazo de acero, que es cosa nuestra.
+
+**La avispa ninfa.** Era de los primeros modelos: bolas, púas sueltas y los ojos naranjas en sus tres estados. Se ha rehecho mirando su ficha en la [wiki de Gaming with Daopa](https://gamingwithdaopa.ellatha.com/poe2/wiki/monsters/nymph-wasp/), con las patas, las placas y las hoces del Cosechador. Esas piezas viven ahora en `bestia.py`, y el Cosechador sale igual que antes.
+
+**Medido.** La web publicada, en un móvil modesto con 4G: todas las páginas se ven en alrededor de un segundo. PathFinder daba un salto de 0,28 al cargar, y su hilo ya lo ha corregido.
+
+**Sin comprobar.** Un teléfono de verdad. El dedo está probado con los gestos táctiles de Chromium: en horizontal gira y en vertical desplaza la página.

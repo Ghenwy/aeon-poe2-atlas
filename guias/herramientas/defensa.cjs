@@ -18,13 +18,15 @@ const tirada = (inv, tag, grupo, nivel) => { const m = O.MODS.filter(m => m.grou
 const FORJA = { desde: ZONAS["Plunder's Point"].nivel }, NADA = { A: 0, V: 0, E: 0, B: 0 }, defiende = x => x.A + x.V + x.E, pierde = (forjada, x) => defiende(x.protege) < defiende(O.BASES[forjada.replace('Runeforged ', '')].protege);
 /* Lo que puede proteger una pieza, de más a menos defensa: un único, con lo que trae a media tirada, o cada base de ese tipo que se puede llevar a ese nivel. Si aún no hay ninguna, no protege.
    buena: con los dos modificadores de defensa y un 20 % de calidad. Una armadura normal no admite modificadores. forja: 0, nada forjado; 1, lo que no pierde defensa y los únicos que salen a cuenta; 2, también lo demás */
-function opciones(inv, o, tipo, nivel, buena, forja) {
+function calculaOpciones(inv, o, tipo, nivel, buena, forja) {
   const { clase, tag, mods: [fijo, pct] } = TIPOS[tipo], hay = nivel >= FORJA.desde ? forja : 0, mas = { ...NADA }, lleva = (x, por) => Object.fromEntries(K.map(k => [k, (x[k] + mas[k]) * (k === 'B' ? 1 : por) * (buena ? CALIDAD : 1)]));
   if (o.u) { const u = O.unico(o.u), f = hay && O.forja(o.u); return [lleva((f && nivel >= f.desde ? f : O.BASES[u.base]).protege, 1 + u.refuerza / 100)]; }
   const refuerza = buena && !o.normal; if (refuerza) for (const t of tirada(inv, tag, fijo, nivel)) mas[/Energy Shield/.test(t) ? 'E' : /Evasion/.test(t) ? 'V' : 'A'] += media(t);
   const l = Object.entries(O.BASES).filter(([n, x]) => x.tipo === SITIO[inv][0] && x.clase === clase && x.nivel <= nivel && !x.deUnico && (!/^Runeforged /.test(n) || hay > (pierde(n, x) ? 1 : 0))).map(([, x]) => x.protege);
   return (l.length ? l : [NADA]).sort((x, y) => defiende(y) - defiende(x)).map(x => lleva(x, 1 + (refuerza ? media(tirada(inv, tag, pct, nivel)[0]) / 100 : 0)));
 }
+// «A tu nivel» pide las mismas piezas una y otra vez: era la mitad de lo que tardaba en generarse la web
+const HECHAS = new Map(), opciones = (inv, o, ...r) => { const k = [inv, o.u, !!o.normal, ...r].join('|'); if (!HECHAS.has(k)) HECHAS.set(k, calculaOpciones(inv, o, ...r)); return HECHAS.get(k); };
 /* Lo que pone la ascendencia cuando la tienes entera: vida, cuánta más; plana, armadura; deEscudo, qué parte del escudo de energía cuenta también como armadura */
 const ASCENDENCIA = { Warrior1: { vida: 1.15 }, Warrior3: { vida: 1.15, plana: 600 }, Sorceress3: { deEscudo: .6 }, };
 /* b: una build ya montada. Vida, maná, armadura, evasión y escudo de energía a un nivel, con ropa de ese tipo. Con compañeros, cuenta lo que dan las pasivas que piden tenerlos cerca */

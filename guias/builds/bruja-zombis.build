@@ -965,7 +965,7 @@
     22,
     100
    ],
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nDesde el nivel 22.\nCalaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nDesde el nivel 22.\nCalaveras de 5 segundos. Cada hechizo de fuego del Magus saca hasta dos. Contamos con tener la mitad de las que caben. Para los grupos de mapa, cambia Inmolar por Daño colateral de esbirros II: cada golpe da también a los que haya a metro y medio.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemRage",

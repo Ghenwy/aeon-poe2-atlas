@@ -53,6 +53,14 @@ TF=tela('falda',c=(.06,.034,.024),c2=(.012,.008,.007),rotos=1.25)
 for q,(ab2,lar) in enumerate(((136,.6),(128,.85))):
     F=manto(lambda v:(.15+.03*v,.115+.05*v,pe.z+.02-lar*v,0),TF,nu=34,nv=60,abre=lambda v:ab2,cuerpos=[] ,centro=(0,0),sem=i+5+q*3,fijos=lambda u,v:1 if v<.03 else 0,cuadros=35,defo=lambda p,v:Vector((pe.x,pe.y,0))+Rz@(Matrix.Rotation(math.pi if q==0 else 0,3,'Z')@Vector(p)))
 quita(cu)
+# El faldón de atrás cae sin tropezar con los huesos: donde asoman, se ahueca
+from mathutils.bvhtree import BVHTree
+hs=[BVHTree.FromPolygons([h.matrix_world @ v.co for v in h.data.vertices],[p.vertices for p in h.data.polygons]) for n,h in E.piezas.items() if re.search('femur|hip bone',n)]
+for v in F.data.vertices:
+    c=Vector((pe.x,pe.y,v.co.z));d=v.co-c;r=d.length;d=d/r
+    for b in hs:
+        q=b.ray_cast(c+d*.6,-d,.6)[0]
+        if q and 0<(q-c).length+.014-r<.07: r=(q-c).length+.014;v.co=c+d*r
 # vasija ardiente en la mano
 hm=E.J['muneca.right'].matrix_world;mano=sum((w(f'd{d}1.right') for d in range(1,5)),Vector())/4*.6+w('d02.right')*.4
 barro=ardiente('barro',base=(.09,.04,.022),fuerza=9,escala=20,ancho=.022)

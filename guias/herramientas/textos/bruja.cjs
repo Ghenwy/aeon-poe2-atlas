@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ROMIRA, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, PICA, ROMIRA, ninja, mob, cc, video, JOYAS, META, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, COLATERAL, porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -13,7 +13,7 @@ const NOTA = {
   bruto: 'Uno, para su orden: un grito que intimida. El enemigo recibe un 10 % más de daño durante 4 segundos.',
   segador: 'Uno, para que Congregación cuente un tipo más.',
   guardia: 'Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma.',
-  fanatico: 'Uno, y el que lanza chispas: hay varios con el mismo nombre, y el bueno suelta además una bola grande de rayo azul de vez en cuando. Cuenta como un tipo más para Congregación, así que todos los tuyos pegan algo más. Suma poco, alrededor de un 3 % contra jefes y nada contra grupos: es lo último que tienes que ir a buscar.',
+  fanatico: 'Uno, y el que lanza chispas. Está en El templo de Caos, en el acto 3: hay varios con el mismo nombre, y el bueno suelta además una bola grande de rayo azul de vez en cuando. Cuenta como un tipo más para Congregación, así que todos los tuyos pegan algo más. Suma poco, alrededor de un 3 % contra jefes y nada contra grupos: es lo último que tienes que ir a buscar.',
   osamenta: 'Saca constructos de los cadáveres. Cada esqueleto tuyo que cae también deja uno, así que funciona contra jefes.',
   eterno: 'Con el cetro no caducan, no piden cadáver y salen siempre potenciados. Cada uno que levantas te quita un 20 % de tu vida y tu escudo: de uno en uno y con el frasco a mano. La calidad de la gema sube lo que ganan por ir potenciados.',
   guerrero: 'Los dos que regala el Cetro traqueteante. Reciben los golpes y sirven de estaca para la ofrenda.'
@@ -40,7 +40,7 @@ const EQUIPO = [
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Desde mapas lleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».' },
   { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
   { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, velocidad y resistencias.' },
-  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Si tu tropa son brutos, desgarradores o guerreros, más adelante busca el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo»: cada golpe alcanza también a los de al lado.' },
+  { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota.' + COLATERAL },
   { ...JOYAS, t: JOYAS.t + META }
 ];
 const equipo = (cambios = {}) => EQUIPO.map(o => cambios[o.h] ? { h: o.h, inv: o.inv, ...cambios[o.h] } : o);
@@ -66,7 +66,7 @@ module.exports = {
   NOTA, APOYO, ANTES,
   clase: {
     n: 'Bruja', en: 'Witch', lema: 'Diez ejércitos. Nueve comparten árbol y ascendencia, así que cambias de tropa cambiando gemas.',
-    builds: ['bruja-frost-thunder', 'bruja-tormenta', 'bruja-liche', 'bruja-brutos', 'bruja-guerreros', 'bruja-desgarradores', 'bruja-fuego', 'bruja-magos', 'bruja-tiradores', 'bruja-zombis'], grupos: 1,
+    builds: ['bruja-frost-thunder', 'bruja-tormenta', 'bruja-liche', 'bruja-brutos', 'bruja-guerreros', 'bruja-desgarradores', 'bruja-fuego', 'bruja-magos', 'bruja-tiradores', 'bruja-zombis'],
     nucleo: {
       intro: 'Por debajo, una Bruja invocadora es siempre la misma. Estas piezas van en casi todos los ejércitos. Encima pones tu tropa, que se lleva el Espíritu que sobre, y un comodín. El juego te deja nueve huecos de gemas, y así se llenan.',
       piezas: [
@@ -104,6 +104,7 @@ module.exports = {
         ['Resistencias', RESISTENCIAS + ' Al Infernalista, Carne alterada le pasa a fuego una quinta parte del hielo y del rayo: que empiece por el fuego.'],
         ['Vial de deshielo', DESHIELO + SALE_DE_VIDA + NACIENTE],
         ATRAVIESAN,
+        AL_CAOS,
         ['Lealtad en tu Magus', 'Si eres Infernalista, es su quinta asistencia: se queda con un 10 % de cada golpe que te den.' + ROMIRA],
         ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Convalecencia', CONVALECENCIA + 'Quita el Clérigo para hacerle hueco. {gema} La lleva el 71 % de los Infernalistas con enjambre.'],
@@ -132,8 +133,8 @@ module.exports = {
     },
     'bruja-frost-thunder': {
       nombre: 'Frost Thunder', asc: 'Witch1', tipo: 'esqueletos', prueba: 'propia', tropa: 'Magos de hielo y de tormenta', para: 'Vas a mapas y quieres que los grupos caigan antes de tocarte.',
-      resumen: '{uds:escarcha} Magos de escarcha y dos de tormentas. Pegan al instante desde ocho metros, sus golpes saltan de un enemigo a otro y el raro del grupo casi siempre se congela. De los diez ejércitos de la Bruja, es el que menos tiempo le deja a un grupo de mapa para pegarte. Contra un jefe hace la mitad que Legión vaal.',
-      uso: 'La idea es de Ghenwy, y las cuentas, nuestras. 394 personajes llevan a la vez Magos de escarcha y de tormentas, y el 71 % son Infernalistas, pero no sabemos cuántos los tienen de tropa principal. Maxroll publicó una guía de cada mago para las primeras versiones del juego; para la 1.0 no hemos encontrado ninguna.',
+      resumen: '{uds:escarcha} Magos de escarcha y dos de tormentas. Pegan al instante desde ocho metros, sus golpes saltan de un enemigo a otro y el raro del grupo casi siempre se congela. De los veinticuatro ejércitos de estas guías, es el que menos tiempo le deja a un grupo de mapa para pegarte. Contra un jefe hace la mitad que Legión vaal.',
+      uso: 'La idea es de Ghenwy, y las cuentas, nuestras. En poe.ninja había 278 Infernalistas con los dos magos, pero la mayoría lleva además Clérigo, Tiradores y Guerreros: parece uno de cada tipo para Congregación, no un ejército de magos como este. Maxroll publicó una guía de cada mago para las primeras versiones del juego; para la 1.0 no hemos encontrado ninguna.',
       fuentes: [ninja('skills=Skeletal+Frost+Mage,Skeletal+Storm+Mage', 'personajes', '27-12-2026'), { t: 'Maxroll, Magos de escarcha con Infernalista, de enero de 2025', u: 'https://maxroll.gg/poe2/build-guides/frost-mage-infernalist-build-guide' }, { t: 'poe2db, Cetro de ira y Fulminación', u: 'https://poe2db.tw/sp/Fulmination' }, cc('witch')],
       ascendencia: VASALLO_DE_HIELO, extras: [MAGUS_DE_HIELO, DOLOR], subida: ['tirador'],
       notas: {
@@ -143,10 +144,10 @@ module.exports = {
         sabueso: 'Lo único de fuego. Adaptación al rayo le da un 25 % de su daño como rayo; su aura sigue quemando todo lo que tiene a 2,5 metros.'
       },
       equipo: equipo({ 'Mano secundaria': { es: 'Cetro traqueteante raro', base: ['Rattling Sceptre'], t: 'Nivel de esbirros, Espíritu aumentado y daño de aliados, por ese orden. Engarza Ídolos del primate en todos los huecos. Hay dos bases que probaríamos con este ejército, porque su aura le viene al pelo. El Cetro cerrado, desde nivel 36, escarcha a todo lo que tienes cerca y hace que congelarlo cueste entre un 10 y un 20 % menos. El Cetro de ira, desde el 49, reparte una cuarta parte de cada golpe a un electrocutado entre otros ocho que también lo estén. Si lo hace con los golpes de tus esbirros, cada grupo caería entre un 10 y un 25 % antes; el texto no lo aclara y no lo hemos visto en partida. Con cualquiera de los dos pierdes los dos Guerreros y un 6 % del daño. El que no compensa es el único, Mano de la muerte, que costaba {cuesta:Death\'s Hand}: hace que todo el daño de tus esbirros congele, pero no trae niveles y pierdes cerca de la mitad del daño.' } }),
-      campana: campana({ 1: 'Niveles 1 a 13: Guerreros del cetro y Tiradores esqueleto. Todavía no hay magos.', 14: 'Nivel 14: Magos de escarcha. Pásales todo el Espíritu de los Tiradores. Desde aquí, la mitad o más de cada grupo se queda congelada antes de morir, y el raro, casi siempre.', 22: 'Primera ascendencia: Vasallo de K\'Tash. Dale al Magus Bomba de escarcha y Orbe de tormentas, y Debilidad elemental en cuanto la talles. Aquí no van las calaveras de los demás ejércitos.', 41: 'Nivel 41: dos Magos de tormentas, que son los que llevarás siempre, y Cometa para el Magus.', 52: 'Nivel 52: Clérigo. El Bruto te cabe mejor al final: en mapas, su Espíritu rinde más en magos.', 65: 'Nivel 65, ya en mapas: captura un Fanático de caos, el que lanza chispas.' }),
+      campana: campana({ 1: 'Niveles 1 a 13: Guerreros del cetro y Tiradores esqueleto. Todavía no hay magos.', 14: 'Nivel 14: Magos de escarcha. Pásales todo el Espíritu de los Tiradores. Desde aquí, la mitad o más de cada grupo se queda congelada antes de morir, y el raro, casi siempre.', 22: 'Primera ascendencia: Vasallo de K\'Tash. Dale al Magus Bomba de escarcha y Orbe de tormentas, y Debilidad elemental en cuanto la talles. Aquí no van las calaveras de los demás ejércitos.', 41: 'Nivel 41: dos Magos de tormentas, que son los que llevarás siempre, y Cometa para el Magus.', 52: 'Nivel 52: Clérigo. El Bruto te cabe mejor al final: en mapas, su Espíritu rinde más en magos.', 65: 'Nivel 65, ya en mapas: captura un Fanático de caos, el que lanza chispas. Está en El templo de Caos, donde se hace la segunda prueba.' }),
       mapas: ['Tus magos llegan a ocho metros y el enjambre, a cuatro. Si un grupo te da miedo, quédate a ocho: sin el enjambre y sin tu presencia cae más despacio, en unos dos segundos en los primeros mapas y en menos de uno al final, y el raro se congela igual. Contra un raro suelto, acércate.', 'Si te falta daño contra uno solo, lo que más sube no es de hielo: Espíritus encolerizados, y en el Magus, Muro de fuego y Bomba viviente en lugar de Cometa y Orbe de tormentas. Haces {va:calaveras} andando y {vj:calaveras} contra jefes. Contra un grupo casi no se nota.'],
       jefes: ['Aquí la mitad del daño es de Exhumar: úsalo sobre lo que vaya cayendo, con la Ofrenda de dolor y la orden del Bruto.', 'Un jefe también se congela, 4 segundos. Después le cuesta seis veces más durante otros 14: guarda la Ofrenda para cuando lo veas quieto.', 'Si uno se te resiste, pon las gemas de Legión vaal. Comparte árbol y equipo con esta, y contra un jefe hace el doble.'],
-      debil: ['Mientras subes, a un enemigo solo le hace {campana:bruja-tormenta} de daño que Legión vaal, y en campaña lo que te frena son los jefes. Si ya vas con ella, cambia al llegar a mapas.', 'Los jefes finales resisten un 50 % del daño elemental, y aquí casi todo lo es.', 'No paraliza. Aunque todos tus magos fueran de tormentas y llevaran Paralizar, un raro de mapa moriría antes. Congelarlo con Magos de escarcha pide dos veces y media menos daño.', VIDA]
+      debil: ['Mientras subes, a un enemigo solo le hace {campana:bruja-tormenta} de daño que Legión vaal, y en campaña lo que te frena son los jefes. Si ya vas con ella, cambia al llegar a mapas.', 'Los jefes finales resisten un 50 % del daño elemental, y aquí casi todo lo es.', 'Cuenta con que cada golpe salte a dos enemigos más, que es lo que dice Encadenamiento III. Si no saltara, los grupos tendrían bastante más tiempo para pegarte, y aun así seguiría por delante de los demás ejércitos.', 'No paraliza. Aunque todos tus magos fueran de tormentas y llevaran Paralizar, un raro de mapa moriría antes. Congelarlo con Magos de escarcha pide dos veces y media menos daño.', VIDA]
     },
     'bruja-tormenta': {
       nombre: 'Legión vaal', asc: 'Witch1', tipo: 'espectros', prueba: 'publicada', tropa: 'Guardias vaal', para: 'Quieres el que más mata andando de la clase y no te importa ir a capturarlo.',
@@ -156,7 +157,7 @@ module.exports = {
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador', 'hormiga'], antes: DE_ESPERA, notas: { guardia: GUARDIA + ' Disparo múltiple les da dos granadas más.' + DELIBERA('Adaptación al caos') + HYRRI },
       equipo: equipo(),
       campana: campana({ 1: 'Niveles 1 a 10: Exhumar y Tirador esqueleto. Mata algo, saca constructos y sigue andando.', 34: HORMIGA34, 43: DE_HORMIGA + AL_PASAR, 52: 'Nivel 52: Clérigo. El Bruto te cabe mejor en mapas: aquí te quitaría dos Guardias de cinco.', 65: 'Nivel 65, ya en mapas: Bruto. Con su orden intimida a los jefes.' }),
-      mapas: ['Anda sin correr: las granadas de las Guardias tardan un segundo y medio en estallar. El Magus, el enjambre y las calaveras limpian lo que se mueve.', 'Cuando te quepan cuatro Cosechadores de plaga, pruébalos: 84 de Espíritu cada uno, y se capturan en El Acorazado, en el acto 2. Es lo que hacen GhazzyTV y Lollash con buen equipo. Vuelan y atacan sin parar. Nosotros no podemos medirlos: falta un dato de su ataque.'],
+      mapas: ['Anda sin correr: las granadas de las Guardias tardan un segundo y medio en estallar. El Magus, el enjambre y las calaveras limpian lo que se mueve.', '¿Los grupos te llegan antes de que estallen? Cambia el Desgarrador suelto y una Guardia por dos Magos de escarcha, con las gemas que llevan en Frost Thunder. A un grupo le queda {vg:escarcha} menos de tiempo para pegarte. A cambio haces {va:escarcha} andando y {vj:escarcha} contra jefes. Si te convence, la guía de Frost Thunder trae los pasos siguientes.', 'Cuando te quepan cuatro Cosechadores de plaga, pruébalos: 84 de Espíritu cada uno, y se capturan en El Acorazado, en el acto 2. Es lo que hacen GhazzyTV y Lollash con buen equipo. Vuelan y atacan sin parar. Nosotros no podemos medirlos: falta un dato de su ataque.'],
       jefes: ['Ofrenda de dolor, orden del Bruto y Exhumar sobre lo que vaya cayendo.', 'Con 3.000 de escudo de energía, cambia el Desgarrador suelto por Convalecencia: el escudo se recarga aunque te peguen.', 'Las granadas quieren un jefe quieto. Es el mejor ejército para los que se plantan en medio.'],
       debil: ['Las granadas fallan contra enemigos que corren.', 'El Clérigo cura a las Guardias, pero no las levanta: solo revive esqueletos.', VIDA]
     },
@@ -169,7 +170,7 @@ module.exports = {
       extras: [DOLOR, DESESPERACION], subida: ['tirador', 'hormiga'], antes: DE_ESPERA, notas: { guardia: GUARDIA + HYRRI },
       equipo: equipo({ Armadura: { es: 'Rara con Espíritu y escudo de energía', desde: 60, antes: { u: 'Enfolding Dawn', es: 'Amanecer envolvente', t: AMANECER }, t: 'Hasta +61 de Espíritu e Inteligencia. No uses Vis Mortis: ya tienes Poder profano y no se suma.' } }),
       campana: porNivel({ 1: 'Niveles 1 a 10: Exhumar y Tirador esqueleto.', 2: AMANECER1, 10: ENJAMBRE10, 16: TIMBRE16, 22: 'Primera ascendencia: Conducto nigromántico. Hasta la segunda, Forma sin alma, lleva siempre un frasco de maná.', 38: 'Segunda ascendencia: Forma sin alma. Tapa la pérdida de maná del Conducto.', 41: MAGO41, 34: HORMIGA34, 43: DE_HORMIGA + AL_PASAR, 52: 'Nivel 52: Clérigo y Bruto.', 66: 'Tercera ascendencia, ya en mapas: Corazón ennegrecido.', 75: 'Cuarta ascendencia, hacia el nivel 75: Filacteria cristalina, un hueco para una joya rara.' }),
-      mapas: ['Ofrenda de dolor en los grupos duros y seguir. El Poder profano funciona mientras no estés con poco maná.'],
+      mapas: ['Ofrenda de dolor en los grupos duros y seguir. El Poder profano funciona mientras no estés con poco maná.', 'Las granadas tardan un segundo y medio en estallar. Si los grupos te llegan antes, cambia el Desgarrador suelto y una Guardia por dos Magos de escarcha, con las gemas que llevan en Frost Thunder: les queda {vg:escarcha} menos de tiempo para pegarte. A cambio haces {va:escarcha} andando y {vj:escarcha} contra jefes.'],
       jefes: ['Desesperación, ofrenda, orden del Bruto y Exhumar.', 'Si el maná se hunde, para de lanzar un segundo.'],
       debil: ['Con poco maná se apaga el Poder profano, y con él un {pierde:Poder profano} % del daño.', 'Sin Magus maldices tú.', 'Tiene su propio árbol: no puedes saltar de aquí a los demás cambiando gemas.', 'Necesita maná en anillos, amuleto y árbol, además de lo de siempre.']
     },
@@ -210,13 +211,13 @@ module.exports = {
       debil: ['Contra jefes es de los que menos daño hacen: no caben todos alrededor.', 'Pelean de cerca. Mueren más que los que disparan, y con áreas enormes se nota.', 'Sin nada que golpear no hay furia. Entre grupo y grupo vuelven a empezar.', VIDA]
     },
     'bruja-fuego': {
-      nombre: 'Legión de fuego', asc: 'Witch1', tipo: 'fuego', prueba: 'publicada', tropa: 'Pirómanos y calaveras', para: 'Te gustan las explosiones, o vienes de nuestra guía Legión de fuego.',
+      nombre: 'Legión de fuego', asc: 'Witch1', tipo: 'fuego', prueba: 'publicada', tropa: 'Pirómanos y calaveras', para: 'Te gustan las explosiones y pelear desde lejos.',
       resumen: '{uds:piromano} Pirómanos que tiran tres bombas cada uno, calaveras en llamas y un sabueso infernal. El sabueso mantiene a todo ardiendo, y con Inmolar los demás ganan un 30 % del daño como fuego.',
       uso: '1.212 personajes llevan Espíritus encolerizados, y el 98 % son Infernalistas. 289 llevan Pirómanos.',
       fuentes: [ninja('skills=Raging+Spirits'), video('1awF_ieNx-s', 'FIDISTI, Fábrica de bombas'), video('2xLQLTvN7mo', 'KadachiPOE2, horda infernal con Inmolar'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { piromano: PIROMANO },
       equipo: equipo(),
-      campana: campana({ 1: 'Niveles 1 a 5: Guerreros del cetro, con todo el Espíritu.', 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.', 60: 'Si vienes de nuestra guía Legión de fuego hasta el nivel 50, sigue por aquí: es la misma idea, terminada.' }),
+      campana: campana({ 1: 'Niveles 1 a 5: Guerreros del cetro, con todo el Espíritu.', 6: 'Nivel 6: Pirómanos esqueleto en cuanto tengas la gema.' }),
       mapas: ['Anda y no te pares. El sabueso prende al grupo y las bombas caen encima.', 'El Magus gasta tu maná. Si te quedas sin él, quítale Bomba de escarcha.'],
       jefes: ['Ofrenda de dolor y Exhumar. El Magus maldice y expone: eso es lo que baja la resistencia al fuego.', 'Contra un jefe quieto, cambia Disparo múltiple II de los Pirómanos por Área concentrada: una bomba en lugar de tres, pero más fuerte.'],
       debil: ['Los jefes finales resisten un 50 % del daño elemental, y aquí hay mucho fuego.', 'Si muere el sabueso, el enemigo se apaga e Inmolar deja de sumar hasta que resucite.', VIDA]
