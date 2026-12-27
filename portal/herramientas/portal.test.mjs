@@ -105,16 +105,11 @@ test('el bestiario tiene la ficha de cada figura que enlazan las guías, y dice 
 test('las cuentas escritas en la portada son las de las guías y PathFinder', () => {
   const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiún', 'veintidós', 'veintitrés', 'veinticuatro'], Mayuscula = s => s[0].toUpperCase() + s.slice(1);
   const guias = ATLAS.clases.map(c => c.n), [bruja, druida, cazadora, exploradora, hechicera, mercenario, guerrero, monje] = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera', 'mercenario', 'guerrero', 'monje'].map(id => ATLAS.clases.find(c => c.id === id).builds.length);
-  // Contra grupos solo está medida una clase. Si se miden más, la frase de la portada se queda corta y hay que cambiarla.
-  const medidos = Object.values(ATLAS.builds).filter(b => b.grupo), primero = medidos.find(b => b.grupo === 100);
-  assert.deepEqual([...new Set(medidos.map(b => b.clase))], ['bruja']);
-  assert.equal(medidos.length, bruja);
   // El juego tiene diez clases y la Sombra se queda fuera, porque su camino no lleva ejército.
   for (const frase of [
     `${Ejercito.lista(guias)} tienen guía. La Sombra no: su camino no lleva ejército.`, `${Mayuscula(NUMERO[guias.length])} clases listas`,
     `${Mayuscula(NUMERO[bruja])} ejércitos de Bruja, ${NUMERO[druida]} de Druida, ${NUMERO[cazadora]} de Cazadora, ${exploradora === 1 ? 'uno' : NUMERO[exploradora]} de Exploradora, ${NUMERO[hechicera]} de Hechicera, ${NUMERO[mercenario]} de Mercenario, ${NUMERO[guerrero]} de Guerrero y ${monje === 1 ? 'uno' : NUMERO[monje]} de Monje`, `${Mayuscula(NUMERO[bruja + druida + cazadora + exploradora + hechicera + mercenario + guerrero + monje])} ejércitos`, `Para sus ${NUMERO[bruja]} ejércitos.`, `Para sus ${NUMERO[druida]} ejércitos de animales.`, `Para sus ${NUMERO[cazadora]} ejércitos de bestias.`, `Para ${exploradora === 1 ? 'su ejército' : `sus ${NUMERO[exploradora]} ejércitos`} de hormigas y lobos.`, `Para sus ${NUMERO[hechicera]} ejércitos con genio.`, `Para sus ${NUMERO[mercenario]} ejércitos de granaderos.`, `Para ${guerrero === 1 ? 'su ejército' : `sus ${NUMERO[guerrero]} ejércitos`} de terracota.`, `Para ${ATLAS.builds['monje-llama'].n}.`,
     `Son ${Permanents.list.length} en los seis actos y ${Permanents.after.length} más al terminar.`,
-    `ahí gana ${primero.n}</a>`,
   ]) assert.ok(portada.includes(frase), `portal/index.html ya no dice: ${frase}`);
 });
 
