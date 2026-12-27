@@ -45,7 +45,7 @@ const campana = pasos => porNivel({
   34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla y pásale el Espíritu de los Emboscadores.', 38: 'Segunda ascendencia, también en el acto 3: El orden natural. Vuelve a las Ruinas de la jungla y doma a Puñoplateado poderoso, el gorila de la campaña.',
   65: 'Tercera ascendencia, ya en mapas: Equilibrio de Mórrigan. Ese día ponte Marohi Erqi y Dedos de árbol.', 75: 'Cuarta ascendencia, hacia el nivel 75: Idolatría. Desde ese día, engarza ídolos en todo menos en la maza.', ...pasos
 });
-const CERCA = 'Señala al jefe, esquiva y quédate cerca. Las auras de tus bestias llegan a cinco metros de ellas, y lo que da tu cetro, a unos cuatro de ti.', VUELVEN = 'Un compañero que cae vuelve a los 15 segundos.';
+const CERCA = 'Señala al jefe, esquiva y quédate cerca. Las auras de tus bestias llegan a cinco metros de ellas.', VUELVEN = 'Un compañero que cae vuelve a los 15 segundos.';
 const SIN_MODS = 'Las cifras cuentan con bestias bien domadas. Con las mismas y sin ningún modificador, andando haces {va:pelado} de daño. Mira arriba «Qué buscar al domar».', FRAGIL = 'Tú aguantas poco: que las bestias vayan delante, y mira arriba «Cómo aguantas tú».';
 
 module.exports = {

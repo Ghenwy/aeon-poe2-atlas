@@ -47,7 +47,7 @@ const campana = pasos => porNivel({
   38: 'Segunda ascendencia: La cuarta enseñanza.', 66: 'Tercera ascendencia: Rituales sagrados.', 75: 'Cuarta ascendencia, hacia el nivel 75: Barya de Navira y Maldición de Kelari.', ...pasos
 });
 const TALLA = 'Talla Vincular espectro y captura un Emboscador del risco en los Alrededores del Vastiri. Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
-const CERCA = 'No te separes mucho de tu ejército: lo que da tu cetro solo llega a unos 4 metros de ti.', RARO = 'Cuando salga un raro, gasta los tres usos de Engaño seguidos y, si ya tienes la Maldición, manda también los escarabajos.';
+const RARO = 'Cuando salga un raro, gasta los tres usos de Engaño seguidos y, si ya tienes la Maldición, manda también los escarabajos.';
 const CADENA = 'Desesperación, y Engaño tres veces seguidas. Después, uno cada vez que vuelva: si dejas que el clon se deshaga, la cuenta empieza de cero. Brutalidad, en los huecos.', BURBUJA = 'Abrazo de Navira cuando vaya a doler. La burbuja solo se queda con lo que viene de fuera: si el jefe entra contigo, no sirve.', TRUCO = 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.';
 const SIN_PROBAR = 'Sin probar en partida. El daño base de los espectros sí coincide con medidas del juego; el de Kelari sale solo de los datos. Ver el método.', MANOS = 'Más de la cuarta parte del daño contra jefes sale de tus órdenes. Si te olvidas de Kelari, se nota.';
 const CAOS = 'El caos es lo que peor lleva un escudo de energía. El 88 % de las que mandan a Kelari coge Inoculación al caos, que te deja con 1 de vida y te hace inmune. Nuestra ruta no pasa por ella: queda a 8 puntos desde el punto 14. Si los sacas de los ocho últimos, pierdes alrededor de un 6 % del daño.';
@@ -117,7 +117,7 @@ module.exports = {
       contado: CONTADO, ascendencia: DISCIPULA, extras: [MALICIA, ...GENIOS, DESESPERACION], notas: { picadora: 'Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. ' + SUBE },
       equipo: EQUIPO,
       campana: campana({ 23: TALLA, 34: 'Acto 3: captura una Hormiga picadora en las Ruinas de la jungla o en el Yermo infestado. Pásale todo el Espíritu del Emboscador.', 64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.' }),
-      mapas: ['Anda. Las hormigas van solas, y el enjambre sale de ti cuando te acercas.', RARO, CERCA],
+      mapas: ['Anda. Las hormigas van solas, y el enjambre sale de ti cuando te acercas.', RARO],
       jefes: [CADENA, BURBUJA, TRUCO],
       debil: [SIN_PROBAR, MANOS, CAOS, 'Las hormigas son muchas y pequeñas. Un golpe grande de un jefe se lleva a varias, y tardan unos segundos en volver.']
     },
@@ -129,7 +129,7 @@ module.exports = {
       contado: CONTADO, ascendencia: DISCIPULA, extras: [MALICIA, ...GENIOS, DESESPERACION], notas: { sangre: 'No anda suelto: hay que sacarlo. En Aggorat, en el pasado del acto 3, lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que lo apuñale. Lo que sale es el elemental: mátalo y captúralo. Lo cuenta la wiki de espectros. Pega un golpe grande cada segundo y medio, y por eso empala él. ' + SUBE },
       equipo: EQUIPO,
       campana: campana({ 23: TALLA, 24: 'En Keth, también en el acto 2, cambia el Emboscador por una Serpiente del clan. Cuesta más del doble, pero aguanta mucho mejor.', 44: 'Final del acto 3: el Elemental de sangre, en Aggorat, al otro lado del portal del tiempo. En la ficha de su gema está cómo sacarlo. Pásale todo el Espíritu. Hazlo al pasar: cuando derrotes a Doryani, el portal se apaga.' }),
-      mapas: ['Anda. El enjambre sale de ti cuando te acercas, y los elementales se encargan de lo que aguanta.', RARO, CERCA],
+      mapas: ['Anda. El enjambre sale de ti cuando te acercas, y los elementales se encargan de lo que aguanta.', RARO],
       jefes: [CADENA, BURBUJA, TRUCO],
       debil: [SIN_PROBAR, MANOS, CAOS, 'Capturar el elemental lleva su rato, y hasta el final del acto 3 no lo tienes.']
     }
