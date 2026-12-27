@@ -65,13 +65,15 @@ python portal/herramientas/generar-arbol.py guias/herramientas/datos/arbol/1.0.1
 
 El archivo de origen es el `data.json` de [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), con la versión como nombre. Se descartan las pasivas que exigen otra ascendencia. Cuentan como tuyas las que nombran a esbirros, no muertos, espectros o compañeros.
 
-La entrada de la portada, `img/portada.webp`, es la ilustración de PathFinder con nuestros renders junto a la hoguera. `python portal/herramientas/portada.py` la rehace, con las fotos de las seis puertas y la de la brújula, que sale de la ilustración mientras no se pueda fotografiar la de verdad.
+La entrada de la portada, `img/portada.webp`, es la ilustración de PathFinder con nuestros renders junto a la hoguera. `python portal/herramientas/portada.py` la rehace, con las fotos de las seis puertas.
 
 Si cambia un render de la nave, la ilustración o la entrada, `node portal/herramientas/datos-escenas.mjs` rehace `js/datos-escenas.js`.
 
 Los emblemas de los temas, `img/ui/tema-*.webp`, son recortes de nuestras figuras. `python portal/herramientas/emblemas.py` los rehace.
 
 Si cambia el aspecto de las guías, del optimizador o de PathFinder, `python portal/herramientas/ventanas.py` rehace sus fotos de la portada, `img/ventanas/`. Usa un navegador vacío y ejemplos puestos a mano: nunca los datos de un jugador.
+
+La foto de la brújula se hace aparte, con `python portal/herramientas/brujula.py`. Es su visor de verdad, que contesta a un mapa inventado. La de ahora salió de la alpha.15, un ensayo local. Con el código de `main` sale la misma flecha y cambian las palabras.
 
 Si cambia el aspecto de una cabecera, `python -B portal/herramientas/tarjetas.py` rehace `img/tarjetas/`, la imagen que sale al pegar un enlace, y `img/icono.png`. Al montar la web, cada página recibe la que se llama como ella.
 
