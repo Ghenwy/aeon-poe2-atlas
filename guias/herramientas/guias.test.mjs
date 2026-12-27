@@ -653,6 +653,15 @@ test('cada ejército de la Bruja dice qué comprar con 30 exaltados, con rareza 
     const [, div] = s.match(/Lo que tiene precio sumaba (\d+(?:,\d)?) orbes divinos/); assert.ok(cifra(div) > 5 && cifra(div) < 23, `${id}: ${div}`); assert.ok(cara.some(f => /Mirada de Amanamu[\s\S]*corres un \d+\s% más/.test(f[0])), id); assert.ok(cara.some(f => f[1] === 'sin precio'), id);
   }
 });
+test('quien empieza con 30 exaltados llega a mapas sin la cuarta ascendencia y con el cetro de campaña', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{recien}, {builds}, {CUARTA}, {E}] = (await Promise.all(['./presupuesto.cjs', './plan-calculo.cjs', './subida.cjs', './equipo.cjs'].map(f => import(f)))).map(m => m.default), pone = (q, de) => q.espiritu.some(x => x.de === de), {n} = E.muertos.campana.nivel.find(x => x.de === 'cetro'); let pactos = 0, zombis = 0;
+  for (const id of aFondo.find(c => c.id === 'bruja').builds) {
+    const {mapas} = builds[id].equipo, q = recien(mapas); assert.equal(pone(q, CUARTA.de), false, id); assert.deepEqual(q.nivel.filter(x => x.de === 'cetro').map(x => x.n), [n], id); pactos += pone(mapas, CUARTA.de);
+    // Al volver al cetro, los zombis pierden justo los niveles que da ese cetro
+    for (const g of q.plan) if (g.t === 'eterno') { zombis++; assert.equal(g.baja, n, id); } else assert.ok(!g.baja, `${id}: ${g.t}`);
+  }
+  assert.equal(pactos, 10); assert.equal(zombis, 3);
+});
 test('«Cuál elegir según tu dinero» nombra a quien gana en sus propias tablas', () => {
   const s = lee('clases/bruja.html').split('id="tema-dinero"')[1].split('</details>')[0], dice = s.match(/<summary>[\s\S]*?<span>([\s\S]*?)<\/span><\/summary>/)[1], tablas = [...s.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => [...m[0].matchAll(/<tr><th scope="row"><a href="#([\w-]+)">([^<]+)<\/a><\/th>([\s\S]*?)<\/tr>/g)].map(([, id, n, v]) => [n, ...[...v.matchAll(/<td>(?:<b>)?(\d+)/g)].map(x => +x[1])]));
   assert.equal(tablas.length, 2); for (const t of tablas) { assert.equal(t.length, 11); for (const i of [1, 2, 3]) assert.equal(Math.max(...t.map(f => f[i])), 100); const gana = f => [...t].sort((a, b) => f(b) - f(a))[0][0]; for (const n of [gana(f => f[1] + f[2]), gana(f => f[3])]) assert.ok(dice.includes(n), `${n} no sale en: ${dice}`); }

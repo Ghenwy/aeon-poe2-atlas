@@ -1,7 +1,7 @@
 /* Con cuánto dinero. El mismo ejército con tres bolsas: 30 exaltados por la build entera, para empezar los mapas; con rareza puesta, para farmear, y con 20 divinos, 60 orbes de caos y 100 exaltados.
    Aquí se dice qué da cada pieza, con su tirada media. Lo que cuesta sale de precios.json: cuando cambian los precios, el reparto se rehace solo. Las piezas raras no tienen precio publicado: van aparte, y se dice.
    Por ahora, solo la Bruja: las listas son las suyas */
-const { E, MALICIA, mezcla, quita, conChober } = require('./equipo.cjs'), { calcula, prepara } = require('./ejercito.cjs'), { atacantes, contra, NIVEL } = require('./grupo.cjs'), { NO_ES_OBJETO } = require('./lista-equipo.cjs'), O = require('./objetos.cjs');
+const { E, MALICIA, mezcla, quita, conChober } = require('./equipo.cjs'), { calcula, prepara, tot } = require('./ejercito.cjs'), { CUARTA } = require('./subida.cjs'), { atacantes, contra, NIVEL } = require('./grupo.cjs'), { NO_ES_OBJETO } = require('./lista-equipo.cjs'), O = require('./objetos.cjs');
 const P = O.PRECIOS.objetos, ex = en => { if (!P[en]) throw Error(`${en} no tiene precio: ejecuta node precios.cjs`); return P[en].ex; }, junta = l => l.reduce((s, en) => s + ex(en), 0), { ex: E1, div: D1, caos: C1 } = P.Trenchtimbre;
 // En exaltados. Las dos las puso Ghenwy el 27-12-2026
 const BOLSA = { inicio: 30, cara: 20 * E1 / D1 + 60 * E1 / C1 + 100 };
@@ -10,7 +10,7 @@ const suma = (q, de, x) => mezcla(q, Object.fromEntries(Object.entries(x).map(([
 const grupo = (b, p, e, q) => { const c = b.ev.grupos.cambia(q), { cae, libres } = contra(atacantes(calcula(c, b.ev.S[e], p.perfil), c, b.ev.S[e]), NIVEL[e]); return { cae, libres }; };
 
 /* ---------- 30 exaltados ----------
-   Lo que se compra al llegar a mapas: de cada hueco una cosa, o ninguna. El cetro es el raro con el que acabas la campaña; en los demás huecos, raras con resistencias. Todavía sin unción.
+   Lo que se compra al llegar a mapas: de cada hueco una cosa, o ninguna. El cetro es el raro con el que acabas la campaña; en los demás huecos, raras con resistencias. Todavía sin unción ni cuarta ascendencia, que pide una prueba de nivel 75.
    Quedan fuera Vis Mortis, que deja a tus esbirros con la mitad de vida, y un segundo Anillo del agarre eterno: los enemigos también ganan con él */
 const BARATAS = [
   [['Mano principal', 'Trenchtimbre', { nivel: 1 }]], [['Casco', 'Leer Cast', { inc: 50 }]], [['Armadura', 'Enfolding Dawn', { espiritu: 100 }], ['Armadura', 'Cloak of Defiance', { ofrenda: 25 }]],
@@ -22,8 +22,10 @@ const DE_ZOMBIS = [['Segundo set de armas', 'Hand of Weeping Black', 'Con ella l
 const combina = l => l.reduce((r, hueco) => r.flatMap(x => [x, ...hueco.map(p => [...x, p])]), [[]]);
 const loPropio = q => Object.fromEntries(Object.entries(q).map(([k, l]) => [k, Array.isArray(l) && k !== 'plan' ? l.filter(x => NO_ES_OBJETO.test(x.de)) : l]));
 const CETRO = Object.fromEntries(Object.entries(E.muertos.campana).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.filter(x => x.de === 'cetro')]));
+// El ejército de mapas de quien acaba de llegar. Los zombis se quedan sin los niveles del cetro que llevas, que aquí es el de campaña
+const recien = q => ({ ...mezcla(loPropio(q), CETRO), espiritu: [...loPropio(q).espiritu.filter(x => x.de !== CUARTA.de), ...CETRO.espiritu], plan: q.plan.map(g => g.baja ? { ...g, baja: tot(CETRO.nivel) } : g) });
 function inicio(b, p) {
-  const { S, etapa } = b.ev, q0 = mezcla(loPropio(p.equipo.mapas), CETRO), fijas = q0.plan.some(g => g.t === 'eterno') ? DE_ZOMBIS : [], yaVan = junta(fijas.map(x => x[1]));
+  const { S, etapa } = b.ev, q0 = recien(p.equipo.mapas), fijas = q0.plan.some(g => g.t === 'eterno') ? DE_ZOMBIS : [], yaVan = junta(fijas.map(x => x[1]));
   const con = l => l.reduce((q, [, en, x]) => suma(q, en, x), q0), cuanto = l => nota(daño(con(l), p, S.mapas)), cuesta = l => yaVan + junta(l.map(x => x[1])), sin = (l, x) => l.filter(y => y !== x);
   let l = combina(BARATAS).filter(l => cuesta(l) <= BOLSA.inicio).map(l => [l, cuanto(l)]).sort((a, z) => z[1] - a[1])[0][0]; l = l.filter(x => 1 - cuanto(sin(l, x)) / cuanto(l) >= SE_NOTA);
   const q = con(l), r = daño(q, p, S.mapas);
@@ -67,4 +69,4 @@ function cara(b, p) {
   let r = base; const pasos = van.sort((a, z) => !a.en - !z.en || a.ex - z.ex).map(x => { if (x.corre) return { es: x.es, d: `En las botas. No da daño: corres un ${Math.min(40, Math.floor(calcula(r, S, p.perfil).espiritu / 15))} % más.`, ex: x.ex }; const gana = (sube(r, x) - 1) * 100; r = x.pon(r); return { es: x.es, d: x.d, ex: x.ex, gana }; });
   const f = mide(r); return { bolsa: BOLSA.cara, partida: partida.map(f => ({ es: f.es, n: f.n || 1 })), de0, ex: de0 + pasos.reduce((s, x) => s + x.ex, 0), pasos, andando: f.andando, jefe: f.jefe, veces: nota(f) / nota(ref), ...grupo(b, p, 'final', r) };
 }
-module.exports = { BOLSA, enDivinos: x => O.enMoneda(x * D1 / E1), presupuesto: (b, p) => ({ inicio: inicio(b, p), farmeo: farmeo(b, p), cara: cara(b, p) }) };
+module.exports = { BOLSA, recien, enDivinos: x => O.enMoneda(x * D1 / E1), presupuesto: (b, p) => ({ inicio: inicio(b, p), farmeo: farmeo(b, p), cara: cara(b, p) }) };
