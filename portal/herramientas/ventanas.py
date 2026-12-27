@@ -34,6 +34,14 @@ with sync_playwright() as p:
         t.wait_for_timeout(espera)
         return t
 
+    # Las guías: los ejércitos de la Bruja, por nota
+    t = abre('guias/clases/bruja.html', 1140, 800)
+    arriba = t.evaluate("document.querySelector('.candidatos').getBoundingClientRect().top + scrollY")
+    t.add_style_tag(content='.aqui{display:none!important}')
+    t.evaluate(f"scrollTo({{top: {arriba} - 190, behavior: 'instant'}})")
+    t.wait_for_timeout(700)
+    guarda(foto(t, 0, 84, 1140, 684), 'guias')
+
     # El optimizador, con una Bruja que lleva 45 puntos de su ruta
     t = abre('optimizador/index.html', 1140, 760)
     t.evaluate("const r = document.getElementById('llevas'); r.value = 45; for (const s of ['input', 'change']) r.dispatchEvent(new Event(s))")
@@ -48,9 +56,10 @@ with sync_playwright() as p:
     guarda(foto(t, 0, 84, 1140, 684), 'pathfinder')
 
     # El Companion: su ventana compacta, encima de una escena nuestra
-    t = abre('portal/index.html?e=bruja-tormenta', 1760, 900, 6000)
-    t.add_style_tag(content='.cabecera,.lema,.mando{visibility:hidden}.escena::after{display:none}')
-    t.wait_for_timeout(400)
+    t = abre('portal/index.html?e=bruja-tormenta', 1760, 900)
+    t.add_style_tag(content='.cabecera,.espina,.remate,.lema,.mando{visibility:hidden}.escena::after,.portada::before{display:none}')
+    t.evaluate("document.getElementById('hueste').scrollIntoView({behavior: 'instant'})")
+    t.wait_for_timeout(6000)
     fondo = foto(t, 480, 40, 1280, 768)
     t = abre('pathfinder/index.html', 420, 700)
     t.locator('#compact').click()

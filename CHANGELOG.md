@@ -2,6 +2,16 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Todo lo que hace AEON, de un vistazo
+
+### Portal · 0.24.0
+
+- **La [portada](https://ghenwy.github.io/aeon-poe2-atlas/) ya no se abre con un ejército, sino con todo lo que hay.** Seis puertas iguales. Para antes de jugar, guías, optimizador y filtros. Para mientras juegas, PathFinder, el Companion y la brújula. Toca una y verás su foto, cómo se usa en tres pasos y el botón para abrirla.
+- **La brújula ya tiene su sitio**, y dice que está en pruebas y que todavía no viene en la descarga.
+- La entrada es el camino de PathFinder, con nuestra tropa junto a la hoguera. La aguja de la brújula sigue a tu puntero.
+- El ejército que se levanta está más abajo, en «[Que peleen ellos](https://ghenwy.github.io/aeon-poe2-atlas/#hueste)», con todos sus mandos. Se descarga cuando te acercas, así que la portada se abre antes.
+- «Los que más matan» queda en el [índice de guías](https://ghenwy.github.io/aeon-poe2-atlas/guias/index.html#ranking), donde ya estaba entera. La portada ocupa un tercio menos en el móvil.
+
 ## 27-12-2026 · Diez zombis que no cuestan Espíritu, y cuánto dinero pide cada ejército
 
 ### Guías

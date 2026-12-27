@@ -5,13 +5,13 @@
 
 <div align="center">
 
-<a href="https://ghenwy.github.io/aeon-poe2-atlas/"><img src="docs/img/portada.jpg" alt="Portada de la web. Una invocadora con su ejército de esqueletos, calaveras en llamas y un sabueso. Debajo, el panel para repartir el Espíritu. Abrir la web" width="100%"></a>
+<a href="https://ghenwy.github.io/aeon-poe2-atlas/"><img src="docs/img/portada.jpg" alt="Portada de la web, «No juegues a ciegas». Un ejército de esqueletos junto a una hoguera, un camino iluminado y una brújula sobre un mapa. Debajo, seis puertas: guías, optimizador, filtros, PathFinder, Companion y brújula. Abrir la web" width="100%"></a>
 
 # AEON PoE2 · Atlas
 
-**¿Cuántos esbirros te caben en el Espíritu?**
+**No juegues a ciegas**
 
-Guías de builds de invocaciones, filtros de objetos y una aplicación que te acompaña en la campaña de *Path of Exile 2*. En español y sin cuenta.
+Tu compañero para *Path of Exile 2*. Qué ejército llevar, dónde gastar cada punto, qué recoger del suelo y hacia dónde seguir. En la web y encima del juego, en español y sin cuenta.
 
 [**🧭 Abrir la web**](https://ghenwy.github.io/aeon-poe2-atlas/)　·　[**Descargar PathFinder para Windows**](https://github.com/Ghenwy/aeon-poe2-atlas/releases/latest)　·　[Guías](#guías)　·　[Filtros](#filtros)　·　[PathFinder](pathfinder/README.md)　·　[Documentación](docs/README.md)　·　[English](pathfinder/docs/english.md)
 
@@ -25,7 +25,7 @@ Con una invocadora, el Espíritu decide el tamaño del ejército. La guía te di
 
 | Pieza | Para qué te sirve | Versión | Parche del juego | Estado |
 |---|---|---|---|---|
-| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás. Dile si empiezas, si estás en la campaña o en mapas, y te enseña por dónde seguir. También levanta cualquiera de los veinticinco ejércitos, y explica cada herramienta en tres pasos | 0.23.0 | 1.0.1 | Publicado, con los datos de las guías. Todos los personajes y toda la tropa tienen figura 3D propia, y en el [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html#coleccion) las giras con el dedo |
+| [**Portal**](https://ghenwy.github.io/aeon-poe2-atlas/) | La entrada a todo lo demás, con una puerta para cada herramienta y cómo se usa en tres pasos. Dile si empiezas, si estás en la campaña o en mapas, y te enseña por dónde seguir. También levanta cualquiera de los veinticinco ejércitos | 0.24.0 | 1.0.1 | Publicado, con los datos de las guías. Todos los personajes y toda la tropa tienen figura 3D propia, y en el [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html#coleccion) las giras con el dedo |
 | [**Guías**](#guías) | Once ejércitos de Bruja, cuatro de Druida, dos de Cazadora, uno de Exploradora, dos de Hechicera, dos de Mercenario, dos de Guerrero, uno de Monje y una guía de Duelista | 27-12-2026 | 1.0.1 | Son cálculos sobre los datos oficiales. Ninguna ruta se ha jugado entera |
 | [**Optimizador**](https://ghenwy.github.io/aeon-poe2-atlas/optimizador/) | Lee tu personaje y te dice dónde va el siguiente punto del árbol, qué atributo elegir y si te compensa devolver alguno | 0.3.0 | 1.0.1 | Reparte puntos para las nueve clases con guía. Ningún reparto suyo se ha jugado todavía |
 | [**Filtros**](#filtros) | Señalan el botín que busca cada personaje | NeverSink 1.0.3a | 1.0.1 | Uno por clase, generado desde las guías y sin cargar todavía en el juego. Los de la base 1.0.1a sí cargan |
