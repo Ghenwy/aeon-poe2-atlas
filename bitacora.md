@@ -811,3 +811,16 @@ Fuimos a buscarla en partida, con la lista delante, y no hubo manera de encontra
 - **El pasado se cierra.** Al derrotar a Doryani, el portal del campamento se apaga y el mapa solo enseña el presente. Se ha visto en partida. Epic Carry y PoE2 Atlas cuentan que el acceso vuelve al entrar en el acto 4, y Maxroll manda volver a Utzaal desde el acto 5.
 
 **Sin comprobar.** Que el punto de ruta del acto 4 enseñe otra vez Utzaal, en la 1.0.1. En qué mapas sale la Guardia: los datos solo dicen que sale en mapas.
+
+## 27-12-2026 · Barrido de gemas y objetos que no habíamos medido
+
+Tensión de Hyrri se nos había pasado porque buscábamos la palabra «esbirro», y su texto no la trae. Repasamos lo demás sin ese filtro:
+
+- **Gemas de linaje, las 87.** Solo queda una que compense: Lujuria de Arakaali, con un 8 % más por veneno y tope del 40 %. Con cinco venenos sube los 23 ejércitos entre un 5 y un 23 %; con uno se queda entre un 5 % menos y un 1 % más. El tope de venenos del juego habla de «tus» venenos, y no hemos encontrado si cada esbirro lleva el suyo. Está en `evalua.cjs`, en la gema y el hueco donde más cambia la cuenta. El Asedio de Vorana y el Deseo de Dialla también suben, y cuestan 35 y 125 orbes divinos.
+- **Asistencias normales.** Las de granada, como Granadas adhesivas o Mecha larga, piden un tipo que Vincular espectro no tiene, y ninguno de los 560 personajes con Guardias vaal las lleva. Recuperación de enfriamiento no vale para esbirros. Explotar debilidad gasta la armadura rota con cada golpe: el enjambre tarda entre 0,6 y 1,2 segundos en volver a romper la de un jefe, y con varias Guardias pegando solo le llegaría a una de cada cuatro o de cada diez granadas.
+- **Objetos únicos, 99 que no usábamos.** Medidos el Prototipo de Doryani, Matsya, Lluvia de espinas, la Máscara de tormenta de arena, tres joyas Gran espectro y El vigilante de la oscuridad. Ninguno mejora lo que hay. La Exigencia del Soberano pálido, que llevan cuatro de cada diez, ya estaba.
+- **Defensa.** De esos 560, el 44 % lleva Sanguis Heroum, el 40 % Esperanza naciente y el 35 % Regalo de Arakaali. La ayuda del juego dice que el sangrado y el veneno se saltan el escudo de energía, y no lo contábamos en ninguna guía.
+
+**De paso, dos fallos nuestros.** Al leer Legión vaal nivel a nivel, como quien la juega, a nivel 52 bajaba de seis Guardias a tres: llegaban a la vez el Clérigo y el Bruto, que en las demás guías de la Bruja compensan. En esta, con unidades que cuestan tanto, sin el Bruto son cinco y mata andando un 20 % más hasta el 57. Ahora lo espera a mapas, con `LUEGO` de `subida.cjs`. Quitando de uno en uno a cada acompañante, a quince niveles de las 23 guías, no sobra ningún otro. Y el oso de El gorila seguía cobrando empalamientos de cuando las hormigas no lo hacían: con Empalar, un 8,9 % más en mapas y un 5,2 % al final.
+
+**Sin comprobar.** Cuántos venenos junta un enemigo con el Enjambre voraz encima: lo dice el número del icono. La Fundición de Uruk cuenta sus cuatro roturas desde el principio contra un jefe, y en la pelea tardan unos 45 segundos.

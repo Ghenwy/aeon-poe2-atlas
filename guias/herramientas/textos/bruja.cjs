@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -97,7 +97,8 @@ module.exports = {
       bastante: 'De los 100 Infernalistas con guerreros que acaban de llegar al nivel 90, la mitad pasa de 5.000 de escudo y de 2.000 de vida, y uno de cada cuatro no llega a 3.900 de escudo. El Liche va parecido: la mitad pasa de 5.700.',
       orden: [
         ['Resistencias', RESISTENCIAS + ' Al Infernalista, Carne alterada le pasa a fuego una quinta parte del hielo y del rayo: que empiece por el fuego.'],
-        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA],
+        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA + NACIENTE],
+        ATRAVIESAN,
         ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Convalecencia', CONVALECENCIA + 'Quita el Clérigo para hacerle hueco. {gema} La lleva el 71 % de los Infernalistas con enjambre.'],
         ['Un Rompecostillas', 'Un espectro que no pega: maldice a todo lo que se le acerca. En una zona de cada tres, más o menos, el enemigo pega un 60 % menos, y en otra va un 30 % más lento. Se captura en Villafrey, acto 1, con otra gema Vincular espectro. En campaña, el ejército pierde {rompe}.', '../espectros.html#rompecostillas'],
@@ -130,7 +131,7 @@ module.exports = {
       fuentes: [VAULT, video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin'), ninja('class=Infernalist&skills=Skeletal+Storm+Mage'), cc('witch')],
       ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], subida: ['tirador'], notas: { guardia: GUARDIA + ' Disparo múltiple les da dos granadas más.' + DELIBERA('Adaptación al caos') + HYRRI },
       equipo: equipo(),
-      campana: campana({ 1: 'Niveles 1 a 10: Exhumar y Tirador esqueleto. Mata algo, saca constructos y sigue andando.', 43: UTZAAL + ', y mete en ella todo el Espíritu que tenías en Tiradores.' + AL_PASAR }),
+      campana: campana({ 1: 'Niveles 1 a 10: Exhumar y Tirador esqueleto. Mata algo, saca constructos y sigue andando.', 43: UTZAAL + ', y mete en ella todo el Espíritu que tenías en Tiradores.' + AL_PASAR, 52: 'Nivel 52: Clérigo. El Bruto te cabe mejor en mapas: aquí te quitaría dos Guardias de cinco.', 65: 'Nivel 65, ya en mapas: Bruto. Con su orden intimida a los jefes.' }),
       mapas: ['Anda a su paso. Las Guardias son lentas y sus granadas tardan un segundo y medio en estallar. El Magus, el enjambre y las calaveras limpian lo que se mueve.', 'Cuando te quepan cuatro Cosechadores de plaga, pruébalos: 84 de Espíritu cada uno, y se capturan en El Acorazado, en el acto 2. Es lo que hacen GhazzyTV y Lollash con buen equipo. Vuelan y atacan sin parar. Nosotros no podemos medirlos: falta un dato de su ataque.'],
       jefes: ['Ofrenda de dolor, orden del Bruto y Exhumar sobre lo que vaya cayendo.', 'Con 3.000 de escudo de energía, cambia el Desgarrador suelto por Convalecencia: el escudo se recarga aunque te peguen.', 'Las granadas quieren un jefe quieto. Es el mejor ejército para los que se plantan en medio.'],
       debil: ['Las granadas fallan contra enemigos que corren.', 'El Clérigo cura a las Guardias, pero no las levanta: solo revive esqueletos.', VIDA]

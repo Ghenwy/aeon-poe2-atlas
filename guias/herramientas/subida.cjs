@@ -7,10 +7,12 @@ const puntos = n => n - 1 + (n < 6 ? 0 : n < 14 ? 2 : n < 24 ? 5 : n < 33 ? 8 : 
 /* Desde qué nivel pelea cada tropa: el de su gema o, si es mayor, el de la zona donde vive su animal. Las que no salen, desde PRIMERA. Zonas, según poe2db: Ruinas de la jungla, 34; Tierras húmedas quiméricas, 36; Utzaal, 43; Aggorat, 44 */
 const DESDE = { enjambre: 10, estandarte: 10, guerrero: 1, osamenta: 1, tirador: 1, piromano: 6, lobos: 26, eterno: 26, segador: 31, hormiga: 34, colmillo: 36, tormenta: 41, guardia: 43, sangre: 44, sabueso: SEGUNDA, punoplateado: SEGUNDA }, llega = t => DESDE[t] || PRIMERA;
 /* Lo que se suma del ejército de mapas antes de llegar a mapas, y desde qué nivel: las gemas del 52, los animales de Arastas y del Nexo de pesadilla, la Efigie de Sylvan y, para el Guerrero, el estandarte, que vuelve con el Espíritu del corazón de la plaga */
-const LUEGO = { Witch: { clerigo: 52, bruto: 52 }, Druid: { avispon: 52, picadora: 64 }, Ranger: { picadora: 64 }, Sorceress: { picadora: 64 }, Huntress: { lobazmeri: 62 }, Warrior: { estandarte: 58 } };
+const LUEGO = { Witch: { clerigo: 52, bruto: 52 }, Druid: { avispon: 52, picadora: 64 }, Ranger: { picadora: 64 }, Sorceress: { picadora: 64 }, Huntress: { lobazmeri: 62 }, Warrior: { estandarte: 58 },
+  // Legión vaal espera a mapas para el Bruto: con sus Guardias, que cuestan mucho, a nivel 52 la dejaría en tres en lugar de cinco, y mataría una quinta parte menos andando
+  'bruja-tormenta': { clerigo: 52 } };
 // El de campaña con lo que ya ha llegado del de mapas. Si lo que llega es la tropa que se lleva el Espíritu que sobra, ocupa el sitio de la de antes
-const haciaMapas = (b, n) => {
-  const mapas = b.equipo.mapas.plan, llegan = mapas.filter(g => n >= (LUEGO[b.clase] || {})[g.t]), sobra = g => g.n === 'resto', nueva = llegan.filter(sobra);
+const haciaMapas = (id, b, n) => {
+  const mapas = b.equipo.mapas.plan, llegan = mapas.filter(g => n >= (LUEGO[id] || LUEGO[b.clase] || {})[g.t]), sobra = g => g.n === 'resto', nueva = llegan.filter(sobra);
   const ya = b.equipo.campana.plan.map(g => ({ ...g, sop: (mapas.find(x => x.t === g.t) || (sobra(g) && mapas.find(sobra)) || g).sop }));
   return [...ya.filter(g => !sobra(g)), ...llegan.filter(g => !sobra(g)), ...(nueva.length ? nueva : ya.filter(sobra))];
 };
@@ -57,7 +59,7 @@ function subida(id, seq, niveles = NIVELES) {
     if (antes) q = { ...q, espiritu: q.espiritu.filter(x => x.de === 'misiones' || (b.clase === 'Huntress' && x.de === 'Amanecer envolvente')), pctEspiritu: [], efi: [], ...(b.clase === 'Huntress' ? {} : { masEfi: [] }) };
     // Si la que hace el papel de otra ya iba en el plan, se cuenta una vez: en los primeros niveles, los Guerreros del cetro hacen de Pirómanos
     const papel = q.plan.map(g => n < llega(g.t) && (otra[g.t] || {}).t);
-    const plan = antes ? [{ t: b.clase === 'Warrior' ? 'estandarte' : 'enjambre', sop: [] }].filter(g => n >= llega(g.t)) : (n < CUARTO ? q.plan : haciaMapas(b, n)).flatMap(g => {
+    const plan = antes ? [{ t: b.clase === 'Warrior' ? 'estandarte' : 'enjambre', sop: [] }].filter(g => n >= llega(g.t)) : (n < CUARTO ? q.plan : haciaMapas(id, b, n)).flatMap(g => {
       const de = otra[g.t], p = n < llega(g.t) && (de && n < de.desde ? de.antes : de), t = (p && p.t) || g.t; if (n < (p && p.es ? PRIMERA : llega(t)) || papel.includes(g.t)) return [];
       return [{ ...g, t, ...(p && p.es ? { es: p.es, en: p.en, reserva: p.reserva / TROPAS[t].coste } : {}), sop: g.sop.length ? elige(n < CUARTO ? (b.sube || {})[t] || sube(t) : g.sop, tramo) : [] }];
     });
