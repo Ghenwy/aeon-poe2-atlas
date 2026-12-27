@@ -15,7 +15,7 @@ const BASES = {}; for (const f of archivos('bases')) for (const b of Object.valu
 const UNICOS = {}, media = x => x ? x.match(/\d+/g).slice(0, 2).reduce((s, n) => s + n / 2, 0) : 0; // refuerza: cuánto sube el propio único lo que protege su base, a media tirada
 for (const f of archivos('uniques')) for (const [, t] of lee(f).matchAll(/\[\[\n([\s\S]*?)\]\]/g)) {
   const [en, ...l] = t.trim().split('\n'), v = String(l.filter(x => /^Version: /.test(x)).length), vale = x => { const m = x.match(/^\{version:([\d,]+)\}/); return !m || m[1].split(',').includes(v); }, limpio = x => x.replace(/^(\{[^}]*\})+/, '');
-  const base = l.filter(vale).map(limpio).find(x => BASES[x]), pide = l.map(x => x.match(/^(?:Requires Level |LevelReq: )(\d+)/)).find(Boolean); if (base) UNICOS[en] = { en, base, nivel: Math.max(BASES[base].nivel, pide ? +pide[1] : 1), refuerza: media(l.filter(vale).map(limpio).find(x => /^\(\d+-\d+\)% increased (Armour|Evasion|Energy)/.test(x))) };
+  const base = l.filter(vale).map(limpio).find(x => BASES[x]), pide = l.map(x => x.match(/^(?:Requires Level |LevelReq: )(\d+)/)).find(Boolean); if (base) UNICOS[en] = { en, base, esbirros: l.filter(vale).some(x => /\{tags:[^}]*\bminion\b/.test(x)), nivel: Math.max(BASES[base].nivel, pide ? +pide[1] : 1), refuerza: media(l.filter(vale).map(limpio).find(x => /^\(\d+-\d+\)% increased (Armour|Evasion|Energy)/.test(x))) };
 }
 const precio = en => { const p = PRECIOS.objetos[en]; return p ? { div: p.div, texto: cuesta(p) } : null; };
 // Una suma de precios en divinos, en la moneda en que se paga. El cambio es el del día de la lista

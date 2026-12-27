@@ -81,8 +81,8 @@
   },
   "Brutus' Lead Sprinkler": {
    "div": 0.401,
-   "caos": 10,
-   "ex": 143,
+   "caos": 10.1,
+   "ex": 151,
    "base": "Morning Star",
    "nivel": 46,
    "enVenta": 4875
@@ -101,12 +101,12 @@
    "ex": 6150
   },
   "Chober Chaber": {
-   "div": 0.0028,
-   "caos": 0.0698,
-   "ex": 1,
+   "div": 0.00254,
+   "caos": 0.0637,
+   "ex": 0.958,
    "base": "Leaden Greathammer",
    "nivel": 33,
-   "enVenta": 8569
+   "enVenta": 8811
   },
   "Crown of Eyes": {
    "div": 0.201,
@@ -165,8 +165,8 @@
   },
   "Hand of Weeping Black": {
    "div": 0.0084,
-   "caos": 0.209,
-   "ex": 3,
+   "caos": 0.211,
+   "ex": 3.17,
    "base": "Rattling Sceptre",
    "nivel": 26,
    "enVenta": 806
@@ -219,8 +219,8 @@
   },
   "Marohi Erqi": {
    "div": 0.0401,
-   "caos": 1,
-   "ex": 14.3,
+   "caos": 1.01,
+   "ex": 15.1,
    "base": "Totemic Greatclub",
    "nivel": 60,
    "enVenta": 2456
@@ -232,6 +232,14 @@
    "base": "Thawing Charm",
    "nivel": 12,
    "enVenta": 3341
+  },
+  "Pale Sovereign's Demand": {
+   "div": 29,
+   "caos": 719,
+   "ex": 10400,
+   "base": "Diamond",
+   "nivel": 0,
+   "enVenta": 10000
   },
   "Primate Idol": {
    "div": 0.528,
@@ -312,8 +320,8 @@
   },
   "Sylvan's Effigy": {
    "div": 0.028,
-   "caos": 0.698,
-   "ex": 10,
+   "caos": 0.703,
+   "ex": 10.6,
    "base": "Stoic Sceptre",
    "nivel": 78,
    "enVenta": 8533
@@ -340,12 +348,12 @@
    "enVenta": 2298
   },
   "The Hammer of Faith": {
-   "div": 0.28,
-   "caos": 6.98,
-   "ex": 100,
+   "div": 0.239,
+   "caos": 6,
+   "ex": 90.3,
    "base": "Giant Maul",
    "nivel": 65,
-   "enVenta": 2894
+   "enVenta": 3174
   },
   "The Hollow Mask": {
    "div": 0.00074,
@@ -381,8 +389,8 @@
   },
   "Trenchtimbre": {
    "div": 0.0196,
-   "caos": 0.488,
-   "ex": 7,
+   "caos": 0.492,
+   "ex": 7.4,
    "base": "Spiked Club",
    "nivel": 16,
    "enVenta": 2456

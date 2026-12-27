@@ -2,6 +2,17 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Una joya de 29 divinos que no daba lo que decíamos
+
+### Guías
+
+- **La Exigencia del Soberano pálido no daba lo que decíamos.** Es la joya de 29 orbes divinos que ponemos como meta. Lo mejor que tiene pide siete piezas con mejoras de esbirros, y con el equipo de las guías llevas seis: así sube un 5 % como mucho, no el 23 % que ponía. Con otro anillo raro del Génesis en lugar del Anillo del agarre eterno ya son siete, y da entre un 6 y un 26 %. En [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#exigencia) está qué piezas cuentan. Además, la afinidad que buscas se llama en el juego «de liderazgo superior», no «mayor».
+- «Qué mejora sube más» lleva al lado lo que costaba cada mejora que se compra hecha.
+
+### Portal · 0.17.3
+
+- La portada y el optimizador llevan las cuentas nuevas.
+
 ## 27-12-2026 · Lo que atraviesa tu escudo, y otra gema de linaje
 
 ### Guías

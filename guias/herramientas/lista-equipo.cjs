@@ -28,6 +28,9 @@ const HUECO = { 'Mano principal': 'Weapon1', Casco: 'Helm1', Armadura: 'BodyArmo
 const etiquetas = q => Object.entries(q).flatMap(([k, l]) => Array.isArray(l) && k !== 'plan' ? l.map(x => ({ k, ...x })) : []), de = (t, en) => Object.keys(t).filter(k => t[k] === en), enEtapa = (l, e) => Array.isArray(l) ? l : (l || {})[e] || [];
 /* Desde qué nivel se lleva una pieza: el que dice la guía, el que pide el objeto o, si sale del Árbol del Génesis, el de los mapas, que es donde están las fisuras */
 const esGenesis = o => !!o.base && / Wombgift$/.test(o.base[0]), esCetro = o => /^Cetro/.test(o.es), pide = o => Math.max(o.desde || 1, o.u ? O.unico(o.u).nivel : 1, esGenesis(o) ? 65 : 1, o.base && O.BASES[o.base[0]] ? O.BASES[o.base[0]].nivel : 1);
+/* ¿Trae un modificador con la etiqueta de esbirros? Es lo que cuenta la Afinidad de liderazgo de la Exigencia del Soberano pálido. Entre las raras, el cetro, el casco y el amuleto, por los niveles, y lo del Árbol del Génesis.
+   Los Huesos de Ullr, la eficiencia de reserva de esbirros y lo que dice «aliados en tu presencia» no la llevan */
+const deEsbirros = o => o.u ? O.unico(o.u).esbirros : /^(Helm1|Amulet1)$/.test(o.inv) || esCetro(o) || esGenesis(o);
 // La pieza que toca a un nivel. Antes de que caiga la base de un cetro sirve cualquier otro
 const toca = (o, nivel) => nivel >= pide(o) ? o : o.antes ? (nivel >= pide(o.antes) ? o.antes : null) : esCetro(o) ? { ...o, es: 'Cetro raro', base: undefined } : null;
 // Un nombre que valga para todas las etapas: «Raro con +2 a esbirros» es un casco raro, y los niveles los dice su etapa
@@ -119,4 +122,4 @@ function paraFiltro(listas) {
   };
 }
 const niveles = Object.fromEntries(Object.entries(NIVELES).map(([clase, inv]) => [clase, O.tramos(inv, 'nivel').map(({ o, a, afijo }) => ({ o, n: a, afijo }))]));
-module.exports = { UNICO, ENGARCE, ETAPA, ETAPAS, toca, lista, inventario, paraFiltro, niveles };
+module.exports = { UNICO, ENGARCE, ETAPA, ETAPAS, toca, deEsbirros, lista, inventario, paraFiltro, niveles };
