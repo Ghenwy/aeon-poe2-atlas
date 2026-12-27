@@ -140,14 +140,14 @@ def comprobar_nivel(t, reducido):
 def comprobar_portada(t, reducido):
     t.locator('.escena.lista').wait_for()
     assert not t.evaluate("performance.getEntriesByType('resource').some(r=>/\\/(escarcha|lobo|avispa)\\d_/.test(r.name))"), 'La portada carga modelos que no usa'
-    ejercitos = t.evaluate("""Object.values(ATLAS.builds).filter(b => b.campana !== null && b.andando !== null && b.jefe !== null)
+    ejercitos = t.evaluate("""Object.values(ATLAS.builds).filter(b => ['campana', 'andando', 'grupo', 'jefe'].every(k => b[k] !== null))
         .map(b => [b.n, b.ejercito.final.filas.reduce((s, f) => s + (f.t === 'osamenta' ? 0 : f.uds), 0)])""")
-    assert t.locator('#tablas li').count() == 3 * len(ejercitos)
-    # Donde no caben las tres listas, sale una y se elige cuál
-    una = t.viewport_size['width'] <= 1000
-    assert t.locator('#tablas ol:visible').count() == (1 if una else 3)
+    assert t.locator('#tablas li').count() == 4 * len(ejercitos)
+    # Donde no caben las cuatro listas, sale una y se elige cuál
+    una = t.viewport_size['width'] <= 1200
+    assert t.locator('#tablas ol:visible').count() == (1 if una else 4)
     if una:
-        t.locator('#medida button', has_text='Contra jefes').click()
+        t.locator('#medida button', has_text='Jefes').click()
         t.locator('#tablas .jefe').wait_for()
         assert t.locator('#tablas ol:visible').count() == 1
     # El ejército se levanta solo al poco de abrir. Después, la flecha los enseña todos y vuelve al primero.
