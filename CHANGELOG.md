@@ -10,7 +10,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Portal · 0.17.6
 
-- Solo cambian las guías.
+- En el móvil, el título del bestiario tapa menos a las criaturas.
 
 ## 27-12-2026 · Dónde ponerte para que tu ejército pegue todo lo que puede
 
