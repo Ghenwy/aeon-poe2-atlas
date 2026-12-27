@@ -1,12 +1,13 @@
 # Portal AEON
 
-La portada de la web, con el bestiario y la guía visual. Abre `index.html` con doble clic. **La identidad visual se aprobó el 24-12-2026 y desde el 26-12-2026 es la de todo AEON.**
+La portada de la web, con los filtros, el bestiario y la guía visual. Abre `index.html` con doble clic. **La identidad visual se aprobó el 24-12-2026 y desde el 26-12-2026 es la de todo AEON.**
 
 HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para añadir criaturas o clases, lee [AMPLIAR.md](AMPLIAR.md).
 
 | Página | Qué enseña |
 |---|---|
-| `index.html` | Siete preguntas del jugador, un ejército para levantar, todos ordenados por daño, el árbol por clases, los filtros y PathFinder |
+| `index.html` | Un ejército para levantar, un camino según por dónde vas, las nueve clases, cada herramienta con su foto y sus tres pasos, y los que más matan |
+| `filtros.html` | El filtro de cada clase, cómo se pone y qué significa cada color |
 | `bestiario.html` | Cuarenta y una fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
 | `guia-visual.html` | Todas las piezas dibujadas, con la clase que lleva cada una. Color, luz, letra, superficies, datos, lo que va encima del juego y reglas de arte |
 | `404.html` | La que sirve GitHub cuando una dirección no existe |
@@ -37,7 +38,7 @@ El portal no guarda cifras propias. Si cambia la fuente, cambia la portada.
 | Lo que ya has recogido, tu ejército y tu nivel | El navegador del jugador, donde lo guardan PathFinder, el optimizador y las guías. No sale de ahí |
 | Colores del botín | Los filtros de `filtros/1.0.3a/invocador/` |
 
-Unas pocas cuentas van escritas en `index.html`, como «Diez ejércitos de Bruja». Si dejan de ser verdad, falla `npm test` y dice cuál.
+Los ejércitos de cada clase y los que más matan los escribe `js/portada.js` con esos datos. Lo poco que va escrito a mano en `index.html`, como «Nueve clases», lo vigila `npm test`.
 
 ## Archivos
 
@@ -47,7 +48,7 @@ Unas pocas cuentas van escritas en `index.html`, como «Diez ejércitos de Bruja
 - Un programa de la gráfica no se puede usar hasta que se cumple su `lista`. La primera visita tarda en prepararlos, y esperarlos ahí mismo dejaba la página sin responder.
 - `js/talla.js`: el árbol que va tallado en el muro. `js/datos-escenas.js`: las imágenes de las escenas, porque con doble clic el navegador no deja leerlas sueltas.
 - `js/ejercito.js`: nombre, luz y retrato de cada tropa, y el reparto del Espíritu. Es el mismo reparto de `guias/herramientas/ejercito.cjs`.
-- `js/mando.js`: el panel y el orbe. `js/portada.js`: el resto de la portada. Con `?e=bruja-zombis` empieza por ese ejército. Sin nada, por el tuyo: el último que miraste al poner tu nivel en una guía o al leer tu registro en el optimizador. El botón te lleva a su ficha «A tu nivel».
+- `js/mando.js`: el panel y el orbe. `js/portada.js`: el resto de la portada. Los tres caminos de «¿Por dónde vas?» están escritos en `index.html`; aquí se elige cuál se ve y se dibuja la línea. Con `?e=bruja-zombis` empieza por ese ejército. Sin nada, por el tuyo: el último que miraste al poner tu nivel en una guía o al leer tu registro en el optimizador. El botón te lleva a su ficha «A tu nivel».
 - `js/legion.js`: la escena. Se monta con `Legion.montar(caja, { plan })`, se cambia con `escena.formar(plan)` y se cuenta con `escena.poner({ piromanos: 5 })`. Una tropa sin figura sale como una llama con el color de su familia. La luz de cada líder está en `LIDERES`, y el sitio de cada uno cuando salen juntos, en `JUNTOS`. Dibuja con la gráfica, a través de un pincel que entiende las órdenes 2D que usa la escena: `drawImage`, giros, escalas y recortes rectos.
 - `js/coleccion.js`: fichas, poses y efectos del bestiario, y el giro. Cada criatura tiene en `img/legion/gira/` una hoja con sus 36 lados, que solo se descarga al girarla.
 - `js/arbol.js`: el árbol de la portada y los sellos de ascendencia.
@@ -67,6 +68,8 @@ El archivo de origen es el `data.json` de [poe2-skilltree-export](https://github
 Si cambia un render de la nave o la ilustración de PathFinder, `node portal/herramientas/datos-escenas.mjs` rehace `js/datos-escenas.js`.
 
 Los emblemas de los temas, `img/ui/tema-*.webp`, son recortes de nuestras figuras. `python portal/herramientas/emblemas.py` los rehace.
+
+Si cambia el aspecto del optimizador o de PathFinder, `python portal/herramientas/ventanas.py` rehace sus fotos de la portada, `img/ventanas/`. Usa un navegador vacío y ejemplos puestos a mano: nunca los datos de un jugador.
 
 Si cambia el aspecto de una cabecera, `python -B portal/herramientas/tarjetas.py` rehace `img/tarjetas/`, la imagen que sale al pegar un enlace, y `img/icono.png`. Al montar la web, cada página recibe la que se llama como ella.
 
