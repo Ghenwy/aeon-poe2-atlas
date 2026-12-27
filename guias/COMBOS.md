@@ -42,7 +42,8 @@ Un cetro malo que solo sirve para levantarlos. El 27-12-2026 había en poe.ninja
 | | |
 |---|---|
 | Mano de lágrimas negras | Cetro, nivel 26. Levantar zombi no gasta cadáver ni carga, los zombis salen siempre potenciados y duran para siempre. No tiene Espíritu ni da niveles. [Dato] |
-| El truco | Va en el segundo set de armas. Asigna Levantar zombi a ese set: al usarla, cambias de arma sin tocar nada. Levantas los que caben y vuelves a tu cetro. Que siguen en pie lo dicen 40 personajes que tienen otro cetro delante |
+| El truco | Va en el segundo set de armas. Pasas a él, levantas los que caben y vuelves a tu cetro. Que siguen en pie lo hacen pensar 40 personajes que tienen otro cetro delante |
+| La gema | Activada en los dos sets. Con los lobos de Acometida, varios jugadores cuentan en el foro oficial que se van al cambiar si su gema está en uno solo, y que se quedan si está en los dos ([hilo](https://www.pathofexile.com/forum/view-thread/3897951), de antes de la 1.0). Con zombis no lo ha contado nadie. [Jugando] |
 | El mazo | Fíjalo en los dos sets, con clic derecho sobre el «I» que lleva encima en el inventario, y los zombis saldrán con sus niveles. Es lo que explica Maxroll para el cetro |
 | Las demás tropas | Solo en el set I, que es donde está el Espíritu del cetro. Al cambiar se van, y vuelven contigo. [Jugando] |
 | Umbilicus Immortalis | Cinturón, nivel 24. Tus esbirros no muertos no pueden morir, y tu frasco de vida también los cura. Pegan un 5 % menos por cada 5 % de vida que les falte. [Dato] Para subir y para los primeros mapas; luego gana un cinturón del Génesis con +2 |
@@ -228,7 +229,7 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 ## Qué mirar en el juego
 
 1. Con el Magus y los Espíritus encolerizados activados, anda sin lanzar nada. ¿Salen calaveras?
-2. Levanta zombis con la Mano en el segundo set de armas y vuelve al primero. ¿Siguen en pie? ¿Les sube el nivel? Y al cambiar de zona, ¿siguen contigo?
+2. Levanta zombis con la Mano en el segundo set de armas y vuelve al primero. ¿Siguen en pie con la gema activada en los dos sets? ¿Y con ella solo en el segundo? ¿Les sube el nivel? Y al cambiar de zona, ¿siguen contigo?
 3. Con el Umbilicus puesto, ¿un zombi a punto de morir aguanta? ¿Cuánto tarda en volver a pegar bien?
 4. Con Furia III, ¿el enjambre muestra Furia?
 5. Con el Chamán, ata dos animales distintos y ponles Congregación. ¿Sube el daño en la ficha al sacar el segundo?
