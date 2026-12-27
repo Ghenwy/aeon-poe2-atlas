@@ -313,7 +313,7 @@ test('lo que se engarza hasta el acto 3 ya se puede tallar en el acto 3', () => 
 });
 test('cada guía explica de dónde sale todo su Espíritu', () => {
   let vistas = 0;
-  for (const p of paginas) for (const [, tabla] of lee(p).matchAll(/De dónde sale ese Espíritu<\/h4>\s*(<table[\s\S]*?<\/table>)/g)) {
+  for (const p of paginas) for (const [, tabla] of lee(p).matchAll(/De dónde sale el Espíritu<\/h4>\s*(<table[\s\S]*?<\/table>)/g)) {
     const suma = t => [...t.matchAll(/<tr>[\s\S]*?<\/tr>/g)].map(([f]) => [...f.matchAll(/<td>([\d.·]+)<\/td>/g)].map(x => +x[1].replace('.', '').replace('·', 0))).filter(f => f.length).reduce((a, f) => a.map((x, i) => x + f[i]), [0, 0, 0]);
     assert.deepEqual(suma(tabla.match(/<tbody>[\s\S]*<\/tbody>/)[0]), suma(tabla.match(/<tfoot>[\s\S]*<\/tfoot>/)[0]), p); vistas++;
   }

@@ -79,7 +79,7 @@ const ETAPAS = Object.keys(ETAPA), porEtapas = (filas, pie = '') => `<table clas
 function espiritu(b, C) {
   const cuanto = (e, k) => b.fuentes[e].filter(x => x.de === k).reduce((s, x) => s + x.n, 0), f = b.ev.ejercito.final.filas, ultima = f[f.length - 1], tropa = h(ultima.es.replace(/^Espectro: /, ''));
   const filas = [...new Set(ETAPAS.flatMap(e => b.fuentes[e].map(x => x.de)))].map(k => { const t = C.ESPIRITU[k]; if (!t) throw Error('Falta explicar de dónde sale el Espíritu de ' + k); return [h(t[0]), t[1], ETAPAS.map(e => cuanto(e, k) || '·')]; });
-  return `<h4>De dónde sale ese Espíritu</h4>
+  return `<h4>De dónde sale el Espíritu</h4>
 ${porEtapas(filas, `<tfoot><tr><th scope="row">Total</th>${ETAPAS.map(e => `<td>${num(b.ev.ejercito[e].espiritu)}</td>`).join('')}</tr></tfoot>`)}
 <p class="nota">${b.resto ? `Si te falta, lleva menos unidades de ${tropa}: las demás tropas se pagan antes.` : `Si te falta, deja para el final la última de la lista, ${tropa}.`} Y si el juego no te deja activar una gema aunque te sobre Espíritu, ${b.t.equipo.some(o => o.inv === 'Offhand2') ? 'abre el panel de habilidades y déjala solo en el set de armas I. En el II va la Mano de lágrimas negras, que no tiene Espíritu.' : 'mira el cetro. Tiene que estar en los dos sets de armas: en el inventario, haz clic derecho sobre el «I» que lleva encima.'}</p>`;
 }
@@ -148,8 +148,9 @@ ${aTuNivel(b)}
 ${temas([
     tema(`${b.id}-jugar`, 'jugar', 'Cómo se juega', 'Dónde ponerte, qué cambia en mapas y con los jefes, y sus puntos débiles.', jugar(b)),
     tema(`${b.id}-gemas`, 'gemas', 'Gemas', `${h(tropasDe(b))}, cada una con sus asistencias.`, gemasDe(b)),
-    tema(`${b.id}-equipo`, 'equipo', 'Equipo', `Qué llevar en campaña, en mapas y al final${b.lista.final.total ? `. Terminado sumaba ${b.lista.final.total.texto}, sin las piezas raras` : ''}.`, equipoPorEtapa(b, C, filtro(C, b.cl)) + '\n' + mejoras(b)),
-    b.dinero && tema(`${b.id}-dinero`, 'botin', 'Con cuánto dinero', DINERO.resumen(b), DINERO.dinero(b)),
+    tema(`${b.id}-equipo`, 'equipo', 'Equipo', `Qué llevar en campaña, en mapas y al final${b.lista.final.total ? `. Terminado sumaba ${b.lista.final.total.texto}, sin las piezas raras` : ''}.`, equipoPorEtapa(b, C, filtro(C, b.cl))),
+    // En qué gastar lo siguiente. Los presupuestos, por ahora, solo los tiene la Bruja
+    b.dinero ? tema(`${b.id}-dinero`, 'botin', 'Con cuánto dinero', DINERO.resumen(b), DINERO.dinero(b) + '\n' + mejoras(b)) : mejoras(b) && tema(`${b.id}-dinero`, 'botin', 'Qué mejorar después', 'Con el ejército terminado, qué sube más el daño y cuánto cuesta lo que se compra hecho.', mejoras(b)),
     tema(`${b.id}-arbol`, 'arbol', 'Árbol y ascendencia', `${b.ruta.length} pasivas en orden, sobre el mapa, y los pasos de ${h(b.asc)}.`, arbolDe(b)),
     b.hay && tema(`${b.id}-ejercito`, 'ejercito', 'Tu ejército', 'Cuántos llevas de cada en campaña, en mapas y al final, y si vas bien para tu nivel.', ejercito(b, C)),
     b.hay && tema(`${b.id}-espiritu`, 'espiritu', b.atr ? 'Espíritu y atributos' : 'Espíritu', `De dónde sale cada punto: ${num(e.campana.espiritu)} de Espíritu en campaña, ${num(e.mapas.espiritu)} en mapas y ${num(e.final.espiritu)} al final.`, sostener(b, C)),

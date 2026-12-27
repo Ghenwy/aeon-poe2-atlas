@@ -24,7 +24,16 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **«Tu ejército» y «Espíritu y atributos» van por separado**: cuántos llevas, por un lado, y de dónde sale para pagarlos, por otro.
 - «Cómo se juega» empieza por dónde ponerte, los mapas y los jefes. La campaña entera va plegada: lo que toca a tu nivel ya lo dice la ficha de arriba.
 - Lujuria de Arakaali y Fervor se explican una sola vez, en [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#lujuria). Cada guía dice solo en qué hueco van.
-- En el móvil, las explicaciones de «De dónde sale ese Espíritu» y de otras tablas llegaban hasta el borde de su cuadro, y la tabla del equipo de referencia se cortaba. Ya caben.
+- En el móvil, las explicaciones de «De dónde sale el Espíritu» y de otras tablas llegaban hasta el borde de su cuadro, y la tabla del equipo de referencia se cortaba. Ya caben.
+
+### PathFinder
+
+- **«Cómo funciona», justo debajo del título de [PathFinder](https://ghenwy.github.io/aeon-poe2-atlas/pathfinder/)**: en la web, o con el Companion encima del juego, paso a paso y con la descarga al lado. Antes estaba al final, después de seis pantallas de móvil.
+- Al leer tu registro, la página contesta siempre a la vista: qué ha marcado, si no hay nada nuevo o si ese archivo no era.
+
+### Portal · 0.22.0
+
+- Los pasos del Companion dicen también que pongas el juego en ventana sin bordes.
 
 ## 27-12-2026 · Una portada para saber por dónde empezar
 
