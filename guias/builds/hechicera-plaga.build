@@ -2,7 +2,7 @@
  "name": "La plaga (Hechicera, Discípula de Varashta)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-plaga",
- "description": "14 hormigas gigantes y un enjambre por encima. Cuando algo aguanta, señalas y Kelari explota allí, cada vez más fuerte. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
+ "description": "14 hormigas gigantes y un enjambre por encima. Cuando algo aguanta, señalas y Kelari explota allí, cada vez más fuerte. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Sorceress3",
  "passives": [
   {

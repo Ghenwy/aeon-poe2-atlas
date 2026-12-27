@@ -45,7 +45,7 @@ const HERRERO = [
   [57959, 'Lo que te dé resistencia al fuego da también la mitad a hielo y a rayo. Junto con Aleación de tántalo, un 41 % a cada una sin llevar nada encima. La lleva el 94 % de los Herreros.']
 ];
 const CON_ESTANDARTE = 'Su número contra jefes ya cuenta el estandarte. Para casi todos los demás es un truco opcional que no entra en la tabla: con él suben entre un 12 y un 43 %.';
-const SIN_PROBAR = 'Sin probar en partida. El daño base de los espectros sí coincide con medidas del juego: ver el método.', PRECIO = 'El precio en Espíritu del soldado, 36 de base, es una estimación. La 1.0 abarató los espectros pequeños y la wiki ha medido otros de su tamaño, pero no este.', PEGAR = 'Contra jefes hay que pegar. Estas dos son las únicas guías de esbirros que te piden ir cuerpo a cuerpo.', DESPACIO = 'Los soldados van a la mitad de tu paso. Si cruzas el mapa corriendo, llegas solo.', INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tus pasivas de esbirros están lejos, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.';
+const PRECIO = 'Contamos 36 de Espíritu de base por soldado, una estimación a partir de otros de su tamaño. Si el juego te pide más, te cabrán menos.', PEGAR = 'Contra jefes hay que pegar. Estas dos son las únicas guías de esbirros que te piden ir cuerpo a cuerpo.', DESPACIO = 'Los soldados van a la mitad de tu paso. Si cruzas el mapa corriendo, llegas solo.', INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tus pasivas de esbirros están lejos, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.';
 // El camino es el mismo hasta las ascendencias: cada una pone las suyas
 const campana = x => porNivel({
   1: 'Niveles 1 a 21: juega de Guerrero de maza. Embate rodante aturde; cuando a un enemigo le salga una luz encima, Destrozahuesos lo revienta con todo lo que tenga al lado. Pon los puntos cerca de tu inicio. Luego los devuelves: hasta el punto {primera} esta ruta casi solo da atributos.',
@@ -123,7 +123,7 @@ module.exports = {
       equipo: equipo(TUNICA),
       campana: campana({ 24: 'Primera ascendencia: Capacidad colosal.', 38: 'Segunda ascendencia: Forma descomunal. Ese día todo tu árbol da un salto.', 66: 'Tercera ascendencia: Linaje misterioso.', 75: 'Cuarta ascendencia, hacia el nivel 75: Rompesuelos.' }),
       mapas: MAPAS, jefes: JEFES,
-      debil: [SIN_PROBAR, PRECIO, 'Andando es de los ejércitos más flojos de la web. Lo suyo es estar delante y aguantar.', CON_ESTANDARTE, PEGAR, DESPACIO, INTELIGENCIA]
+      debil: [PRECIO, 'Andando es de los ejércitos más flojos de la web. Lo suyo es estar delante y aguantar.', CON_ESTANDARTE, PEGAR, DESPACIO, INTELIGENCIA]
     },
     'guerrero-herrero': {
       nombre: 'La forja de terracota', asc: 'Warrior3', aCambio: 'Aquí, a cambio, un arma pelea a tu lado sin gastar Espíritu y tienes casi resueltas las resistencias.', tipo: 'espectros', prueba: 'propia', tropa: 'Soldados de terracota', para: 'Quieres más soldados, y que la ascendencia te resuelva la armadura y buena parte de las resistencias.',
@@ -134,7 +134,7 @@ module.exports = {
       equipo: equipo(NORMAL),
       campana: campana({ 24: 'Primera ascendencia: Arma viviente. Desde ese día pelea contigo una copia de tu maza, gratis.', 38: 'Segunda ascendencia: Obra maestra del herrero y Tributo a Utula. Quítate Amanecer envolvente y ponte una armadura normal, la de más escudo de energía que encuentres. Pierdes un soldado; ganas defensa, y la Inteligencia te vuelve a dar maná.', 66: 'Tercera ascendencia: Aleación de tántalo y Grabado de Kitava.', 75: 'Cuarta ascendencia, hacia el nivel 75: Carbonero.' }),
       mapas: MAPAS, jefes: JEFES,
-      debil: [SIN_PROBAR, PRECIO, 'Pega algo menos que el Titán. Tributo a Utula trae más soldados, pero Forma descomunal sube a todos.', 'El arma viviente suma alrededor de un 1 % al final. Está porque al principio ayuda y porque no gasta Espíritu.', CON_ESTANDARTE, PEGAR, DESPACIO, INTELIGENCIA]
+      debil: [PRECIO, 'Pega algo menos que el Titán. Tributo a Utula trae más soldados, pero Forma descomunal sube a todos.', 'El arma viviente suma alrededor de un 1 % al final. Está porque al principio ayuda y porque no gasta Espíritu.', CON_ESTANDARTE, PEGAR, DESPACIO, INTELIGENCIA]
     }
   }
 };

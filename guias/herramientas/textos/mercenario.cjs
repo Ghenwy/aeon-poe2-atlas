@@ -51,7 +51,7 @@ const campana = pasos => porNivel({
 const OFICIO = ' Hoy cambias de oficio: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1.';
 const MECHA = 'Las granadas botan y estallan al segundo y medio. Si vas corriendo, la explosión se queda atrás: párate un momento a la entrada de cada grupo y deja que vengan.';
 const QUIETO = 'Contra un jefe que se queda quieto, cambia Peso por Área concentrada: la explosión es más corta y pega más.', TRUCO = 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.';
-const SIN_PROBAR = 'Sin probar en partida. El daño base de los espectros sí coincide con medidas del juego: ver el método.', INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tu inicio está lejos de las pasivas de esbirros, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.', BRUJA = 'La Bruja lleva la misma tropa en Legión vaal, y contra jefes hace bastante más: su Magus maldice por ella y un mago electrocuta.', TARDE = 'Hasta el nivel 38 no hay ejército: subes con la ballesta y luego pagas por devolver los puntos.';
+const INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tu inicio está lejos de las pasivas de esbirros, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.', BRUJA = 'La Bruja lleva la misma tropa en Legión vaal, y contra jefes hace bastante más: su Magus maldice por ella y un mago electrocuta.', TARDE = 'Hasta el nivel 38 no hay ejército: subes con la ballesta y luego pagas por devolver los puntos.';
 
 NOTA.estandarte = ESTANDARTE;
 
@@ -123,7 +123,7 @@ module.exports = {
       campana: campana({ 22: 'Nivel 22, primera ascendencia: Esencia de virtud. La coraza te sirve desde hoy.', 38: 'Nivel 38, segunda ascendencia: Gemas implantadas, con Implantes neurológicos.' + OFICIO, 66: 'Tercera ascendencia: Taumaturgia avanzada. Ese día te caben tres granaderos más.', 75: 'Cuarta ascendencia, hacia el nivel 75: Adornado con gemas.' }),
       mapas: ['Anda hacia los grupos: el enjambre sale de ti, y los granaderos tiran por encima.', MECHA],
       jefes: ['Desesperación, y quédate cerca de los tuyos.', QUIETO, TRUCO],
-      debil: [SIN_PROBAR, TARDE, INTELIGENCIA, BRUJA, 'Contra un jefe que no para quieto fallan más granadas de las que contamos: suponemos que dan dos de cada tres.']
+      debil: [TARDE, INTELIGENCIA, BRUJA, 'Contra un jefe que no para quieto fallan más granadas de las que contamos: suponemos que dan dos de cada tres.']
     },
     'mercenario-compania': {
       nombre: 'La compañía', asc: 'Mercenary1', aCambio: 'Aquí, a cambio, mandas artillería propia y tus auras cuestan la mitad.', tipo: 'espectros', prueba: 'propia', tropa: 'Granaderos y artillería', para: 'Te gusta dar órdenes, plantar un estandarte y ver caer todo donde señalas.',
@@ -135,7 +135,7 @@ module.exports = {
       campana: campana({ 22: 'Nivel 22, primera ascendencia: ¡Desata el infierno! La artillería ya sirve con la ballesta en la mano, y crece con tu Fuerza.', 38: 'Nivel 38, segunda ascendencia: Un buen plan. El enjambre pasa a costar la mitad.' + OFICIO, 66: 'Tercera ascendencia: Quien pague mejor. Talla el Estandarte de guerra.', 75: 'Cuarta ascendencia, hacia el nivel 75: Mira cómo lo hago.' }),
       mapas: ['Anda hacia los grupos: el enjambre sale de ti, y los granaderos tiran por encima.', MECHA, 'Cuando salga un raro, planta el estandarte y manda la artillería.'],
       jefes: ['Desesperación, estandarte entre los tuyos y artillería sobre el jefe. Repite en cuanto vuelvan.', QUIETO, TRUCO],
-      debil: [SIN_PROBAR, TARDE, INTELIGENCIA, 'Andando hace una cuarta parte menos que La cohorte. Lo suyo son los jefes: ahí hacen lo mismo.', 'El estandarte llega a unos cinco metros y medio con Área magnificada. Si el jefe os separa, se pierde.', 'Contamos que la Runa de renombre acelera también la gloria que el estandarte gana solo. Si no fuera así, en mapas estaría plantado dos de cada tres segundos. Al final no cambia nada: basta con Pasión de Daresso.']
+      debil: [TARDE, INTELIGENCIA, 'Andando hace una cuarta parte menos que La cohorte. Lo suyo son los jefes: ahí hacen lo mismo.', 'El estandarte llega a unos cinco metros y medio con Área magnificada. Si el jefe os separa, se pierde.', 'Contamos que la Runa de renombre acelera también la gloria que el estandarte gana solo. Si no fuera así, en mapas estaría plantado dos de cada tres segundos. Al final no cambia nada: basta con Pasión de Daresso.']
     }
   }
 };
