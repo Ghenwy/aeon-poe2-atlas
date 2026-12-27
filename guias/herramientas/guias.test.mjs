@@ -582,3 +582,8 @@ test('quien pega cuerpo a cuerpo sabe qué gema cambiar para los grupos, y quien
   }
   assert.ok(con >= 14, `${con}`);
 });
+test('de Legión vaal a Frost Thunder, cada mago de más gana contra grupos y pierde contra jefes, y los extremos son los de la tabla de la clase', () => {
+  const h = lee('clases/bruja.html'), filas = [...h.split('id="bruja-frost-thunder-mezcla"')[1].split('</table>')[0].matchAll(/<tr><th scope="row">[\s\S]*?<\/tr>/g)].map(m => [...m[0].matchAll(/<td>(\d+)<\/td>/g)].map(x => +x[1])), {builds} = ventana.ATLAS;
+  assert.ok(filas.length >= 5); for (const [i, k] of [[0, 'bruja-tormenta'], [filas.length - 1, 'bruja-frost-thunder']]) assert.deepEqual(filas[i], [builds[k].andando, builds[k].grupo, builds[k].jefe], k);
+  filas.reduce((a, b) => { assert.ok(b[1] > a[1] && b[2] < a[2], `${a} y ${b}`); return b; });
+});
