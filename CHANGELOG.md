@@ -2,6 +2,19 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Dónde ponerte para que tu ejército pegue todo lo que puede
+
+### Guías
+
+- **Quédate a 4 metros o menos de lo que quieras matar.** El Enjambre voraz sale de ti y no pica más lejos: lo dice la ficha de la gema. Si juegas desde atrás, tu ejército pierde entre un 18 y un 47 % del daño, según cuál lleves; en Legión vaal, un 27 %. Con la gema al 20 % de calidad son 5 metros. Cada guía lo pone ahora al empezar «Cómo se juega», y las del Guerrero, el Mercenario y la Hechicera ya no dicen que el enjambre va por delante.
+- **La lista de espectros dice a qué paso va cada criatura, comparado contigo.** Una hormiga va un poco más deprisa que tú sin botas, un Cosechador de plaga, la mitad más, y un Soldado de terracota, a menos de la mitad. La Guardia vaal tiene dos marchas: una lenta y otra igual que la tuya.
+- **«Los que no mueren»: los zombis van a la mitad de tu paso.** La guía decía que iban delante.
+- En «No te fíes de estos» hay cuatro monstruos que otras listas ponen los primeros. Es un fallo de los datos.
+
+### Portal · 0.17.5
+
+- Solo cambian las guías.
+
 ## 27-12-2026 · Qué llevar mientras no tengas Guardias vaal
 
 ### Guías
