@@ -16,7 +16,9 @@
 .lista li::marker{color:var(--oro)}
 
 /* Índice */
-.clases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:16px}
+/* Aquí se viene a elegir: la entrada deja ver ya las primeras clases */
+@media(min-width:761px){.umbral[data-lider=todos]{min-height:clamp(380px,54svh,540px);padding-block:132px 56px}}@media(max-width:760px){.umbral[data-lider=todos]{padding-block:min(92vw,400px) 30px}}
+.clases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
 .clase{--quien:min(44%,220px);min-height:250px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px 28px 28px;border:1px solid #37453f;border-radius:3px;background:linear-gradient(#ffffff0a,transparent 90px),linear-gradient(#101918e6,#0a1010f0);box-shadow:inset 0 1px 0 #ffffff1f;color:inherit;text-decoration:none;transition:border-color var(--prende)}
 .clase h3{font:520 40px/1 var(--titulo);color:var(--oro)}
 .clase:hover{border-color:var(--laton)}.clase:hover h3{color:var(--hueso)}
