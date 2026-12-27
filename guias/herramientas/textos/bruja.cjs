@@ -1,6 +1,6 @@
 // Textos de la Bruja. Las tropas, sus asistencias y cuántas caben salen de clases/bruja.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, ninja, mob, cc, video, JOYAS, AMANECER, TIMBRE, DOLOR, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , porNivel, DELIBERA, HYRRI } = require('./comun.cjs');
 const VAULT = { t: 'poe-vault, espectros con Infernalista (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/witch/infernalist/spectre-build-guide' };
 
 /* ---------- Lo que se cuenta de cada tropa ---------- */
@@ -97,7 +97,8 @@ module.exports = {
       bastante: 'De los 100 Infernalistas con guerreros que acaban de llegar al nivel 90, la mitad pasa de 5.000 de escudo y de 2.000 de vida, y uno de cada cuatro no llega a 3.900 de escudo. El Liche va parecido: la mitad pasa de 5.700.',
       orden: [
         ['Resistencias', RESISTENCIAS + ' Al Infernalista, Carne alterada le pasa a fuego una quinta parte del hielo y del rayo: que empiece por el fuego.'],
-        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA],
+        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA + NACIENTE],
+        ATRAVIESAN,
         ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Convalecencia', CONVALECENCIA + 'Quita el Clérigo para hacerle hueco. {gema} La lleva el 71 % de los Infernalistas con enjambre.'],
         ['Un Rompecostillas', 'Un espectro que no pega: maldice a todo lo que se le acerca. En una zona de cada tres, más o menos, el enemigo pega un 60 % menos, y en otra va un 30 % más lento. Se captura en Villafrey, acto 1, con otra gema Vincular espectro. En campaña, el ejército pierde {rompe}.', '../espectros.html#rompecostillas'],

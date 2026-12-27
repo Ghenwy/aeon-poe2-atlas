@@ -1,6 +1,6 @@
 // Textos del Guerrero. Las tropas, sus asistencias y cuántas caben salen de clases/guerrero.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, cc, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, ninja, cc, video, JOYAS, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , COLATERAL, porNivel, subir } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = { t: 'Wiki de espectros de Truditoru, Soldado de terracota', u: 'https://poe2spectrewiki.com/terracotta-soldier-details/' };
 
 const NOTA = {
@@ -91,7 +91,8 @@ module.exports = {
       bastante: 'Los Titanes de la clasificación llevan otro árbol y viven de la vida: la mitad de los que acaban de llegar al nivel 90 pasa de 2.500. A ti, el escudo te da eso y más, si lo buscas en el casco, los guantes y la armadura.',
       orden: [
         ['Resistencias', RESISTENCIAS + ' Al Herrero, su ascendencia le pone una parte.'],
-        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA],
+        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA + NACIENTE],
+        ATRAVIESAN,
         ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Convalecencia', CONVALECENCIA + 'A nivel 4 solo pide 21 de Inteligencia. {gema}'],
         ['Estandarte de pavor', PAVOR + 'Cuesta otro soldado.'],

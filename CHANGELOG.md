@@ -2,6 +2,15 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Lo que atraviesa tu escudo, y otra gema de linaje
+
+### Guías
+
+- **El sangrado y el veneno atraviesan el escudo de energía**, y casi todas las guías viven de él. «Cómo aguantas tú» dice ahora qué dos viales los cortan: Sanguis Heroum, desde nivel 18, y Regalo de Arakaali, desde el 24. Cuestan unos pocos orbes exaltados. También nombra el que descongela y arranca la recarga del escudo.
+- **Lujuria de Arakaali, una gema de linaje de 4 orbes exaltados, sale en «Qué mejora sube más».** Sube entre un 5 y un 23 % los 23 ejércitos, si cada insecto del Enjambre voraz pone su propio veneno. Eso no lo hemos visto en partida: debajo de la lista dice cómo comprobarlo antes de comprarla.
+- Hemos medido las 87 gemas de linaje, las asistencias que no habíamos contado y los objetos únicos con efectos para aliados. Lo demás que compensa ya estaba en las guías.
+- Precios al día.
+
 ## 27-12-2026 · Cómo se llega hasta cada criatura
 
 ### Guías

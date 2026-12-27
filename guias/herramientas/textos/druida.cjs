@@ -39,7 +39,7 @@ const campana = pasos => porNivel({
 const TALLA = 'Nivel 22: deja el talismán por Timbre de trinchera y un cetro, ponte Amanecer envolvente, que da 100 de Espíritu, y talla Vincular espectro. {dia} Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
 const PASEO = 'Andando no lances nada. Cada habilidad tuya gasta 5 de furia, y tarda unos dos segundos en volver.';
 const CERCA = 'Desesperación y quédate cerca: lo que da tu cetro solo llega a unos 4 metros.', TRUCO = 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.';
-const SIN_VIALES = 'No llevas viales: el hielo, el sangrado y el veneno te duran lo que duran. Cuidado con las cajas fuertes.', SIN_PROBAR = 'Sin probar en partida. El daño base de los animales sí coincide con medidas del juego: ver el método.';
+const SIN_VIALES = 'No llevas viales: el hielo, el sangrado y el veneno te duran lo que duran, y los dos últimos atraviesan el escudo. Cuidado con las cajas fuertes.', SIN_PROBAR = 'Sin probar en partida. El daño base de los animales sí coincide con medidas del juego: ver el método.';
 
 module.exports = {
   NOTA, ANTES,

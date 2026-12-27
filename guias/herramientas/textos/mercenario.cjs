@@ -1,6 +1,6 @@
 // Textos del Mercenario. Las tropas, sus asistencias y cuántas caben salen de clases/mercenario.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir, DELIBERA, HYRRI } = require('./comun.cjs');
+const { REY, ninja, video, JOYAS, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir, DELIBERA, HYRRI } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
 
 const NOTA = {
@@ -90,7 +90,8 @@ module.exports = {
       bastante: 'Los mercenarios de la clasificación llevan otro árbol y viven de la vida: la mitad de los que acaban de llegar al nivel 90 pasa de 2.200 los Estrategas y de 2.500 los Gemita. A ti, el escudo te da eso y más, si lo buscas en el casco, la armadura y las botas. Al final baja un poco porque Dedos de árbol, los guantes que pide Chober Chaber, no llevan escudo.',
       orden: [
         ['Resistencias', RESISTENCIAS],
-        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA],
+        ['Vial de deshielo', DESHIELO + SALE_DE_VIDA + NACIENTE],
+        ATRAVIESAN,
         ['Convalecencia', CONVALECENCIA + 'A nivel 4 solo pide 21 de Inteligencia. Al Estratega le cuesta la mitad de Espíritu. {gema}'],
         ['Estandarte de pavor', 'Solo La compañía. ' + PAVOR + 'Con Un buen plan reserva 15, y se carga solo. Lo llevan tres de cada cuatro Estrategas.'],
         ['Fuera el anillo', AGARRE + '{anillo}'],
