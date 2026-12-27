@@ -1,7 +1,7 @@
 > [!WARNING]
 > **EN DESARROLLO · 0.1.0-alpha.14**
 >
-> Puedes probar el demostrador del acto I. Tú eliges la zona y confirmas las recompensas. **El programa de Windows es un ensayo: no está validado con Path of Exile 2 ni va firmado.** Las pistas pueden fallar en tu instancia.
+> Puedes probar el demostrador del acto I. Tú eliges la zona y confirmas las recompensas. **El programa de Windows es una versión alfa y no va firmado.** Las pistas pueden fallar en tu instancia.
 
 <div align="center">
 

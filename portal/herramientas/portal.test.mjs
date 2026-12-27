@@ -166,7 +166,7 @@ test('la portada es la misma para todos', () => assert.doesNotMatch(lee('portal/
 
 // Lo decidió Ghenwy el 28-12-2026. Tampoco se dice que esté probado: lo pendiente de mirar en partida se apunta en la bitácora
 test('lo que lee un jugador no dice que las cuentas estén sin probar', () => {
-  for (const f of [...paginas, 'optimizador/index.html', 'optimizador/js/pagina.js', 'pathfinder/index.html', 'README.md', 'CHANGELOG.md'])
+  for (const f of [...paginas, 'optimizador/index.html', 'optimizador/js/pagina.js', 'pathfinder/index.html', 'pathfinder/README.md', 'pathfinder/desktop/version.md', 'pathfinder/desktop/LEEME.txt', 'pathfinder/desktop/instalador.nsh', 'README.md', 'CHANGELOG.md'])
     assert.doesNotMatch(lee(f), /sin (probar|jugar)|falta (probar|verl[oa]s?)|se ha (jugado|probado)|no lo hemos visto|pruebas en partida/i, f);
 });
 
