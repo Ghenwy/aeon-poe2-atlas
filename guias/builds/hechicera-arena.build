@@ -2,7 +2,7 @@
  "name": "Arena y sangre (Hechicera, Discípula de Varashta)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-arena",
- "description": "7 elementales de sangre, cada uno con más del triple de vida que una hormiga, y un enjambre por encima. La arena la pone Kelari. Parche 1.0.1, revisada el 26-12-2026. Build propia, sin probar en partida.",
+ "description": "7 elementales de sangre, cada uno con más del triple de vida que una hormiga, y un enjambre por encima. La arena la pone Kelari. Parche 1.0.1, revisada el 27-12-2026. Build propia, sin probar en partida.",
  "ascendancy": "Sorceress3",
  "passives": [
   {
@@ -481,7 +481,7 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",

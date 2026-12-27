@@ -38,6 +38,7 @@
     orok: { uno: "asesino orok", varios: "asesinos orok", luz: "espectro", lamina: true },
     cultista: { uno: "arquera cultista", varios: "arqueras cultistas", luz: "espectro", fem: true, lamina: true },
     cangrejo: { uno: "cangrejo tropical", varios: "cangrejos tropicales", luz: "espectro", lamina: true },
+    protector: { uno: "Protector de la Llama", varios: "Protectores de la Llama", luz: "espectro" },
     arma: { uno: "maza viviente", varios: "mazas vivientes", luz: "brasa", fem: true, lamina: true },
     kelari: { uno: "genio de arena", varios: "genios de arena", luz: "brasa", lamina: true },
     artilleria: { uno: "escuadra de artillería", varios: "escuadras de artillería", luz: "brasa", fem: true, lamina: true },

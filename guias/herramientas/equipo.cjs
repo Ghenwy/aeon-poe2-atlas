@@ -70,9 +70,9 @@ const FISICO = ['Feeding Frenzy I', 'Brutality II', 'Rage I', 'Rapid Attacks I']
 const sube = t => SUBE[t] || FISICO;
 // Furia III tiene hermanas menores: Furia II y Furia I. Se pone la mayor que ya caiga
 const versiones = a => { const m = a.match(/^(.+) (I{1,3})$/); return m ? ['III', 'II', 'I'].slice(3 - m[2].length).map(r => m[1] + ' ' + r).filter(gema) : [a]; };
-// Las primeras de la lista que ya puedes tener en ese tramo. De cada familia cabe una por habilidad
+// Las primeras de la lista que ya puedes tener en ese tramo. De cada familia cabe una por habilidad. Las habilidades que van dentro de otra, como en el Recipiente de espíritu, no son asistencias: entran siempre
 const elige = (lista, { grado, n, linaje }) => {
-  const lleva = new Set(), r = []; for (const a of lista.flatMap(versiones)) { const g = gema(a); if (r.length === n || lleva.has(g.gemFamily) || (g.tags.lineage ? !linaje : g.Tier > grado)) continue; lleva.add(g.gemFamily); r.push(a); } return r;
+  const lleva = new Set(), r = []; for (const a of lista.flatMap(versiones)) { const g = gema(a), clave = g.tags.support ? g.gemFamily : a; if (r.length === n || lleva.has(clave) || (g.tags.lineage ? !linaje : g.tags.support && g.Tier > grado)) continue; lleva.add(clave); r.push(a); } return r;
 };
 // Asistencias de la tropa t en una etapa: en campaña, las de mientras subes; después, las de su lista
 const engarces = (e, lista, t) => lista.length ? elige(e === 'campana' ? sube(t) : lista, DE_ETAPA[e]) : [];

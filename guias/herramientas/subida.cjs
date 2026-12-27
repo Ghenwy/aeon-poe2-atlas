@@ -16,7 +16,7 @@ const haciaMapas = (b, n) => {
 };
 // La que hace su papel hasta entonces: otra tropa de las cuentas o un animal que no está en ellas, con lo que reserva y su nombre en inglés, que dice dónde se captura en mejores-espectros.cjs. desde y antes: si esa tampoco se tiene desde el primer día
 const LEAPER = { es: 'Emboscadores del risco', en: 'Crag Leaper', reserva: 22 }, PROVISIONAL = {
-  Witch: { guardia: { t: 'tirador' }, segador: { t: 'tirador' }, piromano: { t: 'guerrero' } }, Huntress: { punoplateado: { t: 'carronero' }, hormiga: LEAPER }, Mercenary: { guardia: { es: 'Arbalesteros levantados', en: 'Risen Arbalest', reserva: 50 } },
+  Witch: { guardia: { t: 'tirador' }, segador: { t: 'tirador' }, piromano: { t: 'guerrero' } }, Huntress: { punoplateado: { t: 'carronero' }, hormiga: LEAPER }, Mercenary: { guardia: { es: 'Arbalesteros levantados', en: 'Risen Arbalest', reserva: 50 } }, Monk: { guardia: { t: 'hormiga', desde: 34, antes: LEAPER } },
   Druid: { hormiga: LEAPER, colmillo: LEAPER }, Ranger: { hormiga: LEAPER }, Sorceress: { hormiga: LEAPER, sangre: { es: 'Serpientes del clan', en: 'Serpent Clan', reserva: 58, desde: 24, antes: LEAPER } }
 };
 // Los que se cuentan de uno en uno, en plural

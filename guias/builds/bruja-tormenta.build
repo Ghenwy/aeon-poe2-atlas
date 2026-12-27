@@ -2,7 +2,7 @@
  "name": "Legión vaal (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-tormenta",
- "description": "Espectros capturados. Cada Guardia vaal lanza tres granadas cada dos segundos, y al final llevas 12. El Magus demonio saca calaveras, maldice y expone por su cuenta. Parche 1.0.1, revisada el 26-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "Espectros capturados. Cada Guardia vaal lanza tres granadas cada dos segundos, y al final llevas 12. El Magus demonio saca calaveras, maldice y expone por su cuenta. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -653,7 +653,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 12 orbes exaltados el 26-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo llega a 4 metros de ti, así que no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 13 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
@@ -817,7 +817,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Guardia vaal. Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Disparo múltiple le da dos granadas más. Si el juego no te deja ponerle Deliberación, usa Adaptación al caos: los datos dicen que la admite, pero no hemos visto a nadie que la lleve. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 10 % del daño.",
+   "additional_text": "Espectro: Guardia vaal. Se captura en la Biblioteca de Kamasa y en Utzaal, en el acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Disparo múltiple les da dos granadas más. Si el juego no te deja ponerles Deliberación, usa Adaptación al caos: los datos dicen que la admiten, pero no hemos visto a nadie que la lleve. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 21 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 6,5 orbes divinos el 27-12-2026. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 10 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",

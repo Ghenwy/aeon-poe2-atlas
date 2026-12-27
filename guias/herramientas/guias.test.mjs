@@ -14,7 +14,7 @@ const paginas = ['index.html', 'objetos.html', 'espectros.html', 'metodo.html', 
 
 // El fallo que hubo: la Fuerza de las asistencias del acto 4 se llevaba los primeros nodos, y a nivel 22 no se podía llevar Vincular espectro
 test('el día en que se monta el ejército, el árbol cubre el Timbre y Vincular espectro, o la guía dice cuánto falta', () => {
-  const BASE = {druida: [11, 11], cazadora: [7, 7], exploradora: [7, 7], hechicera: [7, 15], mercenario: [11, 7], guerrero: [15, 7]}, PUNTOS = {mercenario: 49};
+  const BASE = {druida: [11, 11], cazadora: [7, 7], exploradora: [7, 7], hechicera: [7, 15], mercenario: [11, 7], guerrero: [15, 7], monje: [7, 11]}, PUNTOS = {mercenario: 49};
   for (const [id, b] of Object.entries(B)) {
     const cl = id.split('-')[0]; if (!BASE[cl]) continue;
     const primeros = b.ruta.slice(0, PUNTOS[cl] || 26), con = a => primeros.filter(p => b.elegir[p] === a).length * 5, [f, i] = BASE[cl], html = lee(`clases/${cl}.html`), ficha = html.slice(html.indexOf(`<article class="build" id="${id}"`)), paso = ficha.match(/Hacen falta [^<]*?(?:ya los tienes|amuleto)\./)[0];
@@ -58,8 +58,8 @@ for (const [id, b] of Object.entries(B)) {
 
 // Ocho de los nueve archivos de Bruja se publicaron sin la gema del espectro, que en dos es la tropa principal. Se talla como Vincular espectro y cambia de gema al capturar: van las dos
 test('cada gema de la ficha que se talla está en el archivo del juego, y ninguna más', () => {
-  // Dentro del recipiente de espíritu van dos habilidades que sí se tallan
-  const DENTRO = {'Spirit Vessel': ['OilBarrage', 'WyvernDevour']}, llana = s => s.toLowerCase().replace(/[^a-z]/g, ''), seTalla = en => DENTRO[en] || (/^Spectre: /.test(en) ? ['BindSpectre', 'SummonSpectre'] : /^Companions?: /.test(en) ? ['TameBeast'] : [en]);
+  // Dentro del recipiente de espíritu y del Protector de la Llama van dos habilidades que sí se tallan
+  const DENTRO = {'Spirit Vessel': ['OilBarrage', 'WyvernDevour'], 'Keeper of the Flame': ['FallingThunder', 'StormWave']}, llana = s => s.toLowerCase().replace(/[^a-z]/g, ''), seTalla = en => DENTRO[en] || (/^Spectre: /.test(en) ? ['BindSpectre', 'SummonSpectre'] : /^Companions?: /.test(en) ? ['TameBeast'] : [en]);
   let vistas = 0;
   for (const p of paginas) for (const [, id, ficha] of lee(p).matchAll(/<article class="build" id="([^"]+)"([\s\S]*?)<\/article>/g)) {
     const gemas = [...ficha.matchAll(/<div class="gema">[\s\S]*?class="en">([^<]*)/g)].map(x => x[1].replace(/&#39;/g, "'")).filter(en => DENTRO[en] || !comun.PROPIAS.includes(en)); vistas += gemas.length;
@@ -233,6 +233,27 @@ test('el archivo del juego y «Tus gemas» ponen las mismas asistencias a cada n
   assert.ok(vistas > 5000, `solo ${vistas}`);
 });
 
+// Pasó: Aluvión de aceite es de grado 9, y «Tus gemas» lo descartaba como si fuera una asistencia que aún no se puede tallar. Es la habilidad con la que dispara el Recipiente
+test('«Tus gemas» enseña las dos habilidades que van dentro del Recipiente y del Protector, y su ficha dice con qué se tallan', () => {
+  for (const [id, en, dentro, pestaña] of [['cazadora-zoo', 'Spirit Vessel', ['Oil Barrage', 'Devour'], 'Primalismo'], ['monje-llama', 'Keeper of the Flame', ['Falling Thunder', 'Storm Wave'], 'Bastón']]) {
+    const g = gemasDe(id).find(g => g.en === en), fichas = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-gemas"`)[1].split('</section>')[0];
+    assert.deepEqual(g.sop.filter(x => dentro.includes(x.en)), dentro.map(x => ({va: g.va, en: x})), id);
+    assert.match(fichas, new RegExp(`class="en">${en}</span></h5><p class="coste">[^<]*<br>Lo que le engarzas: gemas de habilidad, pestaña ${pestaña}<`), id);
+  }
+});
+// Las llamas solo llegan al ejército por la Máscara hueca o por Remanentes altruistas, que no se talla hasta el 55
+test('el Monje reparte sus llamas todos los días: hasta el 54, con la máscara, y desde el 55, con la asistencia', () => {
+  const llamas = gemasDe('monje-llama').find(g => g.en === 'Into the Breach'), lleva = n => llamas.sop.filter(x => va(x, n)).some(x => x.en === 'Selfless Remnants'); assert.equal(llamas.va, '22-90'); assert.deepEqual([54, 55, 90].map(lleva), [false, true, true]);
+  const mascara = JSON.parse(lee('builds/monje-llama.build')).inventory_slots.filter(s => s.unique_name === 'The Hollow Mask').map(s => s.level_interval); assert.ok(mascara[0][0] <= 22, String(mascara)); assert.equal(mascara.at(-1)[1], 54);
+});
+test('las pasivas de remanentes solo suben al ejército que reparte llamas, y nunca pasa de diez encendidas', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{prepara, calcula}, {builds}] = (await Promise.all(['./ejercito.cjs', './plan-calculo.cjs'].map(f => import(f)))).map(m => m.default), REMANENTES = {Rf: 40, Ro: 25, Rd: 15, Rr: 100};
+  for (const [id, b] of Object.entries(builds)) { const q = b.equipo.final; if (!q.plan.length) continue; const cuenta = prepara({...q, fino: 1}, b.perfil), sube = cuenta(REMANENTES).andando / cuenta({}).andando; assert.ok(q.llamas ? sube > 1.2 : sube === 1, `${id}: ${sube}`); }
+  const {perfil, equipo: {final}} = builds['monje-llama'], n = S => calcula(final, S, perfil).llamas.n, [sin, con, todas] = [{}, REMANENTES, {Rf: 0, Ro: 1e4, Rr: 1e4}].map(n); assert.ok(sin > 5 && con > sin && todas > con && todas <= 10, [sin, con, todas].join());
+  // Sin ellas, el Monje pega lo mismo que las otras dos ascendencias
+  const apagadas = calcula({...final, llamas: null}, {}, perfil), encendidas = calcula(final, {}, perfil); assert.ok(encendidas.andando / apagadas.andando > 1.5, String(encendidas.andando / apagadas.andando));
+});
+
 // Pasó: el cinturón del Génesis es la segunda o la tercera pieza que más vale en mapas, y solo una nota al pie de una tabla decía de dónde sale
 test('el cinturón y el anillo del Génesis, y la unción, llevan a cómo se consiguen', () => {
   const objetos = lee('objetos.html'); for (const id of ['genesis', 'uncion']) assert.ok(objetos.includes(`id="${id}"`), id); let piezas = 0;
@@ -356,6 +377,15 @@ test('cada ejército de criaturas dice en la cabecera y en «A tu nivel» dónde
     assert.match(html.split(`id="${id}-nivel"`)[1].split('</section>')[0], /Dónde se captura/, id);
   }
   assert.ok(vistos >= 9, String(vistos));
+});
+// Decía «Desde nivel 22» en todas, que es lo que pide la gema: la Guardia vaal no aparece hasta el 43
+test('la ficha de una criatura dice desde qué nivel se captura, y no desde cuál se talla su gema', async () => {
+  const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), nivel = en => en === 'Library of Kamasa' ? 43 : niveles.level(zonas.flat().find(z => z[2] === en)[0]); let vistas = 0;
+  for (const [id, l] of Object.entries(ventana.CAPTURAS)) {
+    const fichas = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-gemas"`)[1].split('</section>')[0].split('<div class="gema">');
+    for (const c of l) for (const x of fichas.filter(x => new RegExp(`(Spectre|Companion): ${c.en}<`).test(x))) { assert.equal(+x.match(/Desde nivel (\d+)/)[1], Math.max(22, c.zonas.length ? Math.min(...c.zonas.map(nivel)) : 65), `${id}: ${c.en}`); vistas++; }
+  }
+  assert.ok(vistas >= 20, String(vistas));
 });
 // La fila de una criatura de paso lleva la clave de la que sustituye: a nivel 22, el Druida buscaba su Emboscador en el sitio de la hormiga
 test('«A tu nivel» manda a cada criatura a su sitio, también a las de paso', () => {

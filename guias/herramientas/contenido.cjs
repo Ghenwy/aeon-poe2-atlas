@@ -1,12 +1,12 @@
 // Textos de las guías. Las clases ya estudiadas a fondo tienen los suyos en textos/. Las demás irán igual, una a una.
 // En gemas: g es el nombre en inglés; t, la tropa del plan de cálculo de la que salen las asistencias; aux, las asistencias cuando no es una tropa.
-const { ninja, mob, cc, JOYAS_COMP, ESPIRITU, FUENTES } = require('./textos/comun.cjs'), bruja = require('./textos/bruja.cjs'), druida = require('./textos/druida.cjs'), cazadora = require('./textos/cazadora.cjs'), exploradora = require('./textos/exploradora.cjs'), hechicera = require('./textos/hechicera.cjs'), mercenario = require('./textos/mercenario.cjs'), guerrero = require('./textos/guerrero.cjs');
+const { ninja, mob, cc, JOYAS_COMP, ESPIRITU, FUENTES } = require('./textos/comun.cjs'), bruja = require('./textos/bruja.cjs'), druida = require('./textos/druida.cjs'), cazadora = require('./textos/cazadora.cjs'), exploradora = require('./textos/exploradora.cjs'), hechicera = require('./textos/hechicera.cjs'), mercenario = require('./textos/mercenario.cjs'), guerrero = require('./textos/guerrero.cjs'), monje = require('./textos/monje.cjs');
 
 module.exports = {
   // fecha: la de los porcentajes de uso de poe.ninja. revisada: la última vez que se repasaron las guías enteras
-  fecha: '24-12-2026', revisada: '26-12-2026', parche: '1.0.1', poblacion: 124057, NOTA: { ...bruja.NOTA, ...druida.NOTA, ...hechicera.NOTA, ...mercenario.NOTA }, ANTES: { ...bruja.ANTES, ...druida.ANTES }, APOYO: bruja.APOYO, ESPIRITU, FUENTES,
+  fecha: '24-12-2026', revisada: '27-12-2026', parche: '1.0.1', poblacion: 124057, NOTA: { ...bruja.NOTA, ...druida.NOTA, ...hechicera.NOTA, ...mercenario.NOTA, ...monje.NOTA }, ANTES: { ...bruja.ANTES, ...druida.ANTES }, APOYO: bruja.APOYO, ESPIRITU, FUENTES,
   // Carpeta de filtros/ y el archivo de cada clase. Los genera herramientas/genera-filtros.mjs, en la raíz
-  filtros: { version: '1.0.3a', bruja: 'AEON - Bruja', druida: 'AEON - Druida', cazadora: 'AEON - Cazadora', exploradora: 'AEON - Exploradora', hechicera: 'AEON - Hechicera', mercenario: 'AEON - Mercenario', guerrero: 'AEON - Guerrero', duelista: 'AEON - Duelista' },
+  filtros: { version: '1.0.3a', bruja: 'AEON - Bruja', druida: 'AEON - Druida', cazadora: 'AEON - Cazadora', exploradora: 'AEON - Exploradora', hechicera: 'AEON - Hechicera', mercenario: 'AEON - Mercenario', guerrero: 'AEON - Guerrero', monje: 'AEON - Monje', duelista: 'AEON - Duelista' },
   tipos: {
     espectros: { n: 'Espectros', d: 'Monstruos que matas, capturas y levantas. Los que más pegan.' },
     esqueletos: { n: 'Esqueletos', d: 'Guerreros, arqueros, brutos, desgarradores y magos. Muchos cuerpos que resucitan solos.' },
@@ -17,14 +17,14 @@ module.exports = {
     escudero: { n: 'Escudero', d: 'Un segundo personaje con su propio equipo y sus propias gemas.' }
   },
   clases: {
-    bruja: bruja.clase, druida: druida.clase, cazadora: cazadora.clase, exploradora: exploradora.clase, hechicera: hechicera.clase, mercenario: mercenario.clase, guerrero: guerrero.clase,
+    bruja: bruja.clase, druida: druida.clase, cazadora: cazadora.clase, exploradora: exploradora.clase, hechicera: hechicera.clase, mercenario: mercenario.clase, guerrero: guerrero.clase, monje: monje.clase,
     duelista: { n: 'Duelista', en: 'Duelist', lema: 'El Caballero y su Escudero: la invocación más jugada de la liga.', builds: ['duelista-escudero'] }
   },
   // Las que esperan su estudio, en orden. Cada una irá por su propio camino, no por los esqueletos de la Bruja
-  estudio: [['Monje', 'por ver si tiene ejército propio']],
+  estudio: [],
 
   builds: {
-    ...bruja.builds, ...druida.builds, ...cazadora.builds, ...exploradora.builds, ...hechicera.builds, ...mercenario.builds, ...guerrero.builds,
+    ...bruja.builds, ...druida.builds, ...cazadora.builds, ...exploradora.builds, ...hechicera.builds, ...mercenario.builds, ...guerrero.builds, ...monje.builds,
     'duelista-escudero': {
       nombre: 'El Escudero', asc: 'Duelist2', tipo: 'escudero', prueba: 'publicada',
       resumen: 'Tu Escudero lleva su propio equipo y sus propias gemas, y recibe un 80 % menos de daño. Tú le das Fuerza, estandartes y un vínculo de fuego. Él mata.',

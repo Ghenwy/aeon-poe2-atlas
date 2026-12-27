@@ -20,6 +20,8 @@ const CON_MALICIA = 'Omen Sceptre';
 const DEL_CETRO = g => g.t === 'guerrero' && !g.pagados;
 // La tropa que regala un objeto: sin él, tampoco está
 const REGALA = { 'Hand of Weeping Black': 'eterno', "Sylvan's Effigy": 'lobazmeri', 'Forgotten Warden': 'recipiente' };
+// El que reparte las llamas del Monje mientras no hay Remanentes altruistas: sin él, se las queda todas
+const REPARTE = 'The Hollow Mask';
 // Huecos de la comparación de evalua.cjs. Una alternativa entra si el ejército no pierde más que esto
 const HUECO = { 'Mano principal': 'Weapon1', Casco: 'Helm1', Armadura: 'BodyArmour1', Amuleto: 'Amulet1', Anillo: 'Ring1', Cinturón: 'Belt1', Botas: 'Boots1' }, CASI_IGUAL = -6;
 
@@ -53,8 +55,8 @@ function lista(b) {
       // Lo que el equipo de referencia no cuenta todavía en esta etapa: de un único, lo que trae siempre; de una rara, lo que ya puede traer de lo que buscarás al final
       const sueltas = mias.length ? [] : o.u ? alFinal : claves(q0).filter(k => !hay || alFinal.some(x => x.k === k)).map(k => O.mejor(q0, k, suelto)).filter(Boolean), suma = {}; for (const x of sueltas) (suma[x.k] ||= []).push(o.u ? x : { de: 'suelta', n: x.a });
       fila.busca = o.u ? [] : mias.length ? claves(q0).map(k => { const x = mias.find(x => x.k === k); return x ? O.pideCifra(q0, k, x.n) : null; }).filter(Boolean) : sueltas;
-      if (mias.length || sueltas.length || regala || o.viales) {
-        let sin = quita(q, mias.map(x => x.de)); if (inv === 'Offhand1') sin = { ...mezcla(sin, { espiritu: [{ de: 'cetro sin mejoras', n: 100 }] }), plan: sin.plan.filter(g => !DEL_CETRO(g)) }; if (o.base && o.base.includes(CON_MALICIA)) sin = { ...sin, enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, critico: 0 } } }; if (regala) sin = { ...sin, plan: sin.plan.filter(g => g.t !== regala) }; if (o.viales) sin = conVial(sin, o.viales);
+      if (mias.length || sueltas.length || regala || o.viales || o.u === REPARTE) {
+        let sin = quita(q, mias.map(x => x.de)); if (inv === 'Offhand1') sin = { ...mezcla(sin, { espiritu: [{ de: 'cetro sin mejoras', n: 100 }] }), plan: sin.plan.filter(g => !DEL_CETRO(g)) }; if (o.base && o.base.includes(CON_MALICIA)) sin = { ...sin, enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, critico: 0 } } }; if (regala) sin = { ...sin, plan: sin.plan.filter(g => g.t !== regala) }; if (o.viales) sin = conVial(sin, o.viales); if (o.u === REPARTE) sin = { ...sin, llamas: null };
         fila.pierde = pierde(e, sin, sueltas.length && hay ? ev.notaEn(e, mezcla(q, suma)) : nota[e]);
         if (o.viales) fila.clave = `Cada hueco de vial que dejas vacío te da ${POR_VIAL} de Espíritu.`; else if (fila.pierde === 0) fila.clave = 'En esta etapa te sobra Espíritu: sin ella llevas el mismo ejército.';
       }
