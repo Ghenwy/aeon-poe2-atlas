@@ -595,7 +595,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Hormiga picadora del acto 6. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nQué criatura va en ella a cada nivel: del 22 al 33, Emboscador del risco (Alrededores del Vastiri); del 34 al 63, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 64, Hormiga picadora del acto 6 (Nexo de pesadilla).\nEspectro: Hormiga picadora del acto 6. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
@@ -713,7 +713,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Hormiga picadora del acto 6. Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. Un espectro sube con su gema: no hace falta volver a capturarlo. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 11 % del daño.",
+   "additional_text": "Qué criatura va en ella a cada nivel: del 22 al 33, Emboscador del risco (Alrededores del Vastiri); del 34 al 63, Hormiga picadora del acto 3 (Ruinas de la jungla y Yermo infestado); desde el 64, Hormiga picadora del acto 6 (Nexo de pesadilla).\nEspectro: Hormiga picadora del acto 6. Hay dos que en español se llaman igual, Hormiga picadora. La buena sale en el Nexo de pesadilla, en el acto 6: cada mordisco pega un 43 % más que el de la del acto 3. Un espectro sube con su gema: no hace falta volver a capturarlo. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 11 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",

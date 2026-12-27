@@ -567,7 +567,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Elemental de sangre. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nQué criatura va en ella a cada nivel: del 22 al 23, Emboscador del risco (Alrededores del Vastiri); del 24 al 43, Serpiente del clan (Keth y La ciudad perdida); desde el 44, Elemental de sangre (Aggorat).\nEspectro: Elemental de sangre. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -653,7 +653,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Elemental de sangre. No anda suelto: hay que sacarlo. En Aggorat, en el pasado del acto 3, lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que lo apuñale. Lo que sale es el elemental: mátalo y captúralo. Lo cuenta la wiki de espectros. Pega un golpe grande cada segundo y medio, y por eso empala él. Un espectro sube con su gema: no hace falta volver a capturarlo. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 12 % del daño.",
+   "additional_text": "Qué criatura va en ella a cada nivel: del 22 al 23, Emboscador del risco (Alrededores del Vastiri); del 24 al 43, Serpiente del clan (Keth y La ciudad perdida); desde el 44, Elemental de sangre (Aggorat).\nEspectro: Elemental de sangre. No anda suelto: hay que sacarlo. En Aggorat, en el pasado del acto 3, lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que lo apuñale. Lo que sale es el elemental: mátalo y captúralo. Lo cuenta la wiki de espectros. Pega un golpe grande cada segundo y medio, y por eso empala él. Un espectro sube con su gema: no hace falta volver a capturarlo. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 12 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
