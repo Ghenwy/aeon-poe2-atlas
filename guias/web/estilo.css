@@ -154,7 +154,7 @@ details.tramos{margin-top:14px}
 .ejercitos .medida{width:14.5%;padding-right:0}.medida div{display:grid;grid-template-columns:1fr 40px;align-items:center;gap:8px;font-variant-numeric:lining-nums tabular-nums}
 .nucleo{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:34px 46px}
 .nucleo li{font-size:18px;line-height:1.45}.nucleo li:not(:has(.retrato)){border-top:1px solid var(--veta);padding-top:12px}
-:is(.nucleo,.tropa-de) .retrato{width:100%;height:92px;aspect-ratio:auto;margin-bottom:12px}:is(.nucleo,.tropa-de) .retrato img{object-position:50% 32%}
+:is(.nucleo,.tropa-de) .retrato{width:100%;height:auto;aspect-ratio:300/112;margin-bottom:12px}:is(.nucleo,.tropa-de) .retrato img{object-position:50% 55%}
 .nucleo .papel{color:var(--oro);font-size:17px}.nucleo h3{font-size:22px;margin-top:2px}.nucleo .coste{font-size:16.5px;color:var(--ceniza);margin-bottom:8px}
 .matriz{border-collapse:separate;border-spacing:3px;width:100%;margin:24px 0 30px;font-size:18px;line-height:1.25}
 .matriz th{text-align:left;font-weight:400;padding:8px 14px 8px 0}.matriz thead th{color:var(--ceniza);font-size:16px;text-align:center;padding:0 6px 6px;vertical-align:bottom;width:15%}.matriz thead th:first-child{width:auto}
