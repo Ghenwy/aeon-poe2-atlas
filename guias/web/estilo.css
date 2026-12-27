@@ -112,6 +112,7 @@ details.tramos{margin-top:14px}
 .gema h5 b,.nucleo h3 b{color:#5fd0c5}
 .grupo{margin-block:30px 16px;padding-bottom:8px;border-bottom:1px solid var(--veta);font-size:21px;color:var(--oro)}.gema .coste{font-size:16.5px;color:var(--ceniza)}
 [data-gemas]>.etapas{max-width:460px;margin-bottom:22px}.con-tramo .cuando{display:none}
+.palabras{max-width:900px}.palabras>div{grid-template-columns:minmax(118px,24%) 1fr;font-size:18px}.palabras dt{color:var(--oro);font-weight:600}
 .gema>details{font-size:17.5px;line-height:1.42}.gema>details>summary{padding:3px 0 5px}
 .gema:has(>.retrato){display:grid;grid-template-columns:122px minmax(0,1fr);gap:0 16px;align-content:start}.gema:has(>.retrato)>:is(h5,.coste){grid-column:2}.gema>.retrato{grid-area:1/1/span 2;width:100%;margin-top:5px}.gema>.retrato~*{grid-column:1/-1}
 /* Los grupos de una o dos gemas comparten fila. Los anchos son los de las columnas de .gemas */

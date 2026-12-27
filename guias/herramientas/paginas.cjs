@@ -81,7 +81,7 @@ function espiritu(b, C) {
   const filas = [...new Set(ETAPAS.flatMap(e => b.fuentes[e].map(x => x.de)))].map(k => { const t = C.ESPIRITU[k]; if (!t) throw Error('Falta explicar de dónde sale el Espíritu de ' + k); return [h(t[0]), t[1], ETAPAS.map(e => cuanto(e, k) || '·')]; });
   return `<h4>De dónde sale el Espíritu</h4>
 ${porEtapas(filas, `<tfoot><tr><th scope="row">Total</th>${ETAPAS.map(e => `<td>${num(b.ev.ejercito[e].espiritu)}</td>`).join('')}</tr></tfoot>`)}
-<p class="nota">${b.resto ? `Si te falta, lleva menos unidades de ${tropa}: las demás tropas se pagan antes.` : `Si te falta, deja para el final la última de la lista, ${tropa}.`} Y si el juego no te deja activar una gema aunque te sobre Espíritu, mira el cetro. Tiene que estar en los dos juegos de armas: en el inventario, haz clic derecho sobre el «I» que lleva encima.</p>`;
+<p class="nota">${b.resto ? `Si te falta, lleva menos unidades de ${tropa}: las demás tropas se pagan antes.` : `Si te falta, deja para el final la última de la lista, ${tropa}.`} Y si el juego no te deja activar una gema aunque te sobre Espíritu, mira el cetro. Tiene que estar en los dos sets de armas: en el inventario, haz clic derecho sobre el «I» que lleva encima.</p>`;
 }
 const ATRIBUTO = { F: 'Fuerza', D: 'Destreza', I: 'Inteligencia' }, letra = k => `<i class="atr ${k}" title="${ATRIBUTO[k]}">${k}</i>`;
 function atributos(b) {
@@ -269,9 +269,30 @@ const ESPIRITU = C => `<section class="bloque" id="espiritu"><p>Un ejército de 
 const CARGAR = `<section class="bloque" id="build"><ol class="lista"><li>Descarga el archivo .build de la guía.</li><li>Cópialo en Documentos, My Games, Path of Exile 2, BuildPlanner.</li><li>Abre el árbol de pasivas en el juego y elige la build en el planificador.</li></ol><p>El árbol marca las pasivas y te dice qué punto es cada una. Las gemas y los huecos del inventario llevan también una nota. El formato es el <a href="https://www.pathofexile.com/developer/docs/game#buildplanner">oficial de GGG</a>, que lo llama experimental. Las habilidades que da una ascendencia o un objeto no aparecen, porque el juego no las corta de una gema.</p></section>`;
 const FILTRAR = C => `<section class="bloque" id="filtro"><ol class="lista"><li>Descarga el filtro desde la ficha de tu build. Hay uno por clase, y vale para todos sus ejércitos.</li><li>Cópialo en Documentos, My Games, Path of Exile 2.</li><li>En el juego, abre Opciones, Juego, Filtro de objetos. Elígelo y pulsa la flecha de recarga.</li></ol><p>Naranja con estrella es la base de un único que piden las guías de tu clase. Morado con rombo, una pieza con niveles de esbirros, o que puede traer los mejores. Turquesa con hexágono, una runa, un ídolo, una joya, una gema de linaje o un regalo del Génesis que usas. Lavanda, algo sin identificar que puede traer niveles. Se adapta solo a la zona: mientras subes enseña los cetros, cascos y amuletos sin identificar, y en mapas solo los que merecen la pena. Todo lo demás lo decide el filtro ${C.filtros.version} de <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2">NeverSink</a>, que va entero debajo.</p></section>`;
 /* Lo que vale para cualquier ejército, una sola vez. Las guías enlazan aquí en lugar de repetirlo */
+// Lo que da por sabido cualquier guía. Una línea por palabra: quien quiera más, la tiene explicada en su tema
+const PALABRAS = [
+  ['Esbirro', 'Cualquier criatura que invocas: esqueletos, zombis, espectros, lobos o llamas.'],
+  ['Espíritu', 'Lo que apartan tus esbirros permanentes y tus auras mientras los llevas. No se gasta: si quitas uno, vuelve.', 'espiritu'],
+  ['Espectro', 'Un monstruo que capturas de su cadáver y pasa a pelear contigo.', 'espectros.html#capturar'],
+  ['Compañero', 'Una bestia que domas. Aparta un porcentaje de tu Espíritu, no una cantidad fija.', 'espectros.html#domar'],
+  ['Gema sin tallar', 'La que cae en el suelo. Tú eliges en qué habilidad se convierte.', 'gemas'],
+  ['Asistencia', 'La gema que engarzas en una habilidad para cambiarla: más daño, más golpes o más alcance.', 'gemas'],
+  ['Linaje', 'Las asistencias únicas. No se tallan: se encuentran o se compran.', 'comprar'],
+  ['Ascendencia', 'La especialidad de tu clase. Se abre con cuatro pruebas y tiene ocho puntos propios.', 'pruebas'],
+  ['Presencia', 'El círculo a tu alrededor en el que tus aliados reciben lo que les das. Si se alejan, lo pierden.'],
+  ['Eficiencia de reserva', 'Con más, cada esbirro aparta menos Espíritu, y te caben más.'],
+  ['Nivel de objeto', 'Sale de la zona en la que cayó, y decide qué modificadores puede traer.', 'objetos.html#tema-modificadores'],
+  ['Set de armas', 'Llevas dos y cambias de uno a otro. Las pasivas de set de armas cuentan solo en el suyo.'],
+  ['Escudo de energía', 'Se gasta antes que tu vida y se recarga solo. El sangrado y el veneno lo atraviesan.'],
+  ['Barrera rúnica', 'La añade el yunque a tu ropa. Si un golpe te dejaría sin vida, se lleva lo que falte.', 'yunque'],
+  ['Unción', 'Una pasiva del árbol en tu amuleto, sin gastar un punto.', 'uncion'],
+  ['Andando', 'En nuestras tablas, lo que matan tus esbirros mientras tú solo caminas.', 'metodo.html#medidas']
+];
+const DICE = `<section class="bloque" id="palabras"><dl class="datos palabras">${PALABRAS.map(([n, d, u]) => `<div><dt>${u ? `<a href="${u.includes('.html') ? u : '#' + u}">${n}</a>` : n}</dt><dd>${d}</dd></div>`).join('')}</dl></section>`;
 exports.manual = (C, B) => doc(`Cómo se hace: lo que vale para cualquier ejército · Path of Exile 2 ${C.parche}`, 'Cargar una guía en el juego, tallar gemas, juntar Espíritu, capturar espectros, forjar, ungir y comprar. Explicado una vez, para cualquier clase.', '', `${cab('', 'manual.html')}
 <main id="contenido" class="guia" data-espina>${umbral('Cómo se hace', 'Lo que vale para cualquier ejército, explicado una sola vez. Abre lo que necesites.')}
 <section class="bloque" id="empezar"><h2>Para empezar</h2>${temas([
+    tema('palabras', '', 'Palabras que vas a leer', 'Espíritu, presencia, linaje, unción… Cada una, en una línea.', DICE),
     tema('build', 'arbol', 'Cargar una guía en el juego', 'Tres pasos, y el juego te marca cada pasiva, cada gema y cada objeto.', CARGAR),
     tema('filtro', 'botin', 'Que tu botín brille en el suelo', 'Dónde se copia el filtro de tu clase y qué significa cada color.', FILTRAR(C)),
     tema('gemas', 'gemas', 'Tallar gemas', 'Las tres clases de gema sin tallar, dónde están las primeras y cómo leer las de una guía.', SIN_TALLAR(B)),

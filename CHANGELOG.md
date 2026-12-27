@@ -2,6 +2,12 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · Para tu primera partida
+
+### Guías
+
+- **[Palabras que vas a leer](https://ghenwy.github.io/aeon-poe2-atlas/guias/manual.html#palabras)**: Espíritu, presencia, linaje, unción y doce más, en una línea cada una y con enlace a donde se explican. La portada las enlaza en el camino de quien empieza.
+
 ## 27-12-2026 · Cada cosa en su tema
 
 ### Guías
