@@ -1,6 +1,8 @@
 # CHANGELOG · AEON POE2 PathFinder
 
-## Sin publicar
+## 0.1.0-alpha.14 · 27-12-2026
+
+De la alpha.9 a la alpha.13 fueron ensayos locales, con la brújula. Esta sale sin ella.
 
 ### 27-12-2026 · Instalador para Windows
 

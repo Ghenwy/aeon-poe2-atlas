@@ -27,12 +27,12 @@ La descarga de la web es siempre la última versión publicada en GitHub. Primer
 2. Pon la etiqueta y súbela. El flujo **Programa de Windows** compila el instalador y el ZIP, los abre, instala y desinstala, y los deja en un borrador que solo ve quien administra el repositorio.
 
    ```sh
-   git tag pathfinder-v0.1.0-alpha.8
-   git push origin pathfinder-v0.1.0-alpha.8
+   git tag pathfinder-v0.1.0-alpha.14
+   git push origin pathfinder-v0.1.0-alpha.14
    ```
 
 3. Descarga el instalador del borrador con el navegador y ábrelo como lo haría un jugador. Mira que el aviso de Windows diga lo mismo que la web, que se instale, que arranque y que lea un registro.
-4. Publícala: `gh release edit pathfinder-v0.1.0-alpha.8 --draft=false --latest`.
+4. Publícala: `gh release edit pathfinder-v0.1.0-alpha.14 --draft=false --latest`.
 
 Para ensayar en este PC, `node pathfinder/tools/package.mjs` monta los dos en `pathfinder/desktop/target/descarga/`, [con otro identificador](../pathfinder/tests/README.md#la-descarga-de-windows). Es solo para probar: lo que se reparte lo compila GitHub.
 
