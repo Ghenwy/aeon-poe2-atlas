@@ -63,6 +63,11 @@
    "nivel": 78,
    "enVenta": 5798
   },
+  "Blazing Flux": {
+   "div": 0.0666,
+   "caos": 1.57,
+   "ex": 23.6
+  },
   "Bonemeld": {
    "div": 0.00274,
    "caos": 0.068,
@@ -86,6 +91,11 @@
    "base": "Morning Star",
    "nivel": 46,
    "enVenta": 4875
+  },
+  "Cadigan's Epiphany": {
+   "div": 0.505,
+   "caos": 11.9,
+   "ex": 179
   },
   "Carrion Call": {
    "div": 0.00276,
@@ -141,6 +151,11 @@
    "base": "Pearl Ring",
    "nivel": 32,
    "enVenta": 8662
+  },
+  "Farrul's Rune of the Chase": {
+   "div": 0.194,
+   "caos": 4.59,
+   "ex": 68.8
   },
   "Fixation of Yix": {
    "div": 0.00568,

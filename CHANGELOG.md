@@ -2,6 +2,19 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 27-12-2026 · La armadura que completa la mejora más cara
+
+### Guías
+
+- **La séptima pieza de la Exigencia del Soberano pálido puede ser la armadura.** Esa joya hace gigantes a tus esbirros con siete piezas que los mejoren, y nuestras listas dejan seis. La base Manto de corvus trae la suya de serie, así que no tienes que renunciar al Anillo del agarre eterno. Rinde más que cambiar de anillo en los nueve ejércitos de la Bruja, los dos del Mercenario y el del Monje: a Legión vaal le da un 24 % en lugar de un 17. A cambio aguantas alrededor de un 10 % menos de golpes. Cada guía dice cuál le conviene.
+- **Cómo saber si una pieza cuenta**, sin salir del juego: con Alt, encima del nivel del modificador. Está en [Objetos](https://ghenwy.github.io/aeon-poe2-atlas/guias/objetos.html#exigencia).
+- «Qué mejora sube más» incluye **otra joya, engarzada en los guantes** con Epifanía de Cadigan: entre un 1,7 y un 3,5 % más de daño por 12 orbes de caos.
+- Si te sobra una resistencia y te falta otra, los flujos la cambian. Y mientras no tengas la Mirada de Amanamu, la Runa de la persecución de Farrul da un 5 % de velocidad de movimiento desde el nivel 50.
+
+### Portal · 0.18.2
+
+- Solo cambian las guías.
+
 ## 27-12-2026 · Una misión del acto 4 que te hace aguantar una cuarta parte más
 
 ### Guías
