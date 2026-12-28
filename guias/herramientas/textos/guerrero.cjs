@@ -1,6 +1,6 @@
 // Textos del Guerrero. Las tropas, sus asistencias y cuántas caben salen de clases/guerrero.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, ninja, cc, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, CON_ESCUDO, PAVOR , COLATERAL, porNivel, subir, SEÑAL_JEFES } = require('./comun.cjs');
+const { REY, ninja, cc, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, CON_ESCUDO, PAVOR, COLATERAL, porNivel, subir, SEÑAL_JEFES, ANILLO } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = { t: 'Wiki de espectros de Truditoru, Soldado de terracota', u: 'https://poe2spectrewiki.com/terracotta-soldier-details/' };
 
 const NOTA = {
@@ -22,7 +22,7 @@ const equipo = armadura => [
   { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Escudo de energía, resistencias y los atributos que te falten.' + RENOMBRE },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Es cara: déjala para el final. Hasta entonces, la Runa de la persecución de Farrul da un 5 %, desde nivel 50.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Desde mapas lleva la unción. Aquí es donde más atributos caben: busca Inteligencia y «a todos los atributos».' },
-  { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
+  ANILLO(),
   { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, Inteligencia y resistencias.' },
   { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. Vale más que el casco, y en mapas, el doble.' + COLATERAL },
   { ...JOYAS, t: JOYAS.t + META }
@@ -95,7 +95,6 @@ module.exports = {
         ['Vial de deshielo', DESHIELO + SALE_DE_VIDA + NACIENTE],
         ATRAVIESAN,
         AL_CAOS,
-        ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Convalecencia', CONVALECENCIA + 'A nivel 4 solo pide 21 de Inteligencia. {gema}'],
         ['Estandarte de pavor', PAVOR + 'Cuesta otro soldado.'],
         ['Una armadura rara en campaña', 'Solo el Titán, porque el Herrero la lleva normal. ' + CON_ESCUDO]

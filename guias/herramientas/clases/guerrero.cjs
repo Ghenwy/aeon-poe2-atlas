@@ -1,5 +1,5 @@
 // La build del Guerrero: qué calcula el simulador. Los textos están en textos/guerrero.cjs.
-const { E, MALICIA, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
+const { E, MALICIA, dosRaros, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
 /* Asistencias desde el acto 4, de más a menos importantes: en mapas caben cuatro y al final, cinco. Las de antes están en equipo.cjs.
    Empala el enjambre y cobran los soldados, que pegan pocas veces y muy fuerte. */
 const SOP = { arma: ['Rapid Attacks II', 'Rage III', 'Brutality II', 'Heavy Swing', 'Heft'], enjambre: ['Culling Strike II', "Uruk's Smelting", 'Rage III', 'Impale', 'Concentrated Area'], terracota: ['Feeding Frenzy II', 'Rage III', 'Brutality II', 'Heft', 'Heavy Swing'], estandarte: ['Prolonged Duration II', "Daresso's Passion", 'Magnified Area II'] };
@@ -24,9 +24,9 @@ const ASC = {
 const g = (e, t, x) => ({ t, ...x, sop: engarces(e, SOP[t], t) });
 // rocas: la variante en la que cada pilar que revientas suelta una. No les llegan los niveles de esbirros, y sí las asistencias de ataques de tu golpe
 const plan = (e, { asc, rocas, tropa = 'terracota' }) => [g(e, 'enjambre'), ...(asc === 'herrero' ? [g(e, 'arma')] : []), ...(e === 'campana' ? [] : [g(e, 'estandarte')]), ...(rocas ? [{ t: 'piedras', nivel: 20, sop: ['Brutality II', 'Heft', 'Rapid Attacks II'] }] : []), g(e, tropa, { n: 'resto' })];
-const VARIANTES = { rocas: { rocas: 1 } };
+const VARIANTES = { rocas: { rocas: 1 }, agarre: { agarre: 1 } };
 // golpeas: contra jefes pegas tú, así que cuentan las pasivas que lo piden
-const build = o => ({ clase: 'Warrior', cambio: { deCero: 1 }, o, con: x => build({ ...o, ...x }), op: o.asc === 'titan' ? { titan: 1 } : {}, perfil: { golpeas: 1 }, arbol: 'guerrero-arbol', equipo: etapa(e => ({ ...ASC[o.asc](base(e), e), plan: plan(e, o) })) });
+const build = o => ({ clase: 'Warrior', cambio: { deCero: 1 }, o, con: x => build({ ...o, ...x }), op: o.asc === 'titan' ? { titan: 1 } : {}, perfil: { golpeas: 1 }, arbol: 'guerrero-arbol', equipo: etapa(e => ({ ...dosRaros(e, ASC[o.asc](base(e), e), { ...o, sinCritico: 1 }), plan: plan(e, o) })) });
 module.exports = {
   SOP, build, builds: { 'guerrero-terracota': build({ asc: 'titan', variantes: VARIANTES }), 'guerrero-herrero': build({ asc: 'herrero', variantes: VARIANTES }) },
   // El mismo ejército con la otra, para comparar. Las tres comparten árbol: el que se buscó para el Adalid les sale igual o mejor que los suyos

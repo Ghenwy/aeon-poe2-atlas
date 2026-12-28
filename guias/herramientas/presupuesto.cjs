@@ -39,23 +39,25 @@ function inicio(b, p) {
 
 /* ---------- Para farmear ----------
    En casco y amuleto caben los dos modificadores de rareza sin quitar los niveles de esbirros. Cada paso suma al anterior y dice qué pieza del ejército final deja en casa */
-const PASOS = [
-  ['Nada de rareza', '', 0], ['Guantes, casco y amuleto', 'Los guantes, Aurseize. En los otros dos, los dos modificadores de rareza.', AURSEIZE + 2 * (PREFIJO + SUFIJO), 'guantes'], ['Y un anillo', 'En el sitio del raro del Génesis.', PREFIJO + SUFIJO, 'anillo'],
-  ['Y el otro anillo', 'En el sitio del Agarre eterno.', PREFIJO + SUFIJO, 'Evergrasping Ring'], ['Y las botas', 'Unas rápidas, en el sitio de los Huesos de Ullr.', SUFIJO, 'Huesos de Ullr']
-];
+const PASOS = unico => [
+  ['Nada de rareza', '', 0], ['Guantes, casco y amuleto', 'Los guantes, Aurseize. En los otros dos, los dos modificadores de rareza.', AURSEIZE + 2 * (PREFIJO + SUFIJO), 'guantes'],
+  ...(unico ? [['Y un anillo', 'En el sitio del raro del Génesis.', PREFIJO + SUFIJO, 'anillo'], ['Y el otro anillo', 'En el sitio del Agarre eterno.', PREFIJO + SUFIJO, 'Evergrasping Ring']] : [['Y un anillo', 'En el sitio del de probabilidad de crítico.', PREFIJO + SUFIJO, 'anillo'], ['Y el otro anillo', 'En el sitio del de daño crítico.', PREFIJO + SUFIJO, 'anillo de crítico']]),
+  ['Y las botas', 'Unas rápidas, en el sitio de los Huesos de Ullr.', SUFIJO, 'Huesos de Ullr']
+], conUnico = p => (p.equipo.final.extra || []).some(x => x.de === 'Evergrasping Ring');
 function farmeo(b, p) {
   let rareza = 0, q = p.equipo.final; const S = b.ev.etapa.final, ref = nota(daño(q, p, S));
-  return ((DE_CLASE[p.clase] || {}).pasos || PASOS).map(([t, d, n, sin, pon = x => x]) => { rareza += n; q = pon(quita(q, [sin])); return { t, d, rareza: Math.round(rareza), queda: nota(daño(q, p, S)) / ref, ...grupo(b, p, 'final', q) }; });
+  return ((DE_CLASE[p.clase] || {}).pasos || PASOS(conUnico(p))).map(([t, d, n, sin, pon = x => x]) => { rareza += n; q = pon(quita(q, [sin])); return { t, d, rareza: Math.round(rareza), queda: nota(daño(q, p, S)) / ref, ...grupo(b, p, 'final', q) }; });
 }
 
 /* ---------- La cara ----------
    Lo que se le suma al ejército final de la guía. d: dónde va y para qué. en: lo que se compra hecho; sin él, es una rara o algo que se hace, y no hay precio publicado. si: a qué ejército le vale. corre: no da daño, da paso.
    Los lujos de la guía entran aquí, a competir con lo demás. De lo que tiene precio se queda lo que más sube por cada orbe, mientras quepa */
 const crudo = (q, de) => ({ ...q, vel: (q.vel || []).filter(x => x.de !== de) }), hyrri = q => ({ ...q, plan: q.plan.map(g => g.t === 'guardia' && g.n === 'resto' ? { ...g, sop: g.sop.map(x => x === 'Multishot II' ? "Hyrri's Draw" : x) } : g) });
-const CABEN = 170; // de Inteligencia, en un equipo con las mejores tiradas: ver conChober, en equipo.cjs
+const RAROS = ['anillo de crítico', 'anillo'], CABEN = 170; // de Inteligencia, en un equipo con las mejores tiradas: ver conChober, en equipo.cjs
 const CARAS = [
   { es: 'Cetro de augurio raro', d: 'Con crítico y daño crítico, en lugar del traqueteante.', si: (b, p) => (p.o.variantes || {}).augurio, pon: q => mezcla(crudo({ ...q, enemigo: { ...q.enemigo, siempre: { ...(q.enemigo || {}).siempre, critico: MALICIA.final } }, plan: q.plan.filter(g => g.t !== 'guerrero') }, 'cetro'), { crit: [{ de: 'cetro', n: 36 }], danoCrit: [{ de: 'cetro', n: 37 }] }) },
-  { es: 'Otro anillo del Génesis', d: 'Con crítico, daño crítico y recarga de esbirros, en lugar del de velocidad.', si: (b, p) => p.equipo.final.vel.some(x => x.de === 'anillo') && p.clase !== 'Ranger', pon: q => mezcla(quita(q, ['anillo']), { inc: [{ de: 'anillo', n: 30 }], crit: [{ de: 'anillo', n: 48 }], danoCrit: [{ de: 'anillo', n: 33 }], recarga: [{ de: 'anillo', n: 25 }] }) },
+  { es: 'Un anillo del Génesis casi perfecto', d: 'De nivel de objeto 82, con daño, probabilidad de crítico, daño crítico y velocidad. Si mandas Guardias vaal, con recarga de esbirros en lugar de velocidad.', si: (b, p) => conUnico(p), pon: q => mezcla(quita(q, ['anillo']), { inc: [{ de: 'anillo', n: 30 }], crit: [{ de: 'anillo', n: 48 }], danoCrit: [{ de: 'anillo', n: 33 }], [q.plan.some(g => g.t === 'guardia' && g.n === 'resto') ? 'recarga' : 'vel']: [{ de: 'anillo', n: q.plan.some(g => g.t === 'guardia' && g.n === 'resto') ? 25 : 9 }] }) },
+  { es: 'Dos anillos del Génesis casi perfectos', d: 'De nivel de objeto 82, los dos con daño, velocidad, probabilidad de crítico y daño crítico.', si: (b, p) => !conUnico(p) && p.clase !== 'Huntress', pon: q => mezcla(quita(q, RAROS), Object.fromEntries(Object.entries({ inc: 30, vel: 9, crit: 48, danoCrit: 33 }).map(([k, n]) => [k, RAROS.map(de => ({ de, n }))]))) },
   { es: 'Levantar zombi, a nivel 21', d: 'Se consigue corrompiendo la gema.', si: (b, p) => p.equipo.final.plan.some(g => g.t === 'eterno'), pon: q => ({ ...q, plan: q.plan.map(g => g.t === 'eterno' ? { ...g, sube: 1 } : g) }) },
   { es: 'Vincular espectro, a nivel 21', d: 'Se consigue corrompiendo la gema.', si: (b, p) => ['Druid', 'Ranger'].includes(p.clase), pon: q => ({ ...q, plan: q.plan.map(g => g.n === 'resto' ? { ...g, sube: 1 } : g) }) },
   { es: 'Cinturón del Génesis con tres huecos de vial', d: 'También con +2 a esbirros. En lugar del de dos.', si: (b, p) => p.equipo.final.viales !== undefined, pon: q => conVial(q, -1) },

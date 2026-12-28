@@ -1,5 +1,5 @@
 // Las builds del Mercenario: qué calcula el simulador. Los textos están en textos/mercenario.cjs.
-const { E, MALICIA, conChober, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
+const { E, MALICIA, conChober, dosRaros, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
 /* Asistencias desde el acto 4, de más a menos importantes: en mapas caben cuatro y al final, cinco. Las de antes están en equipo.cjs.
    Empala el enjambre y cobran las granadas. Peso, y no Proyectiles pesados II, que daría un 1 % más: las granadas no vuelan más despacio y las asistencias rojas ganan con holgura, que es lo que pide Adornado con gemas */
 const SOP = {
@@ -29,7 +29,7 @@ const plan = (e, { asc, lobos, ofrenda }) => [g(e, 'enjambre', asc === 'estrateg
   g(e, 'guardia', { n: 'resto', ...(asc === 'gemita' ? { factor: CALIDAD(e) } : {}) })];
 // mandos: una orden cada diez segundos, menos lo que ahorra la recuperación. tipos: el enjambre, los granaderos y la artillería, para la pasiva A tus órdenes
 const PERFIL = { gemita: {}, estratega: { mandos: .15, tipos: 3 }, cazador: {} }, VARIANTES = { lobos: { lobos: 1 }, ofrenda: { ofrenda: 1 } };
-const build = o => ({ clase: 'Mercenary', cambio: { nivel: 38, puntos: 49, deCero: 1 }, o, con: x => build({ ...o, ...x }), perfil: PERFIL[o.asc], arbol: o.asc === 'cazador' ? 'mercenario-arbol-cazador' : 'mercenario-arbol', equipo: etapa(e => ({ ...mezcla((e === 'final' ? conChober : q => q)(base(e, o.ofrenda)), ASC[o.asc](e)), plan: plan(e, o) })) });
+const build = o => ({ clase: 'Mercenary', cambio: { nivel: 38, puntos: 49, deCero: 1 }, o, con: x => build({ ...o, ...x }), perfil: PERFIL[o.asc], arbol: o.asc === 'cazador' ? 'mercenario-arbol-cazador' : 'mercenario-arbol', equipo: etapa(e => ({ ...dosRaros(e, mezcla((e === 'final' ? conChober : q => q)(base(e, o.ofrenda)), ASC[o.asc](e)), { agarre: 1, sinCritico: 1 }), plan: plan(e, o) })) });
 module.exports = {
   SOP, build, builds: { 'mercenario-cohorte': build({ asc: 'gemita', variantes: VARIANTES }), 'mercenario-compania': build({ asc: 'estratega', variantes: VARIANTES }) },
   // El mismo ejército con la otra ascendencia: solo sirve para buscar su árbol y comparar

@@ -1,5 +1,5 @@
 // Las builds de la Hechicera: qué calcula el simulador. Los textos están en textos/hechicera.cjs.
-const { E, MALICIA, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
+const { E, MALICIA, dosRaros, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
 /* Asistencias desde el acto 4, de más a menos importantes: en mapas caben cuatro y al final, cinco. Las de antes están en equipo.cjs.
    Quien empala no puede cobrar. En La plaga empala el enjambre y cobran las hormigas, que muerden mucho más. En Arena y sangre es al revés: empala el elemental, que da los golpes más grandes */
 const SOP = {
@@ -20,10 +20,10 @@ const g = (e, t, x, sop = SOP[t]) => ({ t, ...x, sop: engarces(e, sop, t) });
 const plan = (e, { id, asc, botas, lobos, ofrenda }) => [g(e, 'enjambre', {}, ENJAMBRE[id]), ...(asc === 'discipula' ? [g(e, 'kelari', { usaOrdenes: porEtapa(.5, 1, 1)(e) })] : []), ...(botas ? [g(e, 'picada', { factor: botas })] : []), ...(lobos ? [g(e, 'lobos')] : []),
   ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []), g(e, GRUESO[id](e), { n: 'resto' })];
 // cebadas: las mismas botas si nunca faltan cadáveres. A un escarabajo cada 2 segundos se suman dos cada 1,2
-const VARIANTES = { botas: { botas: 1 }, cebadas: { botas: 1 + (2 / 1.2) / (1 / 2) }, lobos: { lobos: 1 }, ofrenda: { ofrenda: 1 } };
+const VARIANTES = { botas: { botas: 1 }, cebadas: { botas: 1 + (2 / 1.2) / (1 / 2) }, lobos: { lobos: 1 }, ofrenda: { ofrenda: 1 }, agarre: { agarre: 1 } };
 // mandos: Engaño y Brutalidad en cuanto vuelven. tipos: el enjambre, el espectro, Kelari y Navira, para la pasiva A tus órdenes
 const PERFIL = { discipula: { mandos: .7, tipos: 4 }, otra: {} }, ARBOL = { discipula: 'hechicera-arbol', otra: 'hechicera-arbol-otra' };
-const build = o => ({ clase: 'Sorceress', o, con: x => build({ ...o, ...x }), perfil: PERFIL[o.asc], arbol: ARBOL[o.asc], equipo: etapa(e => ({ ...base(e, o), plan: plan(e, o) })) });
+const build = o => ({ clase: 'Sorceress', o, con: x => build({ ...o, ...x }), perfil: PERFIL[o.asc], arbol: ARBOL[o.asc], equipo: etapa(e => ({ ...dosRaros(e, base(e, o), o), plan: plan(e, o) })) });
 const con = asc => Object.fromEntries(Object.keys(GRUESO).map(id => ['hechicera-' + id, build({ id, asc, variantes: VARIANTES })]));
 module.exports = {
   SOP, build, builds: con('discipula'),

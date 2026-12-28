@@ -1264,7 +1264,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nDesde el nivel 65.\nDaño de esbirros, velocidad y probabilidad de crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 6 % menos contra jefes."
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nDesde el nivel 65.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 7 % menos contra jefes."
   },
   {
    "inventory_id": "Ring1",
@@ -1272,7 +1272,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69), 37 a 44 % de probabilidad de crítico (70). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y probabilidad de crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 6 % menos contra jefes."
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69), 26 a 30 % de daño crítico (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 7 % menos contra jefes."
   },
   {
    "inventory_id": "Ring1",
@@ -1280,7 +1280,7 @@
     78,
     81
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80), 45 a 52 % de probabilidad de crítico (81). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y probabilidad de crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 6 % menos contra jefes."
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 7 % menos contra jefes."
   },
   {
    "inventory_id": "Ring1",
@@ -1288,7 +1288,7 @@
     82,
     100
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80), 45 a 52 % de probabilidad de crítico (81). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y probabilidad de crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 6 % menos contra jefes."
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 7 % menos contra jefes."
   },
   {
    "inventory_id": "Ring2",
@@ -1296,7 +1296,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nDesde el nivel 65.\nDaño de esbirros, velocidad y daño crítico. Malicia ya les da la puntería, así que cada crítico cuenta."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nDesde el nivel 65.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Ring2",
@@ -1304,7 +1304,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69), 26 a 30 % de daño crítico (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Malicia ya les da la puntería, así que cada crítico cuenta."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69), 37 a 44 % de probabilidad de crítico (70). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Ring2",
@@ -1312,7 +1312,7 @@
     78,
     81
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Malicia ya les da la puntería, así que cada crítico cuenta."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80), 45 a 52 % de probabilidad de crítico (81). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Ring2",
@@ -1320,7 +1320,7 @@
     82,
     100
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Malicia ya les da la puntería, así que cada crítico cuenta."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80), 45 a 52 % de probabilidad de crítico (81). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Belt1",

@@ -97,9 +97,9 @@ Una gema que casi todos usan para otra cosa. Va en el segundo set de armas, como
 | Sus niveles | La gema es de esbirro y de cuerpo a cuerpo, así que le llegan los niveles de las dos. Un talismán da hasta +5 y unos guantes, hasta +2. [Dato] |
 | Marca y maldición | Caben las dos a la vez, así que no estorba a Desesperación. Sí sustituye a otra marca. Así lo cuenta Path of Building |
 | Qué gana la Cazadora | Con lobos y señal, un 10 % más andando y entre un 33 y un 37 % más contra jefes. Además la cobran la Majestad grabada y la Efigie de Sylvan. [Cálculo] |
-| Qué gana el Druida | Con lobos y señal, entre un 14 y un 30 % más andando y entre un 20 y un 55 % más contra jefes. Contamos un 36 de los 45, por lo que se tarda en cambiar de set, y que tienes ocho lobos de cada diez. [Cálculo] |
+| Qué gana el Druida | Con lobos y señal, entre un 14 y un 28 % más andando y entre un 20 y un 55 % más contra jefes. Contamos un 36 de los 45, por lo que se tarda en cambiar de set, y que tienes ocho lobos de cada diez. [Cálculo] |
 | Qué gana la Exploradora | Con lobos y señal, un 23 % más andando y un 51 % más contra jefes. [Cálculo] |
-| Qué ganan los demás, solo con la señal | Contra un jefe: la Bruja, entre un 17 y un 19 % más, porque deja el Clérigo para hacerle hueco; Guerrero, un 22; Hechicera y Mercenario, un 24, y el Monje, un 28. [Cálculo] |
+| Qué ganan los demás, solo con la señal | Contra un jefe: la Bruja, entre un 17 y un 19 % más, porque deja el Clérigo para hacerle hueco; Guerrero, un 21; Hechicera, un 23; Mercenario, un 24, y el Monje, un 28. [Cálculo] |
 | Quién la lleva | 7.598 personajes de poe.ninja el 27-12-2026. 218 van también con un Enjambre voraz, y 37 le ponen asistencias para los lobos |
 
 En qué set va activada la gema, y qué pasa con la tropa al cambiar, solo se sabe jugando. Varios hilos del foro oficial, de antes de la 1.0, cuentan que los lobos se van si está en uno solo y se quedan si está en los dos. [Jugando]
@@ -216,10 +216,10 @@ Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los soldados 
 
 | Ejército | Contra jefes | Andando |
 |---|---|---|
-| Druida | De un 39 a un 42 % más | De un 3 a un 4 % menos |
+| Druida | De un 38 a un 41 % más | De un 3 a un 4 % menos |
 | Cazadora | De un 38 a un 40 % más | Igual en El zoo, un 1 % menos en El gorila |
 | Exploradora | Un 37 % más | Un 5 % menos |
-| Hechicera | De un 25 a un 26 % más | Un 7 % menos |
+| Hechicera | Un 24 % más | Un 7 % menos |
 | Mercenario, La cohorte | Un 19 % más | Un 7 % menos |
 | Bruja | De un 13 a un 27 % más | De un 7 a un 11 % menos |
 

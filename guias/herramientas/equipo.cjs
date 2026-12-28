@@ -25,7 +25,7 @@ const E = {
       espiritu: [{ de: 'misiones', n: 110 }, { de: 'cetro', n: 163 }, { de: 'cuerpo', n: 59 }, { de: 'amuleto', n: 48 }],
       electrocutado: .7, efi: [{ de: 'Huesos de Ullr', n: 25, solo: 'muertos' }, { de: 'Ídolo de Ralakesh', n: 8 }, { de: 'cinturón', n: 8 }],
       inc: [{ de: 'cetro', n: 112 }, { de: 'ídolos', n: 80 }, { de: 'anillo', n: 30 }, { de: 'Ofrenda de dolor', n: 105 }],
-      vel: [{ de: 'cetro', n: 15, solo: 'ataque' }, { de: 'anillo', n: 9 }, { de: 'Ofrenda de dolor', n: 45 }], extra: [{ de: 'Evergrasping Ring', n: 20 }, { ...LIDERAZGO, de: 'Runa de liderazgo', n: 10 }]
+      vel: [{ de: 'cetro', n: 15, solo: 'ataque' }, { de: 'anillo', n: 9 }, { de: 'Ofrenda de dolor', n: 45 }], extra: [{ de: 'Evergrasping Ring', n: 20 }, { ...LIDERAZGO, de: 'Runa de liderazgo', n: 10 }], crit: [{ de: 'anillo', n: 40 }]
     }
   },
   zoo: {
@@ -52,6 +52,12 @@ const MALICIA = { campana: 8, mapas: 9, final: 10 };
 const mezcla = (a, x) => { const o = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(x)])) o[k] = Array.isArray(a[k]) || Array.isArray(x[k]) ? [...(a[k] || []), ...(x[k] || [])] : x[k] ?? a[k]; return o; };
 // Lo mismo sin lo que aportan esas piezas
 const quita = (b, de) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, Array.isArray(v) && k !== 'plan' ? v.filter(x => !de.includes(x.de)) : v]));
+/* Los anillos del ejército terminado. El de referencia lleva el Anillo del agarre eterno, que se compra hecho y es barato, y un raro del Génesis con daño, velocidad y probabilidad de crítico.
+   Donde Malicia ya hace acertar críticos a todos, un segundo raro, con daño crítico, gana al único entre un 3 y un 7 %, y los enemigos cercanos dejan de pegar más. raro: lo que da ese segundo, además del daño. agarre: la variante que se queda con el único. sinCritico: para quien necesita atributos en el otro */
+const dosRaros = (e, q, { raro = { vel: 9, danoCrit: 28 }, agarre, sinCritico } = {}) => {
+  if (e !== 'final') return q; const r = sinCritico ? { ...q, crit: (q.crit || []).filter(x => x.de !== 'anillo') } : q;
+  return agarre ? r : mezcla(quita(r, ['Evergrasping Ring']), Object.fromEntries(Object.entries({ inc: 30, ...raro }).map(([k, n]) => [k, [{ de: 'anillo de crítico', n }]])));
+};
 const porEtapa = (a, b, c) => e => e === 'campana' ? a : e === 'mapas' ? b : c;
 // Equipo de una build en cada etapa: el de referencia, lo que suma la ascendencia (extra) y las tropas (plan)
 const etapas = (base, extra, plan) => Object.fromEntries(ETAPAS.map(e => [e, { ...mezcla(E[base][e], (typeof extra === 'function' ? extra(e) : extra) || {}), plan: plan(e) }]));
@@ -92,4 +98,4 @@ const conChober = q => {
   const { siempre = {}, ...resto } = q.enemigo || {}, x = mezcla(quita(q, ['Trenchtimbre']), { nivel: [{ de: 'Chober Chaber', n: 2 }], espiritu: [{ de: 'Chober Chaber', n: 50 }], extra: [{ ...LIDERAZGO, n: 10 }] });
   return { ...x, pide: { I: 300 }, da: { F: 17 }, ...(siempre.choque ? { enemigo: { ...resto, siempre: { ...siempre, choque: 19 } } } : {}) };
 };
-module.exports = { conEstandarte, conChober, conSeñal, SEÑAL, E, ETAPAS, TRAMOS, MALICIA, mezcla, quita, porEtapa, etapas, engarces, elige, sube };
+module.exports = { dosRaros, conEstandarte, conChober, conSeñal, SEÑAL, E, ETAPAS, TRAMOS, MALICIA, mezcla, quita, porEtapa, etapas, engarces, elige, sube };

@@ -28,13 +28,5 @@ const Huntress = {
     { es: 'Majestad grabada', d: 'En los guantes. Da Fervor a tus compañeros contra lo que señales. Ya cuenta en el ejército final de la guía.', en: ['Carved Majesty'], de: 'Majestad grabada, al señalado', pon: q => mezcla(q, { vel: [{ de: 'Majestad grabada, al señalado', n: 20, solo: 'comp', mano: 1 }] }) }
   ]
 };
-// La Exploradora lleva los dos anillos del Génesis, así que los de la rareza ocupan su sitio. Los de la bolsa grande juntan los tres sufijos de esbirros
-const Ranger = {
-  sueltas: [TALISMAN],
-  pasos: [
-    ['Nada de rareza', '', 0], ['Guantes, casco y amuleto', 'Los guantes, Aurseize. En los otros dos, los dos modificadores de rareza.', AURSEIZE + 2 * (PREFIJO + SUFIJO), 'guantes'], ['Y un anillo', 'En el sitio del de probabilidad de crítico.', PREFIJO + SUFIJO, 'anillo de crítico'],
-    ['Y el otro anillo', 'En el sitio del de daño crítico.', PREFIJO + SUFIJO, 'anillo'], ['Y las botas', 'Unas rápidas, en el sitio de los Huesos de Ullr.', SUFIJO, 'Huesos de Ullr']
-  ],
-  caras: [{ es: 'Dos anillos del Génesis casi perfectos', d: 'De nivel de objeto 82, los dos con daño, velocidad, probabilidad de crítico y daño crítico.', pon: q => mezcla(quita(q, ANILLOS), { inc: ANILLOS.map(de => ({ de, n: 30 })), vel: ANILLOS.map(de => ({ de, n: 9 })), crit: ANILLOS.map(de => ({ de, n: 48 })), danoCrit: ANILLOS.map(de => ({ de, n: 33 })) }) }]
-};
+const Ranger = { sueltas: [TALISMAN] };
 module.exports = { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE: { Druid, Huntress, Ranger } };

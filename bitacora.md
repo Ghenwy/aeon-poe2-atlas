@@ -1265,3 +1265,23 @@ Lo pidió Ghenwy: la web no dice que una build esté probada, así que avisar de
 **Para después.** En el Mercenario, el Cazador de brujas sí hace estallar lo que matan sus esbirros si lleva esos guantes. Está en [COMBOS](guias/COMBOS.md#semillas-para-las-demás-clases).
 
 **Sin comprobar.** El cambio de set con Acometida, como en el Druida, y a qué distancia tiran las arqueras: [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).
+
+## 28-12-2026 · Los anillos del ejército terminado llevan crítico
+
+**De dónde sale.** De cerrar la Exploradora. Todas las guías menos las de la Cazadora terminaban con el Anillo del agarre eterno y un raro del Génesis con daño y velocidad. Con Malicia los esbirros pasan del 5 al 15 % de crítico, y nadie lo había aprovechado en los anillos.
+
+**Qué cambia.** Lo que gana cada una, andando y contra jefes:
+
+| Clase | Anillos | Gana |
+|---|---|---|
+| Bruja | El único, y al raro se le suma probabilidad de crítico | De un 2 a un 4 % |
+| Druida, Exploradora y Hechicera | Dos raros: daño, velocidad y, uno, probabilidad de crítico; el otro, daño crítico | De un 9 a un 10 % |
+| Guerrero | El de la Inteligencia se queda, y el otro, con daño crítico | De un 5 a un 7 % |
+| Monje | El de los atributos se queda, y el otro, con probabilidad y daño crítico | De un 3 a un 4 % |
+| Mercenario | Ninguno: uno le da la Inteligencia de Chober Chaber, y al otro no le gana ningún raro | · |
+
+Quien suelta el único deja de dar daño a los enemigos cercanos, y ya lleva las siete piezas que pide la Exigencia del Soberano pálido. La Bruja se queda con él porque un segundo raro solo le daría entre un 0 y un 3 % más.
+
+**Las rutas no se tocan.** Buscadas otra vez seis, cuatro son las mismas y dos mejoran menos de un 0,3 %: no compensa mover a quien ya la sigue.
+
+**En las guías.** El único sigue siendo la compra barata hasta que salen los raros, y cada una dice cuánto pierdes si te quedas con él.

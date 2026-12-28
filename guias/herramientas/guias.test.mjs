@@ -488,7 +488,7 @@ test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son la
   }
   // Ninguna guía decía que una armadura raras veces nombrada trae la séptima de serie, y en doce ejércitos rinde más que cambiar de anillo
   let con = 0;
-  for (const {id} of aFondo) for (const [, corvus, otro, solo] of lee(`clases/${id}.html`).matchAll(/lista llevas seis\. (?:La séptima, una armadura rara con base Manto de corvus[^<]*? sube un (\d+)\u00a0%[^<]*? sube un (\d+)\u00a0%|La séptima es otro anillo raro del Génesis[^<]*? sube un (\d+)\u00a0%)/g)) { con++; if (corvus) assert.ok(+corvus > +otro, `${id}: ${corvus} y ${otro}`); else assert.ok(+solo > 10, `${id}: ${solo}`); }
+  for (const {id} of aFondo) for (const [, corvus, otro, solo] of lee(`clases/${id}.html`).matchAll(/lista llevas seis\. (?:La séptima, una armadura rara con base Manto de corvus[^<]*? sube un (\d+)\u00a0%[^<]*? sube un (\d+)\u00a0%|La séptima es otro anillo raro del Génesis[^<]*? sube un (\d+)\u00a0%)/g)) { con++; if (corvus) assert.ok(+corvus > +otro, `${id}: ${corvus} y ${otro}`); else assert.ok(+solo > 5, `${id}: ${solo}`); }
   const yaSiete = aFondo.flatMap(({id}) => [...lee(`clases/${id}.html`).matchAll(/lista llevas las siete: el ejército sube un (\d+)\u00a0%/g)]); assert.ok(yaSiete.length >= todas, `${yaSiete.length} y ${todas}`); for (const [, v] of yaSiete) assert.ok(+v > 5, v);
   assert.ok(con + todas >= 22, `${con} y ${todas}`);
   assert.equal(n, 24); for (const o of [{u: 'Bones of Ullr'}, {u: 'Evergrasping Ring'}]) assert.equal(deEsbirros(o), false, o.u);

@@ -22,7 +22,7 @@ const HUECOS = {
     { hueco: 'Casco', ref: 'Raro con +2 a esbirros', de: ['casco'], op: [['Mirada lasciva (Leer Cast)', { inc: 50 }], ["Aullido del alfa (Alpha's Howl)", { espiritu: 60 }]] },
     { hueco: 'Armadura', ref: 'Rara con +59 de Espíritu', de: ['cuerpo'], op: [['Vis Mortis', { extra: 30 }], ['Amanecer envolvente (Enfolding Dawn)', { espiritu: 100 }], ['Manto de almas (Soul Mantle)', { espiritu: 75 }], ['Sacrosanto (Sacrosanctum)', { espiritu: 25, limite: 2 }]] },
     { hueco: 'Amuleto', ref: 'Raro con +3 a esbirros y +48 de Espíritu', de: ['amuleto'], op: [['Fijación de Yix (Fixation of Yix)', { vel: 15 }], ['Fusión de huesos (Bonemeld)', { nivel: 2 }]] },
-    { hueco: 'Anillo', ref: 'Anillo del agarre eterno (Evergrasping Ring)', de: ['Evergrasping Ring'], op: [['Raro del Génesis: 30 % de daño y 9 % de velocidad', { inc: 30, vel: 9 }], ['Raro sin mejoras de esbirros', {}]] },
+    { hueco: 'Anillo', ref: 'Anillo del agarre eterno (Evergrasping Ring)', de: ['Evergrasping Ring'], op: [['Raro del Génesis: 30 % de daño, 9 % de velocidad y 40 % de probabilidad de crítico', { inc: 30, vel: 9, crit: 40 }], ['Raro sin mejoras de esbirros', {}]] },
     { hueco: 'Cinturón', ref: 'Raro del Génesis con +2 a esbirros y 8 % de eficiencia', de: ['cinturón'], op: [['Raro sin mejoras de esbirros', {}]] },
     { hueco: 'Botas', ref: 'Huesos de Ullr (Bones of Ullr)', de: ['Huesos de Ullr'], op: [['Raras', {}]] }
   ],
@@ -53,7 +53,7 @@ const RUNAS = {
 };
 /* Exigencia del Soberano pálido con Afinidad de liderazgo superior, en lugar de un zafiro. Lo que da depende de cuántas piezas lleven una mejora de esbirros, y el equipo de referencia lleva seis.
    La séptima los hace gigantes: sobra Seguimiento gigantesco, con su 25 % menos de eficiencia. Quien ya lleva dos raros del Génesis la tiene (ya). A los demás les sale de cambiar el Anillo del agarre eterno por otro raro del Génesis, o de una armadura con base Manto de corvus: lo que trae de serie, 1 o 2 al límite de esbirros temporales, lleva la etiqueta de esbirros, y Path of Building cuenta también lo que viene de serie */
-const EXIGENCIA = { inc: 18 - 10, vel: -3, efi: 6, vida: 16 }, AGARRE = 'Evergrasping Ring', OTRO_ANILLO = { inc: 30, vel: 9 }, CORVUS = { limite: 1.5 };
+const EXIGENCIA = { inc: 18 - 10, vel: -3, efi: 6, vida: 16 }, AGARRE = 'Evergrasping Ring', OTRO_ANILLO = { inc: 30, vel: 9, crit: 40 }, CORVUS = { limite: 1.5 };
 // Nota de un ejército: media geométrica de lo que hace andando y contra un jefe
 const nota = r => Math.sqrt(r.andando * r.jefe);
 /* Un zafiro perdido en el tiempo hace que las pasivas compradas a su alrededor den algo más. Contamos uno con lo mejor que puede traer: 2 % de daño de esbirros por cada pequeña, y 2 % de velocidad y 12 % de daño crítico por cada notable. Los nodos de atributo no cuentan.

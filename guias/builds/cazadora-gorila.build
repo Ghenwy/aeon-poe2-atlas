@@ -1199,7 +1199,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nDesde el nivel 65.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases: ponerlo aquí quita un 8 %."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nDesde el nivel 65.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno: ponerlo aquí quita un 8 %."
   },
   {
    "inventory_id": "Ring1",
@@ -1207,7 +1207,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 37 a 44 % de probabilidad de crítico (70), 26 a 30 % de daño crítico (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases: ponerlo aquí quita un 8 %."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 37 a 44 % de probabilidad de crítico (70), 26 a 30 % de daño crítico (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno: ponerlo aquí quita un 8 %."
   },
   {
    "inventory_id": "Ring1",
@@ -1215,7 +1215,7 @@
     78,
     81
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 45 a 52 % de probabilidad de crítico (81), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases: ponerlo aquí quita un 8 %."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 45 a 52 % de probabilidad de crítico (81), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno: ponerlo aquí quita un 8 %."
   },
   {
    "inventory_id": "Ring1",
@@ -1223,7 +1223,7 @@
     82,
     100
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 45 a 52 % de probabilidad de crítico (81), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno, que es el que llevan nuestras otras clases: ponerlo aquí quita un 8 %."
+   "additional_text": "<gold>{Anillo raro del Génesis con crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 45 a 52 % de probabilidad de crítico (81), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño, probabilidad de crítico y daño crítico de esbirros. Con un gorila en el ejército rinde más que el Anillo del agarre eterno: ponerlo aquí quita un 8 %."
   },
   {
    "inventory_id": "Ring2",
