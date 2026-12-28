@@ -65,6 +65,7 @@ node genera-web.cjs                                      # escribe todas las pá
 node combos.cjs                                          # cuentas de COMBOS.md
 node legion-de-fuego.cjs                                 # archivo del juego de la guía suelta Legión de fuego
 curl -fsS --compressed -A Mozilla/5.0 -o datos/es/p_Idol.html https://poe2db.tw/es/Idol   # guarda una página de poe2db, para la orden de abajo
+curl -fsS --compressed -A Mozilla/5.0 -o datos/es/arbol_sp.json https://poe2db.tw/data/passive-skill-tree/1.0/data_sp.json   # el árbol en español, también para ella
 node deriva-es.cjs                                       # rehace las tablas en español con lo descargado de poe2db
 echo Idol_of_Maxarius | sh titulos.sh                    # añade el nombre en español de un objeto
 sh criaturas.sh                                          # añade el de las criaturas de la página de espectros que no lo tienen

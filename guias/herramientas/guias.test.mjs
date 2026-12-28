@@ -131,6 +131,13 @@ test('los archivos del juego nombran cada nodo como el árbol base', {skip: !exi
   const nodos = new Set(Object.values(JSON.parse(lee('herramientas/datos/arbol/1.0.1.json')).nodes).map(n => n.id));
   for (const f of readdirSync(join(RAIZ, 'builds'))) assert.deepEqual(JSON.parse(lee('builds/' + f)).passives.map(p => p.id).filter(i => !nodos.has(i)), [], f);
 });
+// Pasó: el árbol era el de la 1.0.1 y sus textos en español, los de la 1.0.0. 34 pasivas decían otra cifra y 36 no tenían nombre
+test('cada pasiva tiene nombre en español y dice las mismas cifras que en el árbol oficial', {skip: !existsSync(join(RAIZ, 'herramientas/datos/arbol')) && 'faltan los datos del juego'}, async () => {
+  const {DATOS} = (await import('./arbol.cjs')).default, ES = JSON.parse(lee('herramientas/datos/es/arbol.json')); let vistas = 0;
+  const cifras = l => ((l || []).join('\n').replace(/\[([^\]|]*)\|?([^\]]*)\]/g, (_, a, b) => b || a).match(/\d+(?:[.,]\d+)*/g) || []).map(x => x.replace(',', '.')).sort().join(' ');
+  for (const k of ['nodes', 'skillOverrides']) for (const [id, n] of Object.entries(DATOS[k])) if (n.name) { vistas++; assert.ok(ES[k][id]?.name, `${id}: ${n.name}`); assert.equal(cifras(ES[k][id].stats), cifras(n.stats), `${id}: ${n.name}`); }
+  assert.ok(vistas > 5000, String(vistas));
+});
 // El Pirómano tiraba tres bombas y cabían 14 zombis: son efectos de calidad que solo da Taumaturgia avanzada, del Legionario gemita. Path of Building los guarda aparte, en altQualityStats
 test('lo que contamos por la calidad de una gema lo tiene cualquier clase', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const {TROPAS} = (await import('./tropas.cjs')).default, {S} = (await import('./dps.cjs')).default, gemas = Object.values(S).filter(g => g && !g.support && g.name), llana = s => s.replace(/ (Minion|Active Skill)$/, '').trim(); let vistas = 0;
