@@ -1,6 +1,6 @@
 // Textos del Mercenario. Las tropas, sus asistencias y cuántas caben salen de clases/mercenario.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ninja, video, JOYAS, META, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir, DELIBERA, HYRRI, SEÑAL_JEFES } = require('./comun.cjs');
+const { REY, PICA, ninja, video, JOYAS, META, LIDERAZGO, AMANECER, TIMBRE, CHOBER, MALICIA, AUGURIO, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, PAVOR , porNivel, subir, DELIBERA, HYRRI, SEÑAL_JEFES, OFRENDA_JEFES } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
 
 const NOTA = {
@@ -50,7 +50,7 @@ const campana = pasos => porNivel({
 });
 const OFICIO = ' Hoy cambias de oficio: devuelve tus puntos al Encapuchado, que cobra en oro, y empieza esta ruta desde el punto 1.';
 const MECHA = 'Las granadas botan y estallan al segundo y medio. Si vas corriendo, la explosión se queda atrás: párate un momento a la entrada de cada grupo y deja que vengan.';
-const QUIETO = 'Contra un jefe que se queda quieto, cambia Peso por Área concentrada: la explosión es más corta y pega más.', TRUCO = 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.';
+const QUIETO = 'Contra un jefe que se queda quieto, cambia Peso por Área concentrada: la explosión es más corta y pega más.', TRUCO = 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos Clérigos y la ofrenda haces {vj:ofrenda} de daño.';
 const INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tu inicio está lejos de las pasivas de esbirros, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.', BRUJA = 'La Bruja lleva la misma tropa en Legión vaal, y contra jefes hace bastante más: su Magus maldice por ella y un mago electrocuta.', TARDE = 'Hasta el nivel 38 no hay ejército: subes con la ballesta y luego pagas por devolver los puntos.';
 
 NOTA.estandarte = ESTANDARTE;
@@ -70,7 +70,7 @@ module.exports = {
         { es: 'Dos Runas de liderazgo mayores', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tu ejército gana un 20 % de su daño físico como rayo y electrocuta solo: según nuestras cuentas, algo más de la mitad del tiempo en mapas, donde solo cabe una, y casi siempre al final. Mientras dura, todos hacen un 20 % más.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus granaderos pasan del 5 al 15 %.' },
         { es: 'Momento de necesidad', en: 'Time of Need', n: 'Opcional, 30 de Espíritu', papel: 'La segunda vida', d: 'Cada ocho o nueve segundos te cura y te quita maldiciones, quemaduras y hielo. Lo llevan seis de cada diez Estrategas con enjambre, porque a ellos les cuesta 15: menos que un granadero. Con escudo de energía te sirve sobre todo para limpiarte: mira «Cuánta defensa llevar».' },
-        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Aquí no lo contamos, porque nuestra compañía va sin esqueletos. Tú decides.' },
+        OFRENDA_JEFES('Aquí no lo contamos, porque nuestra compañía va sin esqueletos.'),
         SEÑAL_JEFES('Gasta un hueco de gema de los que te sobran.')
       ]
     },

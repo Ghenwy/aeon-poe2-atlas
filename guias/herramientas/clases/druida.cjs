@@ -9,7 +9,7 @@ const SOP = {
 };
 const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
 /* El equipo de referencia sin los engarces, que cada ascendencia pone a su manera. El Cetro de augurio, desde nivel 16, da Malicia.
-   Sin esqueletos no hay a quién clavar la Ofrenda de dolor. ofrenda: la variante que gasta algo de Espíritu en dos guerreros. temporal: la que cambia ese cetro por el que da velocidad */
+   Sin esqueletos no hay a quién clavar la Ofrenda de dolor. ofrenda: la variante que gasta algo de Espíritu en dos clérigos. temporal: la que cambia ese cetro por el que da velocidad */
 const base = (e, { ofrenda, temporal }) => mezcla(quita(E.muertos[e], ['ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo', ...(ofrenda ? [] : ['Ofrenda de dolor'])]), { vel: temporal ? tarde(e, [{ de: 'Cetro temporal', n: porEtapa(0, 6, 8)(e) }]) : [] });
 /* Huecos de vial vacíos, sin contar el del árbol. Campaña: el del medallón del Valle de los titanes, un cinturón de tres y la Runa de liberación en el arma. En mapas, el Ídolo de Maxarius en la armadura y, en el único hueco del Timbre, la Runa de liderazgo.
    Hasta el del Génesis, el cinturón no da nada más, así que se elige uno con tres huecos. A ese le contamos dos, la media. Bijouborne da cuatro, pero casi todas las copias piden nivel 78, y los dos niveles de esbirros del Génesis valen más */
@@ -38,7 +38,7 @@ const ARBOL = { chaman: { arbol: 'druida-arbol-chaman' }, resistente: { arbol: '
 /* Los tres ejércitos llevan el enjambre, la manada de lobos y un animal, que se queda con el Espíritu que sobra. En campaña, antes: el animal que hace de grueso hasta que llega el bueno */
 const ejercito = ({ grueso, antes = grueso, ofrenda, solos }) => e => {
   const t = e === 'campana' ? antes : grueso;
-  return [{ t: 'enjambre', sop: engarces(e, SOP[t] === HORDA ? SOP.empala : SOP.enjambre, 'enjambre') }, { t: 'lobos', sop: engarces(e, SOP.lobos, 'lobos') }, ...(solos ? [] : [{ t: 'acometida', sin: ['Trenchtimbre', 'cetro'], sop: engarces(e, SOP.acometida, 'acometida') }]), ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []), { t, n: 'resto', sop: engarces(e, SOP[t], t) }];
+  return [{ t: 'enjambre', sop: engarces(e, SOP[t] === HORDA ? SOP.empala : SOP.enjambre, 'enjambre') }, { t: 'lobos', sop: engarces(e, SOP.lobos, 'lobos') }, ...(solos ? [] : [{ t: 'acometida', sin: ['Trenchtimbre', 'cetro'], sop: engarces(e, SOP.acometida, 'acometida') }]), ...(ofrenda ? [{ t: 'clerigo', n: 2, sop: [] }] : []), { t, n: 'resto', sop: engarces(e, SOP[t], t) }];
 };
 const build = o => ({ clase: 'Druid', o, con: x => build({ ...o, ...x }), perfil: {}, ...ARBOL[o.asc], equipo: etapa(e => ({ ...dosRaros(e, [ASC[o.asc](e), enemigo(e, o), ...(o.solos ? [] : [talisman(e)])].reduce(mezcla, base(e, o)), o), plan: ejercito(o)(e) })) });
 // Las dos hormigas se llaman igual en español. La del acto 6 (Serrated Vermin) es la hermana mayor de la del acto 3 (Nettle Ant). El Enjambre de plaga del acto 2 pega como la Avispa abrumadora del 4

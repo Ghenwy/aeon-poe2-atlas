@@ -77,7 +77,7 @@ function frenteAGrupos(ev, b) {
 }
 // Cuánto menos tiempo les deja otro plan que el de la guía, en %
 const menosTiempo = (ev, b, otro) => (1 - entre(mide(otro, ev.S), 'libres') / entre(mide(b, ev.S), 'libres')) * 100;
-module.exports = { FORMA, NIVEL, GRUPO, atacantes, contra, mide, frenteAGrupos, menosTiempo };
+module.exports = { FORMA, NIVEL, GRUPO, VIDA, UMBRAL, RAREZA, MAS, HIELO, atacantes, contra, mide, frenteAGrupos, menosTiempo };
 if (require.main === module) {
   const { evalua } = require('./evalua.cjs'), { builds } = require('./plan-calculo.cjs'), L = Object.keys(builds).map(id => ({ id, ev: evalua(id) })).filter(b => b.ev.base).map(b => ({ ...b, g: frenteAGrupos(b.ev, builds[b.id]) })), n1 = x => x.toFixed(1).padStart(5), CASOS = [['como lo contamos', {}], ['un grupo más junto', { radio: 2 }], ['un grupo más suelto', { radio: 5 }], ['veinte monstruos', { grupo: 'n'.repeat(16) + 'mmmr' }], ['tres raros', { grupo: 'nnnnnnmmmrrr' }], ['el doble de vida', { mas: 2 * MAS }]];
   for (const [n, op] of CASOS) { console.log('\n' + n); for (const [id, r] of L.map(b => [b.id, mide(builds[b.id], b.ev.S, b.g.cambia, op)]).sort((a, b) => a[1].mapas.libres * a[1].final.libres - b[1].mapas.libres * b[1].final.libres)) console.log(`  ${id.padEnd(22)} ${Object.entries(r).map(([e, x]) => `${e}: cae en ${x.cae.toFixed(2)} s, libres ${n1(x.libres)}, quietos ${Math.round(100 * x.quietos)} %, congela ${n1(x.congela)}`).join(' · ')}`); }

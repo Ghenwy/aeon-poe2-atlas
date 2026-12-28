@@ -119,7 +119,9 @@ const TROPAS = {
   kelari: { es: 'Engaño de Kelari', en: "Kelari's Deception", coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, manda: 1, critico: 15, critDano: 50, dps: kelari },
   picada: { es: 'Enjambre de escarabajos', en: 'Beetle Swarm', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, critico: 15, dps: picada },
   artilleria: { es: 'Fuego de apoyo', en: 'Supporting Fire', coste: 0, unico: 1, ataque: 1, proyectil: 1, area: 1, intocable: 1, manda: 1, fue: 1, disp: .2, dps: andanada },
-  navira: { es: 'Navira', en: 'Navira, the Last Mirage', coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, tipos: { fri: 1 }, dps: deEsbirro('WaterDjinn', { ordenes: ['ChilledGroundBurst'] }) },
+  // Deja un charco de hielo donde pega. Los datos no dicen cuántas púas lanza en cada ataque, así que su daño no se cuenta
+  cangrejo: { es: 'Espectro: Cangrejo tropical', en: 'Spectre: Quill Crab', coste: 24, ...MUERTO, proyectil: 1, ataque: 1, dps: nada },
+  navira: { es: 'Fractura de Navira', en: "Navira's Fracturing", coste: 0, unico: 1, hechizo: 1, area: 1, intocable: 1, manda: 1, critico: 12, tipos: { fri: 1 }, dps: deEsbirro('WaterDjinn', { ordenes: ['ChilledGroundBurst'] }) },
   barrera: { es: 'Esbirros de barrera', en: 'Wardbound Minions', coste: 0, unico: 1, temporal: 1, porBarrera: 1, hechizo: 1, area: 1, manos: 1, uso: .67, tipos: { fri: 1 }, dps: deEsbirro('Wardbound') }
 };
 module.exports = { TROPAS };
