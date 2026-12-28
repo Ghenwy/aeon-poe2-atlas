@@ -1,0 +1,24 @@
+name: Avisos de seguridad
+# Cada semana, y cuando cambian los componentes del programa: ¿alguno de los que se compilan para Windows tiene un fallo conocido?
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 * * 1'
+  pull_request:
+    paths: ['pathfinder/desktop/Cargo.lock', 'herramientas/avisos-dependencias.mjs', '.github/workflows/avisos.yml']
+permissions:
+  contents: read
+jobs:
+  componentes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      # No compila nada: lee los manifiestos y dice qué entra en el programa de Windows, que es el único que se reparte
+      - run: cargo metadata --locked --format-version 1 --filter-platform x86_64-pc-windows-msvc --manifest-path pathfinder/desktop/Cargo.toml > "$RUNNER_TEMP/windows.json"
+      - run: node herramientas/avisos-dependencias.mjs pathfinder/desktop/Cargo.lock "$RUNNER_TEMP/windows.json"
