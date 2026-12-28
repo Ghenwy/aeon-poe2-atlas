@@ -15,10 +15,11 @@ def opened(browser, saved):
     page.set_default_timeout(5000)
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
-    # Only before the first load: a reload has to find what the page itself saved.
-    page.add_init_script("if(!sessionStorage.getItem('seeded')){sessionStorage.setItem('seeded','1');localStorage.setItem(%s,%s);}"
-                         % (json.dumps(KEY), json.dumps(saved)))
+    # Stored from the page itself and then read again, as the regression cases do. A script that ran before every
+    # load would write it again on each reload, whatever the page had saved in between.
     page.goto((ROOT / "site/index.html").as_uri())
+    page.evaluate("([key,value]) => localStorage.setItem(key,value)", [KEY, saved])
+    page.reload()
     return context, page, errors
 
 

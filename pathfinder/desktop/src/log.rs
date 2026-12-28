@@ -254,10 +254,10 @@ pub fn history(path: &Path) -> io::Result<Vec<Run>> {
     let mut ups: Vec<(String,String,u32)>=vec![];
     let mut close=|mut login: Run, ups: Vec<(String,String,u32)>| {
         // The login is of the first of them that the log already knows. With none known, of the first.
-        if let Some((name,class,level))=ups.iter().find(|(name,..)|runs.iter().any(|r|r.name==*name)).or(ups.first()) {
-            login.name=name.clone();
-            login.class=class.clone();
-            login.level=*level;
+        if let Some((name,class,level))=ups.iter().find(|(name,..)|runs.iter().any(|r|r.name==*name)).or(ups.first()).cloned() {
+            login.name=name;
+            login.class=class;
+            login.level=level;
         }
         if login.name.is_empty() && login.areas.is_empty() {return;}
         let first=login.areas.first().cloned().unwrap_or_default();
