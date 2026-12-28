@@ -2,7 +2,7 @@
  "name": "Lluvia de flechas (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-tiradores",
- "description": "14 arqueros que disparan desde ocho metros mientras el sabueso y los constructos aguantan delante. Es la tropa con la que empieza casi todo el mundo, y con el árbol entero no hace falta cambiarla. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "14 arqueros que disparan desde ocho metros, y cada flecha salta a dos enemigos más. Mientras, el sabueso y los constructos aguantan delante. Es la tropa con la que empieza casi todo el mundo, y con el árbol entero no hace falta cambiarla. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -247,7 +247,7 @@
   },
   {
    "id": "intelligence84",
-   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Fusión\nElige Fuerza"
+   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Fusión\nElige Destreza"
   },
   {
    "id": "energy_shield12",
@@ -645,7 +645,7 @@
     65,
     100
    ],
-   "additional_text": "Desde el nivel 65.\nEspectro: Guardia vaal. Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma. Con cuatro en lugar de una, a cambio de alguno de los tuyos, haces un 18 % más andando y un 8 % más contra jefes: la gema es la misma.",
+   "additional_text": "Desde el nivel 65.\nEspectro: Guardia vaal. Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma. Con cuatro en lugar de una, a cambio de alguno de los tuyos, haces un 21 % más andando y un 11 % más contra jefes: la gema es la misma.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",
@@ -793,7 +793,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
-   "additional_text": "Gema de habilidad sin tallar de nivel 1, pestaña Ocultismo.\nEmpalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre. No necesitas su orden, Flecha de gas. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 7 % del daño.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 1, pestaña Ocultismo.\nCon Encadenamiento III cada flecha salta a dos más, con un 40 % menos de daño: es lo que hace caer a los grupos. Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre. No necesitas su orden, Flecha de gas. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 6 % del daño.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutality",
@@ -815,7 +815,7 @@
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
       16,
-      100
+      44
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
@@ -866,6 +866,22 @@
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChainTwo",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChainThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gem/SupportGemHeft",
@@ -1248,7 +1264,7 @@
     100
    ],
    "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 11 % más de daño, y contra jefes, un 8 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 12 % más de daño, y contra jefes, un 8 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
   },
   {
    "inventory_id": "Offhand1",

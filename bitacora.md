@@ -1285,3 +1285,20 @@ Quien suelta el único deja de dar daño a los enemigos cercanos, y ya lleva las
 **Las rutas no se tocan.** Buscadas otra vez seis, cuatro son las mismas y dos mejoran menos de un 0,3 %: no compensa mover a quien ya la sigue.
 
 **En las guías.** El único sigue siendo la compra barata hasta que salen los raros, y cada una dice cuánto pierdes si te quedas con él.
+
+## 28-12-2026 · Las flechas de los Tiradores saltan
+
+**De dónde sale.** De las arqueras de la Exploradora. La cuenta de grupos trataba cada flecha de un Tirador esqueleto como un golpe a uno solo, y la gema acepta Encadenamiento III y Perforar III.
+
+**Qué cambia.** Encadenamiento III, en el sitio de Brutalidad II. Notas de la web:
+
+| Ejército | Grupos | Andando | Jefes |
+|---|---|---|---|
+| Lluvia de flechas | de 58 a 90 | de 37 a 34 | de 48 a 45 |
+| Marea de huesos | de 50 a 64 | de 40 a 38 | de 46 a 44 |
+
+Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder, y su texto la presenta ya para mapas. Para jefes, la guía dice que vuelvas a Brutalidad II.
+
+**Las dudas, en contra.** Con el grupo más junto, 71; con veinte monstruos, 79; con el doble de vida, 63; si solo saltara a uno, 72. Sin saltar se quedaba en 51 con esa misma gema.
+
+**Descartado.** Tiradores en lugar de los Magos de escarcha de Cortejo fúnebre, o de parte de las Guardias en Hueste impía, Los que no mueren y Legión vaal: lo que ganan en grupos lo pierden andando y contra jefes, y la media no se mueve más de dos puntos.
