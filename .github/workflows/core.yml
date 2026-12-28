@@ -2,7 +2,31 @@ name: Offline core
 on:
   push:
     branches: ['**'] # sin esto, cada etiqueta de versión repite las pruebas que main ya ha pasado
-    paths: ['pathfinder/**', '.github/workflows/core.yml']
+    paths:
+      - 'pathfinder/**'
+      - '.github/workflows/core.yml'
+      # Los archivos de fuera que PathFinder lleva dentro: los mismos que mira «cambios», con la sintaxis de rutas. Lo vigila herramientas/flujos.test.mjs
+      - 'portal/css/aeon.css'
+      - 'portal/js/aeon.js'
+      - 'portal/js/talla.js'
+      - 'portal/js/resumen.js'
+      - 'portal/js/escena.js'
+      - 'portal/js/datos-escenas.js'
+      - 'portal/fonts/grenze-*'
+      - 'portal/img/ui/**'
+      - 'portal/img/pathfinder.jpg'
+      - 'portal/img/legion/nave_f.webp'
+      - 'portal/img/legion/nave_h.webp'
+      - 'portal/img/legion/llama.webp'
+      - 'portal/img/ventanas/companion.webp'
+      - 'guias/datos/atlas.js'
+      - 'guias/datos/arbol.js'
+      - 'optimizador/datos/arbol.js'
+      - 'optimizador/datos/ejercitos.js'
+      - 'optimizador/js/datos.js'
+      - 'optimizador/js/registro.js'
+      - 'optimizador/js/motor.js'
+      - 'optimizador/js/plan.js'
   pull_request: # sin filtro de rutas: una comprobación exigida tiene que informar siempre. Qué se ejecuta lo decide «cambios»
 permissions:
   contents: read
