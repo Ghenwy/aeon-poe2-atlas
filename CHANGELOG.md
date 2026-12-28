@@ -2,6 +2,19 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · La Hechicera rompe el hielo
+
+### Guías
+
+- **La Hechicera, cerrada.** [La plaga](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-plaga) pasa de 38 a 45 de nota, y [Arena y sangre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-arena), de 33 a 44. Las dos señalan a lo más duro con Acometida, y lo que muere señalado deja un lobo que no gasta Espíritu.
+- **Arena y sangre es ahora su ejército para jefes**: pasa de 35 a 67. Lleva dos Guerreros esqueleto para clavar en ellos la Ofrenda de dolor.
+- **La tecla del hielo.** Un Cangrejo tropical deja charcos de hielo, y la Fractura de Navira los revienta con todo lo que tengan encima. Una sola mata a los monstruos normales de un grupo. Donde más se nota es en campaña.
+- **Con cuánto dinero** llega a los dos ejércitos: se empieza con 28 exaltados.
+
+### Portal · 0.28.0
+
+- Los Guerreros esqueleto que se pagan con Espíritu ya no salen como gratis, ni en su guía ni en el panel de la portada.
+
 ## 28-12-2026 · Flechas que saltan
 
 ### Guías
