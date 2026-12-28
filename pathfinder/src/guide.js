@@ -628,7 +628,9 @@ async function readRuns(file,token){
   digestDate=digest.guarda();
   showDigest();
   announce('');
-  if(!showRuns(digest.texto()))return unread('Ese Client.txt no tiene personajes que reconocer. Tu progreso sigue igual.');
+  const text=digest.texto();
+  if(!showRuns(text))return unread(text?'Es el registro del juego, pero aún no dice qué personaje llevas. Sube un nivel, gasta el punto y vuelve a leerlo. Si juegas en grupo, mejor a solas.':
+    'Ese Client.txt no tiene personajes que reconocer. Tu progreso sigue igual.');
   // Pressing the button always gets an answer, also when there is nothing new.
   if($('recovered').hidden&&$('alert').hidden)announce('Registro leído. Nada nuevo que marcar en «'+current().name+'».');
   $($('recovered').hidden?'alert':'recovered').scrollIntoView({block:'nearest'});
@@ -690,7 +692,12 @@ async function poll(token){
   try{
     const [reset,name,areas=[],points=[],feats=[],login=false,grown=false]=await invoke('poll_log');
     if(token!==epoch)return;
-    if(grown)window.dispatchEvent(new Event('aeon-grown'));
+    if(grown){
+      window.dispatchEvent(new Event('aeon-grown'));
+      // Several passives in a row are a single reading.
+      clearTimeout(growing);
+      if(!stranger)growing=setTimeout(()=>levelUp(token),700);
+    }
     // Someone enters, maybe with another character. Until the log tells who it
     // is nothing is marked. Once it does, its whole history comes along.
     if(login&&remembered)stranger=true;
@@ -727,10 +734,26 @@ async function poll(token){
   }
   if(token===epoch)timer=setTimeout(()=>poll(token),600);
 }
+// Somebody has levelled up nearby. The history tells whether it is this character.
+let growing;
+async function levelUp(token){
+  const run=await invoke('log_history').catch(()=>null),profile=current();
+  if(token!==epoch||stranger||!Array.isArray(run)||run[6]===false)return;
+  const [,level,,,,id]=run;
+  // Born with AEON open: the first level-up says who the open profile belongs to.
+  if(!profile.hero&&profile.refused!==id&&!profiles.some(p=>p.hero===id))return recover(token);
+  if(id!==profile.hero||level===profile.level)return;
+  profile.level=level;
+  save();render();
+}
 async function recover(token){
   try{
     const run=await invoke('log_history');
-    if(token!==epoch||!Array.isArray(run))return;
+    if(token!==epoch)return;
+    if(!Array.isArray(run)){
+      if(stranger)announce('El registro aún no dice qué personaje llevas. Sube un nivel y gasta el punto. Si juegas en grupo, mejor a solas. Hasta entonces no se marca nada.');
+      return;
+    }
     const [name,level,areas,points,feats=[],id,now]=run;
     stranger=now===false;
     if(stranger&&profiles.some(p=>p.hero===id))announce('No se sabe con qué personaje has entrado hasta que suba de nivel. Hasta entonces no se marca nada.');

@@ -113,6 +113,20 @@ def exercise(page):
     expect(page.locator("#leftCount")).to_contain_text("4 de ")
     assert page.evaluate("current().level===16&&current().status.executioner==='done'")
 
+    # A level gained while playing reaches the panel without entering again. The
+    # one of somebody else does not.
+    for level, who, shown in ((17, later[5], 17), (40, "cccccccccccccccc", 17)):
+        page.evaluate("h=>{test.history=h}", later[:1] + [level] + later[2:5] + [who])
+        send(page, grown=True)
+        page.wait_for_timeout(900)
+        assert page.evaluate("current().level") == shown
+    # A log without a single level-up says what to do, and marks nothing.
+    before = page.evaluate("JSON.stringify(profiles)")
+    page.evaluate("()=>{test.history=null}")
+    send(page, None, ["G2_1"], login=True)
+    expect(page.locator("#alert")).to_contain_text("aún no dice qué personaje llevas. Sube un nivel y gasta el punto")
+    assert page.evaluate("JSON.stringify(profiles)") == before
+
     # Another character gets a profile of its own, and coming back finds the first.
     chosen = page.locator("#profile option:checked")
     duelist = ["Duelista", 3, ["G1_1", "G1_town", "G1_2"], [], [], "bbbbbbbbbbbbbbbb"]
@@ -197,6 +211,31 @@ def exercise(page):
     assert page.evaluate("JSON.stringify([profiles[0].visited,profiles[0].proof])") == '[["frey"],{}]'
     assert not errors, errors
     print("OK: marked without asking, undone, told on moving on, three characters, a doubt and compact line")
+
+
+def newcomer(page):
+    """Somebody who starts with AEON open is known from the first level-up, without entering again."""
+    page.add_init_script(BRIDGE)
+    page.add_init_script("test.history=null")
+    page.goto((ROOT / "dist/index.html").as_uri())
+    offer, known = page.locator("#recovered"), "[current().hero||'',current().level||''].join()"
+    send(page, "La orilla del río", ["G1_1"])
+    expect(page.locator("#title")).to_have_text("La orilla del río")
+    expect(offer).to_be_hidden()
+    assert page.evaluate(known) == ","
+    page.evaluate("()=>{test.history=['Monje',2,['G1_1'],[],[],'eeeeeeeeeeeeeeee',true]}")
+    send(page, grown=True)
+    expect(offer).to_contain_text("tu Monje de nivel 2")
+    assert page.evaluate(known) == "eeeeeeeeeeeeeeee,2"
+    # Whoever says that it is not that one is not asked at every level.
+    page.get_by_role("button", name="Deshacer").click()
+    page.get_by_role("button", name="Ahora no").click()
+    expect(offer).to_be_hidden()
+    send(page, grown=True)
+    page.wait_for_timeout(900)
+    expect(offer).to_be_hidden()
+    assert page.evaluate(known) == ","
+    print("OK: a character born with AEON open is known from its first level-up")
 
 
 def web(page, folder):
@@ -291,6 +330,11 @@ def web(page, folder):
     expect(page.locator("#leftRead")).to_be_hidden()
     assert page.evaluate("Resumen.lee()===null")
     expect(page.locator("#leftCount")).to_contain_text("1 de ")
+    # The log of the game where nobody can be told yet says what to do.
+    log.write_text('2026/12/24 10:00:00 1 a [DEBUG Client 7] Generating level 1 area "G1_1" with seed 3\n', encoding="utf-8")
+    page.set_input_files("#file", log)
+    expect(page.locator("#alert")).to_contain_text("aún no dice qué personaje llevas. Sube un nivel, gasta el punto y vuelve a leerlo")
+    expect(page.locator("#alert")).to_be_in_viewport()
     # A file without the game's lines is refused without losing anything.
     log.write_text("hola\n", encoding="utf-8")
     page.set_input_files("#file", log)
@@ -309,6 +353,9 @@ if __name__ == "__main__":
             page = browser.new_context(viewport={"width": width, "height": 580}, reduced_motion="reduce").new_page()
             page.set_default_timeout(4000)
             exercise(page)
+            page = browser.new_context(viewport={"width": width, "height": 580}, reduced_motion="reduce").new_page()
+            page.set_default_timeout(4000)
+            newcomer(page)
             with tempfile.TemporaryDirectory() as folder:
                 # The wall of lights is not part of this test and is slow without a graphics card.
                 page = browser.new_context(viewport={"width": width, "height": 800}, reduced_motion="reduce").new_page()
