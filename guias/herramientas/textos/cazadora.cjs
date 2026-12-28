@@ -1,6 +1,6 @@
 // Textos de la Cazadora. Las tropas, sus asistencias y cuántas caben salen de clases/cazadora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, LEALTAD, ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, AL_CAOS, DESHIELO, ATRAVIESAN, COLATERAL, porNivel, subir } = require('./comun.cjs');
+const { REY, PICA, LEALTAD, ninja, mob, cc, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RESISTENCIAS, AL_CAOS, DESHIELO, ATRAVIESAN, COLATERAL, porNivel, subir, OFRENDA_JEFES } = require('./comun.cjs');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Caminante espiritual (HelmBreaker)', u: 'https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide' }, CAMINANTES = ninja('class=Spirit+Walker', 'Caminantes espirituales'), DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u });
 const ACOMETIDA = [{ t: 'poe2db, Acometida', u: 'https://poe2db.tw/us/Pounce' }, { t: 'Foro oficial, los lobos de Acometida al cambiar de arma', u: 'https://www.pathofexile.com/forum/view-thread/3897951' }], GARRAS = [DB('Tyrannys_Grip', 'Garras de la tiranía y su forja')];
 const NOTAS_1_0 = { t: 'Notas oficiales de la 1.0', u: 'https://pathofexile2.com/news/683' };
@@ -67,7 +67,7 @@ module.exports = {
         { es: 'Relación de confianza', en: 'Trusted Kinship', n: 'Lo primero del árbol', papel: 'La correa', d: 'Dos clases de compañero en lugar de una, y un 30 % más de eficiencia de reserva para todos ellos. A cambio, lo demás reserva más caro.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. En El gorila, con un Cetro temporal en su lugar, que acelera un 8 %, haces {va:temporal} de daño. El zoo solo la tiene en campaña, porque después lleva la Efigie de Sylvan en esa mano.' },
         { t: 'acometida', papel: 'Tu mano contra jefes', d: 'Lo único que haces tú. Acometida pide un talismán, así que va en el segundo set de armas: saltas sobre lo más duro y vuelves. Durante ocho segundos recibe un 3 % más de daño por cada uno de los tuyos que tenga a menos de seis metros, hasta un 45 %, y contamos un 36 por lo que tardas en cambiar. Es una señal, así que también cobran la Majestad grabada, que acelera un 20 % a tus bestias contra él, y la Efigie de Sylvan. Si no señalas, contra jefes haces {vj:callada}. Y lo que muere señalado deja un lobo que no gasta Espíritu.' },
-        { es: 'Un esqueleto y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Talla un Clérigo esqueleto, que además cura: en los dos ejércitos cuesta poco más de 20 de Espíritu. Contra jefes haces {vj:ofrenda} de daño, y andando, {va:ofrenda}. La usa el 38 % de los Caminantes espirituales. Aquí no la contamos, porque nuestra Cazadora va solo con bestias. Tú decides.' },
+        OFRENDA_JEFES('La usa el 38 % de los Caminantes espirituales. Aquí no la contamos, porque nuestra Cazadora va solo con bestias.', 'unos 40'),
         ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran. Con Relación de confianza son 34 de Espíritu: en El gorila, una hormiga menos, y en El zoo faltan cuatro para que quepa.')
       ]
     },
@@ -134,7 +134,7 @@ module.exports = {
       }),
       campana: campana({ 62: 'Nivel 62: Efigie de Sylvan, si encuentras una que ya puedas llevar: casi todas las que se venden piden nivel 78. Hasta entonces, sigue con El gorila, que lleva el mismo árbol. Con ella, doma una Hormiga picadora en las Ruinas de la jungla, en el acto 3.', 70: 'Nivel 70: Guardián olvidado, con el mismo aviso: los de la tienda suelen pedir 78.' }),
       mapas: ['Anda. Señala solo a los raros que tarden.', 'Las bestias reservan un porcentaje de tu Espíritu, no una cantidad fija. Para que quepa otra hace falta eficiencia de reserva: tener más Espíritu apenas ayuda.', 'La hormiga entra justa. Cuando tengas Idolatría y la ruta entera, cámbiala por un Jabalí colmillo siniestro: pega más, y entonces ya cabe.'],
-      jefes: [CERCA, VUELVEN + ' Aquí se nota poco, porque el daño está repartido.', 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: haces {vj:ofrenda} de daño, y te queda Espíritu para el Clérigo.'],
+      jefes: [CERCA, VUELVEN + ' Aquí se nota poco, porque el daño está repartido.', 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: haces {vj:ofrenda} de daño, y te queda Espíritu para los Clérigos.'],
       debil: [SIN_MODS, SALTO, 'Son cuatro bestias que domar, aunque nunca lleves más de tres a la vez, y muchas gemas que subir. Lleva tiempo.', 'La cuenta del recipiente depende de cuánto tiempo pase disparando: contamos seis de cada diez segundos.', FRAGIL]
     },
     'cazadora-gorila': {
@@ -147,7 +147,7 @@ module.exports = {
       equipo: equipo(),
       campana: campana({ 70: 'Cuando tengas el gorila con Críticos adicionales y una bestia con el aura, el ejército está hecho. Lo demás son niveles, anillos y joyas.' }),
       mapas: ['Anda. Señala solo a los raros que tarden.', 'Si los grupos grandes tardan en caer, cambia Brutalidad II por Daño colateral de esbirros II en el gorila. Contra un solo enemigo pierdes {quita:sargento:Brutality II} del daño, y a cambio cada golpe alcanza a los de al lado.', 'Las bestias reservan un porcentaje de tu Espíritu, no una cantidad fija, así que el gorila y el saqueador te caben siempre. Tener más Espíritu solo sirve para llevar más hormigas.'],
-      jefes: [CERCA, VUELVEN + ' Si es el gorila, son 15 segundos con menos de la mitad del daño.', 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con un Clérigo y la ofrenda haces {vj:ofrenda} de daño.'],
+      jefes: [CERCA, VUELVEN + ' Si es el gorila, son 15 segundos con menos de la mitad del daño.', 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con dos Clérigos y la ofrenda haces {vj:ofrenda} de daño.'],
       debil: ['La mitad del daño es de un solo animal.', SIN_MODS, SALTO, 'Pide dos ídolos en el cetro. Una base normal admite uno: hace falta una excepcional o una corrupción con suerte.', 'Sin un Cetro de augurio haces {va:temporal} de daño, aunque el resto sea igual.', FRAGIL]
     }
   }

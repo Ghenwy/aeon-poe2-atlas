@@ -272,7 +272,7 @@ test('«Tus gemas» lleva las de tu ejército a cada nivel, con las asistencias 
     const gemas = gemasDe(id), {a} = ficha(id), html = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), nivelDe = Object.fromEntries([...html.matchAll(/data-en="([^"]+)">[^<]+<\/span><small>(\d)<\/small>/g)].map(m => [m[1], +m[2]])); assert.ok(gemas.length > 3, id);
     for (let n = 1; n <= 90; n++) {
       const {tropa} = a(n), puestas = gemas.filter(g => va(g, n)); if (/^Hasta el nivel/.test(tropa)) { assert.deepEqual(puestas, [], `${id}, nivel ${n}`); continue; }
-      for (const x of SOLAS) assert.equal(puestas.some(g => g.es === (IGUAL[x] || x)), tropa.replace('Magos de tormentas', 'Mago de tormentas').includes(x), `${id}, nivel ${n}: ${x}`);
+      for (const x of SOLAS) assert.equal(puestas.some(g => g.es === (IGUAL[x] || x)), tropa.replace('Magos de tormentas', 'Mago de tormentas').replace('Clérigos', 'Clérigo').includes(x), `${id}, nivel ${n}: ${x}`);
       assert.equal(puestas.some(g => g.es === 'Vincular espectro'), ESPECTRO.test(tropa), `${id}, nivel ${n}: ${tropa}`);
       for (const g of puestas) { const l = g.sop.filter(x => va(x, n)); assert.ok(l.length && l.length <= huecos(n), `${id}, nivel ${n}: ${g.es} lleva ${l.length}`); for (const x of l) if (nivelDe[x.en]) { assert.ok(n >= DESDE[nivelDe[x.en]], `${id}, nivel ${n}: ${x.en}`); vistas++; } }
     }
@@ -282,6 +282,21 @@ test('«Tus gemas» lleva las de tu ejército a cada nivel, con las asistencias 
 // Pasó: a la Hechicera le salían gemas de una ascendencia antes de tenerla. Navira y su Fractura llegan con la segunda
 test('«Tus gemas» no enseña lo que da una ascendencia hasta que la tienes', () => {
   for (const id of ['hechicera-plaga', 'hechicera-arena']) assert.deepEqual(gemasDe(id).filter(g => /^Navira/.test(g.en)).map(g => g.va), ['38-90', '38-90'], id);
+});
+/* Pasó: el truco para jefes de cinco clases mandaba tallar dos Guerreros esqueleto para clavar en ellos la Ofrenda de dolor, y en el archivo del juego de Arena y sangre no salía ningún esqueleto. Desde la 0.2.0 los Guerreros no se tallan: los dan siete bases de cetro, y de las nuestras, solo el traqueteante */
+test('quien lleva una ofrenda tiene a la vez un esqueleto al que clavarla, en la guía y en el archivo del juego', () => {
+  let vistas = 0;
+  for (const id of conFicha) {
+    const gemas = gemasDe(id), ofrendas = gemas.filter(g => / Offering$/.test(g.en)), juego = JSON.parse(lee(`builds/${id}.build`)).skills.map(s => s.id); assert.equal(juego.some(i => /Offering$/.test(i)), ofrendas.length > 0, id); if (!ofrendas.length) continue;
+    assert.ok(juego.some(i => /SkillGemSkeletal/.test(i)), id); if (lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}" data-build`)[1].split('</article>')[0].includes('Cetro traqueteante')) continue;
+    for (const o of ofrendas) for (let n = 1; n <= 90; n++) if (va(o, n)) { assert.ok(gemas.some(g => /^Skeletal /.test(g.en) && va(g, n)), `${id}, nivel ${n}: ${o.es} sin esqueleto`); vistas++; }
+  }
+  assert.ok(vistas > 30, `solo ${vistas}`);
+});
+test('ninguna página manda tallar lo que solo da un cetro, un objeto o una ascendencia, y los Guerreros esqueleto solo los tiene quien lleva el cetro que los da', async () => {
+  const nom = (await import('./nombres.cjs')).default, propias = comun.PROPIAS.map(en => nom(en)).filter(es => es !== 'Guerrero esqueleto'), web = readdirSync(RAIZ).filter(f => f.endsWith('.html')).concat(paginas.filter(p => p.startsWith('clases/'))), TALLAR = 'tall(?:a|as|ar|e|es|en|ado|ada|ados|adas)';
+  for (const p of web) for (const frase of lee(p).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').split(/[.;]\s/)) { assert.doesNotMatch(frase, new RegExp(`\\b${TALLAR}\\b[^:]{0,25}\\bguerreros?\\b|\\bguerreros?(?: esqueletos?)? ${TALLAR}\\b`, 'i'), p); for (const es of propias) assert.ok(!new RegExp(`\\b${TALLAR} (?:el |la |un |una |tu )?${es}\\b`, 'i').test(frase), `${p}: ${frase}`); }
+  for (const id of conFicha) if (Object.values(ventana.ATLAS.builds[id].ejercito).some(x => x.filas.some(f => f.t === 'guerrero' && f.uds))) assert.ok(lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}" data-build`)[1].split('</article>')[0].includes('Cetro traqueteante'), id);
 });
 test('el archivo del juego y «Tus gemas» ponen las mismas asistencias a cada nivel', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const gema = (await import('./fuente-gemas.cjs')).default; let vistas = 0;

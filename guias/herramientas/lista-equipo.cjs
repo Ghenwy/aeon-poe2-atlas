@@ -17,7 +17,7 @@ const EFECTO = { 'Rune of Renown': 'un 50 % más de gloria: tu estandarte se car
 // La base que da Malicia: sin ella, el enemigo no acumula debilidad crítica
 const CON_MALICIA = 'Omen Sceptre';
 // Los guerreros esqueleto que da la base de un Cetro traqueteante: los dos que regala, o la tropa entera de quien los lleva. No salen de una gema
-const DEL_CETRO = g => g.t === 'guerrero' && !g.pagados;
+const DEL_CETRO = g => g.t === 'guerrero';
 // La tropa que regala un objeto: sin él, tampoco está. Una pieza rara lo dice en su ficha, con da
 const REGALA = { 'Hand of Weeping Black': 'eterno', "Sylvan's Effigy": 'lobazmeri', 'Forgotten Warden': 'recipiente' };
 // El que reparte las llamas del Monje mientras no hay Remanentes altruistas: sin él, se las queda todas

@@ -8,13 +8,13 @@ const SOP = {
 };
 const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
 /* El equipo de referencia sin esqueletos: un Cetro de augurio excepcional, con dos Ídolos del primate, y una Runa de liderazgo en el Timbre. La electrocución sale con la misma cuenta que en el Druida. Contra jefes, la señal de Acometida, que va en el segundo set de armas, como en el Druida: ver allí sus niveles. Desesperación daría un 1 % más: no merece otra gema.
-   ofrenda: la variante que gasta algo de Espíritu en dos guerreros. solos: la que no lleva Acometida. arqueras: Arqueras cultistas en lugar de las hormigas, desde los mapas */
+   ofrenda: la variante que gasta algo de Espíritu en dos clérigos. solos: la que no lleva Acometida. arqueras: Arqueras cultistas en lugar de las hormigas, desde los mapas */
 const base = (e, { ofrenda, solos }) => mezcla(quita(E.muertos[e], ['ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo', ...(ofrenda ? [] : ['Ofrenda de dolor'])]), {
   extra: tarde(e, [{ de: 'Runa de liderazgo', n: 10, como: 'ray', base: 'fis' }]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]),
   enemigo: { siempre: { critico: MALICIA[e], ...(e === 'campana' ? {} : { choque: porEtapa(0, 11, 16)(e) }) }, jefe: solos ? {} : { señal: SEÑAL } }, ...(solos ? {} : { cuerpo: [{ de: 'talismán', n: porEtapa(2, 4, 5)(e) }, ...tarde(e, [{ de: 'guantes', n: porEtapa(0, 1, 2)(e) }])] })
 });
 const g = (e, t, x) => ({ t, ...x, sop: engarces(e, SOP[t], t) });
-const plan = (e, { ofrenda, solos, arqueras }) => [g(e, 'enjambre'), g(e, 'lobos'), ...(solos ? [] : [g(e, 'acometida', { sin: ['Trenchtimbre', 'cetro'] })]), ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []), g(e, e === 'campana' ? 'hormiga' : arqueras ? 'arquera' : 'picadora', { n: 'resto' })];
+const plan = (e, { ofrenda, solos, arqueras }) => [g(e, 'enjambre'), g(e, 'lobos'), ...(solos ? [] : [g(e, 'acometida', { sin: ['Trenchtimbre', 'cetro'] })]), ...(ofrenda ? [{ t: 'clerigo', n: 2, sop: [] }] : []), g(e, e === 'campana' ? 'hormiga' : arqueras ? 'arquera' : 'picadora', { n: 'resto' })];
 /* rastreadora: Buscador de caminos deja empezar también por el inicio de la Hechicera y da cuatro puntos; con los dos nodos pequeños son seis, y los seis se tienen ya en campaña. tiradora: ninguno de sus notables llega a los esbirros */
 const ASC = { rastreadora: { op: { raices: ['Sorceress'] }, N1: 66, N2: 116, arbol: 'exploradora-arbol' }, guerrero: { op: { raices: ['Warrior'] }, N1: 66, N2: 116, arbol: 'exploradora-arbol-guerrero' }, tiradora: { arbol: 'exploradora-arbol-tiradora' } };
 const build = o => ({ clase: 'Ranger', cambio: { deCero: 1 }, o, con: x => build({ ...o, ...x }), perfil: {}, ...ASC[o.asc], equipo: etapa(e => ({ ...dosRaros(e, base(e, o), o), plan: plan(e, o) })) });

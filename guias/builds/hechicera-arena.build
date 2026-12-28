@@ -2,7 +2,7 @@
  "name": "Arena y sangre (Hechicera, Discípula de Varashta)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-arena",
- "description": "7 elementales de sangre, cada uno con más del triple de vida que una hormiga, y un enjambre por encima. Dos guerreros sostienen la Ofrenda de dolor, tú señalas al jefe, y la arena la pone Kelari. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
+ "description": "7 elementales de sangre, cada uno con más del triple de vida que una hormiga, y un enjambre por encima. Dos Clérigos sostienen la Ofrenda de dolor, tú señalas al jefe, y la arena la pone Kelari. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Sorceress3",
  "passives": [
   {
@@ -135,7 +135,7 @@
   },
   {
    "id": "attributes62",
-   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Seguimiento gigantesco\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 33 de 110}\nTramo: Seguimiento gigantesco\nElige Fuerza"
   },
   {
    "id": "minion_reservation11",
@@ -183,7 +183,7 @@
   },
   {
    "id": "intelligence2",
-   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Muertos inquietos\nElige Inteligencia"
+   "additional_text": "<gold>{Punto 45 de 110}\nTramo: Muertos inquietos\nElige Fuerza"
   },
   {
    "id": "minion_offence18",
@@ -259,7 +259,7 @@
   },
   {
    "id": "intelligence51",
-   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Señor de los horrores\nElige Fuerza"
+   "additional_text": "<gold>{Punto 64 de 110}\nTramo: Señor de los horrores\nElige Destreza"
   },
   {
    "id": "minion_offence7",
@@ -323,7 +323,7 @@
   },
   {
    "id": "intelligence84",
-   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Fusión\nElige Destreza"
+   "additional_text": "<gold>{Punto 80 de 110}\nTramo: Fusión\nElige Inteligencia"
   },
   {
    "id": "energy_shield12",
@@ -754,6 +754,68 @@
    ]
   },
   {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+   "additional_text": "Gema de habilidad sin tallar de nivel 13, pestaña Ocultismo.\nSon dos por la ofrenda: uno cae en la estaca y el otro lo levanta. De paso curan a los elementales. No hace falta subir la gema.",
+   "support_skills": [
+    {
+     "id": "Metadata/Items/Gems/SupportGemArcaneTempo",
+     "level_interval": [
+      1,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemLastGasp",
+     "level_interval": [
+      1,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+     "level_interval": [
+      25,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemDeathmarch",
+     "level_interval": [
+      45,
+      54
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gem/SupportGemDeathmarch",
+     "level_interval": [
+      65,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Inteligencia."
+    }
+   ]
+  },
+  {
    "id": "Metadata/Items/Gems/SkillGemWolfPounce",
    "level_interval": [
     22,
@@ -846,42 +908,34 @@
   {
    "id": "Metadata/Items/Gems/SkillGemPainOffering",
    "level_interval": [
-    22,
+    52,
     100
    ],
-   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 22.\nA nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 5, pestaña Ocultismo.\nDesde el nivel 52.\nA nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Ofrenda sacrificial sube ese efecto, y Duración prolongada le da tiempo al segundo Clérigo de levantar al primero. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda. No le pongas Danza macabra: clava a los dos de golpe.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+     "id": "Metadata/Items/Gems/SupportGemPersistence",
      "level_interval": [
       1,
       32
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemMeatShield",
-     "level_interval": [
-      1,
-      15
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemMeatShield",
+     "level_interval": [
+      1,
+      32
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
      "level_interval": [
       25,
       32
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gem/SupportGemDanseMacabre",
-     "level_interval": [
-      16,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Inteligencia."
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gem/SupportGemAblation",
@@ -892,20 +946,28 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+     "id": "Metadata/Items/Gems/SupportGemPersistenceTwo",
      "level_interval": [
       33,
       100
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
      "level_interval": [
-      45,
+      33,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+     "level_interval": [
+      45,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemMinionMastery",

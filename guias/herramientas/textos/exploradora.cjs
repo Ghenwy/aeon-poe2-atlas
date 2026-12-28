@@ -1,6 +1,6 @@
 // Textos de la Exploradora. Las tropas, sus asistencias y cuántas caben salen de clases/exploradora.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, LEALTAD, ninja, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, PRISMA, CON_ESCUDO, COLATERAL, porNivel, subir, ACOMETIDA, ANILLO } = require('./comun.cjs');
+const { REY, PICA, LEALTAD, ninja, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, PRISMA, CON_ESCUDO, COLATERAL, porNivel, subir, ACOMETIDA, ANILLO, OFRENDA_JEFES } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 
 // Lleva las mismas piezas que un Druida, pero con otros engarces
@@ -41,7 +41,7 @@ module.exports = {
         { es: 'Runa de liderazgo mayor', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tus animales ganan un 10 % de su daño físico como rayo. Con tantos golpes electrocutan solos: según nuestras cuentas, algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Mientras dura, todo el ejército hace un 20 % más.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus animales pasan del 5 al 15 %.' },
         { es: 'Arqueras cultistas', en: 'Cultist Archer', n: 'En lugar de las hormigas', papel: 'La partida, para mapas', d: 'Una arquera al mando de arqueras. Tiran desde lejos, un disparo de cada cuatro atraviesa a todo el grupo y el resto lo hace con Perforar III; cada siete segundos y medio sueltan además una Lluvia tóxica. Con el ejército terminado, a un grupo le queda {vg:arqueras} menos de tiempo para pegarte, y eso contando que tus hormigas lleven daño colateral. A cambio haces {va:arqueras} andando y {vj:arqueras} contra jefes. El árbol y el equipo no cambian: captura una en Villafrey, en el acto 1, con otra gema de Vincular espectro, y elige según lo que vayas a hacer. Cuestan 48 de Espíritu cada una. Sus asistencias: Frenesí voraz II, Perforar III, Brutalidad II, Ataques rápidos II y Proyectiles pesados II. La wiki de espectros las tiene entre sus diez mejores, y Path of Building, entre los que recomienda.' },
-        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Aquí no lo contamos, porque nuestra Exploradora va solo con animales. Tú decides.' },
+        OFRENDA_JEFES('Aquí no lo contamos, porque nuestra Exploradora va solo con animales.'),
         ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran.')
       ]
     },
@@ -98,7 +98,7 @@ module.exports = {
         64: 'Acto 6: cambia la hormiga por la del Nexo de pesadilla.', 66: 'Tercera ascendencia: Persecución implacable.', 75: 'Cuarta ascendencia, hacia el nivel 75: Asalto a la carrera.'
       }),
       mapas: ['Anda. Ellas van solas: según la wiki de espectros corren bastante y se cuelan un poco entre los enemigos.', 'Los lobos de Acometida que mueren no reviven: cuando te falten, salta sobre un raro. Si cae señalado, sale otro.', 'Si solo vas a hacer mapas, mira arriba «La partida, para mapas»: con arqueras en el sitio de las hormigas, los grupos caen antes.'],
-      jefes: ['Salta sobre el jefe con Acometida, vuelve a tu primer set y quédate cerca. Repite el salto cada vez que se acabe la señal.', 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.'],
+      jefes: ['Salta sobre el jefe con Acometida, vuelve a tu primer set y quédate cerca. Repite el salto cada vez que se acabe la señal.', 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos Clérigos y la ofrenda haces {vj:ofrenda} de daño.'],
       debil: ['Contra jefes hace menos de la mitad que los mejores.', 'Hasta la primera ascendencia no hay ruta: subes con el arco y luego pagas por devolver los puntos.', 'Son muchas y pequeñas. Un golpe grande de un jefe se lleva a varias, y tardan unos segundos en volver.', 'Mientras llevas el talismán te falta el Espíritu del cetro, así que las hormigas se van hasta que vuelves. Los lobos se quedan si Acometida está activada en los dos sets, según varios jugadores del foro oficial, antes de la 1.0. Si al volver no están, quita la gema: sin lobos ni señal haces {va:solos} andando y {vj:solos} contra jefes.']
     }
   }

@@ -33,6 +33,9 @@ const ESPIRITU = {
   arbol: ['Tu árbol', 'Las pasivas de la ruta que suben el Espíritu.']
 };
 // Gemas de apoyo que no son tropas
+/* El truco de la ofrenda, para quien va sin esqueletos. Son dos clérigos porque la estaca dura seis segundos, y quien cae en ella tarda hasta ocho en volver solo: el que queda en pie lo levanta antes. Danza macabra pide dos esqueletos por estaca, así que aquí la tira.
+   Los guerreros no valen: desde la 0.2.0 no se tallan. Solo los dan siete bases de cetro, y el de augurio no es una */
+const OFRENDA_JEFES = (porque, n = 'unos 30') => ({ es: 'Dos clérigos y Ofrenda de dolor', en: 'Pain Offering', n: `Opcional, ${n} de Espíritu`, papel: 'El truco para jefes', d: `La ofrenda se clava en un esqueleto, y tú no llevas. Desde el nivel 52, talla dos Clérigos: uno cae en la estaca y el otro lo levanta. Haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Piden 92 de Inteligencia, y no hace falta subirlos. A la ofrenda no le pongas Danza macabra, que clava a los dos de golpe. ${porque} Tú decides.` });
 const DOLOR = { g: 'Pain Offering', n: 'Sin Espíritu', aux: ['Danse Macabre', 'Sacrificial Offering', 'Magnified Area II', 'Meat Shield II', 'Minion Mastery'], nota: 'A nivel 20 da un 58 % de daño y un 29 % de velocidad a tus esbirros. Las dos primeras asistencias suben ese efecto. Escudo de carne protege la estaca: si la rompen, se acaba la ofrenda.' };
 
 // El aura del Cetro de augurio. Cuánto acumula en cada etapa está en equipo.cjs
@@ -136,4 +139,4 @@ const COMO_SALE = {
   recipiente: 'El Recipiente de espíritu sale de tu armadura, Guardián olvidado, y te sigue siempre.',
   protector: 'El Protector de la Llama te lo da la ascendencia, y te sigue siempre.'
 }, LOS_DEMAS = 'Los demás te siguen siempre: los activas una vez y, si caen, vuelven solos.';
-module.exports = { ACOMETIDA, ANILLO, COMO_SALE, LOS_DEMAS, META, PICA, FORJA, FORJA53, MAS_GOLPES, LEALTAD, ROMIRA, HYRRI, DELIBERA, REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, NACIENTE, ATRAVIESAN, AL_CAOS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, MALICIA, ESTANDARTE_JEFES, SEÑAL_JEFES, AUGURIO, PROPIAS };
+module.exports = { ACOMETIDA, ANILLO, COMO_SALE, LOS_DEMAS, META, PICA, FORJA, FORJA53, MAS_GOLPES, LEALTAD, ROMIRA, HYRRI, DELIBERA, REY, COLATERAL, subir, porNivel, PAVOR, RESISTENCIAS, DESHIELO, SALE_DE_VIDA, NACIENTE, ATRAVIESAN, AL_CAOS, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, FUENTES, ninja, mob, cc, video, JOYAS, JOYAS_COMP, LIDERAZGO, AMANECER, TIMBRE, RUNA, ULTIMA, CHOBER, ESPIRITU, DOLOR, OFRENDA_JEFES, MALICIA, ESTANDARTE_JEFES, SEÑAL_JEFES, AUGURIO, PROPIAS };

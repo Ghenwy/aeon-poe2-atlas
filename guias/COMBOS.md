@@ -90,7 +90,7 @@ Es la base de sus [tres ejércitos de animales](clases/druida.html). Cada pieza 
 | Efecto chamánico | Con Sabiduría de los maji, el Ídolo del adulador da además un 20 % del daño como caos a todos los aliados, no solo a los compañeros. [Dato] | |
 | Malicia | La da el Cetro de augurio, desde nivel 16. Cada medio segundo aplica debilidad crítica a todo lo que tienes cerca, y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico total de quien le pegue. En sus datos no aparece ninguna reserva de Espíritu. [Dato] | Con un Cetro temporal en su lugar, que da hasta un 8 % de velocidad, un 11 % menos. [Cálculo] |
 
-**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Guerreros esqueleto tallados, que juntos cuestan menos de 30 de Espíritu, los tres ejércitos hacen entre un 37 y un 43 % más de daño contra jefes y un 2 o un 3 % menos andando. [Cálculo]
+**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Clérigos esqueleto, que juntos cuestan unos 30 de Espíritu, los tres ejércitos hacen entre un 39 y un 42 % más de daño contra jefes y un 3 o un 4 % menos andando. [Cálculo] Tienen que ser dos: la estaca dura seis segundos, y quien cae en ella tarda hasta ocho en volver solo. El otro Clérigo levanta a uno cada cinco. Danza macabra pide dos esqueletos por estaca, así que con ella harían falta más. [Dato]
 
 **Hambre primigenia no.** Duplica la furia máxima, pero anula todos sus efectos, también lo que Furia dominante da a los esbirros. Así lo entiende Path of Building. [Dato]
 
@@ -146,7 +146,7 @@ Es la base de sus [dos ejércitos](clases/cazadora.html). Nada de esto se lanza,
 | Malicia, del Cetro de augurio | Diez acumulaciones de debilidad crítica en todo lo que tienes cerca: un 10 % más de críticos para cada bestia. [Dato] | 16 % menos en El gorila, con un Cetro temporal en su lugar. El zoo lleva la Efigie de Sylvan en esa mano |
 | Majestad grabada en los guantes, y una señal | Tus compañeros ganan Fervor, un 20 % de velocidad, al golpear a lo que has señalado. [Dato] | Contra jefes, 8 y 9 % menos. Y si no señalas nunca, 25 y 35 % menos: en El zoo cuenta también la Efigie |
 
-**Truco para jefes.** Un Clérigo esqueleto al que clavar la Ofrenda de dolor sube el daño contra jefes un 41 y un 43 %, y cuesta poco más de 20 de Espíritu. [Cálculo]
+**Truco para jefes.** El mismo de siempre: dos Clérigos esqueleto y Ofrenda de dolor, alrededor de un 41 % más de daño contra jefes. Aquí cuestan unos 40 de Espíritu. [Cálculo]
 
 **Con qué arma, y cuándo.** El Equilibrio de Mórrigan se coge en el acto 3, y desde ese día el arma la pegan las bestias. Comparadas las 76 únicas que hay, también forjadas, estas son las que salen a cuenta. El ejército con el Timbre es 100 en cada columna. [Cálculo]
 
@@ -199,7 +199,7 @@ De ahí sale también la Discípula más jugada en internet, que va casi sin ej�
 
 Las botas cuestan un orbe exaltado. En poe.ninja, el 26-12-2026, las llevaban 51 personajes, y solo tres tenían la Maldición. Lo que no se sabe es cuántos cadáveres llegan a tiempo para los dos. [Jugando]
 
-**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 34 % más de daño contra jefes. [Cálculo]
+**Truco para jefes.** El mismo de siempre: dos Clérigos esqueleto y Ofrenda de dolor. La plaga hace un 33 % más de daño contra jefes; Arena y sangre lo lleva de serie. [Cálculo]
 
 ## Mercenario: lo que esconde la calidad de una gema
 
@@ -219,7 +219,7 @@ Es la base de sus [dos ejércitos](clases/mercenario.html). Taumaturgia avanzada
 
 A eso se suman dos niveles para todo lo que pida Inteligencia, con Implantes neurológicos. Con granaderos, el Legionario hace un 13 % más que el Estratega y algo más de un 50 % más que un Cazador de brujas, a quien nada de lo suyo le llega a un esbirro. [Cálculo]
 
-**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 15 % más de daño contra jefes. [Cálculo]
+**Truco para jefes.** El mismo de siempre: dos Clérigos esqueleto y Ofrenda de dolor, alrededor de un 12 % más de daño contra jefes. [Cálculo]
 
 ## Guerrero: golpes, gritos y un estandarte que no se cae
 
@@ -263,7 +263,7 @@ Con todo, cada llama da un 19 % y hay unas siete encendidas. Sin ninguna, el ej�
 
 **Lo que no vale.** Duración prolongada no sirve para Hacia la fisura, y con Elección de vida las llamas curan a la tropa en vez de darle daño. [Dato] El marchitamiento solo sube el daño con el tiempo, y las llamas suman daño a los golpes. Lo arregla una pasiva clave, Desintegración marchitante, con la gema Presencia marchitante: siete puntos y 30 de Espíritu. Solo compensaría con las diez acumulaciones siempre puestas, y la gema mantiene unas siete. [Cálculo]
 
-**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 15 % más de daño contra jefes. [Cálculo]
+**Truco para jefes.** El mismo de siempre: dos Clérigos esqueleto y Ofrenda de dolor, alrededor de un 12 % más de daño contra jefes. [Cálculo]
 
 ## Semillas para las demás clases
 
