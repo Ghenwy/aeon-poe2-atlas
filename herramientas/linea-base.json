@@ -7,5 +7,9 @@
     "no-regex-spaces": 1,
     "no-unused-vars": 43,
     "no-useless-escape": 5
+  },
+  "clippy": {
+    "clippy::chunks_exact_to_as_chunks": 2,
+    "clippy::type_complexity": 1
   }
 }
