@@ -1419,3 +1419,31 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 **Descartado.** Gritar para reventar cadáveres, el arma viviente con un mazo grande, los tótems y los demás soldados: [COMBOS](guias/COMBOS.md#descartados) y la propia página de la clase.
 
 **Para mirar en partida.** Los puntos 15 y 16 de [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).
+
+## 28-12-2026 · El Monje, y se acaban las clases
+
+**De dónde sale.** El encargo de cerrar las clases de esbirros. Era la última, con un solo ejército y 59 de nota.
+
+**Qué cambia.** Notas de la web, antes y ahora:
+
+| Ejército | Campaña | Andando | Grupos | Jefes | Nota |
+|---|---|---|---|---|---|
+| La llama morada | 73 → 86 | 81 → 94 | 25 → 41 | 56 → 84 | 59 → 76 |
+| Arqueros del sueño, nuevo | 86 | 41 | 85 | 38 | 63 |
+
+- **La llama morada, cuarta de todas** y la primera que no es de la Bruja. Lo que le faltaba no eran tropas, sino cuerpos sin Espíritu: los lobos de Acometida también arden.
+- **Arqueros del sueño, para mapas.** El mismo personaje con otra gema. Los Tiradores maraketh salen en El sueño de Asala, y quien los captura es quien sueña despierto. Tiran desde tu lado, que es donde llegan las llamas.
+- **Árbol nuevo para los dos**, buscado desde seis puntos: cinco acaban en la misma ruta. Gana Ejército prescindible, por los lobos, y más alcance para recoger.
+- **Presupuestos**, que eran los que faltaban. Las ocho clases los tienen ya.
+
+**Lo que se ha intentado tumbar.** Notas de andando, grupos y jefes de La llama morada si falla cada supuesto: con la mitad de llamas, 74, 32 y 63; sin lobos ni señal, 83, 29 y 58; con la mitad de lobos, 89, 31 y 80. La guía de antes hacía 82, 25 y 57. Si cada Guardia acertara una granada de tres, y no dos, 60, 34 y 54. Los arqueros, si las flechas no saltan, pasan de 85 a 54 contra grupos.
+
+**Precios del 28-12-2026.** En la Cazadora, la segunda forja de Garras de la tiranía cabe ya en la bolsa de 30, y la guía mandaba comprarla otra vez por 0 exaltados. El texto lo tiene en cuenta. poe.ninja ha movido los flujos de forja a la lista de Expedición.
+
+**Un fallo de la ficha.** En la guía de arqueros, la hormiga de mientras subes salía con las asistencias de la Guardia vaal y «para los jefes». Ninguna otra guía juntaba las dos cosas.
+
+**Descartado.** Rejuvenecimiento de Khatal fuera del Monje, Área concentrada en las granadas y los anillos de remanentes: [COMBOS](guias/COMBOS.md#descartados). Más tropas, en la página de la clase.
+
+**Para mirar en partida.** El punto 17 de [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).
+
+**Falta.** Una figura para el Tirador maraketh, que comparten ya tres guías.

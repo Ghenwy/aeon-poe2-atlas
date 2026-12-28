@@ -4,7 +4,7 @@ const { ninja, mob, cc, JOYAS_COMP, ESPIRITU, FUENTES } = require('./textos/comu
 
 module.exports = {
   // fecha: la de los porcentajes de uso de poe.ninja. revisada: la última vez que se repasaron las guías enteras
-  fecha: '24-12-2026', revisada: '27-12-2026', parche: '1.0.1', poblacion: 124057, NOTA: { ...bruja.NOTA, ...druida.NOTA, ...hechicera.NOTA, ...mercenario.NOTA, ...monje.NOTA }, ANTES: { ...bruja.ANTES, ...druida.ANTES }, APOYO: bruja.APOYO, ESPIRITU, FUENTES,
+  fecha: '24-12-2026', revisada: '28-12-2026', parche: '1.0.1', poblacion: 124057, NOTA: { ...bruja.NOTA, ...druida.NOTA, ...hechicera.NOTA, ...mercenario.NOTA, ...monje.NOTA }, ANTES: { ...bruja.ANTES, ...druida.ANTES }, APOYO: bruja.APOYO, ESPIRITU, FUENTES,
   // Carpeta de filtros/ y el archivo de cada clase. Los genera herramientas/genera-filtros.mjs, en la raíz
   filtros: { version: '1.0.3a', bruja: 'AEON - Bruja', druida: 'AEON - Druida', cazadora: 'AEON - Cazadora', exploradora: 'AEON - Exploradora', hechicera: 'AEON - Hechicera', mercenario: 'AEON - Mercenario', guerrero: 'AEON - Guerrero', monje: 'AEON - Monje', duelista: 'AEON - Duelista' },
   tipos: {

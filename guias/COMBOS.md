@@ -1,6 +1,6 @@
 # Combos entre invocaciones
 
-Invocaciones que sacan, alimentan o potencian a otras. Parche 1.0.1, revisado el 27-12-2026.
+Invocaciones que sacan, alimentan o potencian a otras. Parche 1.0.1, revisado el 28-12-2026.
 
 Las marcas dicen de dónde sale cada cosa:
 
@@ -269,20 +269,23 @@ De 6.203 personajes con Enjambre voraz, el 26-12-2026 lo plantaban unos tres de 
 
 ## Monje: las llamas son suyas y arden los demás
 
-Es la base de [La llama morada](clases/monje.html). Con Hacia la fisura encendida, al Acólito de Chayula le salen llamas alrededor cada segundo y pico. La que recoge le da un 7 % del daño como caos durante 8 segundos, y se acumulan hasta diez. [Dato] No hay que lanzar nada: basta con andar. Falta que les lleguen a los esbirros, y hay dos maneras.
+Es la base de sus dos ejércitos, [La llama morada](clases/monje.html#monje-llama) y [Arqueros del sueño](clases/monje.html#monje-arqueros). Con Hacia la fisura encendida, al Acólito de Chayula le salen llamas alrededor cada segundo y pico. La que recoge le da un 7 % del daño como caos durante 8 segundos, y se acumulan hasta diez. [Dato] No hay que lanzar nada: basta con andar. Falta que les lleguen a los esbirros, y hay dos maneras.
 
 | Pieza | Qué pasa | Cuánto vale |
 |---|---|---|
-| Máscara hueca, casco único de nivel 5 | Lo que recoges afecta también a los aliados que estén en tu presencia. [Dato] El 27-12-2026 costaba un orbe exaltado o menos | Sin ella, un 34 % menos en campaña. [Cálculo] |
+| Máscara hueca, casco único de nivel 5 | Lo que recoges afecta también a los aliados que estén en tu presencia. [Dato] El 28-12-2026 costaba un orbe exaltado o menos | Sin ella, un 33 % menos en campaña. [Cálculo] |
 | Remanentes altruistas, asistencia de nivel 5 | Lo mismo, desde el acto 5. Deja libre el casco para uno con niveles de esbirros. [Dato] | Con la máscara puesta hasta el final, un 20 % menos. [Cálculo] |
 | Elección de poder, de Sueños lúcidos | Todas las llamas salen moradas, dan un 50 % más y se recogen desde un 50 % más lejos. [Dato] | Entra en el total |
 | Remanentes armónicos, abundantes y Resonancia, en Hacia la fisura | Cada llama da más y dura más. [Dato] | Entra en el total |
+| Acometida, desde un talismán en el segundo set de armas | Los lobos que salen de la señal no gastan Espíritu, y también arden. [Dato] | Sin lobos ni señal, un 13 % menos andando y un 32 % menos contra jefes. [Cálculo] |
+| Runa de alcance, en el casco | Los remanentes que creas tienen un 15 % más de efecto. [Dato] Costaba 16 orbes exaltados el 28-12-2026 | Un 3 % más, hasta que te llegue para el Ídolo de Ralakesh. [Cálculo] |
+| Rejuvenecimiento de Khatal, en Hacia la fisura | Cada remanente que recoges da un 5 % de recuperación de enfriamiento durante diez segundos, hasta ocho veces. [Dato] Contamos que con Remanentes altruistas les llega a las tropas, como el resto de la llama | Un 23 % más con Guardias vaal, que esperan a su granada, y un 2 % con arqueros. Costaba 42 orbes divinos el 28-12-2026. [Cálculo] |
 
-Con todo, cada llama da un 19 % y hay unas siete encendidas. Sin ninguna, el ejército haría un 47 % menos andando y un 52 % menos contra jefes. [Cálculo] De 16.356 Acólitos, 232 llevan la máscara, y ninguno de ellos manda un ejército.
+Con todo, cada llama da un 19 % y hay unas ocho encendidas. Sin ninguna, el ejército haría un 49 % menos andando y un 55 % menos contra jefes. [Cálculo] De 16.356 Acólitos, 232 llevan la máscara, y ninguno de ellos manda un ejército.
 
 **Lo que no vale.** Duración prolongada no sirve para Hacia la fisura, y con Elección de vida las llamas curan a la tropa en vez de darle daño. [Dato] El marchitamiento solo sube el daño con el tiempo, y las llamas suman daño a los golpes. Lo arregla una pasiva clave, Desintegración marchitante, con la gema Presencia marchitante: siete puntos y 30 de Espíritu. Solo compensaría con las diez acumulaciones siempre puestas, y la gema mantiene unas siete. [Cálculo]
 
-**Truco para jefes.** El mismo de siempre: dos Clérigos esqueleto y Ofrenda de dolor, alrededor de un 12 % más de daño contra jefes. [Cálculo]
+**Truco para jefes.** El mismo de siempre: dos Clérigos esqueleto y Ofrenda de dolor, un 17 % más de daño contra jefes. Con ellos iguala a Hueste impía, el mejor de todos ahí. [Cálculo]
 
 ## Semillas para las demás clases
 
@@ -300,6 +303,9 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 | Combo | Por qué no |
 |---|---|
 | Líneas ley baryánicas con joyas perdidas en el tiempo | Solo la Discípula puede agrandar un 40 % el radio de esas joyas. Buscando el árbol a su alrededor, tres casi perfectas dan un 20 % más de daño; con tres cuartas partes de esas tiradas, un 9 %, y con la mitad, nada. Cuesta dos puntos de defensa y cambiar veinte pasivas, y sin las joyas ese árbol hace un 12 % menos. [Cálculo] |
+| Rejuvenecimiento de Khatal para quien no es Monje | Los Dones del bosque, que trae la Máscara hueca, también dejan remanentes, y la máscara los reparte entre tus aliados. [Dato] Cualquier clase podría darle así recuperación a sus Guardias vaal. Pero la máscara ocupa el sitio de un casco con dos niveles de esbirros: en los cinco ejércitos medidos se pierde entre un 9 y un 15 % andando. [Cálculo] |
+| Área concentrada en las Guardias vaal | En las cuentas da un 14 % más contra uno solo. Pero la explosión pasa de 2,3 a 1,6 metros, que es justo lo que separa a las tres granadas de Disparo múltiple: si caen un poco más abiertas, las de los lados fallan. Y a un grupo no le quita ni una décima. [Cálculo] |
+| Anillos que cuentan dos veces cada remanente | Los del Génesis de hechicero traen hasta un 16 % de probabilidad. Al Monje le quitan el sitio de un anillo con daño y críticos de esbirro: un 5 % menos. [Cálculo] |
 | Bramido del emisario de guerra, del Adalid | Cada grito revienta los cadáveres que haya cerca, que reparten una cuarta parte de su vida, y no gasta recarga. [Dato] Los Guardias eternos ya tumban de un golpe a los monstruos normales: gritando cada medio segundo, un grupo de doce dura entre un 1 y un 4 % menos, y uno de treinta, un 12 en los primeros mapas y nada al final. A una tropa más floja le sirve más: con soldados de barro, hasta un 28. Contamos que la explosión llega a 1,9 metros; su radio no está en la ficha. [Cálculo] |
 | Arma viviente con el mejor mazo de dos manos | Copia el arma que lleves. Con uno de 700 de daño medio haría menos que un solo Guardia eterno, y para llevarlo dejas el Timbre y el cetro. [Cálculo] |
 | Rayo viviente | Saca rayos con vida cuando pegas con rayo: hasta cinco por segundo, con tres chispazos cada uno. A nivel 20 cada chispazo quita unos 30. No es nada al lado de una hormiga. [Dato] |
@@ -340,6 +346,7 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 14. Con la artillería del Estratega, ¿una salva mata a los monstruos normales de un mapa, y cada cuánto vuelve la orden?
 15. Con Guardias eternos, ¿cuánto Espíritu pide cada uno? ¿Usan el golpe de aparecer también contra un jefe parado, y a cuántos metros alcanza?
 16. Con el Adalid, ¿qué espíritu sale con cada tótem, al azar o por orden? Al sonar el cuerno, ¿les aparece la furia a los esbirros?
+17. Con Hacia la fisura y Remanentes altruistas, ¿cuántas llamas tienen encendidas tus tropas mientras andas por un mapa? Contamos unas ocho. ¿Las llevan también los lobos y los arqueros, y se les apagan si se alejan?
 
 ## Para quien mantiene las guías
 
