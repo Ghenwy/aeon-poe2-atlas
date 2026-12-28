@@ -32,6 +32,31 @@ test('deja pasar rutas genéricas y direcciones web', () => {
   deja('const r = a ? b:/x+/.test(c)');
 });
 
+test('señala rutas escritas como en Git Bash o WSL, sin pasar por la carpeta de usuarios', () => {
+  señala('cd /c' + '/proyectos/juego/carpeta && ls', 'ruta de un PC');
+  señala('abre /mnt/d' + '/datos/partidas/a.txt', 'ruta de un PC');
+});
+
+test('señala rutas con la unidad en minúscula y barra normal', () => {
+  señala('abre c:' + '/proyectos/juego/carpeta', 'ruta de un PC');
+  señala('"d:' + '/datos/media/x.json"', 'ruta de un PC');
+});
+
+test('señala rutas de red, tal cual y con las barras dobladas', () => {
+  señala('copia a ' + '\\\\SERVIDOR-CASA' + '\\compartido\\a.txt', 'ruta de un PC');
+  señala(JSON.stringify('\\\\servidor' + '\\compartido'), 'ruta de un PC');
+});
+
+test('no toma por una ruta una expresión regular, un fragmento de código ni una dirección web', () => {
+  deja('const r = a ? b:/abc/.test(c)');
+  deja('const s = x ? y:/abc/i.test(z)');
+  deja('const o = {a:/abc/g, b:/def/giu};');
+  deja('s.replace(/a/g, "b").split("/")');
+  deja('https://ejemplo.org/a/b/c y guias/a/b/c');
+  deja(String.raw`"\\d\\w" y "\\\\?\\C:" y \\.\pipe\LOCAL\x y \\Users\\pepa`);
+  deja(String.raw`"usa local\\cosa\ny sigue en la línea de abajo"`);
+});
+
 test('señala correos salvo los públicos de servicio', () => {
   señala('escribe a pepa' + '@correo.es', 'correo');
   deja('Co-Authored-By: Claude <noreply@anthropic.com>');
@@ -54,9 +79,49 @@ test('no confunde código normal con credenciales', () => {
   deja('password: process.env.CLAVE');
 });
 
+test('señala una credencial escrita sin comillas, como en un archivo de entorno', () => {
+  señala('TOKEN' + '=abcdefghijklmnop1234', 'credencial');
+  señala('GH_TOKEN' + ': a1B2c3D4e5F6g7H8i9J0', 'credencial');
+  señala('https://ejemplo.org/x?api_key' + '=0a1b2c3d4e5f6a7b8c9d', 'credencial');
+});
+
+test('no toma por una credencial sin comillas un nombre largo del código', () => {
+  deja('const secret=calculaLaSumaDeControl2(datos);');
+  deja('token=siguienteTokenDeLaLista.valor4;');
+  deja('password: ${{ secrets.CLAVE_DE_PRUEBA_2 }}');
+  deja('tokens=tokens.filter(t => t.length > 16)');
+  deja('secreto=abcdefghijklmnopqrstuvwxyz');
+});
+
+test('señala la cabecera de autorización con su credencial', () => {
+  señala('Authorization: Bearer' + ' abcdefghijklmnopqrstuvwxyz012345', 'credencial');
+  deja('Authorization: Bearer ${token}');
+  deja('se manda como Bearer y el servidor la comprueba');
+});
+
+test('señala claves con guion bajo y direcciones de aviso con su clave', () => {
+  señala('clave sk_' + 'live_' + 'a1B2'.repeat(8), 'credencial');
+  señala('https://discord' + '.com/api/webhooks/123456789012345678/' + 'aB3_'.repeat(15), 'credencial');
+  deja('https://discord.com/api/webhooks/ es la dirección de los avisos');
+});
+
 test('señala el usuario y el nombre del equipo como palabra entera', () => {
   señala('Probado en Marca ayer', 'nombre de este equipo o usuario', ['marca']);
   deja('una comarca del norte', ['marca']);
+});
+
+test('señala el usuario y el equipo aunque vayan pegados a un guion, un guion bajo o una cifra', () => {
+  señala('carpeta marca_pc', 'nombre de este equipo o usuario', ['marca']);
+  señala('equipo marca-2', 'nombre de este equipo o usuario', ['marca']);
+  señala('copias/marca2/a.txt', 'nombre de este equipo o usuario', ['marca']);
+  deja('una comarca del norte y un marcador', ['marca']);
+});
+
+test('señala el procesador y la gráfica de un PC', () => {
+  señala('Probado en un Ryzen' + ' 7 5800X', 'detalle de un PC');
+  señala('con una RTX' + ' 5070 y 32 GB', 'detalle de un PC');
+  señala('Intel Core' + ' i7-12700K', 'detalle de un PC');
+  deja('la ruta RX-7 y el nivel 5070 no dicen nada de un equipo');
 });
 
 test('señala identificadores de jugador, de Windows y de red', () => {
@@ -125,6 +190,37 @@ test('señala imágenes fuera de su carpeta y con metadatos', () => {
   assert.equal(revisarArchivo('portal/img/a.webp', webp('EXIF', 'abcd'), [])[0].regla, 'imagen con metadatos');
 });
 
+// Lo que escribe PowerShell al redirigir a un archivo: dos bytes por letra
+test('lee los archivos de texto de dos bytes por letra, con marca de orden o sin ella', () => {
+  const texto = 'password' + ' = "' + 'correcto-caballo"\nen ' + C + '\\Users\\pepa\ncorreo pepa' + '@correo.es\n';
+  const le = Buffer.from(texto, 'utf16le'), be = Buffer.from(le).swap16();
+  const casos = {'con marca, bajo primero': Buffer.concat([Buffer.from([0xff, 0xfe]), le]), 'con marca, alto primero': Buffer.concat([Buffer.from([0xfe, 0xff]), be]), 'sin marca': le};
+  for (const [caso, datos] of Object.entries(casos))
+    assert.deepEqual(revisarArchivo('notas.txt', datos, []).map(h => h.regla), ['credencial', 'ruta de un PC', 'correo'], caso);
+});
+
+test('mira las imágenes incrustadas en una página igual que las sueltas', () => {
+  const pagina = imagen => Buffer.from('<p>uno</p>\n<img src="data:image/jpeg;base64,' + imagen.toString('base64') + '">');
+  assert.deepEqual(revisarArchivo('portal/pagina.html', pagina(jpeg(trozo(0xe0, 'JFIF\0'))), []), []);
+  assert.deepEqual(revisarArchivo('portal/pagina.html', pagina(jpeg(trozo(0xe1, 'Exif\0\0'))), []), [{regla: 'imagen con metadatos', linea: 2, muestra: ''}]);
+});
+
+// La credencial de contenido dice con qué programa se hizo o se entregó la imagen. Va en un trozo propio de cada formato
+const SELLO = '\0jumb\0c2pa.claim.v2\0Claude provided this file at the request of a user\0Anthropic Files\x001.0.0';
+const selladas = sello => ({webp: webp('C2PA', sello), png: png('caBX', sello), jpg: jpeg(trozo(0xeb, sello))});
+
+test('admite la credencial de contenido de una imagen mientras no diga de quién es', () => {
+  for (const [formato, datos] of Object.entries(selladas(SELLO)))
+    assert.deepEqual(revisarArchivo('portal/img/a.' + formato, datos, ['marca']), [], formato);
+});
+
+test('señala la credencial de contenido que nombra a una persona, su correo o este equipo', () => {
+  const casos = {autoria: SELLO + '\0stds.schema-org' + '.CreativeWork\0author', correo: SELLO + '\0pepa' + '@correo.es', equipo: SELLO + '\0hecho en MARCA\0'};
+  for (const [caso, sello] of Object.entries(casos))
+    for (const [formato, datos] of Object.entries(selladas(sello)))
+      assert.deepEqual(revisarArchivo('portal/img/a.' + formato, datos, ['marca']).map(h => h.regla), ['imagen con metadatos'], caso + ' en ' + formato);
+});
+
 // Repositorio de usar y tirar con el control y su gancho puestos.
 const control = fileURLToPath(new URL('./revisar.mjs', import.meta.url));
 const gancho = fileURLToPath(new URL('../.githooks/pre-push', import.meta.url));
@@ -174,4 +270,32 @@ test('una subida con datos privados no llega al remoto', t => {
   assert.notEqual(subida.status, 0);
   assert.match(subida.stdout + subida.stderr, /ruta de un PC/);
   assert.equal(git('ls-remote', 'origin', 'main').stdout, antes);
+});
+
+// Una copia de seguridad en un segundo remoto. Lo que ya está en origin es público: volver a subirlo no enseña nada nuevo
+const segundoRemoto = (dir, git) => { git('init', '-q', '--bare', join(dir, '../respaldo.git')); git('remote', 'add', 'respaldo', join(dir, '../respaldo.git')); };
+const sinGancho = (dir, git, ...a) => git('-c', 'core.hooksPath=' + join(dir, 'sin-ganchos'), ...a);
+
+test('al subir a un segundo remoto no vuelve a revisar lo que ya es público en origin', t => {
+  const {dir, git, guarda} = repo(t);
+  // Un dato viejo que el control de entonces no veía y que ya está publicado
+  guarda('nota.md', 'en ' + C + '\\Users\\pepa', 'docs: primera nota');
+  assert.equal(sinGancho(dir, git, 'push', '-q', 'origin', 'main').status, 0);
+  guarda('nota.md', 'todo bien', 'docs: segunda nota');
+  segundoRemoto(dir, git);
+  const subida = git('push', 'respaldo', 'main');
+  assert.equal(subida.status, 0, subida.stdout + subida.stderr);
+  assert.match(git('ls-remote', 'respaldo', 'main').stdout, /refs\/heads\/main/);
+});
+
+test('lo que solo está en el segundo remoto se sigue revisando al subirlo a origin', t => {
+  const {dir, git, guarda} = repo(t);
+  guarda('nota.md', 'todo bien', 'docs: primera nota');
+  assert.equal(git('push', '-q', 'origin', 'main').status, 0);
+  segundoRemoto(dir, git);
+  guarda('nota.md', 'en ' + C + '\\Users\\pepa', 'docs: segunda nota');
+  assert.equal(sinGancho(dir, git, 'push', '-q', 'respaldo', 'main').status, 0);
+  const subida = git('push', 'origin', 'main');
+  assert.notEqual(subida.status, 0);
+  assert.match(subida.stdout + subida.stderr, /ruta de un PC/);
 });
