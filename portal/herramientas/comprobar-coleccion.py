@@ -5,7 +5,10 @@ Con la variable MOTOR=firefox o MOTOR=webkit prueba ese navegador, si Playwright
 import json
 import os
 import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 from playwright.sync_api import sync_playwright
 
 portal = Path(__file__).resolve().parents[1]
@@ -255,8 +258,20 @@ PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None, 'portal/filtros.html': None,
     'guias/index.html': None, 'guias/clases/bruja.html': comprobar_ejercitos, 'guias/manual.html': comprobar_manual, 'guias/espectros.html': None, 'guias/metodo.html': None, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
     'pathfinder/lab.html': None,
+    # Las demás clases y la página de «no encontrado»: solo se abren, para ver que cargan sin errores y que nada se sale
+    **{f'guias/clases/{clase}.html': None for clase in ('cazadora', 'duelista', 'exploradora', 'guerrero', 'hechicera', 'mercenario', 'monje')}, 'portal/404.html': None,
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])
+
+
+# La página de «no encontrado» parte sus enlaces de la raíz del sitio, y abierta como archivo no encuentra nada. Se sirve la carpeta del portal, como hace GitHub con la web
+class Callado(SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+servidor = ThreadingHTTPServer(('127.0.0.1', 0), partial(Callado, directory=str(portal)))
+Thread(target=servidor.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     browser = getattr(p, os.environ.get('MOTOR', 'chromium')).launch()
     for ancho in anchos:
@@ -270,7 +285,7 @@ with sync_playwright() as p:
                 t.on('pageerror', lambda e: fallos.append(str(e)))
                 # Al recargar se corta lo que estaba a medias, y eso no es un fallo
                 t.on('requestfailed', lambda r: None if any(x in (r.failure or '').lower() for x in ('abort', 'cancel')) else fallos.append(r.url))
-                t.goto((portal.parent / pagina).as_uri(),wait_until='load')
+                t.goto(f'http://127.0.0.1:{servidor.server_port}/404.html' if pagina == 'portal/404.html' else (portal.parent / pagina).as_uri(),wait_until='load')
                 t.evaluate('document.fonts.ready')
                 if usar:
                     usar(t,modo=='reduce')
