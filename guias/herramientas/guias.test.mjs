@@ -798,6 +798,12 @@ for (const clase of CON_DINERO) test(`${clase}: cada ejército dice qué comprar
     const [, div] = s.match(/Lo que tiene precio sumaba (\d+(?:,\d)?) orbes divinos/); assert.ok(cifra(div) > 5 && cifra(div) < 23, `${id}: ${div}`); assert.equal(cara.some(f => /Mirada de Amanamu[\s\S]*corres un \d+\s% más/.test(f[0])), clase !== 'cazadora', id); assert.ok(cara.some(f => f[1] === 'sin precio'), id); assert.match(s, /Ídolo de Ralakesh<span>En el casco\. Ya cuenta en el ejército final|Va sin el Ídolo de Ralakesh/, id);
   }
 });
+// A la Bruja le faltaba, y su tropa es la misma que la del Mercenario y la del Monje
+test('la bolsa grande ofrece subir a nivel 21 la gema de espectros a todo ejército que los manda', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{builds}, {TROPAS}] = (await Promise.all(['./plan-calculo.cjs', './ejercito.cjs'].map(f => import(f)))).map(m => m.default); let con = 0;
+  for (const {id: clase, builds: ids} of aFondo) for (const id of ids) { const manda = builds[id].equipo.final.plan.some(g => g.n === 'resto' && /^Spectre: /.test(TROPAS[g.t].en)); con += manda; assert.equal(lee(`clases/${clase}.html`).split(`id="${id}-dinero"`)[1].split('</section>')[0].includes('Vincular espectro, a nivel 21'), manda, id); }
+  assert.ok(con >= 18, `${con}`);
+});
 // Su arma la pegan sus compañeros, así que manda sobre todo lo demás. Las cifras se cotejan con la tabla: la segunda forja no puede salir gratis ni la maza, en la bolsa de 30.
 // Con los precios del 28-12-2026 la segunda forja cupo en la bolsa, y la guía mandaba comprarla otra vez, por 0 exaltados
 test('la Cazadora gasta primero en el arma, y la Efigie va solo en El zoo', () => {
