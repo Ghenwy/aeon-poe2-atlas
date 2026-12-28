@@ -837,7 +837,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Se llevan lo que dejan los magos. Con el grupo quieto, las granadas no fallan. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 8 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 8,2 orbes divinos el 27-12-2026.",
+   "additional_text": "Espectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Se llevan lo que dejan los magos. Con el grupo quieto, las granadas no fallan. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 7 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 8,2 orbes divinos el 27-12-2026.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",
@@ -1583,7 +1583,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nDesde el nivel 65.\nDaño de esbirros, velocidad y resistencias."
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nDesde el nivel 65.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Ring2",
@@ -1591,7 +1591,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y resistencias."
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69), 37 a 44 % de probabilidad de crítico (70). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Ring2",
@@ -1599,7 +1599,7 @@
     78,
     81
    ],
-   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y resistencias."
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80), 45 a 52 % de probabilidad de crítico (81). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Ring2",
@@ -1607,7 +1607,7 @@
     82,
     100
    ],
-   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y resistencias."
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80), 45 a 52 % de probabilidad de crítico (81). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Belt1",

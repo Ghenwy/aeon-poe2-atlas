@@ -47,7 +47,7 @@ const LISTA = [
   { grupo: 'sin-medir', id: 'subordinado', gente: 119, quienes: [{ es: 'Subordinado', en: 'Subservant', coste: 32, figura: 'subordinado', paso: 11, marcha: 350, zonas: ['Den of Pleasure'] }],
     nota: 'Nuevo en la 1.0. Salta encima del enemigo una y otra vez, y ese salto no está en los datos. La wiki de espectros lo tiene entre sus diez mejores.' },
   { grupo: 'sin-medir', id: 'arquera-cultista', lejos: 1, gente: 7, quienes: [{ es: 'Arquera cultista', en: 'Cultist Archer', de: 'PictFemaleBow', figura: 'cultista', zonas: ['Freythorn'] }],
-    nota: 'Hace daño de caos desde lejos y deja caer flechas tóxicas sobre todo el grupo. También está entre los diez de la wiki. Vive en el acto 1, así que tocará volver a por ella.' },
+    nota: 'Tira desde lejos: uno de cada cuatro disparos atraviesa a todo el grupo, y cada poco deja caer flechas tóxicas. Contra uno solo pega menos que las de arriba. También está entre los diez de la wiki, y es la opción para mapas de la Exploradora. Vive en el acto 1, así que tocará volver a por ella.' },
   { grupo: 'sin-medir', id: 'cangrejo-tropical', lejos: 1, gente: 39, quienes: [{ es: 'Cangrejo tropical, el grande', en: 'Quill Crab', de: 'QuillCrabBigTropical', figura: 'cangrejo', zonas: ['Whakapanu Island'] }],
     nota: 'Dispara ráfagas de púas que congelan. Hay dos tamaños: el grande tiene más vida y pega más.' }
 ];

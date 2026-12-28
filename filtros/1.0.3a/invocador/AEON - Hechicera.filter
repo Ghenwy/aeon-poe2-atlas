@@ -11,7 +11,6 @@
 # Únicos que señala:
 #   Lattice Sandals: Huesos de Ullr
 #   Leaden Greathammer: Chober Chaber
-#   Pearl Ring: Anillo del agarre eterno
 #   Pilgrim Vestments: Amanecer envolvente
 #   Riveted Mitts: Dedos de árbol
 #   Sacrificial Mantle: Manto de almas
@@ -42,7 +41,7 @@
 
 Show # AEON - base de un único de sus guías
 	Rarity Unique
-	BaseType == "Lattice Sandals" "Leaden Greathammer" "Pearl Ring" "Pilgrim Vestments" "Riveted Mitts" "Sacrificial Mantle" "Spiked Club" "Threaded Shoes"
+	BaseType == "Lattice Sandals" "Leaden Greathammer" "Pilgrim Vestments" "Riveted Mitts" "Sacrificial Mantle" "Spiked Club" "Threaded Shoes"
 	SetFontSize 45
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 150 60 255

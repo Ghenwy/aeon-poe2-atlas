@@ -1563,7 +1563,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nDesde el nivel 65.\nDaño de esbirros, velocidad y resistencias."
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nDesde el nivel 65.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Ring2",
@@ -1571,7 +1571,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y resistencias."
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69), 37 a 44 % de probabilidad de crítico (70). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Ring2",
@@ -1579,7 +1579,7 @@
     78,
     81
    ],
-   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y resistencias."
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80), 45 a 52 % de probabilidad de crítico (81). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Ring2",
@@ -1587,7 +1587,7 @@
     82,
     100
    ],
-   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y resistencias."
+   "additional_text": "<gold>{Anillo raro del Árbol del Génesis}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80), 45 a 52 % de probabilidad de crítico (81). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad, probabilidad de crítico y resistencias."
   },
   {
    "inventory_id": "Belt1",

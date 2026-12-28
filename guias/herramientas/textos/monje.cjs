@@ -1,6 +1,6 @@
 // Textos del Monje. Las tropas, sus asistencias y cuántas caben salen de clases/monje.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ROMIRA, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO, porNivel, DELIBERA, HYRRI, SEÑAL_JEFES } = require('./comun.cjs');
+const { REY, PICA, ROMIRA, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, DESHIELO, NACIENTE, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, PRISMA, CON_ESCUDO, porNivel, DELIBERA, HYRRI, SEÑAL_JEFES, ANILLO } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), GRANADERO = { t: 'Wiki de espectros de Truditoru, la Guardia vaal de las granadas', u: 'https://poe2spectrewiki.com/vaal-guard-grenade-details/' }, LUGO = video('2nUD-2rnrX8', 'LugoHQ, Guardia vaal de principio a fin');
 const MAXROLL = { t: 'Maxroll, ejército de esbirros con Acólito de Chayula', u: 'https://maxroll.gg/poe2/build-guides/minion-army-acolyte-of-chayula-build-guide' }, SUBIR = { t: 'PoE Vault, subir de Acólito con esbirros', u: 'https://www.poe-vault.com/poe2/monk/acolyte-of-chayula/chaos-minion-leveling-build' };
 const ACOLITOS = ninja('class=Acolyte+of+Chayula&allskills=Selfless+Remnants&spiritgems=Ravenous+Swarm', 'Acólitos que reparten sus llamas', '27-12-2026');
@@ -24,7 +24,7 @@ const EQUIPO = [
   { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Escudo de energía, resistencias y los atributos que te falten.' },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Es cara: déjala para el final. Hasta entonces, la Runa de la persecución de Farrul da un 5 %, desde nivel 50.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Desde mapas lleva la unción: la misma que eligen tres de cada cuatro Acólitos con ejército. Además del daño, tus llamas llegan más lejos.' },
-  { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
+  ANILLO('Daño de esbirros, probabilidad de crítico y daño crítico. La velocidad no hace volver antes a las granadas.', 'Raro del Génesis con crítico'),
   { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, resistencias y los atributos que te falten.' },
   { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. Vale más que el casco, y en mapas, el doble.' },
   { ...JOYAS, t: JOYAS.t + ' Si una trae área de presencia, mejor: tus llamas llegan a más tropas.' + META }
@@ -77,7 +77,6 @@ module.exports = {
         ATRAVIESAN,
         ['Lealtad en tu Protector', 'Se queda con un 10 % de cada golpe que te den. Si cae, vuelve solo a los pocos segundos.' + ROMIRA],
         ['Convalecencia', CONVALECENCIA + 'A nivel 4 solo pide 21 de Inteligencia. {gema}'],
-        ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Una armadura rara en campaña', CON_ESCUDO],
         ['Guardián prismático', PRISMA]
       ],

@@ -12,7 +12,7 @@ const RAREZA = { n: [1, 1], m: [2.48, 1.26], r: [8, 2.25] }, GRUPO = 'nnnnnnnnnm
    otro: probabilidad de lanzar un proyectil más, que da a otro enemigo. salta: a cuántos más alcanza después del primero; tras: lo que le queda al saltar. estalla y parte: radio de la explosión de cada impacto y qué parte del golpe hace. congela: cuánto más acumula. tarda: segundos hasta el primer golpe */
 const esquirla = (([golpe, explota]) => explota.hit / golpe.hit)(D.partes(D.M.RaisedSkeletonFrostMage, 60, 'FrostBoltSkeletonMageMinion')), LLEGA = .6;
 const golpea = (paso, x) => ({ golpea: 1, tarda: LLEGA * 37 / paso, ...x }), COLATERAL = 1.5, FORMA = {
-  guardia: { fijo: .5, r: 1.8, bomba: 1, tarda: 1.5 }, piromano: { id: 'RaisedSkeletonArsonist', r: 1.6, bomba: 1, tarda: LLEGA }, tirador: { id: 'RaisedSkeletonSniper' },
+  guardia: { fijo: .5, r: 1.8, bomba: 1, tarda: 1.5 }, piromano: { id: 'RaisedSkeletonArsonist', r: 1.6, bomba: 1, tarda: LLEGA }, tirador: { id: 'RaisedSkeletonSniper' }, arquera: { salta: 0 },
   escarcha: { id: 'RaisedSkeletonFrostMage', salta: 0, estalla: .8, parte: esquirla, congela: 2 }, tormenta: { id: 'RaisedSkeletonStormMage', salta: 2 }, fanatico: { fijo: 1 / 1.4, salta: 0 },
   // El ataque del enjambre es de área, pero los datos no dicen de cuánta: cuenta como un solo golpe
   enjambre: { tarda: LLEGA }, espiritus: golpea(37), sabueso: golpea(37), guerrero: golpea(42), bruto: golpea(42), segador: golpea(42), eterno: golpea(16),

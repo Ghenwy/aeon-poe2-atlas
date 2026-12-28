@@ -1,5 +1,5 @@
 // La build del Monje: qué calcula el simulador. Los textos están en textos/monje.cjs.
-const { E, MALICIA, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
+const { E, MALICIA, dosRaros, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
 /* Asistencias desde el acto 4, de más a menos importantes: en mapas caben cuatro y al final, cinco. Las de antes están en equipo.cjs.
    Con las llamas, más de la mitad del daño es de caos: rinde lo que multiplica todo el golpe o da más golpes, y se queda atrás lo que solo sube el físico, como Peso o Empalar */
 const SOP = {
@@ -22,8 +22,8 @@ const LLAMAS = { campana: { cada: 1.3, efecto: 26 + 15 + 50 + 25, otra: 25, alca
 const g = (e, t, x) => ({ t, ...x, sop: engarces(e, SOP[t], t) }), GRUESO = { guardia: () => 'guardia', pesadilla: porEtapa('hormiga', 'picadora', 'picadora') };
 // acolito: las llamas y, desde mapas, su Protector. Las otras dos ascendencias no dan nada a un aliado. solo: la variante sin Protector
 const plan = (e, { asc, tropa = 'guardia', ofrenda, solo }) => [g(e, 'enjambre'), ...(asc === 'acolito' && e !== 'campana' && !solo ? [{ t: 'protector', sop: PROTECTOR.slice(0, porEtapa(0, 4, 5)(e)) }] : []), ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []), g(e, GRUESO[tropa](e), { n: 'resto' })];
-const build = o => ({ clase: 'Monk', cambio: { deCero: 1 }, o, con: x => build({ ...o, ...x }), perfil: {}, arbol: 'monje-arbol' + (o.asc === 'acolito' ? '' : '-otra'), equipo: etapa(e => ({ ...base(e, o), ...(o.asc === 'acolito' && !o.apagadas ? { llamas: LLAMAS[e] } : {}), plan: plan(e, o) })) });
-const con = asc => ({ 'monje-llama': build({ asc, variantes: { pesadilla: { tropa: 'pesadilla' }, ofrenda: { ofrenda: 1 }, solo: { solo: 1 }, mascara: { mascara: 1 }, apagadas: { apagadas: 1 } } }) });
+const build = o => ({ clase: 'Monk', cambio: { deCero: 1 }, o, con: x => build({ ...o, ...x }), perfil: {}, arbol: 'monje-arbol' + (o.asc === 'acolito' ? '' : '-otra'), equipo: etapa(e => ({ ...dosRaros(e, base(e, o), { ...o, sinCritico: 1, raro: { crit: 40, danoCrit: 28 } }), ...(o.asc === 'acolito' && !o.apagadas ? { llamas: LLAMAS[e] } : {}), plan: plan(e, o) })) });
+const con = asc => ({ 'monje-llama': build({ asc, variantes: { pesadilla: { tropa: 'pesadilla' }, ofrenda: { ofrenda: 1 }, solo: { solo: 1 }, mascara: { mascara: 1 }, apagadas: { apagadas: 1 }, agarre: { agarre: 1 } } }) });
 module.exports = {
   SOP, build, builds: con('acolito'),
   // El mismo ejército sin llamas, que es lo que tienen el Invocador y el Artista marcial: solo sirve para buscar su árbol y comparar
