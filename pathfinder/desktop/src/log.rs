@@ -40,19 +40,20 @@ fn area(body: &str) -> Option<&str> {
     valid.then_some(code)
 }
 
-fn received(body: &str, spanish: &str, english: &str) -> bool {
+// How many, from 1 to 9.
+fn received(body: &str, spanish: &str, english: &str) -> Option<u32> {
     let count = |start: &str, end: &str| body.strip_prefix(start).and_then(|s| s.strip_suffix(end))
-        .is_some_and(|n| n.len() == 1 && (b'1'..=b'9').contains(&n.as_bytes()[0]));
-    count(": Has recibido ", spanish) || count(": You have received ", english)
+        .filter(|n| n.len() == 1).and_then(|n| n.parse().ok()).filter(|n| *n > 0);
+    count(": Has recibido ", spanish).or_else(|| count(": You have received ", english))
 }
 
 // The only campaign reward which the 1.0 client still writes to its log.
-fn weapon_points(body: &str) -> bool {
+fn weapon_points(body: &str) -> Option<u32> {
     received(body, " puntos de habilidad pasiva de set de armas.", " Weapon Set Passive Skill Points.")
 }
 
 // A book writes this line as well. These are the points to spend.
-fn passive_points(body: &str) -> bool {
+fn passive_points(body: &str) -> Option<u32> {
     received(body, " puntos de habilidades pasivas.", " Passive Skill Points.")
 }
 
@@ -186,11 +187,11 @@ impl Tail {
             if map_title(name) || self.area.is_some() && self.named {return;}
             self.named=true;
             update.scene=Some(name.into());
-        } else if weapon_points(body) {
+        } else if weapon_points(body).is_some() {
             if let Some(code)=&self.area {update.points.push(code.clone());}
         } else if let Some(name)=achievement(body) {
             note(&mut update.feats,name,self.area.as_ref());
-        } else if skill(body).is_some() || passive_points(body) || level_up(body).is_some() {
+        } else if skill(body).is_some() || passive_points(body).is_some() || level_up(body).is_some() {
             update.grown=true;
         } else if login_line(body) {
             update.login=true;
@@ -246,12 +247,44 @@ struct Login {
     areas: Vec<String>,
     points: Vec<String>,
     feats: Vec<String>,
-    // What the player does with the passive tree: allocates a passive, refunds one, receives points.
-    put: bool,
-    back: bool,
-    gained: bool,
+    // What the passives have to add up from, in order.
+    moves: Vec<Move>,
     // The lines that make up the passive trees, each with its date.
     kept: Vec<(String,Kept)>,
+}
+
+enum Move {
+    // Somebody levels up: its place in `ups`.
+    Up(usize),
+    // The player receives points to spend.
+    Points(u32),
+    // The player allocates a passive, or refunds it.
+    Passive(String,bool),
+}
+
+impl Login {
+    // The game writes the passives that the player allocates and refunds, and nobody else's. Going
+    // through the login in order, the passives add up for a name if, with its level-ups, the
+    // points that the game announces and what is refunded, no passive is ever allocated without a
+    // point for it. A passive counts once until it changes, because the game repeats lines. Those
+    // of the ascendancy spend none of these points and some grant them: once one is allocated,
+    // the login proves nothing else. Without a name: whether there is nothing to explain.
+    fn adds_up(&self, who: Option<&str>) -> bool {
+        let mut balance=0i64;
+        let mut seen=std::collections::HashMap::new();
+        for step in &self.moves {
+            match step {
+                Move::Up(i)=>if who==Some(self.ups[*i].0.as_str()) {balance+=1;},
+                Move::Points(n)=>balance+=i64::from(*n),
+                Move::Passive(id,put) if id.starts_with("Ascendancy")=>if *put {return true;},
+                Move::Passive(id,put)=>if seen.insert(id.as_str(),*put)!=Some(*put) {
+                    balance+=if *put {-1} else {1};
+                    if balance<0 {return false;}
+                },
+            }
+        }
+        true
+    }
 }
 
 // A level-up is written only if it turns out to be of the owner of its login.
@@ -277,18 +310,21 @@ fn logins(path: &Path, mut each: impl FnMut(Login)) -> io::Result<()> {
             } else if let Some(code)=area(body) {
                 login.areas.push(code.into());
                 place=Some(code.into());
-            } else if weapon_points(body) {
+            } else if let Some(n)=weapon_points(body) {
                 login.points.extend(place.clone());
-                login.gained=true;
+                // A weapon set point counts twice: it can be spent in each set.
+                login.moves.push(Move::Points(2*n));
             } else if let Some(name)=achievement(body) {
                 note(&mut login.feats,name,place.as_ref());
             } else if let Some(skill)=skill(body) {
-                if skill.starts_with("Successfully allocated") {login.put=true;} else {login.back=true;}
+                let id=skill.rsplit(' ').next().unwrap_or_default();
+                login.moves.push(Move::Passive(id.into(),skill.starts_with("Successfully allocated")));
                 login.kept.push((date.into(),Kept::Line(skill.into())));
-            } else if passive_points(body) {
-                login.gained=true;
+            } else if let Some(n)=passive_points(body) {
+                login.moves.push(Move::Points(n));
                 login.kept.push((date.into(),Kept::Line(body.into())));
             } else if let Some((name,class,level))=level_up(body) {
+                login.moves.push(Move::Up(login.ups.len()));
                 login.kept.push((date.into(),Kept::Up(login.ups.len())));
                 login.ups.push((name.into(),class.into(),level));
             }
@@ -301,13 +337,17 @@ fn logins(path: &Path, mut each: impl FnMut(Login)) -> io::Result<()> {
 
 // Whose each login is. The game names everybody who levels up nearby and never says which of
 // them is the player. In this order:
-// 1. A character already known that levels up. If two do, the one that was left where the
+// 1. If some passive does not add up without counting any level-up and the passives add up for
+//    only one of those who level up, that one. Whoever levelled up next to a character whose
+//    passives had added up does not count.
+// 2. A character already known that levels up. If two do, the one that was left where the
 //    login begins.
-// 2. On the first shore, whoever reaches level 2, who starts from nothing. If nobody does, the
-//    first name, unless a character had been left there.
-// 3. A single new name is a character if passives are allocated in the login with none
-//    refunded and no points received, if nobody had been left where it begins, or if a login
-//    of nobody ended there. Whoever levelled up next to a character never is one.
+// 3. On the first shore, whoever reaches level 2, who starts from nothing. If two do, it cannot
+//    be told.
+// 4. A single new name is a character if nobody had been left where the login begins or if a
+//    login of nobody ended there, the latter away from the shore. This only holds while the log
+//    has never shown two names in one login: after that, whoever levels up alone may be the
+//    other one.
 // Otherwise nobody levels up that counts, and the login belongs to the one character that was
 // last seen where it begins, except on the first shore, where all of them start. That only
 // holds while the log has seen everybody start there and come back to where they were.
@@ -319,14 +359,24 @@ struct Owners {
     left: Vec<(String,String)>,
     // Where the logins given to nobody ended.
     adrift: Vec<String>,
-    // Whoever levelled up next to a character.
+    // Whoever the passives have added up for at some time, and whoever levelled up next to one
+    // of those. Nobody becomes a companion on a guess.
+    sure: Vec<String>,
     company: Vec<String>,
+    // A login with two names has been seen.
+    party: bool,
     // The log is missing a character or a visit.
     broken: bool,
 }
 
 impl Owners {
-    // Which of those who level up is the player, if the login tells.
+    // The one of those who level up that its passives prove to be the player.
+    fn proven<'a>(&self, login: &'a Login, names: &[&'a str]) -> Option<&'a str> {
+        if login.adds_up(None) {return None;}
+        let fit: Vec<&str>=names.iter().copied().filter(|name|!self.company.iter().any(|other|other==name) && login.adds_up(Some(name))).collect();
+        if let [only]=fit[..] {Some(only)} else {None}
+    }
+    // Which of those who level up is the player, if the login tells without its passives.
     fn player<'a>(&self, login: &'a Login, names: &[&'a str], here: &[&str], stray: bool) -> Option<&'a str> {
         let one=|some: Vec<&'a str>|if let [only]=some[..] {Some(only)} else {None};
         let known: Vec<&str>=names.iter().copied().filter(|name|self.left.iter().any(|(who,_)|who==name)).collect();
@@ -334,13 +384,13 @@ impl Owners {
             let there=known.iter().copied().filter(|name|here.contains(name)).collect();
             return one(known).or_else(||one(there));
         }
-        if login.areas.first().is_some_and(|area|area=="G1_1") {
+        let shore=login.areas.first().is_some_and(|area|area=="G1_1");
+        if shore {
             let first=|i: usize,name: &str|login.ups.iter().position(|(other,..)|other==name)==Some(i);
-            return login.ups.iter().enumerate().find(|(i,(name,_,level))|*level==2 && first(*i,name)).map(|(_,(name,..))|name.as_str())
-                .or_else(||names.first().copied().filter(|_|here.is_empty()));
+            let starts: Vec<&str>=login.ups.iter().enumerate().filter(|(i,(name,_,level))|*level==2 && first(*i,name)).map(|(_,(name,..))|name.as_str()).collect();
+            if !starts.is_empty() {return one(starts);}
         }
-        let grows=login.put && !login.back && !login.gained;
-        one(names.to_vec()).filter(|name|!self.company.iter().any(|other|other==name) && (grows || here.is_empty() || stray))
+        one(names.to_vec()).filter(|_|!self.party && (here.is_empty() || !shore && stray))
     }
     // None when the login shows nothing. Otherwise its owner, if it has one.
     fn settle(&mut self, login: &Login) -> Option<Option<String>> {
@@ -352,7 +402,8 @@ impl Owners {
         let shore=first==Some("G1_1");
         let stray=first.and_then(|area|self.adrift.iter().position(|end|end==area));
         let here: Vec<&str>=self.left.iter().filter(|(_,area)|Some(area.as_str())==first).map(|(who,_)|who.as_str()).collect();
-        let who=self.player(login,&names,&here,stray.is_some());
+        let proven=self.proven(login,&names);
+        let who=proven.or_else(||self.player(login,&names,&here,stray.is_some()));
         if who.is_none() && login.areas.is_empty() {return None;}
         let knows=|name: &str|self.left.iter().any(|(who,_)|who==name);
         let fits=match who {
@@ -362,7 +413,8 @@ impl Owners {
         let broken=self.broken || !fits && stray.is_none();
         let place=(!broken && !shore && stray.is_none() && here.len()==1).then(||here[0]);
         let owner=who.or(place).map(str::to_owned);
-        let company: Vec<String>=names.iter().filter(|name|who.is_some_and(|player|player!=**name) && !knows(name)).map(|name|name.to_string()).collect();
+        let sure=proven.is_some() || who.is_some_and(|player|self.sure.iter().any(|name|name==player));
+        let company: Vec<String>=names.iter().filter(|name|sure && who!=Some(**name) && !knows(name)).map(|name|name.to_string()).collect();
         let named=who.is_some();
         self.broken=broken;
         if let (true,false,Some(i))=(named,fits,stray) {self.adrift.remove(i);}
@@ -374,9 +426,13 @@ impl Owners {
                 None=>self.left.push((name.clone(),last.unwrap_or_default())),
             },
         }
+        if let Some(name)=proven {
+            if !self.sure.iter().any(|other|other==name) {self.sure.push(name.to_owned());}
+        }
         for name in company {
             if !self.company.contains(&name) {self.company.push(name);}
         }
+        if names.len()>1 {self.party=true;}
         Some(owner)
     }
 }
@@ -638,23 +694,40 @@ mod tests {
         assert_eq!(Run{name:"foobar".into(),..Run::default()}.id(),"85944171f73967e8");
         remove_file(path)
     }
-    // One invented login: where it begins and ends, who levels up and to what, in order, and how many
-    // passives the player allocates, how many it refunds and how many books it reads. The game names
+    // One invented login: where it begins and ends and what happens in it, in order. Then, what the
+    // player does with its passives at the end: how many it allocates, each a different one, how many
+    // it refunds, which comes first as in the game, and how many books it reads. The game names
     // everybody who levels up nearby and never says which of them is the player.
-    type Login<'a>=(&'a str,&'a str,&'a [(&'a str,u32)],[usize;3],Option<&'a str>);
-    fn written((from,to,ups,[put,back,books],_):&Login)->String {
+    #[derive(Clone,Copy)]
+    enum Step<'a> {
+        Up(&'a str,u32),
+        Put(&'a str),
+        Back(&'a str),
+        Book,
+        Weapon,
+    }
+    use Step::*;
+    type Login<'a>=(&'a str,&'a str,&'a [Step<'a>],[usize;3],Option<&'a str>);
+    fn written((from,to,steps,[put,back,books],_):&Login)->String {
         let line=|body:&str|format!("2026/12/14 01:00:00 1 a [INFO Client 7] {body}\n");
         let area=|id:&str|format!("2026/12/14 01:00:01 1 a [DEBUG Client 7] Generating level 9 area \"{id}\" with seed 3\n");
+        let passive=|verb:&str,id:&str|line(&format!("Successfully {verb} passive skill id: {id}, name: X"));
+        let book=line(": Has recibido 2 puntos de habilidades pasivas.");
         [line("Connected to x.login.pathofexile2.com in 9ms."),area(from),
-            ups.iter().map(|(who,level)|line(&format!(": {who} (Bruja) es ahora nivel {level}"))).collect(),
-            line(": Has recibido 2 puntos de habilidades pasivas.").repeat(*books),
-            line("Successfully allocated passive skill id: spells18, name: X").repeat(*put),
-            line("Successfully unallocated passive skill id: spells19, name: X").repeat(*back),area(to)].concat()
+            steps.iter().map(|step|match step {
+                Up(who,level)=>line(&format!(": {who} (Bruja) es ahora nivel {level}")),
+                Put(id)=>passive("allocated",id),
+                Back(id)=>passive("unallocated",id),
+                Book=>book.clone(),
+                Weapon=>line(": Has recibido 2 puntos de habilidad pasiva de set de armas."),
+            }).collect(),
+            book.repeat(*books),passive("unallocated","spells19").repeat(*back),
+            (0..*put).map(|i|passive("allocated",&format!("spells{}",20+i))).collect(),area(to)].concat()
     }
     const ME:&str="Uno";
     const OTHER:&str="Dos";
     const FRIEND:&str="Amigo";
-    const START:Login=("G1_1","G1_town",&[(ME,2),(ME,3)],[2,0,0],Some(ME));
+    const START:Login=("G1_1","G1_town",&[Up(ME,2),Up(ME,3)],[2,0,0],Some(ME));
     // Every login has to come out as the last field says. None: it belongs to nobody.
     fn settles(file:&str,cases:&[(&str,&[Login])]) -> io::Result<()> {
         let path=std::env::temp_dir().join(format!("aeon-{file}-{}.txt",std::process::id()));
@@ -670,65 +743,138 @@ mod tests {
     #[test]
     fn a_party_login_belongs_to_the_character_of_the_player() -> io::Result<()> {
         settles("party",&[
-            ("alone",&[START,("G1_town","G1_5",&[(ME,4)],[1,0,0],Some(ME)),("G1_5","G1_town",&[],[0,0,0],Some(ME))]),
-            ("the companion levels up first",&[START,("G1_town","G1_5",&[(FRIEND,4),(ME,4)],[1,0,0],Some(ME))]),
-            ("only the companion levels up",&[START,("G1_town","G1_5",&[(FRIEND,2),(FRIEND,3),(FRIEND,4)],[0,0,0],Some(ME))]),
-            ("only the companion, twice in a row",&[START,("G1_town","G1_5",&[(FRIEND,4)],[0,0,0],Some(ME)),("G1_5","G1_town",&[(FRIEND,5)],[0,0,0],Some(ME)),
-                ("G1_town","G2_1",&[(ME,4)],[1,0,0],Some(ME))]),
-            ("two friends from the first day",&[("G1_1","G1_4",&[(ME,2),(ME,3),(FRIEND,4),(ME,4)],[3,0,0],Some(ME)),("G1_4","G1_town",&[(FRIEND,5),(ME,5)],[1,0,0],Some(ME)),
-                ("G1_town","G1_7",&[(FRIEND,6)],[0,0,0],Some(ME)),("G1_7","G1_11",&[(ME,6)],[1,0,0],Some(ME))]),
-            ("a new character with the usual friend",&[START,("G1_town","G1_5",&[(FRIEND,4),(ME,4)],[1,0,0],Some(ME)),
-                ("G1_1","G1_town",&[(OTHER,2),(FRIEND,3),(OTHER,3)],[2,0,0],Some(OTHER)),("G1_town","G1_7",&[(OTHER,4)],[1,0,0],Some(OTHER))]),
+            ("alone",&[START,("G1_town","G1_5",&[Up(ME,4)],[1,0,0],Some(ME)),("G1_5","G1_town",&[],[0,0,0],Some(ME))]),
+            ("the companion levels up first",&[START,("G1_town","G1_5",&[Up(FRIEND,4),Up(ME,4)],[1,0,0],Some(ME))]),
+            ("only the companion levels up",&[START,("G1_town","G1_5",&[Up(FRIEND,2),Up(FRIEND,3),Up(FRIEND,4)],[0,0,0],Some(ME))]),
+            ("only the companion, twice in a row",&[START,("G1_town","G1_5",&[Up(FRIEND,4)],[0,0,0],Some(ME)),("G1_5","G1_town",&[Up(FRIEND,5)],[0,0,0],Some(ME)),
+                ("G1_town","G2_1",&[Up(ME,4)],[1,0,0],Some(ME))]),
+            ("two friends from the first day",&[("G1_1","G1_4",&[Up(ME,2),Up(ME,3),Up(FRIEND,4),Up(ME,4)],[3,0,0],Some(ME)),("G1_4","G1_town",&[Up(FRIEND,5),Up(ME,5)],[1,0,0],Some(ME)),
+                ("G1_town","G1_7",&[Up(FRIEND,6)],[0,0,0],Some(ME)),("G1_7","G1_11",&[Up(ME,6)],[1,0,0],Some(ME))]),
+            ("a new character with the usual friend",&[START,("G1_town","G1_5",&[Up(FRIEND,4),Up(ME,4)],[1,0,0],Some(ME)),
+                ("G1_1","G1_town",&[Up(OTHER,2),Up(FRIEND,3),Up(OTHER,3)],[2,0,0],Some(OTHER)),("G1_town","G1_7",&[Up(OTHER,4)],[1,0,0],Some(OTHER))]),
             // Only the companion levelled up, and later the player starts a new character next to it.
-            ("a new character after helping the friend",&[START,("G1_town","G1_5",&[(FRIEND,30)],[0,0,0],Some(ME)),
-                ("G1_1","G1_4",&[(OTHER,2),(FRIEND,31),(OTHER,3)],[2,0,0],Some(OTHER))]),
-            ("a party of strangers",&[START,("G1_town","Map1",&[("Tres",70),("Cuatro",72),("Tres",71)],[0,0,0],Some(ME))]),
-            ("only the companion, and the player spends the points of a book",&[START,("G1_town","G1_5",&[(FRIEND,4)],[2,0,1],Some(ME))]),
-            ("only the companion, and the player swaps one passive for another",&[START,("G1_town","G1_5",&[(FRIEND,4)],[1,1,0],Some(ME))]),
-            ("a log that starts halfway, in a party",&[("G2_1","G2_town",&[(FRIEND,20),(ME,22)],[1,0,0],None),("G2_town","G2_4",&[(ME,23)],[1,0,0],Some(ME))]),
-            ("a log that starts halfway, and then only the companion",&[("G2_1","G2_town",&[(ME,22)],[1,0,0],Some(ME)),("G2_town","G2_4",&[(FRIEND,20)],[0,0,0],None),
-                ("G2_4","G2_7",&[(ME,23)],[1,0,0],Some(ME))]),
+            ("a new character after helping the friend",&[START,("G1_town","G1_5",&[Up(FRIEND,30)],[0,0,0],Some(ME)),
+                ("G1_1","G1_4",&[Up(OTHER,2),Up(FRIEND,31),Up(OTHER,3)],[2,0,0],Some(OTHER))]),
+            ("a party of strangers",&[START,("G1_town","Map1",&[Up("Tres",70),Up("Cuatro",72),Up("Tres",71)],[0,0,0],Some(ME))]),
+            ("only the companion, and the player spends the points of a book",&[START,("G1_town","G1_5",&[Up(FRIEND,4)],[2,0,1],Some(ME))]),
+            ("only the companion, and the player swaps one passive for another",&[START,("G1_town","G1_5",&[Up(FRIEND,4)],[1,1,0],Some(ME))]),
+            ("a log that starts halfway, in a party",&[("G2_1","G2_town",&[Up(FRIEND,20),Up(ME,22)],[1,0,0],None),("G2_town","G2_4",&[Up(ME,23)],[1,0,0],Some(ME))]),
+            ("a log that starts halfway, and then only the companion",&[("G2_1","G2_town",&[Up(ME,22)],[1,0,0],Some(ME)),("G2_town","G2_4",&[Up(FRIEND,20)],[0,0,0],None),
+                ("G2_4","G2_7",&[Up(ME,23)],[1,0,0],Some(ME))]),
         ])
     }
     #[test]
     fn a_character_the_log_has_not_seen_start_is_known_by_the_passives_it_allocates() -> io::Result<()> {
         settles("unseen",&[
-            ("made on another computer, shows up where another one is",&[START,("G1_town","G1_5",&[(OTHER,20),(OTHER,21)],[2,0,0],Some(OTHER)),
-                ("G1_5","G1_7",&[(OTHER,22)],[1,0,0],Some(OTHER)),("G1_town","G1_2",&[(ME,4)],[1,0,0],Some(ME))]),
+            ("made on another computer, shows up where another one is",&[START,("G1_town","G1_5",&[Up(OTHER,20),Up(OTHER,21)],[2,0,0],Some(OTHER)),
+                ("G1_5","G1_7",&[Up(OTHER,22)],[1,0,0],Some(OTHER)),("G1_town","G1_2",&[Up(ME,4)],[1,0,0],Some(ME))]),
             // Without passives it cannot be told from a companion: that login goes to the one that was there, and the next comes out right.
-            ("the same, without passives on the first day",&[START,("G1_town","G1_5",&[(OTHER,20)],[0,0,0],Some(ME)),("G1_5","G1_7",&[(OTHER,21)],[2,0,0],Some(OTHER)),
-                ("G1_town","G1_2",&[(ME,4)],[1,0,0],Some(ME))]),
-            ("tried for a while without levelling up, and goes on another day",&[START,("G1_1","G1_town",&[],[0,0,0],None),("G1_town","G1_2",&[(OTHER,2)],[1,0,0],Some(OTHER))]),
-            ("where nobody else is, levelling up is enough",&[START,("G3_1","G3_2",&[(OTHER,40)],[0,0,0],Some(OTHER))]),
+            ("the same, without passives on the first day",&[START,("G1_town","G1_5",&[Up(OTHER,20)],[0,0,0],Some(ME)),("G1_5","G1_7",&[Up(OTHER,21)],[1,0,0],Some(OTHER)),
+                ("G1_town","G1_2",&[Up(ME,4)],[1,0,0],Some(ME))]),
+            ("tried for a while without levelling up, and goes on another day",&[START,("G1_1","G1_town",&[],[0,0,0],None),("G1_town","G1_2",&[Up(OTHER,2)],[1,0,0],Some(OTHER))]),
+            ("where nobody else is, levelling up is enough",&[START,("G3_1","G3_2",&[Up(OTHER,40)],[0,0,0],Some(OTHER))]),
         ])
     }
     #[test]
     fn what_the_log_does_not_tell_belongs_to_nobody() -> io::Result<()> {
         settles("nobody",&[
             // Whoever levelled up next to a character never becomes another one, whatever the player allocates.
-            ("the companion levels up alone, far from where the character was left",&[START,("G1_town","G1_5",&[(FRIEND,4),(ME,4)],[1,0,0],Some(ME)),
-                ("G3_1","G3_2",&[(FRIEND,5)],[1,0,0],None)]),
-            ("on the shore somebody who does not start from nothing, where a character had been left",&[("G1_1","G1_1",&[(ME,2)],[1,0,0],Some(ME)),
-                ("G1_1","G1_2",&[(FRIEND,30)],[0,0,0],None)]),
-            ("two known characters that were left in the same place level up",&[START,("G1_1","G1_town",&[(OTHER,2)],[1,0,0],Some(OTHER)),
-                ("G1_town","G1_5",&[(OTHER,3),(ME,4)],[1,0,0],None)]),
+            ("the companion levels up alone, far from where the character was left",&[START,("G1_town","G1_5",&[Up(FRIEND,4),Up(ME,4)],[1,0,0],Some(ME)),
+                ("G3_1","G3_2",&[Up(FRIEND,5)],[1,0,0],None)]),
+            ("on the shore somebody who does not start from nothing, where a character had been left",&[("G1_1","G1_1",&[Up(ME,2)],[1,0,0],Some(ME)),
+                ("G1_1","G1_2",&[Up(FRIEND,30)],[0,0,0],None)]),
+            ("two known characters that were left in the same place level up",&[START,("G1_1","G1_town",&[Up(OTHER,2)],[1,0,0],Some(OTHER)),
+                ("G1_town","G1_5",&[Up(OTHER,3),Up(ME,4)],[1,0,0],None)]),
         ])
     }
     #[test]
     fn of_two_known_characters_the_login_belongs_to_the_one_left_there() -> io::Result<()> {
-        settles("two",&[("the other one levels up first",&[START,("G1_1","G1_4",&[(OTHER,2)],[1,0,0],Some(OTHER)),("G1_town","G1_5",&[(OTHER,3),(ME,4)],[1,0,0],Some(ME))])])
+        settles("two",&[("the other one levels up first",&[START,("G1_1","G1_4",&[Up(OTHER,2)],[1,0,0],Some(OTHER)),("G1_town","G1_5",&[Up(OTHER,3),Up(ME,4)],[1,0,0],Some(ME))])])
+    }
+    // Two friends start at the same time. The friend reaches level 2 first and the player spends its point when both have levelled up.
+    const SHORE:Login=("G1_1","G1_2",&[Up(FRIEND,2),Up(ME,2),Put("a")],[0,0,0],None);
+    #[test]
+    fn two_friends_who_start_together_belong_to_nobody_until_the_passives_add_up_for_one() -> io::Result<()> {
+        let together:[Login;5]=[SHORE,("G1_2","G1_town",&[Up(FRIEND,3),Up(ME,3),Put("b")],[0,0,0],None),("G1_town","G1_5",&[Up(ME,4),Put("c"),Up(FRIEND,4)],[0,0,0],Some(ME)),
+            ("G1_5","G1_7",&[Up(FRIEND,5),Up(ME,5),Put("d")],[0,0,0],Some(ME)),("G1_7","G1_11",&[Up(FRIEND,6)],[0,0,0],Some(ME))];
+        settles("shore",&[
+            ("the friend reaches level 2 first, and then the player plays alone",&[SHORE,("G1_2","G1_town",&[Up(ME,3),Put("b")],[0,0,0],Some(ME)),("G1_town","G1_5",&[Up(ME,4),Put("c")],[0,0,0],Some(ME))]),
+            ("the friend reaches level 2 first, and they go on together",&together),
+            ("the player reaches level 2 first and spends the point before the friend levels up",&[("G1_1","G1_2",&[Up(ME,2),Put("a"),Up(FRIEND,2)],[0,0,0],Some(ME)),
+                ("G1_2","G1_town",&[Up(FRIEND,3)],[0,0,0],Some(ME)),("G1_town","G1_5",&[Up(FRIEND,4),Up(ME,3),Put("b")],[0,0,0],Some(ME))]),
+            ("the player reaches level 2 first, but spends the point when both have levelled up",&[("G1_1","G1_2",&[Up(ME,2),Up(FRIEND,2),Put("a")],[0,0,0],None),
+                ("G1_2","G1_town",&[Up(ME,3),Put("b")],[0,0,0],Some(ME))]),
+            // Nor does the friend keep the place by levelling up alone in the next login.
+            ("after a shore of nobody, the friend levels up alone",&[SHORE,("G1_2","G1_town",&[Up(FRIEND,3)],[0,0,0],None),("G1_town","G1_5",&[Up(ME,3),Put("b")],[0,0,0],Some(ME))]),
+        ])?;
+        // And nothing is left of the friend.
+        let path=std::env::temp_dir().join(format!("aeon-together-{}.txt",std::process::id()));
+        std::fs::write(&path,together.iter().map(written).collect::<String>())?;
+        assert_eq!(history(&path)?.iter().map(|run|(run.name.as_str(),run.level)).collect::<Vec<_>>(),[(ME,5)]);
+        assert!(!trees(&path)?.contains(&number(FRIEND)));
+        std::fs::remove_file(path)
+    }
+    #[test]
+    fn a_character_the_log_has_not_seen_start_is_known_by_its_passives_even_with_quest_points_or_refunds() -> io::Result<()> {
+        settles("accounts",&[
+            ("three days in a row with quest points",&[START,("G1_town","G1_5",&[Up(OTHER,20),Book,Put("a"),Put("b"),Put("c")],[0,0,0],Some(OTHER)),
+                ("G1_5","G1_7",&[Book,Put("d"),Put("e"),Up(OTHER,21),Put("f")],[0,0,0],Some(OTHER)),("G1_7","G1_11",&[Up(OTHER,22),Put("g"),Book,Put("h"),Put("i")],[0,0,0],Some(OTHER))]),
+            ("refunds a passive and allocates two others",&[START,("G1_town","G1_5",&[Up(OTHER,20),Back("v"),Put("a"),Put("b")],[0,0,0],Some(OTHER))]),
+            // The game repeats lines: the same passive allocated twice in a row is one.
+            ("the game repeats the line of a passive",&[START,("G1_town","G1_5",&[Up(OTHER,20),Put("a"),Put("a")],[0,0,0],Some(OTHER))]),
+            ("tries a passive, cancels it and allocates another",&[START,("G1_town","G1_5",&[Up(OTHER,20),Put("a"),Back("a"),Put("b")],[0,0,0],Some(OTHER))]),
+            // Those of the ascendancy do not spend these points.
+            ("ascends in the same login",&[START,("G1_town","G1_5",&[Up(OTHER,20),Put("a"),Put("AscendancyWitch1Small1"),Put("AscendancyWitch1Notable1")],[0,0,0],Some(OTHER))]),
+        ])
+    }
+    #[test]
+    fn the_passives_never_give_the_login_to_whoever_levels_up_nearby() -> io::Result<()> {
+        settles("nearby",&[
+            ("the player spends weapon set points, which count twice",&[START,("G1_town","G1_5",&[Up(FRIEND,4),Weapon,Put("a"),Put("b"),Put("c")],[0,0,0],Some(ME))]),
+            ("the player ascends, and an ascendancy passive may grant points",&[START,("G1_town","G1_5",&[Up(FRIEND,4),Put("AscendancyWitch2Notable1"),Put("a")],[0,0,0],Some(ME))]),
+            ("the player refunds a passive, which the game writes twice, and spends two saved points as well",&[START,
+                ("G1_town","G1_5",&[Back("v"),Back("v"),Up(FRIEND,4),Put("a"),Put("b"),Put("c")],[0,0,0],Some(ME))]),
+            // Whoever levelled up next to the player never comes out, not even when the passives would add up: the player spends a saved point right after.
+            ("the usual companion levels up and the player spends a saved point",&[START,("G1_town","G1_5",&[Up(FRIEND,4),Up(ME,4)],[1,0,0],Some(ME)),
+                ("G1_5","G1_7",&[Up(FRIEND,5),Put("a")],[0,0,0],Some(ME))]),
+        ])
+    }
+    #[test]
+    fn what_the_passives_do_not_tell_goes_to_whoever_was_there_or_to_nobody() -> io::Result<()> {
+        settles("untold",&[
+            // It also spends a point saved from before: one level-up does not pay for two passives.
+            ("the new character spends a point it had saved",&[START,("G1_town","G1_5",&[Up(OTHER,20),Put("a"),Put("b")],[0,0,0],Some(ME)),("G1_5","G1_7",&[Up(OTHER,21),Put("c")],[0,0,0],Some(OTHER))]),
+            ("on the shore two level up who do not start from nothing",&[("G1_1","G1_2",&[Up(FRIEND,30),Up(ME,5)],[0,0,0],None)]),
+            ("on the shore, where a character was left and a login of nobody ended, somebody who does not start from nothing",&[("G1_1","G1_1",&[Up(ME,2)],[1,0,0],Some(ME)),
+                ("G1_1","G1_1",&[],[0,0,0],None),("G1_1","G1_2",&[Up(FRIEND,30)],[0,0,0],None)]),
+        ])
+    }
+    #[test]
+    fn once_the_log_shows_a_party_a_new_name_needs_its_passives_or_level_2_on_the_shore() -> io::Result<()> {
+        settles("prior",&[
+            ("a log that starts halfway, in a party, and then only the friend levels up",&[("G2_1","G2_town",&[Up(FRIEND,20),Up(ME,22)],[0,0,0],None),
+                ("G2_town","G2_4",&[Up(FRIEND,21)],[0,0,0],None),("G2_4","G2_7",&[Up(ME,23),Put("a")],[0,0,0],Some(ME))]),
+            ("after a party, a new character that starts on the shore",&[START,("G1_town","Map1",&[Up("Tres",70),Up("Cuatro",72)],[0,0,0],Some(ME)),("G1_1","G1_2",&[Up(OTHER,2)],[0,0,0],Some(OTHER))]),
+        ])
+    }
+    #[test]
+    fn nobody_becomes_a_companion_on_a_guess() -> io::Result<()> {
+        // The log starts halfway and the first to level up is the friend: it is taken for the player, and even so the player comes out as soon as its passives add up.
+        settles("guess",&[("the friend levels up before the log knows anything",&[("G2_1","G2_town",&[Up(FRIEND,20)],[0,0,0],Some(FRIEND)),
+            ("G2_town","G2_4",&[Up(FRIEND,21),Up(ME,22),Put("a")],[0,0,0],Some(FRIEND)),("G2_4","G2_7",&[Up(ME,23),Put("b")],[0,0,0],Some(ME)),
+            ("G2_7","G2_9",&[Up(FRIEND,22),Up(ME,24),Put("c")],[0,0,0],Some(ME))])])
     }
     #[test]
     fn a_companion_never_gets_a_run_a_level_or_a_line_in_the_trees() -> io::Result<()> {
         let path=std::env::temp_dir().join(format!("aeon-company-{}.txt",std::process::id()));
-        let logins:[Login;3]=[START,("G1_town","G1_5",&[(FRIEND,40),(ME,4)],[1,0,0],Some(ME)),("G1_5","G1_7",&[(FRIEND,41)],[0,0,0],Some(ME))];
+        let logins:[Login;3]=[START,("G1_town","G1_5",&[Up(FRIEND,40),Up(ME,4)],[1,0,0],Some(ME)),("G1_5","G1_7",&[Up(FRIEND,41)],[0,0,0],Some(ME))];
         std::fs::write(&path,logins.iter().map(written).collect::<String>())?;
         let runs=history(&path)?;
         assert_eq!(runs.iter().map(|run|(run.name.as_str(),run.level,run.last.as_str(),run.now)).collect::<Vec<_>>(),[(ME,4,"G1_7",true)]);
         let levels:Vec<String>=trees(&path)?.lines().filter(|line|line.contains(" is now level ")).map(|line|line.strip_prefix("2026/12/14 01:00:00 [INFO Client 1] ").unwrap().to_owned()).collect();
         assert_eq!(levels,[2,3,4].map(|level|format!(": {} (Bruja) is now level {level}",number(ME))));
         // The login that is still open, as the program reads it while the game runs: the companion has levelled up and the player has not yet.
-        std::fs::write(&path,written(&START)+&written(&("G1_town","G1_5",&[(FRIEND,40)],[0,0,0],Some(ME))))?;
+        std::fs::write(&path,written(&START)+&written(&("G1_town","G1_5",&[Up(FRIEND,40)],[0,0,0],Some(ME))))?;
         assert_eq!(history(&path)?.iter().map(|run|(run.name.as_str(),run.now)).collect::<Vec<_>>(),[(ME,true)]);
         std::fs::remove_file(path)
     }
