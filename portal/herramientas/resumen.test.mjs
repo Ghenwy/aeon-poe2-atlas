@@ -46,7 +46,7 @@ test('nada de lo que escribe otro jugador pasa, aunque imite al juego', () => {
 });
 
 test('no lleva nombres, tampoco los de quien va contigo, ni el servidor ni la semilla', () => {
-  const r = resume(entra + zona('G1_2') + sube('Zutano', 3) + sube('Amiguete', 40, 'Monje') + pone('spells18'));
+  const r = resume(entra + zona('G1_1') + sube('Zutano', 2) + sube('Amiguete', 40, 'Monje') + pone('spells18'));
   assert.equal(r.trimEnd().split('\n').length, 4);
   for (const no of ['Zutano', 'Amiguete', 'par01', 'example', '54321', 'Fulano', '98765', '777']) assert.ok(!r.includes(no), no);
 });
@@ -70,6 +70,59 @@ test('se guarda, lo lee otra página y se olvida', () => {
 // Lo que saca PathFinder del texto: zonas, libros con su sitio, logros y la última zona de cada personaje
 const Journal = createRequire(import.meta.url)('../../pathfinder/src/journal.js'), segunPathFinder = texto => { const j = Journal.open(); j.read(texto); return j.runs(); };
 const libro = linea(': Has recibido 2 puntos de habilidad pasiva de set de armas.'), mision = linea(': Has recibido 2 puntos de habilidades pasivas.'), logro = c => linea(`Achivement stored: ${c}`);
+
+/* Partidas inventadas para jugar en grupo: dónde empieza y dónde acaba, quién sube y a qué nivel, en orden, y lo que hace el jugador con sus pasivas.
+   El juego nombra a todo el que sube cerca, y nunca dice cuál de ellos es el jugador */
+const YO = 'Zutano', OTRO = 'Mengana', AMIGO = 'Amiguete', AJENOS = [AMIGO, 'Fulanito', 'Perengano'];
+const partida = (de, a, suben, {pasivas = 0, devueltas = 0, libros = 0} = {}) => entra + zona(de) + suben.map(([quien, nivel]) => sube(quien, nivel)).join('') + mision.repeat(libros)
+  + pone('spells18').repeat(pasivas) + pone('spells19', 'unallocated').repeat(devueltas) + zona(a);
+// De quién dice PathFinder que es la última partida, con el resumen de las que van hasta ella
+const dueños = partidas => partidas.map((_, i) => { const ahora = segunPathFinder(resume(partidas.slice(0, i + 1).join(''))).find(r => r.now); return ahora ? [YO, OTRO, ...AJENOS].find(n => Journal.id(n) === ahora.id) : null; });
+const empieza = partida('G1_1', 'G1_town', [[YO, 2], [YO, 3]], {pasivas: 2});
+// Cada partida, con el personaje que tiene que salir. null: de nadie
+const comprueba = casos => { for (const [caso, l] of Object.entries(casos)) assert.deepEqual(dueños(l.map(([texto]) => texto)), l.map(([, quien]) => quien), caso); };
+
+test('jugando en grupo, cada partida es del personaje del jugador y no de quien sube con él', () => {
+  const casos = {
+    'solo': [[empieza, YO], [partida('G1_town', 'G1_5', [[YO, 4]], {pasivas: 1}), YO], [partida('G1_5', 'G1_town', []), YO]],
+    'quien va con él sube antes': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 4], [YO, 4]], {pasivas: 1}), YO]],
+    'solo sube el otro': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 2], [AMIGO, 3], [AMIGO, 4]]), YO]],
+    'solo sube el otro, dos partidas seguidas': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 4]]), YO], [partida('G1_5', 'G1_town', [[AMIGO, 5]]), YO], [partida('G1_town', 'G2_1', [[YO, 4]], {pasivas: 1}), YO]],
+    'dos amigos desde el primer día': [[partida('G1_1', 'G1_4', [[YO, 2], [YO, 3], [AMIGO, 4], [YO, 4]], {pasivas: 3}), YO], [partida('G1_4', 'G1_town', [[AMIGO, 5], [YO, 5]], {pasivas: 1}), YO],
+      [partida('G1_town', 'G1_7', [[AMIGO, 6]]), YO], [partida('G1_7', 'G1_11', [[YO, 6]], {pasivas: 1}), YO]],
+    'un personaje nuevo con el amigo de siempre': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 4], [YO, 4]], {pasivas: 1}), YO], [partida('G1_1', 'G1_town', [[OTRO, 2], [AMIGO, 3], [OTRO, 3]], {pasivas: 2}), OTRO],
+      [partida('G1_town', 'G1_7', [[OTRO, 4]], {pasivas: 1}), OTRO]],
+    // Solo subió el otro, y después el jugador empieza un personaje nuevo con él al lado
+    'un personaje nuevo después de ayudar al amigo': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 30]]), YO], [partida('G1_1', 'G1_4', [[OTRO, 2], [AMIGO, 31], [OTRO, 3]], {pasivas: 2}), OTRO]],
+    'un grupo de desconocidos': [[empieza, YO], [partida('G1_town', 'Map1', [['Fulanito', 70], ['Perengano', 72], ['Fulanito', 71]]), YO]],
+    'solo sube el otro y el jugador gasta los puntos de un libro': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 4]], {pasivas: 2, libros: 1}), YO]],
+    'solo sube el otro y el jugador cambia una pasiva por otra': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 4]], {pasivas: 1, devueltas: 1}), YO]],
+    'un registro empezado a medias, en grupo': [[partida('G2_1', 'G2_town', [[AMIGO, 20], [YO, 22]], {pasivas: 1}), null], [partida('G2_town', 'G2_4', [[YO, 23]], {pasivas: 1}), YO]],
+    'un registro empezado a medias, y luego solo sube el otro': [[partida('G2_1', 'G2_town', [[YO, 22]], {pasivas: 1}), YO], [partida('G2_town', 'G2_4', [[AMIGO, 20]]), null], [partida('G2_4', 'G2_7', [[YO, 23]], {pasivas: 1}), YO]],
+  };
+  comprueba(casos);
+  // Y de quien va con él no queda ni el número
+  for (const [caso, l] of Object.entries(casos)) { const r = resume(l.map(([texto]) => texto).join('')); for (const ajeno of AJENOS) assert.ok(!r.includes(Journal.id(ajeno)), `${caso}: ${ajeno}`); }
+});
+
+test('un personaje del jugador que el registro no ha visto nacer se reconoce por las pasivas que pone', () => comprueba({
+  'creado en otro PC, aparece donde hay otro': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20], [OTRO, 21]], {pasivas: 2}), OTRO], [partida('G1_5', 'G1_7', [[OTRO, 22]], {pasivas: 1}), OTRO], [partida('G1_town', 'G1_2', [[YO, 4]], {pasivas: 1}), YO]],
+  // Sin pasivas no se distingue de un acompañante: esa partida va al que estaba allí, y la siguiente ya sale bien
+  'lo mismo, sin poner pasivas el primer día': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20]]), YO], [partida('G1_5', 'G1_7', [[OTRO, 21]], {pasivas: 2}), OTRO], [partida('G1_town', 'G1_2', [[YO, 4]], {pasivas: 1}), YO]],
+  'probado un rato sin subir, y sigue otro día': [[empieza, YO], [partida('G1_1', 'G1_town', []), null], [partida('G1_town', 'G1_2', [[OTRO, 2]], {pasivas: 1}), OTRO]],
+  'donde no hay ningún otro, basta con que suba': [[empieza, YO], [partida('G3_1', 'G3_2', [[OTRO, 40]]), OTRO]],
+}));
+
+test('lo que el registro no deja saber no es de nadie', () => comprueba({
+  // Quien ya subió al lado de un personaje no pasa a ser otro personaje, ponga el jugador las pasivas que ponga
+  'el acompañante sube solo, lejos de donde se quedó el personaje': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 4], [YO, 4]], {pasivas: 1}), YO], [partida('G3_1', 'G3_2', [[AMIGO, 5]], {pasivas: 1}), null]],
+  'en la playa sube alguien que no empieza de cero, y allí se había quedado un personaje': [[partida('G1_1', 'G1_1', [[YO, 2]], {pasivas: 1}), YO], [partida('G1_1', 'G1_2', [[AMIGO, 30]]), null]],
+  'suben dos personajes conocidos que se quedaron en el mismo sitio': [[empieza, YO], [partida('G1_1', 'G1_town', [[OTRO, 2]], {pasivas: 1}), OTRO], [partida('G1_town', 'G1_5', [[OTRO, 3], [YO, 4]], {pasivas: 1}), null]],
+}));
+
+test('si suben dos personajes conocidos, la partida es del que se había quedado allí', () => comprueba({
+  'el otro sube antes': [[empieza, YO], [partida('G1_1', 'G1_4', [[OTRO, 2]], {pasivas: 1}), OTRO], [partida('G1_town', 'G1_5', [[OTRO, 3], [YO, 4]], {pasivas: 1}), YO]],
+}));
 
 test('de quien lleva años jugando no se pierde ni una pasiva ni un punto: sobran las zonas repetidas', () => {
   const mapas = i => Array.from({length: 60}, (_, k) => zona(`Map${(i + k) % 90}`) + zona('HideoutX')).join('');
