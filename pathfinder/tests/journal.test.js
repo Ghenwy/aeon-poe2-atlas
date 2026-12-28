@@ -84,12 +84,7 @@ test('The digest shared by the pages gives the same characters as the file',()=>
   digest.anota(later);
   assert.deepEqual(read(digest.texto()),read(log+later));
   assert.equal(read(log+later).at(-1).now,true);
-  // In a party, whoever goes with the character can level up first. The digest keeps the levels of the character.
-  const party=[login,area('G1_13_1'),area('G1_14'),level('Amigo','Monje',40),level('Dos','Bruja',16),level('Amigo','Monje',41),level('Dos','Bruja',17)].join('');
-  digest.anota(party);
-  assert.deepEqual(read(digest.texto()),read(log+later+party));
-  assert.deepEqual(read(log+later+party).map(run=>run.level),[12,17]);
-  assert.ok(!/Uno|Dos|Amigo|hola/.test(digest.texto()));
+  assert.ok(!/Uno|Dos|hola/.test(digest.texto()));
 });
 
 test('Two books in the same place are two, in either language',()=>{
@@ -104,15 +99,6 @@ test('Chat and party members never count',()=>{
     said('Achivement stored: FRGemSkull1'),said(': Dos (Bruja) es ahora nivel 90'),
     'Generating level 9 area "G4_1_1" with seed 3\n',line('Achivement stored: dos palabras'));
   assert.deepEqual([run.class,run.level,run.areas,run.points,run.feats,more],['Bruja',3,['G1_2'],[],[],[]]);
-});
-
-test('In a party the login is of the character already known, whoever levels up first',()=>{
-  const mine=[login,area('G1_1'),area('G1_11'),level('Uno','Duelista',12)].join('');
-  const runs=read(mine,login,area('G1_11'),area('G1_12'),book,level('Amigo','Monje',40),level('Uno','Duelista',13),level('Amigo','Monje',41));
-  assert.deepEqual(runs.map(run=>[run.class,run.level,run.areas,run.points,run.last,run.now]),[['Duelista',13,['G1_1','G1_11','G1_12'],['G1_12'],'G1_12',true]]);
-  // The same when the known one is not where it was left: it is still the only name that is ours.
-  const away=read(mine,login,area('G2_1'),level('Amigo','Monje',40),level('Uno','Duelista',13));
-  assert.deepEqual(away.map(run=>[run.class,run.level,run.last]),[['Duelista',13,'G2_1']]);
 });
 
 test('Nothing usable is nothing',()=>{

@@ -78,7 +78,6 @@ node tools/areas.mjs local/world_areas.json
 ## Límites
 
 - El juego no dice con qué personaje entras. AEON lo deduce de la zona donde lo dejaste, y solo si el registro ha visto empezar a todos tus personajes y no le falta ninguna visita. Con dos en la misma zona, al empezar uno nuevo o si al registro le falta algo, espera a que suba de nivel.
-- En grupo, el juego nombra a todo el que sube de nivel cerca de ti. La sesión es del primer nombre que el registro ya conoce como personaje tuyo. Si no conoce a ninguno, es del primero que sube, y puede ser el de un compañero.
-- Si en toda una sesión solo sube de nivel quien va contigo, AEON lo toma por un personaje tuyo nuevo. El registro no trae nada que lo distinga de un personaje tuyo que no había visto.
+- El primer nombre que sube de nivel en una sesión da nombre a esa sesión. En grupo puede ser el de un compañero.
 - El viaje cuenta puertas entre zonas, no metros. Da por activados los puntos de ruta de las zonas que has pisado.
 - **INCONCLUSO en partida.** Se ha probado con registros simulados y con un registro real ya escrito, no mientras se juega.

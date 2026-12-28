@@ -166,15 +166,6 @@ test('cada partida va a su personaje, también si solo entró a recolocar puntos
   assert.ok(!JSON.stringify(l).includes('Uno'), 'el nombre del personaje no sale del lector');
 });
 
-test('en grupo, la partida es del personaje que ya se conoce, suba quien suba primero', () => {
-  const texto = entra() + sube('Uno', 'Bruja', 2) + pone(ruta[0]) + entra() + sube('Vecino', 'Monje', 80) + sube('Uno', 'Bruja', 3) + pone(ruta[1]) + sube('Vecino', 'Monje', 81) + sube('Uno', 'Bruja', 4);
-  assert.deepEqual(personajes(texto).map(p => [p.clase, p.nivel, p.pasivas]), [['Witch', 4, ruta.slice(0, 2)]]);
-  // Y lo mismo a través del resumen común, que de quien va con él no guarda nada
-  const Resumen = vm.runInNewContext(lee('portal/js/resumen.js') + ';Resumen', {TextEncoder}), r = Resumen(); r.anota(texto);
-  assert.deepEqual(personajes(r.texto()).map(p => [p.clase, p.nivel, p.pasivas]), [['Witch', 4, ruta.slice(0, 2)]]);
-  assert.equal(r.texto().match(/[0-9a-f]{16}/g).filter((n, i, l) => l.indexOf(n) === i).length, 1);
-});
-
 test('a través del resumen común sale lo mismo, y cada personaje con su número', () => {
   const Resumen = vm.runInNewContext(lee('portal/js/resumen.js') + ';Resumen', {TextEncoder}), pasa = texto => { const r = Resumen(); r.anota(texto); return personajes(r.texto()); };
   const texto = entra() + sube('Uno', 'Bruja', 2) + ruta.slice(0, 9).map(pone).join('') + quita(ruta[8]) + linea(': Has recibido 2 puntos de habilidades pasivas.') + pone('AscendancyWitch1Notable10') + linea('#Otro: hola') + entra() + sube('Dos', 'Duelist', 7) + pone(EJERCITOS.builds['duelista-escudero'].ruta[0]) + entra() + pone(ruta[8]) + entra() + sube('Uno', 'Infernalista', 9);

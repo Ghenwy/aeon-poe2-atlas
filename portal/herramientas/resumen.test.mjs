@@ -30,17 +30,6 @@ test('se queda con lo que usan los lectores, escrito como lo escribe el juego', 
   assert.notEqual(alguien, otro);
 });
 
-test('en grupo, los niveles que guarda son los del personaje que ya conoce, suba quien suba primero', () => {
-  const lineas = r => r.trimEnd().split('\n').map(l => l.replace(/^2026\/12\/26 10:0\d:00 \[INFO Client 1\] /, ''));
-  const r = resume(entra + zona('G1_1') + sube('Zutano', 12) + entra + zona('G1_1') + zona('G1_12') + sube('Mengano', 40, 'Monje') + sube('Zutano', 13) + sube('Mengano', 41, 'Monje') + sube('Zutano', 14));
-  const [zutano] = r.match(/[0-9a-f]{16}/);
-  assert.deepEqual(lineas(r), ['Connected to .login.', 'Generating level 9 area "G1_1"', `: ${zutano} (Bruja) es ahora nivel 12`, 'Connected to .login.', 'Generating level 9 area "G1_1"', 'Generating level 9 area "G1_12"',
-    `: ${zutano} (Bruja) es ahora nivel 13`, `: ${zutano} (Bruja) es ahora nivel 14`]);
-  // Sin nadie conocido, del primero que sube, como hasta ahora: lo de quien va con él no se guarda
-  const nuevos = resume(entra + zona('G1_1') + sube('Mengano', 40, 'Monje') + sube('Zutano', 2));
-  assert.deepEqual(lineas(nuevos).slice(2), [': ' + nuevos.match(/[0-9a-f]{16}/)[0] + ' (Monje) es ahora nivel 40']);
-});
-
 test('el número de un nombre es el que ya usan la aplicación y PathFinder', () => {
   // Vectores publicados de FNV-1a, los mismos que comprueban pathfinder/src/journal.js y log.rs
   assert.match(resume(entra + sube('a', 2)), /: af63dc4c8601ec8c \(Bruja\)/);
