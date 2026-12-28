@@ -1494,3 +1494,26 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 **Sin comprobar.** Nada de esto se ha visto en partida. El programa de Windows no se ha compilado en el PC de desarrollo con estos cambios; lo compila GitHub.
 
 **Para después.** El lector jugando en grupo y los datos del juego en GitHub, para que no se salte ninguna prueba, cada uno en su propia propuesta. La página de laboratorio de PathFinder tiene nueve botones con el mismo fallo de nombre: avisado a su hilo.
+
+## 28-12-2026 · Jugar en grupo: de quién es cada partida
+
+**De dónde sale.** De la auditoría del 27-12. Salió de la segunda tanda porque la primera regla que se probó fallaba en un caso. La de ahora la diseñó y la midió el hilo de Mission Companion.
+
+**Qué cambia.**
+
+- **Quien sube de nivel a tu lado ya no pasa por un personaje tuyo.** El juego nombra a todo el que sube cerca y no dice cuál es el jugador, y los lectores se quedaban con el primero. Con que un compañero subiera antes en una partida, el optimizador lo guardaba como personaje, la guía de su clase tomaba su nivel por el tuyo y PathFinder le abría un perfil y marcaba en él tus pasos.
+- **La regla, por orden.** Un personaje que ya se conoce. En la primera playa, quien sube al nivel 2. Un nombre nuevo que sube solo, si en la partida se ponen pasivas sin devolver ninguna y sin recibir puntos, si donde empieza no se había quedado nadie o si allí acabó una partida de nadie. Quien ya subió al lado de un personaje no lo es nunca. En lo demás decide el sitio, como cuando no sube nadie.
+- **Está en dos sitios que deciden igual:** el resumen que comparten las páginas, `portal/js/resumen.js`, y el lector del programa, `pathfinder/desktop/src/log.rs`. Los lectores de PathFinder y del optimizador no cambian: les llega un solo nombre por partida.
+- **El optimizador** decía «sube a nivel 2» a quien aún no tenía personaje. En grupo puede no tenerlo por otra razón, y ahora dice que suba un nivel a solas.
+
+**Decisiones.**
+
+- La señal de las pasivas es la estricta: se pone alguna, no se devuelve ninguna y no llega ningún punto. Contar pasivas contra puntos acertaba más veces, pero el juego repite líneas al rehacer el árbol, y cada punto de set de armas puede explicar dos pasivas.
+- Una partida que no se puede atribuir no es de nadie. Quedarse con un compañero es peor: desde entonces se le dan todas las partidas en las que sube.
+- La regla se decide en el resumen y no en cada lector de la web. Así el resumen tampoco guarda nada de quien va contigo.
+
+**Comprobado.** `npm test`, 530 pruebas y ningún fallo. Los 17 casos con nombre se escribieron a mano antes que el código, en JavaScript y en Rust, y fallaban con los lectores de antes. Con 20.000 registros inventados: jugando solo, el resumen es idéntico al de antes en los 8.000; en grupo, los registros en los que sale un personaje que no es del jugador bajan de 9.093 a 84, de 12.000. El lector del programa y el de la web dan lo mismo en 3.000 registros inventados. Con un registro real, los dos dan lo mismo que antes. El optimizador, una guía y la demo de PathFinder, abiertos con tres registros de grupo: en los tres casos dicen algo, también cuando ninguna partida es de nadie.
+
+**Sin comprobar.** Nada de esto se ha visto en partida: los casos de grupo son registros inventados. El programa de Windows compila en el PC de desarrollo, pero sus pruebas completas y Clippy los pasa GitHub.
+
+**Para después.** Los datos del juego en GitHub, para que no se salte ninguna prueba.

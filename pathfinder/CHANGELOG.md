@@ -4,6 +4,12 @@
 
 Ya en la web. Al programa llega con la próxima versión.
 
+### 28-12-2026 · Jugando en grupo, la sesión es de tu personaje
+
+- El juego nombra a todo el que sube de nivel cerca de ti. PathFinder se quedaba con el primero: si tu compañero subía antes que tú, acababa con un perfil a su nombre y con tus pasos marcados en él. Ahora reconoce cuál es el tuyo: el que ya conoce, el que empieza de cero en la playa o el que pone pasivas al subir.
+- Si de verdad no se puede saber, la sesión no es de nadie y no se marca nada, igual que cuando no sube nadie.
+- Lo que el registro no deja saber está en [los límites](docs/companion.md#límites).
+
 ### 28-12-2026 · El progreso guardado ya no se pierde por un dato que deja de existir
 
 - Si una zona o un tipo de paso guardado deja de existir en una versión nueva, PathFinder pone ese dato al día y **conserva todo lo marcado**. Antes rechazaba el progreso entero y no volvía a guardar nada.
