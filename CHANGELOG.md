@@ -10,6 +10,10 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - Si de verdad no se puede saber, la página te lo dice: sube un nivel a solas, gasta el punto y vuelve a leerlo.
 - Cuando ya se sabe, lo que había quedado sin dueño vuelve a tu personaje.
 
+### PathFinder, en la web
+
+- **Si el registro aún no deja saber qué personaje llevas, también te dice qué hacer.** Antes contestaba que ese archivo no tenía personajes. Al programa llega con la próxima versión.
+
 ## 28-12-2026 · Cada ascendencia, con su mejor unción
 
 ### Portal · 0.31.2

@@ -4,6 +4,12 @@
 
 Ya en la web. Al programa llega con la próxima versión.
 
+### 28-12-2026 · Mientras no sabe quién eres, te dice qué hacer
+
+- Si el registro aún no deja saber qué personaje llevas, PathFinder te lo dice y te pide que subas un nivel y gastes el punto, a solas si juegas en grupo. Antes, la web contestaba que ese archivo no tenía personajes y el programa dejaba de marcar sin explicarlo.
+- En el programa, tu nivel se pone al día mientras juegas. Se quedaba en el que tenías al entrar.
+- Si abres el programa con un personaje recién creado, lo reconoce en cuanto sube de nivel. Antes esperaba a que volvieras a entrar en el juego.
+
 ### 28-12-2026 · Jugando en grupo, la sesión es de tu personaje
 
 - El juego nombra a todo el que sube de nivel cerca de ti. PathFinder se quedaba con el primero: si tu compañero subía antes que tú, acababa con un perfil a su nombre y con tus pasos marcados en él. Ahora reconoce cuál es el tuyo: aquel al que le salen las cuentas de las pasivas que pones, el que ya conoce o el que empieza de cero en la playa.

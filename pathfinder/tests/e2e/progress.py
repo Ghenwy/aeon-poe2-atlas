@@ -145,6 +145,10 @@ def native(runtime, folder, executable):
         write(points)
         expect(page.locator("#total")).to_have_text("2 / 5")
         expect(page.locator("#alert")).to_contain_text("Marcado por el registro")
+        # The level follows the log while playing.
+        write(": Prueba (Bruja) es ahora nivel 13")
+        page.wait_for_timeout(2500)
+        assert page.evaluate("current().level") == 13
     with desktop(runtime, folder, hidden=True, executable=executable) as (page, _):
         expect(page.locator("#title")).to_have_text("Tierras de cultivo de Ogham")
         expect(page.locator("#total")).to_have_text("2 / 5")

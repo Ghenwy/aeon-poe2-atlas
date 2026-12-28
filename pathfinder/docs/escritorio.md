@@ -90,7 +90,7 @@ Que la lista nombre un sitio no demuestra nada. «Entra al Mausoleo» aparece al
 
 Las frases, en español e inglés, se han contrastado con los [estados de misión de PoE2DB](https://poe2db.tw/es/Quest). Pasando sus 1.340 estados por las reglas, cada marca sale solo cuando el paso ya está hecho.
 
-**Límites.** Ninguna de las 37 tareas se ha visto todavía en partida. En las capturas guardadas solo hay misiones sin novedades, y ahí no marca nada. Si el juego ha cambiado una frase, tampoco marcará nada. Con las tareas dibujadas sobre escenarios reales, con otra letra, lee 63 de 74.
+**Límites.** De las 37 tareas, en partida se ha visto una, y marcó el paso que era. En las capturas guardadas solo hay misiones sin novedades, y ahí no marca nada. Si el juego ha cambiado una frase, tampoco marcará nada. Con las tareas dibujadas sobre escenarios reales, con otra letra, lee 63 de 74.
 
 ## Compilar desde código
 
