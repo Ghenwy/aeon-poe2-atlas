@@ -1458,3 +1458,39 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 - `cobertura.cjs` daba por pendiente el jabalí domado, que ya usa el retrato del otro.
 
 **Mirar antes de modelar.** El primer Tirador maraketh se escribió con turbante y barba, por el nombre y una captura borrosa. Es una arquera con un tocado altísimo, y hubo que rehacerla entera. La web de Gaming with Daopa enseña el modelo de cada monstruo: la dirección está en [AMPLIAR](portal/AMPLIAR.md#antes-de-modelar-mira-la-criatura-del-juego).
+
+## 28-12-2026 · La segunda tanda de la auditoría: lo que tocaba archivos de otros hilos
+
+**De dónde sale.** De la misma auditoría del 27-12. Esta tanda lleva los arreglos que tocan archivos del portal, de las guías y de PathFinder, avisando antes a cada hilo. En la web sale como portal 0.31.1.
+
+**Qué cambia.**
+
+- **El progreso guardado de PathFinder ya no se pierde por un dato que deja de existir.** Una zona o un tipo de paso que desaparecía en una versión nueva dejaba todo el progreso sin leer, y la página no volvía a guardar. Ahora cada perfil conserva lo que sigue valiendo y toma el valor de fábrica en lo demás. Lo que no se puede leer de ninguna manera se queda como está hasta pulsar «Empezar de cero». En los dos casos queda copia de lo anterior.
+- **El recorrido de la web abre las ocho páginas que no abría**: siete clases y la de «no encontrado».
+- **Los enlaces del índice lateral y dos botones del bestiario dicen su nombre a un lector de pantalla.** En pantallas anchas eran 165 enlaces sin nombre. A los dos botones les faltaba la palabra que se ve escrita.
+- **Una prueba compara el árbol que publica cada guía con las rutas resueltas que están en Git.** Corre en GitHub, sin los datos del juego.
+- **Las pruebas de PathFinder corren también cuando cambia un archivo del portal, de las guías o del optimizador que lleva dentro.**
+
+**Decisiones.**
+
+- El lector de `Client.txt` jugando en grupo sale de esta tanda. La regla que se probó daba la partida al personaje que el registro ya conocía, y fallaba al empezar un personaje nuevo junto a alguien a quien el registro ya había tomado por un personaje propio. Los lectores quedan como estaban y el arreglo va en su propia propuesta.
+- Un perfil guardado al que le falta casi todo se repara y se vuelve a guardar. Antes se rechazaba entero para no pisarlo; ahora se guarda copia de lo que había.
+- La prueba de las rutas no compara la unción. La que publica cada guía se calcula para su ejército, y la del archivo de rutas es la del árbol. El generador de guías no se ha tocado: ya se paraba si falta una ruta.
+- La página de «no encontrado» parte sus enlaces de la raíz del sitio y abierta como archivo no carga nada: el recorrido le sirve la carpeta del portal desde un servidor local.
+- El filtro de `core` está escrito dos veces, para las propuestas y para las subidas, y nombra uno a uno los archivos que copia `pathfinder/tools/prepare.mjs`. Una prueba ata las dos listas a esa.
+
+**Tras el repaso.** Un revisor con contexto nuevo leyó la tanda entera. Nada crítico, y esto, arreglado con su prueba antes:
+
+- «Empezar de cero» solo sale cuando lo guardado no se puede leer. Salía con cualquier fallo al leerlo, también si fallaba la página, y un progreso sano podía acabar sustituido por uno vacío.
+- Cada copia de lo anterior se guarda con su propia clave. Con una sola, la segunda reparación pisaba la copia de la primera.
+- El aviso de reparación ya no dice «lo marcado se conserva» cuando alguna marca no se ha podido conservar.
+- Después de empezar de cero, la página vuelve a enseñar sus avisos, y el botón se quita si otro aviso ocupa el sitio del suyo.
+- En la página de «no encontrado», que se sirve por HTTP, el recorrido no veía un archivo que faltara. Ahora mira también las respuestas.
+- Dos fichas del bestiario decían dos veces la palabra visible: se añade delante solo cuando el nombre no la llevaba.
+- El filtro de `core` no puede escribirse con algo que solo entienda JavaScript, y la prueba avisa si `prepare.mjs` copia de fuera de otra manera.
+
+**Comprobado.** `npm test`, 525 pruebas y ningún fallo. Las 193 pruebas de PathFinder y sus 16 guiones de navegador. Cada arreglo tiene una prueba que falló antes de escribirlo. El recorrido, 22 páginas a tres anchos. Con axe-core, a dos anchos, de 165 enlaces sin nombre a ninguno, y los dos botones del bestiario que no decían la palabra visible, tampoco.
+
+**Sin comprobar.** Nada de esto se ha visto en partida. El programa de Windows no se ha compilado en el PC de desarrollo con estos cambios; lo compila GitHub.
+
+**Para después.** El lector jugando en grupo y los datos del juego en GitHub, para que no se salte ninguna prueba, cada uno en su propia propuesta. La página de laboratorio de PathFinder tiene nueve botones con el mismo fallo de nombre: avisado a su hilo.

@@ -1,4 +1,5 @@
 """Adversarial campaign cases on a generated, isolated static site."""
+import json
 from pathlib import Path
 import unittest
 
@@ -29,13 +30,29 @@ class Campaign(unittest.TestCase):
         return self.page.evaluate("key => localStorage.getItem(key)", KEY)
 
     def test_incompatible_progress(self):
+        # Nothing in it can be read: it stays as it is until the player asks to start over.
+        p = self.page
+        original = '{"profiles":"spirit"}'
+        p.evaluate("([key,value]) => localStorage.setItem(key,value)", [KEY, original])
+        p.reload()
+        self.assertTrue(p.is_visible("#alert"))
+        self.assertTrue(p.is_visible("#restart"))
+        p.select_option("#zone", "clear")
+        self.assertEqual(self.saved(), original)
+
+    def test_damaged_progress(self):
+        # A profile with nothing but its marks keeps them, is saved again, and the old value is kept aside.
         p = self.page
         original = '{"profiles":[{"status":{"spirit":"done"}}]}'
         p.evaluate("([key,value]) => localStorage.setItem(key,value)", [KEY, original])
         p.reload()
         self.assertTrue(p.is_visible("#alert"))
-        p.select_option("#zone", "clear")
+        self.assertFalse(p.is_visible("#restart"))
         self.assertEqual(self.saved(), original)
+        p.select_option("#zone", "clear")
+        saved = json.loads(self.saved())["profiles"][0]
+        self.assertEqual([saved["status"], saved["zone"]], [{"spirit": "done"}, "clear"])
+        self.assertEqual(p.evaluate("prefix => Object.keys(localStorage).filter(key => key.startsWith(prefix)).map(key => localStorage.getItem(key))", KEY + "-copia-"), [original])
 
     def test_stale_tab(self):
         p = self.page

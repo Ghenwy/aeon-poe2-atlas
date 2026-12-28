@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
 const {zones,goals,critical,atlas,entries}=require('../src/act1');
-const {resolve,parse,replay,path,suggest,forward,defaults,warnings}=require('../src/campaign');
+const {resolve,parse,replay,path,suggest,forward,defaults,warnings,mend}=require('../src/campaign');
 test('act 1 covers unique keys, resolvable links, dependencies and names',()=>{
   assert.equal(zones.length,16);
   assert.equal(goals.length,23);
@@ -172,4 +172,46 @@ test('The confirmed fragment activates a return via the cemetery without complet
     s.status.gate='done';
     assert.deepEqual(suggest(s),[]);
   }
+});
+// Saved progress outlives the data it was saved with: a zone gets renamed, a kind of step goes away.
+const saved=fields=>({name:'Bruja',...defaults(),...fields});
+test('a saved zone that no longer exists takes the default one and keeps every mark',()=>{
+  const {profiles,active,mended,lost}=mend({profiles:[saved({zone:'gone',status:{crow:'done',lute:'skip'},caught:['wolf'],kind:'witch'})],active:0});
+  assert.deepEqual([mended,lost],[1,0]);
+  assert.equal(active,0);
+  assert.equal(profiles[0].zone,defaults().zone);
+  assert.deepEqual(profiles[0].status,{crow:'done',lute:'skip'});
+  // What this version does not know is somebody else's and stays as it was.
+  assert.deepEqual([profiles[0].caught,profiles[0].kind],[['wolf'],'witch']);
+});
+test('each damaged field takes its default and the rest stays',()=>{
+  const broken=saved({filter:['story','gone'],limit:4,mode:'fast',target:'gone',status:{crow:'done',lute:'burnt',count:7},visited:['bank']});
+  const {profiles:[p],mended,lost}=mend({profiles:[broken],active:0});
+  assert.deepEqual(p.filter,['story']);
+  assert.deepEqual([p.limit,p.mode,p.target],[defaults().limit,defaults().mode,defaults().target]);
+  assert.deepEqual(p.status,{crow:'done'});
+  assert.deepEqual(p.visited,['bank']);
+  assert.equal(mended,5);
+  // A mark in a state this version does not know cannot be shown: the page has to say that it is not here.
+  assert.equal(lost,2);
+  const unreadable=mend({profiles:[saved({filter:'all',status:['done']})],active:0});
+  assert.deepEqual(unreadable.profiles[0],saved({}));
+  assert.equal(unreadable.lost,1);
+});
+test('a profile without a name gets one, what is not a profile goes, and the active one follows',()=>{
+  const second=saved({name:'Duelista',status:{crow:'done'}}),nameless=saved({status:{lute:'done'}});
+  delete nameless.name;
+  const {profiles,active,mended}=mend({profiles:[null,nameless,'x',second],active:3});
+  assert.deepEqual(profiles.map(p=>p.name),['Personaje 1','Duelista']);
+  assert.deepEqual(profiles.map(p=>p.status),[{lute:'done'},{crow:'done'}]);
+  assert.equal(active,1);
+  assert.equal(mended,3);
+  assert.equal(mend({profiles:[second],active:9}).active,0);
+});
+test('healthy progress comes back as it was',()=>{
+  const data={profiles:[saved({status:{crow:'done'},filter:[]}),saved({name:'Duelista',zone:'manor',limit:5,mode:'focus'})],active:1};
+  assert.deepEqual(mend(JSON.parse(JSON.stringify(data))),{...data,mended:0,lost:0});
+});
+test('nothing that can be read gives nothing',()=>{
+  for(const data of [null,7,'x',[],{},{profiles:{}},{profiles:[]},{profiles:[7,'x',null,[saved({})]]}])assert.equal(mend(data),null,JSON.stringify(data));
 });

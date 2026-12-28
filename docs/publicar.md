@@ -25,7 +25,7 @@ gh api graphql -f id=IDENTIFICADOR -f query='mutation($id:ID!){resolveReviewThre
 | Comprobación | Cuándo corre y qué hace | ¿Se exige para unir? |
 |---|---|---|
 | `privacidad`, del flujo Revisión | En cada subida y en cada propuesta. Pasa `npm test`, el control de privacidad y las pruebas de los filtros | Sí |
-| `core`, del flujo Offline core | En cada propuesta. Si toca `pathfinder/`, pasa sus pruebas en Windows y Linux y recorre la aplicación en un navegador | Sí |
+| `core`, del flujo Offline core | En cada propuesta. Si toca `pathfinder/` o alguno de los archivos del portal, de las guías y del optimizador que PathFinder lleva dentro, pasa sus pruebas en Windows y Linux y recorre la aplicación en un navegador | Sí |
 | `navegadores`, del flujo Navegadores | En cada propuesta. Si toca el portal, las guías, el optimizador o la demo, abre la web en Chromium, Firefox y WebKit | Sí |
 | Desktop | Al subir cambios del programa. Lo compila en Windows, lo prueba y deja el kit de desarrollo. Dentro, Clippy cuenta sus avisos | No |
 | macOS | Al llegar a `main` un cambio de PathFinder, cada semana y a mano | No |

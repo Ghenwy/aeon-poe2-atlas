@@ -122,6 +122,8 @@
         a.href = "#" + id;
         if (h.tagName === "H3") a.className = "menor";
         s.textContent = h.textContent;
+        // En pantallas anchas el texto está escondido hasta pasar por encima, y un lector de pantalla tampoco lo ve: el enlace dice su nombre por sí mismo
+        a.setAttribute("aria-label", h.textContent.trim());
         a.append(s);
         li.append(a);
         return li;

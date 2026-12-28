@@ -4,9 +4,13 @@ Para repartir el trabajo: comprobar-coleccion.py 360 reduce
 Con la variable MOTOR=firefox o MOTOR=webkit prueba ese navegador, si Playwright lo tiene."""
 import json
 import os
+import re
 import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from threading import Thread
+from playwright.sync_api import expect, sync_playwright
 
 portal = Path(__file__).resolve().parents[1]
 datos = (portal / 'js/datos-renders.js').read_text(encoding='utf8')
@@ -33,6 +37,10 @@ POSES = {
 def comprobar_coleccion(t, reducido):
     retratos = t.locator('#retratos button')
     assert sorted(b.get_attribute('data-id') for b in retratos.all()) == sorted(POSES)
+    # Quien maneja la página con la voz dice lo que ve escrito: el nombre que oye un lector de pantalla tiene que llevarlo dentro
+    assert not (sin := t.evaluate("[...document.querySelectorAll('#retratos button')].filter(b => !b.getAttribute('aria-label').toLowerCase().includes(b.textContent.trim().toLowerCase())).map(b => b.dataset.id)")), sin
+    # Y se le pone delante solo cuando el nombre no lo decía: si ya lo dice, se oiría dos veces
+    assert not (doble := t.evaluate("[...document.querySelectorAll('#retratos button')].filter(b => { const v = b.textContent.trim().toLowerCase(), n = b.getAttribute('aria-label').toLowerCase(); return n.startsWith(v + ', ') && n.slice(v.length + 2).includes(v); }).map(b => b.dataset.id)")), doble
     for b in retratos.all():
         clave = b.get_attribute('data-id')
         b.click()
@@ -255,8 +263,20 @@ PAGINAS = {
     'portal/index.html': comprobar_portada, 'portal/bestiario.html': comprobar_coleccion, 'portal/guia-visual.html': None, 'portal/filtros.html': None,
     'guias/index.html': None, 'guias/clases/bruja.html': comprobar_ejercitos, 'guias/manual.html': comprobar_manual, 'guias/espectros.html': None, 'guias/metodo.html': None, 'guias/clases/druida.html': comprobar_nivel, 'guias/objetos.html': None, 'optimizador/index.html': None, 'pathfinder/index.html': None,
     'pathfinder/lab.html': None,
+    # Las demás clases y la página de «no encontrado»: solo se abren, para ver que cargan sin errores y que nada se sale
+    **{f'guias/clases/{clase}.html': None for clase in ('cazadora', 'duelista', 'exploradora', 'guerrero', 'hechicera', 'mercenario', 'monje')}, 'portal/404.html': None,
 }
 anchos, modos = ([int(sys.argv[1])], [sys.argv[2]]) if len(sys.argv) == 3 else ([360, 820, 1440], ['reduce', 'no-preference'])
+
+
+# La página de «no encontrado» parte sus enlaces de la raíz del sitio, y abierta como archivo no encuentra nada. Se sirve la carpeta del portal, como hace GitHub con la web
+class Callado(SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+servidor = ThreadingHTTPServer(('127.0.0.1', 0), partial(Callado, directory=str(portal)))
+Thread(target=servidor.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     browser = getattr(p, os.environ.get('MOTOR', 'chromium')).launch()
     for ancho in anchos:
@@ -270,10 +290,15 @@ with sync_playwright() as p:
                 t.on('pageerror', lambda e: fallos.append(str(e)))
                 # Al recargar se corta lo que estaba a medias, y eso no es un fallo
                 t.on('requestfailed', lambda r: None if any(x in (r.failure or '').lower() for x in ('abort', 'cancel')) else fallos.append(r.url))
-                t.goto((portal.parent / pagina).as_uri(),wait_until='load')
+                # Lo que se sirve por HTTP no falla al pedir un archivo que falta: llega una respuesta que dice que no está
+                t.on('response', lambda r: fallos.append(f'{r.status} {r.url}') if r.status >= 400 else None)
+                t.goto(f'http://127.0.0.1:{servidor.server_port}/404.html' if pagina == 'portal/404.html' else (portal.parent / pagina).as_uri(),wait_until='load')
                 t.evaluate('document.fonts.ready')
                 if usar:
                     usar(t,modo=='reduce')
+                # El índice lateral enseña un punto por título y el texto solo al pasar por encima: cada enlace tiene que decir su nombre igualmente.
+                # Se espera a que no quede ninguno sin nombre, porque el índice se vuelve a montar al cambiar de sección
+                expect(t.locator('.espina').get_by_role('link', name=re.compile(r'^$')), f'{pagina} {ancho}: hay enlaces del índice sin nombre para un lector de pantalla').to_have_count(0)
                 assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), (pagina,ancho)
                 assert t.evaluate("[...document.querySelectorAll('.cabecera nav a')].every(a => a.scrollWidth <= a.clientWidth)"), (pagina, ancho, 'Los nombres del menú se pisan')
                 assert not fallos, (pagina,ancho,modo,fallos)

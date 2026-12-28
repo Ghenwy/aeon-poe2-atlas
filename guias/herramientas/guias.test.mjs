@@ -855,3 +855,12 @@ test('cada paso que manda capturar algo dice dónde está o lleva a su ficha', (
   let n = 0; for (const id of conFicha) { const h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0], aqui = n => h.split(`data-n="${n}"`).slice(1).some(x => /Dónde se (?:captura|doma)/.test(x.split('data-n=')[0])); for (const p of ficha(id).pasos) for (const [, quien, sigue] of p.t.matchAll(/\b(?:[Cc]aptura|[Dd]oma) una? ([A-ZÁÉÍÓÚ][^,.]*?)(?= en | y |[,.])(.{0,60})/g)) { n++; assert.ok(/^ en |Está en /.test(sigue) || aqui(p.n), `${id}, nivel ${p.n}: ${quien}, y no dice dónde`); } }
   assert.ok(n >= 10, `${n}`);
 });
+
+// El fallo que hubo: con una copia atrasada de las rutas, cuatro árboles del Druida volvieron atrás al regenerar y ninguna prueba lo vio.
+// La ruta de cada build publicada tiene que ser, tal cual, una de las de herramientas/datos/res. No hacen falta los datos del juego
+test('el árbol que publica cada build es una de las rutas resueltas que están en Git', () => {
+  const rutas = new Set(readdirSync(join(RAIZ, 'herramientas/datos/res')).map(f => JSON.stringify(JSON.parse(lee('herramientas/datos/res/' + f)).seq)));
+  assert.ok(Object.keys(B).length > 20);
+  for (const [id, b] of Object.entries(B))
+    assert.ok(rutas.has(JSON.stringify(b.ruta)), `El árbol publicado de ${id} no es ninguna de las rutas de herramientas/datos/res: se ha generado con otra copia de las rutas, o se ha resuelto un árbol sin volver a generar las guías`);
+});

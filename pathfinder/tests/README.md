@@ -58,6 +58,8 @@ En 23 capturas lee todos los títulos visibles, no marca nada de más y tarda 30
 
 Con la edición F9 preparada, `python tests/e2e/progress.py` recorre la oferta, la marca en directo, el descarte y el aviso de guardado con un lector simulado en Chromium a dos anchuras. Con la ruta del ejecutable como argumento usa el lector real sobre un registro ficticio en un perfil temporal, abre y cierra el mapa del mundo con dos altares marcados y reinicia la aplicación. `node --test tests/progress.test.js` cubre las reglas por zona.
 
+`python tests/e2e/saved.py` abre la web preparada con `node tools/prepare.mjs` y siete progresos guardados. Uno con una zona que ya no existe se repara y conserva lo marcado. Una marca en un estado que esta versión no conoce no se da por conservada. Medio archivo no se toca hasta pulsar **Empezar de cero**, y el botón se va si otro aviso ocupa el sitio del suyo. Cada copia se guarda con su propia clave y ninguna pisa a otra. Si lo que falla es la página, y no lo guardado, no se ofrece empezar de cero. Y un progreso sano no se copia. `node --test tests/campaign.test.js` cubre la reparación campo a campo. Los progresos estropeados se prueban siempre en un navegador de prueba o con el identificador de ensayo, nunca con el del programa instalado.
+
 ## v6.4 · Motor y contornos
 
 Ejecutar `node --test` y `node tools/validate-patterns.mjs` sin conexión. El segundo comando deja fuera cada lámina evaluada y comprueba 48 ejemplos con punto y dos series de 384 perturbaciones. La fila pointDimmed es un subconjunto. Las medidas se refieren a sectores de dibujos. [Interpretación y límites](../docs/motor-v64.md).
@@ -129,7 +131,7 @@ El E2E de windows.py usa dos procesos consecutivos de la compilación debug con 
 
 selector.py usa el mismo aislamiento. Envía el nombre de un archivo temporal a la única caja de edición del diálogo de selección del PID de prueba y lo verifica antes de aceptar. No usa teclado global. Comprueba los cinco pasos equivalentes al simulador con el lector y el transporte Tauri reales. Para chat observa 1,5 s sin cambio. La integración con replay.mjs controla además que haya una nueva lectura. No abrir el cliente durante estos ensayos.
 
-Para comprobar sensibilidad, copiar únicamente regression/campaign.py bajo tests/regression/ en una copia limpia de e856305, generar site/ y ejecutar el script. Se esperan cuatro fallos descritos en [la bitácora](../bitacora.md). GitHub pasa los dos guiones en cada propuesta que toca `pathfinder/`, junto con `play.py`, `missions.py`, `permanents.py`, `progress.py`, `left.py` y `next.py`. En Windows pasa también las pruebas de Rust de la característica `local-f9`.
+Para comprobar sensibilidad, copiar únicamente regression/campaign.py bajo tests/regression/ en una copia limpia de e856305, generar site/ y ejecutar el script. Se esperan cuatro fallos descritos en [la bitácora](../bitacora.md). GitHub pasa los dos guiones en cada propuesta que toca `pathfinder/` o alguno de los archivos de fuera que lleva dentro, junto con `play.py`, `missions.py`, `permanents.py`, `progress.py`, `saved.py`, `left.py` y `next.py`. En Windows pasa también las pruebas de Rust de la característica `local-f9`.
 
 ## Brújula de ensayo con TAB · Solo bajo demanda
 

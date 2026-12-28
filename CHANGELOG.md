@@ -2,6 +2,17 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · Lo que habías marcado ya no se pierde
+
+### PathFinder, en la web
+
+- **Si una zona o un tipo de paso deja de existir en una versión nueva, conservas todo lo marcado.** Antes se rechazaba el progreso entero y no se volvía a guardar nada. Al programa llega con la próxima versión.
+- Si lo guardado no se puede leer de ninguna manera, sale el botón **Empezar de cero**, que guarda copia de lo anterior.
+
+### Portal · 0.31.1
+
+- El índice lateral de las páginas y dos fichas del bestiario dicen su nombre a un lector de pantalla.
+
 ## 28-12-2026 · El Monje gana arqueros, y dos tropas ya tienen cuerpo
 
 ### Guías
