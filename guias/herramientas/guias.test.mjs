@@ -239,6 +239,12 @@ test('cada ejército dice en su cabecera qué ascendencia coger y, sin desplegar
   }
   assert.ok(lados.true > 15 && lados.false > 1, JSON.stringify(lados));
 });
+// Pasó: se comparaba con la unción guardada junto al árbol, que comparten varios ejércitos, y no con la que recomienda la guía. El Liche salía hasta 7 puntos por debajo de lo que da
+test('la comparación entre ascendencias parte del mismo ejército que la guía, con su misma unción', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{evalua, ascendencias}, {builds}] = (await Promise.all(['./evalua.cjs', './plan-calculo.cjs'].map(f => import(f)))).map(m => m.default);
+  const distinta = conFicha.filter(id => B[id].uncion.es !== A.n[JSON.parse(lee(`herramientas/datos/res/${builds[id].arbol}.json`)).uncion][NOMBRE]); assert.ok(distinta.length > 1, String(distinta));
+  for (const id of distinta) { const {asc} = builds[id].o, [{v}] = ascendencias(ventana.ATLAS.builds[id].clase, [id], [asc]), e = evalua(id); for (const m of ['andando', 'jefe']) assert.ok(Math.abs(v[asc][m] / e[m] - 1) < 1e-9, `${id}: ${m}, ${v[asc][m]} y ${e[m]}`); }
+});
 // Pasó: la lista ponía los Espíritus encolerizados y no decía que los saca el Magus, y un lector preguntó quién los invoca
 test('«Cómo sale cada uno» dice quién saca a cada tropa que no te sigue siempre, y quién te la da si no la tallas', () => {
   const NO_SIGUEN = /^(Enjambre voraz|Espíritus encolerizados|Exhumar|Zombi|Acometida|Engaño de Kelari|Fuego de apoyo|Estandarte de guerra|Manifestar arma)$/; let vistas = 0, dadas = 0;
