@@ -7,9 +7,12 @@ import {fileURLToPath} from 'node:url';
 
 // ESLint escribe una lista de archivos con sus mensajes. cargo, una línea de JSON por cada mensaje del compilador
 export function cuenta(herramienta, texto) {
+  const lineas = herramienta === 'eslint' ? [] : texto.split('\n').filter(Boolean).map(l => JSON.parse(l));
   const reglas = herramienta === 'eslint'
     ? JSON.parse(texto).flatMap(archivo => archivo.messages.map(m => m.ruleId ?? 'no se pudo leer'))
-    : texto.split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(l => l.reason === 'compiler-message' && l.message.code).map(l => l.message.code.code);
+    : lineas.filter(l => l.reason === 'compiler-message' && l.message.code).map(l => l.message.code.code);
+  // cargo acaba con una línea que dice si terminó de compilar. Sin ella no hay cifras, y eso no puede pasar por una mejora
+  if (herramienta !== 'eslint' && !lineas.some(l => l.reason === 'build-finished' && l.success)) reglas.push('no terminó de compilar');
   const cuentas = {};
   for (const regla of reglas.sort()) cuentas[regla] = (cuentas[regla] ?? 0) + 1;
   return cuentas;

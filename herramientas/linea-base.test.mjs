@@ -26,6 +26,15 @@ test('cuenta los avisos de clippy por regla y se salta lo que no es un aviso', (
   assert.deepEqual(cuenta('clippy', salida), {'clippy::approx_constant': 1, 'clippy::needless_return': 2, dead_code: 1});
 });
 
+// cargo acaba siempre con una línea que dice si terminó de compilar. Sin ella no hay cifras de las que fiarse
+test('una salida de clippy que no llegó a compilar cuenta como un aviso más, y no como una mejora', () => {
+  const sinCompilar = [JSON.stringify({reason: 'compiler-message', message: {code: null, level: 'error'}}), JSON.stringify({reason: 'build-finished', success: false})].join('\n');
+  for (const [caso, salida] of Object.entries({'archivo vacío': '', 'no compila': sinCompilar})) {
+    assert.deepEqual(cuenta('clippy', salida), {'no terminó de compilar': 1}, caso);
+    assert.equal(informe(cuenta('clippy', salida), {'clippy::type_complexity': 1}).codigo, 1, caso);
+  }
+});
+
 test('separa lo que empeora de lo que mejora respecto a la línea base', () => {
   const r = compara({complexity: 3, 'no-empty': 1, nueva: 2, igual: 5}, {complexity: 2, 'no-empty': 4, antigua: 1, igual: 5});
   assert.deepEqual(r.peor, [['complexity', 2, 3], ['nueva', 0, 2]]);

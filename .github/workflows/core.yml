@@ -12,6 +12,7 @@ defaults:
 jobs:
   cambios:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     outputs:
       toca: ${{ steps.mira.outputs.toca }}
     steps:
@@ -23,7 +24,8 @@ jobs:
         working-directory: .
         run: |
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            archivos=$(git diff --name-only HEAD^1 HEAD)
+            # Sin renombrados, para que un archivo que sale de la carpeta cuente también en ella. Y con los nombres tal cual: git pone entre comillas los que llevan tilde
+            archivos=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD)
             grep -qE '^(pathfinder/|\.github/workflows/core\.yml$)' <<< "$archivos" || exit 0
           fi
           echo "toca=true" >> "$GITHUB_OUTPUT"
@@ -34,6 +36,7 @@ jobs:
       matrix:
         os: [windows-latest, ubuntu-latest] # macOS va aparte, en macos.yml
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
@@ -47,6 +50,7 @@ jobs:
     needs: cambios
     if: needs.cambios.outputs.toca == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 20 # si un navegador se queda colgado, la comprobación exigida no espera seis horas
     permissions:
       contents: read
     steps:
@@ -90,6 +94,7 @@ jobs:
     if: always()
     needs: [cambios, test, interface]
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - working-directory: .
         env:

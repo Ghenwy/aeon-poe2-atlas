@@ -96,7 +96,7 @@ jobs:
           key: pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pathfinder/desktop/Cargo.toml') }}-${{ github.sha }}
           restore-keys: |
             pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pathfinder/desktop/Cargo.toml') }}-
-      # Con la característica local-f9 entra también la lectura de pantalla. Si no compila, lo cuenta el paso siguiente
+      # Con la característica local-f9 entra también la lectura de pantalla. Si no compila, el paso siguiente no encuentra el final de la compilación y sale en rojo
       - shell: bash
         run: cargo clippy --locked --manifest-path desktop/Cargo.toml --features local-f9 --message-format=json > "$RUNNER_TEMP/clippy.json" || true
       - shell: bash
