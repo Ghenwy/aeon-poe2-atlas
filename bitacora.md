@@ -1461,7 +1461,7 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 
 ## 28-12-2026 · La segunda tanda de la auditoría: lo que tocaba archivos de otros hilos
 
-**De dónde sale.** De la misma auditoría del 27-12. Esta tanda lleva los arreglos que tocan archivos del portal, de las guías y de PathFinder, avisando antes a cada hilo.
+**De dónde sale.** De la misma auditoría del 27-12. Esta tanda lleva los arreglos que tocan archivos del portal, de las guías y de PathFinder, avisando antes a cada hilo. En la web sale como portal 0.31.1.
 
 **Qué cambia.**
 
