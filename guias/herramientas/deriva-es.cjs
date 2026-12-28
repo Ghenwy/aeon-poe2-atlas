@@ -4,12 +4,12 @@
 const fs = require('fs'), path = require('path'), D = path.join(__dirname, 'datos/es');
 const limpio = s => s.replace(/&#39;|&#039;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 
-// De cada enlace de las páginas, la dirección da el nombre en inglés y el texto, el nombre en español. Manda la primera vez que sale
+// De cada enlace de las páginas, la dirección da el nombre en inglés y el texto, el nombre en español. Manda la primera vez que sale. Los que llevan a la misma página en otro idioma no son nombres
 function nombres() {
   const mapa = {};
   for (const f of fs.readdirSync(D).filter(f => /^p_.*\.html$/.test(f)).sort()) {
-    const h = fs.readFileSync(path.join(D, f), 'utf8'), re = /<a[^>]*href="(?:\/sp\/)?([^"#?]+)"[^>]*>([^<]{2,80})<\/a>/g; let m;
-    while (m = re.exec(h)) { const en = limpio(decodeURIComponent(m[1]).replace(/_/g, ' ')), es = limpio(m[2]); if (!mapa[en] && es && !/^https?:/.test(en)) mapa[en] = es; }
+    const h = fs.readFileSync(path.join(D, f), 'utf8'), re = /<a[^>]*href="(?:\/(?:sp|es)\/)?([^"#?]+)"[^>]*>([^<]{2,80})<\/a>/g; let m;
+    while (m = re.exec(h)) { const en = limpio(decodeURIComponent(m[1]).replace(/_/g, ' ')), es = limpio(m[2]); if (!mapa[en] && es && !/^(?:https?:|\/)/.test(en)) mapa[en] = es; }
   }
   return Object.entries(mapa).map(par => par.join('\t') + '\n').join('');
 }
@@ -23,4 +23,9 @@ function arbol() {
 }
 
 module.exports = { nombres, arbol };
-if (require.main === module) { fs.writeFileSync(path.join(D, 'nombres.tsv'), nombres()); fs.writeFileSync(path.join(D, 'arbol.json'), arbol()); }
+if (require.main === module) {
+  // Las dos antes de escribir ninguna, y nunca para perder nombres: es que falta alguna de las páginas de antes
+  const tablas = { 'nombres.tsv': nombres(), 'arbol.json': arbol() }, ingles = t => t.split('\n').map(l => l.split('\t')[0]), quedan = new Set(ingles(tablas['nombres.tsv'])), pierde = ingles(fs.readFileSync(path.join(D, 'nombres.tsv'), 'utf8')).filter(en => !quedan.has(en));
+  if (pierde.length) throw Error(`Se perderían ${pierde.length} nombres, como ${pierde[0]}. Guarda en datos/es la página que falta o, si ya no están en el juego, quítalos antes de nombres.tsv`);
+  for (const f in tablas) fs.writeFileSync(path.join(D, f), tablas[f]);
+}

@@ -14,17 +14,6 @@ passive-skill-tree/	Árbol de habilidades pasivas
 Act	Act
 Waystones	Piedras guía
 patreon	Patreon
-/tw/Ascendancy class	TW 繁體中文
-/cn/Ascendancy class	CN 简体中文
-/us/Ascendancy class	US English
-/kr/Ascendancy class	KR 한국어
-/ru/Ascendancy class	RU Русский
-/jp/Ascendancy class	JP Japanese
-/fr/Ascendancy class	FR Français
-/de/Ascendancy class	DE Deutsch
-/th/Ascendancy class	TH ภาษาไทย
-/pt/Ascendancy class	PO Português
-/tr/Ascendancy class	TR Turkish
 Ranger	Exploradora
 Deadeye	Tiradora
 Pathfinder	Rastreadora
@@ -414,18 +403,7 @@ Chimeral Wetlands	Chimeral Wetlands
 Elzarah, the Cobra Lord	Elzarah, the Cobra Lord
 news	GGG Tracker
 privacy	Privacy
-/tw/Augment	TW 繁體中文
-/cn/Augment	CN 简体中文
-/us/Augment	US English
-/kr/Augment	KR 한국어
-/ru/Augment	RU Русский
-/jp/Augment	JP Japanese
-/fr/Augment	FR Français
-/de/Augment	DE Deutsch
-/th/Augment	TH ภาษาไทย
-/pt/Augment	PO Português
 Augment	ES Spanish
-/tr/Augment	TR Turkish
 Desert Rune	Runa desértica
 Glacial Rune	Runa glacial
 Storm Rune	Runa de tormenta
@@ -793,18 +771,7 @@ Boots int	Boots_int
 Boots str dex	Boots_str_dex
 Boots str int	Boots_str_int
 Boots dex int	Boots_dex_int
-/tw/Charms	TW 繁體中文
-/cn/Charms	CN 简体中文
-/us/Charms	US English
-/kr/Charms	KR 한국어
-/ru/Charms	RU Русский
-/jp/Charms	JP Japanese
-/fr/Charms	FR Français
-/de/Charms	DE Deutsch
-/th/Charms	TH ภาษาไทย
-/pt/Charms	PO Português
 Charms	ES Spanish
-/tr/Charms	TR Turkish
 Thawing Charm	Vial de deshielo
 Staunching Charm	Vial de contención
 Antidote Charm	Vial de antídoto
@@ -893,30 +860,8 @@ Time-Lost Ruby	Time-Lost_Ruby
 Time-Lost Sapphire	Time-Lost_Sapphire
 Time-Lost Emerald	Time-Lost_Emerald
 Time-Lost Diamond	Time-Lost_Diamond
-/tw/Idol	TW 繁體中文
-/cn/Idol	CN 简体中文
-/us/Idol	US English
-/kr/Idol	KR 한국어
-/ru/Idol	RU Русский
-/jp/Idol	JP Japanese
-/fr/Idol	FR Français
-/de/Idol	DE Deutsch
-/th/Idol	TH ภาษาไทย
-/pt/Idol	PO Português
-/tr/Idol	TR Turkish
 Spirit-Touched Spoils	Botín tocado por el espíritu
 Bonded Modifiers	Modificadores chamánicos
-/tw/Lineage Supports	TW 繁體中文
-/cn/Lineage Supports	CN 简体中文
-/us/Lineage Supports	US English
-/kr/Lineage Supports	KR 한국어
-/ru/Lineage Supports	RU Русский
-/jp/Lineage Supports	JP Japanese
-/fr/Lineage Supports	FR Français
-/de/Lineage Supports	DE Deutsch
-/th/Lineage Supports	TH ภาษาไทย
-/pt/Lineage Supports	PO Português
-/tr/Lineage Supports	TR Turkish
 Oisíns Oath	Juramento de Oisín
 Vilentas Propulsion	Propulsión de Vilenta
 Brutus Brain	El Cerebro de Brutus
@@ -1051,18 +996,7 @@ Derelict Mansion	Derelict Mansion
 The Jade Isles	The Jade Isles
 Sacred Reservoir	Sacred Reservoir
 Xipocado, Royal Architect	Xipocado, Royal Architect
-/tw/Minions	TW 繁體中文
-/cn/Minions	CN 简体中文
-/us/Minions	US English
-/kr/Minions	KR 한국어
-/ru/Minions	RU Русский
-/jp/Minions	JP Japanese
-/fr/Minions	FR Français
-/de/Minions	DE Deutsch
-/th/Minions	TH ภาษาไทย
-/pt/Minions	PO Português
 Minions	ES Spanish
-/tr/Minions	TR Turkish
 Raise Zombie	Levantar zombi
 Raise Husk	Levantar cascarón
 Spectre: {0}	Espectro: {0}
@@ -1315,17 +1249,6 @@ Buried Alive	Enterrado vivo
 Legion from Beyond: Multitudes	Legión del más allá: Multitudes
 Crystalline Overgrowth	Sobrecrecimiento cristalino
 Sacrifice of Loyalty	Sacrificio de lealtad
-/tw/Quest	TW 繁體中文
-/cn/Quest	CN 简体中文
-/us/Quest	US English
-/kr/Quest	KR 한국어
-/ru/Quest	RU Русский
-/jp/Quest	JP Japanese
-/fr/Quest	FR Français
-/de/Quest	DE Deutsch
-/th/Quest	TH ภาษาไทย
-/pt/Quest	PO Português
-/tr/Quest	TR Turkish
 Head of the Winter Wolf	Cabeza del Lobo de invierno
 Gembloom Skull	Cráneo con brotes de gemas
 Candlemass Essence	Esencia del ritual viviente
@@ -1751,18 +1674,7 @@ Orianas Dream	Oriana's Dream
 Oriana, the Fractured	Oriana, the Fractured
 Nexus of Nightmare	Nexus of Nightmare
 The Beast	The Beast
-/tw/Reservation	TW 繁體中文
-/cn/Reservation	CN 简体中文
-/us/Reservation	US English
-/kr/Reservation	KR 한국어
-/ru/Reservation	RU Русский
-/jp/Reservation	JP Japanese
-/fr/Reservation	FR Français
-/de/Reservation	DE Deutsch
-/th/Reservation	TH ภาษาไทย
-/pt/Reservation	PO Português
 Reservation	ES Spanish
-/tr/Reservation	TR Turkish
 Herald of Ash	Heraldo de ceniza
 Magma Barrier	Barrera de magma
 Scavenged Plating	Placas saqueadas
@@ -1863,17 +1775,6 @@ Distilled Power	Poder destilado
 Endless Dance	Baile eterno
 Perpetual Motion	Movimiento perpetuo
 Abyssal Conduit	Conducto abisal
-/tw/Sceptres	TW 繁體中文
-/cn/Sceptres	CN 简体中文
-/us/Sceptres	US English
-/kr/Sceptres	KR 한국어
-/ru/Sceptres	RU Русский
-/jp/Sceptres	JP Japanese
-/fr/Sceptres	FR Français
-/de/Sceptres	DE Deutsch
-/th/Sceptres	TH ภาษาไทย
-/pt/Sceptres	PO Português
-/tr/Sceptres	TR Turkish
 Discipline	Disciplina
 Malice	Malicia
 Purity of Fire	Pureza de fuego
@@ -1898,17 +1799,6 @@ Chronal Sceptre	Cetro temporal
 Hallowed Sceptre	Cetro sagrado
 Spirit	Espíritu
 Weapon Sets	Sets de armas
-/tw/Skill Gems	TW 繁體中文
-/cn/Skill Gems	CN 简体中文
-/us/Skill Gems	US English
-/kr/Skill Gems	KR 한국어
-/ru/Skill Gems	RU Русский
-/jp/Skill Gems	JP Japanese
-/fr/Skill Gems	FR Français
-/de/Skill Gems	DE Deutsch
-/th/Skill Gems	TH ภาษาไทย
-/pt/Skill Gems	PO Português
-/tr/Skill Gems	TR Turkish
 Enfeeble	Debilitar
 Essence Drain	Drenar esencia
 Bone Cage	Jaula de huesos
@@ -2250,17 +2140,6 @@ Valakos Charge	Carga de Valako
 Warmth	Calidez
 Shred	Despedazar
 Rend	Desgarrar
-/tw/Spirit	TW 繁體中文
-/cn/Spirit	CN 简体中文
-/us/Spirit	US English
-/kr/Spirit	KR 한국어
-/ru/Spirit	RU Русский
-/jp/Spirit	JP Japanese
-/fr/Spirit	FR Français
-/de/Spirit	DE Deutsch
-/th/Spirit	TH ภาษาไทย
-/pt/Spirit	PO Português
-/tr/Spirit	TR Turkish
 Soul Mantle	Manto de almas
 Flesh Crucible	Prueba de carne
 Against the Darkness	Contra la oscuridad
@@ -2296,17 +2175,6 @@ Forest Adept	Adepto del bosque
 Light of the Draíocht	Luz de la Draíocht
 Unseen Rivers	Ríos invisibles
 Delwyns Tracking	Rastreo de Delwyn
-/tw/Support Gems	TW 繁體中文
-/cn/Support Gems	CN 简体中文
-/us/Support Gems	US English
-/kr/Support Gems	KR 한국어
-/ru/Support Gems	RU Русский
-/jp/Support Gems	JP Japanese
-/fr/Support Gems	FR Français
-/de/Support Gems	DE Deutsch
-/th/Support Gems	TH ภาษาไทย
-/pt/Support Gems	PO Português
-/tr/Support Gems	TR Turkish
 Arcane Surge	Sobrecarga arcana
 Armour Demolisher I	Demolición de armadura I
 Armour Explosion	Explosión de armadura
@@ -2869,18 +2737,7 @@ Meta Gems	Metagemas
 Support Gem Categories	Categorías de gemas de asistencia
 Default Attack Damage	Daño del ataque básico
 Connected Support Gems	Gemas de asistencia conectadas
-/tw/Unique item	TW 繁體中文
-/cn/Unique item	CN 简体中文
-/us/Unique item	US English
-/kr/Unique item	KR 한국어
-/ru/Unique item	RU Русский
-/jp/Unique item	JP Japanese
-/fr/Unique item	FR Français
-/de/Unique item	DE Deutsch
-/th/Unique item	TH ภาษาไทย
-/pt/Unique item	PO Português
 Unique item	ES Spanish
-/tr/Unique item	TR Turkish
 Arohonguis Bloodmoon	Luna de sangre de Arohongui
 Graven Stakes	Estacas grabadas
 Vipers Pledge	Promesa de la víbora
@@ -2926,18 +2783,7 @@ Hateforge	Forja de odio
 Atziris Rule	Dictamen de Atziri
 Atziris Step	Pisada de Atziri
 The Flesh Poppet	Marioneta de carne
-/tw/Wombgifts	TW 繁體中文
-/cn/Wombgifts	CN 简体中文
-/us/Wombgifts	US English
-/kr/Wombgifts	KR 한국어
-/ru/Wombgifts	RU Русский
-/jp/Wombgifts	JP Japanese
-/fr/Wombgifts	FR Français
-/de/Wombgifts	DE Deutsch
-/th/Wombgifts	TH ภาษาไทย
-/pt/Wombgifts	PO Português
 Wombgifts	ES Spanish
-/tr/Wombgifts	TR Turkish
 Ornate Wombgift	Regalo del vientre ornamentado
 Banded Wombgift	Regalo del vientre enlazado
 Signet Wombgift	Regalo del vientre sellado
