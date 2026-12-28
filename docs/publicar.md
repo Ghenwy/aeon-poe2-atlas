@@ -31,6 +31,7 @@ gh api graphql -f id=IDENTIFICADOR -f query='mutation($id:ID!){resolveReviewThre
 | macOS | Al llegar a `main` un cambio de PathFinder, cada semana y a mano | No |
 | Análisis | En las propuestas que tocan JavaScript. ESLint cuenta sus avisos | No |
 | Avisos de seguridad | Cada semana y cuando cambia `Cargo.lock`. Busca fallos conocidos en lo que se compila para Windows | No |
+| Datos del juego | En cada propuesta y al llegar a `main`. Trae los datos del juego que no están en Git y pasa `npm test` entero: falla si alguna prueba se salta | No |
 
 `core` y `navegadores` informan siempre. Si la propuesta no toca lo suyo, se saltan las pruebas y dan el visto bueno: por eso se pueden exigir.
 
