@@ -1457,4 +1457,4 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 - En los puntos débiles del Monje, «lo menos seguro es cuántas llamas recoges» dice ahora «depende de las llamas que recojas». La cuenta es la misma.
 - `cobertura.cjs` daba por pendiente el jabalí domado, que ya usa el retrato del otro.
 
-**Mirar antes de modelar.** El primer Tirador maraketh se escribió con turbante y barba, por el nombre y una captura borrosa. Es una arquera con un tocado altísimo, y hubo que rehacerla entera. La web de Gaming with DaOpa enseña el modelo de cada monstruo: la dirección está en [AMPLIAR](portal/AMPLIAR.md#antes-de-modelar-mira-la-criatura-del-juego).
+**Mirar antes de modelar.** El primer Tirador maraketh se escribió con turbante y barba, por el nombre y una captura borrosa. Es una arquera con un tocado altísimo, y hubo que rehacerla entera. La web de Gaming with Daopa enseña el modelo de cada monstruo: la dirección está en [AMPLIAR](portal/AMPLIAR.md#antes-de-modelar-mira-la-criatura-del-juego).

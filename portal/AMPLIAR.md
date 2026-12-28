@@ -4,7 +4,7 @@ La identidad visual se cerró el 24-12-2026. Esto explica cómo ampliarla sin qu
 
 ## Antes de modelar, mira la criatura del juego
 
-Los primeros sabuesos y constructos se inventaron y hubo que rehacerlos. Busca capturas y apunta silueta, postura, material y de dónde sale la luz. Sirven las fichas de PoE2DB, la serie «Minion Compendium» de YouTube, que dedica un vídeo a cada esbirro, y la [base de datos de Gaming with DaOpa](https://gamingwithdaopa.ellatha.com/poe2/wiki/monsters/), que enseña el modelo de cada monstruo. Con el nombre no basta: el Tirador maraketh es una arquera con un tocado altísimo.
+Los primeros sabuesos y constructos se inventaron y hubo que rehacerlos. Busca capturas y apunta silueta, postura, material y de dónde sale la luz. Sirven las fichas de PoE2DB, la serie «Minion Compendium» de YouTube, que dedica un vídeo a cada esbirro, y la [base de datos de Gaming with Daopa](https://gamingwithdaopa.ellatha.com/poe2/wiki/monsters/), que enseña el modelo de cada monstruo. Con el nombre no basta: el Tirador maraketh es una arquera con un tocado altísimo.
 
 Se imita la silueta y el tono. No se copian mallas, texturas, iconos ni ilustraciones de GGG, y las capturas de referencia no se guardan en el repositorio.
 
