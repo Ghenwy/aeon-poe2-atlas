@@ -37,3 +37,18 @@ test('tools/prepare.mjs solo copia de fuera de su carpeta lo que hay en sus dos 
   assert.match(prepara, /for\(const name of next\)cpSync\('\.\.\/'\+name,/);
   assert.doesNotMatch(prepara, /\b(?:comun|next)\.(?:push|unshift|splice)\(/, 'Una de las dos listas crece después de declararse: deFuera solo lee su declaración');
 });
+
+// Las pruebas del cálculo se saltan donde faltan los datos del juego, y en GitHub faltaban siempre. Este flujo los trae y no deja saltarse ninguna
+test('el flujo de los datos del juego los trae antes de las pruebas y falla si alguna se salta', () => {
+  const datos = lee('.github/workflows/datos.yml'), pasos = datos.slice(datos.indexOf('\n    steps:')), trae = pasos.indexOf('node guias/herramientas/datos-del-juego.mjs');
+  assert.ok(trae > 0 && trae < pasos.indexOf('npm test'));
+  // Lo traído se guarda mientras no cambien la lista ni la herramienta
+  assert.match(datos, /key: \S*\$\{\{ hashFiles\('guias\/herramientas\/datos-del-juego\.\*'\) \}\}/);
+  // Sin «pipefail», que es lo que añade «shell: bash», un fallo de las pruebas se perdería detrás de tee
+  const [paso] = pasos.match(/\n {6}- [^\n]*(?:\n {8}[^\n]*)*npm test[\s\S]*?(?=\n {6}- |$)/);
+  assert.match(paso, /\n {8}shell: bash\n/);
+  assert.match(paso, /npm test 2>&1 \| tee /);
+  // La cuenta de saltadas, como la escribe node --test con sus dos formatos
+  const ninguna = new RegExp(paso.match(/grep -Eq '([^']+)'/)[1], 'm');
+  for (const [linea, vale] of [['ℹ skipped 0', true], ['# skipped 0', true], ['ℹ skipped 29', false], ['# skipped 3', false], ['ℹ skipped 10', false], ['✔ nada skipped 0 (1ms)', false]]) assert.equal(ninguna.test(`ℹ pass 5\n${linea}\nℹ todo 0`), vale, linea);
+});

@@ -35,6 +35,7 @@ La versión y el punto de cada pieza están en la tabla del [README](README.md#q
 | Qué | Comando desde esta carpeta |
 |---|---|
 | Herramientas, guías, portal, optimizador y motor de PathFinder | `npm test`. No uses `node --test` a secas: también ejecuta las copias antiguas de `atlas/` |
+| Que no se salte ninguna prueba del cálculo | `node guias/herramientas/datos-del-juego.mjs` trae los datos del juego que faltan. Después, `npm test` |
 | Filtros | `node --test herramientas/genera-filtros.test.mjs`. Van también en `npm test` |
 | Privacidad | `node herramientas/revisar.mjs` |
 | Montaje de la web | `node herramientas/componer-web.mjs` |

@@ -2,7 +2,7 @@
 // Uso: node genera-web.cjs. Necesita datos/ y una ruta resuelta por build: ver guias/LEEME.md
 const fs = require('fs'), path = require('path');
 const C = require('./contenido.cjs'), { PROPIAS, FORJA, FORJA53, MAS_GOLPES } = require('./textos/comun.cjs'), { evalua, ascendencias } = require('./evalua.cjs'), { mide, frenteAGrupos, menosTiempo } = require('./grupo.cjs'), { calcula } = require('./ejercito.cjs'), { subida, deDonde } = require('./subida.cjs'), { seccion, FORJA: { desde: DIA_FORJA } } = require('./defensa.cjs'), { aTuNivel, capturas, cuando } = require('./a-tu-nivel.cjs'), { captura, enumera } = require('./mejores-espectros.cjs'), { ZONAS } = require('./lugares.cjs'), { TROPAS } = require('./tropas.cjs'), { builds: plan } = require('./plan-calculo.cjs'), { presupuesto } = require('./presupuesto.cjs'), { DATOS, carga, grafo, limpia } = require('./arbol.cjs'), asc = require('./ascendencia.cjs'), nom = require('./nombres.cjs'), gema = require('./fuente-gemas.cjs'), P = require('./paginas.cjs'), { TRAMOS, elige, sube } = require('./equipo.cjs'), { atributos, dias, desde, sinTallar, color, deTropa, NOMBRE } = require('./atributos.cjs'), EQ = require('./lista-equipo.cjs'), O = require('./objetos.cjs');
-const RAIZ = path.join(__dirname, '..'), ES = require('./datos/es/arbol_sp.json');
+const RAIZ = path.join(__dirname, '..'), ES = require('./datos/es/arbol.json');
 const escribe = (f, t) => { const r = path.join(RAIZ, f); fs.mkdirSync(path.dirname(r), { recursive: true }); fs.writeFileSync(r, t); return t.length; };
 // Las guías sin ejército que calcular ponen todos sus nodos de atributo en uno
 const ATRIBUTO = { 'duelista-escudero': 'F' }, TRAMO = { campana: TRAMOS[3], mapas: TRAMOS[5], final: TRAMOS[6] };

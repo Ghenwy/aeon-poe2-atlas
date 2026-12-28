@@ -57,12 +57,18 @@ Para una clase nueva, haz como con esas tres: un archivo en `clases/` con el cá
 
 ```sh
 cd guias/herramientas
+node datos-del-juego.mjs                                 # trae los datos del juego que no están en Git: sin ellos, las pruebas del cálculo se saltan
 node resuelve-build.cjs bruja-arbol-infernalista 110 1   # árbol común y unción: árbol o build, segundos, semilla
 node evalua.cjs bruja-tormenta                           # ejército, mejoras y objetos en cifras
 node precios.cjs                                         # precios de hoy de lo que nombran las guías
 node genera-web.cjs                                      # escribe todas las páginas. Después, node ../../herramientas/genera-filtros.mjs
 node combos.cjs                                          # cuentas de COMBOS.md
 node legion-de-fuego.cjs                                 # archivo del juego de la guía suelta Legión de fuego
+curl -fsS --compressed -A Mozilla/5.0 -o datos/es/p_Idol.html https://poe2db.tw/es/Idol   # guarda una página de poe2db, para la orden de abajo
+curl -fsS --compressed -A Mozilla/5.0 -o datos/es/arbol_sp.json https://poe2db.tw/data/passive-skill-tree/1.0/data_sp.json   # el árbol en español, también para ella
+node deriva-es.cjs                                       # rehace las tablas en español con lo descargado de poe2db
+echo Idol_of_Maxarius | sh titulos.sh                    # añade el nombre en español de un objeto
+sh criaturas.sh                                          # añade el de las criaturas de la página de espectros que no lo tienen
 ```
 
 Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que se rellenan con el cálculo. La lista está en `rellena()`, dentro de `genera-web.cjs`. La generación falla, en vez de publicar un dato falso, si la ruta deja de pasar por una pasiva citada, si una asistencia ya no se consigue en el juego, si no sirve para la tropa que la lleva o si una pieza da Espíritu y nadie ha explicado de dónde sale.
@@ -84,13 +90,26 @@ Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que
 
 ## Datos
 
-En `herramientas/datos/` están en Git dos cosas: `res/`, las rutas del árbol que usan las guías, resueltas por `resuelve-build.cjs`, y `es/titulos.tsv`, los nombres en español de los objetos. Un árbol resuelto de nuevo se guarda en el mismo commit que las guías que salen de él. Lo demás son unos 50 MB descargados de estas fuentes, y no está en Git:
+En `herramientas/datos/` están en Git las rutas del árbol que usan las guías y lo que las herramientas leen en español. Un árbol resuelto de nuevo se guarda en el mismo commit que las guías que salen de él.
+
+| En Git | Qué es | Quién lo escribe |
+|---|---|---|
+| `res/` | Las rutas del árbol | `resuelve-build.cjs` |
+| `es/titulos.tsv` | Nombres en español de los objetos | `titulos.sh` |
+| `es/nombres.tsv` | Nombre en español de cada gema, objeto o pasiva, por su nombre en inglés | `deriva-es.cjs` |
+| `es/arbol.json` | Nombre y textos en español de cada pasiva, y nombres de clases y ascendencias | `deriva-es.cjs` |
+| `es/monstruos.tsv` | Nombres en español de las criaturas | `criaturas.sh` |
+
+Son textos del juego, de Grinding Gear Games, consultados en [poe2db](https://poe2db.tw/es/). `deriva-es.cjs` los saca de lo descargado de allí, que no está en Git: las páginas `es/p_*.html` y el árbol `es/arbol_sp.json`. Si una guía nombra algo que no está en `nombres.tsv`, guarda en `es/` la página de poe2db que lo lista, pasa `deriva-es.cjs` y sube la tabla con la guía. Las herramientas no leen nada más de `es/`: una prueba lo vigila.
+
+Lo demás son 28 MB de datos del juego que tampoco están en Git. Los trae `datos-del-juego.mjs`, cada archivo de su revisión y comprobado con su huella:
 
 | Carpeta | Fuente |
 |---|---|
 | `arbol/1.0.1.json` | `data.json` de [grindinggear/poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), revisión `1a72b08b` |
-| `pob/` | `src/Data` y `src/Modules` de [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), revisión `e149e23a`, exportada del 1.0.1 |
-| `es/` | Árbol y nombres en español de [poe2db](https://poe2db.tw/es/) |
+| `pob/` | 76 archivos de `src/Data` y `src/Modules` de [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), revisión `e149e23a`, exportada del 1.0.1, y dos tablas que se preparan con ellos. La lista está en `herramientas/datos-del-juego.tsv` |
+
+Sin ellos, las pruebas del cálculo se saltan. GitHub los trae en el flujo «Datos del juego», que no deja saltarse ninguna.
 
 ## Límites
 

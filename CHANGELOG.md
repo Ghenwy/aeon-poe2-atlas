@@ -2,6 +2,13 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · Nombres y cifras que faltaban en español
+
+### Portal · 0.31.4
+
+- **Trece criaturas salían con el nombre en inglés** en [la tabla de espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html#tabla) y en [la de bestias para domar](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html#domar). Ya lo llevan en español, con el inglés al lado: el Guardia eterno, el Carroñero chirriante, El gran blanco y diez más.
+- **El árbol y el optimizador dicen de cada pasiva lo que dice hoy el juego.** 34 llevaban la cifra de la versión anterior y 23 salían en inglés, enteras o en parte. Ninguna está en la ruta de una guía: ningún ejército cambia. En la guía de la Bruja, la Filacteria cristalina dice ahora que sube el costo de maná «de las habilidades».
+
 ## 28-12-2026 · Jugando en grupo, tu personaje es el tuyo
 
 ### Portal · 0.31.3

@@ -131,6 +131,13 @@ test('los archivos del juego nombran cada nodo como el árbol base', {skip: !exi
   const nodos = new Set(Object.values(JSON.parse(lee('herramientas/datos/arbol/1.0.1.json')).nodes).map(n => n.id));
   for (const f of readdirSync(join(RAIZ, 'builds'))) assert.deepEqual(JSON.parse(lee('builds/' + f)).passives.map(p => p.id).filter(i => !nodos.has(i)), [], f);
 });
+// Pasó: el árbol era el de la 1.0.1 y sus textos en español, los de la 1.0.0. 34 pasivas decían otra cifra y 36 no tenían nombre
+test('cada pasiva tiene nombre en español y dice las mismas cifras que en el árbol oficial', {skip: !existsSync(join(RAIZ, 'herramientas/datos/arbol')) && 'faltan los datos del juego'}, async () => {
+  const {DATOS} = (await import('./arbol.cjs')).default, ES = JSON.parse(lee('herramientas/datos/es/arbol.json')); let vistas = 0;
+  const cifras = l => ((l || []).join('\n').replace(/\[([^\]|]*)\|?([^\]]*)\]/g, (_, a, b) => b || a).match(/\d+(?:[.,]\d+)*/g) || []).map(x => x.replace(',', '.')).sort().join(' ');
+  for (const k of ['nodes', 'skillOverrides']) for (const [id, n] of Object.entries(DATOS[k])) if (n.name) { vistas++; assert.ok(ES[k][id]?.name, `${id}: ${n.name}`); assert.equal(cifras(ES[k][id].stats), cifras(n.stats), `${id}: ${n.name}`); }
+  assert.ok(vistas > 5000, String(vistas));
+});
 // El Pirómano tiraba tres bombas y cabían 14 zombis: son efectos de calidad que solo da Taumaturgia avanzada, del Legionario gemita. Path of Building los guarda aparte, en altQualityStats
 test('lo que contamos por la calidad de una gema lo tiene cualquier clase', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const {TROPAS} = (await import('./tropas.cjs')).default, {S} = (await import('./dps.cjs')).default, gemas = Object.values(S).filter(g => g && !g.support && g.name), llana = s => s.replace(/ (Minion|Active Skill)$/, '').trim(); let vistas = 0;
@@ -164,6 +171,18 @@ test('el resumen para la portada cuadra con las guías y no deja marcas sin rell
   const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|foco|fuerza|inteligencia|dia\}|caben:|perdida|chicas)|undefined|NaN/);
   assert.deepEqual(T.clases.map(c => c.id).sort(), readdirSync(join(RAIZ, 'clases')).map(f => f.replace('.html', '')).sort()); assert.deepEqual(T.clases.flatMap(c => c.builds).sort(), Object.keys(B).sort());
   for (const [id, b] of Object.entries(T.builds)) for (const [e, x] of Object.entries(b.ejercito)) { const gasto = x.filas.reduce((t, f) => t + (f.uds ? f.unico ? f.coste : Math.max(0, f.uds - f.gratis) * f.coste : 0), 0); assert.ok(gasto <= x.espiritu, `${id}, ${e}: gasta ${gasto} de ${x.espiritu}`); }
+});
+
+// Si una herramienta no encuentra un nombre en español, en los datos sale vacío y nadie se entera
+test('todo lo publicado con nombre lo lleva en español', () => {
+  let vistos = 0; const mal = [], mira = (x, donde) => { if (!x || typeof x !== 'object') return; if ('es' in x) { vistos++; if (!x.es) mal.push(`${donde}: ${x.en}`); } for (const [k, y] of Object.entries(x)) mira(y, `${donde}.${k}`); };
+  for (const k in ventana) mira(ventana[k], k); assert.ok(vistos > 1500, String(vistos)); assert.deepEqual(mal, []);
+  // Las filas del equipo que solo llevan el nombre en inglés tienen su ficha aparte
+  const {builds, objetos} = ventana.EQUIPO; for (const [id, b] of Object.entries(builds)) for (const f of Object.values(b).flatMap(x => x?.filas || [])) assert.ok(f.es || objetos[f.en]?.es, `${id}: ${f.en}`);
+});
+// Pasó: trece criaturas de las dos tablas salían en inglés, y todas tienen nombre en español
+test('las criaturas y los mapas de las tablas de espectros y de bestias tienen nombre en español', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const P = (await import('./paginas-espectros.cjs')).default; assert.deepEqual(P.sinNombre(), [], 'pasa criaturas.sh'); assert.deepEqual(P.sinMapa(), []);
 });
 
 test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {

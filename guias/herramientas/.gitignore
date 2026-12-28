@@ -1,6 +1,10 @@
-# Lo descargado se queda fuera de Git. Dentro van las rutas del árbol que hemos resuelto y los nombres en español que escribe titulos.sh: sin ellos, regenerar daría otras guías
+# Lo descargado se queda fuera de Git. Dentro van las rutas del árbol que hemos resuelto y lo que las herramientas leen en español: los títulos que escribe titulos.sh,
+# las tablas que saca deriva-es.cjs de las páginas guardadas y los nombres de las criaturas. Sin ellos, regenerar daría otras guías
 datos/*
 !datos/res/
 !datos/es/
 datos/es/*
 !datos/es/titulos.tsv
+!datos/es/nombres.tsv
+!datos/es/arbol.json
+!datos/es/monstruos.tsv

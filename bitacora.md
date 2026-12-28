@@ -1568,3 +1568,28 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 **Comprobado en partida.** Con la edición local, sobre una copia del progreso y del registro de una partida recién acabada. Estaba marcado todo lo que el registro demuestra y nada de más, y lo primero del panel era siempre del acto en curso. De ahí salió el fallo del nivel.
 
 **Sin comprobar.** El aviso y el nivel, mientras se juega. En grupo, solo registros inventados.
+
+## 28-12-2026 · Los datos del juego, en GitHub: ninguna prueba se salta
+
+**De dónde sale.** De la auditoría del 27-12. Las pruebas del cálculo, 29 entonces, se saltaban en GitHub y en cualquier equipo recién clonado, porque les faltan datos del juego que no están en Git. Lo que comprobaba que una cifra publicada salía de la cuenta solo corría en el PC de desarrollo. Lo ha repasado el hilo de guías, que es dueño de las herramientas, y de mirarlo han salido dos arreglos suyos en los datos.
+
+**Qué cambia.**
+
+- **`guias/herramientas/datos-del-juego.mjs` trae los datos del juego.** Son 77 archivos de dos repositorios públicos: el árbol de pasivas que publica GGG y las tablas de Path of Building. Cada uno se pide por su revisión entera y se comprueba con su huella de Git, que está en `datos-del-juego.tsv` junto a su origen. Con ellos prepara las dos tablas que salen de esas, `skills.json` y `minions.json`. Lo que ya está bien no se vuelve a pedir.
+- **Lo que las herramientas leen en español está en Git.** Leían páginas guardadas de poe2db, que no se suben. Ahora leen tres tablas de `guias/herramientas/datos/es/`: los nombres, el nombre y los textos de cada pasiva, y las criaturas. Las dos primeras las escribe `deriva-es.cjs`, que es la única herramienta que lee lo descargado, y las criaturas, `criaturas.sh`.
+- **Sin la tabla de criaturas, la página de espectros falla.** Salía con los nombres en inglés y nada avisaba.
+- **El flujo «Datos del juego»**, en cada propuesta y al llegar a `main`: trae los datos, con caché, pasa `npm test` entero y falla si alguna prueba se salta. No se exige para unir.
+- **Del hilo de guías: los textos del árbol en español, al día.** El árbol era el de la 1.0.1 y sus textos, los de la 1.0.0. De las 4.473 pasivas del árbol publicado cambian 60. 34 decían otra cifra. 23 salían en inglés: 15 enteras, que son las que se ven de las 36 que no tenían nombre en la tabla, y 8 con el nombre en español y el texto, o parte de él, en inglés. Dos decían el efecto de antes con la misma cifra, y a una solo le cambia la redacción. Ninguna está en una ruta publicada: ningún ejército cambia.
+- **Del hilo de guías: trece criaturas de la página de espectros salían en inglés.** Todas tienen nombre en español, y ya lo llevan.
+
+**Decisiones.**
+
+- Cada archivo se pide suelto, por su revisión. El plan decía clonar Path of Building a medias, pero pesa casi 2 GB y hacen falta 76 archivos.
+- Las herramientas leen siempre las tablas de Git, no solo cuando faltan las páginas. Con dos caminos, el PC de desarrollo y GitHub podían dar guías distintas sin que nadie lo viera.
+- `deriva-es.cjs` calcula las dos tablas antes de escribir ninguna y se para si se fuera a perder un nombre: es que falta alguna página de las de antes.
+- La prueba que compara las tablas con las páginas guardadas no se salta donde faltan: pasa sin mirar nada, y su nombre lo dice. Las páginas no se pueden traer en GitHub, y una prueba saltada rompería la regla del flujo.
+- Los datos del juego siguen fuera de Git. Entran 0,93 MB de textos del juego en español. Unas cuatro quintas partes ya estaban en el repositorio, dentro del árbol y de las guías publicados. El resto, unos 190 KB, no lo enseñaba ninguna página: unos 1.850 de los 2.793 nombres, de gemas y objetos que las guías aún no usan, y los textos de las pasivas de ascendencia y de las maestrías, que el árbol de la web no dibuja. El plan decía que todo eran textos «que las guías ya enseñan», y no era exacto.
+
+**Comprobado.** Sin descargar nada, los 76 archivos de Path of Building y el árbol del PC de desarrollo coinciden por su huella de Git con los de las dos revisiones, y las dos tablas preparadas salen idénticas. Antes de los arreglos del hilo de guías, las tablas en español daban los mismos pares, en el mismo orden, y los mismos nombres y textos que lo descargado, y regenerar las guías y el optimizador no cambiaba ni un archivo. Después tampoco cambia nada al regenerar, con las páginas guardadas y sin ellas. `npm test`, con los datos y sin las páginas, 559 pruebas, ninguna saltada y ningún fallo. Las pruebas nuevas se escribieron antes que el código, y cada pieza de la herramienta y del flujo, cambiada a propósito, hace fallar alguna. En GitHub, el flujo nuevo trajo los 77 archivos en su primera ejecución y pasó las 559 pruebas sin saltarse ninguna: las del cálculo corrían por primera vez en Linux. En la segunda, con la caché, no trajo ninguno y pasaron las mismas 559. Comparadas una a una las 4.473 pasivas del árbol publicado con el árbol oficial: antes, 34 decían otra cifra y 23 llevaban alguna línea en inglés; ahora, ninguna.
+
+**Sin comprobar.** Nada de lo que cambia en la web se ha visto en partida.
