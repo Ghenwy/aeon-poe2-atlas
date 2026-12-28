@@ -4,6 +4,10 @@
 
 Ya en la web. Al programa llega con la próxima versión.
 
+### 28-12-2026 · Los enlaces de las mejoras permanentes vuelven a abrir
+
+- poe2db cambió la dirección de sus páginas en español, y las fichas de las 34 mejoras daban error.
+
 ### 27-12-2026 · El Companion y cómo funciona, a la vista
 
 - **Cómo funciona**, justo debajo del título, explica las dos formas de usar PathFinder: en la web o, en Windows, con el Companion encima del juego. La descarga estaba al final de la página.
