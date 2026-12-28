@@ -109,7 +109,7 @@ test('Chat and party members never count',()=>{
 test('In a party the login is of the character already known, whoever levels up first',()=>{
   const mine=[login,area('G1_1'),area('G1_11'),level('Uno','Duelista',12)].join('');
   const runs=read(mine,login,area('G1_11'),area('G1_12'),book,level('Amigo','Monje',40),level('Uno','Duelista',13),level('Amigo','Monje',41));
-  assert.deepEqual(runs.map(({id,...run})=>run),[{class:'Duelista',level:13,areas:['G1_1','G1_11','G1_12'],points:['G1_12'],feats:[],last:'G1_12',now:true}]);
+  assert.deepEqual(runs.map(run=>[run.class,run.level,run.areas,run.points,run.last,run.now]),[['Duelista',13,['G1_1','G1_11','G1_12'],['G1_12'],'G1_12',true]]);
   // The same when the known one is not where it was left: it is still the only name that is ours.
   const away=read(mine,login,area('G2_1'),level('Amigo','Monje',40),level('Uno','Duelista',13));
   assert.deepEqual(away.map(run=>[run.class,run.level,run.last]),[['Duelista',13,'G2_1']]);

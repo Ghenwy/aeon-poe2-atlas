@@ -52,11 +52,17 @@ function Registro(A) {
     return mejor;
   }
 
+  // La partida es del primero que sube de los personajes que ya se conocen o, si no hay ninguno, del primero que sube
+  function nombra(s) {
+    const nombres = [...s.suben.keys()], nombre = nombres.find((n) => porNombre.has(n)) ?? nombres[0];
+    if (!nombre) return;
+    const { clase, nivel, primero, cuando } = s.suben.get(nombre);
+    Object.assign(s, { nombre, clase, nivel, primero, cuando: cuando > (s.cuando ?? "") ? cuando : s.cuando });
+  }
+
   function cierra() {
     const s = partida;
-    // Es del primero que sube de los personajes que ya se conocen o, si no hay ninguno, del primero que sube
-    const nombres = [...s.suben.keys()], nombre = nombres.find((n) => porNombre.has(n)) ?? nombres[0];
-    if (nombre) { const { clase, nivel, primero, cuando } = s.suben.get(nombre); Object.assign(s, { nombre, clase, nivel, primero, cuando: cuando > (s.cuando ?? "") ? cuando : s.cuando }); }
+    nombra(s);
     partida = nueva();
     if (!s.nombre && !s.cambios.length) return;
     let p = s.nombre ? porNombre.get(s.nombre) : porNombre.size ? dueño.call(null, (partida = s)) : null;
