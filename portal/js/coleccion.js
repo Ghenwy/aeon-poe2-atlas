@@ -105,7 +105,7 @@
       luz: "espectro", modelos: ["terracota0","terracota1"],
       alt: "Soldado de barro agrietado con casco y coraza de láminas, una hoz en alto y un escudo ovalado. Por las grietas sale luz violeta.",
       nota: "Guarda una tumba y anda despacio, pero tiene un 54 % más de vida que una Guardia vaal. Si corres, llegas solo.",
-      rasgos: [["Dónde", "La ciudad perdida, en el acto 2. El de Las puertas de Halani pide el doble de Espíritu: ese no."], ["En tu guía", "Es la tropa de los dos ejércitos del Guerrero."]]
+      rasgos: [["Dónde", "La ciudad perdida, en el acto 2. El de Las puertas de Halani pide el doble de Espíritu: ese no."], ["En tu guía", "Acompaña al Guerrero en el acto 2, hasta que captura a los orok."]]
     },
     sangre: {
       nombre: "Elemental de sangre", corto: "Sangre", tipo: "Espectro · Elemental",
