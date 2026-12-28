@@ -26,7 +26,8 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             # Sin renombrados, para que un archivo que sale de la carpeta cuente también en ella. Y con los nombres tal cual: git pone entre comillas los que llevan tilde
             archivos=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD)
-            grep -qE '^(pathfinder/|\.github/workflows/core\.yml$)' <<< "$archivos" || exit 0
+            # PathFinder lleva dentro archivos del portal, de las guías y del optimizador: los que copia tools/prepare.mjs. Lo vigila herramientas/flujos.test.mjs
+            grep -qE '^(pathfinder/|portal/(css/aeon\.css$|js/(aeon|talla|resumen|escena|datos-escenas)\.js$|fonts/grenze-|img/(ui/|pathfinder\.jpg$|legion/(nave_[fh]|llama)\.webp$|ventanas/companion\.webp$))|guias/datos/(atlas|arbol)\.js$|optimizador/(datos/(arbol|ejercitos)|js/(datos|registro|motor|plan))\.js$|\.github/workflows/core\.yml$)' <<< "$archivos" || exit 0
           fi
           echo "toca=true" >> "$GITHUB_OUTPUT"
   test:
