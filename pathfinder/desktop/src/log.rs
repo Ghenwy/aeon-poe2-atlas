@@ -380,7 +380,7 @@ fn names(login: &Login) -> Vec<&str> {
     names
 }
 
-fn one<'a>(some: Vec<&'a str>) -> Option<&'a str> {
+fn one(some: Vec<&str>) -> Option<&str> {
     if let [only]=some[..] {Some(only)} else {None}
 }
 
