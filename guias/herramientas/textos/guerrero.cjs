@@ -4,7 +4,7 @@ const { REY, ninja, cc, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, 
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = { t: 'Wiki de espectros de Truditoru, Guardia eterno', u: 'https://poe2spectrewiki.com/eternal-guard-details/' };
 
 const NOTA = {
-  carcelero: 'Se captura en la Prisión abandonada o en Confinamiento solitario, en el acto 4. Captúralo antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Sube con su gema, así que no hace falta volver a por él. Va un 40 % más deprisa que tú. Cada tres segundos desaparece y sale al lado de un enemigo, con un golpe en área de dos veces y media el normal.',
+  carcelero: 'Se captura en la Prisión abandonada o en Confinamiento solitario, en el acto 4. Captúralo antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Cuesta 39 de Espíritu de base, y sube con su gema: no hace falta volver a por él. Va un 40 % más deprisa que tú. Cada tres segundos desaparece y sale al lado de un enemigo, con un golpe en área de dos veces y media el normal.',
   estandarte: 'Lo cargas tú. Cada golpe da gloria: 1 por un enemigo normal, 2 por uno mágico, 5 por un raro y 10 por un jefe. Pide 100, o 50 con Pasión de Daresso, una asistencia de linaje que puedes llevar desde el nivel 65 y costaba {cuesta:Daresso\'s Passion} el {hoy}. Dura 10 segundos, y 13 y medio con Duración prolongada: pegando a un jefe cada dos segundos y medio no se cae nunca. Da un 25 % más de daño de ataques y un 25 % de velocidad a ti y a los que tengas al lado. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza.',
   arma: 'La da Arma viviente, así que no se talla. Copia la maza que lleves: cuando mejoras la tuya, mejora la suya. No gasta Espíritu y no puede morir.'
 };
@@ -50,7 +50,7 @@ const HERRERO = [
   [57959, 'Lo que te dé resistencia al fuego da también la mitad a hielo y a rayo. Junto con Aleación de tántalo, un 41 % a cada una sin llevar nada encima. La lleva el 94 % de los Herreros.']
 ];
 const CON_ESTANDARTE = 'Su número contra jefes ya cuenta el estandarte. Para casi todos los demás es un truco opcional que no entra en la tabla: con él suben entre un 12 y un 43 %.';
-const PRECIO = 'Contamos 39 de Espíritu de base por guardia. Antes de la 1.0 pedía 55, y 39 es lo que pide hoy otro espectro que costaba lo mismo. Si el juego te pide más, te cabrán menos.', PEGAR = 'Contra jefes hay que pegar: sin tus mazazos no hay estandarte, y haces más de una cuarta parte menos.', RADIO = 'La ficha del guardia no dice cuánto abarca su golpe en área. Contamos metro y medio. Si fuera un metro, a los grupos les quedaría un 10 % más de tiempo para pegarte.', INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tus pasivas de esbirros están lejos, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.';
+const PEGAR = 'Contra jefes hay que pegar: sin tus mazazos no hay estandarte, y haces más de una cuarta parte menos.', INTELIGENCIA = 'Chober Chaber pide 300 de Inteligencia a una mano, y tú empiezas con 7. Tus pasivas de esbirros están lejos, así que el árbol cruza muchos nodos de atributo: casi todos van ahí.';
 // El camino es el mismo hasta las ascendencias: cada una pone las suyas
 const campana = x => porNivel({
   1: 'Niveles 1 a 21: juega de Guerrero de maza. Embate rodante aturde; cuando a un enemigo le salga una luz encima, Destrozahuesos lo revienta con todo lo que tenga al lado. Pon los puntos cerca de tu inicio. Luego los devuelves: hasta el punto {primera} esta ruta casi solo da atributos.',
@@ -132,7 +132,7 @@ module.exports = {
       equipo: equipo(TUNICA),
       campana: campana({ 24: 'Primera ascendencia: Capacidad colosal.', 38: 'Segunda ascendencia: Forma descomunal. Ese día todo tu árbol da un salto.', 66: 'Tercera ascendencia: Linaje misterioso.', 75: 'Cuarta ascendencia, hacia el nivel 75: Rompesuelos.' }),
       mapas: MAPAS, jefes: JEFES,
-      debil: ['Contra uno solo hace menos que los ejércitos de casi todas las demás clases. Lo suyo es estar delante y aguantar.', CON_ESTANDARTE, PEGAR, RADIO, PRECIO, INTELIGENCIA]
+      debil: ['Contra uno solo hace menos que los ejércitos de casi todas las demás clases. Lo suyo es estar delante y aguantar.', CON_ESTANDARTE, PEGAR, INTELIGENCIA]
     },
     'guerrero-herrero': {
       nombre: 'La guardia de hierro', asc: 'Warrior3', aCambio: 'Aquí, a cambio, un arma pelea a tu lado sin gastar Espíritu y tienes casi resueltas las resistencias.', tipo: 'espectros', prueba: 'propia', tropa: 'Guardias eternos', para: 'Quieres más guardias, y que la ascendencia te resuelva la armadura y buena parte de las resistencias.',
@@ -143,7 +143,7 @@ module.exports = {
       equipo: equipo(NORMAL),
       campana: campana({ 24: 'Primera ascendencia: Arma viviente. Desde ese día pelea contigo una copia de tu maza, gratis.', 38: 'Segunda ascendencia: Obra maestra del herrero y Tributo a Utula. Quítate Amanecer envolvente y ponte una armadura normal, la de más escudo de energía que encuentres. Te cabe un orok menos; ganas defensa, y la Inteligencia te vuelve a dar maná.', 66: 'Tercera ascendencia: Aleación de tántalo y Grabado de Kitava.', 75: 'Cuarta ascendencia, hacia el nivel 75: Carbonero.' }),
       mapas: MAPAS, jefes: JEFES,
-      debil: ['Pega algo menos que el Titán. Tributo a Utula trae más guardias, pero Forma descomunal sube a todos.', 'El arma viviente no llega a sumar un 1 % al final. Está porque al principio ayuda y porque no gasta Espíritu.', CON_ESTANDARTE, PEGAR, PRECIO, INTELIGENCIA]
+      debil: ['Pega algo menos que el Titán. Tributo a Utula trae más guardias, pero Forma descomunal sube a todos.', 'El arma viviente no llega a sumar un 1 % al final. Está porque al principio ayuda y porque no gasta Espíritu.', CON_ESTANDARTE, PEGAR, INTELIGENCIA]
     }
   }
 };
