@@ -48,7 +48,7 @@ main details details,.columns details{padding:0;border:0;background:none;box-sha
 .rule{border-top:1px solid var(--veta);padding-top:18px;margin-top:24px}
 .foot{margin-top:20px}
 #context{margin:5px 0;font-size:16px;overflow-wrap:anywhere}
-#alert{color:#f6e2bb;background:linear-gradient(90deg,#3a2a12e6,#17150fe6 70%);border-left:3px solid var(--oro);padding:10px 16px 11px;margin-bottom:14px}
+#alert{color:#f6e2bb;background:linear-gradient(90deg,#3a2a12e6,#17150fe6 70%);border-left:3px solid var(--oro);padding:10px 16px 11px;margin-bottom:14px}#restart{margin-bottom:14px}
 #recovered{margin-bottom:14px}
 #clue{margin:16px 0}
 

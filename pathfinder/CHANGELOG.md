@@ -4,6 +4,12 @@
 
 Ya en la web. Al programa llega con la próxima versión.
 
+### 28-12-2026 · El progreso guardado ya no se pierde por un dato que deja de existir
+
+- Si una zona o un tipo de paso guardado deja de existir en una versión nueva, PathFinder pone ese dato al día y **conserva todo lo marcado**. Antes rechazaba el progreso entero y no volvía a guardar nada.
+- Lo que había guardado antes del arreglo queda en una copia, en el mismo almacén del navegador o del programa.
+- Si el progreso no se puede leer de ninguna manera, sale el botón **Empezar de cero**. Guarda copia de lo anterior y no pierde lo que hayas marcado en esa sesión.
+
 ### 27-12-2026 · El Companion y cómo funciona, a la vista
 
 - **Cómo funciona**, justo debajo del título, explica las dos formas de usar PathFinder: en la web o, en Windows, con el Companion encima del juego. La descarga estaba al final de la página.

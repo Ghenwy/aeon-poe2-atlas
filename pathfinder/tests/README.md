@@ -58,6 +58,8 @@ En 23 capturas lee todos los títulos visibles, no marca nada de más y tarda 30
 
 Con la edición F9 preparada, `python tests/e2e/progress.py` recorre la oferta, la marca en directo, el descarte y el aviso de guardado con un lector simulado en Chromium a dos anchuras. Con la ruta del ejecutable como argumento usa el lector real sobre un registro ficticio en un perfil temporal, abre y cierra el mapa del mundo con dos altares marcados y reinicia la aplicación. `node --test tests/progress.test.js` cubre las reglas por zona.
 
+`python tests/e2e/saved.py` abre la web preparada con `node tools/prepare.mjs` y tres progresos guardados: uno con una zona que ya no existe, medio archivo y uno sano. Comprueba que el primero se repara y conserva lo marcado, que el segundo no se toca hasta pulsar **Empezar de cero** y que de los dos queda copia. `node --test tests/campaign.test.js` cubre la reparación campo a campo. Los progresos estropeados se prueban siempre en un navegador de prueba o con el identificador de ensayo, nunca con el del programa instalado.
+
 ## v6.4 · Motor y contornos
 
 Ejecutar `node --test` y `node tools/validate-patterns.mjs` sin conexión. El segundo comando deja fuera cada lámina evaluada y comprueba 48 ejemplos con punto y dos series de 384 perturbaciones. La fila pointDimmed es un subconjunto. Las medidas se refieren a sectores de dibujos. [Interpretación y límites](../docs/motor-v64.md).

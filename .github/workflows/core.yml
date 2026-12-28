@@ -83,6 +83,7 @@ jobs:
       - run: python tests/e2e/missions.py
       - run: python tests/e2e/permanents.py
       - run: python tests/e2e/progress.py
+      - run: python tests/e2e/saved.py
       - run: python tests/e2e/left.py
       - run: python tests/e2e/next.py
       - uses: actions/upload-artifact@v4

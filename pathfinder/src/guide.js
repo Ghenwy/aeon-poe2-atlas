@@ -1,9 +1,9 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const {zones,atlas,goals,types,critical}=Act1;
-const {statuses,defaults,forward,warnings,suggest}=Campaign;
+const {atlas,goals,types,critical}=Act1;
+const {statuses,defaults,mend,forward,warnings,suggest}=Campaign;
 const invoke=window.__TAURI__?.core?.invoke;
-const storageKey='aeon-campaign-act1-v1';
+const storageKey='aeon-campaign-act1-v1', copyKey=storageKey+'-copia';
 let profiles=[{name:'Bruja',...defaults()},{name:'Duelista',...defaults()}];
 let active=0, unavailable=false, detected=null;
 let follow=false, epoch=0, timer, globalKey=false;
@@ -20,18 +20,14 @@ function button(label,action){
   node.type='button';node.onclick=action;
   return node;
 }
-let storedProgress, readable=true;
+let storedProgress, readable=true, mended=false;
 function load(){
   try{
     storedProgress=localStorage.getItem(storageKey);
     if(storedProgress===null)return;
-    const data=JSON.parse(storedProgress);
-    const valid=p=>p && typeof p.name==='string' && zones.some(z=>z.id===p.zone)
-      && Array.isArray(p.filter) && p.filter.every(k=>Object.hasOwn(types,k))
-      && [1,2,3,5].includes(p.limit) && ['explore','permanent','focus'].includes(p.mode)
-      && goals.some(g=>g.id===p.target) && p.status && typeof p.status==='object'
-      && !Array.isArray(p.status) && Object.values(p.status).every(k=>Object.hasOwn(statuses,k));
-    if(!Array.isArray(data.profiles)||!data.profiles.length||!data.profiles.every(valid))throw Error();
+    // A zone or a kind of step that no longer exists takes its default. The marks stay.
+    const data=mend(JSON.parse(storedProgress));
+    if(!data)throw Error();
     // Upgrade alpha.2 preferences without resetting journal entries.
     profiles=data.profiles.map(p=>({...p,scope:p.scope==='act'?'act':'zone',sort:p.sort==='near'?'near':'priority',
       visited:Array.isArray(p.visited)?p.visited.filter(id=>Areas.ids.includes(id)):[],
@@ -41,12 +37,27 @@ function load(){
       for(const id of ['tawhoa','tasalio','ngamahu'])status['mission.'+id]??=status['mission.totems'];
       delete status['mission.totems'];
     }
-    if(Number.isInteger(data.active)&&profiles[data.active])active=data.active;
+    active=data.active;
+    if(data.mended){
+      mended=true;
+      announce('Parte del progreso guardado ya no valía en esta versión. Se ha puesto al día y lo marcado se conserva.');
+    }
   }catch{
     readable=false;
-    message('No se pudo recuperar el progreso local. Se conserva la copia anterior. Los cambios solo durarán esta sesión.');
+    // What could not be read stays where it is until the player asks to start over.
+    const kept=typeof storedProgress==='string';
+    $('restart').hidden=!kept;
+    message('No se pudo recuperar el progreso local. Se conserva la copia anterior. Los cambios solo durarán esta sesión'+(kept?', salvo que empieces de cero.':'.'));
   }
 }
+$('restart').onclick=()=>{
+  try{localStorage.setItem(copyKey,storedProgress);}
+  catch{message('Sin almacenamiento local. El progreso solo durará esta sesión.');return;}
+  readable=true;
+  $('restart').hidden=true;
+  message('Empiezas de cero. Lo que había guardado queda en una copia, por si hace falta recuperarlo.');
+  save();
+};
 function save(){
   if(!readable)return;
   try{
@@ -54,6 +65,8 @@ function save(){
       message('El progreso ha cambiado en otra ventana. Estos cambios no se han guardado. Recarga para ver la última copia.');
       return;
     }
+    // The first save after a repair writes over what was there, so that is kept aside.
+    if(mended){localStorage.setItem(copyKey,storedProgress);mended=false;}
     const encoded=JSON.stringify({profiles,active});
     localStorage.setItem(storageKey,encoded);
     storedProgress=encoded;
