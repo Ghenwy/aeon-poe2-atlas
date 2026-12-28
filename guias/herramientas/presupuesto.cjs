@@ -64,7 +64,7 @@ const CARAS = [
   { es: 'Chober Chaber y Dedos de árbol', d: 'A una mano, en lugar del Timbre de trinchera.', en: ['Chober Chaber', 'Treefingers'], si: b => b.conChober && b.conChober <= CABEN, pon: conChober },
   { es: 'Runa protectora de guardaespaldas', d: 'En el sitio de un Ídolo del primate. Da Fervor a tu tropa.', en: ['Warding Rune of Bodyguards'], si: b => b.ev.fervor >= 1, pon: q => suma(q, 'Fervor', { vel: 20, inc: -40 }) },
   { es: 'Tensión de Hyrri', d: 'En tus Guardias vaal, en lugar de Disparo múltiple II.', en: ["Hyrri's Draw"], si: b => b.ev.hyrri >= 1, pon: hyrri },
-  { es: 'Ídolo de Ralakesh', d: 'En el casco.', en: ['Idol of Ralakesh'], pon: q => suma(q, 'Ídolo de Ralakesh', { efi: 8 }) }
+  { es: 'Ídolo de Ralakesh', d: 'En el casco. Ya cuenta en el ejército final de la guía.', en: ['Idol of Ralakesh'], pon: q => suma(q, 'Ídolo de Ralakesh', { efi: 8 }) }
 ], CORRE = { es: 'Mirada de Amanamu', en: ["Amanamu's Gaze"], corre: 1 };
 function cara(b, p) {
   const { caras = [], sinCorrer } = DE_CLASE[p.clase] || {}, aplican = [...CARAS, ...caras, ...(sinCorrer ? [] : [CORRE])].filter(x => !x.si || x.si(b, p));

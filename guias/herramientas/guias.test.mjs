@@ -697,7 +697,7 @@ for (const clase of CON_DINERO) test(`${clase}: cada ejército dice qué comprar
     // Quien levanta zombis lleva las dos piezas que los hacen posibles, y nadie más
     const zombis = ventana.ATLAS.builds[id].ejercito.final.filas.some(f => f.t === 'eterno' && f.uds); for (const n of ['Mano de lágrimas negras', 'Umbilicus Immortalis']) assert.equal(barata.some(f => f[0].startsWith(n)), zombis, `${id}: ${n}`);
     const pc = rareza.map(f => f.slice(1, 3).map(parseFloat)); assert.equal(pc.length, 5, id); pc.reduce((a, b) => { assert.ok(b[0] > a[0] && b[1] <= a[1], `${id}: ${a} y ${b}`); return b; }); assert.deepEqual(pc[0], [0, 100], id);
-    const [, div] = s.match(/Lo que tiene precio sumaba (\d+(?:,\d)?) orbes divinos/); assert.ok(cifra(div) > 5 && cifra(div) < 23, `${id}: ${div}`); assert.equal(cara.some(f => /Mirada de Amanamu[\s\S]*corres un \d+\s% más/.test(f[0])), clase !== 'cazadora', id); assert.ok(cara.some(f => f[1] === 'sin precio'), id);
+    const [, div] = s.match(/Lo que tiene precio sumaba (\d+(?:,\d)?) orbes divinos/); assert.ok(cifra(div) > 5 && cifra(div) < 23, `${id}: ${div}`); assert.equal(cara.some(f => /Mirada de Amanamu[\s\S]*corres un \d+\s% más/.test(f[0])), clase !== 'cazadora', id); assert.ok(cara.some(f => f[1] === 'sin precio'), id); assert.match(s, /Ídolo de Ralakesh<span>En el casco\. Ya cuenta en el ejército final|Va sin el Ídolo de Ralakesh/, id);
   }
 });
 // Su arma la pegan sus compañeros, así que manda sobre todo lo demás. Las cifras se cotejan con la tabla: la segunda forja no puede salir gratis ni la maza, en la bolsa de 30
@@ -729,9 +729,16 @@ test('los zombis y los lobos de Acometida salen con el otro set de armas: el cet
   }
   assert.deepEqual([n, lobos], [25, 16]);
 });
-for (const clase of CON_DINERO) test(`${clase}: «Cuál elegir según tu dinero» nombra a quien gana en sus propias tablas`, () => {
+// Comparar un ejército consigo mismo no dice nada
+test('«Cuál elegir según tu dinero» solo sale donde hay dos ejércitos o más', () => { for (const {id, builds} of aFondo) assert.equal(lee(`clases/${id}.html`).includes('<section class="bloque" id="dinero">'), CON_DINERO.includes(id) && builds.length > 1, id); });
+for (const clase of CON_DINERO.filter(c => aFondo.find(({id}) => id === c).builds.length > 1)) test(`${clase}: «Cuál elegir según tu dinero» nombra a quien gana en sus propias tablas`, () => {
   const s = lee(`clases/${clase}.html`).split('id="tema-dinero"')[1].split('</details>')[0], dice = s.match(/<summary>[\s\S]*?<span>([\s\S]*?)<\/span><\/summary>/)[1], tablas = [...s.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => [...m[0].matchAll(/<tr><th scope="row"><a href="#([\w-]+)">([^<]+)<\/a><\/th>([\s\S]*?)<\/tr>/g)].map(([, id, n, v]) => [n, ...[...v.matchAll(/<td>(?:<b>)?(\d+)/g)].map(x => +x[1])]));
   assert.equal(tablas.length, 2); for (const t of tablas) { assert.equal(t.length, aFondo.find(c => c.id === clase).builds.length); for (const i of [1, 2, 3]) assert.equal(Math.max(...t.map(f => f[i])), 100); const gana = f => [...t].sort((a, b) => f(b) - f(a))[0][0]; for (const n of [gana(f => f[1] + f[2]), gana(f => f[3])]) assert.ok(dice.includes(n), `${n} no sale en: ${dice}`); }
+});
+// Villafrey se coló una vez como Freythorn
+test('las guías nombran cada zona como el juego en español', async () => {
+  const {ZONAS} = (await import('./lugares.cjs')).default, zonas = Object.values(ZONAS).filter(z => z.en !== z.es); assert.ok(zonas.length > 50);
+  for (const {id} of aFondo) { const texto = lee(`clases/${id}.html`).replace(/<[^>]+>/g, ' '); for (const {en, es} of zonas) assert.ok(!texto.includes(` ${en}`), `${id}: ${en}, y es ${es}`); }
 });
 // La Guardia vaal enseñó que un «captura» sin su «dónde» no sirve
 test('cada paso que manda capturar algo dice dónde está o lleva a su ficha', () => {

@@ -221,7 +221,7 @@ const siTeMatan = a => `<section class="bloque" id="si-te-matan"><ol class="paso
 const cualCoger = bs => { const l = [...Map.groupBy(bs, b => b.asc)].sort((x, y) => y[1].length - x[1].length); return l.length > 1 ? l.map(([a, x]) => `${a}, en ${x.length > 1 ? `${CIFRA[x.length]} de los ${CIFRA[bs.length]} ejércitos` : x[0].t.nombre}`).join('; ') + '.' : `${l[0][0]}${bs.length > 1 ? `, en los ${CIFRA[bs.length]} ejércitos` : ''}.`; };
 /* Lo que vale para cualquier ejército de la clase, plegado debajo de la lista y debajo de cada ejército */
 const comun = (k, bs, B) => { const l = [
-  bs.every(b => b.dinero) && tema('dinero', 'botin', 'Cuál elegir según tu dinero', DINERO.titular(bs), DINERO.porBolsa(bs)),
+  bs.length > 1 && bs.every(b => b.dinero) && tema('dinero', 'botin', 'Cuál elegir según tu dinero', DINERO.titular(bs), DINERO.porBolsa(bs)),
   k.nucleo && tema('ascendencias', 'ascendencia', 'Qué ascendencia elegir', h(cualCoger(bs)) + ' Cuánto se pierde con las demás, y por qué.', matriz(k, B)),
   k.aguante && tema('si-te-matan', 'aguante', 'Si te matan', `Qué arreglar, y en qué orden: ${h(k.aguante.orden.slice(0, 3).map(([t]) => t[0].toLowerCase() + t.slice(1)).join(', '))}…`, siTeMatan(k.aguante)),
   k.aguante && tema('aguante', 'botin', 'Cuánta defensa llevar', 'La que da la ropa blanca de cada nivel y la que da la buena, para saber si vas corto.', defensas(k.aguante)),
