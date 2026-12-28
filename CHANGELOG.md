@@ -2,6 +2,14 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · Jugando en grupo, tu personaje es el tuyo
+
+### Portal · 0.31.3
+
+- **Quien sube de nivel a tu lado ya no pasa por un personaje tuyo**, ni en las guías, ni en el optimizador, ni en PathFinder. El juego nombra en su registro a todo el que sube cerca y no dice cuál eres tú, y nos quedábamos con el primero.
+- Si de verdad no se puede saber, la página te lo dice: sube un nivel a solas, gasta el punto y vuelve a leerlo.
+- Cuando ya se sabe, lo que había quedado sin dueño vuelve a tu personaje.
+
 ## 28-12-2026 · Cada ascendencia, con su mejor unción
 
 ### Portal · 0.31.2
