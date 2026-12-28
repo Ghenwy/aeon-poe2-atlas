@@ -166,7 +166,7 @@ El Tirador maraketh, de El sueño de Asala, en el acto 6. Es de la 1.0 y Path of
 
 | | |
 |---|---|
-| Qué tira | Una flecha al 135 % cada segundo y medio. Cada ocho segundos, Disparo tornado: la flecha atraviesa a todos, estalla donde cae con otro 135 % y deja tres tornados durante dos segundos y medio. [Dato] |
+| Qué tira | Una flecha al 135 % cada segundo y medio. Cada ocho segundos, Disparo tornado: la flecha atraviesa a todos, estalla donde cae con un 35 % más de daño que un tiro y deja tres tornados durante dos segundos y medio. [Dato] |
 | Qué contamos de eso | Las flechas enteras, la mitad de los estallidos y un golpe de cada tornado. [Supuesto] |
 | Paso y distancia | 39, algo más que tú sin botas, y tira hasta a 60. [Dato] |
 | La asistencia que lo cambia | Encadenamiento III: cada flecha salta a otros dos. Sin ella el grupo dura el doble en el Mercenario y un 71 % más en la Exploradora. [Cálculo] |
