@@ -10,7 +10,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 portal = Path(__file__).resolve().parents[1]
 datos = (portal / 'js/datos-renders.js').read_text(encoding='utf8')
@@ -292,9 +292,9 @@ with sync_playwright() as p:
                 t.evaluate('document.fonts.ready')
                 if usar:
                     usar(t,modo=='reduce')
-                # El índice lateral enseña un punto por título y el texto solo al pasar por encima: cada enlace tiene que decir su nombre igualmente
-                con_nombre = t.get_by_role('navigation', name='En esta página').get_by_role('link', name=re.compile(r'\S')).count()
-                assert con_nombre == t.locator('.espina a:visible').count(), (pagina, ancho, 'Hay enlaces del índice sin nombre para un lector de pantalla')
+                # El índice lateral enseña un punto por título y el texto solo al pasar por encima: cada enlace tiene que decir su nombre igualmente.
+                # Se espera a que no quede ninguno sin nombre, porque el índice se vuelve a montar al cambiar de sección
+                expect(t.locator('.espina').get_by_role('link', name=re.compile(r'^$')), f'{pagina} {ancho}: hay enlaces del índice sin nombre para un lector de pantalla').to_have_count(0)
                 assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), (pagina,ancho)
                 assert t.evaluate("[...document.querySelectorAll('.cabecera nav a')].every(a => a.scrollWidth <= a.clientWidth)"), (pagina, ancho, 'Los nombres del menú se pisan')
                 assert not fallos, (pagina,ancho,modo,fallos)
