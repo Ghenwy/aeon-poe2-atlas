@@ -198,7 +198,7 @@ def comprobar(t, ancho):
     t.locator('#entrar').wait_for()
     recien = '2026/12/26 10:00:00 123 abc [INFO Client 7] Connected to x.login.example in 1ms.\r\n2026/12/26 10:00:01 123 abc [DEBUG Client 7] Generating level 1 area "G1_1" with seed 3\r\n'
     t.locator('#archivo').set_input_files({'name': 'Client.txt', 'mimeType': 'text/plain', 'buffer': recien.encode()})
-    t.wait_for_function("document.querySelector('#aviso').textContent.includes('Sube un nivel y vuelve a leerlo')")
+    t.wait_for_function("document.querySelector('#aviso').textContent.includes('Sube un nivel, gasta el punto y vuelve a leerlo. Si juegas en grupo, mejor a solas.')")
     t.locator('#aviso').wait_for()
 
     # Un código de Path of Building, y uno que no lo es
