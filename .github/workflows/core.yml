@@ -3,15 +3,33 @@ on:
   push:
     branches: ['**'] # sin esto, cada etiqueta de versión repite las pruebas que main ya ha pasado
     paths: ['pathfinder/**', '.github/workflows/core.yml']
-  pull_request:
-    paths: ['pathfinder/**', '.github/workflows/core.yml']
+  pull_request: # sin filtro de rutas: una comprobación exigida tiene que informar siempre. Qué se ejecuta lo decide «cambios»
 permissions:
   contents: read
 defaults:
   run:
     working-directory: pathfinder
 jobs:
+  cambios:
+    runs-on: ubuntu-24.04
+    outputs:
+      toca: ${{ steps.mira.outputs.toca }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2 # en una propuesta, HEAD es la unión con la rama de destino y su primer padre, esa rama
+          persist-credentials: false
+      - id: mira
+        working-directory: .
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            archivos=$(git diff --name-only HEAD^1 HEAD)
+            grep -qE '^(pathfinder/|\.github/workflows/core\.yml$)' <<< "$archivos" || exit 0
+          fi
+          echo "toca=true" >> "$GITHUB_OUTPUT"
   test:
+    needs: cambios
+    if: needs.cambios.outputs.toca == 'true'
     strategy:
       matrix:
         os: [windows-latest, ubuntu-latest] # macOS va aparte, en macos.yml
@@ -26,6 +44,8 @@ jobs:
       - run: node --test
       - run: node tools/validate-patterns.mjs
   interface:
+    needs: cambios
+    if: needs.cambios.outputs.toca == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -65,3 +85,15 @@ jobs:
         with:
           name: guide-previews
           path: pathfinder/captures/*.jpg
+  # La única comprobación de este flujo que se puede exigir: informa siempre, también cuando lo demás se salta
+  core:
+    if: always()
+    needs: [cambios, test, interface]
+    runs-on: ubuntu-24.04
+    steps:
+      - working-directory: .
+        env:
+          RESULTADOS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "cambios, test e interface: $RESULTADOS"
+          case " $RESULTADOS " in *" failure "*|*" cancelled "*) exit 1;; esac
