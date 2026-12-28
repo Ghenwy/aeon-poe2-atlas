@@ -1489,7 +1489,7 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 - Dos fichas del bestiario decían dos veces la palabra visible: se añade delante solo cuando el nombre no la llevaba.
 - El filtro de `core` no puede escribirse con algo que solo entienda JavaScript, y la prueba avisa si `prepare.mjs` copia de fuera de otra manera.
 
-**Comprobado.** `npm test`, 516 pruebas y ningún fallo. Las 193 pruebas de PathFinder y sus 16 guiones de navegador. Cada arreglo tiene una prueba que falló antes de escribirlo. El recorrido, 22 páginas a tres anchos. Con axe-core, a dos anchos, de 165 enlaces sin nombre a ninguno, y los dos botones del bestiario que no decían la palabra visible, tampoco.
+**Comprobado.** `npm test`, 525 pruebas y ningún fallo. Las 193 pruebas de PathFinder y sus 16 guiones de navegador. Cada arreglo tiene una prueba que falló antes de escribirlo. El recorrido, 22 páginas a tres anchos. Con axe-core, a dos anchos, de 165 enlaces sin nombre a ninguno, y los dos botones del bestiario que no decían la palabra visible, tampoco.
 
 **Sin comprobar.** Nada de esto se ha visto en partida. El programa de Windows no se ha compilado en el PC de desarrollo con estos cambios; lo compila GitHub.
 
