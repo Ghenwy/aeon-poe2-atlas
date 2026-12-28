@@ -28,4 +28,5 @@ const Huntress = {
     { es: 'Majestad grabada', d: 'En los guantes. Da Fervor a tus compañeros contra lo que señales. Ya cuenta en el ejército final de la guía.', en: ['Carved Majesty'], de: 'Majestad grabada, al señalado', pon: q => mezcla(q, { vel: [{ de: 'Majestad grabada, al señalado', n: 20, solo: 'comp', mano: 1 }] }) }
   ]
 };
-module.exports = { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE: { Druid, Huntress } };
+const Ranger = { sueltas: [TALISMAN] };
+module.exports = { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE: { Druid, Huntress, Ranger } };

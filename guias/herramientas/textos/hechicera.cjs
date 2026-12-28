@@ -1,6 +1,6 @@
 // Textos de la Hechicera. Las tropas, sus asistencias y cuántas caben salen de clases/hechicera.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, ninja, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, AGARRE, PRISMA, CON_ESCUDO , COLATERAL, porNivel, SEÑAL_JEFES } = require('./comun.cjs');
+const { REY, PICA, ninja, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, RUNA, ULTIMA, RESISTENCIAS, AL_CAOS, DESHIELO, ATRAVIESAN, SALE_DE_VIDA, CONVALECENCIA, PRISMA, CON_ESCUDO, COLATERAL, porNivel, SEÑAL_JEFES, ANILLO } = require('./comun.cjs');
 const DB = (u, t) => ({ t: 'poe2db, ' + t, u: 'https://poe2db.tw/us/' + u }), WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const DE_KELARI = ninja('class=Disciple+of+Varashta&skills=Kelari%27s+Brutality', 'Discípulas que mandan a Kelari', '26-12-2026'), MAXROLL = { t: 'Maxroll, esbirros con Discípula de Varashta', u: 'https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide' };
 
@@ -13,7 +13,7 @@ const GENIOS = [
   { g: 'Navira, the Last Mirage', n: 'La da la ascendencia, sin Espíritu', aux: ['Magnified Area II', 'Prolonged Duration II'], nota: 'Trae su Abrazo, la burbuja. Vuelve a los 15 segundos. Las dos asistencias son las que lleva casi todo el mundo: más sitio dentro y más tiempo.' },
   { g: "Kelari's Malediction", n: 'La da la ascendencia, sin Espíritu', aux: ['Brutality II', 'Heft', 'Minion Mastery'], nota: 'Saca dos escarabajos de cada cadáver que tengas cerca. Te siguen hasta que los mandas a explotar, así que guárdalos para el siguiente raro. No los contamos en nuestras cifras.' }
 ];
-const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El Anillo del agarre eterno y el árbol dan a tu ejército daño de caos, y Control de Kurgal se lo da a Kelari. Esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro, y antes que las órdenes.' };
+const DESESPERACION = { g: 'Despair', n: 'Sin Espíritu', aux: ['Heightened Curse', 'Magnified Area II', 'Efficiency II'], nota: 'El árbol da a tu ejército algo de daño de caos, y Control de Kurgal se lo da a Kelari. Esta maldición quita un 49 % de resistencia a nivel 20. Úsala solo contra lo duro, y antes que las órdenes.' };
 
 // Los campos están explicados en textos/bruja.cjs. contado: de cuándo son sus porcentajes de uso, si no son los del resto de guías
 const CONTADO = { fecha: '26-12-2026', poblacion: 124038 };
@@ -25,8 +25,8 @@ const EQUIPO = [
   { h: 'Guantes', inv: 'Gloves1', es: 'Raros', t: 'Resistencias, y los atributos que te falten.' },
   { h: 'Botas', inv: 'Boots1', u: 'Bones of Ullr', es: 'Huesos de Ullr', alt: ['Beetlebite'], engarces: { final: ["Amanamu's Gaze"] }, t: 'Desde nivel 16. De 20 a 30 % de eficiencia de reserva para no muertos, y todo lo que capturas como espectro cuenta como no muerto. Engarza la Mirada de Amanamu: 1 % de velocidad de movimiento por cada 15 de Espíritu, hasta un 40 %. Es cara: déjala para el final. Hasta entonces, la Runa de la persecución de Farrul da un 5 %, desde nivel 50. Picada de escarabajo pega menos, pero saca escarabajos sola.' },
   { h: 'Amuleto', inv: 'Amulet1', es: 'Raro con +3 a esbirros y Espíritu', t: 'Desde mapas lleva la unción. Casi la mitad de las que mandan a Kelari ha elegido la misma.' },
-  { h: 'Anillo', inv: 'Ring1', u: 'Evergrasping Ring', es: 'Anillo del agarre eterno', t: 'Tus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan.' },
-  { h: 'Anillo', inv: 'Ring2', es: 'Raro del Árbol del Génesis', base: ['Signet Wombgift'], t: 'Daño de esbirros, velocidad y resistencias.' },
+  ANILLO(),
+  { h: 'Anillo', inv: 'Ring2', es: 'Raro del Génesis con crítico', base: ['Signet Wombgift'], t: 'Daño de esbirros, velocidad, probabilidad de crítico y resistencias.' },
   { h: 'Cinturón', inv: 'Belt1', es: 'Raro del Árbol del Génesis', base: ['Banded Wombgift'], t: '+2 a esbirros y eficiencia de reserva. Vale más que el casco, y en mapas, el doble.' + COLATERAL },
   { ...JOYAS, t: JOYAS.t + META }
 ];
@@ -92,7 +92,6 @@ module.exports = {
         ['Esperanza naciente', 'Un Vial de deshielo único. ' + DESHIELO + 'Y el mismo golpe que te congela arranca la recarga del escudo. ' + SALE_DE_VIDA + ' La lleva el 65 %.'],
         ATRAVIESAN,
         [AL_CAOS[0], AL_CAOS[1] + ' Con Inoculación al caos, que está un poco más abajo, no te hace falta.'],
-        ['Fuera el anillo', AGARRE + '{anillo}'],
         ['Convalecencia', CONVALECENCIA + '{gema} La lleva el 75 % de las Discípulas con enjambre.'],
         ['Una armadura rara en campaña', CON_ESCUDO],
         ['Guardián prismático', PRISMA + ' Un foco raro da bastante más escudo, pero cuesta {foco} del daño.']

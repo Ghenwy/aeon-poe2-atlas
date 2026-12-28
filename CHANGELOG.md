@@ -2,6 +2,30 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · Flechas que saltan
+
+### Guías
+
+- **Las flechas de los Tiradores de la Bruja saltan de un enemigo a otro.** [Lluvia de flechas](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-tiradores) pasa de 58 a 90 contra grupos y ya es un ejército para mapas, el segundo que mejor los limpia. Marea de huesos sube de 50 a 64. Basta con cambiar una asistencia, Brutalidad II por Encadenamiento III. Contra jefes pierden un poco, y la guía dice cómo volver.
+
+### Portal · 0.27.1
+
+- La comparativa, el optimizador y los archivos para el juego llevan el cambio.
+
+## 28-12-2026 · Las hormigas ya señalan a su presa
+
+### Guías
+
+- **La Exploradora, cerrada.** [La marabunta](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/exploradora.html) pasa de 38 a 47 de nota: mata un tercio más andando y casi un 60 % más contra jefes. Un salto con Acometida señala a lo más duro, y lo que muere señalado deja un lobo que no gasta Espíritu.
+- **Con cuánto dinero** llega a La marabunta: se monta con 28 exaltados. Con el ejército terminado cabe un 113 % de rareza por un 3 % del daño.
+- **Arqueras cultistas, para quien solo hace mapas.** Van en el sitio de las hormigas, con el mismo árbol y el mismo equipo, y los grupos caen antes. La guía dice qué pierdes contra jefes.
+- **Los anillos del ejército terminado llevan crítico en casi todas las clases.** Suben el daño entre un 2 y un 10 %. El Anillo del agarre eterno sigue siendo la compra barata, y cada guía dice cuánto pierdes si te quedas con él.
+- En «20 divinos», cada tabla dice si el Ídolo de Ralakesh ya estaba contado o se queda fuera.
+
+### Portal · 0.27.0
+
+- La comparativa, el optimizador y los filtros llevan las cuentas nuevas. El hormiguero, del Druida, pasa a ser el mejor de los que no son de Bruja.
+
 ## 28-12-2026 · Las bestias pegan con tu arma
 
 ### Guías

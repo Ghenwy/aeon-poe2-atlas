@@ -4,6 +4,8 @@ const { TROPAS, calcula } = require('./ejercito.cjs'), { E, TRAMOS, elige, sube 
 const NIVELES = [12, 16, 22, 26, 34, 38, 45], PRIMERA = 22, SEGUNDA = 38, CUARTO = 52; // PRIMERA y SEGUNDA: cuándo llegan los dos primeros pares de puntos de ascendencia. CUARTO: el acto 4 está hecho y cada habilidad lleva ya su cuarta asistencia
 // Puntos de pasivas a cada nivel: uno por nivel y los que han dado las misiones hasta ahí. Las 24 de la campaña están hacia el 87; entre medias, repartidas
 const puntos = n => n - 1 + (n < 6 ? 0 : n < 14 ? 2 : n < 24 ? 5 : n < 33 ? 8 : n < 40 ? 12 : n < 45 ? 16 : n < 65 ? 16 + Math.floor((n - 45) / 4) : Math.min(24, 21 + Math.floor((n - 65) * 3 / 22)));
+// Con los que da la ascendencia. Solo la Rastreadora: Buscador de caminos, cuatro, y sus dos nodos pequeños, uno cada uno. El segundo de esos llega con la segunda prueba
+const puntosDe = ({ N1 = 60 }, n) => puntos(n) + (n < PRIMERA || N1 === 60 ? 0 : N1 - 60 - (n < SEGUNDA));
 /* Desde qué nivel pelea cada tropa: el de su gema o, si es mayor, el de la zona donde vive su animal. Las que no salen, desde PRIMERA. Zonas, según poe2db: Ruinas de la jungla, 34; Yermo infestado, 35; Utzaal, 43; Aggorat, 44 */
 const DESDE = { acometida: 6, enjambre: 10, estandarte: 10, guerrero: 1, osamenta: 1, tirador: 1, piromano: 6, escarcha: 14, lobos: 26, eterno: 26, segador: 31, hormiga: 34, tormenta: 41, guardia: 43, sangre: 44, sabueso: SEGUNDA }, llega = t => DESDE[t] || PRIMERA;
 /* Lo que se suma del ejército de mapas antes de llegar a mapas, y desde qué nivel: las gemas del 52, los animales de Arastas y del Nexo de pesadilla, la Efigie de Sylvan y, para el Guerrero, el estandarte, que vuelve con el Espíritu del corazón de la plaga */
@@ -50,7 +52,7 @@ const deMapas = (id, ev, nivel) => {
 function subida(id, seq, niveles = NIVELES, sinCruzar = false) {
   const b = builds[id], falta = (t, n) => n < llega(t) || (sinCruzar && TRAS_EL_PORTAL.includes(t)), dia = b.clase === 'Witch' ? 1 : (b.cambio || {}).nivel || PRIMERA, otra = { ...PROVISIONAL[b.clase], ...PROVISIONAL[id] }, todos = E.muertos.campana;
   return niveles.map(n => {
-    const antes = n < dia, tramo = TRAMOS.findLast(t => t.desde <= n && (t.n < 4 || n >= CUARTO)), G = grafoFijo(b.clase, { ...b.op, ...(n < SEGUNDA ? { titan: 0 } : {}) }), S = antes ? {} : seq.slice(0, puntos(n)).reduce((s, i) => suma(s, G.st[G.ix[String(i)]]), {});
+    const antes = n < dia, tramo = TRAMOS.findLast(t => t.desde <= n && (t.n < 4 || n >= CUARTO)), G = grafoFijo(b.clase, { ...b.op, ...(n < SEGUNDA ? { titan: 0 } : {}) }), S = antes ? {} : seq.slice(0, puntosDe(b, n)).reduce((s, i) => suma(s, G.st[G.ix[String(i)]]), {});
     let q = b.equipo.campana;
     // La armadura normal del Herrero llega con la segunda ascendencia: hasta entonces, el equipo de todos
     if (id === 'guerrero-herrero' && n < SEGUNDA) q = { ...q, nivel: todos.nivel, espiritu: todos.espiritu, pctEspiritu: [] };
@@ -74,4 +76,4 @@ function subida(id, seq, niveles = NIVELES, sinCruzar = false) {
     return { nivel: n, antes, piezas, espiritu: r.espiritu, libre: Math.round(r.libre), fuentes: deDonde(q, r.espiritu), filas };
   });
 }
-module.exports = { NIVELES, TRAS_EL_PORTAL, espera, subida, deEtapa, deDonde, puntos, deMapas, CUARTA };
+module.exports = { NIVELES, TRAS_EL_PORTAL, espera, subida, deEtapa, deDonde, puntosDe, deMapas, CUARTA };

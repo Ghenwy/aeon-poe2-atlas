@@ -956,7 +956,7 @@
     100
    ],
    "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Es también con lo que pegas tú. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 18 % más de daño, y contra jefes, un 17 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Es también con lo que pegas tú. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 19 % más de daño, y contra jefes, un 17 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
   },
   {
    "inventory_id": "Offhand1",
@@ -1132,19 +1132,33 @@
    "inventory_id": "Ring1",
    "level_interval": [
     1,
-    31
+    64
    ],
-   "unique_name": "Evergrasping Ring",
-   "additional_text": "<gold>{Anillo del agarre eterno}\nDesde el nivel 32.\nTus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan."
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nDesde el nivel 65.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 5 % menos contra jefes."
   },
   {
    "inventory_id": "Ring1",
    "level_interval": [
-    32,
+    65,
+    77
+   ],
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69), 26 a 30 % de daño crítico (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 5 % menos contra jefes."
+  },
+  {
+   "inventory_id": "Ring1",
+   "level_interval": [
+    78,
+    81
+   ],
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 5 % menos contra jefes."
+  },
+  {
+   "inventory_id": "Ring1",
+   "level_interval": [
+    82,
     100
    ],
-   "unique_name": "Evergrasping Ring",
-   "additional_text": "<gold>{Anillo del agarre eterno}\nTus aliados ganan de 15 a 25 % del daño como caos. Los enemigos cercanos también ganan un poco: quítalo si te matan."
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 5 % menos contra jefes."
   },
   {
    "inventory_id": "Ring2",
@@ -1184,7 +1198,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. Vale más que el casco, y en mapas, el doble. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 16 % menos de tiempo para pegarte. A un enemigo suelto le haces un 6 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. Vale más que el casco, y en mapas, el doble. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 15 % menos de tiempo para pegarte. A un enemigo suelto le haces un 7 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   },
   {
    "inventory_id": "Belt1",
@@ -1192,7 +1206,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. Vale más que el casco, y en mapas, el doble. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 16 % menos de tiempo para pegarte. A un enemigo suelto le haces un 6 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. Vale más que el casco, y en mapas, el doble. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 15 % menos de tiempo para pegarte. A un enemigo suelto le haces un 7 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
   }
  ]
 }

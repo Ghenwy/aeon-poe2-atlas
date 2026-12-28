@@ -1,5 +1,5 @@
 // Las builds del Druida: qué calcula el simulador. Los textos están en textos/druida.cjs.
-const { E, MALICIA, SEÑAL, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
+const { E, MALICIA, SEÑAL, dosRaros, mezcla, quita, porEtapa, engarces } = require('../equipo.cjs');
 /* Asistencias desde el acto 4, de más a menos importantes: en mapas caben cuatro y al final, cinco. Las de antes están en equipo.cjs. Pocos animales grandes empalan, y el enjambre cobra los empalamientos.
    En una horda sobran golpes que empalan y faltan golpes que cobren: ahí empala el enjambre y cobra la horda. El enjambre no se separa de su presa, así que Área concentrada no le hace fallar */
 const GARRA = ['Feeding Frenzy II', 'Rage III', 'Impale', 'Brutality II', 'Heavy Swing'], HORDA = ['Feeding Frenzy II', 'Rage III', 'Brutality II', 'Heavy Swing', 'Heft'];
@@ -40,10 +40,10 @@ const ejercito = ({ grueso, antes = grueso, ofrenda, solos }) => e => {
   const t = e === 'campana' ? antes : grueso;
   return [{ t: 'enjambre', sop: engarces(e, SOP[t] === HORDA ? SOP.empala : SOP.enjambre, 'enjambre') }, { t: 'lobos', sop: engarces(e, SOP.lobos, 'lobos') }, ...(solos ? [] : [{ t: 'acometida', sin: ['Trenchtimbre', 'cetro'], sop: engarces(e, SOP.acometida, 'acometida') }]), ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []), { t, n: 'resto', sop: engarces(e, SOP[t], t) }];
 };
-const build = o => ({ clase: 'Druid', o, con: x => build({ ...o, ...x }), perfil: {}, ...ARBOL[o.asc], equipo: etapa(e => ({ ...[ASC[o.asc](e), enemigo(e, o), ...(o.solos ? [] : [talisman(e)])].reduce(mezcla, base(e, o)), plan: ejercito(o)(e) })) });
+const build = o => ({ clase: 'Druid', o, con: x => build({ ...o, ...x }), perfil: {}, ...ARBOL[o.asc], equipo: etapa(e => ({ ...dosRaros(e, [ASC[o.asc](e), enemigo(e, o), ...(o.solos ? [] : [talisman(e)])].reduce(mezcla, base(e, o)), o), plan: ejercito(o)(e) })) });
 // Las dos hormigas se llaman igual en español. La del acto 6 (Serrated Vermin) es la hermana mayor de la del acto 3 (Nettle Ant). El Enjambre de plaga del acto 2 pega como la Avispa abrumadora del 4
 const EJERCITOS = { 'druida-hormiguero': { grueso: 'picadora', antes: 'hormiga' }, 'druida-jauria': { grueso: 'saqueador' }, 'druida-nube': { grueso: 'avispon', antes: 'plaga' } };
-const con = asc => Object.fromEntries(Object.entries(EJERCITOS).map(([id, x]) => [id, build({ asc, variantes: { ofrenda: { ofrenda: 1 }, temporal: { temporal: 1 }, solos: { solos: 1 } }, ...x })]));
+const con = asc => Object.fromEntries(Object.entries(EJERCITOS).map(([id, x]) => [id, build({ asc, variantes: { ofrenda: { ofrenda: 1 }, temporal: { temporal: 1 }, solos: { solos: 1 }, agarre: { agarre: 1 } }, ...x })]));
 module.exports = {
   SOP, build, builds: con('chaman'),
   // Los mismos ejércitos con el Oráculo: solo sirven para buscar su árbol y comparar

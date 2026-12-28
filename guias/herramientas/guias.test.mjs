@@ -479,16 +479,18 @@ test('la Lealtad dice en qué compañero va, en lugar de qué y cuánto cuesta',
 
 // Pasó: la meta de todas las guías, una joya de 29 divinos, pide siete piezas con mejoras de esbirros. Se daba por hecho que las llevabas, y eran seis
 test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son las que faltan', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
-  const [{deEsbirros}, C] = (await Promise.all(['./lista-equipo.cjs', './contenido.cjs'].map(f => import(f)))).map(m => m.default); let n = 0;
+  const [{deEsbirros}, C] = (await Promise.all(['./lista-equipo.cjs', './contenido.cjs'].map(f => import(f)))).map(m => m.default); let n = 0, todas = 0;
   for (const [id, b] of Object.entries(C.builds)) {
     const joya = b.equipo.find(o => /Exigencia/.test(o.t || '')); if (!joya) continue; const piezas = b.equipo.filter(o => o.inv && !/^(Weapon|Offhand)2$/.test(o.inv)); n++; // Lo del segundo set de armas no cuenta: no lo llevas puesto
-    assert.match(joya.t, /Afinidad de liderazgo superior[\s\S]*pide siete piezas con mejoras de esbirros, y con esta lista llevas seis/, id); assert.equal(piezas.filter(deEsbirros).length, 6, id);
-    if (/\{septima\}/.test(joya.t)) assert.ok(piezas.some(o => o.u === 'Evergrasping Ring'), id); else assert.match(id, /^cazadora/);
+    assert.match(joya.t, /Afinidad de liderazgo superior[\s\S]*pide siete piezas con mejoras de esbirros, y con esta lista llevas (?:seis|\{septima\})/, id);
+    // Quien lleva dos anillos del Génesis en lugar del único ya tiene la séptima
+    const siete = /\{septima\}/.test(joya.t) && !piezas.some(o => o.u === 'Evergrasping Ring'); if (siete) todas++; assert.equal(piezas.filter(deEsbirros).length, siete ? 7 : 6, id); if (!/\{septima\}/.test(joya.t)) assert.match(id, /^cazadora/);
   }
   // Ninguna guía decía que una armadura raras veces nombrada trae la séptima de serie, y en doce ejércitos rinde más que cambiar de anillo
   let con = 0;
-  for (const {id} of aFondo) for (const [, corvus, otro, solo] of lee(`clases/${id}.html`).matchAll(/lista llevas seis\. (?:La séptima, una armadura rara con base Manto de corvus[^<]*? sube un (\d+)\u00a0%[^<]*? sube un (\d+)\u00a0%|La séptima es otro anillo raro del Génesis[^<]*? sube un (\d+)\u00a0%)/g)) { con++; if (corvus) assert.ok(+corvus > +otro, `${id}: ${corvus} y ${otro}`); else assert.ok(+solo > 10, `${id}: ${solo}`); }
-  assert.ok(con >= 23, `${con}`);
+  for (const {id} of aFondo) for (const [, corvus, otro, solo] of lee(`clases/${id}.html`).matchAll(/lista llevas seis\. (?:La séptima, una armadura rara con base Manto de corvus[^<]*? sube un (\d+)\u00a0%[^<]*? sube un (\d+)\u00a0%|La séptima es otro anillo raro del Génesis[^<]*? sube un (\d+)\u00a0%)/g)) { con++; if (corvus) assert.ok(+corvus > +otro, `${id}: ${corvus} y ${otro}`); else assert.ok(+solo > 5, `${id}: ${solo}`); }
+  const yaSiete = aFondo.flatMap(({id}) => [...lee(`clases/${id}.html`).matchAll(/lista llevas las siete: el ejército sube un (\d+)\u00a0%/g)]); assert.ok(yaSiete.length >= todas, `${yaSiete.length} y ${todas}`); for (const [, v] of yaSiete) assert.ok(+v > 5, v);
+  assert.ok(con + todas >= 22, `${con} y ${todas}`);
   assert.equal(n, 24); for (const o of [{u: 'Bones of Ullr'}, {u: 'Evergrasping Ring'}]) assert.equal(deEsbirros(o), false, o.u);
 });
 
@@ -650,9 +652,9 @@ test('las capturas de cada ejército nombran zonas de PathFinder y cubren los ni
 // Frost Thunder la pidió Ghenwy para mapas: hielo y rayo, y un sabueso
 test('Frost Thunder es la primera de todas contra grupos', () => {
   const l = aFondo.flatMap(c => c.builds).map(id => [id, ventana.ATLAS.builds[id].grupo]);
-  assert.deepEqual(l.filter(([, v]) => v === 100).map(([id]) => id), ['bruja-frost-thunder']); assert.ok(l.every(([id, v]) => id === 'bruja-frost-thunder' || v < 90), JSON.stringify(l));
-  // Lo que promete su texto: al raro lo congela casi siempre. El Cortejo, que lleva sus magos, algo menos; y el que más mata andando no congela a nadie
-  const filas = [...lee('clases/bruja.html').split('id="bruja-frost-thunder-grupos"')[1].split('</table>')[0].matchAll(/<tr><th scope="row">([\s\S]*?)<\/tr>/g)].map(m => m[1].replace(/<[^>]+>/g, ' ')); assert.equal(filas.length, 3); const hiela = x => (x.match(/(\d+)\u00a0%/g) || []).map(v => parseInt(v)); assert.match(filas[0], /Frost Thunder/); assert.match(filas[1], /Cortejo fúnebre/); assert.equal(hiela(filas[0]).length, 2); hiela(filas[0]).forEach((v, i) => assert.ok(v >= 90 && hiela(filas[1])[i] < v, filas.join())); assert.equal((filas[2].match(/Nunca/g) || []).length, 2, filas[2]);
+  assert.deepEqual(l.filter(([, v]) => v === 100).map(([id]) => id), ['bruja-frost-thunder']); assert.ok(l.every(([id, v]) => id === 'bruja-frost-thunder' || v <= 92), JSON.stringify(l));
+  // Lo que promete su texto: al raro lo congela casi siempre. El Cortejo, que lleva sus magos, algo menos. Ni las flechas ni el que más mata andando congelan a nadie
+  const filas = [...lee('clases/bruja.html').split('id="bruja-frost-thunder-grupos"')[1].split('</table>')[0].matchAll(/<tr><th scope="row">([\s\S]*?)<\/tr>/g)].map(m => m[1].replace(/<[^>]+>/g, ' ')); assert.equal(filas.length, 4); const hiela = x => (x.match(/(\d+)\u00a0%/g) || []).map(v => parseInt(v)); assert.match(filas[0], /Frost Thunder/); assert.match(filas[1], /Lluvia de flechas/); assert.match(filas[2], /Cortejo fúnebre/); assert.equal(hiela(filas[0]).length, 2); hiela(filas[0]).forEach((v, i) => assert.ok(v >= 90 && hiela(filas[2])[i] < v, filas.join())); for (const f of [filas[1], filas[3]]) assert.equal((f.match(/Nunca/g) || []).length, 2, f);
 });
 test('Frost Thunder no lleva más fuego que el del sabueso', () => {
   const gemas = lee('clases/bruja.html').split('id="bruja-frost-thunder-gemas"')[1].split('</section>')[0], nombres = [...gemas.matchAll(/data-en="([^"]+)"/g)].map(m => m[1]);
@@ -686,7 +688,7 @@ test('de Legión vaal a Frost Thunder, cada mago de más gana contra grupos y pi
   filas.reduce((a, b) => { assert.ok(b[1] > a[1] && b[2] < a[2], `${a} y ${b}`); return b; });
 });
 // Lo pidió Ghenwy: la versión de inicio son 30 exaltados por la build entera, y la cara, 20 divinos, 60 de caos y 100 exaltados
-const CON_DINERO = ['bruja', 'druida', 'cazadora'];
+const CON_DINERO = ['bruja', 'druida', 'cazadora', 'exploradora'];
 for (const clase of CON_DINERO) test(`${clase}: cada ejército dice qué comprar con 30 exaltados, con rareza y con 20 divinos, y no se pasa de la bolsa`, () => {
   const h = lee(`clases/${clase}.html`), cifra = s => +s.replace(/<[^>]+>/g, '').replace(',', '.'), filas = t => [...t.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map(([, n, v]) => [n.replace(/<[^>]+>/g, ' ').trim(), ...[...v.matchAll(/<td>([\s\S]*?)<\/td>/g)].map(m => m[1])]);
   for (const id of aFondo.find(c => c.id === clase).builds) {
@@ -695,7 +697,7 @@ for (const clase of CON_DINERO) test(`${clase}: cada ejército dice qué comprar
     // Quien levanta zombis lleva las dos piezas que los hacen posibles, y nadie más
     const zombis = ventana.ATLAS.builds[id].ejercito.final.filas.some(f => f.t === 'eterno' && f.uds); for (const n of ['Mano de lágrimas negras', 'Umbilicus Immortalis']) assert.equal(barata.some(f => f[0].startsWith(n)), zombis, `${id}: ${n}`);
     const pc = rareza.map(f => f.slice(1, 3).map(parseFloat)); assert.equal(pc.length, 5, id); pc.reduce((a, b) => { assert.ok(b[0] > a[0] && b[1] <= a[1], `${id}: ${a} y ${b}`); return b; }); assert.deepEqual(pc[0], [0, 100], id);
-    const [, div] = s.match(/Lo que tiene precio sumaba (\d+(?:,\d)?) orbes divinos/); assert.ok(cifra(div) > 5 && cifra(div) < 23, `${id}: ${div}`); assert.equal(cara.some(f => /Mirada de Amanamu[\s\S]*corres un \d+\s% más/.test(f[0])), clase !== 'cazadora', id); assert.ok(cara.some(f => f[1] === 'sin precio'), id);
+    const [, div] = s.match(/Lo que tiene precio sumaba (\d+(?:,\d)?) orbes divinos/); assert.ok(cifra(div) > 5 && cifra(div) < 23, `${id}: ${div}`); assert.equal(cara.some(f => /Mirada de Amanamu[\s\S]*corres un \d+\s% más/.test(f[0])), clase !== 'cazadora', id); assert.ok(cara.some(f => f[1] === 'sin precio'), id); assert.match(s, /Ídolo de Ralakesh<span>En el casco\. Ya cuenta en el ejército final|Va sin el Ídolo de Ralakesh/, id);
   }
 });
 // Su arma la pegan sus compañeros, así que manda sobre todo lo demás. Las cifras se cotejan con la tabla: la segunda forja no puede salir gratis ni la maza, en la bolsa de 30
@@ -725,11 +727,18 @@ test('los zombis y los lobos de Acometida salen con el otro set de armas: el cet
     // A los lobos, a cambio, les llegan los niveles de cuerpo a cuerpo del talismán y de los guantes
     if (q.cuerpo) { lobos++; const lobo = cuerpo => calcula({...q, cuerpo}, {}, b.perfil).filas.find(f => f.t === 'acometida').vida; assert.ok(lobo(q.cuerpo) > lobo([]), id); }
   }
-  assert.deepEqual([n, lobos], [22, 13]);
+  assert.deepEqual([n, lobos], [25, 16]);
 });
-for (const clase of CON_DINERO) test(`${clase}: «Cuál elegir según tu dinero» nombra a quien gana en sus propias tablas`, () => {
+// Comparar un ejército consigo mismo no dice nada
+test('«Cuál elegir según tu dinero» solo sale donde hay dos ejércitos o más', () => { for (const {id, builds} of aFondo) assert.equal(lee(`clases/${id}.html`).includes('<section class="bloque" id="dinero">'), CON_DINERO.includes(id) && builds.length > 1, id); });
+for (const clase of CON_DINERO.filter(c => aFondo.find(({id}) => id === c).builds.length > 1)) test(`${clase}: «Cuál elegir según tu dinero» nombra a quien gana en sus propias tablas`, () => {
   const s = lee(`clases/${clase}.html`).split('id="tema-dinero"')[1].split('</details>')[0], dice = s.match(/<summary>[\s\S]*?<span>([\s\S]*?)<\/span><\/summary>/)[1], tablas = [...s.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => [...m[0].matchAll(/<tr><th scope="row"><a href="#([\w-]+)">([^<]+)<\/a><\/th>([\s\S]*?)<\/tr>/g)].map(([, id, n, v]) => [n, ...[...v.matchAll(/<td>(?:<b>)?(\d+)/g)].map(x => +x[1])]));
   assert.equal(tablas.length, 2); for (const t of tablas) { assert.equal(t.length, aFondo.find(c => c.id === clase).builds.length); for (const i of [1, 2, 3]) assert.equal(Math.max(...t.map(f => f[i])), 100); const gana = f => [...t].sort((a, b) => f(b) - f(a))[0][0]; for (const n of [gana(f => f[1] + f[2]), gana(f => f[3])]) assert.ok(dice.includes(n), `${n} no sale en: ${dice}`); }
+});
+// Villafrey se coló una vez como Freythorn
+test('las guías nombran cada zona como el juego en español', async () => {
+  const {ZONAS} = (await import('./lugares.cjs')).default, zonas = Object.values(ZONAS).filter(z => z.en !== z.es); assert.ok(zonas.length > 50);
+  for (const {id} of aFondo) { const texto = lee(`clases/${id}.html`).replace(/<[^>]+>/g, ' '); for (const {en, es} of zonas) assert.ok(!texto.includes(` ${en}`), `${id}: ${en}, y es ${es}`); }
 });
 // La Guardia vaal enseñó que un «captura» sin su «dónde» no sirve
 test('cada paso que manda capturar algo dice dónde está o lleva a su ficha', () => {

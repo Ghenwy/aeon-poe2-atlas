@@ -8,7 +8,8 @@ const SOP = {
   tormenta: ['Overamplification', 'Shock', 'Muster', 'Feeding Frenzy II', 'Controlled Destruction'],
   segador: ['Rage III', 'Muster', 'Feeding Frenzy II', 'Minion Mastery', 'Chaos Attunement'],
   bruto: ['Muster', 'Feeding Frenzy II', 'Minion Mastery', 'Chaos Attunement', 'Cold Attunement'],
-  tirador: ['Muster', 'Feeding Frenzy II', 'Impale', 'Brutality II', 'Heft'],
+  // Con Encadenamiento III cada flecha salta a dos más. Brutalidad II en su sitio da un 7 % más contra uno solo, y un tercio menos contra grupos: ver SUELTOS
+  tirador: ['Muster', 'Feeding Frenzy II', 'Impale', 'Chain III', 'Heft'],
   piromano: ['Muster', 'Feeding Frenzy II', 'Elemental Focus', 'Fire Attunement', 'Multishot II'],
   escarcha: ['Muster', 'Feeding Frenzy II', 'Cold Attunement', 'Heavy Projectiles II', 'Controlled Destruction'],
   guardia: ['Multishot II', 'Muster', 'Feeding Frenzy II', 'Chaos Attunement', 'Minion Mastery'],
@@ -69,7 +70,7 @@ const MALDICION = { desesperacion: 49, debilidad: 59 };
 // arbol: las builds que comparten recorrido de pasivas. Así se cambia de ejército cambiando gemas, sin rehacer el personaje
 // deja: las dos gemas que cuesta menos quitar para llevar el estandarte y el golpe que lo carga
 // variantes: lo que las guías comparan. zombis: el mismo ejército con los de la Mano, en el sitio de su comodín. guardias: con cuatro Guardias sueltas en lugar de una
-const ZOMBIS = { zombis: { con: [...NUCLEO, 'eterno'] } }, CUATRO = ['guardia', 4], AUGURIO = { variantes: { augurio: { augurio: 1 }, ...ZOMBIS } }, CON_GUARDIA = { con: [...NUCLEO, 'guardia'], mapas: [...NUCLEO, 'guardia'], variantes: { ...AUGURIO.variantes, guardias: { con: [...NUCLEO, CUATRO] } } };
+const SUELTOS = { sueltos: { propias: { tirador: SOP.tirador.with(3, 'Brutality II') } } }, ZOMBIS = { zombis: { con: [...NUCLEO, 'eterno'] } }, CUATRO = ['guardia', 4], AUGURIO = { variantes: { augurio: { augurio: 1 }, ...ZOMBIS } }, CON_GUARDIA = { con: [...NUCLEO, 'guardia'], mapas: [...NUCLEO, 'guardia'], variantes: { ...AUGURIO.variantes, guardias: { con: [...NUCLEO, CUATRO] } } };
 // Las granadas tardan un segundo y medio en estallar. Dos Magos de escarcha, en el sitio del Desgarrador suelto y de una Guardia, llenan ese hueco
 const ESCARCHA = ['escarcha', 2, HIELO_Y_RAYO.escarcha], CUATRO_DE_HIELO = ESCARCHA.with(1, 4), CORO = ['clerigo', 'tormenta', 'osamenta'], SIN_BRUTO = ['clerigo', 'tormenta', 'osamenta', 'eterno', ESCARCHA], GUARDIAS = { variantes: { ...AUGURIO.variantes, escarcha: { con: [...NUCLEO, ESCARCHA], mapas: [...NUCLEO, ESCARCHA] } } };
 const build = o => ({ clase: 'Witch', o, con: x => build({ ...o, ...x }), arbol: conMagus(o.asc) ? 'bruja-arbol-infernalista' : 'bruja-arbol-liche', deja: o.deja || ['clerigo', o.grueso === 'bruto' ? 'segador' : 'bruto'], perfil: {}, equipo: etapas('muertos', e => { const a = ASC[o.asc](e), n = a.enemigo || {}, critico = o.augurio && e === 'final' ? { critico: MALICIA.final } : {}; return { ...a, ...(o.electrocutado ? { electrocutado: o.electrocutado(e) } : {}), enemigo: { ...n, siempre: { ...n.siempre, ...critico }, ...(o.mano && e !== 'campana' ? { jefe: { [o.mano]: MALDICION[o.mano] } } : {}) } }; }, ejercito(o)) });
@@ -81,14 +82,14 @@ module.exports = {
     'bruja-tormenta': build({ ...GUARDIAS, asc: 'infernal', grueso: 'guardia', con: [...NUCLEO, 'segador'], mapas: NUCLEO }),
     'bruja-liche': build({ asc: 'liche', grueso: 'guardia', con: [...NUCLEO, 'eterno'], mapas: [...NUCLEO, 'eterno'], campana: ['tormenta', 'osamenta', 'eterno'], mano: 'desesperacion', variantes: { augurio: { augurio: 1 }, suben: { suben: 1 }, escarcha: { con: SIN_BRUTO, mapas: SIN_BRUTO }, solas: { con: [...NUCLEO, 'segador'], mapas: NUCLEO } } }),
     // Alrededor de un jefe no caben todos los Guerreros: doce delante y el resto del Espíritu, en arqueros
-    'bruja-guerreros': build({ asc: 'infernal', grueso: 'tirador', con: [...NUCLEO, 'guardia', ['guerrero', 12, FILA]], mapas: [...NUCLEO, 'guardia', ['guerrero', 9, FILA]], antes: 'guerrero', variantes: { guardias: { con: [...NUCLEO, CUATRO, ['guerrero', 12, FILA]] }, solos: { grueso: 'guerrero', con: [...NUCLEO, 'segador', 'guardia'] }, zombis: { con: [...NUCLEO, 'eterno', ['guerrero', 12, FILA]] } } }),
+    'bruja-guerreros': build({ asc: 'infernal', grueso: 'tirador', con: [...NUCLEO, 'guardia', ['guerrero', 12, FILA]], mapas: [...NUCLEO, 'guardia', ['guerrero', 9, FILA]], antes: 'guerrero', variantes: { ...SUELTOS, guardias: { con: [...NUCLEO, CUATRO, ['guerrero', 12, FILA]] }, solos: { grueso: 'guerrero', con: [...NUCLEO, 'segador', 'guardia'] }, zombis: { con: [...NUCLEO, 'eterno', ['guerrero', 12, FILA]] } } }),
     // Magos de fuego y de hielo detrás de una fila de Guerreros. Sin ella, los mismos magos rinden menos. Dos Guardias en el hueco del Bruto suben el daño y dejan menos tiempo a los grupos
     'bruja-magos': build({ asc: 'infernal', grueso: 'piromano', deja: ['clerigo', 'guardia'], con: [...CORO, ['guardia', 2], CUATRO_DE_HIELO, ['guerrero', 10, FILA]], mapas: [...CORO, ['guardia', 2], ESCARCHA, ['guerrero', 7, FILA]], variantes: { solos: { con: [...CORO, ['guardia', 2], CUATRO_DE_HIELO] }, zombis: { con: [...CORO, 'eterno', CUATRO_DE_HIELO, ['guerrero', 10, FILA]] } } }),
     // La que pidió Ghenwy: magos de hielo y de tormenta, el Magus con Cometa y un sabueso. Contra uno solo pega menos que las demás; contra un grupo, es la que menos deja que te peguen
     'bruja-frost-thunder': build({ asc: 'infernal', grueso: 'escarcha', propias: HIELO_Y_RAYO, calaveras: false, electrocutado: porEtapa(.8, .75, .91), campana: [['tormenta', 2], 'osamenta'], con: ['clerigo', 'bruto', 'osamenta', 'fanatico', ['tormenta', 2]], mapas: ['clerigo', 'osamenta', 'fanatico', ['tormenta', 2]], variantes: { calaveras: { calaveras: true }, zombis: { con: ['clerigo', 'bruto', 'osamenta', 'fanatico', 'eterno', ['tormenta', 2]] } } }),
     'bruja-brutos': build({ variantes: { ...AUGURIO.variantes, guardias: { con: ['clerigo', 'tormenta', 'osamenta', 'segador', CUATRO] }, zombis: { con: ['clerigo', 'tormenta', 'osamenta', 'guardia', 'eterno'] } }, asc: 'infernal', grueso: 'bruto', con: ['clerigo', 'tormenta', 'osamenta', 'segador', 'guardia'], mapas: ['clerigo', 'tormenta', 'osamenta', 'guardia'], antes: 'segador' }),
     'bruja-desgarradores': build({ ...CON_GUARDIA, asc: 'infernal', grueso: 'segador' }),
-    'bruja-tiradores': build({ ...CON_GUARDIA, asc: 'infernal', grueso: 'tirador' }),
+    'bruja-tiradores': build({ ...CON_GUARDIA, asc: 'infernal', grueso: 'tirador', variantes: { ...CON_GUARDIA.variantes, ...SUELTOS } }),
     'bruja-fuego': build({ ...CON_GUARDIA, asc: 'infernal', grueso: 'piromano' }),
     // Zombis que no gastan Espíritu ni caducan, y Guardias con todo el que sobra: lo que más pega a un jefe
     'bruja-zombis': build({ asc: 'infernal', grueso: 'guardia', con: [...NUCLEO, 'eterno'], mapas: [...NUCLEO, 'eterno'], campana: ['tormenta', 'osamenta', 'eterno'], variantes: { augurio: { augurio: 1 }, suben: { suben: 1 } } }),

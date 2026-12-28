@@ -37,6 +37,9 @@ const picada = al => ({ ...nada(), autoCd: golpeDe('BeetleMinion', 'CorpseBeetle
 // Espíritu que reserva cada esqueleto: baja con el nivel de la gema
 /* El Fanático de caos que lanza chispas. Contamos una chispa que acierta una vez cada 1,4 segundos y, cada 10,5, la bola de rayo azul y una de sus cinco chispas. No contamos las que atraviesan a varios ni su golpe de lanza: contra un grupo hace bastante más */
 const chispas = al => { const m = espectro('VaalFlayedSpearLightningUltimatium_'), golpe = k => D.partes(m, al, k)[0].hit * D.OCULTO; return { ...nada(), auto: golpe('VaalZealotLightningSpark') / 1.4, autoCd: (golpe('GSVaalZealotLightningBlast') + golpe('VaalZealotLightningSparkNova')) / 10.5, vida: D.at(D.AL, al) * m.life }; };
+/* La Arquera cultista. A Path of Building le faltan dos de sus ataques, así que salen de su ficha en poe2db. De cada 20 ataques, 11 son flechas; 5, un disparo cada 6 segundos, al 125 % y con tres quintas partes en caos, que atraviesa a todos;
+   y 4, Lluvia tóxica, cada 7,5: dos flechas al 25 % en caos, y dos vainas que entre lo que queman y lo que revientan suman un 30 % de una flecha cada una */
+const arquera = al => { const p = deEsbirro('PictFemaleBow', { espectro: 1 })(al), k = (11 + 5 * 1.25 + 4 * 2 * (.25 + .3)) / 20; return { ...p, auto: p.auto * k, autoCd: 0, golpes: p.golpes * k, golpesCd: 0, ritmoCd: 0 }; };
 const reserva = k => n => D.S[k].levels[Math.max(1, Math.min(40, n))].spiritReservationFlat;
 const FUEGO70 = { fis: .3, fue: .7 }, MUERTO = { muerto: 1, revive: 1 }, CUERPO = { ataque: 1, cuerpo: 1 }, DOMADA = { unico: 1, comp: 1, revive: 1, ...CUERPO, disp: .2, efi: 10 };
 /* calidad: lo que suma la gema al 20 %, sin el efecto que poe2db marca como «Advanced Thaumaturgy»: ese solo lo tiene el Legionario gemita, y son suyos el segundo y tercer proyectil del Pirómano y los cuatro zombis de más. rabia: con furia, los desgarradores ganan un 1 % de daño y un 3 % de velocidad por punto, hasta 30, y la calidad lo sube un 20 %. La furia les llega con Furia III o con su orden.
@@ -67,6 +70,7 @@ const TROPAS = {
   plaga: { es: 'Espectro: Enjambre de plaga', en: 'Spectre: Plague Swarm', coste: 24, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, dps: deEsbirro('PlagueSwarm', { espectro: 1 }) },
   hormiga: { es: 'Espectro: Hormiga picadora del acto 3', en: 'Spectre: Nettle Ant', coste: 24, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: .8, dps: deEsbirro('NettleAntSummoned', { espectro: 1 }) },
   picadora: { es: 'Espectro: Hormiga picadora del acto 6', en: 'Spectre: Serrated Vermin', coste: 32, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: .8, dps: deFicha({ golpe: 1.25, cada: .69 }) },
+  arquera: { es: 'Espectro: Arquera cultista', en: 'Spectre: Cultist Archer', coste: 48, ...MUERTO, ataque: 1, proyectil: 1, critico: 6, disp: .2, calidad: 1.2, tipos: { fis: .62, cao: .38 }, dps: arquera },
   // Más vida y más daño que ningún otro espectro de su precio. Es lento, pero alcanza lejos
   sangre: { es: 'Espectro: Elemental de sangre', en: 'Spectre: Blood Elemental', coste: 58, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: 1.5, dps: deEsbirro('LiquidElementalBlood', { espectro: 1 }) },
   // Un 40 % más de vida y un 15 % más de daño que otros de su precio, pero anda despacio

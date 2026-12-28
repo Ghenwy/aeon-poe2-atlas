@@ -63,7 +63,16 @@ El muro saca hasta dos calaveras, quema lo que lo pisa y da fuego a los proyecti
 
 Para un Tirador esqueleto son un 19 % más de daño por flecha con las dos gemas a nivel 14, y un 14 % a nivel 20. [Cálculo] Pide el muro al nivel de tus tiradores, así que gasta más maná. Cuántas flechas lo cruzan solo se ve en partida. [Jugando]
 
-### 4. Gemas corregidas
+### 4. Flechas que saltan
+
+| | |
+|---|---|
+| Qué pasa | Con Encadenamiento III la flecha de un Tirador esqueleto salta a dos enemigos más. El primer golpe es entero, y los que salta hacen un 40 % menos. [Dato] |
+| Qué da | En Lluvia de flechas, a un grupo le queda alrededor de un tercio menos de tiempo para pegarte que con Brutalidad II en ese hueco. Contra uno solo pierdes un 7 %. [Cálculo] |
+| Si fallara | Si solo saltara a uno, seguiría entre las tres que mejor limpian grupos de la Bruja. [Cálculo] |
+| Lo que no compensa | Cambiar por Tiradores los Magos de escarcha de Cortejo fúnebre: limpian igual, pero no congelan. Y Perforar III, porque una flecha recta coge a menos en un grupo abierto. [Cálculo] |
+
+### 5. Gemas corregidas
 
 Frenesí voraz II ya no vale en Enjambre voraz. Pide esbirros que puedan recibir daño, y desde el 1.0.1 el enjambre ya no cuenta como uno de ellos. [Dato] Las guías llevan ya las asistencias que mejor salen en el cálculo.
 
@@ -97,8 +106,9 @@ Una gema que casi todos usan para otra cosa. Va en el segundo set de armas, como
 | Sus niveles | La gema es de esbirro y de cuerpo a cuerpo, así que le llegan los niveles de las dos. Un talismán da hasta +5 y unos guantes, hasta +2. [Dato] |
 | Marca y maldición | Caben las dos a la vez, así que no estorba a Desesperación. Sí sustituye a otra marca. Así lo cuenta Path of Building |
 | Qué gana la Cazadora | Con lobos y señal, un 10 % más andando y entre un 33 y un 37 % más contra jefes. Además la cobran la Majestad grabada y la Efigie de Sylvan. [Cálculo] |
-| Qué gana el Druida | Con lobos y señal, entre un 14 y un 30 % más andando y entre un 20 y un 55 % más contra jefes. Contamos un 36 de los 45, por lo que se tarda en cambiar de set, y que tienes ocho lobos de cada diez. [Cálculo] |
-| Qué ganan los demás, solo con la señal | Contra un jefe: la Bruja, entre un 17 y un 19 % más, porque deja el Clérigo para hacerle hueco; Guerrero, un 22; Exploradora, un 23; Hechicera y Mercenario, un 24, y el Monje, un 28. [Cálculo] |
+| Qué gana el Druida | Con lobos y señal, entre un 14 y un 28 % más andando y entre un 20 y un 55 % más contra jefes. Contamos un 36 de los 45, por lo que se tarda en cambiar de set, y que tienes ocho lobos de cada diez. [Cálculo] |
+| Qué gana la Exploradora | Con lobos y señal, un 23 % más andando y un 51 % más contra jefes. [Cálculo] |
+| Qué ganan los demás, solo con la señal | Contra un jefe: la Bruja, entre un 17 y un 19 % más, porque deja el Clérigo para hacerle hueco; Guerrero, un 21; Hechicera, un 23; Mercenario, un 24, y el Monje, un 28. [Cálculo] |
 | Quién la lleva | 7.598 personajes de poe.ninja el 27-12-2026. 218 van también con un Enjambre voraz, y 37 le ponen asistencias para los lobos |
 
 En qué set va activada la gema, y qué pasa con la tropa al cambiar, solo se sabe jugando. Varios hilos del foro oficial, de antes de la 1.0, cuentan que los lobos se van si está en uno solo y se quedan si está en los dos. [Jugando]
@@ -149,6 +159,18 @@ Es la base de sus [dos ejércitos](clases/cazadora.html). Nada de esto se lanza,
 | Marohi Erqi con Dedos de árbol, desde nivel 60 | 752 | 55 exaltados | · | 268 |
 
 El precio de las forjas es comprando todo el verisium. Farrow regala 300 al abrir el yunque, y la primera pide 225. Marea creciente, un talismán de dos manos y un exaltado, presta 367 y deja usar Acometida sin cambiar de arma, pero te quedas sin cetro: gana al Timbre entre el 52 y el 59, y pide 60 de Fuerza.
+
+## Exploradora: arqueras que mandan arqueras
+
+La marabunta tiene un segundo cuerpo para mapas: las Arqueras cultistas de Freythorn, en el sitio de las hormigas. El árbol y el equipo son los mismos.
+
+| | |
+|---|---|
+| Qué tiran | De cada 20 ataques, 11 flechas normales; 5 disparos al 125 %, con tres quintas partes en caos, que atraviesan a todos, y 4 Lluvias tóxicas: dos flechas y dos vainas cada una. Sale de sus esperas, 6 y 7,5 segundos, en su ficha de [poe2db](https://poe2db.tw/us/Cultist_Archer). [Dato] |
+| Desde dónde | Hasta 65 de distancia, contra los 10 de quien pelea cuerpo a cuerpo. No tienen que llegar: por eso ganan en grupos. [Dato] |
+| La asistencia que lo cambia | Perforar III: las flechas normales también atraviesan a todos, con un 20 % menos por cada uno. [Dato] |
+| Lo que se gana y se pierde | Con el ejército terminado, a un grupo le queda un 27 % menos de tiempo, y eso contra hormigas con daño colateral. En los primeros mapas, lo mismo. Contra uno solo, un 39 % menos de daño. [Cálculo] |
+| Cuántas caben | Ocho al final, a 48 de Espíritu cada una. Mezclar unas pocas con las hormigas no suma nada: cuanto se gana en grupos se pierde en lo demás. [Cálculo] |
 
 ## Hechicera: un genio que encadena y escarabajos que se alimentan solos
 
@@ -203,10 +225,10 @@ Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los soldados 
 
 | Ejército | Contra jefes | Andando |
 |---|---|---|
-| Druida | De un 39 a un 42 % más | De un 3 a un 4 % menos |
+| Druida | De un 38 a un 41 % más | De un 3 a un 4 % menos |
 | Cazadora | De un 38 a un 40 % más | Igual en El zoo, un 1 % menos en El gorila |
-| Exploradora | Un 36 % más | Un 7 % menos |
-| Hechicera | De un 25 a un 26 % más | Un 7 % menos |
+| Exploradora | Un 37 % más | Un 5 % menos |
+| Hechicera | Un 24 % más | Un 7 % menos |
 | Mercenario, La cohorte | Un 19 % más | Un 7 % menos |
 | Bruja | De un 13 a un 27 % más | De un 7 a un 11 % menos |
 
@@ -237,13 +259,14 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 |---|---|
 | Bruja, Maga de sangre | **Dominar**: maldices una zona y lo que muere dentro se levanta de tu lado 15 segundos, hasta 12 monstruos. Contra un jefe solo no da nada |
 | Bruja, con espectros físicos | **Empalar**: un espectro empala y el enjambre lo revienta. Cada golpe extraído de un enemigo envenenado salpica alrededor, y el enjambre envenena siempre. El que empala no puede extraer, así que hacen falta los dos. Es la base de la build actual de FIDISTI |
-| Exploradora | **Arco Periferia**: al golpear enemigos quemados, helados o electrizados salen hasta 8 enjambres azmerianos. Marcan al objetivo y todo lo que le pega, también tus otros esbirros, gana hasta un 20 % |
+| Mercenario, Cazador de brujas | **Inquisición ferviente con Atadura solemne**: la ascendencia hace que un 10 % de los enemigos que matas, o un 20 % si son no muertos o demonios, estallen por toda su vida máxima. Los guantes, que costaban 2 exaltados el 27-12-2026, cuentan como tuyas las muertes de quien sea en tu presencia. Con granadas apenas se nota, entre un 1 y un 3 % menos de tiempo, porque caen todas a la vez. Falta medirlo con tropas que maten de uno en uno |
 | Quien dé muchas órdenes | **Una marca de sangre en el cetro**: siempre sale de un 20 a un 30 % más de efecto de Titiritero. A nuestros ejércitos de ahora no les cambia nada, porque mandan poco |
 
 ## Descartados
 
 | Combo | Por qué no |
 |---|---|
+| Heraldos con Atadura solemne | Los guantes cuentan como tuyas las muertes de tus esbirros, pero el de hielo, el de rayo y el de ceniza piden que mates con un ataque tuyo, y pegan con tu arma. El de sangre reparte un 15 % de lo que el enemigo haya sangrado: aquí nadie sangra. El de plaga solo reparte venenos. [Dato] |
 | Una maza con marca de sangre | Levanta una Roca escurridiza con cada mazazo, y con el nivel de tus esbirros. [Dato] Pero una maza rara ocupa el sitio del Timbre de trinchera: contra jefes sale igual, y andando se pierde un quinto. [Cálculo] |
 | El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita un 30 % de lo que el ejército mata andando en mapas y un 42 % al final. [Cálculo] |
 | El liche nonato con Su severa orden | Un no muerto raro que pega un 5 % más por cada no muerto que lleves. Mismo problema: la mitad menos. [Cálculo] |
@@ -267,6 +290,8 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 7. Con el Equilibrio de Mórrigan, mira el daño en la gema de una bestia con el Timbre en la mano y con otra arma. ¿Sube un 60 % de la diferencia entre las dos? ¿Cuenta también el frío de Corriente traicionera?
 8. Apunta el daño físico de Garras de la tiranía antes y después de cada forja. ¿El modificador sigue igual o se vuelve a tirar?
 9. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
+10. Con Encadenamiento III, ¿las flechas del Tirador esqueleto saltan a dos más?
+11. Con Arqueras cultistas, ¿desde qué distancia tiran y a cuántos atraviesa cada flecha en un grupo?
 
 ## Para quien mantiene las guías
 
