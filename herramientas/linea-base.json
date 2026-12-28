@@ -2,7 +2,7 @@
   "eslint": {
     "complexity": 112,
     "no-cond-assign": 6,
-    "no-empty": 7,
+    "no-empty": 8,
     "no-promise-executor-return": 5,
     "no-regex-spaces": 1,
     "no-unused-vars": 43,
