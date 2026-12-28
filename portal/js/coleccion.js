@@ -505,7 +505,7 @@
     b.type="button";
     b.dataset.id=id;
     // El nombre que oye un lector de pantalla lleva dentro lo que se ve escrito en el botón: quien maneja la página con la voz dice eso
-    b.setAttribute("aria-label",(f.nombre.toLowerCase().includes(f.corto.toLowerCase())?"":f.corto+", ")+f.nombre+" · "+f.tipo);
+    b.setAttribute("aria-label",((f.nombre+" · "+f.tipo).toLowerCase().includes(f.corto.toLowerCase())?"":f.corto+", ")+f.nombre+" · "+f.tipo);
     b.innerHTML=`<img loading="lazy" src="img/legion/retrato-${id}.webp" width="300" height="170" alt=""><span>${f.corto}</span>`;
     b.onclick=evento=>{
       if (id!==clave) elegir(id);

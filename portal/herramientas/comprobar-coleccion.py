@@ -39,6 +39,8 @@ def comprobar_coleccion(t, reducido):
     assert sorted(b.get_attribute('data-id') for b in retratos.all()) == sorted(POSES)
     # Quien maneja la página con la voz dice lo que ve escrito: el nombre que oye un lector de pantalla tiene que llevarlo dentro
     assert not (sin := t.evaluate("[...document.querySelectorAll('#retratos button')].filter(b => !b.getAttribute('aria-label').toLowerCase().includes(b.textContent.trim().toLowerCase())).map(b => b.dataset.id)")), sin
+    # Y se le pone delante solo cuando el nombre no lo decía: si ya lo dice, se oiría dos veces
+    assert not (doble := t.evaluate("[...document.querySelectorAll('#retratos button')].filter(b => { const v = b.textContent.trim().toLowerCase(), n = b.getAttribute('aria-label').toLowerCase(); return n.startsWith(v + ', ') && n.slice(v.length + 2).includes(v); }).map(b => b.dataset.id)")), doble
     for b in retratos.all():
         clave = b.get_attribute('data-id')
         b.click()
@@ -288,6 +290,8 @@ with sync_playwright() as p:
                 t.on('pageerror', lambda e: fallos.append(str(e)))
                 # Al recargar se corta lo que estaba a medias, y eso no es un fallo
                 t.on('requestfailed', lambda r: None if any(x in (r.failure or '').lower() for x in ('abort', 'cancel')) else fallos.append(r.url))
+                # Lo que se sirve por HTTP no falla al pedir un archivo que falta: llega una respuesta que dice que no está
+                t.on('response', lambda r: fallos.append(f'{r.status} {r.url}') if r.status >= 400 else None)
                 t.goto(f'http://127.0.0.1:{servidor.server_port}/404.html' if pagina == 'portal/404.html' else (portal.parent / pagina).as_uri(),wait_until='load')
                 t.evaluate('document.fonts.ready')
                 if usar:
