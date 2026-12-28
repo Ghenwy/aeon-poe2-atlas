@@ -1,14 +1,14 @@
 # Cómo se publica
 
-`main` es lo que ve todo el mundo y está protegida: solo entra una propuesta de cambios con sus comprobaciones en verde. Cada hilo trabaja en su rama y en su carpeta de trabajo, y un solo hilo une y publica. En la web entra sin preguntar lo que pasa las pruebas y el control de privacidad. Una versión nueva del programa de Windows se le enseña antes a Ghenwy.
+`main` es lo que ve todo el mundo. El trabajo diario se guarda en la rama local `trabajo` y no sale del PC hasta que Ghenwy lo pide.
 
 ## Subir un cambio
 
 1. Guarda el trabajo en commits con una idea cada uno y el mensaje en inglés: `type(scope): description`.
 2. Pasa `npm test` y el [control de privacidad](privacidad.md#antes-de-subir).
 3. Actualiza [Cambios](../CHANGELOG.md) si lo nota quien usa AEON, y la [bitácora](../bitacora.md) si has tomado una decisión.
-4. Sube tu rama y avisa a quien publica. Lo que va junto en una versión de la web se reúne en `trabajo` y sale de ahí en una propuesta de cambios hacia `main`. Un cambio que no depende de los demás puede ir en su propia propuesta.
-5. Lee la lista de archivos completa en GitHub y espera a la revisión automática. Contesta cada comentario y márcalo como resuelto: `main` no deja unir con comentarios abiertos.
+4. Sube la rama y abre una propuesta de cambios hacia `main`. Lee la lista de archivos completa en GitHub.
+5. Espera a la revisión automática. Contesta cada comentario y márcalo como resuelto: `main` no deja unir con comentarios abiertos.
 6. Con las comprobaciones en verde, únela con un commit de unión y vuelve a poner `trabajo` a la altura de `main`.
 
 `gh pr` no sabe marcar un comentario de revisión como resuelto. Se hace así, con el número de la propuesta y el identificador que da la primera orden:
