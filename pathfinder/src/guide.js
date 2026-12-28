@@ -3,12 +3,13 @@ const $=id=>document.getElementById(id);
 const {atlas,goals,types,critical}=Act1;
 const {statuses,defaults,mend,forward,warnings,suggest}=Campaign;
 const invoke=window.__TAURI__?.core?.invoke;
-const storageKey='aeon-campaign-act1-v1', copyKey=storageKey+'-copia';
+const storageKey='aeon-campaign-act1-v1';
 let profiles=[{name:'Bruja',...defaults()},{name:'Duelista',...defaults()}];
 let active=0, unavailable=false, detected=null;
 let follow=false, epoch=0, timer, globalKey=false;
 const current=()=>profiles[active];
-const message=text=>{$('alert').textContent=text;$('alert').hidden=!text;};
+// The button to start over goes with the one warning that explains it.
+const message=(text,restart=false)=>{$('alert').textContent=text;$('alert').hidden=!text;$('restart').hidden=!restart;};
 function element(tag,text,css){
   const node=document.createElement(tag);
   if(text!=null)node.textContent=text;
@@ -21,13 +22,19 @@ function button(label,action){
   return node;
 }
 let storedProgress, readable=true, mended=false;
+// What is about to be written over is kept aside first, each time under a key of its own: no copy takes the place of another.
+const keep=()=>localStorage.setItem(storageKey+'-copia-'+Date.now(),storedProgress);
 function load(){
+  // Starting over is offered only when what was saved cannot be read. If it is the page that fails, nothing is wrong with it.
+  let unreadable=false;
   try{
     storedProgress=localStorage.getItem(storageKey);
     if(storedProgress===null)return;
+    let data=null;
+    try{data=JSON.parse(storedProgress);}catch{/* Not even JSON: there is nothing to mend. */}
     // A zone or a kind of step that no longer exists takes its default. The marks stay.
-    const data=mend(JSON.parse(storedProgress));
-    if(!data)throw Error();
+    data=mend(data);
+    if(!data){unreadable=true;throw Error();}
     // Upgrade alpha.2 preferences without resetting journal entries.
     profiles=data.profiles.map(p=>({...p,scope:p.scope==='act'?'act':'zone',sort:p.sort==='near'?'near':'priority',
       visited:Array.isArray(p.visited)?p.visited.filter(id=>Areas.ids.includes(id)):[],
@@ -40,22 +47,22 @@ function load(){
     active=data.active;
     if(data.mended){
       mended=true;
-      announce('Parte del progreso guardado ya no valía en esta versión. Se ha puesto al día y lo marcado se conserva.');
+      announce('Parte del progreso guardado ya no valía en esta versión. Se ha puesto al día'+
+        (data.lost?', pero alguna marca no se ha podido conservar: lo que había queda en una copia.':' y lo marcado se conserva.'));
     }
   }catch{
     readable=false;
     // What could not be read stays where it is until the player asks to start over.
-    const kept=typeof storedProgress==='string';
-    $('restart').hidden=!kept;
-    message('No se pudo recuperar el progreso local. Se conserva la copia anterior. Los cambios solo durarán esta sesión'+(kept?', salvo que empieces de cero.':'.'));
+    message('No se pudo recuperar el progreso local. Se conserva la copia anterior. Los cambios solo durarán esta sesión'+(unreadable?', salvo que empieces de cero.':'.'),unreadable);
   }
 }
 $('restart').onclick=()=>{
-  try{localStorage.setItem(copyKey,storedProgress);}
+  try{keep();}
   catch{message('Sin almacenamiento local. El progreso solo durará esta sesión.');return;}
   readable=true;
-  $('restart').hidden=true;
-  message('Empiezas de cero. Lo que había guardado queda en una copia, por si hace falta recuperarlo.');
+  // No longer a warning: what the page says next has to be seen.
+  message('');
+  announce('Empiezas de cero. Lo que había guardado queda en una copia, por si hace falta recuperarlo.');
   save();
 };
 function save(){
@@ -66,7 +73,7 @@ function save(){
       return;
     }
     // The first save after a repair writes over what was there, so that is kept aside.
-    if(mended){localStorage.setItem(copyKey,storedProgress);mended=false;}
+    if(mended){keep();mended=false;}
     const encoded=JSON.stringify({profiles,active});
     localStorage.setItem(storageKey,encoded);
     storedProgress=encoded;

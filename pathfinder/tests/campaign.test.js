@@ -175,9 +175,9 @@ test('The confirmed fragment activates a return via the cemetery without complet
 });
 // Saved progress outlives the data it was saved with: a zone gets renamed, a kind of step goes away.
 const saved=fields=>({name:'Bruja',...defaults(),...fields});
-test('a saved zone that no longer exists takes the first one and keeps every mark',()=>{
-  const {profiles,active,mended}=mend({profiles:[saved({zone:'gone',status:{crow:'done',lute:'skip'},caught:['wolf'],kind:'witch'})],active:0});
-  assert.equal(mended,1);
+test('a saved zone that no longer exists takes the default one and keeps every mark',()=>{
+  const {profiles,active,mended,lost}=mend({profiles:[saved({zone:'gone',status:{crow:'done',lute:'skip'},caught:['wolf'],kind:'witch'})],active:0});
+  assert.deepEqual([mended,lost],[1,0]);
   assert.equal(active,0);
   assert.equal(profiles[0].zone,defaults().zone);
   assert.deepEqual(profiles[0].status,{crow:'done',lute:'skip'});
@@ -186,13 +186,17 @@ test('a saved zone that no longer exists takes the first one and keeps every mar
 });
 test('each damaged field takes its default and the rest stays',()=>{
   const broken=saved({filter:['story','gone'],limit:4,mode:'fast',target:'gone',status:{crow:'done',lute:'burnt',count:7},visited:['bank']});
-  const {profiles:[p],mended}=mend({profiles:[broken],active:0});
+  const {profiles:[p],mended,lost}=mend({profiles:[broken],active:0});
   assert.deepEqual(p.filter,['story']);
   assert.deepEqual([p.limit,p.mode,p.target],[defaults().limit,defaults().mode,defaults().target]);
   assert.deepEqual(p.status,{crow:'done'});
   assert.deepEqual(p.visited,['bank']);
   assert.equal(mended,5);
-  assert.deepEqual(mend({profiles:[saved({filter:'all',status:['done']})],active:0}).profiles[0],saved({}));
+  // A mark in a state this version does not know cannot be shown: the page has to say that it is not here.
+  assert.equal(lost,2);
+  const unreadable=mend({profiles:[saved({filter:'all',status:['done']})],active:0});
+  assert.deepEqual(unreadable.profiles[0],saved({}));
+  assert.equal(unreadable.lost,1);
 });
 test('a profile without a name gets one, what is not a profile goes, and the active one follows',()=>{
   const second=saved({name:'Duelista',status:{crow:'done'}}),nameless=saved({status:{lute:'done'}});
@@ -206,7 +210,7 @@ test('a profile without a name gets one, what is not a profile goes, and the act
 });
 test('healthy progress comes back as it was',()=>{
   const data={profiles:[saved({status:{crow:'done'},filter:[]}),saved({name:'Duelista',zone:'manor',limit:5,mode:'focus'})],active:1};
-  assert.deepEqual(mend(JSON.parse(JSON.stringify(data))),{...data,mended:0});
+  assert.deepEqual(mend(JSON.parse(JSON.stringify(data))),{...data,mended:0,lost:0});
 });
 test('nothing that can be read gives nothing',()=>{
   for(const data of [null,7,'x',[],{},{profiles:{}},{profiles:[]},{profiles:[7,'x',null,[saved({})]]}])assert.equal(mend(data),null,JSON.stringify(data));

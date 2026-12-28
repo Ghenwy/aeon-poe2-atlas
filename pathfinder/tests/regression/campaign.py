@@ -52,7 +52,7 @@ class Campaign(unittest.TestCase):
         p.select_option("#zone", "clear")
         saved = json.loads(self.saved())["profiles"][0]
         self.assertEqual([saved["status"], saved["zone"]], [{"spirit": "done"}, "clear"])
-        self.assertEqual(p.evaluate("key => localStorage.getItem(key)", KEY + "-copia"), original)
+        self.assertEqual(p.evaluate("prefix => Object.keys(localStorage).filter(key => key.startsWith(prefix)).map(key => localStorage.getItem(key))", KEY + "-copia-"), [original])
 
     def test_stale_tab(self):
         p = self.page

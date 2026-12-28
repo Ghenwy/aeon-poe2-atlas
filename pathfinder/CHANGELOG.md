@@ -7,8 +7,9 @@ Ya en la web. Al programa llega con la próxima versión.
 ### 28-12-2026 · El progreso guardado ya no se pierde por un dato que deja de existir
 
 - Si una zona o un tipo de paso guardado deja de existir en una versión nueva, PathFinder pone ese dato al día y **conserva todo lo marcado**. Antes rechazaba el progreso entero y no volvía a guardar nada.
-- Lo que había guardado antes del arreglo queda en una copia, en el mismo almacén del navegador o del programa.
-- Si el progreso no se puede leer de ninguna manera, sale el botón **Empezar de cero**. Guarda copia de lo anterior y no pierde lo que hayas marcado en esa sesión.
+- Una marca en un estado que esa versión no conoce no se puede enseñar. Entonces el aviso lo dice, en lugar de dar por conservado lo que no se ve.
+- Lo que había guardado antes del arreglo queda en una copia, en el mismo almacén del navegador o del programa. Cada copia va aparte: ninguna pisa a otra.
+- Si el progreso no se puede leer de ninguna manera, sale el botón **Empezar de cero**. Guarda copia de lo anterior y no pierde lo que hayas marcado en esa sesión. Si lo que falla es la página y no lo guardado, el botón no sale.
 
 ### 28-12-2026 · Los enlaces de las mejoras permanentes vuelven a abrir
 

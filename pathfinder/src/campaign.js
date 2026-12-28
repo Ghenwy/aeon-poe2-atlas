@@ -36,17 +36,19 @@ const Campaign=(()=>{
   const defaults=()=>({zone:'hunt',status:{},filter:Object.keys(types),scope:'zone',sort:'priority',mode:'explore',limit:3,target:'spirit',visited:[],proof:{}});
   // Saved progress outlives the data it was saved with. Each profile keeps what still holds
   // and takes the default for the rest; fields this version does not know stay as they were.
-  // Null when nothing can be read.
+  // lost counts the marks that cannot be kept: a state that this version does not know, or
+  // marks that are not states at all. Null when nothing can be read.
   function mend(data){
     if(!data||!Array.isArray(data.profiles))return null;
     const base=defaults(),profiles=[];
-    let mended=0,active=0;
+    let mended=0,lost=0,active=0;
     const or=(fine,value,fallback)=>fine?value:(mended++,fallback);
     data.profiles.forEach((p,i)=>{
       if(!p||typeof p!=='object'||Array.isArray(p)){mended++;return;}
       const filter=Array.isArray(p.filter)?p.filter.filter(k=>Object.hasOwn(types,k)):base.filter;
       const plain=p.status&&typeof p.status==='object'&&!Array.isArray(p.status);
       const status=Object.fromEntries(Object.entries(plain?p.status:{}).filter(([,k])=>Object.hasOwn(statuses,k)));
+      lost+=plain?Object.keys(p.status).length-Object.keys(status).length:p.status===undefined?0:1;
       if(i===data.active)active=profiles.length;
       profiles.push({...p,
         name:or(typeof p.name==='string',p.name,'Personaje '+(profiles.length+1)),
@@ -57,7 +59,7 @@ const Campaign=(()=>{
         target:or(goals.some(g=>g.id===p.target),p.target,base.target),
         status:or(plain&&Object.keys(status).length===Object.keys(p.status).length,status,status)});
     });
-    return profiles.length?{profiles,active,mended}:null;
+    return profiles.length?{profiles,active,mended,lost}:null;
   }
   const outstanding=(s,g)=>!['done','skip','na'].includes(s.status[g.id]);
   function unmet(s,g){return g.requires.filter(id=>!['done','na'].includes(s.status[id])).map(id=>entries[id]);}
