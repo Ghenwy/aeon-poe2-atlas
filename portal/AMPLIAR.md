@@ -4,7 +4,7 @@ La identidad visual se cerró el 24-12-2026. Esto explica cómo ampliarla sin qu
 
 ## Antes de modelar, mira la criatura del juego
 
-Los primeros sabuesos y constructos se inventaron y hubo que rehacerlos. Busca capturas y apunta silueta, postura, material y de dónde sale la luz. Sirven las fichas de PoE2DB y la serie «Minion Compendium» de YouTube, que dedica un vídeo a cada esbirro.
+Los primeros sabuesos y constructos se inventaron y hubo que rehacerlos. Busca capturas y apunta silueta, postura, material y de dónde sale la luz. Sirven las fichas de PoE2DB, la serie «Minion Compendium» de YouTube, que dedica un vídeo a cada esbirro, y la [base de datos de Gaming with DaOpa](https://gamingwithdaopa.ellatha.com/poe2/wiki/monsters/), que enseña el modelo de cada monstruo. Con el nombre no basta: el Tirador maraketh es una arquera con un tocado altísimo.
 
 Se imita la silueta y el tono. No se copian mallas, texturas, iconos ni ilustraciones de GGG, y las capturas de referencia no se guardan en el repositorio.
 
@@ -27,6 +27,8 @@ Desde la raíz, `node portal/herramientas/cobertura.cjs` cuenta qué tropas de l
 | Persona de carne con oro y plumas | `vaal.py` | Penachos pluma a pluma, collar y faldar de placas que se ajustan al cuerpo, paño con cenefa y flecos |
 | Guerrero pintado o desollado | `orok.py` o `fanatico.py`, que también es el portaestandarte | `atleta()`, de `carne.py`, pone el cuerpo. `piel_pintada()` cuartea el barro donde diga `pinta()`, y `fibras()` peina el músculo a lo largo de cada haz |
 | Alguien con máscara y arco | `cultista.py` | Un cráneo de ciervo con su cornamenta, manto de plumas sobre los hombros, polainas de pelo y las vainas del suelo |
+| Alguien con armadura de discos y ropa bordada | `maraketh.py` | `monedas()` cose los discos uno a uno, `pliega()` hace fajas y velos, y `borda()` pone el dibujo sobre la tela. Trae el arco, el carcaj y los torbellinos de arena |
+| Encapuchado con jirones y garras | `carcelero.py` | `Jirones` cuelga las tiras de tela por capas. Trae la capucha con su hebilla, las uñas largas, el manojo de llaves y la onda del suelo |
 | Insecto grande o cangrejo | `cosechador.py` o `cangrejo.py` | Caparazón con manchas y surcos, ojos de celdillas, alas con nervios y púas por miles. Las patas, las placas y las hoces con dientes son de `bestia.py` |
 | Insecto con alas que vuela | `avispon.py` | Cola en anillos con la luz entre uno y otro, pelusa y cuatro alas con `ala()`, de `bestia.py`, que también valen rotas |
 | Alguien consumido, con saco y harapos | `subordinado.py` | Un saco cosido por cabeza, vendas, calzón de arpillera y garras |

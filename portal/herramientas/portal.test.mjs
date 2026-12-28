@@ -104,7 +104,7 @@ test('el bestiario tiene la ficha de cada figura que enlazan las guías, y dice 
   assert.ok(piden.length > 10);
   for (const clave of piden) assert.ok(fichas.includes(clave), clave);
   for (const clave of fichas) for (const tipo of ['lamina', 'retrato']) assert.ok(existsSync(join(RAIZ, `portal/img/legion/${tipo}-${clave}.webp`)), `${clave}: falta ${tipo}`);
-  const CUANTAS = {41: 'Cuarenta y una'};
+  const CUANTAS = {43: 'Cuarenta y tres'};
   for (const f of ['portal/bestiario.html', 'portal/LEEME.md']) assert.ok(lee(f).includes(`${CUANTAS[fichas.length]} fichas`), `${f} no dice que son ${fichas.length}`);
 });
 

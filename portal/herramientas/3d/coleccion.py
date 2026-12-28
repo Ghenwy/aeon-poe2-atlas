@@ -16,7 +16,7 @@ recetas = {
     'guerrero': [('rodelero', i, 48, 1) for i in range(3)],
     'guardia': [('vaal', i, 48, 1) for i in range(3)],
     **{k: [('relicario', k, 30, 1)] for k in ('gema','zafiro','cetro')},
-    **{k: [(k, i, 48, 1) for i in range(2)] for k in ('bruto','clerigo','tormenta','tirador','zombi','saqueador','colmillo','cosechador','fanatico','orok','cultista','cangrejo','avispon','subordinado')},
+    **{k: [(k, i, 48, 1) for i in range(2)] for k in ('bruto','clerigo','tormenta','tirador','zombi','saqueador','colmillo','cosechador','fanatico','orok','cultista','maraketh','carcelero','cangrejo','avispon','subordinado')},
     'segador': [('desgarrador', i, 48, 1) for i in range(2)],
     'hormigas': [('hormiga', i, 48, 1) for i in range(2)],
     'hormigasB': [('hormiga', 2, 48, 1)],
@@ -32,7 +32,7 @@ recetas = {
     'artilleria': [('artilleria', 0, 48, 1)],
     **{k: [(k, 48, 1)] for k in ('druida','mercenario','hechicera','cazadora','exploradora','titan')},
 }
-CON_HUESOS = {'escarcha','guerrero','guardia','cetro','bruto','clerigo','tormenta','segador','tirador','zombi','druida','mercenario','hechicera','cazadora','exploradora','titan','kelari','sangre','terracota','artilleria','fanatico','orok','cultista','subordinado','rompecostillas','portaestandarte','monje','protector','filocortante'}
+CON_HUESOS = {'escarcha','guerrero','guardia','cetro','bruto','clerigo','tormenta','segador','tirador','zombi','druida','mercenario','hechicera','cazadora','exploradora','titan','kelari','sangre','terracota','artilleria','fanatico','orok','cultista','maraketh','carcelero','subordinado','rompecostillas','portaestandarte','monje','protector','filocortante'}
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('fichas', nargs='+', choices=[*recetas,'todas'])
 parser.add_argument('--blender', default='blender')

@@ -54,7 +54,7 @@ const campana = pasos => porNivel({
 });
 const RECOGE = 'Anda y recoge llamas. No vayas a por todas: pasa por encima de las que te pillen de camino.', CERCA = 'Recógelas con tu ejército al lado: solo le llegan a quien esté cerca de ti, a unos 4 metros y medio.', REPONE = 'Los lobos que mueren no reviven: cuando te falten, salta sobre un raro con Acometida. Si cae señalado, sale otro.';
 const JEFES = ['Salta sobre el jefe con Acometida, vuelve a tu primer set y lanza Desesperación. Repite las dos cada vez que se acaben.', 'Da vueltas alrededor del jefe. Las llamas esperan 25 segundos en el suelo, así que siempre hay alguna cerca.', 'Si vas a hacer muchos, mira arriba «El truco para jefes»: con dos Clérigos y la ofrenda haces {vj:ofrenda} de daño.'];
-const RECOGES = 'Lo menos seguro es cuántas llamas recoges. Contamos tres de cada cuatro. Con la mitad de llamas, el ejército haría entre un 20 y un 26 % menos.', TARDE = 'Hasta la primera ascendencia no hay ruta: subes con el bastón y luego pagas por devolver los puntos.';
+const RECOGES = 'Depende de las llamas que recojas. Contamos tres de cada cuatro. Con la mitad de llamas, el ejército haría entre un 20 y un 26 % menos.', TARDE = 'Hasta la primera ascendencia no hay ruta: subes con el bastón y luego pagas por devolver los puntos.';
 const AL_SALTAR = quien => `Mientras llevas el talismán te falta el Espíritu del cetro, así que ${quien} se van hasta que vuelves. Los lobos se quedan si Acometida está activada en los dos sets, según varios jugadores del foro oficial, antes de la 1.0. Si al volver no están, quita la gema: sin lobos ni señal haces {va:solos} andando y {vj:solos} contra jefes.`;
 
 module.exports = {
