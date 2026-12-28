@@ -238,104 +238,196 @@ fn level_up(body: &str) -> Option<(&str, &str, u32)> {
     (!name.is_empty() && !name.contains(' ') && class.len()<=40).then_some((name,class,level))
 }
 
-// Read the whole log once, on request. Most recently played character last.
-// The game only names it when it levels up. Otherwise the login belongs to the
-// one character that was last seen where it begins, except on the first shore,
-// where all of them start. That only holds while the log has seen everybody
-// start there and come back to where they were. Anything else means that it is
-// missing a character or a visit, and then nobody is taken for another.
-pub fn history(path: &Path) -> io::Result<Vec<Run>> {
-    let mut runs: Vec<Run>=vec![];
-    let mut login=Run::default();
-    // Where the logins given to nobody ended.
-    let mut adrift: Vec<String>=vec![];
-    let mut whole=true;
-    let mut close=|mut login: Run| {
-        if login.name.is_empty() && login.areas.is_empty() {return;}
-        let first=login.areas.first().cloned().unwrap_or_default();
-        let shore=first=="G1_1";
-        let stray=adrift.iter().position(|end|*end==first);
-        let here: Vec<&Run>=runs.iter().filter(|r|r.last==first).collect();
-        let expected=if login.name.is_empty() {shore || !here.is_empty()}
-            else if runs.iter().any(|r|r.name==login.name) {here.iter().any(|r|r.name==login.name)}
-            else {shore};
-        if !expected && stray.is_none() {whole=false;}
-        if !login.name.is_empty() {
-            if let (false,Some(i))=(expected,stray) {adrift.remove(i);}
-        } else if whole && !shore && here.len()==1 && stray.is_none() {
-            login.name=here[0].name.clone();
-        } else {
-            adrift.push(login.last);
-            for run in &mut runs {run.now=false;}
-            return;
-        }
-        let mut run=match runs.iter().position(|r|r.name==login.name) {
-            Some(i)=>runs.remove(i),
-            None=>Run{name:login.name.clone(),..Run::default()},
-        };
-        for other in &mut runs {other.now=false;}
-        run.now=true;
-        if !login.last.is_empty() {run.last=login.last;}
-        if !login.class.is_empty() {run.class=login.class;}
-        run.level=run.level.max(login.level);
-        for code in login.areas {if !run.areas.contains(&code) {run.areas.push(code);}}
-        run.points.extend(login.points);
-        for feat in login.feats {if !run.feats.contains(&feat) {run.feats.push(feat);}}
-        runs.push(run);
-    };
+// One login of the log, from one entry to the next, with what the readers below need of it.
+#[derive(Default)]
+struct Login {
+    // Everybody who levels up, in order: name, class and level.
+    ups: Vec<(String,String,u32)>,
+    areas: Vec<String>,
+    points: Vec<String>,
+    feats: Vec<String>,
+    // What the player does with the passive tree: allocates a passive, refunds one, receives points.
+    put: bool,
+    back: bool,
+    gained: bool,
+    // The lines that make up the passive trees, each with its date.
+    kept: Vec<(String,Kept)>,
+}
+
+// A level-up is written only if it turns out to be of the owner of its login.
+enum Kept {
+    Line(String),
+    Up(usize),
+}
+
+fn logins(path: &Path, mut each: impl FnMut(Login)) -> io::Result<()> {
+    let mut login=Login::default();
     let mut reader=BufReader::new(File::open(path)?);
     let mut bytes=vec![];
     let mut place: Option<String>=None;
     while reader.read_until(b'\n',&mut bytes)?>0 {
-        if let Some(body)=std::str::from_utf8(&bytes).ok().and_then(|s|message(s.trim())) {
+        let line=std::str::from_utf8(&bytes).unwrap_or_default().trim();
+        if let Some(body)=message(line) {
+            // The date tells which character was played last.
+            let date=line.get(..19).filter(|s|s.bytes().all(|b|b.is_ascii_digit() || b"/: ".contains(&b))).unwrap_or_default();
             if login_line(body) {
-                close(std::mem::take(&mut login));
+                each(std::mem::take(&mut login));
                 place=None;
+                login.kept.push((date.into(),Kept::Line("Connected to .login.".into())));
             } else if let Some(code)=area(body) {
                 login.areas.push(code.into());
-                login.last=code.into();
                 place=Some(code.into());
             } else if weapon_points(body) {
                 login.points.extend(place.clone());
+                login.gained=true;
             } else if let Some(name)=achievement(body) {
                 note(&mut login.feats,name,place.as_ref());
+            } else if let Some(skill)=skill(body) {
+                if skill.starts_with("Successfully allocated") {login.put=true;} else {login.back=true;}
+                login.kept.push((date.into(),Kept::Line(skill.into())));
+            } else if passive_points(body) {
+                login.gained=true;
+                login.kept.push((date.into(),Kept::Line(body.into())));
             } else if let Some((name,class,level))=level_up(body) {
-                // Someone else can level up in a party. Keep the first name.
-                if login.name.is_empty() {login.name=name.into();}
-                if login.name==name {
-                    login.class=class.into();
-                    login.level=level;
-                }
+                login.kept.push((date.into(),Kept::Up(login.ups.len())));
+                login.ups.push((name.into(),class.into(),level));
             }
         }
         bytes.clear();
     }
-    close(login);
+    each(login);
+    Ok(())
+}
+
+// Whose each login is. The game names everybody who levels up nearby and never says which of
+// them is the player. In this order:
+// 1. A character already known that levels up. If two do, the one that was left where the
+//    login begins.
+// 2. On the first shore, whoever reaches level 2, who starts from nothing. If nobody does, the
+//    first name, unless a character had been left there.
+// 3. A single new name is a character if passives are allocated in the login with none
+//    refunded and no points received, if nobody had been left where it begins, or if a login
+//    of nobody ended there. Whoever levelled up next to a character never is one.
+// Otherwise nobody levels up that counts, and the login belongs to the one character that was
+// last seen where it begins, except on the first shore, where all of them start. That only
+// holds while the log has seen everybody start there and come back to where they were.
+// Anything else means that it is missing a character or a visit, and then nobody is taken for
+// another. portal/js/resumen.js decides the same for the web.
+#[derive(Default)]
+struct Owners {
+    // Where each character was left, which is where its next login begins.
+    left: Vec<(String,String)>,
+    // Where the logins given to nobody ended.
+    adrift: Vec<String>,
+    // Whoever levelled up next to a character.
+    company: Vec<String>,
+    // The log is missing a character or a visit.
+    broken: bool,
+}
+
+impl Owners {
+    // Which of those who level up is the player, if the login tells.
+    fn player<'a>(&self, login: &'a Login, names: &[&'a str], here: &[&str], stray: bool) -> Option<&'a str> {
+        let one=|some: Vec<&'a str>|if let [only]=some[..] {Some(only)} else {None};
+        let known: Vec<&str>=names.iter().copied().filter(|name|self.left.iter().any(|(who,_)|who==name)).collect();
+        if !known.is_empty() {
+            let there=known.iter().copied().filter(|name|here.contains(name)).collect();
+            return one(known).or_else(||one(there));
+        }
+        if login.areas.first().is_some_and(|area|area=="G1_1") {
+            let first=|i: usize,name: &str|login.ups.iter().position(|(other,..)|other==name)==Some(i);
+            return login.ups.iter().enumerate().find(|(i,(name,_,level))|*level==2 && first(*i,name)).map(|(_,(name,..))|name.as_str())
+                .or_else(||names.first().copied().filter(|_|here.is_empty()));
+        }
+        let grows=login.put && !login.back && !login.gained;
+        one(names.to_vec()).filter(|name|!self.company.iter().any(|other|other==name) && (grows || here.is_empty() || stray))
+    }
+    // None when the login shows nothing. Otherwise its owner, if it has one.
+    fn settle(&mut self, login: &Login) -> Option<Option<String>> {
+        let mut names: Vec<&str>=vec![];
+        for (name,..) in &login.ups {
+            if !names.contains(&name.as_str()) {names.push(name);}
+        }
+        let first=login.areas.first().map(String::as_str);
+        let shore=first==Some("G1_1");
+        let stray=first.and_then(|area|self.adrift.iter().position(|end|end==area));
+        let here: Vec<&str>=self.left.iter().filter(|(_,area)|Some(area.as_str())==first).map(|(who,_)|who.as_str()).collect();
+        let who=self.player(login,&names,&here,stray.is_some());
+        if who.is_none() && login.areas.is_empty() {return None;}
+        let knows=|name: &str|self.left.iter().any(|(who,_)|who==name);
+        let fits=match who {
+            Some(name)=>if knows(name) {here.contains(&name)} else {shore},
+            None=>shore || !here.is_empty(),
+        };
+        let broken=self.broken || !fits && stray.is_none();
+        let place=(!broken && !shore && stray.is_none() && here.len()==1).then(||here[0]);
+        let owner=who.or(place).map(str::to_owned);
+        let company: Vec<String>=names.iter().filter(|name|who.is_some_and(|player|player!=**name) && !knows(name)).map(|name|name.to_string()).collect();
+        let named=who.is_some();
+        self.broken=broken;
+        if let (true,false,Some(i))=(named,fits,stray) {self.adrift.remove(i);}
+        let last=login.areas.last().cloned();
+        match &owner {
+            None=>self.adrift.push(last.unwrap_or_default()),
+            Some(name)=>match self.left.iter_mut().find(|(who,_)|who==name) {
+                Some(entry)=>if let Some(area)=last {entry.1=area;},
+                None=>self.left.push((name.clone(),last.unwrap_or_default())),
+            },
+        }
+        for name in company {
+            if !self.company.contains(&name) {self.company.push(name);}
+        }
+        Some(owner)
+    }
+}
+
+// Read the whole log once, on request. Most recently played character last.
+pub fn history(path: &Path) -> io::Result<Vec<Run>> {
+    let mut runs: Vec<Run>=vec![];
+    let mut owners=Owners::default();
+    logins(path,|login|{
+        let Some(owner)=owners.settle(&login) else {return};
+        for run in &mut runs {run.now=false;}
+        let Some(name)=owner else {return};
+        let mut run=match runs.iter().position(|r|r.name==name) {
+            Some(i)=>runs.remove(i),
+            None=>Run{name,..Run::default()},
+        };
+        run.now=true;
+        if let Some(last)=login.areas.last() {run.last=last.clone();}
+        // Its own level-ups. The rest are of whoever plays with it.
+        if let Some((_,class,level))=login.ups.iter().rfind(|(who,..)|*who==run.name) {
+            if !class.is_empty() {run.class=class.clone();}
+            run.level=run.level.max(*level);
+        }
+        for code in login.areas {if !run.areas.contains(&code) {run.areas.push(code);}}
+        run.points.extend(login.points);
+        for feat in login.feats {if !run.feats.contains(&feat) {run.feats.push(feat);}}
+        runs.push(run);
+    })?;
     Ok(runs)
 }
 
 // The lines that make up the passive trees, in the words of the game, so that
 // the reader of the optimizer understands them. Names become numbers and
-// nothing else of a line is copied.
+// nothing else of a line is copied. Only the owner of a login levels up in it.
 pub fn trees(path: &Path) -> io::Result<String> {
-    let keep=|body: &str| {
-        if login_line(body) {return Some("Connected to .login.".into());}
-        if let Some(line)=skill(body) {return Some(line.into());}
-        if passive_points(body) {return Some(body.into());}
-        level_up(body).map(|(name,class,level)|format!(": {} ({class}) is now level {level}",number(name)))
-    };
     let mut text=String::new();
-    let mut reader=BufReader::new(File::open(path)?);
-    let mut bytes=vec![];
-    while reader.read_until(b'\n',&mut bytes)?>0 {
-        let line=std::str::from_utf8(&bytes).unwrap_or_default().trim();
-        if let Some(kept)=message(line).and_then(keep) {
-            // The date tells which character was played last.
-            let date=line.get(..19).filter(|s|s.bytes().all(|b|b.is_ascii_digit() || b"/: ".contains(&b))).unwrap_or_default();
-            text+=&format!("{date} [INFO Client 1] {kept}\n");
+    let mut owners=Owners::default();
+    logins(path,|login|{
+        let owner=owners.settle(&login).flatten();
+        for (date,kept) in &login.kept {
+            let line=match kept {
+                Kept::Line(line)=>line.clone(),
+                Kept::Up(i)=>{
+                    let (name,class,level)=&login.ups[*i];
+                    if owner.as_ref()!=Some(name) {continue;}
+                    format!(": {} ({class}) is now level {level}",number(name))
+                }
+            };
+            text+=&format!("{date} [INFO Client 1] {line}\n");
         }
-        bytes.clear();
-    }
+    })?;
     Ok(text)
 }
 
@@ -545,5 +637,99 @@ mod tests {
         // Published vector of the hash. The web version checks it too.
         assert_eq!(Run{name:"foobar".into(),..Run::default()}.id(),"85944171f73967e8");
         remove_file(path)
+    }
+    // One invented login: where it begins and ends, who levels up and to what, in order, and how many
+    // passives the player allocates, how many it refunds and how many books it reads. The game names
+    // everybody who levels up nearby and never says which of them is the player.
+    type Login<'a>=(&'a str,&'a str,&'a [(&'a str,u32)],[usize;3],Option<&'a str>);
+    fn written((from,to,ups,[put,back,books],_):&Login)->String {
+        let line=|body:&str|format!("2026/12/14 01:00:00 1 a [INFO Client 7] {body}\n");
+        let area=|id:&str|format!("2026/12/14 01:00:01 1 a [DEBUG Client 7] Generating level 9 area \"{id}\" with seed 3\n");
+        [line("Connected to x.login.pathofexile2.com in 9ms."),area(from),
+            ups.iter().map(|(who,level)|line(&format!(": {who} (Bruja) es ahora nivel {level}"))).collect(),
+            line(": Has recibido 2 puntos de habilidades pasivas.").repeat(*books),
+            line("Successfully allocated passive skill id: spells18, name: X").repeat(*put),
+            line("Successfully unallocated passive skill id: spells19, name: X").repeat(*back),area(to)].concat()
+    }
+    const ME:&str="Uno";
+    const OTHER:&str="Dos";
+    const FRIEND:&str="Amigo";
+    const START:Login=("G1_1","G1_town",&[(ME,2),(ME,3)],[2,0,0],Some(ME));
+    // Every login has to come out as the last field says. None: it belongs to nobody.
+    fn settles(file:&str,cases:&[(&str,&[Login])]) -> io::Result<()> {
+        let path=std::env::temp_dir().join(format!("aeon-{file}-{}.txt",std::process::id()));
+        for (why,logins) in cases {
+            for played in 1..=logins.len() {
+                std::fs::write(&path,logins[..played].iter().map(written).collect::<String>())?;
+                let now=history(&path)?.into_iter().find(|run|run.now).map(|run|run.name);
+                assert_eq!(now.as_deref(),logins[played-1].4,"{why}, login {played}");
+            }
+        }
+        std::fs::remove_file(path)
+    }
+    #[test]
+    fn a_party_login_belongs_to_the_character_of_the_player() -> io::Result<()> {
+        settles("party",&[
+            ("alone",&[START,("G1_town","G1_5",&[(ME,4)],[1,0,0],Some(ME)),("G1_5","G1_town",&[],[0,0,0],Some(ME))]),
+            ("the companion levels up first",&[START,("G1_town","G1_5",&[(FRIEND,4),(ME,4)],[1,0,0],Some(ME))]),
+            ("only the companion levels up",&[START,("G1_town","G1_5",&[(FRIEND,2),(FRIEND,3),(FRIEND,4)],[0,0,0],Some(ME))]),
+            ("only the companion, twice in a row",&[START,("G1_town","G1_5",&[(FRIEND,4)],[0,0,0],Some(ME)),("G1_5","G1_town",&[(FRIEND,5)],[0,0,0],Some(ME)),
+                ("G1_town","G2_1",&[(ME,4)],[1,0,0],Some(ME))]),
+            ("two friends from the first day",&[("G1_1","G1_4",&[(ME,2),(ME,3),(FRIEND,4),(ME,4)],[3,0,0],Some(ME)),("G1_4","G1_town",&[(FRIEND,5),(ME,5)],[1,0,0],Some(ME)),
+                ("G1_town","G1_7",&[(FRIEND,6)],[0,0,0],Some(ME)),("G1_7","G1_11",&[(ME,6)],[1,0,0],Some(ME))]),
+            ("a new character with the usual friend",&[START,("G1_town","G1_5",&[(FRIEND,4),(ME,4)],[1,0,0],Some(ME)),
+                ("G1_1","G1_town",&[(OTHER,2),(FRIEND,3),(OTHER,3)],[2,0,0],Some(OTHER)),("G1_town","G1_7",&[(OTHER,4)],[1,0,0],Some(OTHER))]),
+            // Only the companion levelled up, and later the player starts a new character next to it.
+            ("a new character after helping the friend",&[START,("G1_town","G1_5",&[(FRIEND,30)],[0,0,0],Some(ME)),
+                ("G1_1","G1_4",&[(OTHER,2),(FRIEND,31),(OTHER,3)],[2,0,0],Some(OTHER))]),
+            ("a party of strangers",&[START,("G1_town","Map1",&[("Tres",70),("Cuatro",72),("Tres",71)],[0,0,0],Some(ME))]),
+            ("only the companion, and the player spends the points of a book",&[START,("G1_town","G1_5",&[(FRIEND,4)],[2,0,1],Some(ME))]),
+            ("only the companion, and the player swaps one passive for another",&[START,("G1_town","G1_5",&[(FRIEND,4)],[1,1,0],Some(ME))]),
+            ("a log that starts halfway, in a party",&[("G2_1","G2_town",&[(FRIEND,20),(ME,22)],[1,0,0],None),("G2_town","G2_4",&[(ME,23)],[1,0,0],Some(ME))]),
+            ("a log that starts halfway, and then only the companion",&[("G2_1","G2_town",&[(ME,22)],[1,0,0],Some(ME)),("G2_town","G2_4",&[(FRIEND,20)],[0,0,0],None),
+                ("G2_4","G2_7",&[(ME,23)],[1,0,0],Some(ME))]),
+        ])
+    }
+    #[test]
+    fn a_character_the_log_has_not_seen_start_is_known_by_the_passives_it_allocates() -> io::Result<()> {
+        settles("unseen",&[
+            ("made on another computer, shows up where another one is",&[START,("G1_town","G1_5",&[(OTHER,20),(OTHER,21)],[2,0,0],Some(OTHER)),
+                ("G1_5","G1_7",&[(OTHER,22)],[1,0,0],Some(OTHER)),("G1_town","G1_2",&[(ME,4)],[1,0,0],Some(ME))]),
+            // Without passives it cannot be told from a companion: that login goes to the one that was there, and the next comes out right.
+            ("the same, without passives on the first day",&[START,("G1_town","G1_5",&[(OTHER,20)],[0,0,0],Some(ME)),("G1_5","G1_7",&[(OTHER,21)],[2,0,0],Some(OTHER)),
+                ("G1_town","G1_2",&[(ME,4)],[1,0,0],Some(ME))]),
+            ("tried for a while without levelling up, and goes on another day",&[START,("G1_1","G1_town",&[],[0,0,0],None),("G1_town","G1_2",&[(OTHER,2)],[1,0,0],Some(OTHER))]),
+            ("where nobody else is, levelling up is enough",&[START,("G3_1","G3_2",&[(OTHER,40)],[0,0,0],Some(OTHER))]),
+        ])
+    }
+    #[test]
+    fn what_the_log_does_not_tell_belongs_to_nobody() -> io::Result<()> {
+        settles("nobody",&[
+            // Whoever levelled up next to a character never becomes another one, whatever the player allocates.
+            ("the companion levels up alone, far from where the character was left",&[START,("G1_town","G1_5",&[(FRIEND,4),(ME,4)],[1,0,0],Some(ME)),
+                ("G3_1","G3_2",&[(FRIEND,5)],[1,0,0],None)]),
+            ("on the shore somebody who does not start from nothing, where a character had been left",&[("G1_1","G1_1",&[(ME,2)],[1,0,0],Some(ME)),
+                ("G1_1","G1_2",&[(FRIEND,30)],[0,0,0],None)]),
+            ("two known characters that were left in the same place level up",&[START,("G1_1","G1_town",&[(OTHER,2)],[1,0,0],Some(OTHER)),
+                ("G1_town","G1_5",&[(OTHER,3),(ME,4)],[1,0,0],None)]),
+        ])
+    }
+    #[test]
+    fn of_two_known_characters_the_login_belongs_to_the_one_left_there() -> io::Result<()> {
+        settles("two",&[("the other one levels up first",&[START,("G1_1","G1_4",&[(OTHER,2)],[1,0,0],Some(OTHER)),("G1_town","G1_5",&[(OTHER,3),(ME,4)],[1,0,0],Some(ME))])])
+    }
+    #[test]
+    fn a_companion_never_gets_a_run_a_level_or_a_line_in_the_trees() -> io::Result<()> {
+        let path=std::env::temp_dir().join(format!("aeon-company-{}.txt",std::process::id()));
+        let logins:[Login;3]=[START,("G1_town","G1_5",&[(FRIEND,40),(ME,4)],[1,0,0],Some(ME)),("G1_5","G1_7",&[(FRIEND,41)],[0,0,0],Some(ME))];
+        std::fs::write(&path,logins.iter().map(written).collect::<String>())?;
+        let runs=history(&path)?;
+        assert_eq!(runs.iter().map(|run|(run.name.as_str(),run.level,run.last.as_str(),run.now)).collect::<Vec<_>>(),[(ME,4,"G1_7",true)]);
+        let levels:Vec<String>=trees(&path)?.lines().filter(|line|line.contains(" is now level ")).map(|line|line.strip_prefix("2026/12/14 01:00:00 [INFO Client 1] ").unwrap().to_owned()).collect();
+        assert_eq!(levels,[2,3,4].map(|level|format!(": {} (Bruja) is now level {level}",number(ME))));
+        // The login that is still open, as the program reads it while the game runs: the companion has levelled up and the player has not yet.
+        std::fs::write(&path,written(&START)+&written(&("G1_town","G1_5",&[(FRIEND,40)],[0,0,0],Some(ME))))?;
+        assert_eq!(history(&path)?.iter().map(|run|(run.name.as_str(),run.now)).collect::<Vec<_>>(),[(ME,true)]);
+        std::fs::remove_file(path)
     }
 }
