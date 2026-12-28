@@ -1,14 +1,40 @@
 # Cómo se publica
 
-`main` es lo que ve todo el mundo. El trabajo diario se guarda en la rama local `trabajo` y no sale del PC hasta que Ghenwy lo pide.
+`main` es lo que ve todo el mundo y está protegida: solo entra una propuesta de cambios con sus comprobaciones en verde. Cada hilo trabaja en su rama y en su carpeta de trabajo, y un solo hilo une y publica. En la web entra sin preguntar lo que pasa las pruebas y el control de privacidad. Una versión nueva del programa de Windows se le enseña antes a Ghenwy.
 
 ## Subir un cambio
 
 1. Guarda el trabajo en commits con una idea cada uno y el mensaje en inglés: `type(scope): description`.
-2. Pasa las pruebas de la pieza que has tocado y el [control de privacidad](privacidad.md#antes-de-subir).
+2. Pasa `npm test` y el [control de privacidad](privacidad.md#antes-de-subir).
 3. Actualiza [Cambios](../CHANGELOG.md) si lo nota quien usa AEON, y la [bitácora](../bitacora.md) si has tomado una decisión.
-4. Sube la rama y abre una propuesta de cambios hacia `main`. Lee la lista de archivos completa en GitHub.
-5. Con las comprobaciones en verde, únela con un commit de unión y vuelve a poner `trabajo` a la altura de `main`.
+4. Sube tu rama y avisa a quien publica. Lo que va junto en una versión de la web se reúne en `trabajo` y sale de ahí en una propuesta de cambios hacia `main`. Un cambio que no depende de los demás puede ir en su propia propuesta.
+5. Lee la lista de archivos completa en GitHub y espera a la revisión automática. Contesta cada comentario y márcalo como resuelto: `main` no deja unir con comentarios abiertos.
+6. Con las comprobaciones en verde, únela con un commit de unión y vuelve a poner `trabajo` a la altura de `main`.
+
+`gh pr` no sabe marcar un comentario de revisión como resuelto. Se hace así, con el número de la propuesta y el identificador que da la primera orden:
+
+```sh
+# Comentarios sin resolver de la propuesta 46: identificador, archivo y línea
+gh api graphql -F n=46 -f query='query($n:Int!){repository(owner:"Ghenwy",name:"aeon-poe2-atlas"){pullRequest(number:$n){reviewThreads(first:100){nodes{id isResolved path line}}}}}' --jq '.data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved|not) | [.id, .path, .line] | @tsv'
+# Marcar uno como resuelto, después de contestarlo
+gh api graphql -f id=IDENTIFICADOR -f query='mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}'
+```
+
+## Lo que comprueba GitHub
+
+| Comprobación | Cuándo corre y qué hace | ¿Se exige para unir? |
+|---|---|---|
+| `privacidad`, del flujo Revisión | En cada subida y en cada propuesta. Pasa `npm test`, el control de privacidad y las pruebas de los filtros | Sí |
+| `core`, del flujo Offline core | En cada propuesta. Si toca `pathfinder/`, pasa sus pruebas en Windows y Linux y recorre la aplicación en un navegador | Sí |
+| `navegadores`, del flujo Navegadores | En cada propuesta. Si toca el portal, las guías, el optimizador o la demo, abre la web en Chromium, Firefox y WebKit | Sí |
+| Desktop | Al subir cambios del programa. Lo compila en Windows, lo prueba y deja el kit de desarrollo. Dentro, Clippy cuenta sus avisos | No |
+| macOS | Al llegar a `main` un cambio de PathFinder, cada semana y a mano | No |
+| Análisis | En las propuestas que tocan JavaScript. ESLint cuenta sus avisos | No |
+| Avisos de seguridad | Cada semana y cuando cambia `Cargo.lock`. Busca fallos conocidos en lo que se compila para Windows | No |
+
+`core` y `navegadores` informan siempre. Si la propuesta no toca lo suyo, se saltan las pruebas y dan el visto bueno: por eso se pueden exigir.
+
+ESLint y Clippy no bloquean. Salen en rojo cuando hay más avisos que los apuntados en `herramientas/linea-base.json`. Entonces se arreglan los nuevos o, si son queridos, se sube la cifra con `node herramientas/linea-base.mjs eslint <salida> --apunta`, y el cambio queda en la propuesta, a la vista de quien revisa.
 
 ## Desplegar la web
 

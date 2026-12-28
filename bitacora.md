@@ -1302,3 +1302,36 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 **Las dudas, en contra.** Con el grupo más junto, 71; con veinte monstruos, 79; con el doble de vida, 63; si solo saltara a uno, 72. Sin saltar se quedaba en 51 con esa misma gema.
 
 **Descartado.** Tiradores en lugar de los Magos de escarcha de Cortejo fúnebre, o de parte de las Guardias en Hueste impía, Los que no mueren y Legión vaal: lo que ganan en grupos lo pierden andando y contra jefes, y la media no se mueve más de dos puntos.
+
+## 28-12-2026 · La primera tanda de la auditoría: el control y las comprobaciones
+
+**De dónde sale.** De una auditoría de deuda técnica de todo el repositorio, hecha el 27-12. Dio 54 hallazgos, y Ghenwy pidió arreglar los altos y los medios. Esta tanda lleva los que no tocan archivos que otro hilo tenga abiertos.
+
+**Qué cambia.**
+
+- **El control de privacidad ve once casos más.** De 18 casos de prueba veía 5, y ahora ve 15: rutas como las escriben Git Bash y WSL, con la unidad en minúscula y de red; texto de dos bytes por letra; credenciales sin comillas, cabeceras `Bearer`, claves con guion bajo y direcciones de aviso de Discord; el usuario y el equipo pegados a un guion bajo o una cifra; modelos de procesador y de gráfica; imágenes incrustadas en una página, y credenciales de contenido que nombran a alguien.
+- **macOS tiene su propio flujo.** Tres o cuatro ejecuciones de cada diez de «Offline core» y «Desktop» acababan en rojo porque la máquina de macOS no llegaba.
+- **GitHub pasa ocho guiones de PathFinder más** y, en Windows, las pruebas de Rust de la lectura de pantalla. Solo corrían en el PC de desarrollo.
+- **`core` y `navegadores` informan en todas las propuestas**, y así se pueden exigir para unir.
+- **ESLint y Clippy cuentan sus avisos** y los comparan con `herramientas/linea-base.json`. No arreglan ninguno: avisan si crecen.
+- **Cada semana se pregunta a OSV** por los componentes que se compilan para Windows.
+- **`SECURITY.md`** dice cómo avisar de un fallo en privado. `AGENTS.md` y `docs/publicar.md` cuentan cómo se trabaja hoy.
+
+**Decisiones.**
+
+- El control deja fuera a propósito `~/` y `%USERPROFILE%`, que no nombran a nadie, y los usuarios de tres letras o menos, que no se pueden buscar sin falsas alarmas.
+- La credencial C2PA de los renders se admite mientras no nombre a nadie. El control la lee en WebP, PNG y JPEG.
+- Al subir a un segundo remoto, el gancho no repasa lo que ya está en `origin`. Lo que solo está en otro remoto se sigue revisando al ir a `origin`.
+- ESLint no mira `no-undef`: las páginas comparten nombres entre archivos por el orden de carga. Tampoco reglas de estilo, que empeorarían con cada cambio normal.
+- «Desktop» no se exige para unir. Sus compilaciones por rama son los kits de desarrollo, y hacerlo informar en cada propuesta doblaría la compilación de Windows.
+- No hay `dependabot.yml`: nadie pidió propuestas automáticas de actualización.
+
+**Comprobado.** `npm test`, 474 pruebas y ningún fallo; 29 son nuevas, y las que piden un comportamiento nuevo fallaron antes de escribirlo. El control, sin hallazgos en el repositorio ni en la web montada. En GitHub, los ocho guiones pasan en Linux, las pruebas de la lectura de pantalla en su Windows, y el flujo de macOS arranca y pasa. Una infracción añadida a propósito pone el análisis en rojo. OSV: 453 componentes, ninguno con fallos que afecten a Windows.
+
+**Lo que enseñó el propio control.** Cortó la primera subida de esta rama: un flujo llevaba escrita la carpeta de inicio del servidor de GitHub. Se quitó la ruta fija y se rehicieron los dos commits, que no habían salido del PC.
+
+**Lo que queda a la vista.** Con las reglas nuevas, el historial que ya es público da 44 hallazgos: la línea del procesador y la gráfica en versiones viejas de esta bitácora y del PRD, y cuatro imágenes de `docs/previews`. No se rehace: ya es público, y la comprobación de cada propuesta solo mira sus commits.
+
+**Sin comprobar.** Que una propuesta que solo toque documentos reciba `core` y `navegadores` con lo demás saltado: esta toca los flujos, y lo ejecuta todo.
+
+**Para después.** La segunda tanda: el progreso guardado que deja de valer, el lector jugando en grupo, las páginas que faltan en el recorrido, los nombres para lectores de pantalla, el generador de guías y la tabla de nombres en español.
