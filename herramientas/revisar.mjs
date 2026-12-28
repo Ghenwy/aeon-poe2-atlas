@@ -13,8 +13,9 @@ import {fileURLToPath} from 'node:url';
 const RUTA_USUARIO = /[A-Za-z]:(?:\\\\|[\\/])Users(?:\\\\|[\\/])[\p{L}\p{N}_-][^\s"'`<>|*?]*/giu;
 const RUTA_WINDOWS = /(?<![\p{L}\p{N}_\\])(?:[A-Za-z]:(?:\\\\|\\)|[A-Z]:\/)(?!(?:Program Files|ProgramData|Windows|Users)(?![\p{L}\p{N}_]))[\p{L}\p{N}_.][^\s"'`<>|*?]*/gu;
 const RUTA_UNIX = /(?<![\p{L}\p{N}_.~-])\/(?:home|Users|(?:mnt\/)?[a-z]\/Users)\/(?![<%$.…])[\p{L}\p{N}_.-]+/gu;
-// Git Bash y WSL escriben la unidad como una carpeta de una letra, y la ruta ya no pasa por Users
-const RUTA_DE_UNIDAD = /(?<![\p{L}\p{N}_.~/-])\/(?:mnt\/)?[A-Za-z]\/[\p{L}\p{N}_.-]+\/[\p{L}\p{N}_.-][^\s"'`<>|*?]*/gu;
+// Git Bash y WSL escriben la unidad como una carpeta de una letra, y la ruta ya no pasa por Users.
+// No puede ir detrás de un más: en base64 es una letra como las demás, y la forma sale sola cada pocos miles de caracteres
+const RUTA_DE_UNIDAD = /(?<![\p{L}\p{N}_.~/+-])\/(?:mnt\/)?[A-Za-z]\/[\p{L}\p{N}_.-]+\/[\p{L}\p{N}_.-][^\s"'`<>|*?]*/gu;
 // La unidad en minúscula y con barra normal. Pide dos carpetas, y que la segunda no sean las letras que cierran una expresión regular: en {a:/x/g} no hay ruta
 const RUTA_MINUSCULA = /(?<![\p{L}\p{N}_\\])[a-z]:\/[\p{L}\p{N}_][\p{L}\p{N}_.-]*\/(?![dgimsuvy]{1,8}(?![\p{L}\p{N}_/-]))[\p{L}\p{N}_][^\s"'`<>|*?]*/gu;
 // Rutas de red de Windows: dos barras, el equipo, una barra y la carpeta. También con las barras dobladas de un texto entre comillas.
@@ -24,6 +25,8 @@ const RUTA_EN_BINARIO = /[A-Za-z]:[\\/]Users[\\/][\w.-]+/g;
 const RUTA_EN_PROGRAMA = /(?<![A-Za-z0-9])[A-Za-z]:[\\/](?:[\w. -]+[\\/]){2,}[\w. -]+/g; // dos carpetas: con menos saltan bytes sueltos
 const CORREO_PUBLICO = /^(?:noreply@(?:github|anthropic)\.com|git@github\.com|.+@users\.noreply\.github\.com|.+@example\.(?:com|org|net))$/i;
 const ip = m => m.split('.').every(n => +n < 256) && !/^(?:127\.|0\.0\.0\.0)/.test(m);
+// El único repositorio que ya es público. A un remoto se le cree por su dirección, no por llamarse origin
+const PUBLICO = /github\.com[/:]Ghenwy\/aeon-poe2-atlas(?:\.git)?\/?$/i;
 
 // Cada coincidencia se tacha antes de probar la regla siguiente, así un dato se cuenta una vez.
 const REGLAS = [
@@ -113,6 +116,7 @@ function dosBytes(b) {
 }
 
 const INCRUSTADA = /data:image\/(?:jpe?g|png|webp);base64,([A-Za-z0-9+/]+=*)/g;
+const esImagen = b => b[0] === 0xff && b[1] === 0xd8 || b.subarray(1, 4).toString('latin1') === 'PNG' || b.subarray(8, 12).toString('latin1') === 'WEBP';
 
 export function revisarArchivo(ruta, datos, identidad, {publicada = false} = {}) {
   const solo = regla => [{regla, linea: 0, muestra: ''}];
@@ -121,14 +125,21 @@ export function revisarArchivo(ruta, datos, identidad, {publicada = false} = {})
     if (!publicada && !CARPETAS_DE_IMAGEN.test(ruta)) return solo('imagen fuera de su carpeta');
     if (metadatos(datos, identidad)) return solo('imagen con metadatos');
   }
-  const codigo = dosBytes(datos);
-  if (!codigo && datos.subarray(0, 8000).includes(0))
-    return (datos.toString('latin1').match(RUTA_EN_BINARIO) ?? []).map(m => ({regla: 'ruta de un PC', linea: 0, muestra: muestra(m)}));
+  // Con bytes a cero se buscan rutas letra a letra, también si parece texto de dos bytes: puede no serlo
+  const codigo = dosBytes(datos), rutas = datos.subarray(0, 8000).includes(0)
+    ? (datos.toString('latin1').match(RUTA_EN_BINARIO) ?? []).map(m => ({regla: 'ruta de un PC', linea: 0, muestra: muestra(m)})) : null;
+  if (!codigo && rutas) return rutas;
   const texto = codigo ? new TextDecoder(codigo).decode(datos) : datos.toString('utf8');
-  // Una imagen metida dentro de una página lleva los mismos bloques que una suelta
-  const incrustadas = [...texto.matchAll(INCRUSTADA)].filter(m => metadatos(Buffer.from(m[1], 'base64'), identidad))
-    .map(m => ({regla: 'imagen con metadatos', linea: texto.slice(0, m.index).split('\n').length, muestra: ''}));
-  return [...revisarTexto(texto, identidad), ...incrustadas];
+  // Una imagen metida dentro de una página lleva los mismos bloques que una suelta. Sus letras son bytes de la imagen y no texto:
+  // se tachan antes de pasar las reglas, que si no saltan por azar cada pocos megas
+  const incrustadas = [];
+  const sinImagenes = texto.replace(INCRUSTADA, (todo, letras, posicion) => {
+    const imagen = Buffer.from(letras, 'base64');
+    if (!esImagen(imagen)) return todo;
+    if (metadatos(imagen, identidad)) incrustadas.push({regla: 'imagen con metadatos', linea: texto.slice(0, posicion).split('\n').length, muestra: ''});
+    return todo.slice(0, -letras.length) + ' '.repeat(letras.length);
+  });
+  return [...revisarTexto(sinImagenes, identidad), ...incrustadas, ...rutas ?? []];
 }
 
 // Un compilador deja dentro del programa las carpetas donde trabajó, con el nombre de quien compila.
@@ -195,8 +206,9 @@ function principal([modo, ...resto]) {
   else if (modo === '--pre-push') {
     const nuevos = readFileSync(0, 'utf8').split('\n').map(l => l.split(' ')[1]).filter(id => id && !/^0+$/.test(id));
     if (!nuevos.length) return 0;
-    // Nuevo es lo que no está en el remoto al que se sube ni en origin, que ya es público. Lo que solo está en otro remoto no cuenta como visto
-    r = revisarHistorial([...nuevos, '--not', '--remotes=' + resto[0], '--remotes=origin'], identidad);
+    // Nuevo es lo que no está en el remoto al que se sube ni en el repositorio público. Lo que solo está en otro remoto no cuenta como visto
+    const publicos = git(['remote']).toString().split('\n').filter(n => n && PUBLICO.test(git(['remote', 'get-url', n]).toString().trim()));
+    r = revisarHistorial([...nuevos, '--not', '--remotes=' + resto[0], ...publicos.map(n => '--remotes=' + n)], identidad);
   } else r = revisarCopia(identidad);
 
   if (!r.hallazgos.length) { console.log('Sin hallazgos en ' + r.total + '.'); return 0; }

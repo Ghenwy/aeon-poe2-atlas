@@ -57,6 +57,11 @@ test('no toma por una ruta una expresión regular, un fragmento de código ni un
   deja(String.raw`"usa local\\cosa\ny sigue en la línea de abajo"`);
 });
 
+// En base64 la barra y el más son letras como las demás: una barra, una letra y otra barra salen solas cada pocos miles de caracteres
+test('no toma por una ruta un trozo de un texto en base64', () => {
+  deja('const fuente = "d09GMgABAAAAA+/c/Zm9v/YmFyAAAA+/mnt/d/Zm9v/YmFyAAAA";');
+});
+
 test('señala correos salvo los públicos de servicio', () => {
   señala('escribe a pepa' + '@correo.es', 'correo');
   deja('Co-Authored-By: Claude <noreply@anthropic.com>');
@@ -199,10 +204,31 @@ test('lee los archivos de texto de dos bytes por letra, con marca de orden o sin
     assert.deepEqual(revisarArchivo('notas.txt', datos, []).map(h => h.regla), ['credencial', 'ruta de un PC', 'correo'], caso);
 });
 
+// Un archivo que no es texto puede empezar como una marca de orden o estar hecho de números pequeños de dos bytes
+test('un binario que parece texto de dos bytes pasa también por la búsqueda de rutas', () => {
+  const ruta = Buffer.from('en ' + C + '\\Users\\pepa\\juego');
+  const casos = {'empieza como una marca de orden': Buffer.concat([Buffer.from([0xff, 0xfe, 0, 1, 2, 3]), ruta]),
+    'números pequeños de dos bytes': Buffer.concat([Buffer.from(new Uint16Array(4000).fill(7).buffer), ruta])};
+  for (const [caso, datos] of Object.entries(casos))
+    assert.deepEqual(revisarArchivo('guias/datos/tabla.dat', datos, []).map(h => h.regla), ['ruta de un PC'], caso);
+});
+
 test('mira las imágenes incrustadas en una página igual que las sueltas', () => {
   const pagina = imagen => Buffer.from('<p>uno</p>\n<img src="data:image/jpeg;base64,' + imagen.toString('base64') + '">');
   assert.deepEqual(revisarArchivo('portal/pagina.html', pagina(jpeg(trozo(0xe0, 'JFIF\0'))), []), []);
   assert.deepEqual(revisarArchivo('portal/pagina.html', pagina(jpeg(trozo(0xe1, 'Exif\0\0'))), []), [{regla: 'imagen con metadatos', linea: 2, muestra: ''}]);
+});
+
+test('no busca texto dentro de una imagen incrustada: sus letras son bytes de la imagen', () => {
+  // Seis bytes puestos al final para que, en base64, la imagen lleve escrito un modelo de gráfica
+  const modelo = '+RTX' + '4070', cabecera = jpeg(trozo(0xe0, 'JFIF\0'));
+  const imagen = Buffer.concat([cabecera, Buffer.alloc((3 - cabecera.length % 3) % 3), Buffer.from(modelo, 'base64')]);
+  const pagina = 'const escena = "data:image/jpeg;base64,' + imagen.toString('base64') + '";';
+  assert.ok(pagina.includes(modelo));
+  assert.deepEqual(revisarArchivo('portal/js/escenas.js', Buffer.from(pagina), []), []);
+  // Lo que dice ser una imagen y no lo es se sigue leyendo como texto
+  const falsa = 'const escena = "data:image/png;base64,' + modelo.slice(1) + '";';
+  assert.deepEqual(revisarArchivo('portal/js/escenas.js', Buffer.from(falsa), []).map(h => h.regla), ['detalle de un PC']);
 });
 
 // La credencial de contenido dice con qué programa se hizo o se entregó la imagen. Va en un trozo propio de cada formato
@@ -272,12 +298,15 @@ test('una subida con datos privados no llega al remoto', t => {
   assert.equal(git('ls-remote', 'origin', 'main').stdout, antes);
 });
 
-// Una copia de seguridad en un segundo remoto. Lo que ya está en origin es público: volver a subirlo no enseña nada nuevo
+// Una copia de seguridad en un segundo remoto. Lo que ya está en el repositorio público no enseña nada nuevo al volver a subirlo
 const segundoRemoto = (dir, git) => { git('init', '-q', '--bare', join(dir, '../respaldo.git')); git('remote', 'add', 'respaldo', join(dir, '../respaldo.git')); };
 const sinGancho = (dir, git, ...a) => git('-c', 'core.hooksPath=' + join(dir, 'sin-ganchos'), ...a);
+// Para la prueba, origin dice ser el repositorio público y sube a una carpeta de aquí
+const origenPublico = (dir, git) => { git('remote', 'set-url', 'origin', 'https://github.com/Ghenwy/aeon-poe2-atlas.git'); git('remote', 'set-url', '--push', 'origin', join(dir, '../remoto.git')); };
 
-test('al subir a un segundo remoto no vuelve a revisar lo que ya es público en origin', t => {
+test('al subir a un segundo remoto no vuelve a revisar lo que ya está en el repositorio público', t => {
   const {dir, git, guarda} = repo(t);
+  origenPublico(dir, git);
   // Un dato viejo que el control de entonces no veía y que ya está publicado
   guarda('nota.md', 'en ' + C + '\\Users\\pepa', 'docs: primera nota');
   assert.equal(sinGancho(dir, git, 'push', '-q', 'origin', 'main').status, 0);
@@ -298,4 +327,17 @@ test('lo que solo está en el segundo remoto se sigue revisando al subirlo a ori
   const subida = git('push', 'origin', 'main');
   assert.notEqual(subida.status, 0);
   assert.match(subida.stdout + subida.stderr, /ruta de un PC/);
+});
+
+// Una copia sacada del repositorio de respaldo llama origin a un repositorio privado: lo que hay en él no lo ha visto nadie
+test('si origin no es el repositorio público, lo que hay en él se revisa al subirlo a otro remoto', t => {
+  const {dir, git, guarda} = repo(t);
+  guarda('nota.md', 'en ' + C + '\\Users\\pepa', 'docs: primera nota');
+  assert.equal(sinGancho(dir, git, 'push', '-q', 'origin', 'main').status, 0);
+  guarda('nota.md', 'todo bien', 'docs: segunda nota');
+  segundoRemoto(dir, git);
+  const subida = git('push', 'respaldo', 'main');
+  assert.notEqual(subida.status, 0);
+  assert.match(subida.stdout + subida.stderr, /ruta de un PC/);
+  assert.equal(git('ls-remote', 'respaldo', 'main').stdout, '');
 });

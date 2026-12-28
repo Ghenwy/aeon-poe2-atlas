@@ -18,7 +18,7 @@ En los documentos se escribe «Ghenwy» o «el jugador». Las carpetas se citan 
 ## Los tres controles
 
 1. **`.gitignore`** deja fuera las carpetas y los tipos de archivo privados. Lo que solo sirve en un PC va en una carpeta `local/`.
-2. **`herramientas/revisar.mjs`** busca credenciales, rutas, el usuario y el nombre de este equipo, correos, identificadores de jugador, direcciones IP, líneas de `Client.txt`, modelos de procesador y de gráfica, ejecutables e imágenes con metadatos, también las incrustadas en una página. Las rutas las reconoce como las escriben Windows, Git Bash y WSL, y las de red. Lee igual los archivos de texto de dos bytes por letra, como los que deja PowerShell. Con el gancho activado se ejecuta en cada `git push`, lee los commits que salen y corta la subida si encuentra algo. Al subir a un segundo remoto no repite lo que ya está en `origin`, que es público. No reconoce nombres de personas, memoria, discos ni arte del juego, ni un usuario de tres letras o menos. Eso se mira a ojo.
+2. **`herramientas/revisar.mjs`** busca credenciales, rutas, el usuario y el nombre de este equipo, correos, identificadores de jugador, direcciones IP, líneas de `Client.txt`, modelos de procesador y de gráfica, ejecutables e imágenes con metadatos, también las incrustadas en una página. Las rutas las reconoce como las escriben Windows, Git Bash y WSL, y las de red. Lee igual los archivos de texto de dos bytes por letra, como los que deja PowerShell. Con el gancho activado se ejecuta en cada `git push`, lee los commits que salen y corta la subida si encuentra algo. Al subir a un segundo remoto no repite lo que ya está en el repositorio público, y a ese lo reconoce por su dirección, no por llamarse `origin`. No reconoce nombres de personas, memoria, discos ni arte del juego, ni un usuario de tres letras o menos, ni una ruta de Git Bash o WSL con una sola carpeta. Eso se mira a ojo.
 3. **GitHub** rechaza los tokens que reconoce y repite el control en cada subida y en cada propuesta de cambios. Llega tarde para evitar una fuga: cuando avisa, los archivos ya son públicos.
 
 El gancho se activa una vez en cada copia del repositorio:
@@ -35,7 +35,7 @@ node herramientas/revisar.mjs --historial HEAD --not origin/main  # los commits 
 git diff --stat origin/main...HEAD                             # la lista, para leerla entera
 ```
 
-Las imágenes solo se admiten en `docs/img/`, `guias/img/`, `portal/img/`, `pathfinder/assets/` y `pathfinder/docs/previews/`, y sin metadatos de cámara, editor o programa de render. Los renders del portal llevan una credencial C2PA que se queda: solo dice que Claude entregó el archivo. El control la lee y la señala si nombra a una persona, un correo o este equipo. Mira cada captura nueva antes de añadirla: el control no sabe leer un nombre dentro de una imagen.
+Las imágenes solo se admiten en `docs/img/`, `guias/img/`, `portal/img/`, `pathfinder/assets/` y `pathfinder/docs/previews/`, y sin metadatos de cámara, editor o programa de render. Los renders del portal llevan una credencial C2PA que se queda: solo dice que Claude entregó el archivo. El control la lee y la señala si lleva una etiqueta de autor, un correo, una ruta o el nombre de este equipo. No sabe ver una fecha ni un lugar dentro de ella. Mira cada captura nueva antes de añadirla: el control no sabe leer un nombre dentro de una imagen.
 
 ## Si el control señala algo
 
