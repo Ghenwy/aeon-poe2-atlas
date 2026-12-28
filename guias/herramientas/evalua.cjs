@@ -68,13 +68,13 @@ function perdidas(G, seq, s, vale) {
 }
 // Lo que solo reciben los aliados que tienes en tu presencia, aparte de las pasivas que lo dicen
 const EN_PRESENCIA = { inc: { cetro: 'tu cetro' }, vel: { cetro: 'tu cetro' }, extra: { 'Evergrasping Ring': 'tu Anillo del agarre eterno', 'Poder profano': 'Conducto nigromántico' }, arma: { 'Mira cómo lo hago': 'Mira cómo lo hago' } };
+// Las unciones de un árbol, de más a menos daño para ese ejército. Sin ejército que calcular, por la utilidad del árbol
+const ungidas = (b, G, S, enRuta) => { const q = b.equipo.final, hay = q.plan.length > 0, l = M.unciones(G, S, M.utilidad(q, b.perfil, b.clase, true), enRuta, 12).map(x => ({ ...x, total: hay ? nota(prepara({ ...q, fino: 1 }, b.perfil)(suma({ ...S }, lee(G.N[x.id])))) : 0 })); return hay ? l.sort((x, y) => y.total - x.total) : l; };
 function evalua(id) {
   const b = builds[id], r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', (b.arbol || id) + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}), p = b.perfil, seq = r.seq.map(String), N1 = b.N1 || 60, fin = seq.length, hay = b.equipo.final.plan.length > 0;
   const S = k => { const s = {}; seq.slice(0, k).forEach(i => suma(s, G.st[G.ix[i]])); return s; }, con = (k, i) => suma(S(k), lee(G.N[i]));
   const mide = (q, s) => prepara({ ...q, fino: 1 }, p)(s), final = b.equipo.final;
-  // Unciones: se ordenan por el daño del ejército final; sin ejército que calcular, por la utilidad del árbol
-  const enRuta = new Set(seq), Ud = M.utilidad(final, p, b.clase, true), unc = M.unciones(G, S(fin), Ud, enRuta, 12).map(x => ({ ...x, total: hay ? nota(mide(final, con(fin, x.id))) : 0 }));
-  if (hay) unc.sort((x, y) => y.total - x.total);
+  const enRuta = new Set(seq), unc = ungidas(b, G, S(fin), enRuta);
   // Las que más protegen a los esbirros: lo que ganan en vida, resistencias y resurrección, sin contar el daño
   const Uv = M.utilidad(final, { ...p, wDef: 0 }, b.clase), dano = M.utilidad(final, { ...p, wDef: 0, wVida: 0, wRes: 0, wRev: 0 }, b.clase), aguante = M.unciones(G, S(fin), s => Uv(s) - dano(s), enRuta, 4);
   const u = unc[0], etapa = { campana: S(N1), mapas: con(N1 + 25, u.id), final: con(fin, u.id) };
@@ -134,10 +134,10 @@ function evalua(id) {
   const notaEn = (e, q) => nota(mide(q, etapa[e]));
   return { id, alDomar, joyas, prisma, exigencia, hyrri, lujuria, fervor, calidad, etapa, notaEn, sin, lejos, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
-// Cada ejército con cada ascendencia de su clase, terminado: su nota, lo que hace andando, lo que hace contra un jefe y, de grupo, más cuanto menos tiempo les deja para pegarte. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
+// Cada ejército con cada ascendencia de su clase, terminado: su nota, lo que hace andando, lo que hace contra un jefe y, de grupo, más cuanto menos tiempo les deja para pegarte. De las que tienen varias opciones, como la maldición, se queda la mejor. Cada una lleva la unción que más le sirve a ese ejército, igual que su guía
 function ascendencias(clase, ids, variantes) {
-  const { conOtra } = require(`./clases/${clase}.cjs`), S = {}, todo = b => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', b.arbol + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}); return r.seq.reduce((s, i) => suma(s, G.st[G.ix[i]]), { ...lee(G.N[b.uncion || r.uncion]) }); };
-  const con = b => { const q = b.equipo.final, suS = S[b.arbol + (b.uncion || '') + JSON.stringify(b.op || {})] ||= todo(b), r = prepara({ ...q, fino: 1 }, b.perfil)(suS); return { nota: nota(r), andando: r.andando, jefe: r.jefe, grupo: 1 / contra(atacantes(calcula(q, suS, b.perfil), q, suS), NIVEL.final).libres }; };
+  const { conOtra } = require(`./clases/${clase}.cjs`), S = {}, todo = b => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', b.arbol + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}); return { G, enRuta: new Set(r.seq.map(String)), S: r.seq.reduce((s, i) => suma(s, G.st[G.ix[i]]), {}) }; };
+  const con = b => { const q = b.equipo.final, a = S[b.arbol + JSON.stringify(b.op || {})] ||= todo(b), suS = suma({ ...a.S }, lee(a.G.N[ungidas(b, a.G, a.S, a.enRuta)[0].id])), r = prepara({ ...q, fino: 1 }, b.perfil)(suS); return { nota: nota(r), andando: r.andando, jefe: r.jefe, grupo: 1 / contra(atacantes(calcula(q, suS, b.perfil), q, suS), NIVEL.final).libres }; };
   return ids.map(id => ({ id, v: Object.fromEntries(variantes.map(a => [a, conOtra(id, a).map(con).reduce((m, x) => x.nota > m.nota ? x : m)])) }));
 }
 module.exports = { evalua, nota, ascendencias };

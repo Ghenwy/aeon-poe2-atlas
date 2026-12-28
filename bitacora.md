@@ -1458,3 +1458,13 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 - `cobertura.cjs` daba por pendiente el jabalí domado, que ya usa el retrato del otro.
 
 **Mirar antes de modelar.** El primer Tirador maraketh se escribió con turbante y barba, por el nombre y una captura borrosa. Es una arquera con un tocado altísimo, y hubo que rehacerla entera. La web de Gaming with Daopa enseña el modelo de cada monstruo: la dirección está en [AMPLIAR](portal/AMPLIAR.md#antes-de-modelar-mira-la-criatura-del-juego).
+
+## 28-12-2026 · Cada ascendencia, con la unción que le toca
+
+**De dónde sale.** De la auditoría: `ascendencias()` usaba la unción guardada junto al árbol, y no la que recomienda la guía. El árbol lo comparten varios ejércitos, y la mejor unción cambia de uno a otro.
+
+**Qué cambia.**
+
+- **El Liche salía peor de lo que es** en la tabla «¿Y con otra?» de la Bruja, hasta 7 puntos en una columna. Con zombis gana a la Infernalista por un 6 %, y no por un 4 %. Con los demás ejércitos se queda más cerca. Ninguna guía cambia de ascendencia.
+- **En el Mercenario**, la columna de grupos de sus arqueros se mueve entre 3 y 7 puntos.
+- Una prueba compara la columna de cada ejército con su propia guía, en los que no llevan la unción de su árbol. Con la cuenta de antes, falla.
