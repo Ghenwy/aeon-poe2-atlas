@@ -144,7 +144,7 @@ Abre `site/index.html`. Para probar en Chromium instala Playwright para Python y
 - [Cómo se comprueban las rutas y las recompensas](docs/atlas.md)
 - [Compilación y pruebas de escritorio](docs/escritorio.md) · [Publicación web](docs/publicacion.md)
 - [PRD](docs/PRD.md) · [Investigación](docs/investigacion.md) · [Bitácora](bitacora.md) · [Cambios](CHANGELOG.md)
-- [Pruebas del núcleo y navegador](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/core.yml) · [Escritorio](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/desktop.yml) · [Web](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/pages.yml)
+- [Pruebas del núcleo y navegador](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/core.yml) · [Escritorio](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/desktop.yml) · [macOS](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/macos.yml) · [Web](https://github.com/Ghenwy/aeon-poe2-atlas/actions/workflows/pages.yml)
 
 </details>
 

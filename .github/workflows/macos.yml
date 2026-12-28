@@ -1,0 +1,58 @@
+name: macOS
+# El programa se reparte para Windows. macOS se prueba aparte, para que una máquina de GitHub que no llega no ponga en rojo lo demás
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1'
+  push:
+    branches: [main]
+    paths: ['pathfinder/**', '.github/workflows/macos.yml']
+  pull_request: # solo cuando cambia este archivo, para probarlo antes de unirlo
+    paths: ['.github/workflows/macos.yml']
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: pathfinder
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node --test
+      - run: node tools/validate-patterns.mjs
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node tools/prepare.mjs --native
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            pathfinder/desktop/target
+          key: pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pathfinder/desktop/Cargo.toml') }}-${{ github.sha }}
+          restore-keys: |
+            pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pathfinder/desktop/Cargo.toml') }}-
+      - run: cargo test --locked --manifest-path desktop/Cargo.toml
+      - run: cargo build --locked --manifest-path desktop/Cargo.toml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pathfinder-dev-${{ runner.os }}-${{ runner.arch }}
+          if-no-files-found: error
+          path: |
+            pathfinder/desktop/target/debug/aeon-pathfinder
+            pathfinder/desktop/Cargo.lock
