@@ -60,7 +60,7 @@ def web(page):
                                                 "Rompe el cráneo con brotes de gemas con clic derecho."])
     expect(king).to_contain_text("El espíritu decide cuántos esbirros")
     link = king.get_by_role("link", name="Ver en PoE2DB")
-    assert link.get_attribute("href") == "https://poe2db.tw/sp/Freythorn" and link.get_attribute("rel") == "noopener"
+    assert link.get_attribute("href") == "https://poe2db.tw/es/Freythorn" and link.get_attribute("rel") == "noopener"
     fits(page)
 
     # One click settles it here, in the panel and in the saved profile. Another one takes it back.

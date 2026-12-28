@@ -173,7 +173,7 @@ const Permanents=(()=>{
   const swap='Se puede cambiar después: devuelve pasivas con el Encapuchado y pulsa la mejora en el centro del árbol.';
   for(const p of [...list,...after])Object.assign(p,{key:key(p.id),needs:(p.needs||[]).map(key),verified:p.verified!==false,patch,why:p.why||why[p.type],
     options:(p.options||[]).map(([name,gain])=>({name,gain})),swap:p.options?swap:'',claim:p.claim||null,
-    effort:{boss:!!p.boss,side:!!p.side},link:'https://poe2db.tw/sp/'+p.page});
+    effort:{boss:!!p.boss,side:!!p.side},link:'https://poe2db.tw/es/'+p.page});
   const closed=['done','skip','na'];
   const byAct=act=>list.filter(p=>p.act===act);
   const byZone=zone=>list.filter(p=>p.zone===zone);

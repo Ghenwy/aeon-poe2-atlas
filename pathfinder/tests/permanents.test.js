@@ -22,7 +22,7 @@ test('Every reward says what it gives, where, how and with which source',()=>{
     assert.equal(plan?.act,p.act,p.id);
     assert.ok(types.includes(p.type)&&p.gain&&p.source&&p.why&&p.area,p.id);
     assert.ok(p.how.length>=2&&p.how.every(step=>/[.]$/.test(step)),p.id);
-    assert.match(p.link,/^https:\/\/poe2db\.tw\/sp\/\w+$/);
+    assert.match(p.link,/^https:\/\/poe2db\.tw\/es\/\w+$/);
     assert.equal(p.patch,'1.0.1');
     assert.equal(Number.isInteger(p.value),p.type!=='choice',p.id);
     if(p.claim)assert.ok(p.claim.area!==p.area&&p.claim.text,p.id);
@@ -50,7 +50,7 @@ test('What comes after the campaign stays apart and is never owed before',()=>{
   for(const p of after){
     assert.equal(p.act,7,p.id);
     assert.ok(!p.zone&&!p.area&&p.gain&&p.source&&p.why&&p.how.length>=2&&p.how.every(step=>/[.]$/.test(step)),p.id);
-    assert.match(p.link,/^https:\/\/poe2db\.tw\/sp\/\w+$/);
+    assert.match(p.link,/^https:\/\/poe2db\.tw\/es\/\w+$/);
   }
   assert.deepEqual(totals({'mission.uhtred':'done','mission.olroth':'done'}),totals({}));
   assert.ok(!pending({}).some(p=>after.includes(p)));
