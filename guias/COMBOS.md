@@ -160,17 +160,31 @@ Es la base de sus [dos ejércitos](clases/cazadora.html). Nada de esto se lanza,
 
 El precio de las forjas es comprando todo el verisium. Farrow regala 300 al abrir el yunque, y la primera pide 225. Marea creciente, un talismán de dos manos y un exaltado, presta 367 y deja usar Acometida sin cambiar de arma, pero te quedas sin cetro: gana al Timbre entre el 52 y el 59, y pide 60 de Fuerza.
 
-## Exploradora: arqueras que mandan arqueras
+## Exploradora y Mercenario: arqueros que vacían mapas
 
-La marabunta tiene un segundo cuerpo para mapas: las Arqueras cultistas de Freythorn, en el sitio de las hormigas. El árbol y el equipo son los mismos.
+El Tirador maraketh, de El sueño de Asala, en el acto 6. Es de la 1.0 y Path of Building todavía no lo trae: lo medimos con su ficha de [poe2db](https://poe2db.tw/us/Maraketh_Marksman). Va en lugar de las hormigas en La escolta de Asala y en lugar de los granaderos en Arqueros a sueldo. El árbol y el equipo no cambian.
 
 | | |
 |---|---|
-| Qué tiran | De cada 20 ataques, 11 flechas normales; 5 disparos al 125 %, con tres quintas partes en caos, que atraviesan a todos, y 4 Lluvias tóxicas: dos flechas y dos vainas cada una. Sale de sus esperas, 6 y 7,5 segundos, en su ficha de [poe2db](https://poe2db.tw/us/Cultist_Archer). [Dato] |
-| Desde dónde | Hasta 65 de distancia, contra los 10 de quien pelea cuerpo a cuerpo. No tienen que llegar: por eso ganan en grupos. [Dato] |
-| La asistencia que lo cambia | Perforar III: las flechas normales también atraviesan a todos, con un 20 % menos por cada uno. [Dato] |
-| Lo que se gana y se pierde | Con el ejército terminado, a un grupo le queda un 27 % menos de tiempo, y eso contra hormigas con daño colateral. En los primeros mapas, lo mismo. Contra uno solo, un 39 % menos de daño. [Cálculo] |
-| Cuántas caben | Ocho al final, a 48 de Espíritu cada una. Mezclar unas pocas con las hormigas no suma nada: cuanto se gana en grupos se pierde en lo demás. [Cálculo] |
+| Qué tira | Una flecha al 135 % cada segundo y medio. Cada ocho segundos, Disparo tornado: la flecha atraviesa a todos, estalla donde cae con otro 135 % y deja tres tornados durante dos segundos y medio. [Dato] |
+| Qué contamos de eso | Las flechas enteras, la mitad de los estallidos y un golpe de cada tornado. [Supuesto] |
+| Paso y distancia | 39, algo más que tú sin botas, y tira hasta a 60. [Dato] |
+| La asistencia que lo cambia | Encadenamiento III: cada flecha salta a otros dos. Sin ella el grupo dura el doble en el Mercenario y un 71 % más en la Exploradora. [Cálculo] |
+| Lo que se gana | Con el ejército terminado, a un grupo le queda una cuarta parte de tiempo que con los granaderos, y la mitad que con las hormigas. [Cálculo] |
+| Lo que se pierde | Contra un jefe, el Mercenario hace menos de un tercio, y la Exploradora, la mitad. [Cálculo] |
+| Desde cuándo | Con el equipo de mapas. A nivel 61, o con 30 exaltados, caben cuatro o cinco y un grupo dura lo mismo o más. [Cálculo] |
+| Si fallan los supuestos | Sin Disparo tornado, un 24 % más de tiempo. Con un 30 % menos de arqueros, un 34. Si tardan seis décimas en colocarse, el doble y medio. En todos los casos siguen por delante de la tropa de antes. [Cálculo] |
+| La Manada de lobos, en la Exploradora | Se queda en casa: por lo que reserva caben dos arqueros más. [Cálculo] |
+
+**La artillería del Estratega es para los grupos.** Solo la contábamos contra jefes, y ahí es un 5 % del daño. Son seis salvas, una cada 0,75 segundos, y cada una da a todo lo que pille en 14 metros de ancho. [Dato] En veces la vida de un monstruo de cada clase:
+
+| Una salva | Normal | Mágico | Raro | Vuelve cada |
+|---|---|---|---|---|
+| Campaña, nivel 45 | 1,7 | 0,7 | 0,2 | 8,3 s |
+| Mapas | 1,1 | 0,45 | 0,14 | 5,6 s |
+| Con el ejército terminado | 2,5 | 1,0 | 0,3 | 5,0 s |
+
+Con una orden, a un grupo le queda entre un 43 y un 46 % menos de tiempo para pegarte. La nota de La compañía contra grupos no lo cuenta, porque la orden la das tú: con ella pasaría de 21 a 38. Sale de `node guias/herramientas/combos.cjs`. [Cálculo]
 
 ## Hechicera: un genio que encadena, otra que rompe el hielo y escarabajos que se alimentan solos
 
@@ -203,7 +217,7 @@ Las botas cuestan un orbe exaltado. En poe.ninja, el 26-12-2026, las llevaban 51
 
 ## Mercenario: lo que esconde la calidad de una gema
 
-Es la base de sus [dos ejércitos](clases/mercenario.html). Taumaturgia avanzada, del Legionario gemita, da a cada gema un segundo efecto según su calidad. poe2db lo pone junto al normal con la marca «Alternate quality». Nadie más lo tiene. [Dato]
+Es la base de dos de sus [tres ejércitos](clases/mercenario.html). Taumaturgia avanzada, del Legionario gemita, da a cada gema un segundo efecto según su calidad. poe2db lo pone junto al normal con la marca «Alternate quality». Nadie más lo tiene. [Dato]
 
 | Invocación | Qué gana con un 20 % de calidad |
 |---|---|
@@ -282,6 +296,11 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 |---|---|
 | Líneas ley baryánicas con joyas perdidas en el tiempo | Solo la Discípula puede agrandar un 40 % el radio de esas joyas. Buscando el árbol a su alrededor, tres casi perfectas dan un 20 % más de daño; con tres cuartas partes de esas tiradas, un 9 %, y con la mitad, nada. Cuesta dos puntos de defensa y cambiar veinte pasivas, y sin las joyas ese árbol hace un 12 % menos. [Cálculo] |
 | Rayo viviente | Saca rayos con vida cuando pegas con rayo: hasta cinco por segundo, con tres chispazos cada uno. A nivel 20 cada chispazo quita unos 30. No es nada al lado de una hormiga. [Dato] |
+| Soldados gemita para el Legionario gemita | El Tirador gemita, de Las haciendas derruidas, es el mejor. Cuesta 71 de Espíritu, y a un grupo tarda en tumbarlo un 44 % más que el Tirador maraketh. Los demás, menos. [Cálculo] |
+| Ballesteros para el Mercenario | El Tirador de pudrición marina y el Arbalestero levantado disparan bien, pero su paso es 11 y 8, cuando el tuyo es 37, y no tienen otra postura. Las Guardias vaal andan igual de despacio, pero ellas sí corren cuando hace falta. [Dato] |
+| Cazadores orok y Tiralanzas azak | Las cuentas los ponen los primeros contra grupos, como si cada ataque fuera una lanza. Casi todos sus golpes son de cerca y la lanza sale de vez en cuando: la wiki de espectros los tiene por mixtos y dice que «their spearthrow deals low damage». [Dato] |
+| Las contenciones del Estratega | Sus tótems dan auras, pero solo a jugadores. [Dato] |
+| Los cadáveres que estallan del Cazador de brujas | Contando que valieran las muertes de tus esbirros, con granaderos acortan un grupo entre un 1 y un 3 %, y con arqueros se queda en 63 cuando el Legionario llega a 88. [Cálculo] |
 | Una bestia domada con rastro de hielo | El modificador existe y deja hielo solo. Pide 100 de Destreza y una cuarta parte del Espíritu: el ejército pierde un 7 %. El cangrejo hace lo mismo por una hormiga. [Cálculo] |
 | Heraldos con Atadura solemne | Los guantes cuentan como tuyas las muertes de tus esbirros, pero el de hielo, el de rayo y el de ceniza piden que mates con un ataque tuyo, y pegan con tu arma. El de sangre reparte un 15 % de lo que el enemigo haya sangrado: aquí nadie sangra. El de plaga solo reparte venenos. [Dato] |
 | Una maza con marca de sangre | Levanta una Roca escurridiza con cada mazazo, y con el nivel de tus esbirros. [Dato] Pero una maza rara ocupa el sitio del Timbre de trinchera: contra jefes sale igual, y andando se pierde un quinto. [Cálculo] |
@@ -307,10 +326,11 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 7. Con el Equilibrio de Mórrigan, mira el daño en la gema de una bestia con el Timbre en la mano y con otra arma. ¿Sube un 60 % de la diferencia entre las dos? ¿Cuenta también el frío de Corriente traicionera?
 8. Apunta el daño físico de Garras de la tiranía antes y después de cada forja. ¿El modificador sigue igual o se vuelve a tirar?
 9. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
-10. Con Encadenamiento III, ¿las flechas del Tirador esqueleto saltan a dos más?
+10. Con Encadenamiento III, ¿las flechas del Tirador esqueleto y del Tirador maraketh saltan a dos más?
 11. ¿Cuántas púas lanza un Cangrejo tropical en cada ataque, y deja un charco cada una? No está en los datos. Con unas tres ya rendiría tanto como una hormiga por el mismo Espíritu, y además tira de lejos: habría que probar un ejército entero.
 12. Con dos charcos bajo el mismo enemigo, ¿la Fractura de Navira le da una vez o dos? Contamos una.
-13. Con Arqueras cultistas, ¿desde qué distancia tiran y a cuántos atraviesa cada flecha en un grupo?
+13. Con Tiradores maraketh, ¿cada cuánto sueltan el Disparo tornado, cuántos tornados deja y cuántas veces da cada uno al mismo enemigo? ¿Se quedan atrás al correr?
+14. Con la artillería del Estratega, ¿una salva mata a los monstruos normales de un mapa, y cada cuánto vuelve la orden?
 
 ## Para quien mantiene las guías
 

@@ -1,6 +1,6 @@
 /* Con cuánto dinero. El mismo ejército con tres bolsas: 30 exaltados por la build entera, para empezar los mapas; con rareza puesta, para farmear, y con 20 divinos, 60 orbes de caos y 100 exaltados.
    Aquí se dice qué da cada pieza, con su tirada media. Lo que cuesta sale de precios.json: cuando cambian los precios, el reparto se rehace solo. Las piezas raras no tienen precio publicado: van aparte, y se dice.
-   Las listas valen para quien lleva mazo, cetro y Huesos de Ullr. Lo propio de una clase está en presupuesto-clases.cjs. Por ahora, la Bruja, el Druida, la Cazadora, la Exploradora y la Hechicera */
+   Las listas valen para quien lleva mazo, cetro y Huesos de Ullr. Lo propio de una clase está en presupuesto-clases.cjs. Por ahora, la Bruja, el Druida, la Cazadora, la Exploradora, la Hechicera y el Mercenario */
 const { E, MALICIA, mezcla, quita, conChober } = require('./equipo.cjs'), { calcula, prepara, tot } = require('./ejercito.cjs'), { CUARTA } = require('./subida.cjs'), { atacantes, contra, NIVEL } = require('./grupo.cjs'), { NO_ES_OBJETO, conVial } = require('./lista-equipo.cjs'), { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE } = require('./presupuesto-clases.cjs'), O = require('./objetos.cjs');
 const P = O.PRECIOS.objetos, ex = en => { if (!P[en]) throw Error(`${en} no tiene precio: ejecuta node precios.cjs`); return P[en].ex; }, junta = l => l.reduce((s, en) => s + ex(en), 0), { ex: E1, div: D1, caos: C1 } = P.Trenchtimbre;
 // En exaltados. Las dos las puso Ghenwy el 27-12-2026
@@ -11,6 +11,7 @@ const grupo = (b, p, e, q) => { const c = b.ev.grupos.cambia(q), { cae, libres }
 
 /* ---------- 30 exaltados ----------
    Lo que se compra al llegar a mapas: de cada hueco una cosa, o ninguna. El cetro es el raro con el que acabas la campaña; en los demás huecos, raras con resistencias. Todavía sin unción ni cuarta ascendencia, que pide una prueba de nivel 75.
+   Los ejércitos de arqueros van todavía con la tropa de antes, que con este equipo tumba un grupo en menos tiempo.
    Quedan fuera Vis Mortis, que deja a tus esbirros con la mitad de vida, y un segundo Anillo del agarre eterno: los enemigos también ganan con él */
 const BARATAS = [
   [['Mano principal', 'Trenchtimbre', { nivel: 1 }]], [['Casco', 'Leer Cast', { inc: 50 }]], [['Armadura', 'Enfolding Dawn', { espiritu: 100 }], ['Armadura', 'Cloak of Defiance', { ofrenda: 25 }]],
@@ -26,7 +27,8 @@ const loPropio = (q, ademas = /^$/) => Object.fromEntries(Object.entries(q).map(
 const CETRO = Object.fromEntries(Object.entries(E.muertos.campana).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.filter(x => x.de === 'cetro')]));
 /* El ejército de mapas de quien acaba de llegar, con el cetro de campaña o, si es un zoo, con la Efigie de Sylvan. Fuera de esta bolsa quedan la Runa de liderazgo, que electrocuta a quien no lleva magos, y el Ídolo de Maxarius, que abre un hueco de vial */
 const recien = q => { const r = q.plan.some(g => g.t === 'lobazmeri') ? loPropio(q, /^Efigie de Sylvan/) : mezcla(loPropio(q), CETRO), { siempre } = q.enemigo || {}; if (siempre && siempre.choque) r.enemigo = { ...q.enemigo, siempre: { ...siempre, choque: 0 } }; return q.viales === undefined ? r : conVial(r, 1); };
-function inicio(b, p) {
+function inicio(b, suyo) {
+  const p = suyo.o.arqueros ? suyo.con({ arqueros: 0 }) : suyo;
   const { S, etapa } = b.ev, q0 = recien(p.equipo.mapas), { mano = BARATAS[0], baratas = [], delCetro = [], sueltas = [], fijas: suyas = [], sigue } = DE_CLASE[p.clase] || {}, fijas = [...(q0.plan.some(g => g.t === 'eterno') ? DE_ZOMBIS : []), ...suyas.filter(x => q0.plan.some(g => g.t === x[3]))], yaVan = junta(fijas.map(x => x[1])), listas = [mano, ...BARATAS.slice(1, -1), [...BARATAS.at(-1), ...delCetro], ...baratas];
   const con = l => l.reduce((q, [, en, x]) => suma(q, en, x), q0), cuanto = l => nota(daño(con(l), p, S.mapas)), vale = ([, en, , veces]) => veces ? O.hacerla(en, veces).div * E1 / D1 : ex(en), cuesta = l => l.reduce((s, x) => s + vale(x), yaVan), sin = (l, x) => l.filter(y => y !== x);
   let l = combina(listas).filter(l => cuesta(l) <= BOLSA.inicio).map(l => [l, cuanto(l)]).sort((a, z) => z[1] - a[1])[0][0]; l = l.filter(x => 1 - cuanto(sin(l, x)) / cuanto(l) >= SE_NOTA);
@@ -59,7 +61,7 @@ const CARAS = [
   { es: 'Un anillo del Génesis casi perfecto', d: 'De nivel de objeto 82, con daño, probabilidad de crítico, daño crítico y velocidad. Si mandas Guardias vaal, con recarga de esbirros en lugar de velocidad.', si: (b, p) => conUnico(p), pon: q => mezcla(quita(q, ['anillo']), { inc: [{ de: 'anillo', n: 30 }], crit: [{ de: 'anillo', n: 48 }], danoCrit: [{ de: 'anillo', n: 33 }], [q.plan.some(g => g.t === 'guardia' && g.n === 'resto') ? 'recarga' : 'vel']: [{ de: 'anillo', n: q.plan.some(g => g.t === 'guardia' && g.n === 'resto') ? 25 : 9 }] }) },
   { es: 'Dos anillos del Génesis casi perfectos', d: 'De nivel de objeto 82, los dos con daño, velocidad, probabilidad de crítico y daño crítico.', si: (b, p) => !conUnico(p) && p.clase !== 'Huntress', pon: q => mezcla(quita(q, RAROS), Object.fromEntries(Object.entries({ inc: 30, vel: 9, crit: 48, danoCrit: 33 }).map(([k, n]) => [k, RAROS.map(de => ({ de, n }))]))) },
   { es: 'Levantar zombi, a nivel 21', d: 'Se consigue corrompiendo la gema.', si: (b, p) => p.equipo.final.plan.some(g => g.t === 'eterno'), pon: q => ({ ...q, plan: q.plan.map(g => g.t === 'eterno' ? { ...g, sube: 1 } : g) }) },
-  { es: 'Vincular espectro, a nivel 21', d: 'Se consigue corrompiendo la gema.', si: (b, p) => ['Druid', 'Ranger', 'Sorceress'].includes(p.clase), pon: q => ({ ...q, plan: q.plan.map(g => g.n === 'resto' ? { ...g, sube: 1 } : g) }) },
+  { es: 'Vincular espectro, a nivel 21', d: 'Se consigue corrompiendo la gema.', si: (b, p) => ['Druid', 'Ranger', 'Sorceress', 'Mercenary'].includes(p.clase), pon: q => ({ ...q, plan: q.plan.map(g => g.n === 'resto' ? { ...g, sube: 1 } : g) }) },
   { es: 'Cinturón del Génesis con tres huecos de vial', d: 'También con +2 a esbirros. En lugar del de dos.', si: (b, p) => p.equipo.final.viales !== undefined, pon: q => conVial(q, -1) },
   { es: 'Chober Chaber y Dedos de árbol', d: 'A una mano, en lugar del Timbre de trinchera.', en: ['Chober Chaber', 'Treefingers'], si: b => b.conChober && b.conChober <= CABEN, pon: conChober },
   { es: 'Runa protectora de guardaespaldas', d: 'En el sitio de un Ídolo del primate. Da Fervor a tu tropa.', en: ['Warding Rune of Bodyguards'], si: b => b.ev.fervor >= 1, pon: q => suma(q, 'Fervor', { vel: 20, inc: -40 }) },
