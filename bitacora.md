@@ -1433,7 +1433,7 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 
 - **La llama morada, cuarta de todas** y la primera que no es de la Bruja. Lo que le faltaba no eran tropas, sino cuerpos sin Espíritu: los lobos de Acometida también arden.
 - **Arqueros del sueño, para mapas.** El mismo personaje con otra gema. Los Tiradores maraketh salen en El sueño de Asala, y quien los captura es quien sueña despierto. Tiran desde tu lado, que es donde llegan las llamas.
-- **Árbol nuevo para los dos**, buscado desde seis puntos: cinco acaban en la misma ruta. Gana Ejército prescindible, por los lobos, y más alcance para recoger.
+- **Árbol nuevo para los dos**, buscado desde seis puntos: cuatro acaban en la misma ruta, y las otras dos se quedan casi igual. El del Guerrero, vuelto a buscar con sus Guardias eternos desde cinco, no mejora: era ya el mejor. Gana Ejército prescindible, por los lobos, y más alcance para recoger.
 - **Presupuestos**, que eran los que faltaban. Las ocho clases los tienen ya.
 
 **Lo que se ha intentado tumbar.** Notas de andando, grupos y jefes de La llama morada si falla cada supuesto: con la mitad de llamas, 74, 32 y 63; sin lobos ni señal, 83, 29 y 58; con la mitad de lobos, 89, 31 y 80. La guía de antes hacía 82, 25 y 57. Si cada Guardia acertara una granada de tres, y no dos, 60, 34 y 54. Los arqueros, si las flechas no saltan, pasan de 85 a 54 contra grupos.
