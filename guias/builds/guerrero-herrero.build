@@ -625,7 +625,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nQué criatura va en ella a cada nivel: del 22 al 32, Soldado de terracota (La ciudad perdida); del 33 al 51, Asesino orok (Ciénaga de arena y Las criptas venenosas); desde el 52, Guardia eterno (Prisión abandonada y Confinamiento solitario).\nEspectro: Guardia eterno. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nQué criatura va en ella a cada nivel: del 22 al 32, Soldado de terracota (La ciudad perdida); del 33 al 45, Asesino orok (Ciénaga de arena y Las criptas venenosas); desde el 46, Guardia eterno (Prisión abandonada y Confinamiento solitario).\nEspectro: Guardia eterno. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
@@ -679,7 +679,7 @@
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
       45,
-      51
+      45
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
@@ -687,7 +687,7 @@
      "id": "Metadata/Items/Gems/SupportGemRageTwo",
      "level_interval": [
       45,
-      51
+      45
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
     },
@@ -695,7 +695,7 @@
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
       45,
-      51
+      45
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
@@ -703,14 +703,14 @@
      "id": "Metadata/Items/Gems/SupportGemHeavySwing",
      "level_interval": [
       45,
-      51
+      45
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
-      52,
+      46,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
@@ -718,7 +718,7 @@
     {
      "id": "Metadata/Items/Gems/SupportGemRageTwo",
      "level_interval": [
-      52,
+      46,
       54
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
@@ -726,7 +726,7 @@
     {
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
-      52,
+      46,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
@@ -734,7 +734,7 @@
     {
      "id": "Metadata/Items/Gems/SupportGemHeavySwing",
      "level_interval": [
-      52,
+      46,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
@@ -759,7 +759,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Qué criatura va en ella a cada nivel: del 22 al 32, Soldado de terracota (La ciudad perdida); del 33 al 51, Asesino orok (Ciénaga de arena y Las criptas venenosas); desde el 52, Guardia eterno (Prisión abandonada y Confinamiento solitario).\nEspectro: Guardia eterno. Se captura en la Prisión abandonada o en Confinamiento solitario, en el acto 4. Captúralo antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Cuesta 39 de Espíritu de base, y sube con su gema: no hace falta volver a por él. Va un 40 % más deprisa que tú. Cada tres segundos desaparece y sale al lado de un enemigo, con un golpe en área de dos veces y media el normal. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 14 % del daño. Para los grupos de mapa, cambia Giro pesado por Daño colateral de esbirros II: cada golpe da también a los que haya a metro y medio.",
+   "additional_text": "Qué criatura va en ella a cada nivel: del 22 al 32, Soldado de terracota (La ciudad perdida); del 33 al 45, Asesino orok (Ciénaga de arena y Las criptas venenosas); desde el 46, Guardia eterno (Prisión abandonada y Confinamiento solitario).\nEspectro: Guardia eterno. Se captura en la Prisión abandonada o en Confinamiento solitario, en el acto 4. Captúralo antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Cuesta 39 de Espíritu de base, y sube con su gema: no hace falta volver a por él. Va un 40 % más deprisa que tú. Cada tres segundos desaparece y sale al lado de un enemigo, con un golpe en área de dos veces y media el normal. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 14 % del daño. Para los grupos de mapa, cambia Giro pesado por Daño colateral de esbirros II: cada golpe da también a los que haya a metro y medio.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
@@ -813,7 +813,7 @@
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
       45,
-      51
+      45
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
@@ -821,7 +821,7 @@
      "id": "Metadata/Items/Gems/SupportGemRageTwo",
      "level_interval": [
       45,
-      51
+      45
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
     },
@@ -829,7 +829,7 @@
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
       45,
-      51
+      45
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
@@ -837,14 +837,14 @@
      "id": "Metadata/Items/Gems/SupportGemHeavySwing",
      "level_interval": [
       45,
-      51
+      45
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
-      52,
+      46,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
@@ -852,7 +852,7 @@
     {
      "id": "Metadata/Items/Gems/SupportGemRageTwo",
      "level_interval": [
-      52,
+      46,
       54
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
@@ -860,7 +860,7 @@
     {
      "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
-      52,
+      46,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
@@ -868,7 +868,7 @@
     {
      "id": "Metadata/Items/Gems/SupportGemHeavySwing",
      "level_interval": [
-      52,
+      46,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."

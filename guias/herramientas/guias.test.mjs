@@ -458,6 +458,15 @@ test('antes de la segunda ascendencia, la Runa de la floración no abarata los a
   const {subida} = (await import('./subida.cjs')).default, filas = subida('druida-hormiguero', B['druida-hormiguero'].ruta), hormiga = n => filas.find(f => f.nivel === n).filas.find(x => x.t === 'hormiga');
   assert.ok(hormiga(34).coste > hormiga(38).coste, `${hormiga(34).coste} a nivel 34 y ${hormiga(38).coste} a nivel 38`);
 });
+// Pasó: del 46 al 51 «A tu nivel» seguía con los Asesinos orok, y PathFinder no avisaba de los Guardias eternos hasta el 52. La campaña manda cambiar en el 46
+test('quien llega antes del 52 releva a la tropa de antes el día que dice la campaña', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {subida} = (await import('./subida.cjs')).default, w = {}; new Function('window', lee('datos/capturas.js'))(w);
+  for (const id of ['guerrero-terracota', 'guerrero-herrero']) {
+    const [antes, ...luego] = subida(id, B[id].ruta, [45, 46, 51, 52]).map(f => f.filas.findLast(x => x.grueso)); assert.equal(antes.t, 'orok', id);
+    for (const x of luego) { assert.equal(x.t, 'carcelero', id); assert.ok(x.uds > 0, id); }
+    const va = en => w.CAPTURAS[id].find(c => c.en === en).va; assert.match(va('Eternal Guard'), /^46-/, id); assert.match(va('Orok Throatcutter'), /-45$/, id);
+  }
+});
 // La sección «Cómo aguantas tú» de las clases estudiadas a fondo. Los guantes con los que acaba el Mercenario no llevan escudo: por eso la defensa puede bajar hasta un 10 % en el último tramo
 const aFondo = ventana.ATLAS.clases.filter(c => ventana.ATLAS.ascendencias[c.id]), cifra = s => +s.replace(/\./g, '');
 test('cada clase dice cuánta defensa llevar y qué hacer si te matan, y a más nivel, más defensa. La barrera rúnica llega con el yunque', () => {

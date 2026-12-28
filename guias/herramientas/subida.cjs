@@ -14,8 +14,8 @@ const LUEGO = { Witch: { clerigo: 52, bruto: 52 }, Druid: { avispon: 52, picador
   // Legión vaal espera a mapas para el Bruto: con sus Guardias, que cuestan mucho, a nivel 52 la dejaría en tres en lugar de cinco, y mataría una quinta parte menos andando
   'bruja-tormenta': { clerigo: 52 } };
 // El de campaña con lo que ya ha llegado del de mapas. Si lo que llega es la tropa que se lleva el Espíritu que sobra, ocupa el sitio de la de antes. suben: el plan de mapas sin arqueros, que dice qué asistencias lleva hasta entonces quien les guarda el sitio
-const haciaMapas = (id, b, n) => {
-  const mapas = b.equipo.mapas.plan, suben = b.o?.arqueros ? b.con({ arqueros: 0 }).equipo.mapas.plan : mapas, llegan = mapas.filter(g => n >= (LUEGO[id] || LUEGO[b.clase] || {})[g.t]), sobra = g => g.n === 'resto', nueva = llegan.filter(sobra);
+const luego = (id, b) => LUEGO[id] || LUEGO[b.clase] || {}, haciaMapas = (id, b, n) => {
+  const mapas = b.equipo.mapas.plan, suben = b.o?.arqueros ? b.con({ arqueros: 0 }).equipo.mapas.plan : mapas, llegan = mapas.filter(g => n >= luego(id, b)[g.t]), sobra = g => g.n === 'resto', nueva = llegan.filter(sobra);
   const ya = b.equipo.campana.plan.map(g => ({ ...g, sop: (suben.find(x => x.t === g.t) || (sobra(g) && suben.find(sobra)) || g).sop }));
   return [...ya.filter(g => !sobra(g)), ...llegan.filter(g => !sobra(g)), ...(nueva.length ? nueva : ya.filter(sobra))];
 };
@@ -68,7 +68,8 @@ function subida(id, seq, niveles = NIVELES, sinCruzar = false) {
     // Si la que hace el papel de otra ya iba en el plan, se cuenta una vez: en los primeros niveles, los Guerreros del cetro hacen de Pirómanos
     const papel = q.plan.map(g => falta(g.t, n) && (otra[g.t] || {}).t);
     // El Druida sube con un talismán, así que lleva desde el principio los lobos de Acometida, que no gastan Espíritu
-    const plan = antes ? [...(b.clase === 'Druid' ? [{ t: 'acometida', sop: [] }] : []), { t: b.clase === 'Warrior' ? 'estandarte' : 'enjambre', sop: [] }].filter(g => n >= llega(g.t)) : (n < CUARTO ? q.plan : haciaMapas(id, b, n)).flatMap(g => {
+    // Quien llega antes del 52 releva ya a la de antes, pero con las asistencias de mientras subes: la cuarta todavía no cabe
+    const releva = n >= CUARTO || Object.values(luego(id, b)).some(x => n >= x), plan = antes ? [...(b.clase === 'Druid' ? [{ t: 'acometida', sop: [] }] : []), { t: b.clase === 'Warrior' ? 'estandarte' : 'enjambre', sop: [] }].filter(g => n >= llega(g.t)) : (releva ? haciaMapas(id, b, n) : q.plan).flatMap(g => {
       const de = otra[g.t], p = falta(g.t, n) && (de && n < de.desde ? de.antes : de), t = (p && p.t) || g.t; if (n < (p && p.es ? PRIMERA : llega(t)) || papel.includes(g.t)) return [];
       return [{ ...g, t, ...(p && p.es ? { es: p.es, en: p.en, reserva: p.reserva / TROPAS[t].coste } : {}), sop: g.sop.length ? elige(n < CUARTO ? (b.sube || {})[t] || sube(t) : (p && p.sop) || g.sop, tramo) : [] }];
     });
