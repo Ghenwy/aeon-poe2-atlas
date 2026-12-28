@@ -90,7 +90,7 @@ En `herramientas/datos/` están en Git dos cosas: `res/`, las rutas del árbol q
 |---|---|
 | `arbol/1.0.1.json` | `data.json` de [grindinggear/poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), revisión `1a72b08b` |
 | `pob/` | `src/Data` y `src/Modules` de [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), revisión `e149e23a`, exportada del 1.0.1 |
-| `es/` | Árbol y nombres en español de [poe2db](https://poe2db.tw/sp/) |
+| `es/` | Árbol y nombres en español de [poe2db](https://poe2db.tw/es/) |
 
 ## Límites
 
