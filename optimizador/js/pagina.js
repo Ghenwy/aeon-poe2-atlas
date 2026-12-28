@@ -94,7 +94,7 @@
     avisa(`Leyendo ${archivo.name}…`);
     try { for (let leido = 0; ;) { const { value, done } = await lector.read(); if (done) break; resumen.anota(value); leido += value.length; if (archivo.size > 3e7) avisa(`Leyendo… ${Math.min(99, Math.round((leido / archivo.size) * 100))} %`); } } catch { return avisa("El navegador no ha podido abrir ese archivo. Prueba otra vez."); }
     const l = personajesDe(resumen.texto());
-    if (!l.length) return avisa(resumen.texto() ? "Es el registro del juego, pero aún no dice qué personaje llevas. Sube a nivel 2 y vuelve a leerlo." : "Ahí no hay ningún personaje. Tiene que ser Client.txt, de la carpeta logs del juego.");
+    if (!l.length) return avisa(resumen.texto() ? "Es el registro del juego, pero aún no dice qué personaje llevas. Sube un nivel y vuelve a leerlo. Si juegas en grupo, que sea a solas." : "Ahí no hay ningún personaje. Tiene que ser Client.txt, de la carpeta logs del juego.");
     estrena(l, resumen.guarda() ?? new Date().toISOString());
   }
   function estrena(personajes, leido = null) {

@@ -29,7 +29,7 @@ function Registro(A) {
       const sube = mensaje.match(NIVEL), mision = !sube && mensaje.match(MISION);
       if (mision) partida.misiones += +mision[1];
       if (!sube) return;
-      // En grupo también sale quien va contigo: manda el primero de la partida
+      // Llega un solo nombre por partida: quién es el jugador lo deciden antes el resumen común o el lector del programa. Si llegaran más, manda el primero
       partida.nombre ??= sube[1];
       if (partida.nombre !== sube[1]) return;
       partida.clase = sube[2];

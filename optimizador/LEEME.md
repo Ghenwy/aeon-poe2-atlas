@@ -17,6 +17,7 @@ El cliente 1.0 escribe en su registro cada pasiva que se pone o se quita, con el
 - Se lee dentro del navegador. La página lleva una política que le impide enviar nada, y `npm test` lo vigila.
 - La página lee a través del [resumen común](../portal/js/resumen.js), que deja fuera el chat y cambia cada nombre por un número. Ese resumen se queda en el navegador: si lo escribe otra página de AEON, esta se pone al día al abrirse. «Olvidar mi registro» lo borra.
 - El número permite reconocer al personaje al volver a leer. Así conserva los tres atributos que copió el jugador, y lo que se puso después se cuenta como dice la página.
+- Jugando en grupo, el juego nombra a todo el que sube de nivel cerca. El resumen común decide cuál es tu personaje, y de los demás no llega nada: no salen en la lista.
 - Al rehacer el árbol, el juego repite líneas y también apunta lo que se prueba y luego se cancela. Por eso importa cómo queda cada pasiva, no cuántas veces sale. Si algo no cuadra, se corrige tocando el árbol.
 - No dice qué atributo se eligió en cada nodo ni qué pasivas son del segundo set de armas.
 - Hay que elegir el archivo cada vez. Chrome y Edge no dejan guardar el permiso para carpetas de `Archivos de programa`, que es donde Steam instala el juego.
