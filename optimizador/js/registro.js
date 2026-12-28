@@ -14,7 +14,8 @@ function Registro(A) {
   const porNombre = new Map();
   let resto = "", partida = nueva(), sueltos = 0;
 
-  function nueva() { return { nombre: null, clase: null, nivel: 0, primero: 0, misiones: 0, cambios: [], cuando: null }; }
+  // suben: todos los que suben de nivel en la partida. En grupo el juego nombra también a quien va contigo
+  function nueva() { return { nombre: null, clase: null, nivel: 0, primero: 0, misiones: 0, cambios: [], cuando: null, suben: new Map() }; }
 
   function linea(texto) {
     // «fecha hora número código [INFO Client 123] mensaje». Lo que escribe un jugador lleva delante su nombre o su canal
@@ -29,13 +30,8 @@ function Registro(A) {
       const sube = mensaje.match(NIVEL), mision = !sube && mensaje.match(MISION);
       if (mision) partida.misiones += +mision[1];
       if (!sube) return;
-      // En grupo también sale quien va contigo: manda el primero de la partida
-      partida.nombre ??= sube[1];
-      if (partida.nombre !== sube[1]) return;
-      partida.clase = sube[2];
-      partida.nivel = +sube[3];
-      partida.primero ||= partida.nivel;
-      partida.cuando = texto.slice(0, 19);
+      // De quién es la partida se decide al cerrarla, cuando ya han salido todos
+      partida.suben.set(sube[1], { primero: +sube[3], ...partida.suben.get(sube[1]), clase: sube[2], nivel: +sube[3], cuando: texto.slice(0, 19) });
     }
   }
 
@@ -58,6 +54,9 @@ function Registro(A) {
 
   function cierra() {
     const s = partida;
+    // Es del primero que sube de los personajes que ya se conocen o, si no hay ninguno, del primero que sube
+    const nombres = [...s.suben.keys()], nombre = nombres.find((n) => porNombre.has(n)) ?? nombres[0];
+    if (nombre) { const { clase, nivel, primero, cuando } = s.suben.get(nombre); Object.assign(s, { nombre, clase, nivel, primero, cuando: cuando > (s.cuando ?? "") ? cuando : s.cuando }); }
     partida = nueva();
     if (!s.nombre && !s.cambios.length) return;
     let p = s.nombre ? porNombre.get(s.nombre) : porNombre.size ? dueño.call(null, (partida = s)) : null;

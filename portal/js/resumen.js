@@ -39,11 +39,12 @@ const Resumen = (() => {
     }
 
     /* Lo que hace falta de una partida. Pasivas y avisos, todos: dicen cómo está el personaje.
-       Niveles, el primero y el último del suyo, que es el primero que sube: los demás son de quien va con él.
+       Niveles, el primero y el último del suyo: el primero que sube de los que ya han sido dueños de una partida o, si no hay ninguno,
+       el primero que sube. Los demás son de quien va con él, y de ellos no se guarda nada.
        Zonas, la primera visita de cada personaje, la que había en cada aviso, y la primera y la última de la partida, que dicen quién ha entrado
        cuando el juego no lo nombra. Las repetidas eran casi todo el peso */
     function aligera() {
-      const subidas = partida.filter((l) => l.quien), quien = subidas[0]?.quien, suyas = subidas.filter((l) => l.quien === quien);
+      const subidas = partida.filter((l) => l.quien), quien = (subidas.find((l) => pisadas.has(l.quien)) ?? subidas[0])?.quien, suyas = subidas.filter((l) => l.quien === quien);
       const quedan = new Set([suyas[0], suyas.at(-1), partida.find((l) => l.zona)]), zonas = new Set(pisadas.get(quien));
       let aqui;
       for (const l of partida) {

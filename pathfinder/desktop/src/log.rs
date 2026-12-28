@@ -250,7 +250,15 @@ pub fn history(path: &Path) -> io::Result<Vec<Run>> {
     // Where the logins given to nobody ended.
     let mut adrift: Vec<String>=vec![];
     let mut whole=true;
-    let mut close=|mut login: Run| {
+    // Everybody who levels up in the login. In a party the game names the others too.
+    let mut ups: Vec<(String,String,u32)>=vec![];
+    let mut close=|mut login: Run, ups: Vec<(String,String,u32)>| {
+        // The login is of the first of them that the log already knows. With none known, of the first.
+        if let Some((name,class,level))=ups.iter().find(|(name,..)|runs.iter().any(|r|r.name==*name)).or(ups.first()) {
+            login.name=name.clone();
+            login.class=class.clone();
+            login.level=*level;
+        }
         if login.name.is_empty() && login.areas.is_empty() {return;}
         let first=login.areas.first().cloned().unwrap_or_default();
         let shore=first=="G1_1";
@@ -289,7 +297,7 @@ pub fn history(path: &Path) -> io::Result<Vec<Run>> {
     while reader.read_until(b'\n',&mut bytes)?>0 {
         if let Some(body)=std::str::from_utf8(&bytes).ok().and_then(|s|message(s.trim())) {
             if login_line(body) {
-                close(std::mem::take(&mut login));
+                close(std::mem::take(&mut login),std::mem::take(&mut ups));
                 place=None;
             } else if let Some(code)=area(body) {
                 login.areas.push(code.into());
@@ -300,17 +308,15 @@ pub fn history(path: &Path) -> io::Result<Vec<Run>> {
             } else if let Some(name)=achievement(body) {
                 note(&mut login.feats,name,place.as_ref());
             } else if let Some((name,class,level))=level_up(body) {
-                // Someone else can level up in a party. Keep the first name.
-                if login.name.is_empty() {login.name=name.into();}
-                if login.name==name {
-                    login.class=class.into();
-                    login.level=level;
+                match ups.iter_mut().find(|(who,..)|who==name) {
+                    Some(up)=>{up.1=class.into();up.2=level;}
+                    None=>ups.push((name.into(),class.into(),level)),
                 }
             }
         }
         bytes.clear();
     }
-    close(login);
+    close(login,ups);
     Ok(runs)
 }
 
@@ -539,6 +545,17 @@ mod tests {
         assert_eq!(runs[1].areas,["G1_1","G1_town"]);
         assert_eq!(runs[1].points,["G1_town"]);
         assert_eq!(runs[1].feats,["FRAct1Complete@G1_town"]);
+        // In a party the login is of the character already known, whoever levels up first.
+        write(&path,[one.as_str(),login,&area("G1_11"),&area("G1_12"),points,&level("Amigo","Monje",40),&level("Uno","Duelista",13),&level("Amigo","Monje",41)].concat())?;
+        let party=history(&path)?;
+        assert_eq!(party.len(),1);
+        assert_eq!((party[0].class.as_str(),party[0].level,party[0].now,party[0].last.as_str()),("Duelista",13,true,"G1_12"));
+        assert_eq!(party[0].areas,["G1_1","G1_11","G1_12"]);
+        assert_eq!(party[0].points,["G1_11","G1_12"]);
+        // With nobody known, of the first one, as before.
+        write(&path,[login,&area("G1_2"),&level("Dos","Bruja",3),&level("Amigo","Monje",40)].concat())?;
+        let unknown=history(&path)?;
+        assert_eq!((unknown.len(),unknown[0].class.as_str(),unknown[0].level),(1,"Bruja",3));
         // The same character is always the same number, and never its name.
         assert_eq!(runs[1].id(),Run{name:"Dos".into(),..Run::default()}.id());
         assert_ne!(runs[0].id(),runs[1].id());

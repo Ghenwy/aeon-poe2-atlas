@@ -23,6 +23,8 @@ const Journal=(()=>{
     const known=new Map();
     // Where the logins given to nobody ended.
     const adrift=[];
+    // Everybody who levels up in the login, with their class and level. In a party the game names the others too.
+    const ups=new Map();
     let login=fresh(),area='',rest='',whole=true;
     // The game only names who levels up. Otherwise the login belongs to the one
     // character that was last seen where it begins, except on the first shore,
@@ -43,6 +45,11 @@ const Journal=(()=>{
       return null;
     }
     function close(){
+      // The login is of the first of them that this log already knows. With none known, of the first.
+      const names=[...ups.keys()];
+      login.name=names.find(name=>known.has(name))??names[0]??null;
+      if(login.name)[login.class,login.level]=ups.get(login.name);
+      ups.clear();
       const played=login.name||login.areas.length,name=played?whose(login):null;
       if(played)for(const run of known.values())run.now=false;
       if(name){
@@ -72,11 +79,8 @@ const Journal=(()=>{
       }else if(book.test(body)){
         if(area)login.points.push(area);
       }else if(found=feat.exec(body))add(login.feats,found[1]+'@'+area);
-      else if(found=up.exec(body)){
-        // Someone else can level up in a party. Keep the first name.
-        login.name??=found[1];
-        if(login.name===found[1]){login.class=found[2];login.level=Number(found[3]);}
-      }else if(body.startsWith('Connected to ')&&body.includes('.login.'))close();
+      else if(found=up.exec(body))ups.set(found[1],[found[2],Number(found[3])]);
+      else if(body.startsWith('Connected to ')&&body.includes('.login.'))close();
     }
     return {
       read(chunk){
