@@ -2,6 +2,12 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · Cada ascendencia, con su mejor unción
+
+### Portal · 0.31.2
+
+- **La tabla «¿Y con otra?» compara cada ascendencia con la unción que más le sirve a ese ejército.** Antes llevaban todas la de su árbol, y el Liche de la Bruja salía hasta 7 puntos peor de lo que es. Con zombis rinde un 6 % más que la Infernalista, no un 4 %. En el Mercenario se mueve la columna de grupos de sus arqueros. Ninguna guía cambia de ascendencia ni de nota.
+
 ## 28-12-2026 · Lo que habías marcado ya no se pierde
 
 ### PathFinder, en la web

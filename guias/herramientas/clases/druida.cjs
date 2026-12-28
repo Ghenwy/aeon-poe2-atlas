@@ -33,8 +33,7 @@ const talisman = e => ({ cuerpo: [{ de: 'talismán', n: porEtapa(2, 4, 5)(e) }, 
 const enemigo = (e, { asc, temporal, solos }) => ({ enemigo: { siempre: { ...(temporal ? {} : { critico: MALICIA[e] }), ...(e === 'campana' ? {} : { choque: CHOQUE(e) }) }, jefe: { ...(e === 'campana' ? {} : { desesperacion: 49 }), ...(solos ? {} : { señal: SEÑAL }) } } });
 // Claves que un invocador no quiere ni de paso: quitan el amuleto, la mitad del Espíritu, la vida, el maná o la recarga del escudo
 const VETA = [52, 39935, 61942, 14793, 18684, 33369, 33404, 45918, 49547, 51749, 55048, 56349, 56605, 57513];
-// Sin la Furia del Manantial, Furia dominante no da nada: se unge Señor de la guerra líder
-const ARBOL = { chaman: { arbol: 'druida-arbol-chaman' }, resistente: { arbol: 'druida-arbol-chaman', uncion: 14761 }, oraculo: { arbol: 'druida-arbol-oraculo', op: { oraculo: 1, entrelaza: 1, veta: VETA }, N2: 112 } };
+const ARBOL = { chaman: { arbol: 'druida-arbol-chaman' }, resistente: { arbol: 'druida-arbol-chaman' }, oraculo: { arbol: 'druida-arbol-oraculo', op: { oraculo: 1, entrelaza: 1, veta: VETA }, N2: 112 } };
 /* Los tres ejércitos llevan el enjambre, la manada de lobos y un animal, que se queda con el Espíritu que sobra. En campaña, antes: el animal que hace de grueso hasta que llega el bueno */
 const ejercito = ({ grueso, antes = grueso, ofrenda, solos }) => e => {
   const t = e === 'campana' ? antes : grueso;
