@@ -166,6 +166,18 @@ test('el resumen para la portada cuadra con las guías y no deja marcas sin rell
   for (const [id, b] of Object.entries(T.builds)) for (const [e, x] of Object.entries(b.ejercito)) { const gasto = x.filas.reduce((t, f) => t + (f.uds ? f.unico ? f.coste : Math.max(0, f.uds - f.gratis) * f.coste : 0), 0); assert.ok(gasto <= x.espiritu, `${id}, ${e}: gasta ${gasto} de ${x.espiritu}`); }
 });
 
+// Si una herramienta no encuentra un nombre en español, en los datos sale vacío y nadie se entera
+test('todo lo publicado con nombre lo lleva en español', () => {
+  let vistos = 0; const mal = [], mira = (x, donde) => { if (!x || typeof x !== 'object') return; if ('es' in x) { vistos++; if (!x.es) mal.push(`${donde}: ${x.en}`); } for (const [k, y] of Object.entries(x)) mira(y, `${donde}.${k}`); };
+  for (const k in ventana) mira(ventana[k], k); assert.ok(vistos > 1500, String(vistos)); assert.deepEqual(mal, []);
+  // Las filas del equipo que solo llevan el nombre en inglés tienen su ficha aparte
+  const {builds, objetos} = ventana.EQUIPO; for (const [id, b] of Object.entries(builds)) for (const f of Object.values(b).flatMap(x => x?.filas || [])) assert.ok(f.es || objetos[f.en]?.es, `${id}: ${f.en}`);
+});
+// Pasó: trece criaturas de las dos tablas salían en inglés, y todas tienen nombre en español
+test('las criaturas y los mapas de las tablas de espectros y de bestias tienen nombre en español', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const P = (await import('./paginas-espectros.cjs')).default; assert.deepEqual(P.sinNombre(), [], 'pasa criaturas.sh'); assert.deepEqual(P.sinMapa(), []);
+});
+
 test('las páginas no dejan marcas sin rellenar y sus enlaces locales existen', () => {
   for (const p of paginas) {
     const h = lee(p); assert.doesNotMatch(h, /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|foco|fuerza|inteligencia|dia\}|caben:|perdida|chicas)|undefined|NaN|\bnull\b/, p);

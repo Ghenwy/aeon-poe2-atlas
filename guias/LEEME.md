@@ -64,7 +64,10 @@ node precios.cjs                                         # precios de hoy de lo 
 node genera-web.cjs                                      # escribe todas las páginas. Después, node ../../herramientas/genera-filtros.mjs
 node combos.cjs                                          # cuentas de COMBOS.md
 node legion-de-fuego.cjs                                 # archivo del juego de la guía suelta Legión de fuego
+curl -fsS --compressed -A Mozilla/5.0 -o datos/es/p_Idol.html https://poe2db.tw/es/Idol   # guarda una página de poe2db, para la orden de abajo
 node deriva-es.cjs                                       # rehace las tablas en español con lo descargado de poe2db
+echo Idol_of_Maxarius | sh titulos.sh                    # añade el nombre en español de un objeto
+sh criaturas.sh                                          # añade el de las criaturas de la página de espectros que no lo tienen
 ```
 
 Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que se rellenan con el cálculo. La lista está en `rellena()`, dentro de `genera-web.cjs`. La generación falla, en vez de publicar un dato falso, si la ruta deja de pasar por una pasiva citada, si una asistencia ya no se consigue en el juego, si no sirve para la tropa que la lleva o si una pieza da Espíritu y nadie ha explicado de dónde sale.
@@ -94,7 +97,7 @@ En `herramientas/datos/` están en Git las rutas del árbol que usan las guías 
 | `es/titulos.tsv` | Nombres en español de los objetos | `titulos.sh` |
 | `es/nombres.tsv` | Nombre en español de cada gema, objeto o pasiva, por su nombre en inglés | `deriva-es.cjs` |
 | `es/arbol.json` | Nombre y textos en español de cada pasiva, y nombres de clases y ascendencias | `deriva-es.cjs` |
-| `es/monstruos.tsv` | Nombres en español de las criaturas | A mano |
+| `es/monstruos.tsv` | Nombres en español de las criaturas | `criaturas.sh` |
 
 Son textos del juego, de Grinding Gear Games, consultados en [poe2db](https://poe2db.tw/es/). `deriva-es.cjs` los saca de lo descargado de allí, que no está en Git: las páginas `es/p_*.html` y el árbol `es/arbol_sp.json`. Si una guía nombra algo que no está en `nombres.tsv`, guarda en `es/` la página de poe2db que lo lista, pasa `deriva-es.cjs` y sube la tabla con la guía. Las herramientas no leen nada más de `es/`: una prueba lo vigila.
 
