@@ -1,7 +1,7 @@
 // Cuentas de guias/COMBOS.md: qué gana un ejército cuando unas invocaciones alimentan a otras. Uso: node combos.cjs
 // Usa el modelo de ejercito.cjs y las rutas ya resueltas, sin cambiarlos. Compara siempre con el mismo árbol y el mismo equipo. factor: lo que suman las asistencias, como multiplicador
 const fs = require('fs'), path = require('path'), L = require('./lua.cjs'), D = require('./dps.cjs'), M = require('./motor.cjs'), A = require('./arbol.cjs');
-const { TROPAS, calcula, tot } = require('./ejercito.cjs'), { builds } = require('./plan-calculo.cjs'), { asistencias } = require('./asistencias.cjs'), { recibe } = require('./enemigo.cjs'), { NIVEL, VIDA, UMBRAL, RAREZA, MAS, HIELO } = require('./grupo.cjs');
+const { TROPAS, calcula, tot } = require('./ejercito.cjs'), { builds } = require('./plan-calculo.cjs'), { asistencias } = require('./asistencias.cjs'), { recibe } = require('./enemigo.cjs'), { NIVEL, VIDA, UMBRAL, RAREZA, MAS, HIELO, atacantes, contra } = require('./grupo.cjs');
 const pob = f => L.all(fs.readFileSync(path.join(__dirname, 'datos/pob', f), 'utf8'), 'skills'), H = { ...pob('act_int.lua'), ...pob('act_dex.lua'), ...pob('act_str.lua'), ...pob('other.lua') };
 // Valor de una estadística de la gema según su nivel. parte: la ficha de la gema que se lee, si tiene varias
 const porNivel = (gema, st, parte = 0) => { const x = Object.values(H[gema].statSets)[parte], i = Object.keys(x.stats).find(i => x.stats[i] === st); return n => x.levels[Math.max(1, Math.min(40, Math.round(n)))][i]; };
@@ -63,5 +63,13 @@ const fractura = () => Object.entries({ campana: 45, ...NIVEL }).map(([etapa, n]
   const golpe = u.dps(x.nivelEsbirro).ordenGolpe * (1 + x.filas.find(f => f.t === 'navira').inc / 100) * a.mas * a.masOrden * (1 + a.gana.fri) * recibe('andando', x.enemigo.andando, a.propio).fri, veces = k => golpe / (VIDA[n - 1] * MAS * RAREZA[k][0]);
   return { etapa, normal: veces('n'), magico: veces('m'), raro: veces('r'), congela: golpe * 3 * HIELO.escala / (UMBRAL[n - 1] * RAREZA.r[1]), vuelve: 5 / (1 + (tot(q.recarga) + (S.Cd || 0) + (S.Cg || 0) + a.cd) / 100) };
 });
-module.exports = { fractura };
-if (require.main === module) { bruja(); magus(); manada(); console.log('\nHECHICERA. Una Fractura de Navira: veces la vida de un monstruo normal, de uno mágico y de uno raro'); for (const f of fractura()) console.log(`  ${f.etapa}: ${[f.normal, f.magico, f.raro].map(v => v.toFixed(2)).join(' · ')}. Al raro, el hielo le da ${f.congela.toFixed(1)} veces lo que hace falta para congelarlo. Vuelve cada ${f.vuelve.toFixed(1)} s`); }
+/* 6. Mercenario: qué quita cada salva de Fuego de apoyo a los monstruos de un grupo, en veces su vida, cada cuánto vuelve la orden y cuánto dura el grupo con ella y sin ella.
+   Son seis salvas, una cada 0,75 segundos, y cada una da una vez a todo lo que pille en 14 metros de ancho, según las notas de la 0.4.0. La primera cae a las ocho décimas: tres de la marca, un cuarto de segundo de la explosión y lo que tarda la flecha */
+const andanada = () => Object.entries({ campana: 45, ...NIVEL }).map(([etapa, n]) => {
+  const { S, q, p } = caso('mercenario-compania', etapa), x = calcula(q, S, p), u = TROPAS.artilleria, a = asistencias(q.plan.find(g => g.t === 'artilleria').sop, u, { e: x.enemigo.andando, clases: x.clases }), gana = (q.extra || []).reduce((t, y) => t + (y.base && y.base !== 'fis' ? 0 : y.n / 100), 0) + tot(Object.values(a.gana).map(n => ({ n })));
+  const golpe = u.dps(x.nivelEsbirro).ordenDps * 10 / 6 * (1 + x.filas.find(f => f.t === 'artilleria').inc / 100) * a.mas * a.masOrden * (1 + gana) * recibe('andando', x.enemigo.andando, a.propio).fis, veces = k => golpe / (VIDA[n - 1] * MAS * RAREZA[k][0]), libres = op => contra(atacantes(x, q, S), n, op).libres;
+  return { etapa, normal: veces('n'), magico: veces('m'), raro: veces('r'), vuelve: 10 / (1 + (tot(q.recarga) + tot(q.cd) + (S.Cd || 0) + (S.Cg || 0) + a.cd) / 100), libres: libres(), conOrden: libres({ orden: { golpe, salvas: 6, cada: .75, empieza: .8 } }) };
+});
+module.exports = { fractura, andanada };
+if (require.main === module) { bruja(); magus(); manada(); console.log('\nHECHICERA. Una Fractura de Navira: veces la vida de un monstruo normal, de uno mágico y de uno raro'); for (const f of fractura()) console.log(`  ${f.etapa}: ${[f.normal, f.magico, f.raro].map(v => v.toFixed(2)).join(' · ')}. Al raro, el hielo le da ${f.congela.toFixed(1)} veces lo que hace falta para congelarlo. Vuelve cada ${f.vuelve.toFixed(1)} s`);
+  console.log('\nMERCENARIO. Cada salva de la artillería: veces la vida de un monstruo normal, de uno mágico y de uno raro'); for (const f of andanada()) console.log(`  ${f.etapa}: ${[f.normal, f.magico, f.raro].map(v => v.toFixed(2)).join(' · ')}. Vuelve cada ${f.vuelve.toFixed(1)} s. Con una orden, al grupo le queda un ${Math.round((1 - f.conOrden / f.libres) * 100)} % menos de tiempo`); }

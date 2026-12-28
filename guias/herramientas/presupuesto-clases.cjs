@@ -29,4 +29,15 @@ const Huntress = {
   ]
 };
 const Ranger = { sueltas: [TALISMAN] }, Sorceress = Ranger;
-module.exports = { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE: { Druid, Huntress, Ranger, Sorceress } };
+
+/* El Mercenario acaba con Chober Chaber a una mano, y para eso le hacen falta los Dedos de árbol. Quien quiera unos guantes con rareza vuelve al Timbre: los mismos niveles, 50 de Espíritu menos y una Runa de liderazgo en lugar de dos.
+   A La compañía, el estandarte se le carga solo con Pasión de Daresso */
+const CHOBER = 'Chober Chaber', conTimbre = q => ({ ...mezcla(quita(q, [CHOBER]), { nivel: [{ de: 'Trenchtimbre', n: 2 }], extra: [{ de: 'Runas de liderazgo', n: -10, como: 'ray', base: 'fis' }] }), enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, choque: 16 } } });
+const Mercenary = {
+  fijas: [['Estandarte de guerra', "Daresso's Passion", 'Con ella está siempre plantado', 'estandarte']],
+  pasos: [
+    ['Nada de rareza', '', 0], ['Casco y amuleto', 'Los dos modificadores de rareza en cada uno.', 2 * (PREFIJO + SUFIJO)], ['Y los guantes', 'Aurseize, en el sitio de los Dedos de árbol. Sin ellos no puedes con Chober Chaber a una mano: vuelve al Timbre de trinchera.', AURSEIZE, CHOBER, conTimbre],
+    ['Y un anillo', 'En el sitio del raro del Génesis.', PREFIJO + SUFIJO, 'anillo'], ['Y el otro anillo', 'En el sitio del Agarre eterno.', PREFIJO + SUFIJO, 'Evergrasping Ring'], ['Y las botas', 'Unas rápidas, en el sitio de los Huesos de Ullr.', SUFIJO, 'Huesos de Ullr']
+  ]
+};
+module.exports = { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE: { Druid, Huntress, Ranger, Sorceress, Mercenary } };

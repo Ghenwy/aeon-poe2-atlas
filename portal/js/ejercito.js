@@ -37,6 +37,7 @@
     recolector: { uno: "cosechador", varios: "cosechadores", luz: "espectro", escena: "cosechador", lamina: true },
     fanatico: { uno: "fanático de caos", varios: "fanáticos de caos", luz: "espectro", lamina: true },
     orok: { uno: "asesino orok", varios: "asesinos orok", luz: "espectro", lamina: true },
+    maraketh: { uno: "tirador maraketh", varios: "tiradores maraketh", luz: "espectro" },
     cultista: { uno: "arquera cultista", varios: "arqueras cultistas", luz: "espectro", fem: true, lamina: true },
     cangrejo: { uno: "cangrejo tropical", varios: "cangrejos tropicales", luz: "espectro", lamina: true },
     protector: { uno: "Protector de la Llama", varios: "Protectores de la Llama", luz: "espectro", lamina: true },
