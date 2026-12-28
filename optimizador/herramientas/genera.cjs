@@ -52,7 +52,7 @@ function apuntaTropas(TROPAS) {
 const cifra = (s) => (s[0].toUpperCase() + s.slice(1)).replace(/(\d)\.(\d)/g, "$1,$2").replace(/(\d) ?%/g, "$1\u00a0%");
 // El dibujo ya está en guias/datos/arbol.js. Aquí va lo que falta para calcular y para reconocer cada pasiva en el juego
 function arbol(dibujo) {
-  const { DATOS, lee, limpia } = deGuias("arbol.cjs"), ES = deGuias("datos/es/arbol_sp.json"), N = DATOS.nodes, ids = Object.keys(dibujo.n);
+  const { DATOS, lee, limpia } = deGuias("arbol.cjs"), ES = deGuias("datos/es/arbol.json"), N = DATOS.nodes, ids = Object.keys(dibujo.n);
   // Solo las líneas que el motor sabe leer, y las que suman atributos
   const cuenta = (stats) => (stats || []).flatMap((s) => limpia(s).split("\n")).filter((l) => Object.keys(lee({ txt: [l] })).length || /^\+\d+ to (?:Strength|Dexterity|Intelligence|all Attributes)/.test(l));
   const EMOCIONES = { Ire: "Ira", Guilt: "Culpa", Greed: "Codicia", Paranoia: "Paranoia", Envy: "Envidia", Disgust: "Disgusto", Despair: "Desesperación", Fear: "Miedo", Suffering: "Sufrimiento", Isolation: "Aislamiento", Ferocity: "Ferocidad", Contempt: "Desprecio", Melancholy: "Melancolía" };

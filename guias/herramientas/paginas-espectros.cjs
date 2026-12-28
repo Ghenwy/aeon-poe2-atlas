@@ -21,7 +21,7 @@ const GEMA = [
   ['Con una basta', 'El espectro sube con su gema: no hay que volver a por otro. Si quieres otra criatura, desencántala en un vendedor: vuelve a ser Vincular espectro, con su nivel y sus engarces.']
 ];
 /* Las tablas enteras, para quien quiera mirar más allá de la lista */
-const nombres = (() => { try { return Object.fromEntries(require('fs').readFileSync(__dirname + '/datos/es/monstruos.tsv', 'utf8').split('\n').filter(Boolean).map(l => l.split('\t'))); } catch { return {}; } })();
+const nombres = Object.fromEntries(require('fs').readFileSync(__dirname + '/datos/es/monstruos.tsv', 'utf8').split('\n').filter(Boolean).map(l => l.split('\t')));
 // Antes una zona de la campaña que un mapa: a la campaña puedes volver cuando quieras. Una zona de un acto que no está en PathFinder no se puede pisar
 const lugar = m => { const l = Object.values(m.spawnLocation || {}).filter(s => !/ \(Act \d+\)$/.test(s) || ZONAS[s.replace(/ \(Act \d+\)$/, '')]).map(s => s.replace(/ \((Act \d+|Map|Floor \d)\)$/, '')), z = l.map(x => ZONAS[x]).filter(Boolean), mapas = l.map(x => MAPAS[x]).filter(Boolean); return z.length ? M.sitio({ sitios: z.slice(0, 2) }) : mapas.length ? `${mapas.length > 1 ? 'mapas' : 'mapa'} ${M.enumera(mapas.slice(0, 2))}` : l.length ? 'mapas' : ''; };
 // El daño lleva dentro su probabilidad de crítico: casi todos tienen un 5 %, que es lo que vale un ataque normal
