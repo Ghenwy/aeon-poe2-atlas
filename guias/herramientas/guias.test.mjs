@@ -153,6 +153,12 @@ test('un estandarte que no se planta no da nada', {skip: !existsSync(join(RAIZ, 
     assert.equal(jefe(sinEl), jefe(nada)); assert.equal(jefe({...x, espiritu: []}), jefe({...nada, espiritu: []})); assert.ok(jefe(x) > jefe(nada)); }
   assert.ok(vistas, 'ninguna guía lleva estandarte');
 });
+// Pasó: para farmear, La compañía cambiaba Chober Chaber por el Timbre y seguía repartiendo la cuarta parte de la maza
+test('quien cambia de arma para farmear reparte la nueva, y no la de antes', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {DE_CLASE} = (await import('./presupuesto-clases.cjs')).default, {builds} = (await import('./clases/mercenario.cjs')).default, TIMBRE = 43;
+  const alTimbre = DE_CLASE.Mercenary.pasos.find(p => p[4])[4], reparte = id => alTimbre(builds[id].equipo.final).arma.map(x => x.n);
+  assert.deepEqual(reparte('mercenario-compania'), [TIMBRE / 4]); assert.deepEqual(reparte('mercenario-cohorte'), []);
+});
 
 test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
   const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|foco|fuerza|inteligencia|dia\}|caben:|perdida|chicas)|undefined|NaN/);

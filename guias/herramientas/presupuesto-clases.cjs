@@ -31,8 +31,8 @@ const Huntress = {
 const Ranger = { sueltas: [TALISMAN] }, Sorceress = Ranger;
 
 /* El Mercenario acaba con Chober Chaber a una mano, y para eso le hacen falta los Dedos de árbol. Quien quiera unos guantes con rareza vuelve al Timbre: los mismos niveles, 50 de Espíritu menos y una Runa de liderazgo en lugar de dos.
-   A La compañía, el estandarte se le carga solo con Pasión de Daresso */
-const CHOBER = 'Chober Chaber', conTimbre = q => ({ ...mezcla(quita(q, [CHOBER]), { nivel: [{ de: 'Trenchtimbre', n: 2 }], extra: [{ de: 'Runas de liderazgo', n: -10, como: 'ray', base: 'fis' }] }), enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, choque: 16 } } });
+   A La compañía, el estandarte se le carga solo con Pasión de Daresso. Y Mira cómo lo hago le reparte la cuarta parte del arma que lleve: el Timbre pega 43 de media, con calidad, y Chober Chaber, 176 */
+const CHOBER = 'Chober Chaber', conTimbre = q => ({ ...mezcla(quita(q, [CHOBER]), { nivel: [{ de: 'Trenchtimbre', n: 2 }], extra: [{ de: 'Runas de liderazgo', n: -10, como: 'ray', base: 'fis' }] }), arma: (q.arma || []).map(x => ({ ...x, n: x.n * 43 / 176 })), enemigo: { ...q.enemigo, siempre: { ...q.enemigo.siempre, choque: 16 } } });
 const Mercenary = {
   fijas: [['Estandarte de guerra', "Daresso's Passion", 'Con ella está siempre plantado', 'estandarte']],
   pasos: [
