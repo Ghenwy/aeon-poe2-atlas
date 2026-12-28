@@ -1,7 +1,8 @@
 'use strict';
 // The characters of a Client.txt chosen by the player, read in the browser and
-// never sent. Same rules as desktop/src/log.rs. A name only groups its logins
-// and stays here.
+// never sent. A name only groups its logins and stays here. Which of those who
+// level up is the player is settled before, by the digest of
+// portal/js/resumen.js. From there on, the same rules as desktop/src/log.rs.
 const Journal=(()=>{
   const head=/^[^\[\]]*\[(?:INFO|DEBUG) Client \d+\] /;
   const place=/^Generating level \d+ area "(\w{1,64})"/;
@@ -73,7 +74,7 @@ const Journal=(()=>{
         if(area)login.points.push(area);
       }else if(found=feat.exec(body))add(login.feats,found[1]+'@'+area);
       else if(found=up.exec(body)){
-        // Someone else can level up in a party. Keep the first name.
+        // The digest leaves one name in each login. If more came, keep the first.
         login.name??=found[1];
         if(login.name===found[1]){login.class=found[2];login.level=Number(found[3]);}
       }else if(body.startsWith('Connected to ')&&body.includes('.login.'))close();

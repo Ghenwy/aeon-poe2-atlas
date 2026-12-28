@@ -166,8 +166,10 @@ test('cada partida va a su personaje, también si solo entró a recolocar puntos
   assert.ok(!JSON.stringify(l).includes('Uno'), 'el nombre del personaje no sale del lector');
 });
 
+// Lo que lee la página: el registro, pasado por el resumen común
+const Resumen = vm.runInNewContext(lee('portal/js/resumen.js') + ';Resumen', {TextEncoder}), pasa = texto => { const r = Resumen(); r.anota(texto); return personajes(r.texto()); };
+
 test('a través del resumen común sale lo mismo, y cada personaje con su número', () => {
-  const Resumen = vm.runInNewContext(lee('portal/js/resumen.js') + ';Resumen', {TextEncoder}), pasa = texto => { const r = Resumen(); r.anota(texto); return personajes(r.texto()); };
   const texto = entra() + sube('Uno', 'Bruja', 2) + ruta.slice(0, 9).map(pone).join('') + quita(ruta[8]) + linea(': Has recibido 2 puntos de habilidades pasivas.') + pone('AscendancyWitch1Notable10') + linea('#Otro: hola') + entra() + sube('Dos', 'Duelist', 7) + pone(EJERCITOS.builds['duelista-escudero'].ruta[0]) + entra() + pone(ruta[8]) + entra() + sube('Uno', 'Infernalista', 9);
   const directo = personajes(texto), resumido = pasa(texto);
   assert.deepEqual(resumido.map(({id, ...p}) => p), directo.map(({id, ...p}) => p)); assert.equal(directo.length, 2);
@@ -177,6 +179,13 @@ test('a través del resumen común sale lo mismo, y cada personaje con su númer
   assert.deepEqual(pasa(texto + mapas).map(({id, cuando, ...p}) => p), personajes(texto + mapas).map(({id, cuando, ...p}) => p));
   // El número es siempre el mismo: así se reconoce a cada uno al volver a leer
   assert.equal(pasa(texto + entra() + sube('Uno', 'Infernalista', 10) + sube('Vecino', 'Monje', 80))[0].id, resumido[0].id);
+});
+
+test('jugando en grupo, quien sube contigo no sale como personaje, y lo que cambias mientras solo sube él va a tu árbol', () => {
+  const zona = c => linea(`Generating level 9 area "${c}" with seed 3`);
+  const texto = entra() + zona('G1_1') + sube('Uno', 'Bruja', 2) + pone(ruta[0]) + zona('G1_town') + entra() + zona('G1_town') + sube('Vecino', 'Monje', 80) + sube('Uno', 'Bruja', 3) + pone(ruta[1]) + zona('G1_5')
+    + entra() + zona('G1_5') + sube('Vecino', 'Monje', 81) + quita(ruta[1]) + pone(ruta[2]) + zona('G1_town');
+  assert.deepEqual(pasa(texto).map(p => [p.clase, p.nivel, p.pasivas]), [['Witch', 3, [ruta[0], ruta[2]]]]);
 });
 
 test('un registro que empieza tarde lo dice', () => { assert.equal(personajes(entra() + sube('Uno', 'Witch', 40) + pone(ruta[0]))[0].entero, false); });
