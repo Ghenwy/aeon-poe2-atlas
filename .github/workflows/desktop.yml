@@ -69,3 +69,8 @@ jobs:
           name: pathfinder-dev-${{ runner.os }}-${{ runner.arch }}
           if-no-files-found: error
           path: pathfinder/kit/
+      # Al final, para que no toquen el programa que ya se ha guardado: las pruebas de la lectura de pantalla, que solo existen con esta característica
+      - if: runner.os == 'Windows'
+        run: node tools/prepare.mjs --native --tab-lab --f9
+      - if: runner.os == 'Windows'
+        run: cargo test --locked --manifest-path desktop/Cargo.toml --features local-f9
