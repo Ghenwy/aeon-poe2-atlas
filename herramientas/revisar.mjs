@@ -25,8 +25,9 @@ const RUTA_EN_BINARIO = /[A-Za-z]:[\\/]Users[\\/][\w.-]+/g;
 const RUTA_EN_PROGRAMA = /(?<![A-Za-z0-9])[A-Za-z]:[\\/](?:[\w. -]+[\\/]){2,}[\w. -]+/g; // dos carpetas: con menos saltan bytes sueltos
 const CORREO_PUBLICO = /^(?:noreply@(?:github|anthropic)\.com|git@github\.com|.+@users\.noreply\.github\.com|.+@example\.(?:com|org|net))$/i;
 const ip = m => m.split('.').every(n => +n < 256) && !/^(?:127\.|0\.0\.0\.0)/.test(m);
-// El único repositorio que ya es público. A un remoto se le cree por su dirección, no por llamarse origin
-const PUBLICO = /github\.com[/:]Ghenwy\/aeon-poe2-atlas(?:\.git)?\/?$/i;
+// El único repositorio que ya es público, con cualquiera de sus direcciones. A un remoto se le cree por adónde va, no por llamarse origin
+const PUBLICO = /^(?:https:\/\/(?:[^/@]+@)?github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)Ghenwy\/aeon-poe2-atlas(?:\.git)?\/?$/i;
+export const esPublico = direccion => PUBLICO.test(direccion);
 
 // Cada coincidencia se tacha antes de probar la regla siguiente, así un dato se cuenta una vez.
 const REGLAS = [
@@ -206,8 +207,10 @@ function principal([modo, ...resto]) {
   else if (modo === '--pre-push') {
     const nuevos = readFileSync(0, 'utf8').split('\n').map(l => l.split(' ')[1]).filter(id => id && !/^0+$/.test(id));
     if (!nuevos.length) return 0;
-    // Nuevo es lo que no está en el remoto al que se sube ni en el repositorio público. Lo que solo está en otro remoto no cuenta como visto
-    const publicos = git(['remote']).toString().split('\n').filter(n => n && PUBLICO.test(git(['remote', 'get-url', n]).toString().trim()));
+    // Nuevo es lo que no está en el remoto al que se sube ni en el repositorio público. Lo que solo está en otro remoto no cuenta como visto.
+    // Público es el remoto que baja del repositorio público y sube solo a él: si sube a otro sitio, sus ramas pueden llevar lo que nadie ha visto
+    const direcciones = (...a) => git(['remote', 'get-url', '--all', ...a]).toString().split('\n').filter(Boolean);
+    const publicos = git(['remote']).toString().split('\n').filter(n => n && [...direcciones(n), ...direcciones('--push', n)].every(esPublico));
     r = revisarHistorial([...nuevos, '--not', '--remotes=' + resto[0], ...publicos.map(n => '--remotes=' + n)], identidad);
   } else r = revisarCopia(identidad);
 

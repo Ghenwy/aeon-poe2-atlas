@@ -2,11 +2,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {revisarTexto, revisarArchivo, revisarPrograma} from './revisar.mjs';
+import {revisarTexto, revisarArchivo, revisarPrograma, esPublico} from './revisar.mjs';
 
 const C = 'C' + ':';
 const reglas = (texto, identidad = []) => revisarTexto(texto, identidad).map(h => h.regla);
@@ -250,7 +250,7 @@ test('señala la credencial de contenido que nombra a una persona, su correo o e
 // Repositorio de usar y tirar con el control y su gancho puestos.
 const control = fileURLToPath(new URL('./revisar.mjs', import.meta.url));
 const gancho = fileURLToPath(new URL('../.githooks/pre-push', import.meta.url));
-function repo(t) {
+function repo(t, {publico = false} = {}) {
   const base = mkdtempSync(join(tmpdir(), 'revisar-')), dir = join(base, 'copia');
   t.after(() => rmSync(base, {recursive: true, force: true}));
   mkdirSync(join(dir, 'herramientas'), {recursive: true}); mkdirSync(join(dir, '.githooks'));
@@ -259,7 +259,10 @@ function repo(t) {
   git('remote', 'add', 'origin', join(base, 'remoto.git'));
   git('config', 'user.name', 'Prueba'); git('config', 'user.email', 'prueba@users.noreply.github.com');
   git('config', 'core.hooksPath', '.githooks'); git('config', 'core.autocrlf', 'false');
-  copyFileSync(control, join(dir, 'herramientas/revisar.mjs')); copyFileSync(gancho, join(dir, '.githooks/pre-push'));
+  // Con «publico», el repositorio público de la prueba es la carpeta de aquí: en la copia del control se cambia esa sola línea
+  const fuente = readFileSync(control, 'utf8'), linea = /^const PUBLICO = .*$/m;
+  assert.match(fuente, linea);
+  writeFileSync(join(dir, 'herramientas/revisar.mjs'), publico ? fuente.replace(linea, 'const PUBLICO = /remoto\\.git$/;') : fuente); copyFileSync(gancho, join(dir, '.githooks/pre-push'));
   const guarda = (nombre, texto, mensaje) => { writeFileSync(join(dir, nombre), texto); git('add', '-A'); git('update-index', '--chmod=+x', '.githooks/pre-push'); git('commit', '-q', '-m', mensaje); };
   const revisa = (...a) => spawnSync(process.execPath, [join(dir, 'herramientas/revisar.mjs'), ...a], {cwd: dir, encoding: 'utf8'});
   return {dir, git, guarda, revisa};
@@ -301,12 +304,9 @@ test('una subida con datos privados no llega al remoto', t => {
 // Una copia de seguridad en un segundo remoto. Lo que ya está en el repositorio público no enseña nada nuevo al volver a subirlo
 const segundoRemoto = (dir, git) => { git('init', '-q', '--bare', join(dir, '../respaldo.git')); git('remote', 'add', 'respaldo', join(dir, '../respaldo.git')); };
 const sinGancho = (dir, git, ...a) => git('-c', 'core.hooksPath=' + join(dir, 'sin-ganchos'), ...a);
-// Para la prueba, origin dice ser el repositorio público y sube a una carpeta de aquí
-const origenPublico = (dir, git) => { git('remote', 'set-url', 'origin', 'https://github.com/Ghenwy/aeon-poe2-atlas.git'); git('remote', 'set-url', '--push', 'origin', join(dir, '../remoto.git')); };
 
 test('al subir a un segundo remoto no vuelve a revisar lo que ya está en el repositorio público', t => {
-  const {dir, git, guarda} = repo(t);
-  origenPublico(dir, git);
+  const {dir, git, guarda} = repo(t, {publico: true});
   // Un dato viejo que el control de entonces no veía y que ya está publicado
   guarda('nota.md', 'en ' + C + '\\Users\\pepa', 'docs: primera nota');
   assert.equal(sinGancho(dir, git, 'push', '-q', 'origin', 'main').status, 0);
@@ -340,4 +340,24 @@ test('si origin no es el repositorio público, lo que hay en él se revisa al su
   assert.notEqual(subida.status, 0);
   assert.match(subida.stdout + subida.stderr, /ruta de un PC/);
   assert.equal(git('ls-remote', 'respaldo', 'main').stdout, '');
+});
+
+// Un remoto puede bajar del repositorio público y subir a otro sitio. Lo que se le sube no lo ha visto nadie
+test('un remoto que baja del repositorio público y sube a otro sitio no cuenta como público', t => {
+  const {dir, git, guarda} = repo(t);
+  git('remote', 'set-url', 'origin', 'https://github.com/Ghenwy/aeon-poe2-atlas.git'); git('remote', 'set-url', '--push', 'origin', join(dir, '../remoto.git'));
+  guarda('nota.md', 'en ' + C + '\\Users\\pepa', 'docs: primera nota');
+  assert.equal(sinGancho(dir, git, 'push', '-q', 'origin', 'main').status, 0);
+  guarda('nota.md', 'todo bien', 'docs: segunda nota');
+  segundoRemoto(dir, git);
+  const subida = git('push', 'respaldo', 'main');
+  assert.notEqual(subida.status, 0);
+  assert.match(subida.stdout + subida.stderr, /ruta de un PC/);
+});
+
+test('solo toma por público el repositorio de GitHub, con cualquiera de sus direcciones', () => {
+  const si = ['https://github.com/Ghenwy/aeon-poe2-atlas.git', 'https://github.com/ghenwy/aeon-poe2-atlas', 'https://usuario:clave' + '@github.com/Ghenwy/aeon-poe2-atlas.git/', 'git' + '@github.com:Ghenwy/aeon-poe2-atlas.git', 'ssh://git' + '@github.com/Ghenwy/aeon-poe2-atlas.git'];
+  const no = ['https://github.com/Ghenwy/aeon-poe2-respaldo.git', 'https://github.com/otra/aeon-poe2-atlas.git', 'https://ejemplo.org/github.com/Ghenwy/aeon-poe2-atlas.git', 'https://github.com.ejemplo.org/Ghenwy/aeon-poe2-atlas.git', '/copias/github.com/Ghenwy/aeon-poe2-atlas.git', 'https://github.com/Ghenwy/aeon-poe2-atlas.git.otro', 'http://github.com/Ghenwy/aeon-poe2-atlas.git'];
+  for (const d of si) assert.equal(esPublico(d), true, d);
+  for (const d of no) assert.equal(esPublico(d), false, d);
 });
