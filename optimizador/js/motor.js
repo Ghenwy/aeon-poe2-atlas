@@ -347,7 +347,7 @@ const sinTallar = en => { const nivel = nivelGema(desde(en)), pestaña = Object.
 // El atributo de una asistencia. Cada una que engarzas pide 5, y las de todas tus habilidades se suman
 const color = a => { const g = gema(a); return K.find(k => g[PARTE[k]]) || null; };
 // La gema de la que sale una tropa. Lo que dan el cetro, el arma o la ascendencia no se talla y no pide nada. El estandarte se deja a nivel 4: lo que da no crece con el nivel, y sus 13 de Fuerza y Destreza ya los tienes
-const DE_BALDE = new Set(['guerrero', 'sabueso', 'oso', 'lobazmeri', 'recipiente', 'protector', 'kelari', 'artilleria', 'estandarte']), deTropa = t => { const u = TROPAS[t]; return DE_BALDE.has(t) ? null : /^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.pct ? 'Tame Beast' : u.en; };
+const DE_BALDE = new Set(['guerrero', 'sabueso', 'oso', 'lobazmeri', 'recipiente', 'protector', 'kelari', 'navira', 'artilleria', 'estandarte']), deTropa = t => { const u = TROPAS[t]; return DE_BALDE.has(t) ? null : /^Spectre: /.test(u.en) ? 'Spectre: {0}' : u.pct ? 'Tame Beast' : u.en; };
 /* Los días de la campaña que piden atributos antes de tiempo: a nivel 10, el Enjambre voraz, y el día en que se cuelga el arma de subir, el Timbre, el Cetro de augurio y las gemas que ya se pueden llevar.
    cambio: { nivel, puntos: los que se tienen entonces, deCero: si ese día se devuelven los de antes, luego: { gemas, nivel, puntos }, las que ya se podrían llevar y para las que ese día el árbol no llega }. monta marca el día del ejército. Sin esto, la Fuerza que piden las asistencias del acto 4 se lleva los primeros nodos y falta Inteligencia para los espectros */
 const CETRO = { F: 12, I: 25 }, dias = (habilidades, equipo, { nivel = 22, puntos = 26, deCero, luego } = {}) => {

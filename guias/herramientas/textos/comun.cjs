@@ -90,7 +90,7 @@ const HYRRI = ' Cuando te sobren divinos, cambia Disparo múltiple por Tensión 
 const DELIBERA = otra => ` Los datos del juego dicen que admiten Deliberación. Si no te deja ponérsela, usa ${otra}.`;
 
 // Las da un objeto o la ascendencia. No se tallan de una gema, así que no van en los archivos .build
-const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Spirit Vessel', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Virtuous Barrier', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', "Kelari's Deception", "Kelari's Malediction", 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield', 'Malice'];
+const PROPIAS = ['Demon Magus', 'Summon Infernal Hound', 'Skeletal Warrior', 'Wild Protector', 'Azmerian Wolf', 'Spirit Vessel', 'Into the Breach', 'Keeper of the Flame', 'Manifest Weapon', 'Supporting Fire', 'Virtuous Barrier', 'Summon Squire', 'Navira, the Last Mirage', 'Kelari, the Tainted Sands', "Kelari's Deception", "Navira's Fracturing", 'Ruzhan, the Blazing Sword', 'Wardbound Minions', 'Infernal Step', 'Holyflame Link', 'Raise Shield', 'Malice'];
 
 // Todas las fuentes de Espíritu, para la página de objetos: qué, cuánto y cómo se consigue
 // Cómo se sube con cada clase hasta el día en que montas el ejército

@@ -279,9 +279,9 @@ test('«Tus gemas» lleva las de tu ejército a cada nivel, con las asistencias 
   }
   assert.ok(vistas > 20000, `solo ${vistas}`);
 });
-// Pasó: a la Hechicera le salían desde el 66, con la tercera, dos gemas que da la cuarta
-test('«Tus gemas» no enseña lo que da la cuarta ascendencia hasta el 75', () => {
-  for (const id of ['hechicera-plaga', 'hechicera-arena']) assert.deepEqual(gemasDe(id).filter(g => ['Navira, the Last Mirage', "Kelari's Malediction"].includes(g.en)).map(g => g.va), ['75-90', '75-90'], id);
+// Pasó: a la Hechicera le salían gemas de una ascendencia antes de tenerla. Navira y su Fractura llegan con la segunda
+test('«Tus gemas» no enseña lo que da una ascendencia hasta que la tienes', () => {
+  for (const id of ['hechicera-plaga', 'hechicera-arena']) assert.deepEqual(gemasDe(id).filter(g => /^Navira/.test(g.en)).map(g => g.va), ['38-90', '38-90'], id);
 });
 test('el archivo del juego y «Tus gemas» ponen las mismas asistencias a cada nivel', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const gema = (await import('./fuente-gemas.cjs')).default; let vistas = 0;
@@ -661,6 +661,10 @@ test('Frost Thunder no lleva más fuego que el del sabueso', () => {
   assert.ok(nombres.length > 30, `${nombres.length}`); assert.deepEqual(nombres.filter(n => /Fire|Flame|Living Bomb|Immolate|Raging Spirits|Arsonist|Ignite/.test(n)), []);
 });
 // Pasó en El aquelarre: su texto decía que congelan, y su asistencia lo impide
+test('una Fractura de Navira mata y congela lo que dice la guía', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [campana, mapas, final] = (await import('./combos.cjs')).default.fractura(); assert.match(lee('clases/hechicera.html'), /Mata de una vez a los monstruos normales, y con el ejército terminado también a los mágicos; al raro lo deja congelado/);
+  for (const f of [campana, mapas, final]) assert.ok(f.normal > 1.5 && f.raro < 1 && f.congela > 1.5, JSON.stringify(f)); assert.ok(final.magico > 1.5 && Math.abs(final.vuelve - 2.5) < .25, JSON.stringify(final));
+});
 test('ningún Mago de escarcha lleva Concentración elemental, que no deja congelar', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const {builds} = (await import('./plan-calculo.cjs')).default; let n = 0;
   for (const [id, b] of Object.entries(builds)) for (const [e, q] of Object.entries(b.equipo)) for (const g of q.plan) if (g.t === 'escarcha') { n++; assert.ok(!(g.sop || []).includes('Elemental Focus'), `${id}, ${e}`); }
@@ -688,7 +692,7 @@ test('de Legión vaal a Frost Thunder, cada mago de más gana contra grupos y pi
   filas.reduce((a, b) => { assert.ok(b[1] > a[1] && b[2] < a[2], `${a} y ${b}`); return b; });
 });
 // Lo pidió Ghenwy: la versión de inicio son 30 exaltados por la build entera, y la cara, 20 divinos, 60 de caos y 100 exaltados
-const CON_DINERO = ['bruja', 'druida', 'cazadora', 'exploradora'];
+const CON_DINERO = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera'];
 for (const clase of CON_DINERO) test(`${clase}: cada ejército dice qué comprar con 30 exaltados, con rareza y con 20 divinos, y no se pasa de la bolsa`, () => {
   const h = lee(`clases/${clase}.html`), cifra = s => +s.replace(/<[^>]+>/g, '').replace(',', '.'), filas = t => [...t.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map(([, n, v]) => [n.replace(/<[^>]+>/g, ' ').trim(), ...[...v.matchAll(/<td>([\s\S]*?)<\/td>/g)].map(m => m[1])]);
   for (const id of aFondo.find(c => c.id === clase).builds) {
@@ -727,7 +731,7 @@ test('los zombis y los lobos de Acometida salen con el otro set de armas: el cet
     // A los lobos, a cambio, les llegan los niveles de cuerpo a cuerpo del talismán y de los guantes
     if (q.cuerpo) { lobos++; const lobo = cuerpo => calcula({...q, cuerpo}, {}, b.perfil).filas.find(f => f.t === 'acometida').vida; assert.ok(lobo(q.cuerpo) > lobo([]), id); }
   }
-  assert.deepEqual([n, lobos], [25, 16]);
+  assert.deepEqual([n, lobos], [31, 22]);
 });
 // Comparar un ejército consigo mismo no dice nada
 test('«Cuál elegir según tu dinero» solo sale donde hay dos ejércitos o más', () => { for (const {id, builds} of aFondo) assert.equal(lee(`clases/${id}.html`).includes('<section class="bloque" id="dinero">'), CON_DINERO.includes(id) && builds.length > 1, id); });

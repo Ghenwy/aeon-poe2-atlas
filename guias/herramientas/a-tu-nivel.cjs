@@ -17,7 +17,7 @@ function capturas(ejercito) {
   return [...vistas.values()].map(({ c: { es, en, zonas, doma, ficha }, n }) => ({ es, en, zonas, va: rangos(n), ...(doma ? { doma: 1 } : {}), ...(ficha ? { ficha } : { paso: 1 }) }));
 }
 // Lo que da una ascendencia no se talla: llega con ella. La cuarta pide una Barya de nivel 75. Lo del cetro, el día en que te lo pones
-const DE_ASCENDENCIA = { 'Demon Magus': 22, 'Into the Breach': 22, 'Kelari, the Tainted Sands': 22, 'Navira, the Last Mirage': 75, "Kelari's Malediction": 75 }, ORDEN = { tropa: 0, antes: 0, nucleo: 1, comodin: 2, mano: 3 };
+const DE_ASCENDENCIA = { 'Demon Magus': 22, 'Into the Breach': 22, 'Kelari, the Tainted Sands': 22, 'Navira, the Last Mirage': 38, "Navira's Fracturing": 38 }, ORDEN = { tropa: 0, antes: 0, nucleo: 1, comodin: 2, mano: 3 };
 // Una criatura no se talla: se talla la gema con la que la capturas
 const queTallas = ({ es, en }) => /^Espectro: /.test(es) ? { es: 'Vincular espectro', en: 'Bind Spectre' } : { es: es.replace('Compañero: ', 'Domar bestia: '), en: en.replace('Companion: ', 'Tame Beast: ') };
 // La lista de los tres primeros actos y la de después. Al Magus se le engarzan hechizos

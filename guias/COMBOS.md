@@ -172,14 +172,28 @@ La marabunta tiene un segundo cuerpo para mapas: las Arqueras cultistas de Freyt
 | Lo que se gana y se pierde | Con el ejército terminado, a un grupo le queda un 27 % menos de tiempo, y eso contra hormigas con daño colateral. En los primeros mapas, lo mismo. Contra uno solo, un 39 % menos de daño. [Cálculo] |
 | Cuántas caben | Ocho al final, a 48 de Espíritu cada una. Mezclar unas pocas con las hormigas no suma nada: cuanto se gana en grupos se pierde en lo demás. [Cálculo] |
 
-## Hechicera: un genio que encadena y escarabajos que se alimentan solos
+## Hechicera: un genio que encadena, otra que rompe el hielo y escarabajos que se alimentan solos
 
-Es la base de sus [dos ejércitos](clases/hechicera.html). Kelari obedece órdenes; los escarabajos, no.
+Es la base de sus [dos ejércitos](clases/hechicera.html). Kelari y Navira obedecen órdenes; los escarabajos, no.
+
+### La tecla del hielo
+
+| | |
+|---|---|
+| Qué pasa | Fractura de Navira revienta el suelo helado que haya a seis metros y pega a quien lo pise. Congela tres veces más de lo que pega. [Dato] |
+| De dónde sale el hielo | Un Cangrejo tropical, de la Isla Whakapanu, deja un charco de siete segundos donde da. Y con Núcleo de escarcha en la Fractura, cada enemigo que congela deja otro de tres metros durante ocho: la siguiente ya encuentra hielo. [Dato] |
+| Qué mata | De un golpe, hacia el nivel 45, 2,4 veces la vida de un monstruo normal y casi la de uno mágico. En los primeros mapas, lo mismo. Con el ejército terminado, 4,5 y 1,8. Un raro pierde de un tercio a la mitad de la vida y se queda congelado. [Cálculo] |
+| Cuánto cuesta | Los dos puntos de la segunda ascendencia y un cangrejo, de 19 a 25 de Espíritu. En La plaga, entre un 5 y un 7 % menos andando y entre un 2 y un 3 % menos contra jefes. En Arena y sangre cabe con el Espíritu que sobra hasta los primeros mapas. [Cálculo] |
+| Por qué no va en las notas | Se pulsa. «Andando» y «Contra grupos» solo cuentan lo que hace el ejército mientras caminas. |
+
+De ahí sale también la Discípula más jugada en internet, que va casi sin ejército. El 28-12-2026, en poe.ninja, el 54 % de las que llevan Enjambre voraz tenía Fractura.
+
+### Lo que hace cada pieza
 
 | Pieza | Qué pasa | Cuánto vale |
 |---|---|---|
-| Engaño de Kelari, en cadena | Explota donde apuntes y deja un clon 4 segundos. El uso siguiente hace explotar también al clon, y cada uno seguido pega un 50 % más, hasta el 300 %. Guarda tres usos. [Dato] | Más de la cuarta parte del daño contra jefes. Andando no se cuenta. [Cálculo] |
-| Picada de escarabajo (botas, nivel 16) | Sale un escarabajo cada 2 segundos, y dos más por cada cadáver, uno cada 1,2 segundos. Corren hacia el enemigo y explotan sin que hagas nada: matan, hay más cadáveres y salen más. [Dato] | En lugar de los Huesos de Ullr, un 15 % menos andando; un 10 %, si nunca faltan cadáveres. En campaña, de un 3 a un 14 % menos. [Cálculo] |
+| Engaño de Kelari, en cadena | Explota donde apuntes y deja un clon 4 segundos. El uso siguiente hace explotar también al clon, y cada uno seguido pega un 50 % más, hasta el 300 %. Guarda tres usos. [Dato] | Entre una quinta y una cuarta parte del daño contra jefes. Andando no se cuenta. [Cálculo] |
+| Picada de escarabajo (botas, nivel 16) | Sale un escarabajo cada 2 segundos, y dos más por cada cadáver, uno cada 1,2 segundos. Corren hacia el enemigo y explotan sin que hagas nada: matan, hay más cadáveres y salen más. [Dato] | En lugar de los Huesos de Ullr, un 13 % menos andando; un 9 %, si nunca faltan cadáveres. [Cálculo] |
 | Maldición de Kelari | Saca dos escarabajos de cada cadáver, que te siguen hasta que los mandas a explotar todos a la vez. Pegan más que los de las botas. [Dato] | Sin contar |
 | Control de Kurgal (asistencia de linaje) | Un 30 % del daño de Kelari como caos, además del suyo. [Dato] | |
 
@@ -266,6 +280,9 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 
 | Combo | Por qué no |
 |---|---|
+| Líneas ley baryánicas con joyas perdidas en el tiempo | Solo la Discípula puede agrandar un 40 % el radio de esas joyas. Buscando el árbol a su alrededor, tres casi perfectas dan un 20 % más de daño; con tres cuartas partes de esas tiradas, un 9 %, y con la mitad, nada. Cuesta dos puntos de defensa y cambiar veinte pasivas, y sin las joyas ese árbol hace un 12 % menos. [Cálculo] |
+| Rayo viviente | Saca rayos con vida cuando pegas con rayo: hasta cinco por segundo, con tres chispazos cada uno. A nivel 20 cada chispazo quita unos 30. No es nada al lado de una hormiga. [Dato] |
+| Una bestia domada con rastro de hielo | El modificador existe y deja hielo solo. Pide 100 de Destreza y una cuarta parte del Espíritu: el ejército pierde un 7 %. El cangrejo hace lo mismo por una hormiga. [Cálculo] |
 | Heraldos con Atadura solemne | Los guantes cuentan como tuyas las muertes de tus esbirros, pero el de hielo, el de rayo y el de ceniza piden que mates con un ataque tuyo, y pegan con tu arma. El de sangre reparte un 15 % de lo que el enemigo haya sangrado: aquí nadie sangra. El de plaga solo reparte venenos. [Dato] |
 | Una maza con marca de sangre | Levanta una Roca escurridiza con cada mazazo, y con el nivel de tus esbirros. [Dato] Pero una maza rara ocupa el sitio del Timbre de trinchera: contra jefes sale igual, y andando se pierde un quinto. [Cálculo] |
 | El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita un 30 % de lo que el ejército mata andando en mapas y un 42 % al final. [Cálculo] |
@@ -291,7 +308,9 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 8. Apunta el daño físico de Garras de la tiranía antes y después de cada forja. ¿El modificador sigue igual o se vuelve a tirar?
 9. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
 10. Con Encadenamiento III, ¿las flechas del Tirador esqueleto saltan a dos más?
-11. Con Arqueras cultistas, ¿desde qué distancia tiran y a cuántos atraviesa cada flecha en un grupo?
+11. ¿Cuántas púas lanza un Cangrejo tropical en cada ataque, y deja un charco cada una? No está en los datos. Con unas tres ya rendiría tanto como una hormiga por el mismo Espíritu, y además tira de lejos: habría que probar un ejército entero.
+12. Con dos charcos bajo el mismo enemigo, ¿la Fractura de Navira le da una vez o dos? Contamos una.
+13. Con Arqueras cultistas, ¿desde qué distancia tiran y a cuántos atraviesa cada flecha en un grupo?
 
 ## Para quien mantiene las guías
 

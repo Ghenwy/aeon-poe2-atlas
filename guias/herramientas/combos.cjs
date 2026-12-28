@@ -1,7 +1,7 @@
 // Cuentas de guias/COMBOS.md: qué gana un ejército cuando unas invocaciones alimentan a otras. Uso: node combos.cjs
 // Usa el modelo de ejercito.cjs y las rutas ya resueltas, sin cambiarlos. Compara siempre con el mismo árbol y el mismo equipo. factor: lo que suman las asistencias, como multiplicador
 const fs = require('fs'), path = require('path'), L = require('./lua.cjs'), D = require('./dps.cjs'), M = require('./motor.cjs'), A = require('./arbol.cjs');
-const { TROPAS, calcula } = require('./ejercito.cjs'), { builds } = require('./plan-calculo.cjs');
+const { TROPAS, calcula, tot } = require('./ejercito.cjs'), { builds } = require('./plan-calculo.cjs'), { asistencias } = require('./asistencias.cjs'), { recibe } = require('./enemigo.cjs'), { NIVEL, VIDA, UMBRAL, RAREZA, MAS, HIELO } = require('./grupo.cjs');
 const pob = f => L.all(fs.readFileSync(path.join(__dirname, 'datos/pob', f), 'utf8'), 'skills'), H = { ...pob('act_int.lua'), ...pob('act_dex.lua'), ...pob('act_str.lua'), ...pob('other.lua') };
 // Valor de una estadística de la gema según su nivel. parte: la ficha de la gema que se lee, si tiene varias
 const porNivel = (gema, st, parte = 0) => { const x = Object.values(H[gema].statSets)[parte], i = Object.keys(x.stats).find(i => x.stats[i] === st); return n => x.levels[Math.max(1, Math.min(40, Math.round(n)))][i]; };
@@ -57,4 +57,11 @@ function manada() {
   }
 }
 
-if (require.main === module) { bruja(); magus(); manada(); }
+/* 5. Hechicera: qué hace una Fractura de Navira a cada monstruo de un grupo, en veces su vida, y cuántas veces pasa del umbral para congelar al raro. Un golpe por Fractura, aunque pise varios charcos. Congela tres veces más de lo que pega */
+const fractura = () => Object.entries({ campana: 45, ...NIVEL }).map(([etapa, n]) => {
+  const b = builds['hechicera-plaga'], { S, p } = caso('hechicera-plaga', etapa), q = b.con(b.o.variantes.hielo).equipo[etapa], x = calcula(q, S, p), u = TROPAS.navira, a = asistencias(q.plan.find(g => g.t === 'navira').sop, u, { e: x.enemigo.andando, clases: x.clases });
+  const golpe = u.dps(x.nivelEsbirro).ordenGolpe * (1 + x.filas.find(f => f.t === 'navira').inc / 100) * a.mas * a.masOrden * (1 + a.gana.fri) * recibe('andando', x.enemigo.andando, a.propio).fri, veces = k => golpe / (VIDA[n - 1] * MAS * RAREZA[k][0]);
+  return { etapa, normal: veces('n'), magico: veces('m'), raro: veces('r'), congela: golpe * 3 * HIELO.escala / (UMBRAL[n - 1] * RAREZA.r[1]), vuelve: 5 / (1 + (tot(q.recarga) + (S.Cd || 0) + (S.Cg || 0) + a.cd) / 100) };
+});
+module.exports = { fractura };
+if (require.main === module) { bruja(); magus(); manada(); console.log('\nHECHICERA. Una Fractura de Navira: veces la vida de un monstruo normal, de uno mágico y de uno raro'); for (const f of fractura()) console.log(`  ${f.etapa}: ${[f.normal, f.magico, f.raro].map(v => v.toFixed(2)).join(' · ')}. Al raro, el hielo le da ${f.congela.toFixed(1)} veces lo que hace falta para congelarlo. Vuelve cada ${f.vuelve.toFixed(1)} s`); }
