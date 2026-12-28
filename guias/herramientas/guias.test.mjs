@@ -273,7 +273,7 @@ const va = (x, n) => x.va.split(' ').some(r => { const [a, z] = r.split('-'); re
 const gemasDe = id => { const f = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0]; return [...f.matchAll(/<li data-va="([^"]+)"><b data-en="([^"]+)">([^<]+)<\/b>(.*?)<\/li>/g)].map(([, v, en, es, l]) => ({va: v, en, es, sop: [...l.matchAll(/data-va="([^"]+)" data-en="([^"]+)"/g)].map(m => ({va: m[1], en: m[2].replace(/&#39;/g, "'")}))})); };
 test('«Tus gemas» lleva las de tu ejército a cada nivel, con las asistencias que ya caben y se pueden tallar', () => {
   const DESDE = {1: 1, 2: 16, 3: 33, 4: 45, 5: 55}, huecos = n => n < 25 ? 2 : n < 45 ? 3 : n < 65 ? 4 : 5, IGUAL = {'Arma viviente': 'Manifestar arma', 'Lobos de Acometida': 'Acometida'}, SOLAS = ['Lobos de Acometida', 'Enjambre voraz', 'Espíritus encolerizados', 'Sabueso infernal', 'Mago de tormentas esqueleto', 'Clérigo esqueleto', 'Manada de lobos', 'Protector salvaje', 'Engaño de Kelari', 'Fuego de apoyo', 'Estandarte de guerra', 'Lobo azmeriano', 'Arma viviente'];
-  const ESPECTRO = /\d (Emboscador|Hormigas? picadora|Guardias? vaal|Serpiente|Elemental|Jabalí|Saqueador|Enjambres de plaga|Avispa|Arbalestero|Soldados? de terracota|Tirador(?:es)? maraketh)|Guardias? vaal|Fanático de caos/; let vistas = 0;
+  const ESPECTRO = /\d (Emboscador|Hormigas? picadora|Guardias? vaal|Serpiente|Elemental|Jabalí|Saqueador|Enjambres de plaga|Avispa|Arbalestero|Soldados? de terracota|Asesinos? orok|Guardias? eternos?|Tirador(?:es)? maraketh)|Guardias? vaal|Fanático de caos/; let vistas = 0;
   for (const id of conFicha) {
     const gemas = gemasDe(id), {a} = ficha(id), html = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), nivelDe = Object.fromEntries([...html.matchAll(/data-en="([^"]+)">[^<]+<\/span><small>(\d)<\/small>/g)].map(m => [m[1], +m[2]])); assert.ok(gemas.length > 3, id);
     for (let n = 1; n <= 90; n++) {
@@ -573,7 +573,7 @@ test('la ropa que recomienda cada clase es la que más aguanta con su árbol, y 
 const criaturas = () => lee('espectros.html').split('<li class="criatura"').slice(1).map(x => { const n = r => x.match(r)?.[1]; return {id: n(/id="([^"]+)"/), desde: +n(/data-n="(\d+)"/), puesto: +n(/class="puesto">(\d+)</) || null, daño: +n(/Daño <b>(\d+)</) || null, zonas: [...x.matchAll(/<b>(?:<span data-en="([^"]+)">)?([^<]+)(?:<\/span>)?<\/b>, acto (\d), nivel (\d+)/g)].map(([, en, es, acto, nivel]) => ({en: en || es, es, acto: +acto, nivel: +nivel}))}; });
 test('los espectros van de más a menos daño, y cada zona es la del juego: nombre, acto y nivel', async () => {
   const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), l = criaturas(), medidos = l.filter(x => x.puesto); let vistas = 0;
-  assert.equal(l.length, 19); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
+  assert.equal(l.length, 20); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
   assert.ok(l.filter(x => !x.puesto).every(x => !x.daño), 'un espectro sin medir lleva número');
   // El Rompecostillas que maldice es solo el de Villafrey. Los que ayudan no salen como «el mejor que puedes capturar», que se elige por data-sitio
   assert.deepEqual(['rompecostillas', 'entusiasta-portaestandarte'].map(id => l.find(x => x.id === id).zonas.map(z => z.en)), [['Freythorn'], ['Aggorat']]); assert.equal((lee('espectros.html').match(/data-sitio=/g) || []).length, medidos.length);
@@ -654,7 +654,7 @@ test('«A tu nivel» dice cómo se cruza al pasado, y con quién seguir, cuánta
 });
 // La fila de una criatura de paso lleva la clave de la que sustituye: a nivel 22, el Druida buscaba su Emboscador en el sitio de la hormiga
 test('«A tu nivel» manda a cada criatura a su sitio, también a las de paso', () => {
-  const SITIO = [[/Emboscador/, 'Alrededores del Vastiri'], [/Serpiente/, 'Keth'], [/Arbalestero/, 'El pasaje de la traidora'], [/Guardias? vaal/, 'Utzaal'], [/picadoras? del acto 6/, 'Nexo de pesadilla'], [/Hormigas? picadoras?/, 'Ruinas de la jungla'], [/Elemental/, 'Aggorat'], [/terracota/, 'La ciudad perdida'], [/Avispas? abrumadora/, 'Arastas'], [/Enjambres? de plaga/, 'Cantera Mawdun'], [/Saqueador/, 'Alrededores del Vastiri'], [/Jabalí/, 'Yermo infestado'], [/maraketh/, 'El sueño de Asala'], [/Sargento/, 'el mapa Ciudad vaal']], vistos = new Set();
+  const SITIO = [[/Emboscador/, 'Alrededores del Vastiri'], [/Serpiente/, 'Keth'], [/Arbalestero/, 'El pasaje de la traidora'], [/Guardias? vaal/, 'Utzaal'], [/picadoras? del acto 6/, 'Nexo de pesadilla'], [/Hormigas? picadoras?/, 'Ruinas de la jungla'], [/Elemental/, 'Aggorat'], [/terracota/, 'La ciudad perdida'], [/Asesinos? orok/, 'Ciénaga de arena'], [/Guardias? eternos?/, 'Prisión abandonada'], [/Avispas? abrumadora/, 'Arastas'], [/Enjambres? de plaga/, 'Cantera Mawdun'], [/Saqueador/, 'Alrededores del Vastiri'], [/Jabalí/, 'Yermo infestado'], [/maraketh/, 'El sueño de Asala'], [/Sargento/, 'el mapa Ciudad vaal']], vistos = new Set();
   for (const id of conFicha) for (const [, fila] of lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0].matchAll(/<div class="tropa-de"[^>]*>(.*?)<\/div>/g)) {
     const [tropa, ...lineas] = fila.split('<p').slice(1), sitios = lineas.filter(x => /Dónde se (captura|doma)/.test(x));
     for (const x of sitios) { const quien = x.match(/Dónde se (?:captura|doma) ([^:]+):/)?.[1] || tropa.split('<span>')[0], [que, donde] = SITIO.find(([r]) => r.test(quien)) || []; assert.ok(que, `${id}: ${quien}`); assert.ok(x.includes(`<b>${donde}`), `${id}: ${quien.replace(/<[^>]+>/g, '')} en ${x.match(/<b>([^<]+)/)[1]}`); vistos.add(donde + que); }
@@ -692,6 +692,28 @@ test('la artillería del Estratega hace a un grupo lo que dice la guía', {skip:
   assert.match(h, /La primera mata a los monstruos normales y la tercera, a los mágicos; a un raro, entre las seis le quitan más de tres cuartas partes de la vida, y con el ejército terminado lo matan/); assert.match(h, /manda la artillería en cuanto lo veas, y le queda casi la mitad de tiempo para pegarte/);
   for (const f of etapas) { assert.ok(f.normal > 1 && 3 * f.magico > 1 && 6 * f.raro > .75, JSON.stringify(f)); const queda = f.conOrden / f.libres; assert.ok(queda > .5 && queda < .6, `${f.etapa}: ${queda}`); }
   assert.ok(6 * final.raro > 1 && Math.abs(final.vuelve - 5) < .3, JSON.stringify(final));
+});
+// La guía decía que al ejército no le daba nada. Es así si no plantas tótems
+test('los espíritus del Adalid dan al ejército lo que dice la guía del Guerrero', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {sin, con} = (await import('./combos.cjs')).default.cuerno(), dice = +lee('clases/guerrero.html').match(/se queda a un (\d+)\u00a0% del que manda el Titán, y los grupos caen antes/)[1];
+  for (const k of ['andando', 'jefe']) { assert.ok(Math.abs(con[k] + dice) < 1, `${k}: ${con[k]}`); assert.ok(sin[k] < con[k] - 8, `${k}: ${sin[k]}`); } assert.ok(con.tiempo < -10, `${con.tiempo}`);
+});
+test('los Guardias eternos ganan a las otras tropas por lo que dice la guía del Guerrero', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{builds}, {evalua}, {atacantes, contra, NIVEL}, {calcula, prepara}] = (await Promise.all(['./plan-calculo.cjs', './evalua.cjs', './grupo.cjs', './ejercito.cjs'].map(f => import(f)))).map(m => m.default), b = builds['guerrero-terracota'], {S, etapa} = evalua('guerrero-terracota'), h = lee('clases/guerrero.html');
+  const con = (t, sop) => { const q = {...b.equipo.final, plan: b.equipo.final.plan.map(g => g.t === 'carcelero' ? {...g, t, sop: sop || g.sop} : g)}, r = prepara({...q, fino: 1}, b.perfil)(etapa.final), g = contra(atacantes(calcula(q, S.final, b.perfil), q, S.final), NIVEL.final); return {...r, cae: g.cae, libres: g.libres}; }, suyo = con('carcelero'), cerca = (a, n, margen, que) => assert.ok(Math.abs(a / n - 1) < margen, `${que}: ${a}`);
+  const barro = con('terracota'); assert.match(h, /hacen un 21\u00a0% menos, y un grupo les dura el doble/); cerca(1 - barro.andando / suyo.andando, .21, .08, 'barro'); cerca(barro.cae / suyo.cae, 2, .1, 'barro, un grupo'); assert.match(h, /hace una cuarta parte más que un soldado de barro/); cerca(suyo.andando / barro.andando, 1.25, .05, 'guardia');
+  assert.match(h, /las Hormigas pálidas y las Guardias vaal hacen un 13\u00a0% más/); for (const [t, sop] of [['picadora'], ['guardia', ['Multishot II', 'Feeding Frenzy II', 'Deliberation', 'Brutality II', 'Heft']]]) cerca(con(t, sop).jefe / suyo.jefe, 1.13, .02, t);
+  const arqueros = con('maraketh', ['Feeding Frenzy II', 'Chain III', 'Brutality II', 'Rapid Attacks II', 'Heft']); assert.ok(arqueros.libres < .5 * suyo.libres && Math.abs(arqueros.jefe / suyo.jefe - .5) < .05, JSON.stringify(arqueros));
+});
+// Con Obra maestra del herrero solo puede llevar una armadura normal, y en su bolsa entraba Amanecer envolvente
+test('la bolsa del Herrero no le manda comprar una armadura', () => {
+  const [titan, herrero] = ['guerrero-terracota', 'guerrero-herrero'].map(id => lee('clases/guerrero.html').split(`id="${id}-dinero"`)[1].split('</section>')[0]);
+  assert.match(titan, /Amanecer envolvente/); assert.doesNotMatch(herrero, /Amanecer envolvente|Manto del desafío/); assert.match(herrero, /Huesos de Ullr/);
+});
+// La Guardia vaal salía un 25 % mejor de lo que es, y los demás espectros, peores
+test('una criatura no da su golpe normal mientras da uno con espera', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const S = (await import('./espectros.cjs')).default, de = id => S.filas.find(f => f.id.endsWith(id)).d, guardia = de('/VaalGuardMortarLiving'), orok = de('/CannibalTribeDagger');
+  assert.ok(S.pega(guardia) < .85 * guardia.total, `${S.pega(guardia) / guardia.total}`); assert.equal(S.pega(orok), orok.total); for (const f of S.filas) assert.ok(S.pega(f.d) <= f.d.total * 1.001, f.id);
 });
 // Con el equipo de entrar en mapas caben tres o cuatro, y un grupo dura lo mismo o más que con la tropa de antes. Las guías mandaban cambiarse a nivel 61
 test('los arqueros ganan contra los grupos con el equipo de mapas, y no antes', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
@@ -733,7 +755,7 @@ test('de Legión vaal a Frost Thunder, cada mago de más gana contra grupos y pi
   filas.reduce((a, b) => { assert.ok(b[1] > a[1] && b[2] < a[2], `${a} y ${b}`); return b; });
 });
 // Lo pidió Ghenwy: la versión de inicio son 30 exaltados por la build entera, y la cara, 20 divinos, 60 de caos y 100 exaltados
-const CON_DINERO = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera', 'mercenario'];
+const CON_DINERO = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera', 'mercenario', 'guerrero'];
 for (const clase of CON_DINERO) test(`${clase}: cada ejército dice qué comprar con 30 exaltados, con rareza y con 20 divinos, y no se pasa de la bolsa`, () => {
   const h = lee(`clases/${clase}.html`), cifra = s => +s.replace(/<[^>]+>/g, '').replace(',', '.'), filas = t => [...t.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map(([, n, v]) => [n.replace(/<[^>]+>/g, ' ').trim(), ...[...v.matchAll(/<td>([\s\S]*?)<\/td>/g)].map(m => m[1])]);
   for (const id of aFondo.find(c => c.id === clase).builds) {

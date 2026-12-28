@@ -1393,3 +1393,29 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 **Sin comprobar.** Que una propuesta que solo toque documentos reciba `core` y `navegadores` con lo demás saltado: esta toca los flujos, y lo ejecuta todo.
 
 **Para después.** La redacción nueva de las reglas de la casa, en `AGENTS.md` y al principio de `docs/publicar.md`: son de Ghenwy y esperan su visto bueno, así que van en su propia propuesta. Y la segunda tanda: el progreso guardado que deja de valer, el lector jugando en grupo, las páginas que faltan en el recorrido, los nombres para lectores de pantalla, el generador de guías y la tabla de nombres en español.
+
+## 28-12-2026 · El Guerrero cambia de tropa
+
+**De dónde sale.** El encargo de cerrar las clases de esbirros, con el Guerrero. Era la más floja, con 28 y 25 de nota.
+
+**Qué cambia.** Notas de la web, antes y ahora:
+
+| Ejército | Campaña | Andando | Grupos | Jefes | Nota |
+|---|---|---|---|---|---|
+| La vieja guardia, antes Guerreros de terracota | 32 → 36 | 28 → 36 | 23 → 43 | 30 → 37 | 28 → 38 |
+| La guardia de hierro, antes La forja de terracota | 24 → 27 | 25 → 32 | 22 → 49 | 28 → 34 | 25 → 36 |
+
+- **Tres capturas en lugar de una.** Soldados de terracota en el acto 2, Asesinos orok en el 3 y Guardias eternos desde el 4. Las direcciones de las guías no cambian: siguen siendo `guerrero-terracota` y `guerrero-herrero`.
+- **El estandarte, con Pasión de Daresso** en lugar de la Runa de renombre, como ya hizo el Mercenario. Contra un jefe final contamos un golpe cada dos segundos y medio, y no cada cuatro.
+- **Presupuestos del Guerrero.** En la bolsa del Herrero no entra ninguna armadura: la suya tiene que ser normal.
+- **Un error.** La guía decía que el Adalid no da nada a los soldados. Los espíritus de sus tótems sí ayudan, y mucho; plantarlos sin parar es lo que cuesta.
+- **La lista de espectros.** El Guardia eterno entra el tercero. Y a la Guardia vaal le sumábamos su golpe normal también mientras lanza la granada: parecía un 25 % mejor de lo que es, y las demás, peores. Las notas de los ejércitos no lo notan, porque salen de otra cuenta.
+- **poe2db pasa sus páginas en español de `/sp/` a `/es/`.** La dirección vieja da error. Cambiadas todas las nuestras.
+
+**De dónde salió la tropa.** A 417 de las 586 criaturas de Path of Building les falta alguna habilidad: está en su lista y no en sus datos. Miradas sus fichas de poe2db, que son 310 porque varias comparten nombre, solo una cambia de puesto entre las que recomendamos. El Guardia eterno pasa de no destacar a ser el mejor soldado después de la Guardia vaal, por un golpe en área de un 250 % cada tres segundos.
+
+**Un fallo de medida, antes de publicar.** Repartíamos ese golpe entre todos los que da, y entonces cada uno mataba también a los de al lado: contra los grupos salía 50. Contado aparte, como lo que es, son 43. Lo hace `fuerte`, en `grupo.cjs`.
+
+**Descartado.** Gritar para reventar cadáveres, el arma viviente con un mazo grande, los tótems y los demás soldados: [COMBOS](guias/COMBOS.md#descartados) y la propia página de la clase.
+
+**Para mirar en partida.** Los puntos 15 y 16 de [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).

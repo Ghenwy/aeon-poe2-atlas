@@ -1,8 +1,8 @@
 {
- "name": "La forja de terracota (Guerrero, Herrero de Kitava)",
+ "name": "La guardia de hierro (Guerrero, Herrero de Kitava)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/guerrero.html#guerrero-herrero",
- "description": "12 soldados de barro, uno más que el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
+ "description": "11 Guardias eternos, uno más que con el Titán, y una copia de tu maza que pelea sola. Pegan algo menos. A cambio, en el pecho te vale una armadura normal y la ascendencia te da buena parte de las resistencias. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Warrior3",
  "passives": [
   {
@@ -481,7 +481,7 @@
  "skills": [
   {
    "id": "Metadata/Items/Gem/SkillGemWarBanner",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Espada o Ballesta.\nLo cargas tú. Cada golpe da gloria: 1 por un enemigo normal, 2 por uno mágico, 5 por un raro y 10 por un jefe, y la mitad más con la Runa de renombre en los guantes. Pide 100, o 50 con Pasión de Daresso. Dura 10 segundos, y 13 y medio con Duración prolongada: al final, con un golpe cada cuatro segundos no se cae nunca. Da un 25 % más de daño de ataques y un 25 % de velocidad a ti y a los que tengas al lado. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Espada o Ballesta.\nLo cargas tú. Cada golpe da gloria: 1 por un enemigo normal, 2 por uno mágico, 5 por un raro y 10 por un jefe. Pide 100, o 50 con Pasión de Daresso, una asistencia de linaje que puedes llevar desde el nivel 65 y costaba 6 orbes exaltados el 27-12-2026. Dura 10 segundos, y 13 y medio con Duración prolongada: pegando a un jefe cada dos segundos y medio no se cae nunca. Da un 25 % más de daño de ataques y un 25 % de velocidad a ti y a los que tengas al lado. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemPersistence",
@@ -625,31 +625,23 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBindSpectre",
-   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nEspectro: Soldado de terracota. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Ocultismo.\nQué criatura va en ella a cada nivel: del 22 al 32, Soldado de terracota (La ciudad perdida); del 33 al 51, Asesino orok (Ciénaga de arena y Las criptas venenosas); desde el 52, Guardia eterno (Prisión abandonada y Confinamiento solitario).\nEspectro: Guardia eterno. Talla Vincular espectro y úsala sobre su cadáver. Hasta entonces la gema casi no admite asistencias.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
-      1,
-      15
+      22,
+      32
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
      "level_interval": [
-      1,
-      44
+      22,
+      32
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-     "level_interval": [
-      16,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -668,10 +660,26 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
       45,
-      100
+      51
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
@@ -679,22 +687,54 @@
      "id": "Metadata/Items/Gems/SupportGemRageTwo",
      "level_interval": [
       45,
-      54
+      51
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      45,
+      51
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemHeavySwing",
      "level_interval": [
       45,
+      51
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      52,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      52,
       54
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
     },
     {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      52,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemHeavySwing",
      "level_interval": [
-      65,
+      52,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
@@ -710,7 +750,7 @@
     {
      "id": "Metadata/Items/Gem/SupportGemHeft",
      "level_interval": [
-      55,
+      65,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
@@ -719,31 +759,23 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Soldado de terracota. Se captura en La ciudad perdida, en el acto 2. En Las puertas de Halani hay uno más grande que pide el doble y, según la wiki de espectros, funciona mal: ese no. Captúralo antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Sube con su gema, así que no hace falta volver a por él. Son de barro y andan despacio, pero tienen un 54 % más de vida que una Guardia vaal. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 13 % del daño. Para los grupos de mapa, cambia Peso por Daño colateral de esbirros II: cada golpe da también a los que haya a metro y medio.",
+   "additional_text": "Qué criatura va en ella a cada nivel: del 22 al 32, Soldado de terracota (La ciudad perdida); del 33 al 51, Asesino orok (Ciénaga de arena y Las criptas venenosas); desde el 52, Guardia eterno (Prisión abandonada y Confinamiento solitario).\nEspectro: Guardia eterno. Se captura en la Prisión abandonada o en Confinamiento solitario, en el acto 4. Captúralo antes de engarzar: sin monstruo, Vincular espectro casi no admite asistencias. Sube con su gema, así que no hace falta volver a por él. Va un 40 % más deprisa que tú. Cada tres segundos desaparece y sale al lado de un enemigo, con un golpe en área de dos veces y media el normal. Súbele la calidad al 20 % con Prismas del tallador de gemas: sin ella, tu ejército pierde un 14 % del daño. Para los grupos de mapa, cambia Giro pesado por Daño colateral de esbirros II: cada golpe da también a los que haya a metro y medio.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
      "level_interval": [
-      1,
-      15
+      22,
+      32
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemRage",
      "level_interval": [
-      1,
-      44
+      22,
+      32
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
-    },
-    {
-     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-     "level_interval": [
-      16,
-      100
-     ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -762,10 +794,26 @@
      "additional_text": "Gema de asistencia sin tallar de nivel 3. Pide 5 de Inteligencia."
     },
     {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRage",
+     "level_interval": [
+      33,
+      44
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
      "level_interval": [
       45,
-      100
+      51
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
     },
@@ -773,22 +821,54 @@
      "id": "Metadata/Items/Gems/SupportGemRageTwo",
      "level_interval": [
       45,
-      54
+      51
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      45,
+      51
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
     },
     {
      "id": "Metadata/Items/Gems/SupportGemHeavySwing",
      "level_interval": [
       45,
+      51
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+     "level_interval": [
+      52,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Inteligencia."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemRageTwo",
+     "level_interval": [
+      52,
       54
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
     },
     {
+     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "level_interval": [
+      52,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+    },
+    {
      "id": "Metadata/Items/Gems/SupportGemHeavySwing",
      "level_interval": [
-      65,
+      52,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Fuerza."
@@ -804,7 +884,7 @@
     {
      "id": "Metadata/Items/Gem/SupportGemHeft",
      "level_interval": [
-      55,
+      65,
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Fuerza."
@@ -813,7 +893,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemEarthshatter",
-   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Maza.\nCada mazazo carga el estandarte y deja un pilar de tierra, hasta nueve. Cuando gritas, revientan todos, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. No las contamos en el daño: con ellas haces un 7 % más contra jefes. Es el mismo golpe que usan dos de cada tres Titanes.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 7, pestaña Maza.\nCada mazazo carga el estandarte y deja un pilar de tierra, hasta nueve. Cuando gritas, revientan todos, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. No las contamos en el daño: con ellas haces un 6 % más contra jefes. Es el mismo golpe que usan dos de cada tres Titanes.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -956,7 +1036,7 @@
     100
    ],
    "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Es también con lo que pegas tú. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 19 % más de daño, y contra jefes, un 17 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Es también con lo que pegas tú. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 19 % más de daño, y contra jefes, un 18 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
   },
   {
    "inventory_id": "Offhand1",
@@ -1069,7 +1149,7 @@
     1,
     100
    ],
-   "additional_text": "<gold>{Guantes raros}\nEscudo de energía, resistencias y los atributos que te falten. Engarza la Runa de renombre: un 50 % más de gloria para tu estandarte."
+   "additional_text": "<gold>{Guantes raros}\nEscudo de energía, resistencias y los atributos que te falten. Si quieres pegar menos veces, engarza la Runa de renombre: un 50 % más de gloria, y a un jefe le basta un golpe cada cuatro segundos. Costaba 4 orbes de caos el 27-12-2026."
   },
   {
    "inventory_id": "Boots1",
@@ -1134,7 +1214,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nDesde el nivel 65.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 5 % menos contra jefes."
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nDesde el nivel 65.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 5 % menos andando y un 5 % menos contra jefes."
   },
   {
    "inventory_id": "Ring1",
@@ -1142,7 +1222,7 @@
     65,
     77
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69), 26 a 30 % de daño crítico (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 5 % menos contra jefes."
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 7 a 8 % de velocidad de esbirros (69), 26 a 30 % de daño crítico (69). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 5 % menos andando y un 5 % menos contra jefes."
   },
   {
    "inventory_id": "Ring1",
@@ -1150,7 +1230,7 @@
     78,
     81
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 5 % menos contra jefes."
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 25 a 27 % de daño de esbirros (70), 9 a 10 % de velocidad de esbirros (80), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 5 % menos andando y un 5 % menos contra jefes."
   },
   {
    "inventory_id": "Ring1",
@@ -1158,7 +1238,7 @@
     82,
     100
    ],
-   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 6 % menos andando y un 5 % menos contra jefes."
+   "additional_text": "<gold>{Anillo raro del Génesis con daño crítico}\nBusca: 28 a 31 % de daño de esbirros (82), 9 a 10 % de velocidad de esbirros (80), 31 a 35 % de daño crítico (80). Entre paréntesis, desde qué nivel de objeto sale.\nDaño de esbirros, velocidad y daño crítico. Hasta que salga, el Anillo del agarre eterno: cuesta poco y tus aliados ganan de 15 a 25 % del daño como caos, pero los enemigos cercanos también ganan un poco. Si te quedas con él, haces un 5 % menos andando y un 5 % menos contra jefes."
   },
   {
    "inventory_id": "Ring2",

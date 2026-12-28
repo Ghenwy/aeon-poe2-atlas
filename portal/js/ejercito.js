@@ -34,6 +34,7 @@
     hormigaDomada: { uno: "hormiga domada", varios: "hormigas domadas", luz: "bestia", fem: true, escena: "hormigasB", lamina: true },
     sangre: { uno: "elemental de sangre", varios: "elementales de sangre", luz: "espectro", lamina: true },
     terracota: { uno: "soldado de terracota", varios: "soldados de terracota", luz: "espectro", lamina: true },
+    carcelero: { uno: "guardia eterno", varios: "guardias eternos", luz: "espectro" },
     recolector: { uno: "cosechador", varios: "cosechadores", luz: "espectro", escena: "cosechador", lamina: true },
     fanatico: { uno: "fanático de caos", varios: "fanáticos de caos", luz: "espectro", lamina: true },
     orok: { uno: "asesino orok", varios: "asesinos orok", luz: "espectro", lamina: true },
