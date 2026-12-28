@@ -2,7 +2,7 @@
  "name": "Cortejo fúnebre (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-cortejo",
- "description": "8 Magos de escarcha congelan al grupo, 4 Guardias vaal lo rematan con granadas y 12 zombis tumban a los grandes. Los zombis no gastan Espíritu: salen de un cetro único que costaba 2 orbes exaltados el 27-12-2026. Repartiendo el Espíritu de otra manera limpia mapas mejor que ninguna, o pega a un jefe casi como Los que no mueren, con el mismo árbol y el mismo equipo. Parche 1.0.1, revisada el 27-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
+ "description": "8 Magos de escarcha congelan al grupo, 4 Guardias vaal lo rematan con granadas y 12 zombis tumban a los grandes. Los zombis no gastan Espíritu: salen de un cetro único que costaba 2 orbes exaltados el 28-12-2026. Repartiendo el Espíritu de otra manera limpia mapas mejor que ninguna, o pega a un jefe casi como Los que no mueren, con el mismo árbol y el mismo equipo. Parche 1.0.1, revisada el 28-12-2026. Diseño propio: el ejército y la ruta de pasivas salen de nuestros cálculos.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -673,7 +673,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, y con Armadura frágil esa armadura rota cuenta también para el hielo: tus Magos de escarcha pegan un 25 % más. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad. Fundición de Uruk es de linaje y costaba 15 orbes exaltados el 27-12-2026.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, y con Armadura frágil esa armadura rota cuenta también para el hielo: tus Magos de escarcha pegan un 25 % más. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad. Fundición de Uruk es de linaje y costaba 15 orbes exaltados el 28-12-2026.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",
@@ -837,7 +837,7 @@
   },
   {
    "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-   "additional_text": "Espectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Se llevan lo que dejan los magos. Con el grupo quieto, las granadas no fallan. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 7 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 8,2 orbes divinos el 27-12-2026.",
+   "additional_text": "Espectro: Guardia vaal. Se captura en Utzaal, en el pasado del acto 3. Hay varias: busca la que tira granadas. Mientras tanto no uses Exhumar, que deshace el cadáver. Captúrala antes de engarzar: Vincular espectro casi no admite asistencias. Cuesta 32 de Espíritu de base. Se llevan lo que dejan los magos. Con el grupo quieto, las granadas no fallan. Cuando te sobren divinos, cambia Disparo múltiple por Tensión de Hyrri: las mismas tres granadas, sin que pierdan fuerza. Haces un 7 % más de daño. Es de linaje, la lleva casi una de cada cinco personas que mandan Guardias vaal en la clasificación, y costaba 9,3 orbes divinos el 28-12-2026.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",

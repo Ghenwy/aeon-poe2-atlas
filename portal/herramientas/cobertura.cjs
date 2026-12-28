@@ -16,7 +16,7 @@ for (const [nombre, build] of Object.entries(builds)) {
   }
 }
 const fichas = [...usos].map(([id, planes]) => {
-  const clave = w.Ejercito.TROPAS[id]?.escena || id;
+  const { cara, escena } = w.Ejercito.TROPAS[id] ?? {}, clave = cara || escena || id;
   const arte = ['lamina','retrato'].map(tipo => existsSync(join(__dirname,'../img/legion',tipo+'-'+clave+'.webp')));
   if (arte[0] !== arte[1]) throw new Error('Falta una lámina o un retrato para '+id);
   return { id, nombre:TROPAS[id].es, arte:arte[0], builds:planes.size };

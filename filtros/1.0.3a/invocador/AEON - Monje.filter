@@ -9,6 +9,7 @@
 # Lo que más vale suena igual que con NeverSink.
 #
 # Únicos que señala:
+#   Corvus Mantle: Sacrosanto
 #   Hewn Mask: Máscara hueca
 #   Lattice Sandals: Huesos de Ullr
 #   Leaden Greathammer: Chober Chaber
@@ -41,7 +42,7 @@
 
 Show # AEON - base de un único de sus guías
 	Rarity Unique
-	BaseType == "Hewn Mask" "Lattice Sandals" "Leaden Greathammer" "Pilgrim Vestments" "Riveted Mitts" "Sacrificial Mantle" "Spiked Club"
+	BaseType == "Corvus Mantle" "Hewn Mask" "Lattice Sandals" "Leaden Greathammer" "Pilgrim Vestments" "Riveted Mitts" "Sacrificial Mantle" "Spiked Club"
 	SetFontSize 45
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 150 60 255
@@ -132,7 +133,7 @@ Show # AEON - runa o ídolo de sus guías, de lo caro
 
 Show # AEON - runa o ídolo de sus guías
 	Class == "Augment"
-	BaseType == "Primate Idol" "Rune of the Blossom"
+	BaseType == "Ancient Rune of the Horde" "Primate Idol" "Rune of the Blossom" "Snake Idol"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 90 240 220 255

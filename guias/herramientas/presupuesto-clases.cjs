@@ -28,7 +28,7 @@ const Huntress = {
     { es: 'Majestad grabada', d: 'En los guantes. Da Fervor a tus compañeros contra lo que señales. Ya cuenta en el ejército final de la guía.', en: ['Carved Majesty'], de: 'Majestad grabada, al señalado', pon: q => mezcla(q, { vel: [{ de: 'Majestad grabada, al señalado', n: 20, solo: 'comp', mano: 1 }] }) }
   ]
 };
-const Ranger = { sueltas: [TALISMAN] }, Sorceress = Ranger;
+const Ranger = { sueltas: [TALISMAN] }, Sorceress = Ranger, Monk = Ranger;
 
 /* El Mercenario acaba con Chober Chaber a una mano, y para eso le hacen falta los Dedos de árbol. Quien quiera unos guantes con rareza vuelve al Timbre: los mismos niveles, 50 de Espíritu menos y una Runa de liderazgo en lugar de dos.
    A La compañía, el estandarte se le carga solo con Pasión de Daresso. Y Mira cómo lo hago le reparte la cuarta parte del arma que lleve: el Timbre pega 43 de media, con calidad, y Chober Chaber, 176 */
@@ -42,4 +42,4 @@ const Mercenary = {
 };
 // Con Obra maestra del herrero, en el pecho solo cabe una armadura normal, y vale cualquiera
 const Warrior = { fijas: Mercenary.fijas, noCabe: p => p.o.asc === 'herrero' ? ['Armadura'] : [] };
-module.exports = { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE: { Druid, Huntress, Ranger, Sorceress, Mercenary, Warrior } };
+module.exports = { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE: { Druid, Huntress, Ranger, Sorceress, Mercenary, Warrior, Monk } };

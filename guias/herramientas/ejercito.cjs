@@ -17,11 +17,12 @@ function conAuras(b, plan) {
 }
 /* Llamas de Chayula. Cada una que recoges da un 7 % del daño como caos durante 8 segundos, hasta diez a la vez, y con la Máscara hueca o Remanentes altruistas se lo da a los aliados que tengas cerca.
    Cuántas recoges es lo menos seguro: contamos dos de cada tres con el alcance de Elección de poder y Remanentes armónicos II, y más con las pasivas que lo suben. Quien las juega dice que así mantiene las diez.
-   Cuántas hay encendidas de media: las que recoges en 8 segundos, contando que llegan al azar y que se pierden las que pasan de diez */
-const LLAMA = { da: 7, dura: 8, tope: 10, coge: .523 }, encendidas = m => { let p = Math.exp(-m), junta = 0, r = 0; for (let k = 0; k < LLAMA.tope; k++) { junta += p; r += 1 - junta; p *= m / (k + 1); } return r; };
+   Cuántas hay encendidas de media: las que recoges en 8 segundos, contando que llegan al azar y que se pierden las que pasan de diez.
+   khatal: con Rejuvenecimiento de Khatal, cada una da además un 5 % de recuperación de enfriamiento durante 10 segundos, hasta ocho a la vez */
+const LLAMA = { da: 7, dura: 8, tope: 10, coge: .523 }, encendidas = (m, tope = LLAMA.tope) => { let p = Math.exp(-m), junta = 0, r = 0; for (let k = 0; k < tope; k++) { junta += p; r += 1 - junta; p *= m / (k + 1); } return r; };
 const llamas = (l, S) => {
-  if (!l) return null; const coge = 1 - Math.exp(-LLAMA.coge * (1 + (l.alcance + (S.Rr || 0)) / 100)), n = encendidas(LLAMA.dura / l.cada * (1 + (l.otra + (S.Ro || 0)) / 100) * (1 + (S.Rd || 0) / 100) * coge), da = LLAMA.da * (1 + (l.efecto + (S.Rf || 0)) / 100);
-  return { n, da, coge, suma: n * da * (l.parte || 1) };
+  if (!l) return null; const coge = 1 - Math.exp(-LLAMA.coge * (1 + (l.alcance + (S.Rr || 0)) / 100)), llegan = (1 + (l.otra + (S.Ro || 0)) / 100) * (1 + (S.Rd || 0) / 100) * coge / l.cada, n = encendidas(LLAMA.dura * llegan), da = LLAMA.da * (1 + (l.efecto + (S.Rf || 0)) / 100);
+  return { n, da, coge, suma: n * da * (l.parte || 1), khatal: 5 * encendidas(10 * llegan, 8) };
 };
 /* Prepara el cálculo de una build y devuelve una función que lo resuelve para una suma de pasivas S. Es la misma cuenta que usa el buscador de árboles.
    b: { nivel, espiritu, pctEspiritu, efi, masEfi, inc, incOrden, vel, extra, mas, limite, cd, recarga, proyectiles, ofrenda, arma, fuerza, destreza, crit, danoCrit, gloria } son listas [{de, n, solo?}] con lo que da el equipo y la ascendencia.

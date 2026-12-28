@@ -8,7 +8,7 @@ HTML, CSS y JavaScript escritos a mano, sin dependencias ni compilación. Para a
 |---|---|
 | `index.html` | Seis puertas, una por herramienta, con su foto y sus tres pasos. Después, un camino según por dónde vas, un ejército para levantar y las nueve clases |
 | `filtros.html` | El filtro de cada clase, cómo se pone y qué significa cada color |
-| `bestiario.html` | Cuarenta y una fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
+| `bestiario.html` | Cuarenta y tres fichas de esbirros, bestias y objetos. Una se abre directamente con su clave: [el enjambre](bestiario.html?ficha=enjambre#coleccion) |
 | `guia-visual.html` | Todas las piezas dibujadas, con la clase que lleva cada una. Color, luz, letra, superficies, datos, lo que va encima del juego y reglas de arte |
 | `404.html` | La que sirve GitHub cuando una dirección no existe |
 

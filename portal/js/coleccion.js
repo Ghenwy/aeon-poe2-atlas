@@ -163,6 +163,20 @@
       nota: "Hace daño de caos desde lejos y deja caer flechas tóxicas sobre todo el grupo. Vive al principio del juego, así que tocará volver a por ella.",
       rasgos: [["Dónde", "Villafrey, en el acto 1."], ["Quién la defiende", "La wiki de espectros la tiene entre sus diez mejores."]]
     },
+    maraketh: {
+      nombre: "Tirador maraketh", corto: "Maraketh", tipo: "Espectro · Arquería",
+      luz: "espectro", modelos: ["maraketh0","maraketh1"],
+      alt: "Arquera del desierto con un tocado de paja muy alto, velo verde azulado, cota de discos de cobre y un colmillo en cada hombro. Tensa un arco de puntas en voluta y la arena se enrosca en su flecha.",
+      nota: "Anda a tu paso y tira desde lejos. Cada ocho segundos, una de sus flechas atraviesa a todos y deja tres tornados donde cae.",
+      rasgos: [["Dónde", "El sueño de Asala, en el acto 6. Allí hay otro con espada: el que quieres es el del arco."], ["En tu guía", "Lo llevan la Exploradora, el Mercenario y el Monje, para hacer mapas."]]
+    },
+    carcelero: {
+      nombre: "Guardia eterno", corto: "Eterno", tipo: "Espectro · Carcelero",
+      luz: "espectro", modelos: ["carcelero0","carcelero1"],
+      alt: "Carcelero muerto de cara gris y ojos violetas, con capucha de hebilla, jirones negros y manos rojas de uñas largas. Levanta una garra dentro de un círculo de luz violeta.",
+      nota: "Corre más que tú. Cada tres segundos desaparece y sale al lado de un enemigo, con un golpe que alcanza también a los de alrededor.",
+      rasgos: [["Dónde", "Prisión abandonada y Confinamiento solitario, en el acto 4."], ["En tu guía", "Es la tropa de los dos ejércitos del Guerrero."]]
+    },
     cangrejo: {
       nombre: "Cangrejo tropical", corto: "Cangrejo", tipo: "Espectro · Bestia",
       luz: "espectro", modelos: ["cangrejo0","cangrejo1"],
