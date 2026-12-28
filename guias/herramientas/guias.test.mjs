@@ -733,6 +733,7 @@ test('los zombis y los lobos de Acometida salen con el otro set de armas: el cet
   }
   assert.deepEqual([n, lobos], [31, 22]);
 });
+test('Método dice en qué clases hay presupuestos, y no se deja ninguna', () => { const dice = lee('metodo.html').match(/Por ahora están en ([^.]*)\./)[1]; for (const {id, n} of aFondo) assert.equal(dice.includes(n), CON_DINERO.includes(id), `${n}: ${dice}`); });
 // Comparar un ejército consigo mismo no dice nada
 test('«Cuál elegir según tu dinero» solo sale donde hay dos ejércitos o más', () => { for (const {id, builds} of aFondo) assert.equal(lee(`clases/${id}.html`).includes('<section class="bloque" id="dinero">'), CON_DINERO.includes(id) && builds.length > 1, id); });
 for (const clase of CON_DINERO.filter(c => aFondo.find(({id}) => id === c).builds.length > 1)) test(`${clase}: «Cuál elegir según tu dinero» nombra a quien gana en sus propias tablas`, () => {
