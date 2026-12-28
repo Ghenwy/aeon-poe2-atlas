@@ -7,7 +7,8 @@ Ya en la web. Al programa llega con la próxima versión.
 ### 28-12-2026 · Jugando en grupo, la sesión es de tu personaje
 
 - El juego nombra a todo el que sube de nivel cerca de ti. PathFinder se quedaba con el primero: si tu compañero subía antes que tú, acababa con un perfil a su nombre y con tus pasos marcados en él. Ahora reconoce cuál es el tuyo: aquel al que le salen las cuentas de las pasivas que pones, el que ya conoce o el que empieza de cero en la playa.
-- Si de verdad no se puede saber, la sesión no es de nadie y no se marca nada, igual que cuando no sube nadie. Pasa, por ejemplo, cuando dos empezáis a la vez: se sabe en cuanto subes un nivel y gastas el punto.
+- Si de verdad no se puede saber, la sesión no es de nadie y no se marca nada, igual que cuando no sube nadie. Pasa, por ejemplo, cuando dos empezáis a la vez: se sabe en cuanto subes un nivel y gastas el punto antes de que suba el otro.
+- Cuando a tu personaje le han salido las cuentas en dos sesiones, lo que se había quedado sin dueño vuelve a ser suyo, y quien sube con él deja de contar, también en lo ya leído.
 - Lo que el registro no deja saber está en [los límites](docs/companion.md#límites).
 
 ### 28-12-2026 · El progreso guardado ya no se pierde por un dato que deja de existir
