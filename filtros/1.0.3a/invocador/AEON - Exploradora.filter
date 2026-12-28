@@ -9,6 +9,7 @@
 # Lo que más vale suena igual que con NeverSink.
 #
 # Únicos que señala:
+#   Corvus Mantle: Sacrosanto
 #   Lattice Sandals: Huesos de Ullr
 #   Leaden Greathammer: Chober Chaber
 #   Pilgrim Vestments: Amanecer envolvente
@@ -40,7 +41,7 @@
 
 Show # AEON - base de un único de sus guías
 	Rarity Unique
-	BaseType == "Lattice Sandals" "Leaden Greathammer" "Pilgrim Vestments" "Riveted Mitts" "Sacrificial Mantle" "Spiked Club"
+	BaseType == "Corvus Mantle" "Lattice Sandals" "Leaden Greathammer" "Pilgrim Vestments" "Riveted Mitts" "Sacrificial Mantle" "Spiked Club"
 	SetFontSize 45
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 150 60 255

@@ -153,6 +153,12 @@ test('un estandarte que no se planta no da nada', {skip: !existsSync(join(RAIZ, 
     assert.equal(jefe(sinEl), jefe(nada)); assert.equal(jefe({...x, espiritu: []}), jefe({...nada, espiritu: []})); assert.ok(jefe(x) > jefe(nada)); }
   assert.ok(vistas, 'ninguna guía lleva estandarte');
 });
+// Pasó: para farmear, La compañía cambiaba Chober Chaber por el Timbre y seguía repartiendo la cuarta parte de la maza
+test('quien cambia de arma para farmear reparte la nueva, y no la de antes', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const {DE_CLASE} = (await import('./presupuesto-clases.cjs')).default, {builds} = (await import('./clases/mercenario.cjs')).default, TIMBRE = 43;
+  const alTimbre = DE_CLASE.Mercenary.pasos.find(p => p[4])[4], reparte = id => alTimbre(builds[id].equipo.final).arma.map(x => x.n);
+  assert.deepEqual(reparte('mercenario-compania'), [TIMBRE / 4]); assert.deepEqual(reparte('mercenario-cohorte'), []);
+});
 
 test('el resumen para la portada cuadra con las guías y no deja marcas sin rellenar', () => {
   const T = ventana.ATLAS; assert.doesNotMatch(lee('datos/atlas.js'), /\{(?:p:|uds:|sin:|pierde:|quita:|va:|vj:|campana:|cuesta:|hoy|primera|joyas|timbre|foco|fuerza|inteligencia|dia\}|caben:|perdida|chicas)|undefined|NaN/);
@@ -223,9 +229,9 @@ test('cada ejército dice en su cabecera qué ascendencia coger y, sin desplegar
     const {clase, asc} = ventana.ATLAS.builds[id], html = lee(`clases/${clase}.html`).split(`id="${id}" data-build`)[1].split('</article>')[0], donde = html.indexOf(`id="${id}-ascendencia"`), s = html.slice(donde).split('</section>')[0], limpio = x => x.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim();
     const cabecera = limpio(html.split('</header>')[0]); assert.ok(donde > 0 && donde < html.indexOf('<div class="temas"'), id); assert.ok(s.includes(`<h3>Tu ascendencia: ${asc}</h3>`), id);
     const dice = limpio(s.match(/<h3>[\s\S]*?<\/h3><p>([\s\S]*?)<\/p>/)[1]), pasos = [...s.split('<details>')[0].matchAll(/<li><h4>([^<]+)</g)]; assert.ok(pasos.length >= 3, id);
-    const filas = [...s.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map(([, n, ...v]) => [limpio(n), ...v.map(x => x === 'Igual' ? 0 : +x.replace('−', '-').replace(/[^\d+-]/g, ''))]), {columnas, filas: tabla} = ventana.ATLAS.ascendencias[clase]; assert.equal(filas.length, columnas.length - 1, id); assert.ok(filas.every(f => f.slice(1).every(Number.isFinite)), id);
-    // Quien dice ser la mejor no tiene otra ascendencia que la gane en las dos cosas, y quien no lo es dice con cuál rinde más
-    const ajenas = filas.filter(([n]) => !n.startsWith(asc)), gana = ajenas.filter(([, a, j]) => a >= 0 && j >= 0 && a + j > 6); if (/^Es la mejor para este ejército/.test(dice)) assert.deepEqual(gana, [], id); else { const m = dice.match(/^Con (.+?), la misma tropa rinde un \d+ % más/); assert.ok(m && ajenas.some(([n, a, j]) => n === m[1] && a + j > 6), `${id}: ${dice}`); }
+    const filas = [...s.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map(([, n, ...v]) => [limpio(n), ...v.map(x => x === 'Igual' ? 0 : +x.replace('−', '-').replace(/[^\d+-]/g, ''))]), {columnas, filas: tabla} = ventana.ATLAS.ascendencias[clase]; assert.equal(filas.length, columnas.length - 1, id); assert.ok(filas.every(f => f.slice(1).every(Number.isFinite)), id);
+    // Quien dice ser la mejor no tiene otra ascendencia que la gane andando y contra jefes, y quien no lo es dice con cuál rinde más. A los arqueros, que son para mapas, no los puede ganar ninguna contra los grupos
+    const ajenas = filas.filter(([n]) => !n.startsWith(asc)), gana = ajenas.filter(([, a, g, j]) => /-(?:asala|arqueros)$/.test(id) ? g > 3 : a >= 0 && j >= 0 && a + j > 6); if (/^Es la mejor para este ejército/.test(dice)) assert.deepEqual(gana, [], id); else { const m = dice.match(/^Con (.+?), la misma tropa rinde un \d+ % más/); assert.ok(m && ajenas.some(([n, a, , j]) => n === m[1] && a + j > 6), `${id}: ${dice}`); }
     assert.match(cabecera, new RegExp(`Tu ascendencia: ${asc}, ${/^Es la mejor/.test(dice) ? 'la mejor para este ejército' : 'aunque con .+ rinde un \\d+ % más'}\\. Qué coger, y cuánto pierdes con otra`), id);
     lados[/^Es la mejor/.test(dice)] = (lados[/^Es la mejor/.test(dice)] || 0) + 1;
     // En la tabla de la clase, la mejor de cada fila es 100
@@ -267,7 +273,7 @@ const va = (x, n) => x.va.split(' ').some(r => { const [a, z] = r.split('-'); re
 const gemasDe = id => { const f = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0]; return [...f.matchAll(/<li data-va="([^"]+)"><b data-en="([^"]+)">([^<]+)<\/b>(.*?)<\/li>/g)].map(([, v, en, es, l]) => ({va: v, en, es, sop: [...l.matchAll(/data-va="([^"]+)" data-en="([^"]+)"/g)].map(m => ({va: m[1], en: m[2].replace(/&#39;/g, "'")}))})); };
 test('«Tus gemas» lleva las de tu ejército a cada nivel, con las asistencias que ya caben y se pueden tallar', () => {
   const DESDE = {1: 1, 2: 16, 3: 33, 4: 45, 5: 55}, huecos = n => n < 25 ? 2 : n < 45 ? 3 : n < 65 ? 4 : 5, IGUAL = {'Arma viviente': 'Manifestar arma', 'Lobos de Acometida': 'Acometida'}, SOLAS = ['Lobos de Acometida', 'Enjambre voraz', 'Espíritus encolerizados', 'Sabueso infernal', 'Mago de tormentas esqueleto', 'Clérigo esqueleto', 'Manada de lobos', 'Protector salvaje', 'Engaño de Kelari', 'Fuego de apoyo', 'Estandarte de guerra', 'Lobo azmeriano', 'Arma viviente'];
-  const ESPECTRO = /\d (Emboscador|Hormigas? picadora|Guardias? vaal|Serpiente|Elemental|Jabalí|Saqueador|Enjambres de plaga|Avispa|Arbalestero|Soldados? de terracota)|Guardias? vaal|Fanático de caos/; let vistas = 0;
+  const ESPECTRO = /\d (Emboscador|Hormigas? picadora|Guardias? vaal|Serpiente|Elemental|Jabalí|Saqueador|Enjambres de plaga|Avispa|Arbalestero|Soldados? de terracota|Tirador(?:es)? maraketh)|Guardias? vaal|Fanático de caos/; let vistas = 0;
   for (const id of conFicha) {
     const gemas = gemasDe(id), {a} = ficha(id), html = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`), nivelDe = Object.fromEntries([...html.matchAll(/data-en="([^"]+)">[^<]+<\/span><small>(\d)<\/small>/g)].map(m => [m[1], +m[2]])); assert.ok(gemas.length > 3, id);
     for (let n = 1; n <= 90; n++) {
@@ -506,7 +512,7 @@ test('la Exigencia del Soberano pálido dice cuántas piezas te faltan, y son la
   for (const {id} of aFondo) for (const [, corvus, otro, solo] of lee(`clases/${id}.html`).matchAll(/lista llevas seis\. (?:La séptima, una armadura rara con base Manto de corvus[^<]*? sube un (\d+)\u00a0%[^<]*? sube un (\d+)\u00a0%|La séptima es otro anillo raro del Génesis[^<]*? sube un (\d+)\u00a0%)/g)) { con++; if (corvus) assert.ok(+corvus > +otro, `${id}: ${corvus} y ${otro}`); else assert.ok(+solo > 5, `${id}: ${solo}`); }
   const yaSiete = aFondo.flatMap(({id}) => [...lee(`clases/${id}.html`).matchAll(/lista llevas las siete: el ejército sube un (\d+)\u00a0%/g)]); assert.ok(yaSiete.length >= todas, `${yaSiete.length} y ${todas}`); for (const [, v] of yaSiete) assert.ok(+v > 5, v);
   assert.ok(con + todas >= 22, `${con} y ${todas}`);
-  assert.equal(n, 24); for (const o of [{u: 'Bones of Ullr'}, {u: 'Evergrasping Ring'}]) assert.equal(deEsbirros(o), false, o.u);
+  assert.equal(n, 26); for (const o of [{u: 'Bones of Ullr'}, {u: 'Evergrasping Ring'}]) assert.equal(deEsbirros(o), false, o.u);
 });
 
 // Varias guías decían que el enjambre iba por delante, y sale de ti: quien juega de lejos pierde hasta la mitad del daño
@@ -521,7 +527,7 @@ test('cada guía dice a qué distancia pica el enjambre y cuánto pierdes desde 
     for (const [, e, v, j] of h.matchAll(/si no llega, pierdes un (\d+)[^<]*? si los dejas solos, pierden un (\d+)[^<]*? juntas son el (\d+)\u00a0%/g)) { juntos++; assert.ok(+j > Math.max(+e, +v) && +j < +e + +v, `${id}: ${e}, ${v} y ${j}`); }
     assert.doesNotMatch(h, /enjambre (?:va por delante|llega primero|y las hormigas van solos)/i, id);
   }
-  assert.deepEqual([n, juntos], [24, 23]);
+  assert.deepEqual([n, juntos], [26, 25]);
 });
 // La Guardia vaal salía como «lenta»: es su paso de andar, y tiene otro con el que corre como tú
 test('cada criatura de la lista dice a qué paso va, y la Guardia vaal, sus dos marchas', () => {
@@ -540,7 +546,7 @@ test('ninguna guía dice que está sin probar, ni que la hayamos probado', () =>
 // Con qué cuenta la cifra de Lujuria de Arakaali, y cómo se comprueba en partida
 test('Lujuria de Arakaali sale con su condición donde alguien envenena', () => {
   let n = 0; for (const f of readdirSync(join(RAIZ, 'clases'))) for (const s of lee('clases/' + f).match(/<section class="bloque" id="[\w-]+-mejoras">[\s\S]*?<\/section>/g) || []) if (s.includes('Lujuria de Arakaali')) { n++; assert.match(s, /si el enemigo junta cinco venenos/, f); assert.match(s, /Va en el hueco de [A-ZÁ]/, f); assert.match(s, /Su cifra cuenta con cinco venenos: <a href="\.\.\/objetos\.html#lujuria">cómo comprobarlo/, f); }
-  assert.equal(n, 24); assert.match(lee('objetos.html').split('id="lujuria"')[1].split('</section>')[0], /por cada veneno[\s\S]*Compruébalo antes de comprarla[\s\S]*un 5 o más/);
+  assert.equal(n, 26); assert.match(lee('objetos.html').split('id="lujuria"')[1].split('</section>')[0], /por cada veneno[\s\S]*Compruébalo antes de comprarla[\s\S]*un 5 o más/);
 });
 
 // La runa sola no hace nada: hay que decir quién gasta la barrera. A los granaderos no les suma, porque sus granadas esperan a su recarga
@@ -567,7 +573,7 @@ test('la ropa que recomienda cada clase es la que más aguanta con su árbol, y 
 const criaturas = () => lee('espectros.html').split('<li class="criatura"').slice(1).map(x => { const n = r => x.match(r)?.[1]; return {id: n(/id="([^"]+)"/), desde: +n(/data-n="(\d+)"/), puesto: +n(/class="puesto">(\d+)</) || null, daño: +n(/Daño <b>(\d+)</) || null, zonas: [...x.matchAll(/<b>(?:<span data-en="([^"]+)">)?([^<]+)(?:<\/span>)?<\/b>, acto (\d), nivel (\d+)/g)].map(([, en, es, acto, nivel]) => ({en: en || es, es, acto: +acto, nivel: +nivel}))}; });
 test('los espectros van de más a menos daño, y cada zona es la del juego: nombre, acto y nivel', async () => {
   const [zonas, niveles] = (await Promise.all(['itineraries', 'areas'].map(f => import(`../../pathfinder/src/${f}.js`)))).map(m => m.default), l = criaturas(), medidos = l.filter(x => x.puesto); let vistas = 0;
-  assert.equal(l.length, 18); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
+  assert.equal(l.length, 19); assert.deepEqual(medidos.map(x => x.puesto), medidos.map((_, i) => i + 1)); assert.equal(medidos[0].daño, 100); medidos.forEach((x, i) => assert.ok(!i || x.daño <= medidos[i - 1].daño, x.id));
   assert.ok(l.filter(x => !x.puesto).every(x => !x.daño), 'un espectro sin medir lleva número');
   // El Rompecostillas que maldice es solo el de Villafrey. Los que ayudan no salen como «el mejor que puedes capturar», que se elige por data-sitio
   assert.deepEqual(['rompecostillas', 'entusiasta-portaestandarte'].map(id => l.find(x => x.id === id).zonas.map(z => z.en)), [['Freythorn'], ['Aggorat']]); assert.equal((lee('espectros.html').match(/data-sitio=/g) || []).length, medidos.length);
@@ -648,7 +654,7 @@ test('«A tu nivel» dice cómo se cruza al pasado, y con quién seguir, cuánta
 });
 // La fila de una criatura de paso lleva la clave de la que sustituye: a nivel 22, el Druida buscaba su Emboscador en el sitio de la hormiga
 test('«A tu nivel» manda a cada criatura a su sitio, también a las de paso', () => {
-  const SITIO = [[/Emboscador/, 'Alrededores del Vastiri'], [/Serpiente/, 'Keth'], [/Arbalestero/, 'El pasaje de la traidora'], [/Guardias? vaal/, 'Utzaal'], [/picadoras? del acto 6/, 'Nexo de pesadilla'], [/Hormigas? picadoras?/, 'Ruinas de la jungla'], [/Elemental/, 'Aggorat'], [/terracota/, 'La ciudad perdida'], [/Avispas? abrumadora/, 'Arastas'], [/Enjambres? de plaga/, 'Cantera Mawdun'], [/Saqueador/, 'Alrededores del Vastiri'], [/Jabalí/, 'Yermo infestado'], [/Sargento/, 'el mapa Ciudad vaal']], vistos = new Set();
+  const SITIO = [[/Emboscador/, 'Alrededores del Vastiri'], [/Serpiente/, 'Keth'], [/Arbalestero/, 'El pasaje de la traidora'], [/Guardias? vaal/, 'Utzaal'], [/picadoras? del acto 6/, 'Nexo de pesadilla'], [/Hormigas? picadoras?/, 'Ruinas de la jungla'], [/Elemental/, 'Aggorat'], [/terracota/, 'La ciudad perdida'], [/Avispas? abrumadora/, 'Arastas'], [/Enjambres? de plaga/, 'Cantera Mawdun'], [/Saqueador/, 'Alrededores del Vastiri'], [/Jabalí/, 'Yermo infestado'], [/maraketh/, 'El sueño de Asala'], [/Sargento/, 'el mapa Ciudad vaal']], vistos = new Set();
   for (const id of conFicha) for (const [, fila] of lee(`clases/${ventana.ATLAS.builds[id].clase}.html`).split(`id="${id}-nivel"`)[1].split('</section>')[0].matchAll(/<div class="tropa-de"[^>]*>(.*?)<\/div>/g)) {
     const [tropa, ...lineas] = fila.split('<p').slice(1), sitios = lineas.filter(x => /Dónde se (captura|doma)/.test(x));
     for (const x of sitios) { const quien = x.match(/Dónde se (?:captura|doma) ([^:]+):/)?.[1] || tropa.split('<span>')[0], [que, donde] = SITIO.find(([r]) => r.test(quien)) || []; assert.ok(que, `${id}: ${quien}`); assert.ok(x.includes(`<b>${donde}`), `${id}: ${quien.replace(/<[^>]+>/g, '')} en ${x.match(/<b>([^<]+)/)[1]}`); vistos.add(donde + que); }
@@ -680,6 +686,26 @@ test('una Fractura de Navira mata y congela lo que dice la guía', {skip: !exist
   const [campana, mapas, final] = (await import('./combos.cjs')).default.fractura(); assert.match(lee('clases/hechicera.html'), /Mata de una vez a los monstruos normales, y con el ejército terminado también a los mágicos; al raro lo deja congelado/);
   for (const f of [campana, mapas, final]) assert.ok(f.normal > 1.5 && f.raro < 1 && f.congela > 1.5, JSON.stringify(f)); assert.ok(final.magico > 1.5 && Math.abs(final.vuelve - 2.5) < .25, JSON.stringify(final));
 });
+// Se contaba solo contra jefes, donde es un 5 % del daño, y la guía decía que daba igual olvidarse de mandarla
+test('la artillería del Estratega hace a un grupo lo que dice la guía', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const etapas = (await import('./combos.cjs')).default.andanada(), final = etapas.at(-1), h = lee('clases/mercenario.html');
+  assert.match(h, /La primera mata a los monstruos normales y la tercera, a los mágicos; a un raro, entre las seis le quitan más de tres cuartas partes de la vida, y con el ejército terminado lo matan/); assert.match(h, /manda la artillería en cuanto lo veas, y le queda casi la mitad de tiempo para pegarte/);
+  for (const f of etapas) { assert.ok(f.normal > 1 && 3 * f.magico > 1 && 6 * f.raro > .75, JSON.stringify(f)); const queda = f.conOrden / f.libres; assert.ok(queda > .5 && queda < .6, `${f.etapa}: ${queda}`); }
+  assert.ok(6 * final.raro > 1 && Math.abs(final.vuelve - 5) < .3, JSON.stringify(final));
+});
+// Con el equipo de entrar en mapas caben tres o cuatro, y un grupo dura lo mismo o más que con la tropa de antes. Las guías mandaban cambiarse a nivel 61
+test('los arqueros ganan contra los grupos con el equipo de mapas, y no antes', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
+  const [{builds}, {evalua}, {recien}, {atacantes, contra, NIVEL}, {calcula}] = (await Promise.all(['./plan-calculo.cjs', './evalua.cjs', './presupuesto.cjs', './grupo.cjs', './ejercito.cjs'].map(f => import(f)))).map(m => m.default);
+  // veces: lo que tarda de más un grupo si las flechas no saltan, que la guía da en palabras
+  for (const [id, antes, veces, dice] of [['mercenario-arqueros', 'granaderos', 2, 'el doble'], ['exploradora-asala', 'hormigas', 1.7, 'casi el doble']]) {
+    const b = builds[id], o = b.con(b.o.variantes[antes]), {S} = evalua(id), dura = (q, e) => contra(atacantes(calcula(q, S[e], b.perfil), q, S[e]), NIVEL[e]), sinSaltos = q => ({...q, plan: q.plan.map(g => ({...g, sop: g.sop.filter(s => s !== 'Chain III')}))});
+    for (const e of ['mapas', 'final']) assert.ok(dura(b.equipo[e], e).libres < .75 * dura(o.equipo[e], e).libres, `${id}, ${e}`);
+    const [suyo, otro] = [b, o].map(p => dura(recien(p.equipo.mapas), 'mapas')); assert.ok(suyo.cae > otro.cae && suyo.libres > .95 * otro.libres, `${id}: ${suyo.cae} y ${otro.cae}`);
+    const v = Math.sqrt(['mapas', 'final'].reduce((p, e) => p * dura(sinSaltos(b.equipo[e]), e).libres / dura(b.equipo[e], e).libres, 1)), h = lee(`clases/${ventana.ATLAS.builds[id].clase}.html`); assert.ok(Math.abs(v - veces) < .1, `${id}: ${v}`); assert.ok(h.includes(`el grupo tarda ${dice} en caer`), id);
+    // A nivel 61 los captura, pero no los lleva hasta mapas
+    const {va, desde} = ventana.CAPTURAS[id].find(c => c.en === 'Maraketh Marksman'); assert.deepEqual([va, desde], ['65-90', 61], id);
+  }
+});
 test('ningún Mago de escarcha lleva Concentración elemental, que no deja congelar', {skip: !existsSync(join(RAIZ, 'herramientas/datos/pob')) && 'faltan los datos del juego'}, async () => {
   const {builds} = (await import('./plan-calculo.cjs')).default; let n = 0;
   for (const [id, b] of Object.entries(builds)) for (const [e, q] of Object.entries(b.equipo)) for (const g of q.plan) if (g.t === 'escarcha') { n++; assert.ok(!(g.sop || []).includes('Elemental Focus'), `${id}, ${e}`); }
@@ -707,7 +733,7 @@ test('de Legión vaal a Frost Thunder, cada mago de más gana contra grupos y pi
   filas.reduce((a, b) => { assert.ok(b[1] > a[1] && b[2] < a[2], `${a} y ${b}`); return b; });
 });
 // Lo pidió Ghenwy: la versión de inicio son 30 exaltados por la build entera, y la cara, 20 divinos, 60 de caos y 100 exaltados
-const CON_DINERO = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera'];
+const CON_DINERO = ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera', 'mercenario'];
 for (const clase of CON_DINERO) test(`${clase}: cada ejército dice qué comprar con 30 exaltados, con rareza y con 20 divinos, y no se pasa de la bolsa`, () => {
   const h = lee(`clases/${clase}.html`), cifra = s => +s.replace(/<[^>]+>/g, '').replace(',', '.'), filas = t => [...t.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map(([, n, v]) => [n.replace(/<[^>]+>/g, ' ').trim(), ...[...v.matchAll(/<td>([\s\S]*?)<\/td>/g)].map(m => m[1])]);
   for (const id of aFondo.find(c => c.id === clase).builds) {
@@ -715,7 +741,7 @@ for (const clase of CON_DINERO) test(`${clase}: cada ejército dice qué comprar
     const suma = barata.reduce((t, f) => t + (f[1] === '·' ? 0 : cifra(f[1])), 0); assert.ok(suma > 14 && suma <= 30.5, `${id}: ${suma}`); assert.ok(barata.length >= 5, id); assert.doesNotMatch(s, /undefined|NaN/, id);
     // Quien levanta zombis lleva las dos piezas que los hacen posibles, y nadie más
     const zombis = ventana.ATLAS.builds[id].ejercito.final.filas.some(f => f.t === 'eterno' && f.uds); for (const n of ['Mano de lágrimas negras', 'Umbilicus Immortalis']) assert.equal(barata.some(f => f[0].startsWith(n)), zombis, `${id}: ${n}`);
-    const pc = rareza.map(f => f.slice(1, 3).map(parseFloat)); assert.equal(pc.length, 5, id); pc.reduce((a, b) => { assert.ok(b[0] > a[0] && b[1] <= a[1], `${id}: ${a} y ${b}`); return b; }); assert.deepEqual(pc[0], [0, 100], id);
+    const pc = rareza.map(f => f.slice(1, 3).map(parseFloat)); assert.equal(pc.length, clase === 'mercenario' ? 6 : 5, id); pc.reduce((a, b) => { assert.ok(b[0] > a[0] && b[1] <= a[1], `${id}: ${a} y ${b}`); return b; }); assert.deepEqual(pc[0], [0, 100], id);
     const [, div] = s.match(/Lo que tiene precio sumaba (\d+(?:,\d)?) orbes divinos/); assert.ok(cifra(div) > 5 && cifra(div) < 23, `${id}: ${div}`); assert.equal(cara.some(f => /Mirada de Amanamu[\s\S]*corres un \d+\s% más/.test(f[0])), clase !== 'cazadora', id); assert.ok(cara.some(f => f[1] === 'sin precio'), id); assert.match(s, /Ídolo de Ralakesh<span>En el casco\. Ya cuenta en el ejército final|Va sin el Ídolo de Ralakesh/, id);
   }
 });
@@ -746,14 +772,16 @@ test('los zombis y los lobos de Acometida salen con el otro set de armas: el cet
     // A los lobos, a cambio, les llegan los niveles de cuerpo a cuerpo del talismán y de los guantes
     if (q.cuerpo) { lobos++; const lobo = cuerpo => calcula({...q, cuerpo}, {}, b.perfil).filas.find(f => f.t === 'acometida').vida; assert.ok(lobo(q.cuerpo) > lobo([]), id); }
   }
-  assert.deepEqual([n, lobos], [31, 22]);
+  assert.deepEqual([n, lobos], [34, 25]);
 });
 test('Método dice en qué clases hay presupuestos, y no se deja ninguna', () => { const dice = lee('metodo.html').match(/Por ahora están en ([^.]*)\./)[1]; for (const {id, n} of aFondo) assert.equal(dice.includes(n), CON_DINERO.includes(id), `${n}: ${dice}`); });
 // Comparar un ejército consigo mismo no dice nada
 test('«Cuál elegir según tu dinero» solo sale donde hay dos ejércitos o más', () => { for (const {id, builds} of aFondo) assert.equal(lee(`clases/${id}.html`).includes('<section class="bloque" id="dinero">'), CON_DINERO.includes(id) && builds.length > 1, id); });
 for (const clase of CON_DINERO.filter(c => aFondo.find(({id}) => id === c).builds.length > 1)) test(`${clase}: «Cuál elegir según tu dinero» nombra a quien gana en sus propias tablas`, () => {
   const s = lee(`clases/${clase}.html`).split('id="tema-dinero"')[1].split('</details>')[0], dice = s.match(/<summary>[\s\S]*?<span>([\s\S]*?)<\/span><\/summary>/)[1], tablas = [...s.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => [...m[0].matchAll(/<tr><th scope="row"><a href="#([\w-]+)">([^<]+)<\/a><\/th>([\s\S]*?)<\/tr>/g)].map(([, id, n, v]) => [n, ...[...v.matchAll(/<td>(?:<b>)?(\d+)/g)].map(x => +x[1])]));
-  assert.equal(tablas.length, 2); for (const t of tablas) { assert.equal(t.length, aFondo.find(c => c.id === clase).builds.length); for (const i of [1, 2, 3]) assert.equal(Math.max(...t.map(f => f[i])), 100); const gana = f => [...t].sort((a, b) => f(b) - f(a))[0][0]; for (const n of [gana(f => f[1] + f[2]), gana(f => f[3])]) assert.ok(dice.includes(n), `${n} no sale en: ${dice}`); }
+  // Los de arqueros empiezan los mapas con la tropa de otro, así que con 30 exaltados no compiten
+  const todos = aFondo.find(c => c.id === clase).builds.length, empiezan = todos - s.split('no compite todavía').length + 1;
+  assert.deepEqual(tablas.map(t => t.length), [empiezan, todos].slice(empiezan > 1 ? 0 : 1)); for (const t of tablas) { for (const i of [1, 2, 3]) assert.equal(Math.max(...t.map(f => f[i])), 100); const gana = f => [...t].sort((a, b) => f(b) - f(a))[0][0]; for (const n of [gana(f => f[1] + f[2]), gana(f => f[3])]) assert.ok(dice.includes(n), `${n} no sale en: ${dice}`); }
 });
 // Villafrey se coló una vez como Freythorn
 test('las guías nombran cada zona como el juego en español', async () => {

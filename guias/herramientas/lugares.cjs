@@ -28,6 +28,7 @@ const CAMINO = {
   Arastas: 'Es una isla: se navega desde Marca del rey, con Makoru.',
   'Whakapanu Island': 'Se navega desde Marca del rey, con Makoru.',
   'Den of Pleasure': 'Es un desvío de Las haciendas derruidas.',
+  "Asala's Dream": 'Es uno de los tres sueños a los que se entra desde el Terreno corrupto. Tiene punto de ruta.',
   'Nexus of Nightmare': 'Es la última zona de la campaña. Se entra desde el Dominio de la bestia.'
 };
 const PASADO = { zonas: ['Utzaal', 'Aggorat', 'The Black Chambers'], vuelta: 'Cuando derrotas a Doryani, el portal se apaga y el mapa deja de enseñar el pasado. Para volver, sigue la historia hasta Marca del rey, en el acto 4, y abre allí el punto de ruta: en el mapa del acto 3 vuelven a salir Utzaal y Aggorat.' };

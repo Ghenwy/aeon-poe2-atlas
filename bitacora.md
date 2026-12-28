@@ -1333,6 +1333,31 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 
 **Para mirar en partida.** Cuántas púas lanza el cangrejo y si dos charcos cuentan dos veces: [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).
 
+## 28-12-2026 · Arqueros para mapas en la Exploradora y el Mercenario
+
+**De dónde sale.** El mismo encargo, con el Mercenario. Al buscarle tropa salió que a Path of Building le faltan unas 110 criaturas de la 1.0, casi todas de los actos 5 y 6. Están medidas aparte, con sus fichas de poe2db. Por daño ninguna pasa de la Hormiga picadora pálida. Contra los grupos destaca una, el Tirador maraketh.
+
+**Qué cambia.** Notas de la web:
+
+| Ejército | Campaña | Andando | Grupos | Jefes | Nota |
+|---|---|---|---|---|---|
+| La escolta de Asala, nuevo | 48 | 26 | 78 | 21 | 43 |
+| La marabunta | 48 | 51 | 47 | 42 | 47 |
+| Arqueros a sueldo, nuevo | 64 | 22 | 88 | 15 | 47 |
+| La cohorte | 64 | 74 | 22 | 49 | 52 |
+| La compañía | 58 | 57 | 21 | 50 | 47 |
+
+- **Son el mismo personaje con otra gema.** No cambian ni el árbol ni el equipo. Las guías dicen qué gema llevar a un mapa y cuál a un jefe, y desde cuándo: con el equipo de mapas, no antes.
+- **La partida, con Arqueras cultistas, sale de la Exploradora.** Tardan un tercio más que los Tiradores.
+- **La artillería del Estratega**, contada también contra un grupo: [COMBOS](guias/COMBOS.md#exploradora-y-mercenario-arqueros-que-vacían-mapas).
+- **Pasión de Daresso desde el nivel 65**, en lugar de la Runa de renombre. Hace lo mismo por 6 exaltados, cuando la runa costaba 56.
+- **Presupuestos del Mercenario.** Sus guantes con rareza le cuestan el mazo: Chober Chaber a una mano pide los Dedos de árbol.
+- **Cada ascendencia, también contra los grupos**, en la tabla de todas las guías. La de un ejército que solo es para mapas se elige por esa columna.
+
+**Descartado.** Soldados gemita, ballesteros, lanceros, las auras de los tótems y las explosiones del Cazador de brujas: [COMBOS](guias/COMBOS.md#descartados).
+
+**Para mirar en partida.** Los puntos 10, 13 y 14 de [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).
+
 ## 28-12-2026 · La primera tanda de la auditoría: el control y las comprobaciones
 
 **De dónde sale.** De una auditoría de deuda técnica de todo el repositorio, hecha el 27-12. Dio 54 hallazgos, y Ghenwy pidió arreglar los altos y los medios. Esta tanda lleva los que no tocan archivos que otro hilo tenga abiertos.

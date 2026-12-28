@@ -1,5 +1,5 @@
 // Convierte una ruta resuelta en cifras: ejército por etapa, valor de cada mejora y comparación de objetos por hueco.
-const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita, conEstandarte, conChober, conSeñal } = require('./equipo.cjs'), { TROPAS, JOYA, prepara, calcula } = require('./ejercito.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs'), { ASISTENCIAS } = require('./asistencias.cjs'), nom = require('./nombres.cjs');
+const fs = require('fs'), path = require('path'), M = require('./motor.cjs'), { builds, mezcla } = require('./plan-calculo.cjs'), { quita, conEstandarte, conChober, conSeñal } = require('./equipo.cjs'), { TROPAS, JOYA, prepara, calcula } = require('./ejercito.cjs'), { atacantes, contra, NIVEL } = require('./grupo.cjs'), { lee, suma } = require('./arbol.cjs'), { MODS } = require('./bestias.cjs'), { ASISTENCIAS } = require('./asistencias.cjs'), nom = require('./nombres.cjs');
 // solo, mano y choque no son cifras de una lista: a quién llega, si depende de lo que señales tú y qué electrocución permite esa pieza
 const lista = (x, de) => Object.fromEntries(Object.entries(x).filter(([k]) => !['solo', 'mano', 'choque'].includes(k)).map(([k, n]) => [k, [{ de, ...(typeof n === 'object' ? n : { n }), ...(x.solo ? { solo: x.solo } : {}), ...(x.mano ? { mano: 1 } : {}) }]]));
 // A quién puede dar niveles un Prisma de creencia, según poe2db: a lo que se talla. Los Guerreros del cetro y lo que da una ascendencia no están
@@ -131,10 +131,10 @@ function evalua(id) {
   const notaEn = (e, q) => nota(mide(q, etapa[e]));
   return { id, alDomar, joyas, prisma, exigencia, hyrri, lujuria, fervor, calidad, etapa, notaEn, sin, lejos, pierde, quita: quitaSop, variantes, runas, clase: b.clase, op: b.op || {}, utiles: [...(b.obliga || []), ...(b.vale || [])], seq: r.seq, N1, S: { campana: S(N1), mapas: S(N1 + 25), final: S(fin) }, uncion: u, unciones: unc.slice(0, 5), uncionesAguante: aguante, ejercito, mejoras: mejoras.filter(x => x.v > .4).sort((a, c) => c.v - a.v), huecos, base, andando: ref.andando, jefe: ref.jefe, tipo };
 }
-// Cada ejército con cada ascendencia de su clase, terminado: su nota, lo que hace andando y lo que hace contra un jefe. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
+// Cada ejército con cada ascendencia de su clase, terminado: su nota, lo que hace andando, lo que hace contra un jefe y, de grupo, más cuanto menos tiempo les deja para pegarte. De las que tienen varias opciones, como la maldición, se queda la mejor. uncion: la que lleva esa variante, si no es la del árbol
 function ascendencias(clase, ids, variantes) {
   const { conOtra } = require(`./clases/${clase}.cjs`), S = {}, todo = b => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', b.arbol + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}); return r.seq.reduce((s, i) => suma(s, G.st[G.ix[i]]), { ...lee(G.N[b.uncion || r.uncion]) }); };
-  const con = b => { const r = prepara({ ...b.equipo.final, fino: 1 }, b.perfil)(S[b.arbol + (b.uncion || '') + JSON.stringify(b.op || {})] ||= todo(b)); return { nota: nota(r), andando: r.andando, jefe: r.jefe }; };
+  const con = b => { const q = b.equipo.final, suS = S[b.arbol + (b.uncion || '') + JSON.stringify(b.op || {})] ||= todo(b), r = prepara({ ...q, fino: 1 }, b.perfil)(suS); return { nota: nota(r), andando: r.andando, jefe: r.jefe, grupo: 1 / contra(atacantes(calcula(q, suS, b.perfil), q, suS), NIVEL.final).libres }; };
   return ids.map(id => ({ id, v: Object.fromEntries(variantes.map(a => [a, conOtra(id, a).map(con).reduce((m, x) => x.nota > m.nota ? x : m)])) }));
 }
 module.exports = { evalua, nota, ascendencias };

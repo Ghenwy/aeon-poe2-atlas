@@ -12,7 +12,7 @@ const RAREZA = { n: [1, 1], m: [2.48, 1.26], r: [8, 2.25] }, GRUPO = 'nnnnnnnnnm
    otro: probabilidad de lanzar un proyectil más, que da a otro enemigo. salta: a cuántos más alcanza después del primero; tras: lo que le queda al saltar. linea: tira flechas desde cinco metros; con Perforar III atraviesan a todos los que estén a 60 centímetros de su camino, y cada uno se lleva un 20 % menos que el de antes. estalla y parte: radio de la explosión de cada impacto y qué parte del golpe hace. congela: cuánto más acumula. tarda: segundos hasta el primer golpe */
 const esquirla = (([golpe, explota]) => explota.hit / golpe.hit)(D.partes(D.M.RaisedSkeletonFrostMage, 60, 'FrostBoltSkeletonMageMinion')), LLEGA = .6;
 const golpea = (paso, x) => ({ golpea: 1, tarda: LLEGA * 37 / paso, ...x }), COLATERAL = 1.5, FORMA = {
-  guardia: { fijo: .5, r: 1.8, bomba: 1, tarda: 1.5 }, piromano: { id: 'RaisedSkeletonArsonist', r: 1.6, bomba: 1, tarda: LLEGA }, tirador: { id: 'RaisedSkeletonSniper', linea: 1, salta: 0 }, arquera: { linea: 1, salta: 0 },
+  guardia: { fijo: .5, r: 1.8, bomba: 1, tarda: 1.5 }, piromano: { id: 'RaisedSkeletonArsonist', r: 1.6, bomba: 1, tarda: LLEGA }, tirador: { id: 'RaisedSkeletonSniper', linea: 1, salta: 0 }, maraketh: { linea: 1, salta: 0 },
   escarcha: { id: 'RaisedSkeletonFrostMage', salta: 0, estalla: .8, parte: esquirla, congela: 2 }, tormenta: { id: 'RaisedSkeletonStormMage', salta: 2 }, fanatico: { fijo: 1 / 1.4, salta: 0 },
   // El ataque del enjambre es de área, pero los datos no dicen de cuánta: cuenta como un solo golpe
   enjambre: { tarda: LLEGA }, espiritus: golpea(37), sabueso: golpea(37), guerrero: golpea(42), bruto: golpea(42), segador: golpea(42), eterno: golpea(16),
@@ -36,17 +36,19 @@ function atacantes(ejercito, equipo, S = {}) {
 }
 /* Devuelve la media de muchos grupos: cae, segundos hasta que muere el último; libres, la suma de los segundos en que cada monstruo está vivo y puede moverse; quietos, qué parte de su vida pasan congelados; congela, a cuántos antes de que mueran; raro, en cuántos grupos se congela el raro.
    Con la misma semilla sale siempre lo mismo */
-// estalla: { p, parte, r }, la probabilidad de que un monstruo estalle al morir, qué parte de su vida reparte y a cuántos metros llega
-function contra(tropas, nivel, { grupo = GRUPO, radio = RADIO, mas = MAS, veces = 200, estalla } = {}) {
+// estalla: { p, parte, r }, la probabilidad de que un monstruo estalle al morir, qué parte de su vida reparte y a cuántos metros llega. orden: { golpe, salvas, cada, empieza }, una tanda que mandas tú y que da a todo el grupo
+function contra(tropas, nivel, { grupo = GRUPO, radio = RADIO, mas = MAS, veces = 200, estalla, orden } = {}) {
   let semilla = 12345; const azar = () => (semilla = semilla * 16807 % 2147483647) / 2147483647, lejos = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), R = { cae: 0, libres: 0, quietos: 0, congela: 0, raro: 0 };
   for (let v = 0; v < veces; v++) {
     const M = [...grupo].map(k => { const g = 2 * Math.PI * azar(), d = radio * Math.sqrt(azar()); return { k, x: d * Math.cos(g), y: d * Math.sin(g), vida: VIDA[nivel - 1] * RAREZA[k][0] * mas, toda: VIDA[nivel - 1] * RAREZA[k][0] * mas, umbral: UMBRAL[nivel - 1] * RAREZA[k][1], lleva: 0, hasta: 0, inmune: 0 }; }), cola = tropas.flatMap(q => Array.from({ length: q.n }, () => ({ q, t: azar() * q.cada + q.tarda })));
+    if (orden) for (let i = 0; i < orden.salvas; i++) cola.push({ q: { golpe: orden.golpe, hielo: 0, congela: 1, cada: Infinity, todos: 1 }, t: orden.empieza + i * orden.cada });
     let vivos = M, t = 0;
     const da = (m, q, parte) => { if (m.vida <= 0) return; const golpe = q.golpe * parte; m.vida -= golpe; if (t < m.hasta) return; m.lleva += golpe * q.hielo * q.congela * HIELO.escala / (m.umbral * (t < m.inmune ? HIELO.sube : 1)); if (m.lleva >= 1) { m.lleva = 0; m.hasta = t + HIELO.dura; m.inmune = m.hasta + HIELO.luego; if (m.vida > 0) { R.congela++; if (m.k === 'r' && !m.ya) { m.ya = 1; R.raro++; } } } };
     while (vivos.length) {
       const e = cola.reduce((a, b) => b.t < a.t ? b : a), { q } = e, pasa = e.t - t; for (const m of vivos) { const quieto = Math.max(0, Math.min(e.t, m.hasta) - t); R.quietos += quieto; R.libres += pasa - quieto; } t = e.t; e.t += q.cada;
       const o = vivos[Math.floor(azar() * vivos.length)], impacta = (m, parte) => { da(m, q, parte); if (q.estalla) for (const w of vivos) if (w !== m && lejos(w, m) <= q.estalla) da(w, q, parte * q.parte); };
-      if (q.r) for (let i = 0, tiros = q.tiros + (q.otro && azar() < q.otro ? 1 : 0); i < tiros; i++) { const g = 2 * Math.PI * azar(), c = i ? { x: o.x + 1.6 * Math.cos(g), y: o.y + 1.6 * Math.sin(g) } : o; for (const m of vivos) if (lejos(m, c) <= q.r) da(m, q, 1); }
+      if (q.todos) for (const m of vivos) da(m, q, 1);
+      else if (q.r) for (let i = 0, tiros = q.tiros + (q.otro && azar() < q.otro ? 1 : 0); i < tiros; i++) { const g = 2 * Math.PI * azar(), c = i ? { x: o.x + 1.6 * Math.cos(g), y: o.y + 1.6 * Math.sin(g) } : o; for (const m of vivos) if (lejos(m, c) <= q.r) da(m, q, 1); }
       else if (q.linea) { // Desde un sitio al azar alrededor del grupo, hacia su presa: la flecha da a todos los que hay en el camino, por orden
         const g = 2 * Math.PI * azar(), P = { x: DESDE * Math.cos(g), y: DESDE * Math.sin(g) }, l = lejos(o, P), u = { x: (o.x - P.x) / l, y: (o.y - P.y) / l }; let queda = 1;
         for (const { m } of vivos.map(m => ({ m, s: (m.x - P.x) * u.x + (m.y - P.y) * u.y, d: Math.abs((m.x - P.x) * u.y - (m.y - P.y) * u.x) })).filter(z => z.s > 0 && z.d <= ANCHO).sort((a, b) => a.s - b.s)) { impacta(m, queda); queda *= q.tras; } }

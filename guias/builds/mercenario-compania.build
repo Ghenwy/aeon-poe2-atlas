@@ -485,7 +485,7 @@
     65,
     100
    ],
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Espada o Ballesta.\nDesde el nivel 65.\nQuien pague mejor le da 5 de gloria por segundo: se carga solo, sin pegar a nadie. Pide 100. En mapas, con la Runa de renombre en los guantes, los junta en algo más de 13 segundos; al final, Pasión de Daresso pide la mitad y la runa ya no hace falta. Dura 10 segundos, y 13 y medio con Duración prolongada: el siguiente está listo antes de que se acabe. A quien tenga cerca le da un 25 % más de daño de ataques. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza. Plántalo entre tus granaderos, no encima del jefe.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Espada o Ballesta.\nDesde el nivel 65.\nQuien pague mejor le da 5 de gloria por segundo: se carga solo, sin pegar a nadie. Pide 100, o 50 con Pasión de Daresso, una asistencia de linaje que puedes llevar desde el nivel 65 y costaba 6 orbes exaltados el 27-12-2026. Dura 10 segundos, y 13 y medio con Duración prolongada: el siguiente está listo antes de que se acabe. A quien tenga cerca le da un 25 % más de daño de ataques. Déjalo a nivel 4: el nivel solo le da radio, y a nivel 20 te pediría 86 de Fuerza y 86 de Destreza. Plántalo entre tus granaderos, no encima del jefe.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemPersistence",
@@ -952,7 +952,7 @@
     1,
     84
    ],
-   "additional_text": "<gold>{Guantes raros}\nEscudo de energía, resistencias y los atributos que te falten. Engarza la Runa de renombre: un 50 % más de gloria para tu estandarte."
+   "additional_text": "<gold>{Guantes raros}\nEscudo de energía, resistencias y los atributos que te falten."
   },
   {
    "inventory_id": "Gloves1",

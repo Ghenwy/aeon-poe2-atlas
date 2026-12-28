@@ -7,15 +7,16 @@ const puntos = n => n - 1 + (n < 6 ? 0 : n < 14 ? 2 : n < 24 ? 5 : n < 33 ? 8 : 
 // Con los que da la ascendencia. Solo la Rastreadora: Buscador de caminos, cuatro, y sus dos nodos pequeños, uno cada uno. El segundo de esos llega con la segunda prueba
 const puntosDe = ({ N1 = 60 }, n) => puntos(n) + (n < PRIMERA || N1 === 60 ? 0 : N1 - 60 - (n < SEGUNDA));
 /* Desde qué nivel pelea cada tropa: el de su gema o, si es mayor, el de la zona donde vive su animal. Las que no salen, desde PRIMERA. Zonas, según poe2db: Ruinas de la jungla, 34; Yermo infestado, 35; Utzaal, 43; Aggorat, 44 */
-const DESDE = { acometida: 6, enjambre: 10, estandarte: 10, guerrero: 1, osamenta: 1, tirador: 1, piromano: 6, escarcha: 14, lobos: 26, eterno: 26, segador: 31, hormiga: 34, tormenta: 41, guardia: 43, sangre: 44, sabueso: SEGUNDA }, llega = t => DESDE[t] || PRIMERA;
-/* Lo que se suma del ejército de mapas antes de llegar a mapas, y desde qué nivel: las gemas del 52, los animales de Arastas y del Nexo de pesadilla, la Efigie de Sylvan y, para el Guerrero, el estandarte, que vuelve con el Espíritu del corazón de la plaga */
+const DESDE = { acometida: 6, enjambre: 10, estandarte: 10, guerrero: 1, osamenta: 1, tirador: 1, piromano: 6, escarcha: 14, lobos: 26, eterno: 26, segador: 31, hormiga: 34, tormenta: 41, guardia: 43, sangre: 44, maraketh: 61, sabueso: SEGUNDA }, llega = t => DESDE[t] || PRIMERA;
+/* Lo que se suma del ejército de mapas antes de llegar a mapas, y desde qué nivel: las gemas del 52, los animales de Arastas y del Nexo de pesadilla, la Efigie de Sylvan y, para el Guerrero, el estandarte, que vuelve con el Espíritu del corazón de la plaga.
+   Los Tiradores maraketh no están: se capturan a nivel 61, pero hasta que llevas el equipo de mapas la tropa de antes tumba un grupo en menos tiempo */
 const LUEGO = { Witch: { clerigo: 52, bruto: 52 }, Druid: { avispon: 52, picadora: 64 }, Ranger: { picadora: 64 }, Sorceress: { clerigo: 52, picadora: 64 }, Huntress: { lobazmeri: 62 }, Warrior: { estandarte: 58 },
   // Legión vaal espera a mapas para el Bruto: con sus Guardias, que cuestan mucho, a nivel 52 la dejaría en tres en lugar de cinco, y mataría una quinta parte menos andando
   'bruja-tormenta': { clerigo: 52 } };
-// El de campaña con lo que ya ha llegado del de mapas. Si lo que llega es la tropa que se lleva el Espíritu que sobra, ocupa el sitio de la de antes
+// El de campaña con lo que ya ha llegado del de mapas. Si lo que llega es la tropa que se lleva el Espíritu que sobra, ocupa el sitio de la de antes. suben: el plan de mapas sin arqueros, que dice qué asistencias lleva hasta entonces quien les guarda el sitio
 const haciaMapas = (id, b, n) => {
-  const mapas = b.equipo.mapas.plan, llegan = mapas.filter(g => n >= (LUEGO[id] || LUEGO[b.clase] || {})[g.t]), sobra = g => g.n === 'resto', nueva = llegan.filter(sobra);
-  const ya = b.equipo.campana.plan.map(g => ({ ...g, sop: (mapas.find(x => x.t === g.t) || (sobra(g) && mapas.find(sobra)) || g).sop }));
+  const mapas = b.equipo.mapas.plan, suben = b.o?.arqueros ? b.con({ arqueros: 0 }).equipo.mapas.plan : mapas, llegan = mapas.filter(g => n >= (LUEGO[id] || LUEGO[b.clase] || {})[g.t]), sobra = g => g.n === 'resto', nueva = llegan.filter(sobra);
+  const ya = b.equipo.campana.plan.map(g => ({ ...g, sop: (suben.find(x => x.t === g.t) || (sobra(g) && suben.find(sobra)) || g).sop }));
   return [...ya.filter(g => !sobra(g)), ...llegan.filter(g => !sobra(g)), ...(nueva.length ? nueva : ya.filter(sobra))];
 };
 // La que hace su papel hasta entonces: otra tropa de las cuentas o un animal que no está en ellas, con lo que reserva y su nombre en inglés, que dice dónde se captura en mejores-espectros.cjs. desde y antes: si esa tampoco se tiene desde el primer día. Con t, además, lleva las asistencias de esa otra: un animal que muerde no admite las de lanzar granadas. sop: las de esa otra desde el acto 4, para quien llega hasta ahí sin la buena
@@ -29,7 +30,7 @@ const espera = (id, t) => ({ ...PROVISIONAL[builds[id].clase], ...PROVISIONAL[id
 // Las que viven al otro lado del portal del tiempo. Quien ha pasado de nivel sin capturarlas sigue con la que hace su papel
 const TRAS_EL_PORTAL = ['guardia', 'sangre'];
 // Los que se cuentan de uno en uno, en plural
-const VARIOS = { tirador: 'Tiradores esqueleto', guerrero: 'Guerreros esqueleto', clerigo: 'Clérigos esqueleto', piromano: 'Pirómanos esqueleto', segador: 'Desgarradores esqueleto', eterno: 'Zombis', guardia: 'Guardias vaal', bruto: 'Brutos esqueleto', escarcha: 'Magos de escarcha esqueleto', tormenta: 'Magos de tormentas esqueleto', hormiga: 'Hormigas picadoras', picadora: 'Hormigas picadoras del acto 6', avispon: 'Avispas abrumadoras', saqueador: 'Saqueadores del clan del sol', plaga: 'Enjambres de plaga', sangre: 'Elementales de sangre', terracota: 'Soldados de terracota' };
+const VARIOS = { tirador: 'Tiradores esqueleto', guerrero: 'Guerreros esqueleto', clerigo: 'Clérigos esqueleto', piromano: 'Pirómanos esqueleto', segador: 'Desgarradores esqueleto', eterno: 'Zombis', guardia: 'Guardias vaal', bruto: 'Brutos esqueleto', escarcha: 'Magos de escarcha esqueleto', tormenta: 'Magos de tormentas esqueleto', hormiga: 'Hormigas picadoras', picadora: 'Hormigas picadoras del acto 6', maraketh: 'Tiradores maraketh', avispon: 'Avispas abrumadoras', saqueador: 'Saqueadores del clan del sol', plaga: 'Enjambres de plaga', sangre: 'Elementales de sangre', terracota: 'Soldados de terracota' };
 /* Lo que da cada fuente de Espíritu antes de mapas. Los jefes, por el nivel de su zona: el rey de las nieblas, 11, y se cuenta desde el 10, con las primeras gemas que lo gastan; Ignagduk, 40; y el corazón de la plaga, 58.
    El cetro, con algo de Espíritu aumentado desde el 16. Amanecer envolvente se compra, y hasta el primer pueblo no se puede */
 const DA = { misiones: n => n < 10 ? 0 : n < 40 ? 30 : n < 58 ? 60 : 100, 'Amanecer envolvente': n => n < 2 ? 0 : 100, cetro: n => n < 16 ? 100 : 125, 'Runa de la floración': n => n < 15 ? 0 : 50 - Math.floor(n / 2) };
