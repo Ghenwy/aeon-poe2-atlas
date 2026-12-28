@@ -1,6 +1,6 @@
 // Textos del Druida. Las tropas, sus asistencias y cuántas caben salen de clases/druida.cjs: aquí solo va lo que se cuenta de ellas.
 // Las cifras entre llaves se rellenan con el cálculo: ver rellena() en genera-web.cjs
-const { REY, PICA, LEALTAD, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, AL_CAOS, CONVALECENCIA, PRISMA, CON_ESCUDO, COLATERAL, porNivel, subir, ANILLO } = require('./comun.cjs');
+const { REY, PICA, LEALTAD, ninja, video, JOYAS, META, AMANECER, TIMBRE, MALICIA, AUGURIO, ESTANDARTE_JEFES, ULTIMA, RESISTENCIAS, AL_CAOS, CONVALECENCIA, PRISMA, CON_ESCUDO, COLATERAL, porNivel, subir, ANILLO, OFRENDA_JEFES } = require('./comun.cjs');
 const WIKI = (s, t) => ({ t: 'Wiki de espectros de Truditoru, ' + t, u: `https://poe2spectrewiki.com/${s}/` });
 const ACOMETIDA = [{ t: 'poe2db, Acometida', u: 'https://poe2db.tw/us/Pounce' }, { t: 'Foro oficial, los lobos de Acometida al cambiar de arma', u: 'https://www.pathofexile.com/forum/view-thread/3897951' }];
 const AVISPAS = { t: 'poe-vault, avispas con furia para el Chamán (Lollash y GhazzyTV)', u: 'https://www.poe-vault.com/poe2/druid/shaman/raging-spectre-build-guide' }, SUBIDA = { t: 'poe-vault, subida del Chamán con espectros', u: 'https://www.poe-vault.com/poe2/druid/shaman/spectre-leveling-build' }, MAXROLL = { t: 'Maxroll, ejército de esbirros con Chamán', u: 'https://maxroll.gg/poe2/build-guides/minion-army-shaman-build-guide' };
@@ -41,7 +41,7 @@ const campana = pasos => porNivel({
 });
 const TALLA = 'Nivel 22: pasa el talismán al segundo set de armas y pon delante Timbre de trinchera y un cetro. Acometida se queda activada en los dos sets. Ponte Amanecer envolvente, que da 100 de Espíritu, y talla Vincular espectro. {dia} Captura antes de engarzar: sin animal, la gema casi no admite asistencias.', SUBE = 'Un espectro sube con su gema: no hace falta volver a capturarlo.';
 const PASEO = 'Andando no lances nada. Cada habilidad tuya gasta 5 de furia, y tarda unos dos segundos en volver. La excepción es Acometida: los lobos que mueren no reviven, así que cuando te falten salta sobre un raro. Si cae señalado, sale otro.';
-const CERCA = 'Salta sobre el jefe con Acometida, vuelve a tu primer set y lanza Desesperación. Quédate cerca, y repite el salto cada vez que se acabe la señal.', TRUCO = 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con dos esqueletos a los que clavar la ofrenda haces {vj:ofrenda} de daño.';
+const CERCA = 'Salta sobre el jefe con Acometida, vuelve a tu primer set y lanza Desesperación. Quédate cerca, y repite el salto cada vez que se acabe la señal.', TRUCO = 'Si vas a hacer muchos jefes, mira arriba «El truco para jefes»: con dos Clérigos y la ofrenda haces {vj:ofrenda} de daño.';
 const SALTO = 'Mientras llevas el talismán te falta el Espíritu del cetro, así que tu animal se va hasta que vuelves. Los lobos se quedan si Acometida está activada en los dos sets, según varios jugadores del foro oficial, antes de la 1.0. Si al volver no están, quita la gema: sin lobos ni señal haces {va:solos} andando y {vj:solos} contra jefes.';
 const SIN_VIALES = 'No llevas viales: el hielo, el sangrado y el veneno te duran lo que duran, y los dos últimos atraviesan el escudo. Cuidado con las cajas fuertes.';
 
@@ -61,7 +61,7 @@ module.exports = {
         { es: 'Runa de liderazgo mayor', en: 'Greater Rune of Leadership', n: 'En el mazo', papel: 'La chispa', d: 'Tus animales ganan un 10 % de su daño físico como rayo. Con tantos golpes electrocutan solos: según nuestras cuentas, algo más de la mitad del tiempo en mapas y cuatro quintas partes al final. Mientras dura, todo el ejército hace un 20 % más. No necesitas ningún mago.' },
         { g: 'Malice', papel: 'La puntería', d: 'La da el Cetro de augurio. Debilita a todo lo que tienes cerca y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico de quien le pegue. Tus animales pasan del 5 al 15 %. Con un Cetro temporal, que acelera un 8 %, haces {va:temporal} de daño.' },
         { g: 'Despair', papel: 'Tu mano contra jefes', d: 'Lo único que lanzas tú además de Acometida, y solo contra lo duro.' },
-        { es: 'Dos guerreros y Ofrenda de dolor', en: 'Pain Offering', n: 'Opcional, menos de 30 de Espíritu', papel: 'El truco para jefes', d: 'La ofrenda se clava en un esqueleto, y tú no llevas. Con dos Guerreros esqueleto tallados haces {vj:ofrenda} de daño contra jefes y {va:ofrenda} andando. Gastan dos huecos de gema: el suyo y el de la ofrenda. Aquí no lo contamos, porque nuestro Druida va solo con animales. Tú decides.' },
+        OFRENDA_JEFES('Gastan dos huecos de gema: el suyo y el de la ofrenda. Aquí no lo contamos, porque nuestro Druida va solo con animales.'),
         ESTANDARTE_JEFES('Gastan dos huecos de gema de los que te sobran.')
       ]
     },

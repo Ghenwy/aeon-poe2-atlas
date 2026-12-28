@@ -90,7 +90,7 @@ Es la base de sus [tres ejércitos de animales](clases/druida.html). Cada pieza 
 | Efecto chamánico | Con Sabiduría de los maji, el Ídolo del adulador da además un 20 % del daño como caos a todos los aliados, no solo a los compañeros. [Dato] | |
 | Malicia | La da el Cetro de augurio, desde nivel 16. Cada medio segundo aplica debilidad crítica a todo lo que tienes cerca, y se acumula hasta diez veces: cada una suma un 1 % a la probabilidad de crítico total de quien le pegue. En sus datos no aparece ninguna reserva de Espíritu. [Dato] | Con un Cetro temporal en su lugar, que da hasta un 8 % de velocidad, un 11 % menos. [Cálculo] |
 
-**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Guerreros esqueleto tallados, que juntos cuestan menos de 30 de Espíritu, los tres ejércitos hacen entre un 37 y un 43 % más de daño contra jefes y un 2 o un 3 % menos andando. [Cálculo]
+**Truco para jefes.** La Ofrenda de dolor se clava en un esqueleto. Con dos Clérigos esqueleto, que juntos cuestan unos 30 de Espíritu, los tres ejércitos hacen entre un 39 y un 42 % más de daño contra jefes y un 3 o un 4 % menos andando. [Cálculo] Tienen que ser dos: la estaca dura seis segundos, y quien cae en ella tarda hasta ocho en volver solo. El otro Clérigo levanta a uno cada cinco. Danza macabra pide dos esqueletos por estaca, así que con ella harían falta más. [Dato]
 
 **Hambre primigenia no.** Duplica la furia máxima, pero anula todos sus efectos, también lo que Furia dominante da a los esbirros. Así lo entiende Path of Building. [Dato]
 
@@ -146,7 +146,7 @@ Es la base de sus [dos ejércitos](clases/cazadora.html). Nada de esto se lanza,
 | Malicia, del Cetro de augurio | Diez acumulaciones de debilidad crítica en todo lo que tienes cerca: un 10 % más de críticos para cada bestia. [Dato] | 16 % menos en El gorila, con un Cetro temporal en su lugar. El zoo lleva la Efigie de Sylvan en esa mano |
 | Majestad grabada en los guantes, y una señal | Tus compañeros ganan Fervor, un 20 % de velocidad, al golpear a lo que has señalado. [Dato] | Contra jefes, 8 y 9 % menos. Y si no señalas nunca, 25 y 35 % menos: en El zoo cuenta también la Efigie |
 
-**Truco para jefes.** Un Clérigo esqueleto al que clavar la Ofrenda de dolor sube el daño contra jefes un 41 y un 43 %, y cuesta poco más de 20 de Espíritu. [Cálculo]
+**Truco para jefes.** El mismo de siempre: dos Clérigos esqueleto y Ofrenda de dolor, alrededor de un 41 % más de daño contra jefes. Aquí cuestan unos 40 de Espíritu. [Cálculo]
 
 **Con qué arma, y cuándo.** El Equilibrio de Mórrigan se coge en el acto 3, y desde ese día el arma la pegan las bestias. Comparadas las 76 únicas que hay, también forjadas, estas son las que salen a cuenta. El ejército con el Timbre es 100 en cada columna. [Cálculo]
 
@@ -172,20 +172,34 @@ La marabunta tiene un segundo cuerpo para mapas: las Arqueras cultistas de Freyt
 | Lo que se gana y se pierde | Con el ejército terminado, a un grupo le queda un 27 % menos de tiempo, y eso contra hormigas con daño colateral. En los primeros mapas, lo mismo. Contra uno solo, un 39 % menos de daño. [Cálculo] |
 | Cuántas caben | Ocho al final, a 48 de Espíritu cada una. Mezclar unas pocas con las hormigas no suma nada: cuanto se gana en grupos se pierde en lo demás. [Cálculo] |
 
-## Hechicera: un genio que encadena y escarabajos que se alimentan solos
+## Hechicera: un genio que encadena, otra que rompe el hielo y escarabajos que se alimentan solos
 
-Es la base de sus [dos ejércitos](clases/hechicera.html). Kelari obedece órdenes; los escarabajos, no.
+Es la base de sus [dos ejércitos](clases/hechicera.html). Kelari y Navira obedecen órdenes; los escarabajos, no.
+
+### La tecla del hielo
+
+| | |
+|---|---|
+| Qué pasa | Fractura de Navira revienta el suelo helado que haya a seis metros y pega a quien lo pise. Congela tres veces más de lo que pega. [Dato] |
+| De dónde sale el hielo | Un Cangrejo tropical, de la Isla Whakapanu, deja un charco de siete segundos donde da. Y con Núcleo de escarcha en la Fractura, cada enemigo que congela deja otro de tres metros durante ocho: la siguiente ya encuentra hielo. [Dato] |
+| Qué mata | De un golpe, hacia el nivel 45, 2,4 veces la vida de un monstruo normal y casi la de uno mágico. En los primeros mapas, lo mismo. Con el ejército terminado, 4,5 y 1,8. Un raro pierde de un tercio a la mitad de la vida y se queda congelado. [Cálculo] |
+| Cuánto cuesta | Los dos puntos de la segunda ascendencia y un cangrejo, de 19 a 25 de Espíritu. En La plaga, entre un 5 y un 7 % menos andando y entre un 2 y un 3 % menos contra jefes. En Arena y sangre cabe con el Espíritu que sobra hasta los primeros mapas. [Cálculo] |
+| Por qué no va en las notas | Se pulsa. «Andando» y «Contra grupos» solo cuentan lo que hace el ejército mientras caminas. |
+
+De ahí sale también la Discípula más jugada en internet, que va casi sin ejército. El 28-12-2026, en poe.ninja, el 54 % de las que llevan Enjambre voraz tenía Fractura.
+
+### Lo que hace cada pieza
 
 | Pieza | Qué pasa | Cuánto vale |
 |---|---|---|
-| Engaño de Kelari, en cadena | Explota donde apuntes y deja un clon 4 segundos. El uso siguiente hace explotar también al clon, y cada uno seguido pega un 50 % más, hasta el 300 %. Guarda tres usos. [Dato] | Más de la cuarta parte del daño contra jefes. Andando no se cuenta. [Cálculo] |
-| Picada de escarabajo (botas, nivel 16) | Sale un escarabajo cada 2 segundos, y dos más por cada cadáver, uno cada 1,2 segundos. Corren hacia el enemigo y explotan sin que hagas nada: matan, hay más cadáveres y salen más. [Dato] | En lugar de los Huesos de Ullr, un 15 % menos andando; un 10 %, si nunca faltan cadáveres. En campaña, de un 3 a un 14 % menos. [Cálculo] |
+| Engaño de Kelari, en cadena | Explota donde apuntes y deja un clon 4 segundos. El uso siguiente hace explotar también al clon, y cada uno seguido pega un 50 % más, hasta el 300 %. Guarda tres usos. [Dato] | Entre una quinta y una cuarta parte del daño contra jefes. Andando no se cuenta. [Cálculo] |
+| Picada de escarabajo (botas, nivel 16) | Sale un escarabajo cada 2 segundos, y dos más por cada cadáver, uno cada 1,2 segundos. Corren hacia el enemigo y explotan sin que hagas nada: matan, hay más cadáveres y salen más. [Dato] | En lugar de los Huesos de Ullr, un 13 % menos andando; un 9 %, si nunca faltan cadáveres. [Cálculo] |
 | Maldición de Kelari | Saca dos escarabajos de cada cadáver, que te siguen hasta que los mandas a explotar todos a la vez. Pegan más que los de las botas. [Dato] | Sin contar |
 | Control de Kurgal (asistencia de linaje) | Un 30 % del daño de Kelari como caos, además del suyo. [Dato] | |
 
 Las botas cuestan un orbe exaltado. En poe.ninja, el 26-12-2026, las llevaban 51 personajes, y solo tres tenían la Maldición. Lo que no se sabe es cuántos cadáveres llegan a tiempo para los dos. [Jugando]
 
-**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 34 % más de daño contra jefes. [Cálculo]
+**Truco para jefes.** El mismo de siempre: dos Clérigos esqueleto y Ofrenda de dolor. La plaga hace un 33 % más de daño contra jefes; Arena y sangre lo lleva de serie. [Cálculo]
 
 ## Mercenario: lo que esconde la calidad de una gema
 
@@ -205,7 +219,7 @@ Es la base de sus [dos ejércitos](clases/mercenario.html). Taumaturgia avanzada
 
 A eso se suman dos niveles para todo lo que pida Inteligencia, con Implantes neurológicos. Con granaderos, el Legionario hace un 13 % más que el Estratega y algo más de un 50 % más que un Cazador de brujas, a quien nada de lo suyo le llega a un esbirro. [Cálculo]
 
-**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 15 % más de daño contra jefes. [Cálculo]
+**Truco para jefes.** El mismo de siempre: dos Clérigos esqueleto y Ofrenda de dolor, alrededor de un 12 % más de daño contra jefes. [Cálculo]
 
 ## Guerrero: golpes, gritos y un estandarte que no se cae
 
@@ -249,7 +263,7 @@ Con todo, cada llama da un 19 % y hay unas siete encendidas. Sin ninguna, el ej�
 
 **Lo que no vale.** Duración prolongada no sirve para Hacia la fisura, y con Elección de vida las llamas curan a la tropa en vez de darle daño. [Dato] El marchitamiento solo sube el daño con el tiempo, y las llamas suman daño a los golpes. Lo arregla una pasiva clave, Desintegración marchitante, con la gema Presencia marchitante: siete puntos y 30 de Espíritu. Solo compensaría con las diez acumulaciones siempre puestas, y la gema mantiene unas siete. [Cálculo]
 
-**Truco para jefes.** El mismo de siempre: dos Guerreros esqueleto y Ofrenda de dolor, un 15 % más de daño contra jefes. [Cálculo]
+**Truco para jefes.** El mismo de siempre: dos Clérigos esqueleto y Ofrenda de dolor, alrededor de un 12 % más de daño contra jefes. [Cálculo]
 
 ## Semillas para las demás clases
 
@@ -266,6 +280,9 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 
 | Combo | Por qué no |
 |---|---|
+| Líneas ley baryánicas con joyas perdidas en el tiempo | Solo la Discípula puede agrandar un 40 % el radio de esas joyas. Buscando el árbol a su alrededor, tres casi perfectas dan un 20 % más de daño; con tres cuartas partes de esas tiradas, un 9 %, y con la mitad, nada. Cuesta dos puntos de defensa y cambiar veinte pasivas, y sin las joyas ese árbol hace un 12 % menos. [Cálculo] |
+| Rayo viviente | Saca rayos con vida cuando pegas con rayo: hasta cinco por segundo, con tres chispazos cada uno. A nivel 20 cada chispazo quita unos 30. No es nada al lado de una hormiga. [Dato] |
+| Una bestia domada con rastro de hielo | El modificador existe y deja hielo solo. Pide 100 de Destreza y una cuarta parte del Espíritu: el ejército pierde un 7 %. El cangrejo hace lo mismo por una hormiga. [Cálculo] |
 | Heraldos con Atadura solemne | Los guantes cuentan como tuyas las muertes de tus esbirros, pero el de hielo, el de rayo y el de ceniza piden que mates con un ataque tuyo, y pegan con tu arma. El de sangre reparte un 15 % de lo que el enemigo haya sangrado: aquí nadie sangra. El de plaga solo reparte venenos. [Dato] |
 | Una maza con marca de sangre | Levanta una Roca escurridiza con cada mazazo, y con el nivel de tus esbirros. [Dato] Pero una maza rara ocupa el sitio del Timbre de trinchera: contra jefes sale igual, y andando se pierde un quinto. [Cálculo] |
 | El vigilante de la oscuridad | Lo más parecido a la idea original: cada golpe de tus esbirros a un enemigo raro o jefe marcado tiene un 20 % de invocar un Ojo, hasta 12. Pero ocupa las dos manos, y perder el cetro y el mazo quita un 30 % de lo que el ejército mata andando en mapas y un 42 % al final. [Cálculo] |
@@ -291,7 +308,9 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 8. Apunta el daño físico de Garras de la tiranía antes y después de cada forja. ¿El modificador sigue igual o se vuelve a tirar?
 9. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
 10. Con Encadenamiento III, ¿las flechas del Tirador esqueleto saltan a dos más?
-11. Con Arqueras cultistas, ¿desde qué distancia tiran y a cuántos atraviesa cada flecha en un grupo?
+11. ¿Cuántas púas lanza un Cangrejo tropical en cada ataque, y deja un charco cada una? No está en los datos. Con unas tres ya rendiría tanto como una hormiga por el mismo Espíritu, y además tira de lejos: habría que probar un ejército entero.
+12. Con dos charcos bajo el mismo enemigo, ¿la Fractura de Navira le da una vez o dos? Contamos una.
+13. Con Arqueras cultistas, ¿desde qué distancia tiran y a cuántos atraviesa cada flecha en un grupo?
 
 ## Para quien mantiene las guías
 

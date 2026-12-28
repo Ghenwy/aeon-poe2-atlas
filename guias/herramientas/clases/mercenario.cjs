@@ -8,7 +8,7 @@ const SOP = {
 };
 const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
 /* El equipo de referencia sin esqueletos, el mismo que el de la Exploradora: un Cetro de augurio excepcional con dos Ídolos del primate, y una Runa de liderazgo en el Timbre. Al final, Chober Chaber con dos: su árbol cruza más de treinta nodos de atributo, y le llega. Contra jefes, además, Desesperación a mano.
-   ofrenda: la variante que gasta algo de Espíritu en dos guerreros */
+   ofrenda: la variante que gasta algo de Espíritu en dos clérigos */
 const base = (e, ofrenda) => mezcla(quita(E.muertos[e], ['ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo', ...(ofrenda ? [] : ['Ofrenda de dolor'])]), {
   extra: tarde(e, [{ de: 'Runa de liderazgo', n: 10, como: 'ray', base: 'fis' }]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]),
   enemigo: { siempre: { critico: MALICIA[e], ...(e === 'campana' ? {} : { choque: porEtapa(0, 11, 16)(e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) }
@@ -25,7 +25,7 @@ const ASC = {
 };
 const CALIDAD = porEtapa(1.24 / 1.2, 1.26 / 1.2, 1.26 / 1.2), g = (e, t, x) => ({ t, ...x, sop: engarces(e, SOP[t], t) });
 // El estandarte y el enjambre son efectos persistentes: con Un buen plan reservan la mitad
-const plan = (e, { asc, lobos, ofrenda }) => [g(e, 'enjambre', asc === 'estratega' ? { reserva: .5 } : {}), ...(asc === 'estratega' ? [g(e, 'artilleria', { usaOrdenes: 1 }), ...(e === 'campana' ? [] : [g(e, 'estandarte', { reserva: .5 })])] : []), ...(lobos ? [g(e, 'lobos')] : []), ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []),
+const plan = (e, { asc, lobos, ofrenda }) => [g(e, 'enjambre', asc === 'estratega' ? { reserva: .5 } : {}), ...(asc === 'estratega' ? [g(e, 'artilleria', { usaOrdenes: 1 }), ...(e === 'campana' ? [] : [g(e, 'estandarte', { reserva: .5 })])] : []), ...(lobos ? [g(e, 'lobos')] : []), ...(ofrenda ? [{ t: 'clerigo', n: 2, sop: [] }] : []),
   g(e, 'guardia', { n: 'resto', ...(asc === 'gemita' ? { factor: CALIDAD(e) } : {}) })];
 // mandos: una orden cada diez segundos, menos lo que ahorra la recuperación. tipos: el enjambre, los granaderos y la artillería, para la pasiva A tus órdenes
 const PERFIL = { gemita: {}, estratega: { mandos: .15, tipos: 3 }, cazador: {} }, VARIANTES = { lobos: { lobos: 1 }, ofrenda: { ofrenda: 1 } };

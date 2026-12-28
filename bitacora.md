@@ -1303,6 +1303,36 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 
 **Descartado.** Tiradores en lugar de los Magos de escarcha de Cortejo fúnebre, o de parte de las Guardias en Hueste impía, Los que no mueren y Legión vaal: lo que ganan en grupos lo pierden andando y contra jefes, y la media no se mueve más de dos puntos.
 
+## 28-12-2026 · La Hechicera, cerrada
+
+**De dónde sale.** El encargo de cerrar las clases una a una: buscar ejércitos propios, mejorar los dominados y decir qué se descarta.
+
+**Qué cambia.** Notas de la web:
+
+| Ejército | Campaña | Andando | Grupos | Jefes | Nota |
+|---|---|---|---|---|---|
+| La plaga | de 31 a 36 | de 37 a 46 | de 47 a 48 | de 36 a 51 | de 38 a 45 |
+| Arena y sangre | de 28 a 33 | de 36 a 43 | de 33 a 35 | de 35 a 67 | de 33 a 45 |
+
+- **Acometida desde el segundo set**, con su señal y sus lobos, como en el Druida y la Exploradora. Desesperación sale: daba menos de un 2 %.
+- **Arena y sangre es ahora la de los jefes.** Perdía en todo con La plaga. Lleva de serie dos Clérigos esqueleto y la Ofrenda de dolor, desde el nivel 52. Contra jefes empata con El zoo, y fuera de la Bruja solo le gana El gorila.
+- **Fractura de Navira, con un Cangrejo tropical.** Es lo que más se nota en campaña, y la guía lo descartaba porque «ese suelo casi siempre lo tienes que poner tú». Lo pone el cangrejo. Entra en lugar de Maldición de Kelari, que nadie contaba, y con la segunda ascendencia.
+- **Presupuestos**, los mismos que en las demás: la de inicio sale por 28 exaltados.
+
+**Si fallan los supuestos.** Todos a la vez: La plaga se queda en 30 andando y 27 contra jefes; Arena y sangre, en 23 y 26. El que más pesa es que los lobos de Acometida no se queden al cambiar de arma.
+
+**El árbol, igual.** Cinco búsquedas con los ejércitos nuevos llegan al que ya había. La ruta de comparación, la de las otras dos ascendencias, sube un poco.
+
+**Descartado.**
+
+- **Las 586 criaturas** con su árbol. Por delante de las hormigas solo salen lanceros y ballesteros del acto 3 y del 4, que ya se descartaron en la Exploradora, el Emboscador del risco, que en partida esquiva más que pega, y la Guardia vaal, que es de la Bruja: pega un 27 % más andando y un 18 % más contra jefes, pero limpia los grupos más despacio. Los magos y espectros de hielo, fuego y rayo no llegan ni a la mitad.
+- **Líneas ley baryánicas**, **Rayo viviente** y **una bestia con rastro de hielo**: [COMBOS](guias/COMBOS.md#descartados).
+- **Los genios solos.** Kelari y Navira, sin ejército, hacen una cuarta parte del daño contra jefes.
+
+**Corregido de paso, y es de seis clases.** El truco para jefes mandaba tallar dos Guerreros esqueleto para clavar en ellos la Ofrenda de dolor. No se puede desde la 0.2.0: los dan siete bases de cetro, y el de augurio no es una. Lo avisó Codex en la propuesta 49, porque en `hechicera-arena.build` no salía ningún esqueleto. Ahora son dos Clérigos, que cuestan lo mismo y se tallan desde el nivel 52. Tienen que ser dos: la estaca dura seis segundos y quien cae en ella tarda hasta ocho en volver solo, pero el otro lo levanta cada cinco. A la Cazadora le decíamos que con uno bastaba. Danza macabra pide dos esqueletos por estaca, así que Arena y sangre no la lleva. Dos pruebas lo vigilan: quien lleva una ofrenda tiene a la vez un esqueleto, y ninguna página manda tallar lo que no se talla.
+
+**Para mirar en partida.** Cuántas púas lanza el cangrejo y si dos charcos cuentan dos veces: [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).
+
 ## 28-12-2026 · La primera tanda de la auditoría: el control y las comprobaciones
 
 **De dónde sale.** De una auditoría de deuda técnica de todo el repositorio, hecha el 27-12. Dio 54 hallazgos, y Ghenwy pidió arreglar los altos y los medios. Esta tanda lleva los que no tocan archivos que otro hilo tenga abiertos.

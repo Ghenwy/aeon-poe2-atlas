@@ -38,7 +38,7 @@ Ocho clases están hechas a fondo, con cada ascendencia comparada: la **Bruja**,
 | Las demás builds | `plan-calculo.cjs` para el cálculo y `contenido.cjs` para los textos |
 | El equipo de referencia, y qué asistencias se llevan mientras subes | `equipo.cjs`. `TRAMOS` dice en qué nivel cae cada gema sin tallar y cuántos engarces hay |
 | Qué objetos se recomiendan | Las piezas de `equipo` en `textos/` y `contenido.cjs`. El orden, los modificadores, los precios y el filtro salen solos: `lista-equipo.cjs` junta esas piezas con el equipo de referencia, y falla si no llevan lo mismo |
-| Qué se compra con cada bolsa | Las piezas y las dos bolsas, en `presupuesto.cjs`. El reparto y los precios salen solos. Lo propio de una clase va en `presupuesto-clases.cjs`. Por ahora, en la Bruja, en el Druida, en la Cazadora y en la Exploradora |
+| Qué se compra con cada bolsa | Las piezas y las dos bolsas, en `presupuesto.cjs`. El reparto y los precios salen solos. Lo propio de una clase va en `presupuesto-clases.cjs`. Por ahora, en la Bruja, en el Druida, en la Cazadora, en la Exploradora y en la Hechicera |
 | Los precios | Ninguno se escribe a mano. `precios.cjs` los baja de poe.ninja. En un texto, `{cuesta:Trenchtimbre}` y `{hoy}` |
 | Cómo se reparten los atributos | `atributos.cjs` |
 | Qué ejército cabe a cada nivel hasta mapas: desde cuándo pelea cada tropa, cuál hace su papel hasta entonces y cuándo da su Espíritu cada jefe. Y hasta qué nivel no cuenta la cuarta ascendencia, en `CUARTA`. De ahí salen «¿Vas bien?» y «A tu nivel» | `subida.cjs` |
@@ -84,14 +84,13 @@ Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que
 
 ## Datos
 
-`herramientas/datos/` no está en Git. Son unos 50 MB descargados de estas fuentes:
+En `herramientas/datos/` están en Git dos cosas: `res/`, las rutas del árbol que usan las guías, resueltas por `resuelve-build.cjs`, y `es/titulos.tsv`, los nombres en español de los objetos. Un árbol resuelto de nuevo se guarda en el mismo commit que las guías que salen de él. Lo demás son unos 50 MB descargados de estas fuentes, y no está en Git:
 
 | Carpeta | Fuente |
 |---|---|
 | `arbol/1.0.1.json` | `data.json` de [grindinggear/poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), revisión `1a72b08b` |
 | `pob/` | `src/Data` y `src/Modules` de [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), revisión `e149e23a`, exportada del 1.0.1 |
 | `es/` | Árbol y nombres en español de [poe2db](https://poe2db.tw/sp/) |
-| `res/` | Rutas ya resueltas por `resuelve-build.cjs` |
 
 ## Límites
 

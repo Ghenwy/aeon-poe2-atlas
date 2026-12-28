@@ -10,7 +10,7 @@ const SOP = {
 const PROTECTOR = ['Falling Thunder', 'Storm Wave', 'Feeding Frenzy II', 'Loyalty', 'Rage III'];
 const etapa = f => Object.fromEntries(['campana', 'mapas', 'final'].map(e => [e, f(e)])), tarde = (e, l) => e === 'campana' ? [] : l;
 /* El equipo de referencia sin esqueletos, el mismo que el de la Exploradora: un Cetro de augurio excepcional con dos Ídolos del primate, y una Runa de liderazgo en el Timbre. Contra jefes, además, Desesperación a mano.
-   ofrenda: la variante que gasta algo de Espíritu en dos guerreros. mascara: la que se queda con la Máscara hueca, sin los niveles del casco */
+   ofrenda: la variante que gasta algo de Espíritu en dos clérigos. mascara: la que se queda con la Máscara hueca, sin los niveles del casco */
 const base = (e, { asc, ofrenda, mascara }) => mezcla(quita(E.muertos[e], ['ídolo', 'ídolos', 'Runa de liderazgo', 'Runas de liderazgo', ...(ofrenda ? [] : ['Ofrenda de dolor']), ...(mascara ? ['casco'] : [])]), {
   extra: tarde(e, [{ de: 'Runa de liderazgo', n: 10, como: 'ray', base: 'fis' }]), inc: tarde(e, [{ de: 'Ídolo del primate', n: porEtapa(0, 40, 80)(e) }]),
   enemigo: { siempre: { critico: MALICIA[e], ...(e === 'campana' ? {} : { choque: porEtapa(0, 11, 16)(e) }) }, ...(e === 'campana' ? {} : { jefe: { desesperacion: 49 } }) },
@@ -21,7 +21,7 @@ const base = (e, { asc, ofrenda, mascara }) => mezcla(quita(E.muertos[e], ['ído
 const LLAMAS = { campana: { cada: 1.3, efecto: 26 + 15 + 50 + 25, otra: 25, alcance: 50 + 60 }, mapas: { cada: 1.26, efecto: 36 + 15 + 50 + 40, otra: 35, alcance: 50 + 60 }, final: { cada: 1.21, efecto: 50 + 15 + 50 + 40, otra: 35, alcance: 50 + 60 } };
 const g = (e, t, x) => ({ t, ...x, sop: engarces(e, SOP[t], t) }), GRUESO = { guardia: () => 'guardia', pesadilla: porEtapa('hormiga', 'picadora', 'picadora') };
 // acolito: las llamas y, desde mapas, su Protector. Las otras dos ascendencias no dan nada a un aliado. solo: la variante sin Protector
-const plan = (e, { asc, tropa = 'guardia', ofrenda, solo }) => [g(e, 'enjambre'), ...(asc === 'acolito' && e !== 'campana' && !solo ? [{ t: 'protector', sop: PROTECTOR.slice(0, porEtapa(0, 4, 5)(e)) }] : []), ...(ofrenda ? [{ t: 'guerrero', n: 2, pagados: 1, sop: [] }] : []), g(e, GRUESO[tropa](e), { n: 'resto' })];
+const plan = (e, { asc, tropa = 'guardia', ofrenda, solo }) => [g(e, 'enjambre'), ...(asc === 'acolito' && e !== 'campana' && !solo ? [{ t: 'protector', sop: PROTECTOR.slice(0, porEtapa(0, 4, 5)(e)) }] : []), ...(ofrenda ? [{ t: 'clerigo', n: 2, sop: [] }] : []), g(e, GRUESO[tropa](e), { n: 'resto' })];
 const build = o => ({ clase: 'Monk', cambio: { deCero: 1 }, o, con: x => build({ ...o, ...x }), perfil: {}, arbol: 'monje-arbol' + (o.asc === 'acolito' ? '' : '-otra'), equipo: etapa(e => ({ ...dosRaros(e, base(e, o), { ...o, sinCritico: 1, raro: { crit: 40, danoCrit: 28 } }), ...(o.asc === 'acolito' && !o.apagadas ? { llamas: LLAMAS[e] } : {}), plan: plan(e, o) })) });
 const con = asc => ({ 'monje-llama': build({ asc, variantes: { pesadilla: { tropa: 'pesadilla' }, ofrenda: { ofrenda: 1 }, solo: { solo: 1 }, mascara: { mascara: 1 }, apagadas: { apagadas: 1 }, agarre: { agarre: 1 } } }) });
 module.exports = {

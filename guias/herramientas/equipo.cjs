@@ -71,7 +71,7 @@ const FISICO = ['Feeding Frenzy I', 'Brutality II', 'Rage I', 'Rapid Attacks I']
   enjambre: ['Overabundance I', 'Brutality II', 'Rage I', 'Rapid Attacks I'],
   espiritus: ['Feeding Frenzy I', 'Rage I', 'Chaos Attunement', 'Fire Attunement', 'Elemental Armament II'], sabueso: ['Feeding Frenzy I', 'Chaos Attunement', 'Cold Attunement'], segador: ['Rage I', 'Feeding Frenzy I', 'Brutality II', 'Rapid Attacks I'], guardia: ['Multishot II', 'Feeding Frenzy I', 'Brutality II'],
   tirador: ['Feeding Frenzy I', 'Brutality II', 'Heavy Projectiles II', 'Rapid Attacks I'], piromano: ['Feeding Frenzy I', 'Immolate', 'Chaos Attunement', 'Fire Attunement', 'Elemental Armament II'], escarcha: ['Feeding Frenzy I', 'Controlled Destruction', 'Cold Attunement', 'Heavy Projectiles II'], tormenta: ['Shock', 'Controlled Destruction', 'Feeding Frenzy I'],
-  arma: ['Rapid Attacks I', 'Brutality II', 'Rage I', 'Fire Attunement'], kelari: ['Bidding I', 'Brutality II', 'Supercritical', 'Chaos Attunement'], picada: ['Brutality II', 'Supercritical', 'Chaos Attunement', 'Fire Attunement'], artilleria: ['Brutality II', 'Bidding I', 'Heavy Projectiles II', 'Chaos Attunement']
+  arma: ['Rapid Attacks I', 'Brutality II', 'Rage I', 'Fire Attunement'], kelari: ['Bidding I', 'Brutality II', 'Supercritical', 'Chaos Attunement'], navira: ['Frost Nexus', 'Bidding I', 'Cold Attunement'], cangrejo: ['Last Gasp', 'Minion Mastery'], picada: ['Brutality II', 'Supercritical', 'Chaos Attunement', 'Fire Attunement'], artilleria: ['Brutality II', 'Bidding I', 'Heavy Projectiles II', 'Chaos Attunement']
 };
 const sube = t => SUBE[t] || FISICO;
 // Furia III tiene hermanas menores: Furia II y Furia I. Se pone la mayor que ya caiga
