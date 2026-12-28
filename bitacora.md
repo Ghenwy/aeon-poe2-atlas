@@ -1497,7 +1497,7 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 
 ## 28-12-2026 · Cada ascendencia, con la unción que le toca
 
-**De dónde sale.** De la auditoría: `ascendencias()` usaba la unción guardada junto al árbol, y no la que recomienda la guía. El árbol lo comparten varios ejércitos, y la mejor unción cambia de uno a otro.
+**De dónde sale.** De la auditoría, y en la web sale como portal 0.31.2: `ascendencias()` usaba la unción guardada junto al árbol, y no la que recomienda la guía. El árbol lo comparten varios ejércitos, y la mejor unción cambia de uno a otro.
 
 **Qué cambia.**
 
