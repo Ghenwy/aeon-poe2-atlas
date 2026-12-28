@@ -14,7 +14,7 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Portal · 0.28.0
 
-- La comparativa, el optimizador, los filtros y los archivos para el juego llevan las cuentas nuevas.
+- La comparativa, el optimizador y los archivos para el juego llevan las cuentas nuevas.
 
 ## 28-12-2026 · Flechas que saltan
 
