@@ -2,6 +2,20 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · Dos ejércitos de arqueros para mapas
+
+### Guías
+
+- **[La escolta de Asala](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/exploradora.html#exploradora-asala), de la Exploradora, y [Arqueros a sueldo](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/mercenario.html#mercenario-arqueros), del Mercenario.** Los dos llevan Tiradores maraketh, del acto 6: andan a tu paso, tiran desde lejos y cada flecha salta a otros dos enemigos. Contra grupos sacan 78 y 88 sobre 100.
+- **No son otro personaje, son otra gema.** El árbol y el equipo son los de La marabunta y La cohorte. La guía dice cuál activar en un mapa, cuál contra un jefe y desde cuándo compensa.
+- **El Mercenario, cerrado.** «Con cuánto dinero» llega a sus tres ejércitos. La artillería del Estratega se cuenta también contra un grupo: con una orden, le queda casi la mitad de tiempo para pegarte. Y su estandarte se carga con una asistencia de 6 exaltados en lugar de una runa de 56.
+- **«¿Y con otra?» compara cada ascendencia también contra los grupos**, en todas las guías.
+- [Espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) tiene la ficha del Tirador maraketh.
+
+### Portal · 0.29.0
+
+- La portada levanta los dos ejércitos nuevos: ya son veintiséis. Al Tirador maraketh le falta su figura.
+
 ## 28-12-2026 · La Hechicera rompe el hielo
 
 ### Guías

@@ -109,14 +109,14 @@ module.exports = {
     },
     'exploradora-asala': {
       nombre: 'La escolta de Asala', asc: 'Ranger3', paraMapas: 1, tipo: 'espectros', prueba: 'propia', tropa: 'Tiradores maraketh', para: 'Haces un mapa detrás de otro y quieres que los grupos caigan antes de llegar a ti.',
-      conPoco: 'Con esta bolsa, sigue con las hormigas de La marabunta: caben tan pocos arqueros que un grupo dura lo mismo.',
+      conPoco: 'Con esta bolsa, sigue con las hormigas de La marabunta: caben tan pocos arqueros que los grupos no caen antes.',
       resumen: 'Una arquera al mando de arqueros. {uds:maraketh} Tiradores maraketh andan a tu paso y tiran desde lejos: cada flecha salta a otros dos enemigos, y cada ocho segundos una deja tres tornados donde cae. Por delante van un enjambre y los lobos de Acometida.',
       uso: MARAKETH.uso + ' El resto del ejército es cosa nuestra.',
       fuentes: [ninja('class=Pathfinder', 'Rastreadoras'), DB('Path_Seeker', 'Buscador de caminos'), ...MARAKETH.fuentes, WIKI('nettle-ant-details', 'la hormiga del acto 3'), DB('Malice', 'Malicia'), ...ACOMETIDA, SUBIR],
       ascendencia: RASTREADORA, extras: [MALICIA], notas: { acometida: SALTO, maraketh: MARAKETH.captura },
       antes: { lobos: 'La manada te acompaña hasta que te cambies a los arqueros. Después, actívala solo cuando lleves las hormigas a un jefe.', hormiga: 'Tu tropa desde el acto 3 hasta los primeros mapas. Guarda su gema: contra un jefe hace el doble que los arqueros. Al llegar al Nexo de pesadilla, cambia de criatura, porque la Hormiga picadora de allí pega un 43 % más.' },
       equipo: equipo('Acometida y el enjambre activados en los dos sets, y los arqueros', 'Un soldado capturado'),
-      campana: campana({ 61: 'Acto 6: captura un Tirador maraketh en El sueño de Asala, con otra gema de Vincular espectro, y guárdala. De momento, tu ejército siguen siendo las hormigas.', 65: 'En mapas, cuando lleves el equipo de esa etapa, guarda las hormigas y la Manada de lobos y activa a los arqueros. Antes no compensa: con menos arqueros, un grupo dura lo mismo.' }),
+      campana: campana({ 61: 'Acto 6: captura un Tirador maraketh en El sueño de Asala, con otra gema de Vincular espectro, y guárdala. De momento, tu ejército siguen siendo las hormigas.', 65: 'En mapas, cuando lleves el equipo de esa etapa, guarda las hormigas y la Manada de lobos y activa a los arqueros. Hasta ese día no compensa: con menos arqueros, los grupos no caen antes.' }),
       mapas: ['Anda hacia los grupos. Ellos tiran desde lejos, y el enjambre se ocupa de lo que llegue hasta ti.', REPONE],
       jefes: ['Cambia de gema antes de entrar: con la Hormiga picadora del Nexo de pesadilla y la Manada de lobos haces {vj:hormigas} de daño. Es el ejército de La marabunta.', SEÑALA, TRUCO],
       debil: ['Contra un jefe se queda corta: menos de una cuarta parte que los mejores. Lo suyo son los grupos.', TARDE, 'No es para empezar los mapas. Hasta que llevas el equipo de esa etapa, subes y juegas con las hormigas y los lobos.', MARAKETH.salta('casi el doble'), AL_SALTAR('los arqueros')]
