@@ -74,3 +74,30 @@ jobs:
         run: node tools/prepare.mjs --native --tab-lab --f9
       - if: runner.os == 'Windows'
         run: cargo test --locked --manifest-path desktop/Cargo.toml --features local-f9
+  # No bloquea ni pone en rojo la ejecución: enseña si Rust tiene más avisos que los apuntados en herramientas/linea-base.json
+  clippy:
+    runs-on: windows-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node tools/prepare.mjs --native --tab-lab --f9
+      - uses: actions/cache/restore@v5
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            pathfinder/desktop/target
+          key: pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pathfinder/desktop/Cargo.toml') }}-${{ github.sha }}
+          restore-keys: |
+            pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pathfinder/desktop/Cargo.toml') }}-
+      # Con la característica local-f9 entra también la lectura de pantalla. Si no compila, lo cuenta el paso siguiente
+      - shell: bash
+        run: cargo clippy --locked --manifest-path desktop/Cargo.toml --features local-f9 --message-format=json > "$RUNNER_TEMP/clippy.json" || true
+      - shell: bash
+        run: node ../herramientas/linea-base.mjs clippy "$RUNNER_TEMP/clippy.json"

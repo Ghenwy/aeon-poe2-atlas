@@ -14,9 +14,9 @@ const RUTA_USUARIO = /[A-Za-z]:(?:\\\\|[\\/])Users(?:\\\\|[\\/])[\p{L}\p{N}_-][^
 const RUTA_WINDOWS = /(?<![\p{L}\p{N}_\\])(?:[A-Za-z]:(?:\\\\|\\)|[A-Z]:\/)(?!(?:Program Files|ProgramData|Windows|Users)(?![\p{L}\p{N}_]))[\p{L}\p{N}_.][^\s"'`<>|*?]*/gu;
 const RUTA_UNIX = /(?<![\p{L}\p{N}_.~-])\/(?:home|Users|(?:mnt\/)?[a-z]\/Users)\/(?![<%$.…])[\p{L}\p{N}_.-]+/gu;
 // Git Bash y WSL escriben la unidad como una carpeta de una letra, y la ruta ya no pasa por Users
-const RUTA_DE_UNIDAD = /(?<![\p{L}\p{N}_.~\/-])\/(?:mnt\/)?[A-Za-z]\/[\p{L}\p{N}_.-]+\/[\p{L}\p{N}_.-][^\s"'`<>|*?]*/gu;
+const RUTA_DE_UNIDAD = /(?<![\p{L}\p{N}_.~/-])\/(?:mnt\/)?[A-Za-z]\/[\p{L}\p{N}_.-]+\/[\p{L}\p{N}_.-][^\s"'`<>|*?]*/gu;
 // La unidad en minúscula y con barra normal. Pide dos carpetas, y que la segunda no sean las letras que cierran una expresión regular: en {a:/x/g} no hay ruta
-const RUTA_MINUSCULA = /(?<![\p{L}\p{N}_\\])[a-z]:\/[\p{L}\p{N}_][\p{L}\p{N}_.-]*\/(?![dgimsuvy]{1,8}(?![\p{L}\p{N}_\/-]))[\p{L}\p{N}_][^\s"'`<>|*?]*/gu;
+const RUTA_MINUSCULA = /(?<![\p{L}\p{N}_\\])[a-z]:\/[\p{L}\p{N}_][\p{L}\p{N}_.-]*\/(?![dgimsuvy]{1,8}(?![\p{L}\p{N}_/-]))[\p{L}\p{N}_][^\s"'`<>|*?]*/gu;
 // Rutas de red de Windows: dos barras, el equipo, una barra y la carpeta. También con las barras dobladas de un texto entre comillas.
 // No puede ir pegada a una palabra: en el código, una barra doblada a media palabra seguida de un salto de línea tiene la misma forma
 const RUTA_DE_RED = /(?<![\\\p{L}\p{N}_])(?:\\\\\\\\[\p{L}\p{N}_.$-]{2,}\\\\|\\\\[\p{L}\p{N}_.$-]{2,}\\)[\p{L}\p{N}_$-][^\s"'`<>|*?]*/gu;
@@ -29,13 +29,13 @@ const ip = m => m.split('.').every(n => +n < 256) && !/^(?:127\.|0\.0\.0\.0)/.te
 const REGLAS = [
   ['credencial', /(?<!\w)(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{40,}|glpat-[\w-]{20,}|npm_[A-Za-z0-9]{36}|sk-(?:ant-|proj-)?[\w-]{20,}|[sr]k_(?:live|test)_[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abposr]-[\w-]{10,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]{10,})/g],
   ['credencial', /https?:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]{20,}/g], // quien tiene la dirección puede escribir en el canal
-  ['credencial', /(?<![\p{L}\p{N}])Bearer\s+[A-Za-z0-9._~+\/-]{20,}=*/giu],
+  ['credencial', /(?<![\p{L}\p{N}])Bearer\s+[A-Za-z0-9._~+/-]{20,}=*/giu],
   ['credencial', /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----/g],
   ['credencial', /POESESSID\W{1,4}[0-9a-f]{32}/gi], // sesión de pathofexile.com: da acceso a la cuenta
   ['credencial', /https?:\/\/[^\s/:@"'`]+:[^\s/@"'`]+@[\w.-]+/g],
   ['credencial', /(?<![\p{L}\p{N}])(?:password|passwd|contraseña|secret|token|api[_-]?key|client[_-]?secret)["']?\s*[:=]\s*["'`][^"'`\s]{8,}["'`]/giu],
   // Sin comillas, como en un archivo de entorno. Pide letras y cifras y que no siga un punto ni un paréntesis: así no salta con un nombre del código
-  ['credencial', /(?<![\p{L}\p{N}])(?:password|passwd|contraseña|secret|token|api[_-]?key|client[_-]?secret)\w*\s*[:=]\s*(?=[\w+\/=-]*\d)(?=[\w+\/=-]*[A-Za-z])[A-Za-z0-9][\w+\/=-]{15,}(?![\w+\/=.(\[{-])/giu],
+  ['credencial', /(?<![\p{L}\p{N}])(?:password|passwd|contraseña|secret|token|api[_-]?key|client[_-]?secret)\w*\s*[:=]\s*(?=[\w+/=-]*\d)(?=[\w+/=-]*[A-Za-z])[A-Za-z0-9][\w+/=-]{15,}(?![\w+/=.([{-])/giu],
   ['ruta de un PC', RUTA_USUARIO],
   ['ruta de un PC', RUTA_WINDOWS],
   ['ruta de un PC', RUTA_UNIX],
@@ -112,7 +112,7 @@ function dosBytes(b) {
   return pares > 1 && bajo > pares * 0.6 ? 'utf-16le' : pares > 1 && alto > pares * 0.6 ? 'utf-16be' : null;
 }
 
-const INCRUSTADA = /data:image\/(?:jpe?g|png|webp);base64,([A-Za-z0-9+\/]+=*)/g;
+const INCRUSTADA = /data:image\/(?:jpe?g|png|webp);base64,([A-Za-z0-9+/]+=*)/g;
 
 export function revisarArchivo(ruta, datos, identidad, {publicada = false} = {}) {
   const solo = regla => [{regla, linea: 0, muestra: ''}];

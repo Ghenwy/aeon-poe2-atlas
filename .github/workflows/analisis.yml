@@ -1,0 +1,23 @@
+name: Análisis
+# No bloquea. Sale en rojo cuando el código tiene más avisos que los apuntados en herramientas/linea-base.json
+on:
+  pull_request:
+    paths: ['**/*.js', '**/*.cjs', '**/*.mjs', 'herramientas/linea-base.json', '.github/workflows/analisis.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  eslint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      # La versión va fijada, como la de Tauri en pathfinder/tools/package.mjs. Nada del repositorio depende de ella.
+      # Con un archivo que no se puede leer ESLint sale con error: lo cuenta el paso siguiente
+      - run: npx --yes eslint@9.39.5 --format json --output-file "$RUNNER_TEMP/eslint.json" . || true
+      - run: node herramientas/linea-base.mjs eslint "$RUNNER_TEMP/eslint.json"
