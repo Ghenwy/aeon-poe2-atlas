@@ -1544,3 +1544,25 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 **Lo que sigue sin saberse.** Está en [los límites](pathfinder/docs/companion.md#límites): los puntos guardados de una partida para otra, el personaje que el registro no vio nacer y el registro que empieza a medias con el compañero por delante.
 
 **Para después.** Los datos del juego en GitHub, para que no se salte ninguna prueba. Dos pistas sin medir con esta regla: llevar la cuenta de los puntos de misión que se guardan de una partida para otra, que es lo que más engaña a las cuentas, y mirar los niveles que se saltan, porque a un personaje del jugador el registro le ve todas las subidas y a un compañero que también juega por su cuenta, no. Y en PathFinder, decir algo cuando el registro aún no deja saber quién es el jugador, como hace el optimizador.
+
+## 28-12-2026 · PathFinder dice qué hacer mientras no sabe quién eres
+
+**De dónde sale.** De lo que quedaba apuntado al acabar con las partidas en grupo, y de mirar qué había marcado el Companion después de una partida de verdad.
+
+**Qué cambia.**
+
+- **El aviso.** Con un registro que aún no deja saber qué personaje se lleva, la web decía que el archivo no tenía personajes, y el programa dejaba de marcar sin explicarlo. Ahora los dos piden lo mismo: subir un nivel y gastar el punto, a solas si se juega en grupo. Un archivo que no es el registro del juego sigue teniendo su propio aviso.
+- **El nivel.** El programa solo lo ponía al día al entrar en el juego, y el panel lo usa para decir que una zona ya te queda baja. Ahora cambia en cada subida.
+- **El personaje recién creado.** Si se abría AEON después de entrar con él y antes de su primer nivel, no se le reconocía hasta la siguiente entrada, y se quedaba sin su clase, sin su nivel y sin lo hecho antes de abrir AEON. Ahora basta con que suba.
+
+**Decisiones.**
+
+- El lector avisa de que alguien ha subido, no de quién. Por eso la guía vuelve a preguntarle al registro 0,7 segundos después y solo cambia el nivel si es el personaje del perfil abierto. Así no hay una segunda regla que decida quién es el jugador.
+- En cada subida cambia el nivel y nada más. Volver a leer todo lo que demuestra el registro pisaría lo que el jugador ha corregido a mano desde que entró.
+- A quien ha dicho «Deshacer» no se le vuelve a preguntar en cada nivel.
+
+**Comprobado.** Los casos nuevos fallaban antes de escribir el código. `npm test`, 544 pruebas y ningún fallo. Quince guiones, catorce de navegador y el del lector. El programa de Windows, compilado con el lector de pantalla local, pasa cinco guiones con registros inventados, y en él se han visto los dos comienzos: con AEON abierto antes de entrar y después.
+
+**Comprobado en partida.** Con la edición local, sobre una copia del progreso y del registro de una partida recién acabada. Estaba marcado todo lo que el registro demuestra y nada de más, y lo primero del panel era siempre del acto en curso. De ahí salió el fallo del nivel.
+
+**Sin comprobar.** El aviso y el nivel, mientras se juega. En grupo, solo registros inventados.
