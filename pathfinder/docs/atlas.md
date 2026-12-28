@@ -1,6 +1,6 @@
 # Atlas del acto I · fuentes y límites
 
-Revisión del 15-12-2026. Base de campaña 1.0. El catálogo editorial contiene 16 zonas y 23 objetivos seleccionados, incluidas cinco mejoras permanentes. No cubre todas las zonas de liga, cofres ni variaciones del juego. Nombres y localizaciones consultados en PoE2DB [ES](https://poe2db.tw/sp/Act_1) y [EN](https://poe2db.tw/us/Act_1). Ver [catálogo](../src/act1.js).
+Revisión del 15-12-2026. Base de campaña 1.0. El catálogo editorial contiene 16 zonas y 23 objetivos seleccionados, incluidas cinco mejoras permanentes. No cubre todas las zonas de liga, cofres ni variaciones del juego. Nombres y localizaciones consultados en PoE2DB [ES](https://poe2db.tw/es/Act_1) y [EN](https://poe2db.tw/us/Act_1). Ver [catálogo](../src/act1.js).
 
 ## Contraste
 

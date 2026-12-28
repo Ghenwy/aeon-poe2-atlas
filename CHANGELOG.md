@@ -12,6 +12,10 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 - **«¿Y con otra?» compara cada ascendencia también contra los grupos**, en todas las guías.
 - [Espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html) tiene la ficha del Tirador maraketh.
 
+### Portal · 0.29.1
+
+- **Vuelven a abrir los 62 enlaces a poe2db** de las guías y de las mejoras permanentes. Esa web cambió la dirección de sus páginas en español. En el programa para Windows seguirán fallando hasta su próxima versión.
+
 ### Portal · 0.29.0
 
 - La portada levanta los dos ejércitos nuevos: ya son veintiséis. Al Tirador maraketh le falta su figura.
