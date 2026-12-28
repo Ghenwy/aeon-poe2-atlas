@@ -1440,7 +1440,7 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 - La página de «no encontrado» parte sus enlaces de la raíz del sitio y abierta como archivo no carga nada: el recorrido le sirve la carpeta del portal desde un servidor local.
 - El filtro de `core` está escrito dos veces, para las propuestas y para las subidas, y nombra uno a uno los archivos que copia `pathfinder/tools/prepare.mjs`. Una prueba ata las dos listas a esa.
 
-**Comprobado.** `npm test`, 507 pruebas y ningún fallo. Las 193 pruebas de PathFinder y sus 16 guiones de navegador. Cada arreglo tiene una prueba que falló antes de escribirlo. El recorrido, 22 páginas a tres anchos. Con axe-core, de 165 enlaces sin nombre a ninguno, y de 4 botones del bestiario con el nombre cambiado a ninguno.
+**Comprobado.** `npm test`, 514 pruebas y ningún fallo. Las 193 pruebas de PathFinder y sus 16 guiones de navegador. Cada arreglo tiene una prueba que falló antes de escribirlo. El recorrido, 22 páginas a tres anchos. Con axe-core, de 165 enlaces sin nombre a ninguno, y de 4 botones del bestiario con el nombre cambiado a ninguno.
 
 **Sin comprobar.** Nada de esto se ha visto en partida. El programa de Windows no se ha compilado en el PC de desarrollo con estos cambios; lo compila GitHub.
 
