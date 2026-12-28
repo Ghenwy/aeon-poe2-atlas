@@ -1,7 +1,7 @@
 /* Lo propio de cada clase en los presupuestos: lo que solo ella cobra, lo que un ejército suyo no puede dejar de llevar y sus pasos para farmear. Las cuentas son de presupuesto.cjs.
    mano: lo que va en la mano principal, si no es el Timbre. Con un cuarto dato, forjada esas veces. baratas y delCetro: huecos de más. fijas: [hueco, qué, para qué, a quién]
    sueltas: lo que hace falta y no se compra, porque vale cualquiera. sin: cómo queda el ejército si no lo lleva. sigue: las dos armas que vienen después, la segunda forja y la definitiva
-   pasos: los de la rareza, si no valen los de todos. caras: lo que compite en la bolsa grande. sinCorrer: sus botas ya llevan otro engarce */
+   noCabe: huecos en los que un ejército suyo no puede llevar lo que se compra. pasos: los de la rareza, si no valen los de todos. caras: lo que compite en la bolsa grande. sinCorrer: sus botas ya llevan otro engarce */
 const { conVial } = require('./lista-equipo.cjs'), { mezcla, quita } = require('./equipo.cjs');
 // La rareza media de lo mejor que puede traer una pieza desde nivel de objeto 47: un 17,5 % de prefijo, solo en casco, amuleto y anillos, y un 16,5 % de sufijo. Aurseize trae de 40 a 50
 const PREFIJO = 17.5, SUFIJO = 16.5, AURSEIZE = 45;
@@ -40,4 +40,6 @@ const Mercenary = {
     ['Y un anillo', 'En el sitio del raro del Génesis.', PREFIJO + SUFIJO, 'anillo'], ['Y el otro anillo', 'En el sitio del Agarre eterno.', PREFIJO + SUFIJO, 'Evergrasping Ring'], ['Y las botas', 'Unas rápidas, en el sitio de los Huesos de Ullr.', SUFIJO, 'Huesos de Ullr']
   ]
 };
-module.exports = { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE: { Druid, Huntress, Ranger, Sorceress, Mercenary } };
+// Con Obra maestra del herrero, en el pecho solo cabe una armadura normal, y vale cualquiera
+const Warrior = { fijas: Mercenary.fijas, noCabe: p => p.o.asc === 'herrero' ? ['Armadura'] : [] };
+module.exports = { PREFIJO, SUFIJO, AURSEIZE, DE_CLASE: { Druid, Huntress, Ranger, Sorceress, Mercenary, Warrior } };

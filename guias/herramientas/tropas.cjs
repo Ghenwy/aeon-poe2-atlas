@@ -75,6 +75,9 @@ const TROPAS = {
   sangre: { es: 'Espectro: Elemental de sangre', en: 'Spectre: Blood Elemental', coste: 58, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: 1.5, dps: deEsbirro('LiquidElementalBlood', { espectro: 1 }) },
   // Un 40 % más de vida y un 15 % más de daño que otros de su precio, pero anda despacio
   terracota: { es: 'Espectro: Soldado de terracota', en: 'Spectre: Terracotta Soldier', coste: 36, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: 1.2, dps: deEsbirro('TerracottaGuardianSceptre', { espectro: 1 }) },
+  // Corren más que tú. El orok solo tiene su golpe normal; el guardia, además, aparece al lado del enemigo cada tres segundos
+  orok: { es: 'Espectro: Asesino orok', en: 'Spectre: Orok Throatcutter', coste: 32, ...MUERTO, ...CUERPO, disp: .2, calidad: 1.2, bulto: 1, dps: deEsbirro('CannibalTribeDagger', { espectro: 1 }) },
+  carcelero: { es: 'Espectro: Guardia eterno', en: 'Spectre: Eternal Guard', coste: 39, ...MUERTO, ...CUERPO, critico: 6, disp: .2, calidad: 1.2, bulto: 1, dps: deEsbirro('UpperPrisonStalker', { espectro: 1 }) },
   enjambre: { es: 'Enjambre voraz', en: 'Ravenous Swarm', coste: 30, unidades: porNivel('RavenousSwarmPlayer', 'ravenous_swarm_maximum_swarm_count'), unico: 1, ...CUERPO, area: 1, intocable: 1, cupo: 1, rompe: 1, envenena: 1, dps: deEsbirro('RavenousSwarm') },
   // Los saca el Magus, que también maldice y expone: contamos que mantiene la mitad de los que caben
   espiritus: { es: 'Espíritus encolerizados', en: 'Raging Spirits', coste: 30, unidades: 12, uso: .5, unico: 1, temporal: 1, muerto: 1, ...CUERPO, disp: .2, tipos: FUEGO70, dps: deEsbirro('SummonedRagingSpirit') },

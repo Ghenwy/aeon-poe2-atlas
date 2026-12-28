@@ -2,6 +2,20 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · El Guerrero cambia de tropa
+
+### Guías
+
+- **El Guerrero, cerrado.** Los soldados de barro se quedan en el acto 2. En el 3 llevas Asesinos orok y, desde el 4, Guardias eternos: los carceleros de una prisión del Imperio Eterno, que corren más que tú y aparecen de golpe al lado del enemigo.
+- «Guerreros de terracota» se llama ahora **[La vieja guardia](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/guerrero.html#guerrero-terracota)** y pasa de 28 a 38 de nota. «La forja de terracota» es **[La guardia de hierro](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/guerrero.html#guerrero-herrero)**, de 25 a 36. Los enlaces de antes siguen valiendo.
+- **Con cuánto dinero** llega a los dos ejércitos.
+- En la lista de [espectros](https://ghenwy.github.io/aeon-poe2-atlas/guias/espectros.html), el Guardia eterno entra el tercero. Las cifras de los demás suben, porque a la Guardia vaal, que marca el 100, le contábamos un 25 % de más. Las notas de los ejércitos no cambian por esto.
+- **Corregido:** la guía decía que el Adalid de guerra no da nada a tus soldados. Dos de los espíritus que llaman sus tótems sí les ayudan.
+
+### Portal · 0.30.0
+
+- La portada levanta los dos ejércitos con su tropa nueva. Al Guardia eterno le falta su figura.
+
 ## 28-12-2026 · Dos ejércitos de arqueros para mapas
 
 ### Guías

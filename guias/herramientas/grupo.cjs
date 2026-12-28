@@ -9,14 +9,16 @@ const misc = fs.readFileSync(path.join(__dirname, 'datos/pob/Misc.lua'), 'utf8')
 const RAREZA = { n: [1, 1], m: [2.48, 1.26], r: [8, 2.25] }, GRUPO = 'nnnnnnnnnmmr', RADIO = 3, MAS = 1.3, SALTO = 3.5, DESDE = 5, ANCHO = .6, HIELO = { escala: 2.1, dura: 4, luego: 14, sube: 6 };
 /* Cómo reparte cada tropa sus golpes. id: sus datos, para quien lanza hechizos; fijo: golpes por segundo de quien espera a su recarga. r: radio en metros de lo que estalla; bomba: con Disparo múltiple tira tres, y contamos que dos dan en el mismo.
    paso: velocidad de quien va a golpear; el jugador, sin botas, tiene 37. Sus golpes son sueltos, y con daño colateral alcanzan también a los de al lado.
-   otro: probabilidad de lanzar un proyectil más, que da a otro enemigo. salta: a cuántos más alcanza después del primero; tras: lo que le queda al saltar. linea: tira flechas desde cinco metros; con Perforar III atraviesan a todos los que estén a 60 centímetros de su camino, y cada uno se lleva un 20 % menos que el de antes. estalla y parte: radio de la explosión de cada impacto y qué parte del golpe hace. congela: cuánto más acumula. tarda: segundos hasta el primer golpe */
+   otro: probabilidad de lanzar un proyectil más, que da a otro enemigo. salta: a cuántos más alcanza después del primero; tras: lo que le queda al saltar. linea: tira flechas desde cinco metros; con Perforar III atraviesan a todos los que estén a 60 centímetros de su camino, y cada uno se lleva un 20 % menos que el de antes. estalla y parte: radio de la explosión de cada impacto y qué parte del golpe hace. fuerte: solo estalla su golpe con espera, que hace tantas veces lo que uno normal. congela: cuánto más acumula. tarda: segundos hasta el primer golpe */
 const esquirla = (([golpe, explota]) => explota.hit / golpe.hit)(D.partes(D.M.RaisedSkeletonFrostMage, 60, 'FrostBoltSkeletonMageMinion')), LLEGA = .6;
 const golpea = (paso, x) => ({ golpea: 1, tarda: LLEGA * 37 / paso, ...x }), COLATERAL = 1.5, FORMA = {
   guardia: { fijo: .5, r: 1.8, bomba: 1, tarda: 1.5 }, piromano: { id: 'RaisedSkeletonArsonist', r: 1.6, bomba: 1, tarda: LLEGA }, tirador: { id: 'RaisedSkeletonSniper', linea: 1, salta: 0 }, maraketh: { linea: 1, salta: 0 },
   escarcha: { id: 'RaisedSkeletonFrostMage', salta: 0, estalla: .8, parte: esquirla, congela: 2 }, tormenta: { id: 'RaisedSkeletonStormMage', salta: 2 }, fanatico: { fijo: 1 / 1.4, salta: 0 },
   // El ataque del enjambre es de área, pero los datos no dicen de cuánta: cuenta como un solo golpe
   enjambre: { tarda: LLEGA }, espiritus: golpea(37), sabueso: golpea(37), guerrero: golpea(42), bruto: golpea(42), segador: golpea(42), eterno: golpea(16),
-  lobos: golpea(42), acometida: golpea(42), hormiga: golpea(39), picadora: golpea(39), hormigaDomada: golpea(39), saqueador: golpea(39), carronero: golpea(39), avispon: golpea(50), plaga: golpea(50), colmillo: golpea(36), jabali: golpea(36), sangre: golpea(32), terracota: golpea(16), lobazmeri: golpea(36), arma: golpea(37),
+  lobos: golpea(42), acometida: golpea(42), hormiga: golpea(39), picadora: golpea(39), hormigaDomada: golpea(39), saqueador: golpea(39), carronero: golpea(39), avispon: golpea(50), plaga: golpea(50), colmillo: golpea(36), jabali: golpea(36), sangre: golpea(32), terracota: golpea(16), orok: golpea(51),
+  // El radio de su golpe de aparecer no está en la ficha: contamos el del daño colateral, metro y medio
+  carcelero: golpea(52, { estalla: 1.5, fuerte: 2.5 }), lobazmeri: golpea(36), arma: golpea(37),
   // El oso da además un pisotón cada cinco segundos. Los gorilas, uno cada doce, con un tercio de su daño: su radio lo suponemos
   oso: golpea(37, { estalla: 2.5, parte: .12 }), sargento: golpea(55, { estalla: 2, parte: .3 }),
   // Las tres bombas del Recipiente, y la media del cono de Rayo atronador y la línea de Ola de tormenta
@@ -24,14 +26,18 @@ const golpea = (paso, x) => ({ golpea: 1, tarda: LLEGA * 37 / paso, ...x }), COL
 };
 // El ejército de una build ya calculado, repartido en golpes: cuántos lo dan, cada cuánto, de cuánto y a quién alcanzan
 function atacantes(ejercito, equipo, S = {}) {
-  return ejercito.filas.filter(f => f.uds && f.andando).map(f => {
+  return ejercito.filas.filter(f => f.uds && f.andando).flatMap(f => {
     const s = FORMA[f.t], u = TROPAS[f.t]; if (!s) throw Error(`Falta el área de ${u.es}`);
     const gema = f.sop.find(x => /^Minion Splash/.test(x)), area = Math.sqrt(1 + ((S.A || 0) + (u.comp ? S.Ka || 0 : 0) + (gema === 'Minion Splash II' ? 20 : 0)) / 100), colateral = s.golpea && (gema || equipo.colateral);
     const a = asistencias(f.sop, u, { e: ejercito.enemigo.andando, clases: ejercito.clases }), rc = recibe('andando', ejercito.enemigo.andando, a.propio), t = u.tipos || { fis: 1 }, lleva = n => f.sop.includes(n);
     const gana = {}; for (const x of equipo.extra || []) if (!x.solo) gana[x.como || 'cao'] = (gana[x.como || 'cao'] || 0) + x.n / 100 * (x.base ? t[x.base] || 0 : 1);
     const parte = x => ((t[x] || 0) + (gana[x] || 0) + (a.gana[x] || 0)) * a.por[x] * rc[x], p = u.dps(ejercito.nivelEsbirro), ritmo = s.fijo * f.vuelve || (s.id ? D.dano(D.M[s.id], ejercito.nivelEsbirro).libre.rate : p.ritmo) * (1 + f.velAndando / 100) * a.velMas + (s.id ? 0 : p.ritmoCd), n = Math.round(f.uds * (u.uso || 1)), tres = s.bomba && f.sop.some(x => /^(Multishot|Hyrri)/.test(x)), proy = u.proyectil ? (equipo.proyectiles || []).reduce((q, x) => q + x.n, 0) / 100 : 0, dan = (tres ? 2 : 1) * (s.bomba ? 1 + proy / (tres ? 3 : 1.5) : 1);
-    return { t: f.t, n, cada: 1 / ritmo, golpe: f.andando / (n * ritmo * dan), hielo: parte('fri') / TIPOS.reduce((q, x) => q + parte(x), 0), congela: s.congela || 1, tarda: s.tarda || 0, r: s.r && s.r * area, tiros: tres ? 3 : 1, otro: proy, estalla: colateral ? COLATERAL * area : s.estalla && s.estalla * area, parte: colateral ? 1 : s.parte,
+    const r = { t: f.t, n, cada: 1 / ritmo, golpe: f.andando / (n * ritmo * dan), hielo: parte('fri') / TIPOS.reduce((q, x) => q + parte(x), 0), congela: s.congela || 1, tarda: s.tarda || 0, r: s.r && s.r * area, tiros: tres ? 3 : 1, otro: proy, estalla: colateral ? COLATERAL * area : s.estalla && s.estalla * area, parte: colateral ? 1 : s.parte,
       linea: s.linea && lleva('Pierce III'), salta: s.salta === undefined ? undefined : s.salta + (lleva('Chain III') || (lleva('Pierce III') && !s.linea) ? 2 : 0), tras: lleva('Chain III') ? .6 : lleva('Pierce III') ? .8 : 1, circulo: lleva('Wildshards II') ? .25 : 0 };
+    if (!s.fuerte) return r;
+    // Mientras da el fuerte no da de los otros
+    const f1 = p.ritmoCd * f.vuelve, uno = ritmo - p.ritmoCd - f1, golpe = f.andando / (n * (uno + s.fuerte * f1));
+    return [{ ...r, cada: 1 / uno, golpe, ...(colateral ? {} : { estalla: undefined }) }, { ...r, cada: 1 / f1, golpe: golpe * s.fuerte, parte: 1 }];
   });
 }
 /* Devuelve la media de muchos grupos: cae, segundos hasta que muere el último; libres, la suma de los segundos en que cada monstruo está vivo y puede moverse; quietos, qué parte de su vida pasan congelados; congela, a cuántos antes de que mueran; raro, en cuántos grupos se congela el raro.

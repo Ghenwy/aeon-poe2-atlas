@@ -27,6 +27,8 @@ const CAMINO = {
   'The Black Chambers': 'Está en el pasado: se entra desde Aggorat, y al fondo espera Doryani.',
   Arastas: 'Es una isla: se navega desde Marca del rey, con Makoru.',
   'Whakapanu Island': 'Se navega desde Marca del rey, con Makoru.',
+  'Abandoned Prison': 'Es una isla: se navega desde Marca del rey, con Makoru.',
+  'Solitary Confinement': 'Se entra desde la Prisión abandonada.',
   'Den of Pleasure': 'Es un desvío de Las haciendas derruidas.',
   "Asala's Dream": 'Es uno de los tres sueños a los que se entra desde el Terreno corrupto. Tiene punto de ruta.',
   'Nexus of Nightmare': 'Es la última zona de la campaña. Se entra desde el Dominio de la bestia.'
