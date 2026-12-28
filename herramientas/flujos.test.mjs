@@ -26,3 +26,14 @@ vigila('en una propuesta', f => enPropuesta.test(f));
 const enPush = core.match(/\n {2}push:\n[\s\S]*?\n {4}paths:([\s\S]*?)\n {2}pull_request:/)[1].match(/'[^']+'/g)
   .map(ruta => new RegExp('^' + ruta.slice(1, -1).replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\0').replace(/\*/g, '[^/]*').replace(/\0/g, '.*') + '$'));
 vigila('en un push', f => enPush.some(ruta => ruta.test(f)));
+
+// grep -E no entiende lo que solo sabe JavaScript. Con un (?:…) o un \d el filtro seguiría pasando aquí, no casaría nada en GitHub y core daría el visto bueno sin pasar ninguna prueba
+test('el filtro de las propuestas solo usa lo que grep -E y JavaScript entienden igual', () => assert.doesNotMatch(core.match(/grep -qE '([^']+)'/)[1], /\(\?|\\[^.]|[*+?}]\?/));
+
+// Arriba se leen las dos listas de tools/prepare.mjs por su nombre. Si un día copia algo de fuera de otra manera, estas pruebas no lo verían: hay que enseñárselo
+test('tools/prepare.mjs solo copia de fuera de su carpeta lo que hay en sus dos listas', () => {
+  assert.equal(prepara.match(/cpSync\('\.\.\//g).length, 2, 'tools/prepare.mjs copia de fuera en otro sitio más: añádelo a deFuera');
+  assert.match(prepara, /for\(const name of comun\)cpSync\('\.\.\/portal\/'\+name,/);
+  assert.match(prepara, /for\(const name of next\)cpSync\('\.\.\/'\+name,/);
+  assert.doesNotMatch(prepara, /\b(?:comun|next)\.(?:push|unshift|splice)\(/, 'Una de las dos listas crece después de declararse: deFuera solo lee su declaración');
+});
