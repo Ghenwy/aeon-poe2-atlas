@@ -78,6 +78,7 @@ node tools/areas.mjs local/world_areas.json
 ## Límites
 
 - El juego no dice con qué personaje entras. AEON lo deduce de la zona donde lo dejaste, y solo si el registro ha visto empezar a todos tus personajes y no le falta ninguna visita. Con dos en la misma zona, al empezar uno nuevo o si al registro le falta algo, espera a que suba de nivel.
-- El primer nombre que sube de nivel en una sesión da nombre a esa sesión. En grupo puede ser el de un compañero.
+- El juego nombra a todo el que sube de nivel cerca de ti y no dice cuál eres tú. AEON da la sesión, por este orden: a un personaje que ya conoce; en la primera playa, a quien sube al nivel 2; y a un nombre nuevo que sube solo, si en esa sesión pones pasivas sin devolver ninguna y sin recibir puntos, si donde empieza no se había quedado ningún personaje tuyo o si allí acabó una sesión sin dueño. Quien ya ha subido a tu lado no pasa a ser un personaje. En lo demás decide la zona, como cuando no sube nadie.
+- Lo que el registro no deja saber: quién es quién si dos personajes nuevos empiezan juntos en la playa, porque se queda con el primero que llega al nivel 2; un personaje tuyo que no ha visto nacer y que aparece donde hay otro, el día que no pones ninguna pasiva; y un compañero que sube solo justo cuando gastas puntos que tenías guardados.
 - El viaje cuenta puertas entre zonas, no metros. Da por activados los puntos de ruta de las zonas que has pisado.
 - **INCONCLUSO en partida.** Se ha probado con registros simulados y con un registro real ya escrito, no mientras se juega.
