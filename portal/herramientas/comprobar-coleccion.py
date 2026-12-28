@@ -4,6 +4,7 @@ Para repartir el trabajo: comprobar-coleccion.py 360 reduce
 Con la variable MOTOR=firefox o MOTOR=webkit prueba ese navegador, si Playwright lo tiene."""
 import json
 import os
+import re
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -36,6 +37,8 @@ POSES = {
 def comprobar_coleccion(t, reducido):
     retratos = t.locator('#retratos button')
     assert sorted(b.get_attribute('data-id') for b in retratos.all()) == sorted(POSES)
+    # Quien maneja la página con la voz dice lo que ve escrito: el nombre que oye un lector de pantalla tiene que llevarlo dentro
+    assert not (sin := t.evaluate("[...document.querySelectorAll('#retratos button')].filter(b => !b.getAttribute('aria-label').toLowerCase().includes(b.textContent.trim().toLowerCase())).map(b => b.dataset.id)")), sin
     for b in retratos.all():
         clave = b.get_attribute('data-id')
         b.click()
@@ -289,6 +292,9 @@ with sync_playwright() as p:
                 t.evaluate('document.fonts.ready')
                 if usar:
                     usar(t,modo=='reduce')
+                # El índice lateral enseña un punto por título y el texto solo al pasar por encima: cada enlace tiene que decir su nombre igualmente
+                con_nombre = t.get_by_role('navigation', name='En esta página').get_by_role('link', name=re.compile(r'\S')).count()
+                assert con_nombre == t.locator('.espina a:visible').count(), (pagina, ancho, 'Hay enlaces del índice sin nombre para un lector de pantalla')
                 assert t.evaluate('document.documentElement.scrollWidth <= innerWidth'), (pagina,ancho)
                 assert t.evaluate("[...document.querySelectorAll('.cabecera nav a')].every(a => a.scrollWidth <= a.clientWidth)"), (pagina, ancho, 'Los nombres del menú se pisan')
                 assert not fallos, (pagina,ancho,modo,fallos)
