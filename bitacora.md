@@ -1446,4 +1446,15 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 
 **Para mirar en partida.** El punto 17 de [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).
 
-**Falta.** Una figura para el Tirador maraketh, que comparten ya tres guías.
+## 28-12-2026 · Cuerpo para el Tirador maraketh y el Guardia eterno (portal 0.31.0)
+
+**De dónde sale.** Eran las dos tropas que salían como una llama. El primero lo llevan ya tres guías, y el segundo es la tropa entera del Guerrero.
+
+**Qué cambia.**
+
+- **Dos figuras**, con dos poses cada una, su ficha y su vuelta para girarlas con el dedo. El bestiario pasa de 41 a 43, y toda la tropa de las guías tiene ya la suya.
+- **La portada levanta los dos ejércitos del Monje.** Ya son veintisiete, y la guía de Duelista.
+- En los puntos débiles del Monje, «lo menos seguro es cuántas llamas recoges» dice ahora «depende de las llamas que recojas». La cuenta es la misma.
+- `cobertura.cjs` daba por pendiente el jabalí domado, que ya usa el retrato del otro.
+
+**Mirar antes de modelar.** El primer Tirador maraketh se escribió con turbante y barba, por el nombre y una captura borrosa. Es una arquera con un tocado altísimo, y hubo que rehacerla entera. La web de Gaming with DaOpa enseña el modelo de cada monstruo: la dirección está en [AMPLIAR](portal/AMPLIAR.md#antes-de-modelar-mira-la-criatura-del-juego).

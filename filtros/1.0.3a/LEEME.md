@@ -11,7 +11,7 @@ Para el parche 1.0.1 del juego, con su último arreglo del 25-12-2026. Si alguno
 | `invocador/AEON - Hechicera.filter` | La plaga, y Arena y sangre |
 | `invocador/AEON - Mercenario.filter` | La cohorte, La compañía y Arqueros a sueldo |
 | `invocador/AEON - Guerrero.filter` | La vieja guardia y La guardia de hierro |
-| `invocador/AEON - Monje.filter` | La llama morada |
+| `invocador/AEON - Monje.filter` | La llama morada y Arqueros del sueño |
 | `invocador/AEON - Duelista.filter` | El Escudero |
 | `bruja/Bruja - Esbirros, 2 engarces y comercio.filter` | El filtro personal de Bruja: sin equipo blanco ni azul, con los dos engarces y lo que se vende a la vista |
 | `nuevos/Duelista - Solo raros y unicos.filter` | El filtro personal de Duelista |
