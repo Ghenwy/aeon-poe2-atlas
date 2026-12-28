@@ -12,7 +12,7 @@ Aquí están todos los desarrollos de Path of Exile 2 de Ghenwy. Este archivo es
 | `filtros/` | Filtros de objetos basados en NeverSink. Una carpeta por versión: `1.0.3a/` es la nueva y `1.0.1a/`, la instalada en el juego | `filtros/1.0.3a/LEEME.md` y `filtros/1.0.1a/bruja/verificacion.md` |
 | `portal/` | Portada de la web, bestiario y guía visual. Lee los datos de las guías y de PathFinder | `LEEME.md` de esa carpeta |
 | `docs/` | Cómo encaja todo, cómo se publica y qué no se publica nunca | `docs/README.md` |
-| `herramientas/` | Control de privacidad y montaje de la web | `docs/publicar.md` |
+| `herramientas/` | Control de privacidad, montaje de la web y lo que GitHub cuenta en cada propuesta | `docs/publicar.md` |
 | `atlas/` | No es el Atlas que se publica. Solo en el PC de desarrollo, fuera de Git: herramientas aisladas de PathFinder y copias antiguas | `atlas/LEEME.md` |
 
 ## Reglas
@@ -38,5 +38,7 @@ La versión y el punto de cada pieza están en la tabla del [README](README.md#q
 | Filtros | `node --test herramientas/genera-filtros.test.mjs`. Van también en `npm test` |
 | Privacidad | `node herramientas/revisar.mjs` |
 | Montaje de la web | `node herramientas/componer-web.mjs` |
+| Avisos del analizador | `npx --yes eslint@9.39.5 --format json --output-file <salida> .` y `node herramientas/linea-base.mjs eslint <salida>`, con la salida fuera del repositorio. Falla si hay más avisos que en `herramientas/linea-base.json` |
+| Fallos conocidos de los componentes del programa | `node herramientas/avisos-dependencias.mjs pathfinder/desktop/Cargo.lock`. Pregunta a OSV por nombre y versión |
 
-El resto de pruebas de PathFinder (navegador, Rust y Windows) está en `pathfinder/tests/README.md`.
+El resto de pruebas de PathFinder (navegador, Rust y Windows) está en `pathfinder/tests/README.md`. GitHub repite la mayor parte en cada propuesta: [qué comprueba y qué exige para unir](docs/publicar.md#lo-que-comprueba-github).

@@ -3,19 +3,40 @@ on:
   push:
     branches: ['**'] # sin esto, cada etiqueta de versión repite las pruebas que main ya ha pasado
     paths: ['pathfinder/**', '.github/workflows/core.yml']
-  pull_request:
-    paths: ['pathfinder/**', '.github/workflows/core.yml']
+  pull_request: # sin filtro de rutas: una comprobación exigida tiene que informar siempre. Qué se ejecuta lo decide «cambios»
 permissions:
   contents: read
 defaults:
   run:
     working-directory: pathfinder
 jobs:
+  cambios:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      toca: ${{ steps.mira.outputs.toca }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2 # en una propuesta, HEAD es la unión con la rama de destino y su primer padre, esa rama
+          persist-credentials: false
+      - id: mira
+        working-directory: .
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # Sin renombrados, para que un archivo que sale de la carpeta cuente también en ella. Y con los nombres tal cual: git pone entre comillas los que llevan tilde
+            archivos=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD)
+            grep -qE '^(pathfinder/|\.github/workflows/core\.yml$)' <<< "$archivos" || exit 0
+          fi
+          echo "toca=true" >> "$GITHUB_OUTPUT"
   test:
+    needs: cambios
+    if: needs.cambios.outputs.toca == 'true'
     strategy:
       matrix:
-        os: [windows-latest, macos-15, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest] # macOS va aparte, en macos.yml
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
@@ -26,13 +47,18 @@ jobs:
       - run: node --test
       - run: node tools/validate-patterns.mjs
   interface:
+    needs: cambios
+    if: needs.cambios.outputs.toca == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 20 # si un navegador se queda colgado, la comprobación exigida no espera seis horas
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      # Tres guiones buscan los navegadores en atlas/browsers, que solo existe en el PC de desarrollo, si nadie les dice dónde están
+      - run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/navegadores" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -50,8 +76,29 @@ jobs:
       - run: python tests/e2e/companion.py
       - run: python tests/e2e/panel.py
       - run: python tests/e2e/repo.py
+      - run: python tests/regression/campaign.py
+      - run: python tests/integration/replay.py
+      - run: python tests/e2e/play.py
+      - run: python tests/e2e/missions.py
+      - run: python tests/e2e/permanents.py
+      - run: python tests/e2e/progress.py
+      - run: python tests/e2e/left.py
+      - run: python tests/e2e/next.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: guide-previews
           path: pathfinder/captures/*.jpg
+  # La única comprobación de este flujo que se puede exigir: informa siempre, también cuando lo demás se salta
+  core:
+    if: always()
+    needs: [cambios, test, interface]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - working-directory: .
+        env:
+          RESULTADOS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "cambios, test e interface: $RESULTADOS"
+          case " $RESULTADOS " in *" failure "*|*" cancelled "*) exit 1;; esac

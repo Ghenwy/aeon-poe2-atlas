@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-15]
+        os: [windows-latest] # macOS va aparte, en macos.yml
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -69,11 +69,35 @@ jobs:
           name: pathfinder-dev-${{ runner.os }}-${{ runner.arch }}
           if-no-files-found: error
           path: pathfinder/kit/
-      - uses: actions/upload-artifact@v4
-        if: runner.os == 'macOS'
+      # Al final, para que no toquen el programa que ya se ha guardado: las pruebas de la lectura de pantalla, que solo existen con esta característica
+      - if: runner.os == 'Windows'
+        run: node tools/prepare.mjs --native --tab-lab --f9
+      - if: runner.os == 'Windows'
+        run: cargo test --locked --manifest-path desktop/Cargo.toml --features local-f9
+  # No bloquea ni pone en rojo la ejecución: enseña si Rust tiene más avisos que los apuntados en herramientas/linea-base.json
+  clippy:
+    runs-on: windows-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
         with:
-          name: pathfinder-dev-${{ runner.os }}-${{ runner.arch }}
-          if-no-files-found: error
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node tools/prepare.mjs --native --tab-lab --f9
+      - uses: actions/cache/restore@v5
+        with:
           path: |
-            pathfinder/desktop/target/debug/aeon-pathfinder
-            pathfinder/desktop/Cargo.lock
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            pathfinder/desktop/target
+          key: pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pathfinder/desktop/Cargo.toml') }}-${{ github.sha }}
+          restore-keys: |
+            pathfinder-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pathfinder/desktop/Cargo.toml') }}-
+      # Con la característica local-f9 entra también la lectura de pantalla. Si no compila, el paso siguiente no encuentra el final de la compilación y sale en rojo
+      - shell: bash
+        run: cargo clippy --locked --manifest-path desktop/Cargo.toml --features local-f9 --message-format=json > "$RUNNER_TEMP/clippy.json" || true
+      - shell: bash
+        run: node ../herramientas/linea-base.mjs clippy "$RUNNER_TEMP/clippy.json"

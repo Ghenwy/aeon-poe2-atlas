@@ -1357,3 +1357,39 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 **Descartado.** Soldados gemita, ballesteros, lanceros, las auras de los tótems y las explosiones del Cazador de brujas: [COMBOS](guias/COMBOS.md#descartados).
 
 **Para mirar en partida.** Los puntos 10, 13 y 14 de [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).
+
+## 28-12-2026 · La primera tanda de la auditoría: el control y las comprobaciones
+
+**De dónde sale.** De una auditoría de deuda técnica de todo el repositorio, hecha el 27-12. Dio 54 hallazgos, y Ghenwy pidió arreglar los altos y los medios. Esta tanda lleva los que no tocan archivos que otro hilo tenga abiertos.
+
+**Qué cambia.**
+
+- **El control de privacidad ve diez casos más.** De 18 casos de prueba veía 5, y ahora ve 15: rutas como las escriben Git Bash y WSL, con la unidad en minúscula y de red; texto de dos bytes por letra; credenciales sin comillas, cabeceras `Bearer`, claves con guion bajo y direcciones de aviso de Discord; el usuario y el equipo pegados a un guion bajo o una cifra; modelos de procesador y de gráfica; imágenes incrustadas en una página, y credenciales de contenido que nombran a alguien.
+- **macOS tiene su propio flujo.** Tres o cuatro ejecuciones de cada diez de «Offline core» y «Desktop» acababan en rojo porque la máquina de macOS no llegaba.
+- **GitHub pasa ocho guiones de PathFinder más** y, en Windows, las pruebas de Rust de la lectura de pantalla. Solo corrían en el PC de desarrollo.
+- **`core` y `navegadores` informan en todas las propuestas**, y así se pueden exigir para unir.
+- **ESLint y Clippy cuentan sus avisos** y los comparan con `herramientas/linea-base.json`. No arreglan ninguno: avisan si crecen.
+- **Cada semana se pregunta a OSV** por los componentes que se compilan para Windows.
+- **`SECURITY.md`** dice cómo avisar de un fallo en privado. `docs/publicar.md` dice qué comprueba GitHub en cada propuesta y qué exige para unir.
+
+**Decisiones.**
+
+- El control deja fuera a propósito `~/` y `%USERPROFILE%`, que no nombran a nadie, y los usuarios de tres letras o menos, que no se pueden buscar sin falsas alarmas.
+- La credencial C2PA de los renders se admite mientras no nombre a nadie. El control la lee en WebP, PNG y JPEG.
+- Al subir a un segundo remoto, el gancho no repasa lo que ya está en el repositorio público. A ese lo reconoce por su dirección y no por llamarse `origin`, y solo si el remoto baja de él y sube a él. Lo que solo está en otro remoto se sigue revisando al ir al público.
+- El control no lee como texto los bytes de una imagen incrustada. En base64, cualquier regla acaba saltando por azar.
+- ESLint no mira `no-undef`: las páginas comparten nombres entre archivos por el orden de carga. Tampoco reglas de estilo, que empeorarían con cada cambio normal.
+- «Desktop» no se exige para unir. Sus compilaciones por rama son los kits de desarrollo, y hacerlo informar en cada propuesta doblaría la compilación de Windows.
+- No hay `dependabot.yml`: nadie pidió propuestas automáticas de actualización.
+
+**El repaso.** Antes de sacarla de borrador, un revisor con contexto nuevo leyó la rama entera. Lo más serio: la regla nueva de rutas de Git Bash saltaba dentro del base64 de las imágenes incrustadas, más de una vez por cada mega. `portal/js/datos-escenas.js` lleva casi un mega, así que lo normal era que cortara su siguiente regeneración. Además, el gancho se fiaba de cualquier remoto llamado `origin`, y la revisión automática de GitHub vio después que tampoco bastaba con mirar de dónde baja un remoto: puede subir a otro sitio. Un archivo movido fuera de su carpeta, o con tilde en el nombre, hacía que `core` y `navegadores` se saltaran las pruebas. Un Clippy que no llegaba a compilar contaba como una mejora. Un binario que parece texto de dos bytes dejaba de pasar por la búsqueda de rutas. Y los trabajos de las comprobaciones exigidas no tenían límite de tiempo. Está corregido, y cada arreglo tiene una prueba que falló antes de escribirlo.
+
+**Falsas alarmas que pueden llegar.** Las reglas nuevas saltan con una división encadenada entre variables de una letra, con una dirección que empiece por una carpeta de una sola letra, con un nombre largo con cifras asignado a `token` o a `secret`, y con una frase que cite un modelo de gráfica. Hoy no hay ninguna en el repositorio. Si aparece una, se añade el caso a las pruebas y se ajusta la regla, como dice `docs/privacidad.md`.
+
+**Comprobado.** `npm test`, 499 pruebas y ningún fallo; 36 son nuevas, y las que piden un comportamiento nuevo fallaron antes de escribirlo. El control, sin hallazgos en el repositorio, en la web montada ni en los commits sin publicar de las demás ramas del PC de desarrollo. Con las 563 imágenes del repositorio incrustadas una a una en una página, ninguna hace saltar nada; antes del repaso saltaban 75. En GitHub, los ocho guiones pasan en Linux, las pruebas de la lectura de pantalla en su Windows, y el flujo de macOS arranca y pasa. Una infracción añadida a propósito pone el análisis en rojo. OSV: 453 componentes, ninguno con fallos que afecten a Windows.
+
+**Lo que enseñó el propio control.** Cortó la primera subida de esta rama: un flujo llevaba escrita la carpeta de inicio del servidor de GitHub. Se quitó la ruta fija y se rehicieron los dos commits, que no habían salido del PC.
+
+**Sin comprobar.** Que una propuesta que solo toque documentos reciba `core` y `navegadores` con lo demás saltado: esta toca los flujos, y lo ejecuta todo.
+
+**Para después.** La redacción nueva de las reglas de la casa, en `AGENTS.md` y al principio de `docs/publicar.md`: son de Ghenwy y esperan su visto bueno, así que van en su propia propuesta. Y la segunda tanda: el progreso guardado que deja de valer, el lector jugando en grupo, las páginas que faltan en el recorrido, los nombres para lectores de pantalla, el generador de guías y la tabla de nombres en español.

@@ -129,7 +129,7 @@ El E2E de windows.py usa dos procesos consecutivos de la compilación debug con 
 
 selector.py usa el mismo aislamiento. Envía el nombre de un archivo temporal a la única caja de edición del diálogo de selección del PID de prueba y lo verifica antes de aceptar. No usa teclado global. Comprueba los cinco pasos equivalentes al simulador con el lector y el transporte Tauri reales. Para chat observa 1,5 s sin cambio. La integración con replay.mjs controla además que haya una nueva lectura. No abrir el cliente durante estos ensayos.
 
-Para comprobar sensibilidad, copiar únicamente regression/campaign.py bajo tests/regression/ en una copia limpia de e856305, generar site/ y ejecutar el script. Se esperan cuatro fallos descritos en [la bitácora](../bitacora.md). Los comandos nuevos son locales y aún no están integrados en CI.
+Para comprobar sensibilidad, copiar únicamente regression/campaign.py bajo tests/regression/ en una copia limpia de e856305, generar site/ y ejecutar el script. Se esperan cuatro fallos descritos en [la bitácora](../bitacora.md). GitHub pasa los dos guiones en cada propuesta que toca `pathfinder/`, junto con `play.py`, `missions.py`, `permanents.py`, `progress.py`, `left.py` y `next.py`. En Windows pasa también las pruebas de Rust de la característica `local-f9`.
 
 ## Brújula de ensayo con TAB · Solo bajo demanda
 

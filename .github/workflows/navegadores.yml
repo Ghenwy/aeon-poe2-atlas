@@ -1,19 +1,31 @@
 name: Navegadores
 on:
-  pull_request:
-    paths:
-      - 'portal/**'
-      - 'guias/**'
-      - 'optimizador/**'
-      - 'pathfinder/*.html'
-      - 'pathfinder/src/**'
-      - 'herramientas/componer-web.mjs'
-      - '.github/workflows/navegadores.yml'
+  pull_request: # sin filtro de rutas: una comprobación exigida tiene que informar siempre. Qué se ejecuta lo decide «cambios»
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  cambios:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      toca: ${{ steps.mira.outputs.toca }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2 # en una propuesta, HEAD es la unión con la rama de destino y su primer padre, esa rama
+          persist-credentials: false
+      - id: mira
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # Sin renombrados, para que un archivo que sale de la carpeta cuente también en ella. Y con los nombres tal cual: git pone entre comillas los que llevan tilde
+            archivos=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD)
+            grep -qE '^(portal/|guias/|optimizador/|pathfinder/[^/]*\.html$|pathfinder/src/|herramientas/componer-web\.mjs$|\.github/workflows/navegadores\.yml$)' <<< "$archivos" || exit 0
+          fi
+          echo "toca=true" >> "$GITHUB_OUTPUT"
   comparar:
+    needs: cambios
+    if: needs.cambios.outputs.toca == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -38,6 +50,8 @@ jobs:
       - run: python -B portal/herramientas/comparar-navegadores.py "$MOTOR"
       - run: python -B portal/herramientas/comprobar-coleccion.py 360 reduce
   recorrido:
+    needs: cambios
+    if: needs.cambios.outputs.toca == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -58,3 +72,15 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python -B portal/herramientas/comprobar-coleccion.py "$ANCHO" reduce
       - run: python -B portal/herramientas/comprobar-coleccion.py "$ANCHO" no-preference
+  # La única comprobación de este flujo que se puede exigir: informa siempre, también cuando lo demás se salta
+  navegadores:
+    if: always()
+    needs: [cambios, comparar, recorrido]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTADOS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "cambios, comparar y recorrido: $RESULTADOS"
+          case " $RESULTADOS " in *" failure "*|*" cancelled "*) exit 1;; esac
