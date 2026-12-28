@@ -1393,3 +1393,30 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 **Sin comprobar.** Que una propuesta que solo toque documentos reciba `core` y `navegadores` con lo demás saltado: esta toca los flujos, y lo ejecuta todo.
 
 **Para después.** La redacción nueva de las reglas de la casa, en `AGENTS.md` y al principio de `docs/publicar.md`: son de Ghenwy y esperan su visto bueno, así que van en su propia propuesta. Y la segunda tanda: el progreso guardado que deja de valer, el lector jugando en grupo, las páginas que faltan en el recorrido, los nombres para lectores de pantalla, el generador de guías y la tabla de nombres en español.
+
+## 28-12-2026 · La segunda tanda de la auditoría: lo que tocaba archivos de otros hilos
+
+**De dónde sale.** De la misma auditoría del 27-12. Esta tanda lleva los arreglos que tocan archivos del portal, de las guías y de PathFinder, avisando antes a cada hilo.
+
+**Qué cambia.**
+
+- **El progreso guardado de PathFinder ya no se pierde por un dato que deja de existir.** Una zona o un tipo de paso que desaparecía en una versión nueva dejaba todo el progreso sin leer, y la página no volvía a guardar. Ahora cada perfil conserva lo que sigue valiendo y toma el valor de fábrica en lo demás. Lo que no se puede leer de ninguna manera se queda como está hasta pulsar «Empezar de cero». En los dos casos queda copia de lo anterior.
+- **Jugando en grupo, la partida es de tu personaje aunque suba antes quien va contigo.** Los cuatro lectores de `Client.txt`, el del programa, el de la web, el del optimizador y el resumen común, se la daban al primero que subía de nivel.
+- **El recorrido de la web abre las ocho páginas que no abría**: siete clases y la de «no encontrado».
+- **Los enlaces del índice lateral y dos botones del bestiario dicen su nombre a un lector de pantalla.** En pantallas anchas eran 165 enlaces sin nombre.
+- **Una prueba compara el árbol que publica cada guía con las rutas resueltas que están en Git.** Corre en GitHub, sin los datos del juego.
+- **Las pruebas de PathFinder corren también cuando cambia un archivo del portal, de las guías o del optimizador que lleva dentro.**
+
+**Decisiones.**
+
+- La regla de grupo solo cambia el caso seguro. Si en toda una partida solo sube de nivel quien va contigo, se le sigue tomando por un personaje nuevo: el registro no trae nada que lo distinga de un personaje propio que no había visto, y la regla pensada al principio podía mezclar dos personajes del mismo jugador sin avisar. Queda como límite en `pathfinder/docs/companion.md`.
+- Un perfil guardado al que le falta casi todo se repara y se vuelve a guardar. Antes se rechazaba entero para no pisarlo; ahora se guarda copia de lo que había.
+- La prueba de las rutas no compara la unción. La que publica cada guía se calcula para su ejército, y la del archivo de rutas es la del árbol.
+- La página de «no encontrado» parte sus enlaces de la raíz del sitio y abierta como archivo no carga nada: el recorrido le sirve la carpeta del portal desde un servidor local.
+- El filtro de `core` nombra uno a uno los archivos que copia `pathfinder/tools/prepare.mjs`, y una prueba lo ata a esa lista.
+
+**Comprobado.** `npm test`, 509 pruebas y ningún fallo. Las 194 pruebas de PathFinder, sus 16 guiones de navegador y las 8 del lector de Rust compilado suelto. Cada arreglo tiene una prueba que falló antes de escribirlo. El recorrido, 22 páginas a tres anchos. Con axe-core, de 165 enlaces sin nombre a ninguno, y de 4 botones del bestiario con el nombre cambiado a ninguno. Con un `Client.txt` real de 5 MB y cuatro personajes, sin partidas en grupo, los tres lectores y el resumen dan exactamente lo mismo que antes.
+
+**Sin comprobar.** Nada de esto se ha visto en partida: los casos de grupo son registros inventados. El programa de Windows no se ha compilado en el PC de desarrollo con estos cambios; lo compila GitHub.
+
+**Para después.** Los datos del juego en GitHub, para que no se salte ninguna prueba, en su propia propuesta. La página de laboratorio de PathFinder tiene nueve botones con el mismo fallo de nombre: avisado a su hilo.
