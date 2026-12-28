@@ -63,7 +63,16 @@ El muro saca hasta dos calaveras, quema lo que lo pisa y da fuego a los proyecti
 
 Para un Tirador esqueleto son un 19 % más de daño por flecha con las dos gemas a nivel 14, y un 14 % a nivel 20. [Cálculo] Pide el muro al nivel de tus tiradores, así que gasta más maná. Cuántas flechas lo cruzan solo se ve en partida. [Jugando]
 
-### 4. Gemas corregidas
+### 4. Flechas que saltan
+
+| | |
+|---|---|
+| Qué pasa | Con Encadenamiento III la flecha de un Tirador esqueleto salta a dos enemigos más. El primer golpe es entero, y los que salta hacen un 40 % menos. [Dato] |
+| Qué da | En Lluvia de flechas, a un grupo le queda alrededor de un tercio menos de tiempo para pegarte que con Brutalidad II en ese hueco. Contra uno solo pierdes un 7 %. [Cálculo] |
+| Si fallara | Si solo saltara a uno, seguiría entre las tres que mejor limpian grupos de la Bruja. [Cálculo] |
+| Lo que no compensa | Cambiar por Tiradores los Magos de escarcha de Cortejo fúnebre: limpian igual, pero no congelan. Y Perforar III, porque una flecha recta coge a menos en un grupo abierto. [Cálculo] |
+
+### 5. Gemas corregidas
 
 Frenesí voraz II ya no vale en Enjambre voraz. Pide esbirros que puedan recibir daño, y desde el 1.0.1 el enjambre ya no cuenta como uno de ellos. [Dato] Las guías llevan ya las asistencias que mejor salen en el cálculo.
 
@@ -281,7 +290,8 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 7. Con el Equilibrio de Mórrigan, mira el daño en la gema de una bestia con el Timbre en la mano y con otra arma. ¿Sube un 60 % de la diferencia entre las dos? ¿Cuenta también el frío de Corriente traicionera?
 8. Apunta el daño físico de Garras de la tiranía antes y después de cada forja. ¿El modificador sigue igual o se vuelve a tirar?
 9. Con el Cetro de ira, desde nivel 49, Fulminación hace que el primer golpe de una habilidad a un enemigo electrocutado alcance a los demás electrocutados, con un 71 % menos de daño. ¿Vale también para los golpes de tus esbirros?
-10. Con Arqueras cultistas, ¿desde qué distancia tiran y a cuántos atraviesa cada flecha en un grupo?
+10. Con Encadenamiento III, ¿las flechas del Tirador esqueleto saltan a dos más?
+11. Con Arqueras cultistas, ¿desde qué distancia tiran y a cuántos atraviesa cada flecha en un grupo?
 
 ## Para quien mantiene las guías
 

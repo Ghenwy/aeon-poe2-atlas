@@ -652,9 +652,9 @@ test('las capturas de cada ejército nombran zonas de PathFinder y cubren los ni
 // Frost Thunder la pidió Ghenwy para mapas: hielo y rayo, y un sabueso
 test('Frost Thunder es la primera de todas contra grupos', () => {
   const l = aFondo.flatMap(c => c.builds).map(id => [id, ventana.ATLAS.builds[id].grupo]);
-  assert.deepEqual(l.filter(([, v]) => v === 100).map(([id]) => id), ['bruja-frost-thunder']); assert.ok(l.every(([id, v]) => id === 'bruja-frost-thunder' || v < 90), JSON.stringify(l));
-  // Lo que promete su texto: al raro lo congela casi siempre. El Cortejo, que lleva sus magos, algo menos; y el que más mata andando no congela a nadie
-  const filas = [...lee('clases/bruja.html').split('id="bruja-frost-thunder-grupos"')[1].split('</table>')[0].matchAll(/<tr><th scope="row">([\s\S]*?)<\/tr>/g)].map(m => m[1].replace(/<[^>]+>/g, ' ')); assert.equal(filas.length, 3); const hiela = x => (x.match(/(\d+)\u00a0%/g) || []).map(v => parseInt(v)); assert.match(filas[0], /Frost Thunder/); assert.match(filas[1], /Cortejo fúnebre/); assert.equal(hiela(filas[0]).length, 2); hiela(filas[0]).forEach((v, i) => assert.ok(v >= 90 && hiela(filas[1])[i] < v, filas.join())); assert.equal((filas[2].match(/Nunca/g) || []).length, 2, filas[2]);
+  assert.deepEqual(l.filter(([, v]) => v === 100).map(([id]) => id), ['bruja-frost-thunder']); assert.ok(l.every(([id, v]) => id === 'bruja-frost-thunder' || v <= 92), JSON.stringify(l));
+  // Lo que promete su texto: al raro lo congela casi siempre. El Cortejo, que lleva sus magos, algo menos. Ni las flechas ni el que más mata andando congelan a nadie
+  const filas = [...lee('clases/bruja.html').split('id="bruja-frost-thunder-grupos"')[1].split('</table>')[0].matchAll(/<tr><th scope="row">([\s\S]*?)<\/tr>/g)].map(m => m[1].replace(/<[^>]+>/g, ' ')); assert.equal(filas.length, 4); const hiela = x => (x.match(/(\d+)\u00a0%/g) || []).map(v => parseInt(v)); assert.match(filas[0], /Frost Thunder/); assert.match(filas[1], /Lluvia de flechas/); assert.match(filas[2], /Cortejo fúnebre/); assert.equal(hiela(filas[0]).length, 2); hiela(filas[0]).forEach((v, i) => assert.ok(v >= 90 && hiela(filas[2])[i] < v, filas.join())); for (const f of [filas[1], filas[3]]) assert.equal((f.match(/Nunca/g) || []).length, 2, f);
 });
 test('Frost Thunder no lleva más fuego que el del sabueso', () => {
   const gemas = lee('clases/bruja.html').split('id="bruja-frost-thunder-gemas"')[1].split('</section>')[0], nombres = [...gemas.matchAll(/data-en="([^"]+)"/g)].map(m => m[1]);

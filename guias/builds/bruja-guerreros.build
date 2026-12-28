@@ -247,7 +247,7 @@
   },
   {
    "id": "intelligence84",
-   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Fusión\nElige Fuerza"
+   "additional_text": "<gold>{Punto 61 de 110}\nTramo: Fusión\nElige Destreza"
   },
   {
    "id": "energy_shield12",
@@ -645,7 +645,7 @@
     65,
     100
    ],
-   "additional_text": "Desde el nivel 65.\nEspectro: Guardia vaal. Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma. Con cuatro en lugar de una, a cambio de alguno de los tuyos, haces un 16 % más andando y un 10 % más contra jefes: la gema es la misma.",
+   "additional_text": "Desde el nivel 65.\nEspectro: Guardia vaal. Una Guardia vaal del acto 3. Por lo que cuesta, la tropa suelta que más suma. Con cuatro en lugar de una, a cambio de alguno de los tuyos, haces un 19 % más andando y un 12 % más contra jefes: la gema es la misma.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemScattershot",
@@ -797,23 +797,23 @@
     75,
     100
    ],
-   "additional_text": "Gema de habilidad sin tallar de nivel 1, pestaña Ocultismo.\nDesde el nivel 75.\nEmpalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre.",
+   "additional_text": "Gema de habilidad sin tallar de nivel 1, pestaña Ocultismo.\nDesde el nivel 75.\nCon Encadenamiento III cada flecha salta a dos enemigos más, con un 40 % menos de daño. Si solo vas a hacer jefes, Brutalidad II en su sitio: un 4 % más de daño. Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre.",
    "support_skills": [
     {
-     "id": "Metadata/Items/Gems/SupportGemBrutality",
+     "id": "Metadata/Items/Gems/SupportGemChain",
      "level_interval": [
       1,
       15
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Fuerza."
+     "additional_text": "Gema de asistencia sin tallar de nivel 1. Pide 5 de Destreza."
     },
     {
-     "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+     "id": "Metadata/Items/Gems/SupportGemChainTwo",
      "level_interval": [
       16,
-      100
+      54
      ],
-     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Fuerza."
+     "additional_text": "Gema de asistencia sin tallar de nivel 2. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gem/SupportGemMuster",
@@ -846,6 +846,14 @@
       100
      ],
      "additional_text": "Gema de asistencia sin tallar de nivel 4. Pide 5 de Destreza."
+    },
+    {
+     "id": "Metadata/Items/Gems/SupportGemChainThree",
+     "level_interval": [
+      55,
+      100
+     ],
+     "additional_text": "Gema de asistencia sin tallar de nivel 5. Pide 5 de Destreza."
     },
     {
      "id": "Metadata/Items/Gem/SupportGemHeft",
@@ -1228,7 +1236,7 @@
     100
    ],
    "unique_name": "Trenchtimbre",
-   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 12 % más de daño, y contra jefes, un 9 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
+   "additional_text": "<gold>{Timbre de trinchera}\nDesde nivel 16. Suma 1 o 2 al nivel de tus esbirros: busca uno de 2. Pide 31 de Fuerza, que sale de tus primeros nodos de atributo. Desde mapas, engarza una Runa de liderazgo mayor. Si te matan, cámbialo por un escudo Guardián prismático, desde nivel 65: pierdes daño y ganas bloqueo, resistencias, 50 de Espíritu y de 20 a 30 de Destreza. Es lo que lleva el 77 % de los Infernalistas con enjambre. La última mejora es Chober Chaber en una mano, con Dedos de árbol: andando haces un 12 % más de daño, y contra jefes, un 8 % más. Pide 300 de Inteligencia y el sitio de unos guantes raros, así que ten antes las resistencias."
   },
   {
    "inventory_id": "Offhand1",
@@ -1472,7 +1480,7 @@
     1,
     64
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 11 % menos de tiempo para pegarte. A un enemigo suelto le haces un 6 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nDesde el nivel 65.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota."
   },
   {
    "inventory_id": "Belt1",
@@ -1480,7 +1488,7 @@
     65,
     100
    ],
-   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota. Más adelante hay uno mejor para mapas: el que dice «Los golpes de los esbirros tienen daño colateral cuerpo a cuerpo». Cada golpe alcanza también a los que haya a metro y medio, y a un grupo le queda un 11 % menos de tiempo para pegarte. A un enemigo suelto le haces un 6 % menos de daño, porque ocupa el sitio de la eficiencia. Maxroll lo pide para el final en sus cinco guías de ejércitos."
+   "additional_text": "<gold>{Cinturón raro del Árbol del Génesis}\nBusca: +2 a esbirros (64), 7 a 10 % de eficiencia de reserva (1). Entre paréntesis, desde qué nivel de objeto sale.\n+2 a esbirros y eficiencia de reserva. En mapas es, con el cetro y el amuleto, lo que más se nota."
   }
  ]
 }
