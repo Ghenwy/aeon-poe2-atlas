@@ -71,11 +71,12 @@ test('se guarda, lo lee otra página y se olvida', () => {
 const Journal = createRequire(import.meta.url)('../../pathfinder/src/journal.js'), segunPathFinder = texto => { const j = Journal.open(); j.read(texto); return j.runs(); };
 const libro = linea(': Has recibido 2 puntos de habilidad pasiva de set de armas.'), mision = linea(': Has recibido 2 puntos de habilidades pasivas.'), logro = c => linea(`Achivement stored: ${c}`);
 
-/* Partidas inventadas para jugar en grupo: dónde empieza y dónde acaba, quién sube y a qué nivel, en orden, y lo que hace el jugador con sus pasivas.
+/* Partidas inventadas para jugar en grupo: dónde empieza y dónde acaba y lo que pasa, en orden: quién sube y a qué nivel, o una línea tal cual.
+   Al final, lo que hace el jugador con sus pasivas: los puntos de misión que recibe, las que devuelve y las que pone, cada una distinta.
    El juego nombra a todo el que sube cerca, y nunca dice cuál de ellos es el jugador */
 const YO = 'Zutano', OTRO = 'Mengana', AMIGO = 'Amiguete', AJENOS = [AMIGO, 'Fulanito', 'Perengano'];
-const partida = (de, a, suben, {pasivas = 0, devueltas = 0, libros = 0} = {}) => entra + zona(de) + suben.map(([quien, nivel]) => sube(quien, nivel)).join('') + mision.repeat(libros)
-  + pone('spells18').repeat(pasivas) + pone('spells19', 'unallocated').repeat(devueltas) + zona(a);
+const partida = (de, a, pasos, {pasivas = 0, devueltas = 0, libros = 0} = {}) => entra + zona(de) + pasos.map(p => typeof p === 'string' ? p : sube(...p)).join('') + mision.repeat(libros)
+  + pone('spells19', 'unallocated').repeat(devueltas) + Array.from({length: pasivas}, (_, i) => pone(`spells${20 + i}`)).join('') + zona(a);
 // De quién dice PathFinder que es la última partida, con el resumen de las que van hasta ella
 const dueños = partidas => partidas.map((_, i) => { const ahora = segunPathFinder(resume(partidas.slice(0, i + 1).join(''))).find(r => r.now); return ahora ? [YO, OTRO, ...AJENOS].find(n => Journal.id(n) === ahora.id) : null; });
 const empieza = partida('G1_1', 'G1_town', [[YO, 2], [YO, 3]], {pasivas: 2});
@@ -108,7 +109,7 @@ test('jugando en grupo, cada partida es del personaje del jugador y no de quien 
 test('un personaje del jugador que el registro no ha visto nacer se reconoce por las pasivas que pone', () => comprueba({
   'creado en otro PC, aparece donde hay otro': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20], [OTRO, 21]], {pasivas: 2}), OTRO], [partida('G1_5', 'G1_7', [[OTRO, 22]], {pasivas: 1}), OTRO], [partida('G1_town', 'G1_2', [[YO, 4]], {pasivas: 1}), YO]],
   // Sin pasivas no se distingue de un acompañante: esa partida va al que estaba allí, y la siguiente ya sale bien
-  'lo mismo, sin poner pasivas el primer día': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20]]), YO], [partida('G1_5', 'G1_7', [[OTRO, 21]], {pasivas: 2}), OTRO], [partida('G1_town', 'G1_2', [[YO, 4]], {pasivas: 1}), YO]],
+  'lo mismo, sin poner pasivas el primer día': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20]]), YO], [partida('G1_5', 'G1_7', [[OTRO, 21]], {pasivas: 1}), OTRO], [partida('G1_town', 'G1_2', [[YO, 4]], {pasivas: 1}), YO]],
   'probado un rato sin subir, y sigue otro día': [[empieza, YO], [partida('G1_1', 'G1_town', []), null], [partida('G1_town', 'G1_2', [[OTRO, 2]], {pasivas: 1}), OTRO]],
   'donde no hay ningún otro, basta con que suba': [[empieza, YO], [partida('G3_1', 'G3_2', [[OTRO, 40]]), OTRO]],
 }));
@@ -122,6 +123,60 @@ test('lo que el registro no deja saber no es de nadie', () => comprueba({
 
 test('si suben dos personajes conocidos, la partida es del que se había quedado allí', () => comprueba({
   'el otro sube antes': [[empieza, YO], [partida('G1_1', 'G1_4', [[OTRO, 2]], {pasivas: 1}), OTRO], [partida('G1_town', 'G1_5', [[OTRO, 3], [YO, 4]], {pasivas: 1}), YO]],
+}));
+
+// Las pasivas, una a una y en orden: lo que pone el jugador sale de sus subidas, de los puntos que recibe y de lo que devuelve
+const pon = id => pone(id), devuelve = id => pone(id, 'unallocated');
+
+test('dos amigos que empiezan a la vez en la playa: de nadie hasta que a uno le salen las cuentas, y entonces suya', () => {
+  const playa = partida('G1_1', 'G1_2', [[AMIGO, 2], [YO, 2], pon('a')]), casos = {
+    'el amigo llega antes al 2, y luego el jugador juega solo': [[playa, null], [partida('G1_2', 'G1_town', [[YO, 3], pon('b')]), YO], [partida('G1_town', 'G1_5', [[YO, 4], pon('c')]), YO]],
+    'el amigo llega antes al 2, y siguen juntos': [[playa, null], [partida('G1_2', 'G1_town', [[AMIGO, 3], [YO, 3], pon('b')]), null], [partida('G1_town', 'G1_5', [[YO, 4], pon('c'), [AMIGO, 4]]), YO],
+      [partida('G1_5', 'G1_7', [[AMIGO, 5], [YO, 5], pon('d')]), YO], [partida('G1_7', 'G1_11', [[AMIGO, 6]]), YO]],
+    'el jugador llega antes al 2 y gasta el punto antes de que suba el amigo': [[partida('G1_1', 'G1_2', [[YO, 2], pon('a'), [AMIGO, 2]]), YO], [partida('G1_2', 'G1_town', [[AMIGO, 3]]), YO], [partida('G1_town', 'G1_5', [[AMIGO, 4], [YO, 3], pon('b')]), YO]],
+    'el jugador llega antes al 2, pero gasta el punto cuando ya han subido los dos': [[partida('G1_1', 'G1_2', [[YO, 2], [AMIGO, 2], pon('a')]), null], [partida('G1_2', 'G1_town', [[YO, 3], pon('b')]), YO]],
+    // Tampoco se queda el amigo con el sitio por subir él solo en la partida siguiente
+    'tras una playa de nadie, el amigo sube solo': [[playa, null], [partida('G1_2', 'G1_town', [[AMIGO, 3]]), null], [partida('G1_town', 'G1_5', [[YO, 3], pon('b')]), YO]],
+  };
+  comprueba(casos);
+  for (const [caso, l] of Object.entries(casos)) assert.ok(!resume(l.map(([texto]) => texto).join('')).includes(Journal.id(AMIGO)), caso);
+});
+
+test('un personaje que el registro no vio nacer sale por sus cuentas, aunque reciba puntos de misión o devuelva pasivas', () => comprueba({
+  'tres días seguidos con puntos de misión': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20], mision, pon('a'), pon('b'), pon('c')]), OTRO],
+    [partida('G1_5', 'G1_7', [mision, pon('d'), pon('e'), [OTRO, 21], pon('f')]), OTRO], [partida('G1_7', 'G1_11', [[OTRO, 22], pon('g'), mision, pon('h'), pon('i')]), OTRO]],
+  'devuelve una pasiva y pone otras dos': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20], devuelve('v'), pon('a'), pon('b')]), OTRO]],
+  // El juego repite líneas: la misma pasiva puesta dos veces seguidas es una
+  'el juego repite la línea de una pasiva': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20], pon('a'), pon('a')]), OTRO]],
+  'prueba una pasiva, la cancela y pone otra': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20], pon('a'), devuelve('a'), pon('b')]), OTRO]],
+  // Las de ascendencia no gastan de estos puntos
+  'asciende en la misma partida': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20], pon('a'), pon('AscendancyWitch1Small1'), pon('AscendancyWitch1Notable1')]), OTRO]],
+}));
+
+test('las cuentas no le dan la partida a quien sube al lado', () => comprueba({
+  'el jugador gasta puntos de set de armas, que valen por dos': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 4], libro, pon('a'), pon('b'), pon('c')]), YO]],
+  'el jugador asciende, y una pasiva de ascendencia puede regalar puntos': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 4], pon('AscendancyWitch2Notable1'), pon('a')]), YO]],
+  'el jugador devuelve una pasiva, que el juego apunta dos veces, y gasta además dos puntos guardados': [[empieza, YO], [partida('G1_town', 'G1_5', [devuelve('v'), devuelve('v'), [AMIGO, 4], pon('a'), pon('b'), pon('c')]), YO]],
+  // Quien ya subió al lado del jugador no sale ni cuando las cuentas le saldrían: el jugador gasta un punto guardado justo después
+  'el acompañante de siempre sube y el jugador gasta un punto guardado': [[empieza, YO], [partida('G1_town', 'G1_5', [[AMIGO, 4], [YO, 4]], {pasivas: 1}), YO], [partida('G1_5', 'G1_7', [[AMIGO, 5], pon('a')]), YO]],
+}));
+
+test('lo que las cuentas no dejan saber va al que estaba allí o no es de nadie', () => comprueba({
+  // Gasta también un punto que guardaba de antes: con una subida no salen dos pasivas
+  'el personaje nuevo gasta un punto que guardaba': [[empieza, YO], [partida('G1_town', 'G1_5', [[OTRO, 20], pon('a'), pon('b')]), YO], [partida('G1_5', 'G1_7', [[OTRO, 21], pon('c')]), OTRO]],
+  'en la playa suben dos que no empiezan de cero': [[partida('G1_1', 'G1_2', [[AMIGO, 30], [YO, 5]]), null]],
+  'en la playa, donde se quedó un personaje y acabó una partida de nadie, sube alguien que no empieza de cero': [[partida('G1_1', 'G1_1', [[YO, 2]], {pasivas: 1}), YO], [partida('G1_1', 'G1_1', []), null], [partida('G1_1', 'G1_2', [[AMIGO, 30]]), null]],
+}));
+
+test('en cuanto el registro enseña un grupo, un nombre nuevo solo nace por sus cuentas o por llegar al nivel 2 en la playa', () => comprueba({
+  'un registro empezado a medias, en grupo, y luego sube solo el amigo': [[partida('G2_1', 'G2_town', [[AMIGO, 20], [YO, 22]]), null], [partida('G2_town', 'G2_4', [[AMIGO, 21]]), null], [partida('G2_4', 'G2_7', [[YO, 23], pon('a')]), YO]],
+  'después de un grupo, un personaje nuevo que empieza en la playa': [[empieza, YO], [partida('G1_town', 'Map1', [['Fulanito', 70], ['Perengano', 72]]), YO], [partida('G1_1', 'G1_2', [[OTRO, 2]]), OTRO]],
+}));
+
+test('a nadie se le apunta de acompañante por una suposición', () => comprueba({
+  // El registro empieza a medias y el primero que sube es el amigo: se le toma por el jugador, y aun así el jugador sale en cuanto le salen las cuentas
+  'el amigo sube antes de que el registro sepa nada': [[partida('G2_1', 'G2_town', [[AMIGO, 20]]), AMIGO], [partida('G2_town', 'G2_4', [[AMIGO, 21], [YO, 22], pon('a')]), AMIGO], [partida('G2_4', 'G2_7', [[YO, 23], pon('b')]), YO],
+    [partida('G2_7', 'G2_9', [[AMIGO, 22], [YO, 24], pon('c')]), YO]],
 }));
 
 test('de quien lleva años jugando no se pierde ni una pasiva ni un punto: sobran las zonas repetidas', () => {
