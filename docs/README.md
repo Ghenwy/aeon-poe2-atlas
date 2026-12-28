@@ -5,6 +5,7 @@
 | Qué piezas hay, dónde viven y cómo llegan a la web | [Cómo encaja todo](arquitectura.md) |
 | Cómo se sube un cambio, cómo se despliega y qué número lleva | [Cómo se publica](publicar.md) |
 | Qué no puede acabar nunca en el repositorio | [Privacidad](privacidad.md) |
+| Cómo avisar en privado de un fallo de seguridad o de un dato que se ha colado | [Seguridad](../SECURITY.md) |
 | Qué ha cambiado para quien lo usa | [Cambios](../CHANGELOG.md) |
 | Qué se decidió, con qué pruebas y qué queda | [Bitácora](../bitacora.md) |
 | De quién es el material ajeno | [Créditos y licencias](../AVISOS-DE-TERCEROS.md) |
