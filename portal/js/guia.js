@@ -31,6 +31,8 @@
     ["Fanático de caos", "Espectro. Lanza Chispa.", "var(--espectro)", "fanatico"],
     ["Asesino orok", "Espectro. Dos dagas y mucha prisa.", "var(--espectro)", "orok"],
     ["Arquera cultista", "Espectro. Hace llover flechas de caos.", "var(--espectro)", "cultista"],
+    ["Tirador maraketh", "Espectro. Flechas y tornados de arena.", "var(--espectro)", "maraketh"],
+    ["Guardia eterno", "Espectro. Desaparece y cae al lado de su presa.", "var(--espectro)", "carcelero"],
     ["Cangrejo tropical", "Espectro. Púas que congelan.", "var(--espectro)", "cangrejo"],
     ["Avispa abrumadora", "Espectro. Vuela y llega a todas partes.", "var(--espectro)", "avispon"],
     ["Subordinado", "Espectro. Salta encima una y otra vez.", "var(--espectro)", "subordinado"],

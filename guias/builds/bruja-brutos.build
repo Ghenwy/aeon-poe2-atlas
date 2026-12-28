@@ -2,7 +2,7 @@
  "name": "Muro de brutos (Bruja, Infernalista)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-brutos",
- "description": "9 Brutos, los esqueletos con más vida. Cada golpe pega como tres Guerreros. Cada cuatro segundos lanzan uno más fuerte, que derriba a lo que ya está a punto de caer y suelta una onda de choque. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "9 Brutos, los esqueletos con más vida. Cada golpe pega como tres Guerreros. Cada cuatro segundos lanzan uno más fuerte, que derriba a lo que ya está a punto de caer y suelta una onda de choque. Parche 1.0.1, revisada el 28-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Witch1",
  "passives": [
   {
@@ -809,7 +809,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad: no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 15 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad: no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 15 orbes exaltados el 28-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",

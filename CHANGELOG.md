@@ -2,6 +2,20 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · El Monje gana arqueros, y dos tropas ya tienen cuerpo
+
+### Guías
+
+- **El Monje, cerrado, y con él las ocho clases.** [La llama morada](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/monje.html#monje-llama) pasa de 59 a 76 de nota y es la cuarta de todas. Se le suman los lobos de Acometida, que también arden con tus llamas, y el árbol es nuevo.
+- **[Arqueros del sueño](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/monje.html#monje-arqueros), nuevo, para mapas.** Tiradores maraketh que tiran a tu lado y arden con tus llamas. Contra grupos sacan 85 sobre 100. Es el mismo personaje con otra gema: el árbol y el equipo no cambian.
+- **Con cuánto dinero** llega al Monje, y ya está en las ocho clases. Los precios de todas las guías son del 28-12-2026.
+- **Corregido:** a la Cazadora se le mandaba comprar dos veces la segunda forja de su arma, y a la Bruja no se le ofrecía subir a nivel 21 la gema de espectros.
+
+### Portal · 0.31.0
+
+- **El Tirador maraketh y el Guardia eterno ya tienen figura**, y toda la tropa de las guías con ellos. Los giras con el dedo en el [bestiario](https://ghenwy.github.io/aeon-poe2-atlas/bestiario.html?ficha=maraketh#coleccion), que llega a 43 fichas.
+- La portada levanta el ejército nuevo del Monje: ya son veintisiete.
+
 ## 28-12-2026 · El Guerrero cambia de tropa
 
 ### Guías

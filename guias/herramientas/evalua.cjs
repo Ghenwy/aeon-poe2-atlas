@@ -94,6 +94,9 @@ function evalua(id) {
   // La gema de linaje que más cambia la cuenta: las tres granadas de Disparo múltiple, sin que pierdan fuerza. Solo donde las Guardias son la tropa gruesa
   const granaderos = base && final.plan.find(g => g.t === 'guardia' && g.n === 'resto'), hyrri = granaderos ? sube({ ...final, plan: final.plan.map(x => x === granaderos ? { ...x, sop: x.sop.map(n => n === 'Multishot II' ? "Hyrri's Draw" : n) } : x) }) : 0;
   if (hyrri) mejoras.push({ n: 'Tensión de Hyrri en tus Guardias vaal, en lugar de Disparo múltiple II', en: "Hyrri's Draw", v: hyrri });
+  // Rejuvenecimiento de Khatal, en Hacia la fisura: con las llamas les llega también recuperación de enfriamiento. Solo se nota en quien espera a su recarga, como la Guardia vaal
+  const khatal = final.llamas ? sube(mezcla(final, lista({ recarga: ejercito.final.llamas.khatal }, 'Rejuvenecimiento de Khatal'))) : 0;
+  if (khatal >= 5) mejoras.push({ n: 'Rejuvenecimiento de Khatal en Hacia la fisura, si les llega a tus tropas como las llamas', en: "Khatal's Rejuvenation", v: khatal });
   // Lujuria de Arakaali, en la gema y el hueco donde más cambia la cuenta. Pide que alguien envenene: siempre es el enjambre
   const LUJURIA = "Arakaali's Lust", lujuria = base && final.plan.some(g => TROPAS[g.t].envenena) ? final.plan.filter(g => ASISTENCIAS[LUJURIA].si(TROPAS[g.t])).flatMap(g => (g.sop || []).map((n, i) => ({ en: TROPAS[g.t].es.replace('Espectro: ', ''), quita: nom(n), v: sube({ ...final, plan: final.plan.map(x => x === g ? { ...x, sop: x.sop.map((y, j) => j === i ? LUJURIA : y) } : x) }) }))).sort((a, c) => c.v - a.v)[0] : null;
   if (lujuria) mejoras.push({ n: `Lujuria de Arakaali en la gema de ${lujuria.en}, si el enemigo junta cinco venenos`, en: LUJURIA, v: lujuria.v });

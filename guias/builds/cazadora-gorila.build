@@ -2,7 +2,7 @@
  "name": "El gorila (Cazadora, Caminante espiritual)",
  "author": "AEON Guías",
  "link": "https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/cazadora.html#cazadora-gorila",
- "description": "Un gorila que hace crítico en más de la mitad de sus golpes, y todo lo demás a su servicio: el oso intimida, un saqueador acelera, el enjambre rompe la armadura y 5 hormigas se quedan con el Espíritu que sobra. Es la misma idea que juega casi toda la clase, afinada: con otra maza, otras asistencias y otra señal. Parche 1.0.1, revisada el 27-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
+ "description": "Un gorila que hace crítico en más de la mitad de sus golpes, y todo lo demás a su servicio: el oso intimida, un saqueador acelera, el enjambre rompe la armadura y 5 hormigas se quedan con el Espíritu que sobra. Es la misma idea que juega casi toda la clase, afinada: con otra maza, otras asistencias y otra señal. Parche 1.0.1, revisada el 28-12-2026. Build que ya juega gente; ruta de pasivas calculada por nosotros.",
  "ascendancy": "Huntress2",
  "passives": [
   {
@@ -871,7 +871,7 @@
   },
   {
    "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
-   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad: no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 15 orbes exaltados el 27-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
+   "additional_text": "Gema de espíritu sin tallar de nivel 4, pestaña Ocultismo.\nTu verdugo. Rompe la armadura, envenena y remata, y nadie puede apuntarle. Solo pica lo que tengas a 4 metros, o a 5 con la gema al 20 % de calidad: no te quedes lejos. Sobreabundancia saca un enjambre más. Fundición de Uruk es de linaje y costaba 15 orbes exaltados el 28-12-2026. No le pongas Frenesí voraz: pide esbirros que puedan recibir daño, y el 1.0.1 dejó de contar a los insectos.",
    "support_skills": [
     {
      "id": "Metadata/Items/Gems/SupportGemOverabundance",

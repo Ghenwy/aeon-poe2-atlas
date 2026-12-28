@@ -27,7 +27,7 @@ for nombre, m in modelos.items():
 
 # Las poses de cada ficha, en el orden en que salen
 POSES = {
-    **{k: [k + '0', k + '1'] for k in ('escarcha', 'guerrero', 'guardia', 'enjambre', 'bruto', 'clerigo', 'tormenta', 'tirador', 'zombi', 'saqueador', 'colmillo', 'cosechador', 'fanatico', 'orok', 'cultista', 'cangrejo', 'avispon', 'subordinado', 'protector')},
+    **{k: [k + '0', k + '1'] for k in ('escarcha', 'guerrero', 'guardia', 'enjambre', 'bruto', 'clerigo', 'tormenta', 'tirador', 'zombi', 'saqueador', 'colmillo', 'cosechador', 'fanatico', 'orok', 'cultista', 'maraketh', 'carcelero', 'cangrejo', 'avispon', 'subordinado', 'protector')},
     'piromanos': [f'piro{i}' for i in range(6)], 'segador': ['desgarrador0', 'desgarrador1'], 'hormigas': ['hormiga0', 'hormiga1'], 'lobos': ['lobo1', 'lobo0'],
     'rompecostillas': ['rompecostillas0'], 'filocortante': ['filocortante0'], 'portaestandarte': ['portaestandarte0'], 'gorila': ['gorila0'], 'oso': ['oso0'], 'kelari': ['genio0'], 'sangre': ['elemental0', 'elemental1'], 'recipiente': ['recipiente0'], 'estandarte': ['estandarte0'], 'terracota': ['terracota0', 'terracota1'], 'arma': ['viviente0'], 'artilleria': ['artillero0'], 'ninfa': ['avispa0'], 'avispaB': ['avispa1'], 'avispa': ['avispa2'],
     'gema': ['gema'], 'zafiro': ['zafiro'], 'cetro': ['cetro'],

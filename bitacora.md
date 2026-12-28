@@ -1420,6 +1420,45 @@ Lluvia de flechas pasa a ser la segunda contra grupos, detrás de Frost Thunder,
 
 **Para mirar en partida.** Los puntos 15 y 16 de [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).
 
+## 28-12-2026 · El Monje, y se acaban las clases
+
+**De dónde sale.** El encargo de cerrar las clases de esbirros. Era la última, con un solo ejército y 59 de nota.
+
+**Qué cambia.** Notas de la web, antes y ahora:
+
+| Ejército | Campaña | Andando | Grupos | Jefes | Nota |
+|---|---|---|---|---|---|
+| La llama morada | 73 → 86 | 81 → 94 | 25 → 41 | 56 → 84 | 59 → 76 |
+| Arqueros del sueño, nuevo | 86 | 41 | 85 | 38 | 63 |
+
+- **La llama morada, cuarta de todas** y la primera que no es de la Bruja. Lo que le faltaba no eran tropas, sino cuerpos sin Espíritu: los lobos de Acometida también arden.
+- **Arqueros del sueño, para mapas.** El mismo personaje con otra gema. Los Tiradores maraketh salen en El sueño de Asala, y quien los captura es quien sueña despierto. Tiran desde tu lado, que es donde llegan las llamas.
+- **Árbol nuevo para los dos**, buscado desde seis puntos: cuatro acaban en la misma ruta, y las otras dos se quedan casi igual. El del Guerrero, vuelto a buscar con sus Guardias eternos desde cinco, no mejora: era ya el mejor. Gana Ejército prescindible, por los lobos, y más alcance para recoger.
+- **Presupuestos**, que eran los que faltaban. Las ocho clases los tienen ya.
+
+**Lo que se ha intentado tumbar.** Notas de andando, grupos y jefes de La llama morada si falla cada supuesto: con la mitad de llamas, 74, 32 y 63; sin lobos ni señal, 83, 29 y 58; con la mitad de lobos, 89, 31 y 80. La guía de antes hacía 82, 25 y 57. Si cada Guardia acertara una granada de tres, y no dos, 60, 34 y 54. Los arqueros, si las flechas no saltan, pasan de 85 a 54 contra grupos.
+
+**Precios del 28-12-2026.** En la Cazadora, la segunda forja de Garras de la tiranía cabe ya en la bolsa de 30, y la guía mandaba comprarla otra vez por 0 exaltados. El texto lo tiene en cuenta. poe.ninja ha movido los flujos de forja a la lista de Expedición.
+
+**Un fallo de la ficha.** En la guía de arqueros, la hormiga de mientras subes salía con las asistencias de la Guardia vaal y «para los jefes». Ninguna otra guía juntaba las dos cosas.
+
+**Descartado.** Rejuvenecimiento de Khatal fuera del Monje, Área concentrada en las granadas y los anillos de remanentes: [COMBOS](guias/COMBOS.md#descartados). Más tropas, en la página de la clase.
+
+**Para mirar en partida.** El punto 17 de [COMBOS](guias/COMBOS.md#qué-mirar-en-el-juego).
+
+## 28-12-2026 · Cuerpo para el Tirador maraketh y el Guardia eterno (portal 0.31.0)
+
+**De dónde sale.** Eran las dos tropas que salían como una llama. El primero lo llevan ya tres guías, y el segundo es la tropa entera del Guerrero.
+
+**Qué cambia.**
+
+- **Dos figuras**, con dos poses cada una, su ficha y su vuelta para girarlas con el dedo. El bestiario pasa de 41 a 43, y toda la tropa de las guías tiene ya la suya.
+- **La portada levanta los dos ejércitos del Monje.** Ya son veintisiete, y la guía de Duelista.
+- En los puntos débiles del Monje, «lo menos seguro es cuántas llamas recoges» dice ahora «depende de las llamas que recojas». La cuenta es la misma.
+- `cobertura.cjs` daba por pendiente el jabalí domado, que ya usa el retrato del otro.
+
+**Mirar antes de modelar.** El primer Tirador maraketh se escribió con turbante y barba, por el nombre y una captura borrosa. Es una arquera con un tocado altísimo, y hubo que rehacerla entera. La web de Gaming with Daopa enseña el modelo de cada monstruo: la dirección está en [AMPLIAR](portal/AMPLIAR.md#antes-de-modelar-mira-la-criatura-del-juego).
+
 ## 28-12-2026 · La segunda tanda de la auditoría: lo que tocaba archivos de otros hilos
 
 **De dónde sale.** De la misma auditoría del 27-12. Esta tanda lleva los arreglos que tocan archivos del portal, de las guías y de PathFinder, avisando antes a cada hilo.
