@@ -213,7 +213,7 @@ module.exports = {
       resumen: '{uds:guerrero} Guerreros con escudo caminan delante y {uds:tirador} Tiradores disparan por encima. El Guerrero es la tropa de ataque más barata y bloquea un 30 % de los golpes. De los ejércitos de esqueletos, es de los que más daño hacen a los jefes.',
       uso: '2.156 personajes llevan Guerreros esqueleto y el 71 % son Infernalistas. 512 los juntan con Tiradores. Casi todos usan al Guerrero solo de escudo: entre los Infernalistas, un 5 % le pone Frenesí voraz.',
       fuentes: [ninja('skills=Skeletal+Warrior,Skeletal+Sniper'), video('Lt5RgPlmC0M', 'Action RPG, ejército sin botones'), cc('witch')],
-      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { guerrero: 'Salen del Cetro traqueteante, no de una gema, así que no gastan hueco. Los dos primeros son gratis. Aquí llevan gemas de daño, no de escudo.', tirador: 'Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre.' },
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { guerrero: 'Salen del Cetro traqueteante, no de una gema, así que no gastan hueco. Los dos primeros son gratis. Aquí llevan gemas de daño, no de escudo.', tirador: 'Con Encadenamiento III cada flecha salta a dos enemigos más, con un 40 % menos de daño. Si solo vas a hacer jefes, Brutalidad II en su sitio: {vj:sueltos} de daño. Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre.' },
       equipo: equipo(),
       campana: campana({ 1: 'Nivel 1: con cualquier Cetro traqueteante ya tienes tu tropa. Mete todo el Espíritu en Guerreros y usa Exhumar sobre los que caigan.', 43: GUARDIA43, 65: 'En mapas, añade los Tiradores y la Guardia vaal.' }),
       mapas: ['Anda. La fila ocupa todo el pasillo y tú vas detrás, con los arqueros.', 'Solo con Guerreros mata {va:solos} andando, y {vj:solos} contra jefes. Si no vas a hacer jefes, quita los Tiradores.'],
@@ -257,16 +257,16 @@ module.exports = {
       debil: ['No quites a los Guerreros: los mismos magos sin nadie delante matan {va:solos} andando y {vj:solos} contra jefes.', 'Los jefes finales resisten un 50 % del daño elemental.', VIDA]
     },
     'bruja-tiradores': {
-      nombre: 'Lluvia de flechas', asc: 'Witch1', tipo: 'esqueletos', prueba: 'publicada', tropa: 'Tiradores', para: 'Quieres que peleen de lejos, con la tropa que tienes desde el nivel 1.',
-      resumen: '{uds:tirador} arqueros que disparan desde ocho metros mientras el sabueso y los constructos aguantan delante. Es la tropa con la que empieza casi todo el mundo, y con el árbol entero no hace falta cambiarla.',
+      nombre: 'Lluvia de flechas', asc: 'Witch1', tipo: 'esqueletos', prueba: 'publicada', tropa: 'Tiradores', para: 'Quieres limpiar mapas de lejos, con la tropa que tienes desde el nivel 1.',
+      resumen: '{uds:tirador} arqueros que disparan desde ocho metros, y cada flecha salta a dos enemigos más. Mientras, el sabueso y los constructos aguantan delante. Es la tropa con la que empieza casi todo el mundo, y con el árbol entero no hace falta cambiarla.',
       uso: '1.029 personajes llevan Tiradores esqueleto y el 67 % son Infernalistas.',
       fuentes: [ninja('skills=Skeletal+Sniper'), video('IqjudKet6FA', 'Mynriath, Comandante infernalista'), cc('witch')],
-      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { tirador: 'Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre. No necesitas su orden, Flecha de gas.' },
+      ascendencia: INFERNALISTA, extras: [MAGUS, DOLOR], notas: { tirador: 'Con Encadenamiento III cada flecha salta a dos más, con un 40 % menos de daño: es lo que hace caer a los grupos. Empalar guarda un 30 % de cada flecha y lo cobra el siguiente golpe del enjambre. No necesitas su orden, Flecha de gas.' },
       equipo: equipo(),
       campana: campana({ 1: 'Nivel 1: Tiradores esqueleto y Exhumar. Es tu tropa desde el principio.', 43: GUARDIA43 }),
       mapas: ['Quédate justo detrás del sabueso y deja que disparen. Si corres, dejan de atacar para seguirte.'],
-      jefes: ['Su terreno. Los arqueros no ocupan sitio, así que llena el frente con Exhumar.', 'Ofrenda de dolor y orden del Bruto.'],
-      debil: ['Cada flecha da a un enemigo. Andando limpia menos que los demás.', 'Delante solo tienes al sabueso y a dos Guerreros. Si se te echan encima, pásate a Marea de huesos: es la misma tropa con una fila delante.', VIDA]
+      jefes: ['Los arqueros no ocupan sitio, así que llena el frente con Exhumar.', 'Ofrenda de dolor y orden del Bruto.', 'Si solo vas a hacer jefes, cambia Encadenamiento III por Brutalidad II en los Tiradores: haces {vj:sueltos} de daño.'],
+      debil: ['Contra uno solo hace menos de la mitad que Hueste impía. Lo suyo son los grupos.', 'Delante solo tienes al sabueso y a dos Guerreros. Si se te echan encima, pásate a Marea de huesos: es la misma tropa con una fila delante.', VIDA]
     }
   }
 };
