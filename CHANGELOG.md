@@ -6,14 +6,15 @@ Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [regi
 
 ### Guías
 
-- **La Hechicera, cerrada.** [La plaga](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-plaga) pasa de 38 a 45 de nota, y [Arena y sangre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-arena), de 33 a 44. Las dos señalan a lo más duro con Acometida, y lo que muere señalado deja un lobo que no gasta Espíritu.
-- **Arena y sangre es ahora su ejército para jefes**: pasa de 35 a 67. Lleva dos Guerreros esqueleto para clavar en ellos la Ofrenda de dolor.
+- **La Hechicera, cerrada.** [La plaga](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-plaga) pasa de 38 a 45 de nota, y [Arena y sangre](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/hechicera.html#hechicera-arena), de 33 a 45. Las dos señalan a lo más duro con Acometida, y lo que muere señalado deja un lobo que no gasta Espíritu.
+- **Arena y sangre es ahora su ejército para jefes**: pasa de 35 a 67. Desde el nivel 52 lleva dos Clérigos esqueleto para clavar en ellos la Ofrenda de dolor.
 - **La tecla del hielo.** Un Cangrejo tropical deja charcos de hielo, y la Fractura de Navira los revienta con todo lo que tengan encima. Una sola mata a los monstruos normales de un grupo. Donde más se nota es en campaña.
 - **Con cuánto dinero** llega a los dos ejércitos: se empieza con 28 exaltados.
+- **Corregido el truco para jefes** de Druida, Cazadora, Exploradora, Mercenario y Monje. Mandaba tallar dos Guerreros esqueleto, y hoy solo los dan algunos cetros. Ahora son dos Clérigos esqueleto, que se tallan desde el nivel 52: uno cae en la estaca y el otro lo levanta.
 
 ### Portal · 0.28.0
 
-- Los Guerreros esqueleto que se pagan con Espíritu ya no salen como gratis, ni en su guía ni en el panel de la portada.
+- La comparativa, el optimizador, los filtros y los archivos para el juego llevan las cuentas nuevas.
 
 ## 28-12-2026 · Flechas que saltan
 
