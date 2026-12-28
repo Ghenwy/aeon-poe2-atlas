@@ -84,14 +84,13 @@ Los textos llevan cifras entre llaves, como `{uds:guardia}` o `{sin:zekoa}`, que
 
 ## Datos
 
-`herramientas/datos/` no está en Git. Son unos 50 MB descargados de estas fuentes:
+En `herramientas/datos/` están en Git dos cosas: `res/`, las rutas del árbol que usan las guías, resueltas por `resuelve-build.cjs`, y `es/titulos.tsv`, los nombres en español de los objetos. Un árbol resuelto de nuevo se guarda en el mismo commit que las guías que salen de él. Lo demás son unos 50 MB descargados de estas fuentes, y no está en Git:
 
 | Carpeta | Fuente |
 |---|---|
 | `arbol/1.0.1.json` | `data.json` de [grindinggear/poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), revisión `1a72b08b` |
 | `pob/` | `src/Data` y `src/Modules` de [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), revisión `e149e23a`, exportada del 1.0.1 |
 | `es/` | Árbol y nombres en español de [poe2db](https://poe2db.tw/sp/) |
-| `res/` | Rutas ya resueltas por `resuelve-build.cjs` |
 
 ## Límites
 
