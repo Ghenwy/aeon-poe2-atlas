@@ -4,6 +4,11 @@
 
 Ya en la web. Al programa llega con la próxima versión.
 
+### 28-12-2026 · Jugando en grupo, la partida sigue siendo de tu personaje
+
+- Si quien va contigo sube de nivel antes que tú, PathFinder ya no le da a él tus zonas ni tus puntos. La partida es del personaje que el registro ya conoce. Lo mismo en el optimizador y en el resumen que comparten las páginas.
+- Sigue pendiente un caso: si en toda la partida solo sube tu compañero, se le toma por un personaje nuevo.
+
 ### 28-12-2026 · El progreso guardado ya no se pierde por un dato que deja de existir
 
 - Si una zona o un tipo de paso guardado deja de existir en una versión nueva, PathFinder pone ese dato al día y **conserva todo lo marcado**. Antes rechazaba el progreso entero y no volvía a guardar nada.
