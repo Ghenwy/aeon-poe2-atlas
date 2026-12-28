@@ -2,6 +2,16 @@
 
 Lo que nota quien usa AEON, por fecha y pieza. PathFinder lleva además su [registro detallado](pathfinder/CHANGELOG.md).
 
+## 28-12-2026 · Flechas que saltan
+
+### Guías
+
+- **Las flechas de los Tiradores de la Bruja saltan de un enemigo a otro.** [Lluvia de flechas](https://ghenwy.github.io/aeon-poe2-atlas/guias/clases/bruja.html#bruja-tiradores) pasa de 58 a 90 contra grupos y ya es un ejército para mapas, el segundo que mejor los limpia. Marea de huesos sube de 50 a 64. Basta con cambiar una asistencia, Brutalidad II por Encadenamiento III. Contra jefes pierden un poco, y la guía dice cómo volver.
+
+### Portal · 0.27.1
+
+- La comparativa, el optimizador y los archivos para el juego llevan el cambio.
+
 ## 28-12-2026 · Las hormigas ya señalan a su presa
 
 ### Guías
