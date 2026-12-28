@@ -149,7 +149,7 @@ const tope = k => Math.max(...Object.values(todas).map(b => b.ev[k] || 0)); for 
 const enCampana = b => b.ev.ejercito.campana.andando;
 for (const b of Object.values(todas)) b.lista = EQ.lista(b);
 // Con cuánto dinero: por ahora, las clases de esta lista
-for (const i of ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera', 'mercenario'].flatMap(k => C.clases[k].builds)) todas[i].dinero = presupuesto(todas[i], plan[i]);
+for (const i of ['bruja', 'druida', 'cazadora', 'exploradora', 'hechicera', 'mercenario', 'guerrero'].flatMap(k => C.clases[k].builds)) todas[i].dinero = presupuesto(todas[i], plan[i]);
 // Lo que comparten las builds de una clase: el núcleo, con lo que pierde el ejército sin cada pieza, y el mismo ejército con cada ascendencia
 const aFondo = Object.values(C.clases).filter(k => k.nucleo).flatMap(k => k.builds).map(i => todas[i]), mayor = Math.max(...aFondo.map(enCampana)), menos = Math.min(...aFondo.map(b => b.ev.grupos.libres));
 for (const [cl, k] of Object.entries(C.clases)) { if (!k.nucleo) continue; k.builds.sort((a, b) => todas[b].ev.andando - todas[a].ev.andando); const bs = k.builds.map(i => todas[i]);

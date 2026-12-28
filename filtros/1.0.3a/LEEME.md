@@ -7,10 +7,10 @@ Para el parche 1.0.1 del juego, con su último arreglo del 25-12-2026. Si alguno
 | `invocador/AEON - Bruja.filter` | Todos los ejércitos de la Bruja |
 | `invocador/AEON - Druida.filter` | Todos los del Druida |
 | `invocador/AEON - Cazadora.filter` | Los dos de bestias domadas |
-| `invocador/AEON - Exploradora.filter` | La marabunta |
+| `invocador/AEON - Exploradora.filter` | La marabunta y La escolta de Asala |
 | `invocador/AEON - Hechicera.filter` | La plaga, y Arena y sangre |
-| `invocador/AEON - Mercenario.filter` | La cohorte y La compañía |
-| `invocador/AEON - Guerrero.filter` | Guerreros de terracota y La forja de terracota |
+| `invocador/AEON - Mercenario.filter` | La cohorte, La compañía y Arqueros a sueldo |
+| `invocador/AEON - Guerrero.filter` | La vieja guardia y La guardia de hierro |
 | `invocador/AEON - Monje.filter` | La llama morada |
 | `invocador/AEON - Duelista.filter` | El Escudero |
 | `bruja/Bruja - Esbirros, 2 engarces y comercio.filter` | El filtro personal de Bruja: sin equipo blanco ni azul, con los dos engarces y lo que se vende a la vista |

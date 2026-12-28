@@ -1,15 +1,15 @@
 /* Los espectros que recomendamos, dónde está cada uno y cuáles no son lo que parecen. De aquí salen guias/espectros.html y el «dónde se captura» de cada guía.
-   El orden lo ponen las cuentas de espectros.cjs: daño por punto de Espíritu, y 100 es la Guardia vaal. En «sin-medir» están los que tienen un ataque que no sale en los datos, o cuyo daño depende de cuántos proyectiles acierten: esos no llevan número.
+   El orden lo ponen las cuentas de espectros.cjs: daño por punto de Espíritu, y 100 es la Guardia vaal. En «sin-medir» están los que otros recomiendan por algo que no es el daño contra uno solo, y aquellos cuyo daño depende de cuántos proyectiles acierten: esos no llevan número.
    Cada sitio está en los datos del juego y en la hoja de la wiki de espectros, que lo ha comprobado en partida. La nota resume lo que cuentan sus probadores y lo que dicen los datos.
    En «ayudan» están los que no van por lo que pegan: tampoco llevan número.
    quienes: la criatura y, si la hay, otra con los mismos números. t: sus claves en tropas.cjs. figura: la de portal/js/ejercito.js, si no es tropa de ninguna guía. zonas: por su nombre en inglés, como en lugares.cjs. donde: si no sale en la campaña */
 const S = require('./espectros.cjs'), { zona, camino, PASADO } = require('./lugares.cjs'), { TROPAS } = require('./tropas.cjs');
 const GRUPOS = {
   mejor: ['El mejor', ''],
-  'muy-buenos': ['Muy buenos', 'La mitad de daño que una Guardia por el mismo Espíritu, y aun así por delante de todos los demás.'],
+  'muy-buenos': ['Muy buenos', 'Algo más de la mitad de daño que una Guardia por el mismo Espíritu, y por delante de todos los demás.'],
   'a-mano': ['Buenos, según por dónde vayas', 'Entre estos hay poca diferencia. Quédate con el que te pille de camino.'],
   ayudan: ['Los que ayudan', 'No van por lo que pegan, sino por lo que hacen por los demás. Llevar uno te quita, según tu ejército, entre un 2 y un 8 % del daño.'],
-  'sin-medir': ['Los que otros defienden', 'A sus datos les falta un ataque, o su daño depende de cuántos proyectiles acierten. No les ponemos número: te decimos quién los lleva.']
+  'sin-medir': ['Los que otros defienden', 'Los llevan otras guías o mucha gente, y contra uno solo no ganan por daño. No les ponemos puesto: te decimos quién los lleva y qué hacen.']
 };
 // gente: personajes que llevan esa criatura, no su gemela, en la clasificación de poe.ninja el día de GENTE
 const GENTE = { fecha: '26-12-2026', de: 124032 };
@@ -18,22 +18,24 @@ const LISTA = [
     nota: 'Cada dos segundos lanza una granada que pega 4,4 veces su daño y alcanza a todo el grupo. Hay varias con el mismo nombre: la tuya es la que tira granadas, no la del arco ni la de la lanza. Tiene dos marchas, una lenta y otra como la tuya. La granada tarda segundo y medio en estallar.' },
   { grupo: 'muy-buenos', id: 'hormiga-del-acto-6', gente: 41, quienes: [{ es: 'Hormiga picadora, la pálida', en: 'Serrated Vermin', de: 'Serrated Vermin', paso: 39, t: ['picadora'], zonas: ['Nexus of Nightmare'] }],
     nota: 'Muerde cada 0,69 segundos: ningún otro animal ataca más deprisa. Sale al final de la campaña.' },
+  { grupo: 'muy-buenos', id: 'guardia-eterno', quienes: [{ es: 'Guardia eterno', en: 'Eternal Guard', de: 'UpperPrisonStalker', t: ['carcelero'], zonas: ['Abandoned Prison', 'Solitary Confinement'] }],
+    nota: 'Corre más que tú y, cada tres segundos, aparece al lado de un enemigo con un golpe en área de dos veces y media el normal. Ese golpe no sale en Path of Building, y por eso no lo verás en otras listas de daño. Está en la Prisión de Ogham, la última misión que te da Varric en el acto 1: si la dejas para cuando talles Vincular espectro, lo tienes veinticuatro niveles antes.' },
   { grupo: 'muy-buenos', id: 'hormiga-del-acto-3', gente: 22, quienes: [{ es: 'Hormiga picadora, la rojiza', en: 'Nettle Ant', de: 'NettleAntSummoned', t: ['hormiga', 'hormigaDomada'], zonas: ['Jungle Ruins', 'Infested Barrens'] }],
     nota: 'La hermana pequeña, treinta niveles antes. Muerde igual de deprisa y con menos fuerza. Cámbiala por la pálida cuando llegues al acto 6.' },
   { grupo: 'muy-buenos', id: 'elemental-de-sangre', quienes: [{ es: 'Elemental de sangre', en: 'Blood Elemental', de: 'LiquidElementalBlood', t: ['sangre'], zonas: ['Aggorat'] }],
     nota: 'No anda suelto. Lleva un Goliat vaal hasta una Sacerdotisa de sangre y espera a que ella lo apuñale: lo que sale es él. Pega despacio y durísimo, y tiene más del triple de vida que una Guardia.' },
-  { grupo: 'a-mano', id: 'asesino-orok', quienes: [{ es: 'Asesino orok', en: 'Orok Throatcutter', de: 'CannibalTribeDagger', figura: 'orok', zonas: ['Sandswept Marsh', 'The Venom Crypts'] }, { es: 'Asesino azak', en: 'Azak Throatcutter', de: 'VaalSavageDagger_', zonas: ['The Matlan Waterways', 'The Azak Bog'] }],
+  { grupo: 'a-mano', id: 'asesino-orok', quienes: [{ es: 'Asesino orok', en: 'Orok Throatcutter', de: 'CannibalTribeDagger', t: ['orok'], zonas: ['Sandswept Marsh', 'The Venom Crypts'] }, { es: 'Asesino azak', en: 'Azak Throatcutter', de: 'VaalSavageDagger_', zonas: ['The Matlan Waterways', 'The Azak Bog'] }],
     nota: 'Corre y ataca deprisa. No tiene nada más que su golpe normal, y le basta.' },
-  { grupo: 'a-mano', id: 'saqueador-del-clan-del-sol', quienes: [{ es: 'Saqueador del clan del sol', en: 'Sun Clan Scavenger', de: 'HyenaCentaurSpear', t: ['saqueador', 'carronero'], zonas: ['Vastiri Outskirts', 'The Bone Pits'] }],
-    nota: 'Mitad hiena, con lanza. Tiene el doble de vida que una Guardia, corre y arroja la lanza más o menos una vez por pelea. Es de los primeros que puedes llevar.' },
   { grupo: 'a-mano', id: 'soldado-de-terracota', gente: 16, quienes: [{ es: 'Soldado de terracota', en: 'Terracotta Soldier', de: 'TerracottaGuardianSceptre', t: ['terracota'], zonas: ['The Lost City'] }],
     nota: 'Anda despacio y aguanta: un 54 % más de vida que una Guardia. El de Las puertas de Halani pide el doble de Espíritu, y ese no te conviene.' },
-  { grupo: 'a-mano', id: 'jabali-colmillo-siniestro', quienes: [{ es: 'Jabalí colmillo siniestro', en: 'Diretusk Boar', de: 'GoreCharger', t: ['colmillo', 'jabali'], zonas: ['Infested Barrens', 'Chimeral Wetlands'] }],
-    nota: 'Embiste cada pocos segundos, y ese golpe es el que más duele.' },
   { grupo: 'a-mano', id: 'avispa-abrumadora', gente: 71, quienes: [{ es: 'Avispa abrumadora', en: 'Swarming Wasp', de: 'TwilightOrderPlagueSwarm', t: ['avispon'], zonas: ['Arastas'] }],
     nota: 'De los más baratos. Vuela: llega a todas partes y no ocupa sitio alrededor de un jefe.' },
   { grupo: 'a-mano', id: 'enjambre-de-plaga', gente: 10, quienes: [{ es: 'Enjambre de plaga', en: 'Plague Swarm', de: 'PlagueSwarm', t: ['plaga'], zonas: ['Mawdun Quarry', 'Dreadnought'] }],
     nota: 'Lo mismo que la Avispa abrumadora, dos actos antes: vuela, cuesta poco y pega igual.' },
+  { grupo: 'a-mano', id: 'saqueador-del-clan-del-sol', quienes: [{ es: 'Saqueador del clan del sol', en: 'Sun Clan Scavenger', de: 'HyenaCentaurSpear', t: ['saqueador', 'carronero'], zonas: ['Vastiri Outskirts', 'The Bone Pits'] }],
+    nota: 'Mitad hiena, con lanza. Tiene el doble de vida que una Guardia, corre y arroja la lanza más o menos una vez por pelea. Es de los primeros que puedes llevar.' },
+  { grupo: 'a-mano', id: 'jabali-colmillo-siniestro', quienes: [{ es: 'Jabalí colmillo siniestro', en: 'Diretusk Boar', de: 'GoreCharger', t: ['colmillo', 'jabali'], zonas: ['Infested Barrens', 'Chimeral Wetlands'] }],
+    nota: 'Embiste cada pocos segundos, y ese golpe es el que más duele.' },
   { grupo: 'ayudan', id: 'rompecostillas', quienes: [{ es: 'Rompecostillas', en: 'Ribrattle', coste: 27, figura: 'rompecostillas', paso: 19, zonas: ['Freythorn'] }],
     nota: 'Maldice a todo lo que se le acerca. En cada zona le toca una maldición, al azar: el enemigo pega un 60 % menos, va un 30 % más lento o pierde un 30 % de resistencia al caos. Dos o tres juntos pueden sumar maldiciones distintas. A un jefe le hacen menos efecto. Tiene que ser el de Villafrey, porque el de otras zonas no maldice. Para que no caiga, la wiki de espectros le pone {Last Gasp}, {Elemental Army} y {Meat Shield II}.' },
   { grupo: 'ayudan', id: 'entusiasta-portaestandarte', gente: 95, quienes: [{ es: 'Entusiasta portaestandarte', en: 'Bannerbearing Zealot', de: 'VaalZealotDaggersBannerPatrolSpectre', figura: 'portaestandarte', marcha: -75, zonas: ['Aggorat'] }],
@@ -41,13 +43,13 @@ const LISTA = [
   { grupo: 'sin-medir', id: 'tirador-maraketh', lejos: 1, gente: 64, quienes: [{ es: 'Tirador maraketh', en: 'Maraketh Marksman', coste: 50, paso: 39, t: ['maraketh'], zonas: ["Asala's Dream"] }],
     nota: 'Nuevo en la 1.0, y el que antes vacía un grupo de todos los que hemos medido. Tira desde lejos, anda a tu paso y, cada ocho segundos, una de sus flechas atraviesa a todos y deja tres tornados donde cae. Contra uno solo se queda corto: por eso lo llevan los ejércitos de mapas de la Exploradora y del Mercenario. En su zona hay otro soldado, el de la espada: ese no es.' },
   { grupo: 'sin-medir', id: 'cosechador-de-plaga', gente: 1455, quienes: [{ es: 'Cosechador de plaga', en: 'Plague Harvester', de: 'PlagueBringer', t: ['recolector'], zonas: ['Dreadnought', 'Mawdun Quarry'] }, { es: 'Avispa gigante', en: 'Gargantuan Wasp', de: 'TwilightOrderPlagueBringer', zonas: ['Arastas'] }],
-    nota: 'El que más llevan los ejércitos de la clasificación. Corre, tiene el doble de vida que una Guardia y se cura al pegar. Por lo que sabemos no gana por daño: aunque cada ataque suyo fueran tres golpes, haría menos de la mitad que una Guardia por el mismo Espíritu. Es para el final del todo: Maxroll lo deja para quien ya tiene el mejor equipo, con un cinturón del Árbol del Génesis que hace que los golpes de tus esbirros alcancen a los de al lado.' },
+    nota: 'El que más llevan los ejércitos de la clasificación. Corre, tiene el doble de vida que una Guardia y se cura al pegar. Por daño no gana: contra uno solo hace menos de la quinta parte que una Guardia por el mismo Espíritu, y su embestida no pega. Es para el final del todo: Maxroll lo deja para quien ya tiene el mejor equipo, con un cinturón del Árbol del Génesis que hace que los golpes de tus esbirros alcancen a los de al lado.' },
   { grupo: 'sin-medir', id: 'especialista-filocortante', quienes: [{ es: 'Especialista filocortante', en: 'Bladelash Transcendent', de: 'VaalHumanoidStalker', figura: 'filocortante', zonas: ['The Black Chambers'] }],
-    nota: 'El que Maxroll pone al final en su guía de ejércitos desde el 27-12-2026, en lugar de la Guardia: a partir del nivel 92, y con un cinturón del Árbol del Génesis que hace que cada golpe alcance también a los de al lado. Corre, salta sobre el enemigo y encadena golpes, y ni el salto ni la cadena están enteros en los datos. Con lo que sabemos hace una quinta parte que una Guardia por el mismo Espíritu, pero a él sí le sirve toda la velocidad de ataque.' },
+    nota: 'El que Maxroll pone al final en su guía de ejércitos desde el 27-12-2026, en lugar de la Guardia: a partir del nivel 92, y con un cinturón del Árbol del Génesis que hace que cada golpe alcance también a los de al lado. Corre, encadena golpes y cada seis segundos y medio salta sobre el enemigo. Ese salto pega como un golpe normal, así que contra uno solo hace la cuarta parte que una Guardia por el mismo Espíritu. Pero a él sí le sirve toda la velocidad de ataque.' },
   { grupo: 'sin-medir', id: 'fanatico-de-la-chispa', lejos: 1, gente: 404, quienes: [{ es: 'Fanático de caos', en: 'Chaos Zealot', de: 'VaalFlayedSpearLightningUltimatium_', figura: 'fanatico', t: ['fanatico'], zonas: ['The Temple of Chaos'] }, { es: 'Fanático potenciado', en: 'Powered Zealot', de: 'VaalZealotSpearLightning', zonas: [], donde: 'mapas con grupos de vaal' }],
     nota: 'Lanza Chispa. Casi todos le ponen {Wildshards II} y {Pierce III}, para que atraviese grupos enteros. Hay varios con el mismo nombre, que van con dagas, bastón o lanza: el bueno suelta chispas y, de vez en cuando, una bola grande de rayo azul.' },
   { grupo: 'sin-medir', id: 'subordinado', gente: 119, quienes: [{ es: 'Subordinado', en: 'Subservant', coste: 32, figura: 'subordinado', paso: 11, marcha: 350, zonas: ['Den of Pleasure'] }],
-    nota: 'Nuevo en la 1.0. Salta encima del enemigo una y otra vez, y ese salto no está en los datos. La wiki de espectros lo tiene entre sus diez mejores.' },
+    nota: 'Nuevo en la 1.0. Cada seis segundos salta encima del enemigo, y ese salto pega como un golpe normal. Contra uno solo hace menos de un tercio que una Guardia por el mismo Espíritu. La wiki de espectros lo tiene entre sus diez mejores.' },
   { grupo: 'sin-medir', id: 'arquera-cultista', lejos: 1, gente: 7, quienes: [{ es: 'Arquera cultista', en: 'Cultist Archer', de: 'PictFemaleBow', figura: 'cultista', zonas: ['Freythorn'] }],
     nota: 'Tira desde lejos: uno de cada cuatro disparos atraviesa a todo el grupo, y cada poco deja caer flechas tóxicas. Contra uno solo pega menos que las de arriba. También está entre los diez de la wiki. Vive en el acto 1, así que tocará volver a por ella.' },
   { grupo: 'sin-medir', id: 'cangrejo-tropical', lejos: 1, gente: 39, quienes: [{ es: 'Cangrejo tropical, el grande', en: 'Quill Crab', de: 'QuillCrabBigTropical', figura: 'cangrejo', zonas: ['Whakapanu Island'] }],
@@ -62,7 +64,7 @@ const NO = [
   { es: 'Avispa robasangre', en: 'Bloodthief Wasp', nota: 'La llevan 879 personajes, y casi ninguno en un ejército: la sacrifican para lanzar sus hechizos. Apenas hace daño.' }
 ];
 const DESDE = 22; // Vincular espectro no se talla antes
-const norma = f => f.d.total / S.T * (1 + (f.m.critChance || 5) / 100) / 1.05 / S.coste(f.m.spectreReservation), fila = de => { const f = S.filas.find(f => f.id === de || f.id.endsWith('/' + de)); if (!f) throw Error('Criatura sin datos: ' + de); return f; };
+const norma = f => S.pega(f.d) / S.T * (1 + (f.m.critChance || 5) / 100) / 1.05 / S.coste(f.m.spectreReservation), fila = de => { const f = S.filas.find(f => f.id === de || f.id.endsWith('/' + de)); if (!f) throw Error('Criatura sin datos: ' + de); return f; };
 // Lo deprisa que va cada una, sobre 100, que es un personaje sin botas. paso: las que no trae Path of Building, de su ficha en la wiki de espectros. marcha: cuánto cambia en su otra postura, de su ficha en poe2db
 const TU_PASO = 37, pasos = q => { const v = q.paso || fila(q.de).m.baseMovementSpeed; return [...new Set([v, v * (1 + (q.marcha || 0) / 100)].map(n => Math.round(n / TU_PASO * 100)))].sort((a, b) => a - b); };
 const TOPE = norma(fila('VaalGuardMortarLiving')), indice = f => norma(f) / TOPE * 100;

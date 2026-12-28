@@ -237,15 +237,20 @@ A eso se suman dos niveles para todo lo que pida Inteligencia, con Implantes neu
 
 ## Guerrero: golpes, gritos y un estandarte que no se cae
 
-Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los soldados de terracota matan solos. Contra un jefe, cada cosa que haces con la maza les da algo.
+Es la base de sus [dos ejércitos](clases/guerrero.html). Andando, los Guardias eternos matan solos. Contra un jefe, cada cosa que haces con la maza les da algo.
 
 | Pieza | Qué pasa | Cuánto vale |
 |---|---|---|
+| Guardias eternos, desde el acto 4 | Van un 40 % más deprisa que tú. Cada tres segundos aparecen al lado de un enemigo con un golpe en área de dos veces y media el normal, que Path of Building no trae. [Dato] | Una cuarta parte más que los soldados de barro contra uno solo, y un grupo cae en la mitad de tiempo. Sin ese golpe igualarían a los de barro contra uno solo, y seguirían tumbando antes a los grupos. [Cálculo] Contamos que abarca metro y medio: si fuera uno, a los grupos les quedaría un 10 % más de tiempo. Y que pide 39 de Espíritu, lo mismo que hoy pide otro espectro con la misma reserva en su ficha, 55. [Supuesto] |
+| Asesinos orok, en el acto 3 | Corren igual y no tienen más que su golpe normal. [Dato] | Un 5 % menos que los guardias, trece niveles antes. [Cálculo] |
 | Estandarte de guerra | Cada golpe tuyo da gloria según a quién: 1 uno normal, 10 un jefe. Con 100 lo plantas, y quien esté al lado hace un 25 % más de daño de ataques y ataca un 25 % más rápido. [Dato] | Más de la cuarta parte del daño contra jefes. [Cálculo] |
-| Runa de renombre, en los guantes, y Pasión de Daresso, asistencia de linaje | La runa da un 50 % más de gloria y la asistencia pide la mitad. [Dato] El 26-12-2026 costaban 3 orbes de caos y 5 exaltados | Con Duración prolongada, basta un golpe cada cuatro segundos para que no se caiga. Sin ellas, uno cada segundo y poco. [Cálculo] |
-| Foco sísmico, Intimidación y Roca escurridiza II | Cada mazazo deja un pilar, hasta nueve. El grito los revienta, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. [Dato] | Entre un 7 y un 8 % más contra jefes. No está en la tabla. [Cálculo] |
-| Forma descomunal, del Titán | Las pasivas pequeñas dan un 50 % más, también las de esbirros. Las de atributo, no. [Dato] | Un 12 % más que el Herrero de Kitava y un 23 % más que el Adalid de guerra. [Cálculo] |
-| Tributo a Utula, del Herrero de Kitava | Un 30 % más de Espíritu si en el pecho llevas una armadura normal. [Dato] | Un soldado más. [Cálculo] |
+| Pasión de Daresso, asistencia de linaje, y Runa de renombre, en los guantes | La asistencia pide la mitad de gloria y la runa da un 50 % más. [Dato] El 27-12-2026 costaban 6 exaltados y 4 orbes de caos, que eran unos 56 exaltados | Con Duración prolongada II y la asistencia, basta un golpe cada dos segundos y medio para que no se caiga; con las dos, uno cada cuatro. Sin ellas, uno cada segundo y poco. Al Herrero de Kitava, Huella de Kitava le hace de runa: un 60 % más de gloria por un punto de ascendencia. [Cálculo] |
+| Foco sísmico, Intimidación y Roca escurridiza II | Cada mazazo deja un pilar, hasta nueve. El grito los revienta, y de cada uno sale una roca que pelea sola 20 segundos. Caben doce. [Dato] | Un 6 % más contra jefes. No está en la tabla. [Cálculo] |
+| Forma descomunal, del Titán | Las pasivas pequeñas dan un 50 % más, también las de esbirros. Las de atributo, no. [Dato] | Un 10 % más que el Herrero de Kitava y un 21 % más que el Adalid de guerra. Le saca más que nadie a las joyas perdidas en el tiempo, si también sube lo que ellas añaden a las pequeñas: dos casi perfectas serían un 9 % más, y a las demás clases, entre un 2 y un 3. [Cálculo] |
+| Tributo a Utula, del Herrero de Kitava | Un 30 % más de Espíritu si en el pecho llevas una armadura normal. [Dato] | Un guardia más. [Cálculo] |
+| Espíritus ancestrales, del Adalid de guerra | Cada tótem que plantas llama a uno de cuatro, que vive lo que el tótem. El del cuerno da a los aliados 10 de furia al golpear, un 20 % de velocidad y daño colateral; el coloso, un 50 % de daño; la tortuga, un 80 % de defensas. El lanzajades retiene a los enemigos, y lo retenido recibe un 20 % más de daño físico. Para el juego, tus esbirros son aliados tuyos. [Dato] | Con el cuerno y el coloso siempre en pie, un 15 % más contra uno solo, y a un grupo le queda una cuarta parte menos de tiempo. Aun así, un 5 % menos que con el Titán contra uno solo. [Cálculo] |
+
+**Dos tótems que ayudan a cualquiera.** Con Fuente de ira, una asistencia nueva de la 1.0 que sale desde el principio, el tótem da a los aliados que tenga a cuatro metros un 15 % de su daño también como fuego, solo en ataques. [Dato] En un Tótem de onda sísmica a nivel 3, que vale con cualquier arma de guerra, sube el daño contra un jefe entre un 5 y un 7 % en casi toda la Bruja, y entre un 1 y un 2 en quien lleva Brutalidad, que deja en la mitad todo lo que no es físico. [Cálculo] Y con Solsticio de Ramako, que es una pasiva y también una unción, a los cuatro segundos da Fervor a los aliados que tenga alrededor: un 20 % de velocidad. [Dato] Son entre un 1 y un 13 % más contra jefes. [Cálculo] El tótem dura 12 segundos, y la unción ocupa el sitio de otra: ninguno de los dos va en las guías.
 
 **También en el Mercenario.** El estandarte de La compañía se carga solo, a 5 de gloria por segundo. Con cualquiera de las dos piezas pasa de estar dos de cada tres segundos a estar siempre: un 8 % más contra jefes. [Cálculo] Que la runa acelere también esa gloria lo suponemos. [Jugando]
 
@@ -295,6 +300,8 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 | Combo | Por qué no |
 |---|---|
 | Líneas ley baryánicas con joyas perdidas en el tiempo | Solo la Discípula puede agrandar un 40 % el radio de esas joyas. Buscando el árbol a su alrededor, tres casi perfectas dan un 20 % más de daño; con tres cuartas partes de esas tiradas, un 9 %, y con la mitad, nada. Cuesta dos puntos de defensa y cambiar veinte pasivas, y sin las joyas ese árbol hace un 12 % menos. [Cálculo] |
+| Bramido del emisario de guerra, del Adalid | Cada grito revienta los cadáveres que haya cerca, que reparten una cuarta parte de su vida, y no gasta recarga. [Dato] Los Guardias eternos ya tumban de un golpe a los monstruos normales: gritando cada medio segundo, un grupo de doce dura entre un 1 y un 4 % menos, y uno de treinta, un 12 en los primeros mapas y nada al final. A una tropa más floja le sirve más: con soldados de barro, hasta un 28. Contamos que la explosión llega a 1,9 metros; su radio no está en la ficha. [Cálculo] |
+| Arma viviente con el mejor mazo de dos manos | Copia el arma que lleves. Con uno de 700 de daño medio haría menos que un solo Guardia eterno, y para llevarlo dejas el Timbre y el cetro. [Cálculo] |
 | Rayo viviente | Saca rayos con vida cuando pegas con rayo: hasta cinco por segundo, con tres chispazos cada uno. A nivel 20 cada chispazo quita unos 30. No es nada al lado de una hormiga. [Dato] |
 | Soldados gemita para el Legionario gemita | El Tirador gemita, de Las haciendas derruidas, es el mejor. Cuesta 71 de Espíritu, y a un grupo tarda en tumbarlo un 44 % más que el Tirador maraketh. Los demás, menos. [Cálculo] |
 | Ballesteros para el Mercenario | El Tirador de pudrición marina y el Arbalestero levantado disparan bien, pero su paso es 11 y 8, cuando el tuyo es 37, y no tienen otra postura. Las Guardias vaal andan igual de despacio, pero ellas sí corren cuando hace falta. [Dato] |
@@ -331,6 +338,8 @@ Salen de los textos del juego. Sin calcular, para cuando toque cada una.
 12. Con dos charcos bajo el mismo enemigo, ¿la Fractura de Navira le da una vez o dos? Contamos una.
 13. Con Tiradores maraketh, ¿cada cuánto sueltan el Disparo tornado, cuántos tornados deja y cuántas veces da cada uno al mismo enemigo? ¿Se quedan atrás al correr?
 14. Con la artillería del Estratega, ¿una salva mata a los monstruos normales de un mapa, y cada cuánto vuelve la orden?
+15. Con Guardias eternos, ¿cuánto Espíritu pide cada uno? ¿Usan el golpe de aparecer también contra un jefe parado, y a cuántos metros alcanza?
+16. Con el Adalid, ¿qué espíritu sale con cada tótem, al azar o por orden? Al sonar el cuerno, ¿les aparece la furia a los esbirros?
 
 ## Para quien mantiene las guías
 

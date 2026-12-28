@@ -120,7 +120,7 @@ Show # AEON - runa o ídolo de sus guías, de lo más caro
 
 Show # AEON - runa o ídolo de sus guías, de lo caro
 	Class == "Augment"
-	BaseType == "Atziri's Soul Core of Devotion" "Idol of Ralakesh" "Rabbit Idol" "Rune of Renown"
+	BaseType == "Atziri's Soul Core of Devotion" "Idol of Ralakesh" "Rabbit Idol"
 	SetFontSize 45
 	SetTextColor 255 255 255 255
 	SetBorderColor 90 240 220 255

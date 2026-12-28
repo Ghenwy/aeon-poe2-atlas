@@ -1,7 +1,7 @@
 // Cuentas de guias/COMBOS.md: qué gana un ejército cuando unas invocaciones alimentan a otras. Uso: node combos.cjs
 // Usa el modelo de ejercito.cjs y las rutas ya resueltas, sin cambiarlos. Compara siempre con el mismo árbol y el mismo equipo. factor: lo que suman las asistencias, como multiplicador
 const fs = require('fs'), path = require('path'), L = require('./lua.cjs'), D = require('./dps.cjs'), M = require('./motor.cjs'), A = require('./arbol.cjs');
-const { TROPAS, calcula, tot } = require('./ejercito.cjs'), { builds } = require('./plan-calculo.cjs'), { asistencias } = require('./asistencias.cjs'), { recibe } = require('./enemigo.cjs'), { NIVEL, VIDA, UMBRAL, RAREZA, MAS, HIELO, atacantes, contra } = require('./grupo.cjs');
+const { TROPAS, calcula, tot } = require('./ejercito.cjs'), { builds, otras } = require('./plan-calculo.cjs'), { asistencias } = require('./asistencias.cjs'), { recibe } = require('./enemigo.cjs'), { NIVEL, VIDA, UMBRAL, RAREZA, MAS, HIELO, atacantes, contra } = require('./grupo.cjs');
 const pob = f => L.all(fs.readFileSync(path.join(__dirname, 'datos/pob', f), 'utf8'), 'skills'), H = { ...pob('act_int.lua'), ...pob('act_dex.lua'), ...pob('act_str.lua'), ...pob('other.lua') };
 // Valor de una estadística de la gema según su nivel. parte: la ficha de la gema que se lee, si tiene varias
 const porNivel = (gema, st, parte = 0) => { const x = Object.values(H[gema].statSets)[parte], i = Object.keys(x.stats).find(i => x.stats[i] === st); return n => x.levels[Math.max(1, Math.min(40, Math.round(n)))][i]; };
@@ -17,8 +17,8 @@ Object.assign(TROPAS, {
   // Druida del círculo roto, el no muerto con más daño base (3,08 T), con 45 no muertos más en pantalla a un 5 % cada uno
   campeon: { es: 'Campeón del cristal', coste: 0, unidades: 1, unico: 1, muerto: 1, hechizo: 1, dps: al => ({ ...nada, auto: 3.08 * T(al) * (1 + cristal(al / 2) / 100) * (1 + .05 * 45) }) }
 });
-function caso(id, etapa) {
-  const b = builds[id], N1 = b.N1 || 60, r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', (b.arbol || id) + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}), S = {};
+function caso(id, etapa, b = builds[id]) {
+  const N1 = b.N1 || 60, r = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos/res', (b.arbol || id) + '.json'), 'utf8')), G = M.grafo(b.clase, b.op || {}), S = {};
   r.seq.slice(0, { campana: N1, mapas: N1 + 25, final: r.seq.length }[etapa]).forEach(i => A.suma(S, G.st[G.ix[String(i)]])); if (etapa !== 'campana') A.suma(S, A.lee(G.N[r.uncion]));
   return { S, q: b.equipo[etapa], p: b.perfil };
 }
@@ -70,6 +70,13 @@ const andanada = () => Object.entries({ campana: 45, ...NIVEL }).map(([etapa, n]
   const golpe = u.dps(x.nivelEsbirro).ordenDps * 10 / 6 * (1 + x.filas.find(f => f.t === 'artilleria').inc / 100) * a.mas * a.masOrden * (1 + gana) * recibe('andando', x.enemigo.andando, a.propio).fis, veces = k => golpe / (VIDA[n - 1] * MAS * RAREZA[k][0]), libres = op => contra(atacantes(x, q, S), n, op).libres;
   return { etapa, normal: veces('n'), magico: veces('m'), raro: veces('r'), vuelve: 10 / (1 + (tot(q.recarga) + tot(q.cd) + (S.Cd || 0) + (S.Cg || 0) + a.cd) / 100), libres: libres(), conOrden: libres({ orden: { golpe, salvas: 6, cada: .75, empieza: .8 } }) };
 });
-module.exports = { fractura, andanada };
+/* El Guerrero. Un tótem del Adalid llama a uno de cuatro espíritus, y dos suben el daño de los aliados. Con los dos siempre en pie y sin ninguno, frente al mismo ejército con el Titán: cambio en %. tiempo: lo que le queda a un grupo para pegarte */
+const cuerno = () => {
+  const mira = b => { const v = ['mapas', 'final'].map(e => { const { S, q, p } = caso('', e, b), r = calcula(q, S, p); return { andando: r.andando, jefe: r.jefe, tiempo: contra(atacantes(r, q, S), NIVEL[e]).libres }; }); return { andando: v[1].andando, jefe: v[1].jefe, tiempo: Math.sqrt(v[0].tiempo * v[1].tiempo) }; };
+  const ref = mira(builds['guerrero-terracota']), frente = b => { const x = mira(b); return Object.fromEntries(Object.keys(x).map(k => [k, (x[k] / ref[k] - 1) * 100])); };
+  return { sin: frente(otras['guardia-adalid']), con: frente(otras['guardia-adalid-espiritus']) };
+};
+module.exports = { fractura, andanada, cuerno };
 if (require.main === module) { bruja(); magus(); manada(); console.log('\nHECHICERA. Una Fractura de Navira: veces la vida de un monstruo normal, de uno mágico y de uno raro'); for (const f of fractura()) console.log(`  ${f.etapa}: ${[f.normal, f.magico, f.raro].map(v => v.toFixed(2)).join(' · ')}. Al raro, el hielo le da ${f.congela.toFixed(1)} veces lo que hace falta para congelarlo. Vuelve cada ${f.vuelve.toFixed(1)} s`);
-  console.log('\nMERCENARIO. Cada salva de la artillería: veces la vida de un monstruo normal, de uno mágico y de uno raro'); for (const f of andanada()) console.log(`  ${f.etapa}: ${[f.normal, f.magico, f.raro].map(v => v.toFixed(2)).join(' · ')}. Vuelve cada ${f.vuelve.toFixed(1)} s. Con una orden, al grupo le queda un ${Math.round((1 - f.conOrden / f.libres) * 100)} % menos de tiempo`); }
+  console.log('\nMERCENARIO. Cada salva de la artillería: veces la vida de un monstruo normal, de uno mágico y de uno raro'); for (const f of andanada()) console.log(`  ${f.etapa}: ${[f.normal, f.magico, f.raro].map(v => v.toFixed(2)).join(' · ')}. Vuelve cada ${f.vuelve.toFixed(1)} s. Con una orden, al grupo le queda un ${Math.round((1 - f.conOrden / f.libres) * 100)} % menos de tiempo`);
+  console.log('\nGUERRERO. El Adalid frente al Titán, sin tótems y con los dos espíritus que ayudan siempre en pie'); for (const [n, x] of Object.entries(cuerno())) console.log(`  ${n}: ${Object.entries(x).map(([k, v]) => `${k} ${v.toFixed(0)} %`).join(' · ')}`); }
